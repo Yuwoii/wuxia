@@ -37,7 +37,7 @@ function shape(x: number, z: number) {
   // Lake basin with an island in it.
   const lakeD = dist2(x, z, LAKE.x, LAKE.z) + (fbm(x / 30, z / 30, 2) - 0.5) * 16;
   h = lerp(-7, h, smooth(LAKE.r - 14, LAKE.r + 12, lakeD));
-  h = lerp(2.2, h, smooth(ISLAND.r - 3, ISLAND.r + 9, dist2(x, z, ISLAND.x, ISLAND.z)));
+  h = lerp(2.2, h, smooth(ISLAND.r - 3, ISLAND.r + 19, dist2(x, z, ISLAND.x, ISLAND.z)));
 
   // The river the ferry crosses closes off the south.
   h = lerp(h, -7, smooth(204, 224, z + rough * 8));

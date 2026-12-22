@@ -288,6 +288,7 @@ export class World {
   private respawn() {
     const p = this.player;
     if (Number.isFinite(this.realm.need) && p.essence < this.realm.need) p.essence = Math.floor(p.essence * (1 - DEATH_ESSENCE_LOSS));
+    p.herbs = Math.max(p.herbs, 4);
     this.placeAtShrine();
     this.emit({ type: 'respawn' });
   }

@@ -139,11 +139,11 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
   abbot: {
     name: 'The Pale Abbot', hp: 4600, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 320, sight: 80, keep: 3.4, rest: [0.45, 1],
     attacks: [
-      atk({ name: 'sweep', size: 5.6, spread: 3, windup: 0.62, recover: 0.5, damage: 26, max: 5.2, weight: 2 }),
-      atk({ name: 'thrust', shape: 'line', size: 13, spread: 2, windup: 0.75, recover: 0.6, damage: 32, min: 4, max: 13, dash: 22, weight: 2 }),
-      atk({ name: 'slam', shape: 'circle', size: 7, windup: 1, recover: 0.9, damage: 40, max: 7, heavy: true }),
-      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 26, min: 5, max: 60 }),
-      atk({ name: 'cross', shape: 'line', size: 0, windup: 0.9, recover: 0.9, damage: 30, max: 60 }),
+      atk({ name: 'sweep', size: 5.6, spread: 3, windup: 0.62, recover: 0.5, damage: 22, max: 5.2, weight: 2 }),
+      atk({ name: 'thrust', shape: 'line', size: 13, spread: 2, windup: 0.75, recover: 0.6, damage: 27, min: 4, max: 13, dash: 22, weight: 2 }),
+      atk({ name: 'slam', shape: 'circle', size: 7, windup: 1, recover: 0.9, damage: 34, max: 7, heavy: true }),
+      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 22, min: 5, max: 60 }),
+      atk({ name: 'cross', shape: 'line', size: 0, windup: 0.9, recover: 0.9, damage: 25, max: 60 }),
     ],
   },
 };
