@@ -479,6 +479,49 @@ export function glyph(text: string, color: string) {
   return t;
 }
 
+const FALL_ROCK = MESAS.find((m) => Math.round(m.x) === 183 && Math.round(m.z) === 33);
+/** Where the waterfall meets the lake, behind the island as seen from the shore. */
+export const FALL = FALL_ROCK && { x: FALL_ROCK.x - FALL_ROCK.r - 3.4, z: FALL_ROCK.z, top: FALL_ROCK.top, width: 6 };
+
+function waterfall(f: NonNullable<typeof FALL>) {
+  const rows = 26;
+  const cols = 8;
+  const g = new THREE.PlaneGeometry(1, 1, cols, rows);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const across = p.getX(i);
+    const down = 0.5 - p.getY(i);
+    // Runs flat over the crown for a moment, then drops away from the wall.
+    const over = smooth(0, 0.12, down);
+    const width = f.width * (0.62 + down * 0.5);
+    const x = lerp(5.6, 0, Math.pow(over, 0.7)) - Math.sin(across * Math.PI + 1.57) * 0.7;
+    p.setXYZ(i, x, down < 0.05 ? f.top + 0.12 : lerp(f.top + 0.12, -0.3, (down - 0.05) / 0.95), across * width);
+  }
+  const m = new THREE.ShaderMaterial({
+    transparent: true, side: THREE.DoubleSide, uniforms: { ...shared },
+    vertexShader: `varying vec2 vUv; varying vec3 vWorld; void main() { vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */ `
+      varying vec2 vUv; varying vec3 vWorld; uniform sampler2D uNoise; uniform float uTime; ${MIST_GLSL}
+      void main() {
+        float down = 1.0 - vUv.y;
+        float fall = uTime * 0.42 - sqrt(down) * 0.9;
+        float a = texture2D(uNoise, vec2(vUv.x * 0.55, fall * 0.35)).g;
+        float b = texture2D(uNoise, vec2(vUv.x * 1.7 + 0.3, fall * 0.6)).b;
+        float strand = a * 0.6 + b * 0.4;
+        vec3 color = mix(vec3(0.30, 0.38, 0.41), vec3(0.93, 0.91, 0.85), smoothstep(0.36, 0.56, strand));
+        float rim = min(vUv.x, 1.0 - vUv.x) * 2.0;
+        float edge = smoothstep(0.0, 0.32, rim + (a - 0.5) * 0.5);
+        float torn = smoothstep(0.2, 0.42, strand + (1.0 - down) * 0.35 + 0.12);
+        gl_FragColor = vec4(mistOver(color, vWorld, cameraPosition), edge * torn * 0.96);
+        if (gl_FragColor.a < 0.03) discard;
+      }`,
+  });
+  const mesh = new THREE.Mesh(g, m);
+  mesh.position.set(f.x, 0, f.z);
+  mesh.renderOrder = 2;
+  return mesh;
+}
+
 export class Scenery {
   readonly group = new THREE.Group();
   private readonly chunks: Chunk[] = [];
@@ -498,6 +541,7 @@ export class Scenery {
     this.addShrines(t);
     this.addPickups(t);
     this.addPeak();
+    if (FALL) this.group.add(waterfall(FALL));
   }
 
   private addColumns() {

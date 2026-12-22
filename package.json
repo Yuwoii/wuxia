@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "playtest": "tsx tools/playtest.ts"
+    "playtest": "tsx tools/playtest.ts",
+    "controls": "tsx tools/controls.ts"
   },
   "dependencies": {
     "three": "^0.188.0"

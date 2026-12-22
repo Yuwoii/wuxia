@@ -102,6 +102,12 @@ describe('fighting', () => {
   it('breaks a held guard when heavy', () => expect(blow(() => ({ guard: true }), true)).toBe(30));
 });
 
+describe('scenery', () => {
+  it('still has the rock that the waterfall runs from', () => {
+    expect(MESAS.some((m) => Math.round(m.x) === 183 && Math.round(m.z) === 33)).toBe(true);
+  });
+});
+
 describe('progress', () => {
   it('needs a full realm for the tribulation', () => {
     for (const essence of [REALMS[0].need - 1, REALMS[0].need]) {
