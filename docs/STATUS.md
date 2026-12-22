@@ -10,7 +10,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 
 ## Next
 1. Fix what the first real playtest turns up.
-2. Bots sometimes get stuck between the rocks of the Stairs. Check whether a person can too.
+2. Balance after a person has played: 12 of 12 bot runs finish, in 7 to 12 minutes, which a person will not match.
 3. More to find: a waterfall, side paths, one optional fight.
 
 ## Checking a change

@@ -54,7 +54,7 @@ export class Bot {
     if (p.state === 'dead' || w.freeze > 0) return i;
     if (w.tribulation) return this.weather(i);
     const foe = this.nearestFoe(w.boss ? 80 : 15);
-    if (foe && p.state !== 'fly' && (p.grounded || p.y - w.terrain.height(p.x, p.z) < 3)) return this.fight(i, foe);
+    if (foe && p.state !== 'fly' && (p.grounded || this.above() < 3)) return this.fight(i, foe);
     if (p.hp < w.realm.hp * 0.55 && p.herbs > 0) {
       i.heal = true;
       if (p.grounded) return i;
@@ -78,6 +78,12 @@ export class Bot {
       }
     }
     return best;
+  }
+
+  /** Height above the ground or the water. */
+  private above() {
+    const p = this.w.player;
+    return p.y - Math.max(0, this.w.terrain.height(p.x, p.z));
   }
 
   private isWater(x: number, z: number) {
@@ -175,7 +181,7 @@ export class Bot {
     const reach = 2.5 + ENEMIES[foe.kind].radius;
     if (d > reach) {
       const ahead = yawTo(p.x, p.z, foe.x, foe.z);
-      const raised = p.y - w.terrain.height(p.x, p.z) > 3;
+      const raised = this.above() > 3;
       // An enemy on the next rock is reached by climbing, not by walking off this one.
       if (raised && !w.boss && w.floor(p.x + Math.sin(ahead) * 2, p.z + Math.cos(ahead) * 2, p.y) < p.y - 2) return this.climb(i);
       this.travel(i, foe.x, foe.z, d > 5);
@@ -278,7 +284,7 @@ export class Bot {
   /** Walks there along a searched path. False when there is no way. */
   private travel(i: Input, x: number, z: number, sprint: boolean): boolean {
     const p = this.w.player;
-    if (p.y - this.w.terrain.height(p.x, p.z) > 3 && p.grounded) {
+    if (this.above() > 3 && p.grounded) {
       this.steer(i, x, z, true);
       return true;
     }
