@@ -1,0 +1,166 @@
+import type { EnemyKind } from './level';
+
+/** Every balance number in one place. */
+
+export const TICK = 1 / 60;
+export const GRAVITY = 25;
+export const PLAYER_RADIUS = 0.45;
+
+export interface Realm {
+  name: string;
+  seal: string;
+  hp: number;
+  qi: number;
+  power: number;
+  walk: number;
+  run: number;
+  /** Essence needed for the next breakthrough. */
+  need: number;
+}
+
+export const REALMS: Realm[] = [
+  { name: 'Dust', seal: '塵', hp: 100, qi: 40, power: 1, walk: 4.6, run: 8, need: 130 },
+  { name: 'Cloud Step', seal: '雲', hp: 135, qi: 70, power: 1.35, walk: 4.8, run: 8.8, need: 220 },
+  { name: 'Still Water', seal: '水', hp: 175, qi: 95, power: 1.75, walk: 5, run: 9.6, need: 300 },
+  { name: 'Sword Heart', seal: '劍', hp: 225, qi: 125, power: 2.2, walk: 5, run: 10, need: Infinity },
+];
+
+export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
+export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
+export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7 };
+/** Seconds the player can stand on water before sinking. */
+export const FLOAT = 1.5;
+export const FLIGHT = { cruise: 21, fast: 34 };
+export const HEAL = { share: 0.4, time: 0.7 };
+
+export interface Cut {
+  time: number;
+  hit: number;
+  damage: number;
+  range: number;
+  arc: number;
+  lunge: number;
+  poise: number;
+}
+export const COMBO: Cut[] = [
+  { time: 0.42, hit: 0.13, damage: 10, range: 2.9, arc: 2.2, lunge: 5, poise: 10 },
+  { time: 0.42, hit: 0.12, damage: 11, range: 2.9, arc: 2.4, lunge: 5, poise: 10 },
+  { time: 0.66, hit: 0.24, damage: 21, range: 3.5, arc: 2.9, lunge: 9, poise: 24 },
+];
+export const PLUNGE = { speed: 30, radius: 4, damage: 26, poise: 40, recover: 0.38 };
+
+export const TECHNIQUES = [
+  { name: 'Crescent', cost: 14, time: 0.42, at: 0.16, damage: 20, poise: 18 },
+  { name: 'Ripple', cost: 24, time: 0.6, at: 0.26, damage: 26, poise: 60 },
+  { name: 'Sword Rain', cost: 38, time: 0.7, at: 0.3, damage: 13, poise: 14 },
+];
+
+export type StrikeShape = 'arc' | 'circle' | 'line';
+
+export interface Attack {
+  name: string;
+  shape: StrikeShape;
+  /** Radius of an arc or circle, or length of a line. */
+  size: number;
+  /** Arc angle, or line width. */
+  spread: number;
+  windup: number;
+  recover: number;
+  damage: number;
+  /** Used only from this distance range. */
+  min: number;
+  max: number;
+  /** Forward speed while striking. */
+  dash?: number;
+  shot?: number;
+  /** Cannot be guarded. */
+  heavy?: boolean;
+  weight: number;
+}
+
+export interface EnemyDef {
+  name: string;
+  hp: number;
+  speed: number;
+  radius: number;
+  height: number;
+  essence: number;
+  poise: number;
+  sight: number;
+  /** Distance it likes to keep. */
+  keep: number;
+  rest: [number, number];
+  attacks: Attack[];
+}
+
+const atk = (a: Partial<Attack> & Pick<Attack, 'name' | 'windup' | 'damage'>): Attack => ({
+  shape: 'arc', size: 2.6, spread: 1.8, recover: 0.6, min: 0, max: 2.4, weight: 1, ...a,
+});
+
+export const ENEMIES: Record<EnemyKind, EnemyDef> = {
+  bandit: {
+    name: 'Bandit', hp: 42, speed: 4.6, radius: 0.45, height: 1.8, essence: 9, poise: 22, sight: 17, keep: 2, rest: [0.7, 1.7],
+    attacks: [
+      atk({ name: 'slash', windup: 0.55, damage: 11 }),
+      atk({ name: 'lunge', shape: 'line', size: 5.5, spread: 1.4, windup: 0.75, recover: 0.8, damage: 16, min: 2.5, max: 5.5, dash: 15 }),
+    ],
+  },
+  archer: {
+    name: 'Bandit archer', hp: 30, speed: 4.2, radius: 0.45, height: 1.8, essence: 10, poise: 14, sight: 26, keep: 12, rest: [1.2, 2.4],
+    attacks: [
+      atk({ name: 'shoot', shape: 'line', size: 22, spread: 0.35, windup: 0.9, recover: 0.5, damage: 13, max: 24, shot: 27 }),
+    ],
+  },
+  wolf: {
+    name: 'Ink wolf', hp: 24, speed: 7.4, radius: 0.5, height: 1.1, essence: 6, poise: 12, sight: 20, keep: 4, rest: [0.8, 2],
+    attacks: [atk({ name: 'pounce', shape: 'line', size: 6, spread: 1.3, windup: 0.5, recover: 0.75, damage: 10, max: 6, dash: 17 })],
+  },
+  guardian: {
+    name: 'Stone guardian', hp: 150, speed: 2.7, radius: 0.95, height: 3, essence: 34, poise: 80, sight: 16, keep: 2.6, rest: [0.7, 1.5],
+    attacks: [
+      atk({ name: 'sweep', size: 4.4, spread: 2.8, windup: 0.85, recover: 0.8, damage: 22, max: 4 }),
+      atk({ name: 'slam', shape: 'circle', size: 5, windup: 1.1, recover: 1.1, damage: 30, max: 5, heavy: true }),
+    ],
+  },
+  wraith: {
+    name: 'Lake wraith', hp: 58, speed: 5, radius: 0.5, height: 2, essence: 16, poise: 26, sight: 24, keep: 8, rest: [0.9, 2],
+    attacks: [
+      atk({ name: 'spit', shape: 'line', size: 20, spread: 0.6, windup: 0.7, recover: 0.5, damage: 16, min: 3, max: 20, shot: 18 }),
+      atk({ name: 'swirl', shape: 'circle', size: 3.4, windup: 0.65, recover: 0.7, damage: 18, max: 3.4 }),
+    ],
+  },
+  shade: {
+    name: 'Blank shade', hp: 60, speed: 5.4, radius: 0.45, height: 1.8, essence: 0, poise: 20, sight: 60, keep: 2, rest: [0.8, 1.8],
+    attacks: [
+      atk({ name: 'slash', windup: 0.55, damage: 17 }),
+      atk({ name: 'lunge', shape: 'line', size: 6, spread: 1.4, windup: 0.75, recover: 0.8, damage: 21, min: 2.5, max: 6, dash: 16 }),
+    ],
+  },
+  abbot: {
+    name: 'The Pale Abbot', hp: 4600, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 320, sight: 80, keep: 3.4, rest: [0.45, 1],
+    attacks: [
+      atk({ name: 'sweep', size: 5.6, spread: 3, windup: 0.62, recover: 0.5, damage: 26, max: 5.2, weight: 2 }),
+      atk({ name: 'thrust', shape: 'line', size: 13, spread: 2, windup: 0.75, recover: 0.6, damage: 32, min: 4, max: 13, dash: 22, weight: 2 }),
+      atk({ name: 'slam', shape: 'circle', size: 7, windup: 1, recover: 0.9, damage: 40, max: 7, heavy: true }),
+      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 26, min: 5, max: 60 }),
+      atk({ name: 'cross', shape: 'line', size: 0, windup: 0.9, recover: 0.9, damage: 30, max: 60 }),
+    ],
+  },
+};
+
+/** Added per tier. */
+export const TIER = { hp: 0.5, damage: 0.35 };
+
+export const TRIBULATION = {
+  radius: 15,
+  seconds: [16, 20, 24],
+  /** Seconds between strikes at the start and at the end. */
+  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46]] as [number, number][],
+  damageShare: 0.24,
+  strikeRadius: 2.7,
+  warn: 0.95,
+};
+
+export const BOSS_PHASES = [0.66, 0.33];
+export const ESSENCE = { lotus: 20 };
+export const DEATH_ESSENCE_LOSS = 0.15;

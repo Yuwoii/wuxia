@@ -1,0 +1,471 @@
+import { angleDelta, clamp, damp, dampAngle, dist2, yawTo } from './math';
+import {
+  COMBO, DODGE, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, JUMP, PLAYER_RADIUS, PLUNGE, TECHNIQUES, TICK,
+} from './tuning';
+import type { Enemy, Input, Player, PlayerState } from './types';
+import { WATER, type World } from './world';
+
+const STEEP = 1.25;
+/** How far above the feet a hand can reach a ledge. */
+const LEDGE = 1;
+
+export function bufferInput(p: Player, input: Input) {
+  if (input.jump) p.wantJump = JUMP.buffer;
+  if (input.attack) p.wantAttack = 0.22;
+  if (input.dodge) p.wantDodge = 0.18;
+}
+
+function enter(p: Player, state: PlayerState) {
+  p.state = state;
+  p.t = 0;
+  p.done = false;
+}
+
+/** The enemy a cut would naturally go for. */
+export function aimTarget(w: World, range: number, yaw: number): Enemy | null {
+  const p = w.player;
+  let best: Enemy | null = null;
+  let bestScore = Infinity;
+  for (const e of w.enemies) {
+    if (e.state === 'dead') continue;
+    const d = dist2(p.x, p.z, e.x, e.z) - ENEMIES[e.kind].radius;
+    if (d > range || Math.abs(e.y - p.y) > 4) continue;
+    const score = d + Math.abs(angleDelta(yaw, yawTo(p.x, p.z, e.x, e.z))) * 2.2;
+    if (score < bestScore) {
+      best = e;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+export type HitResult = 'missed' | 'deflected' | 'blocked' | 'hurt';
+
+export function damagePlayer(w: World, damage: number, fromX: number, fromZ: number, heavy: boolean, by?: Enemy, lightning = false): HitResult {
+  const p = w.player;
+  if (p.state === 'dead' || p.safeTime > 0 || (p.state === 'dodge' && p.t < DODGE.safe)) return 'missed';
+  const facing = lightning || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, fromX, fromZ))) < 1.5;
+  if (p.state === 'guard' && facing) {
+    if (p.guardAge < GUARD.deflect) {
+      p.qi = Math.min(w.realm.qi, p.qi + 12);
+      p.safeTime = 0.12;
+      w.freeze = 0.09;
+      w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8 });
+      if (lightning) w.gainEssence(1);
+      if (by && by.state !== 'dead') {
+        by.poise += 55;
+        if (by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
+      }
+      return 'deflected';
+    }
+    if (!heavy) {
+      const cost = damage * GUARD.qiPerDamage;
+      if (p.qi >= cost) {
+        p.qi -= cost;
+        p.hp -= damage * GUARD.leak;
+        w.emit({ type: 'block' });
+        const away = yawTo(fromX, fromZ, p.x, p.z);
+        p.vx += Math.sin(away) * 4;
+        p.vz += Math.cos(away) * 4;
+        if (p.hp > 0) return 'blocked';
+      }
+    }
+  }
+  p.hp -= damage;
+  w.emit({ type: 'hurt', damage });
+  w.freeze = Math.max(w.freeze, 0.05);
+  if (p.hp <= 0) {
+    p.hp = 0;
+    enter(p, 'dead');
+    p.vx = p.vz = 0;
+    w.emit({ type: 'died' });
+    return 'hurt';
+  }
+  const away = yawTo(fromX, fromZ, p.x, p.z);
+  p.vx = Math.sin(away) * (heavy ? 9 : 5);
+  p.vz = Math.cos(away) * (heavy ? 9 : 5);
+  p.safeTime = 0.55;
+  if (p.state !== 'plunge') enter(p, 'hurt');
+  return 'hurt';
+}
+
+function cut(w: World, range: number, arc: number, damage: number, poise: number, heavy: boolean) {
+  const p = w.player;
+  for (const e of [...w.enemies]) {
+    if (e.state === 'dead') continue;
+    const def = ENEMIES[e.kind];
+    const d = dist2(p.x, p.z, e.x, e.z);
+    if (d > range + def.radius || e.y > p.y + 2.6 || e.y + def.height < p.y - 0.8) continue;
+    if (d > 0.9 && Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, e.x, e.z))) > arc / 2) continue;
+    w.hitEnemy(e, damage, poise, heavy);
+    p.qi = Math.min(w.realm.qi, p.qi + 4);
+  }
+}
+
+function castTechnique(w: World) {
+  const p = w.player;
+  const tech = TECHNIQUES[p.technique - 1];
+  if (p.technique === 1) {
+    w.addShot({
+      kind: 'crescent', x: p.x + Math.sin(p.yaw), y: p.y + 1.1, z: p.z + Math.cos(p.yaw),
+      vx: Math.sin(p.yaw) * 27, vy: 0, vz: Math.cos(p.yaw) * 27, friendly: true, damage: tech.damage, poise: tech.poise, radius: 1.3, life: 0.75,
+    });
+  } else if (p.technique === 2) {
+    w.emit({ type: 'ripple', x: p.x, y: p.y, z: p.z });
+    for (const e of [...w.enemies]) {
+      const d = dist2(p.x, p.z, e.x, e.z);
+      if (e.state === 'dead' || d > 7.5 || Math.abs(e.y - p.y) > 4) continue;
+      w.hitEnemy(e, tech.damage, tech.poise, true);
+      const push = e.kind === 'abbot' || e.kind === 'guardian' ? 3 : 11;
+      e.vx += ((e.x - p.x) / (d || 1)) * push;
+      e.vz += ((e.z - p.z) / (d || 1)) * push;
+    }
+  } else {
+    const targets = w.enemies.filter((e) => e.state !== 'dead' && dist2(p.x, p.z, e.x, e.z) < 20 && Math.abs(e.y - p.y) < 12);
+    for (let i = 0; i < 8; i++) {
+      const e = targets[i % Math.max(1, targets.length)];
+      const a = w.rng() * 6.283;
+      const spread = 0.3 + w.rng() * 0.8;
+      const x = (e ? e.x : p.x + Math.sin(p.yaw) * 7) + Math.sin(a) * spread;
+      const z = (e ? e.z : p.z + Math.cos(p.yaw) * 7) + Math.cos(a) * spread;
+      const y = (e ? e.y : p.y) + 13 + i * 2.6;
+      w.addShot({ kind: 'sword', x, y, z, vx: 0, vy: -34, vz: 0, friendly: true, damage: tech.damage, poise: tech.poise, radius: 0.9, life: 2.5 });
+    }
+  }
+}
+
+/** Moves the body and resolves walls and ground. */
+function move(w: World, dt: number) {
+  const p = w.player;
+  const tryMove = (nx: number, nz: number) => {
+    if (w.blocked(nx, nz, p.y, 1.7)) return false;
+    if (p.y < w.terrain.height(nx, nz) + 0.4) {
+      // Too steep to walk up, though walking down is fine.
+      const [sx, sz] = w.terrain.slope(nx, nz);
+      const steep = Math.hypot(sx, sz);
+      if (steep > STEEP && (nx - p.x) * sx + (nz - p.z) * sz > 0) return false;
+    }
+    p.x = nx;
+    p.z = nz;
+    return true;
+  };
+  const dx = p.vx * dt;
+  const dz = p.vz * dt;
+  if (!tryMove(p.x + dx, p.z + dz)) {
+    if (!p.grounded && p.state === 'move') {
+      // Catch a ledge that is nearly within reach and pull up over it.
+      const speed = Math.hypot(p.vx, p.vz) || 1;
+      const ahead = w.floor(p.x + (p.vx / speed) * 0.7, p.z + (p.vz / speed) * 0.7, p.y + LEDGE);
+      const rise = ahead - p.y;
+      if (rise > 0.3 && rise < LEDGE + 0.6 && p.vy < 6) p.vy = Math.max(p.vy, Math.sqrt(2 * GRAVITY * (rise + 0.25)));
+    }
+    if (tryMove(p.x + dx, p.z)) p.vz *= 0.5;
+    else if (tryMove(p.x, p.z + dz)) p.vx *= 0.5;
+    else p.vx = p.vz = 0;
+  }
+  for (const e of w.enemies) {
+    if (e.state === 'dead' || p.state === 'dodge') continue;
+    const min = ENEMIES[e.kind].radius + PLAYER_RADIUS;
+    const d = dist2(p.x, p.z, e.x, e.z);
+    if (d < min && d > 0.01 && Math.abs(e.y - p.y) < 2) {
+      const nx = p.x + ((p.x - e.x) / d) * (min - d);
+      const nz = p.z + ((p.z - e.z) / d) * (min - d);
+      if (!w.blocked(nx, nz, p.y, 1.7)) {
+        p.x = nx;
+        p.z = nz;
+      }
+    }
+  }
+  p.y += p.vy * dt;
+  if (p.vy > 0 && w.blocked(p.x, p.z, p.y, 1.7)) {
+    p.y -= p.vy * dt;
+    p.vy = 0;
+  }
+}
+
+const canFly = (w: World) => w.player.realm >= 3 && !w.boss && !w.tribulation;
+
+export function stepPlayer(w: World, input: Input, dt: number) {
+  const p = w.player;
+  p.t += dt;
+  p.wantJump -= dt;
+  p.wantAttack -= dt;
+  p.wantDodge -= dt;
+  p.coyote -= dt;
+  p.dodgeWait -= dt;
+  p.safeTime -= dt;
+  p.guardAge += dt;
+  p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6);
+
+  const wish = Math.min(1, Math.hypot(input.mx, input.mz));
+  const wishYaw = wish > 0.05 ? Math.atan2(input.mx, input.mz) : p.yaw;
+  const free = p.state === 'move' || p.state === 'guard' || p.state === 'fly' || p.state === 'land';
+
+  if (p.state === 'fly') {
+    if (!canFly(w) || input.fly) {
+      enter(p, 'move');
+      p.jumps = 1;
+      w.emit({ type: 'fly', on: false });
+    } else {
+      stepFlight(w, input, wish, dt);
+      return;
+    }
+  }
+
+  // Starting something new, most urgent first. A dodge also cancels a cut that has landed.
+  const canCancel = p.state === 'attack' && p.done;
+  if (p.wantDodge > 0 && p.dodgeWait <= 0 && (free || canCancel || p.state === 'meditate')) {
+    p.wantDodge = 0;
+    p.yaw = wishYaw;
+    enter(p, 'dodge');
+    p.vy = Math.max(p.vy, 0);
+    w.emit({ type: 'dodge' });
+  } else if (input.fly && (free || canCancel) && canFly(w)) {
+    enter(p, 'fly');
+    p.vy = 7;
+    p.grounded = false;
+    w.emit({ type: 'fly', on: true });
+    return;
+  } else if (p.wantJump > 0 && (free || canCancel || p.state === 'meditate') && (p.coyote > 0 || (p.realm >= 1 && p.jumps < 2))) {
+    const second = p.coyote <= 0;
+    p.vy = second ? JUMP.second : p.realm >= 1 ? JUMP.leap : JUMP.mortal;
+    p.jumps = second ? 2 : 1;
+    p.wantJump = 0;
+    p.coyote = 0;
+    p.grounded = p.onWater = false;
+    if (wish > 0.05) p.yaw = wishYaw;
+    enter(p, 'move');
+    w.emit({ type: 'jump', second });
+  } else if (p.wantAttack > 0 && free) {
+    p.wantAttack = 0;
+    if (!p.grounded && p.y - w.floor(p.x, p.z, p.y) > 1.6) {
+      enter(p, 'plunge');
+      p.vy = -PLUNGE.speed;
+      w.emit({ type: 'plunge' });
+    } else startCut(w, wishYaw, 0);
+  } else if (input.technique > 0 && (free || canCancel)) {
+    if (input.technique <= p.realm) {
+      const tech = TECHNIQUES[input.technique - 1];
+      if (p.qi >= tech.cost) {
+        p.qi -= tech.cost;
+        p.technique = input.technique;
+        const target = aimTarget(w, 20, wishYaw);
+        p.yaw = target ? yawTo(p.x, p.z, target.x, target.z) : wishYaw;
+        enter(p, 'cast');
+        w.emit({ type: 'cast', technique: p.technique });
+      } else w.emit({ type: 'noQi' });
+    }
+  } else if (input.heal && free && p.herbs > 0 && p.hp < w.realm.hp && p.grounded) {
+    p.herbs--;
+    enter(p, 'heal');
+  } else if (input.interact && free && p.grounded) {
+    w.interact();
+  } else if (p.state === 'move' && input.guard && p.grounded) {
+    enter(p, 'guard');
+    p.guardAge = 0;
+    const target = aimTarget(w, 12, wishYaw);
+    if (target) p.yaw = yawTo(p.x, p.z, target.x, target.z);
+  }
+
+  let wantX = 0;
+  let wantZ = 0;
+  let grip = p.grounded ? 12 : 3.2;
+  p.sprinting = false;
+  switch (p.state) {
+    case 'move':
+    case 'land': {
+      const speed = input.sprint ? w.realm.run : w.realm.walk;
+      p.sprinting = input.sprint && wish > 0.3;
+      wantX = input.mx * speed;
+      wantZ = input.mz * speed;
+      if (wish > 0.05) p.yaw = dampAngle(p.yaw, wishYaw, p.grounded ? 14 : 6, dt);
+      if (p.state === 'land') {
+        wantX *= 0.35;
+        wantZ *= 0.35;
+        if (p.t > PLUNGE.recover) enter(p, 'move');
+      }
+      break;
+    }
+    case 'guard': {
+      wantX = input.mx * 2;
+      wantZ = input.mz * 2;
+      const target = aimTarget(w, 12, p.yaw);
+      if (target) p.yaw = dampAngle(p.yaw, yawTo(p.x, p.z, target.x, target.z), 10, dt);
+      if (!input.guard && p.t > 0.12) enter(p, 'move');
+      break;
+    }
+    case 'attack': {
+      const c = COMBO[p.combo];
+      const push = p.t < c.hit + 0.05 ? c.lunge : 0;
+      wantX = Math.sin(p.yaw) * push;
+      wantZ = Math.cos(p.yaw) * push;
+      grip = 18;
+      if (!p.done && p.t >= c.hit) {
+        p.done = true;
+        cut(w, c.range, c.arc, c.damage, c.poise, p.combo === 2);
+      }
+      if (p.done && p.wantAttack > 0 && p.t > c.time * 0.62 && p.combo < COMBO.length - 1) {
+        p.wantAttack = 0;
+        startCut(w, wish > 0.05 ? wishYaw : p.yaw, p.combo + 1);
+      } else if (p.t >= c.time) enter(p, 'move');
+      break;
+    }
+    case 'dodge': {
+      const k = 1 - p.t / DODGE.time;
+      wantX = Math.sin(p.yaw) * DODGE.speed * (0.35 + k * 0.65);
+      wantZ = Math.cos(p.yaw) * DODGE.speed * (0.35 + k * 0.65);
+      grip = 40;
+      if (p.t >= DODGE.time) {
+        enter(p, 'move');
+        p.dodgeWait = DODGE.cooldown;
+      }
+      break;
+    }
+    case 'cast': {
+      const tech = TECHNIQUES[p.technique - 1];
+      if (!p.done && p.t >= tech.at) {
+        p.done = true;
+        castTechnique(w);
+      }
+      if (p.t >= tech.time) enter(p, 'move');
+      break;
+    }
+    case 'heal':
+      wantX = input.mx * 1.5;
+      wantZ = input.mz * 1.5;
+      if (p.t >= HEAL.time) {
+        p.hp = Math.min(w.realm.hp, p.hp + w.realm.hp * HEAL.share);
+        w.emit({ type: 'heal' });
+        enter(p, 'move');
+      }
+      break;
+    case 'hurt':
+      grip = 5;
+      if (p.t > 0.32) enter(p, 'move');
+      break;
+    case 'meditate':
+      if (p.t > 0.8 && (wish > 0.3 || w.tribulation)) enter(p, 'move');
+      break;
+    case 'sink':
+      p.vx = p.vz = 0;
+      p.y -= dt * 1.6;
+      if (p.t > 0.8) {
+        p.x = w.safe.x;
+        p.y = w.safe.y;
+        p.z = w.safe.z;
+        p.vy = 0;
+        p.hp = Math.max(1, p.hp - w.realm.hp * 0.08);
+        p.safeTime = 0.8;
+        enter(p, 'move');
+      }
+      return;
+    case 'dead':
+      grip = 6;
+      break;
+  }
+
+  p.vx = damp(p.vx, wantX, grip, dt);
+  p.vz = damp(p.vz, wantZ, grip, dt);
+  if (!p.grounded && p.state !== 'plunge') p.vy = Math.max(-38, p.vy - GRAVITY * (p.vy > 0 && !input.jumpHeld ? 1.35 : 1) * dt);
+  if (p.state === 'plunge') {
+    p.vx *= 0.9;
+    p.vz *= 0.9;
+  }
+  move(w, dt);
+  settle(w, wish);
+}
+
+function startCut(w: World, yaw: number, combo: number) {
+  const p = w.player;
+  const target = aimTarget(w, 5.5, yaw);
+  p.yaw = target ? yawTo(p.x, p.z, target.x, target.z) : yaw;
+  p.combo = combo;
+  enter(p, 'attack');
+  w.emit({ type: 'swing', combo });
+}
+
+/** Ground, water and steep slopes. */
+function settle(w: World, wish: number) {
+  const p = w.player;
+  const falling = p.vy;
+  let ground = w.floor(p.x, p.z, p.y);
+  const overWater = ground < WATER - 0.7;
+  p.onWater = false;
+  if (overWater && p.y <= WATER + 0.05 && p.vy <= 0) {
+    const busy = p.state === 'attack' || p.state === 'dodge' || p.state === 'cast' || p.state === 'land';
+    if (busy || wish > 0.3 || !p.grounded) p.float = FLOAT;
+    else p.float -= TICK;
+    if (p.realm >= 2 && p.float > 0 && p.state !== 'dead') {
+      ground = WATER;
+      p.onWater = true;
+      if (Math.floor(w.time * 7) !== Math.floor((w.time - TICK) * 7)) w.emit({ type: 'splash', x: p.x, z: p.z });
+    } else if (p.state !== 'dead') {
+      enter(p, 'sink');
+      p.grounded = false;
+      w.emit({ type: 'sink' });
+      return;
+    }
+  }
+  const snap = p.grounded && p.vy <= 0 ? 0.45 : 0.02;
+  if (p.vy <= 0 && p.y <= ground + snap) {
+    const [sx, sz] = w.terrain.slope(p.x, p.z);
+    const steep = Math.hypot(sx, sz);
+    const onTerrain = Math.abs(ground - w.terrain.height(p.x, p.z)) < 0.05 && !p.onWater;
+    p.y = ground;
+    if (onTerrain && steep > STEEP * 1.15) {
+      p.vx -= (sx / steep) * 26 * TICK;
+      p.vz -= (sz / steep) * 26 * TICK;
+    } else {
+      p.coyote = JUMP.coyote;
+      p.jumps = 0;
+      if (onTerrain && ground > 0.5 && steep < 0.7) w.safe = { x: p.x, y: p.y, z: p.z };
+    }
+    if (!p.grounded && falling < -6) w.emit({ type: 'land', speed: -falling });
+    p.grounded = true;
+    p.vy = 0;
+    if (p.state === 'plunge') {
+      enter(p, 'land');
+      w.emit({ type: 'strike', strike: { id: 0, shape: 'circle', x: p.x, y: p.y, z: p.z, yaw: 0, size: PLUNGE.radius, spread: 0, t: 0, warn: 0, damage: 0, heavy: true, owner: -1, kind: 'blade' } });
+      cut(w, PLUNGE.radius, 7, PLUNGE.damage, PLUNGE.poise, true);
+    }
+  } else {
+    if (p.grounded && p.vy <= 0) p.vy = 0;
+    p.grounded = false;
+  }
+}
+
+function stepFlight(w: World, input: Input, wish: number, dt: number) {
+  const p = w.player;
+  if (p.wantAttack > 0) {
+    p.wantAttack = 0;
+    enter(p, 'plunge');
+    p.vy = -PLUNGE.speed;
+    p.jumps = 2;
+    w.emit({ type: 'fly', on: false });
+    w.emit({ type: 'plunge' });
+    return;
+  }
+  const speed = (input.sprint ? FLIGHT.fast : FLIGHT.cruise) * wish;
+  // Pushing forward follows the camera up and down.
+  const ahead = wish > 0.05 ? (input.mx * Math.sin(input.yaw) + input.mz * Math.cos(input.yaw)) / wish : 0;
+  const climb = Math.sin(input.pitch) * ahead * speed + (input.jumpHeld ? 11 : 0) - (input.guard ? 13 : 0);
+  p.sprinting = input.sprint;
+  p.vx = damp(p.vx, input.mx * speed, 2.6, dt);
+  p.vz = damp(p.vz, input.mz * speed, 2.6, dt);
+  p.vy = damp(p.vy, climb, 4, dt);
+  if (wish > 0.05) p.yaw = dampAngle(p.yaw, Math.atan2(input.mx, input.mz), 5, dt);
+  move(w, dt);
+  p.x = clamp(p.x, -262, 262);
+  p.z = clamp(p.z, -262, 236);
+  p.y = Math.min(p.y, 175);
+  const ground = Math.max(WATER, w.floor(p.x, p.z, p.y));
+  if (p.y < ground + 0.35) {
+    p.y = ground + 0.35;
+    p.vy = Math.max(0, p.vy);
+    // Sinking onto dry land steps off the sword.
+    if (input.guard && ground > WATER) {
+      enter(p, 'move');
+      w.emit({ type: 'fly', on: false });
+    }
+  }
+}

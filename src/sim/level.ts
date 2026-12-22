@@ -1,0 +1,194 @@
+import { dist2, makeRng } from './math';
+
+/** Everything placed by hand, in metres. North is -z. */
+
+export const VILLAGE = { x: 0, z: 165 };
+export const LAKE = { x: 122, z: 38, r: 82 };
+export const ISLAND = { x: 128, z: 30, r: 15 };
+export const PEAK = { x: 28, z: -150, r: 31, top: 118 };
+export const SPAWN = { x: 0, z: 192, yaw: Math.PI };
+
+export type Path = [number, number][];
+export const PATHS: Path[] = [
+  [[0, 198], [0, 165], [-14, 128], [-44, 104], [-66, 76], [-88, 52]],
+  [[-88, 52], [-104, 20], [-98, -14], [-96, -28]],
+  [[-14, 128], [22, 104], [44, 78]],
+];
+
+export interface Mesa {
+  x: number;
+  z: number;
+  r: number;
+  top: number;
+  /** Set for floating rocks. */
+  bottom?: number;
+}
+
+/** The Stairs: every step is above a mortal's jump and within a double leap. */
+export const STAIRS: Mesa[] = [
+  { x: -98, z: -40, r: 9, top: 15.5 },
+  { x: -112, z: -58, r: 8, top: 20.5 },
+  { x: -100, z: -77, r: 9, top: 25.5 },
+  { x: -80, z: -72, r: 8, top: 30.5 },
+  { x: -63, z: -85, r: 11, top: 35.5 },
+  { x: -78, z: -104, r: 8, top: 40.5 },
+  { x: -61, z: -120, r: 9, top: 45.5 },
+  { x: -38, z: -112, r: 15, top: 50.5 },
+];
+
+const FLOATING: Mesa[] = [
+  { x: 78, z: -34, r: 7, top: 42, bottom: 34 },
+  { x: 62, z: -72, r: 6, top: 62, bottom: 54 },
+  { x: 84, z: -104, r: 7, top: 82, bottom: 73 },
+  { x: 70, z: -140, r: 6, top: 104, bottom: 96 },
+  { x: -4, z: -96, r: 6, top: 90, bottom: 82 },
+];
+
+export interface Shrine {
+  id: number;
+  name: string;
+  x: number;
+  z: number;
+  /** Ground level, used when the shrine is on the terrain. */
+  level: number;
+  /** Set when the shrine is on a mesa. */
+  top?: number;
+}
+
+export const SHRINES: Shrine[] = [
+  { id: 0, name: 'Bamboo Shrine', x: -88, z: 48, level: 9 },
+  { id: 1, name: 'Cliff Shrine', x: -38, z: -114, level: 50.5, top: 50.5 },
+  { id: 2, name: 'Island Shrine', x: ISLAND.x, z: ISLAND.z, level: 2.2 },
+];
+
+export interface Building {
+  x: number;
+  z: number;
+  yaw: number;
+  w: number;
+  d: number;
+  base: number;
+  eave: number;
+  ridge: number;
+  kind: 'house' | 'inn' | 'hall';
+}
+
+const house = (x: number, z: number, yaw: number, w = 9, d = 7, kind: Building['kind'] = 'house'): Building => ({
+  x, z, yaw, w, d, base: 4, eave: kind === 'inn' ? 6.4 : 3.4, ridge: kind === 'inn' ? 9.4 : 5.8, kind,
+});
+
+export const BUILDINGS: Building[] = [
+  house(-15, 180, 0.12),
+  house(-27, 170, 1.4),
+  house(-17, 156, -0.1, 11, 8),
+  house(-29, 150, 0.5, 8, 6.5),
+  house(16, 182, -0.15, 10, 7),
+  house(20, 166, 1.62, 14, 10, 'inn'),
+  house(33, 178, 0.3, 8, 7),
+  house(14, 149, 0.2, 9, 7),
+  house(28, 149, -0.35, 8, 6.5),
+];
+
+function scatterPinnacles(): Mesa[] {
+  const rng = makeRng(77);
+  const out: Mesa[] = [];
+  const near = (x: number, z: number, r: number) =>
+    [...STAIRS, ...FLOATING, PEAK, ...out].some((m) => dist2(x, z, m.x, m.z) < r + m.r + 7) ||
+    PATHS.some((p) => p.some(([px, pz]) => dist2(x, z, px, pz) < r + 20)) ||
+    SHRINES.some((s) => dist2(x, z, s.x, s.z) < r + 30) ||
+    dist2(x, z, VILLAGE.x, VILLAGE.z) < 85 ||
+    dist2(x, z, LAKE.x, LAKE.z) < LAKE.r - 22;
+  for (let tries = 0; tries < 900 && out.length < 34; tries++) {
+    const r = 5 + rng() * 9;
+    const x = (rng() - 0.5) * 420;
+    const z = -205 + rng() * 330;
+    if (near(x, z, r)) continue;
+    const north = (125 - z) / 330;
+    out.push({ x, z, r, top: 20 + north * 46 + rng() * 26 });
+  }
+  return out;
+}
+
+export const PINNACLES = scatterPinnacles();
+export const MESAS: Mesa[] = [...STAIRS, ...FLOATING, PEAK, ...PINNACLES];
+
+export type EnemyKind = 'bandit' | 'archer' | 'wolf' | 'guardian' | 'wraith' | 'shade' | 'abbot';
+
+export interface Spawn {
+  kind: EnemyKind;
+  x: number;
+  z: number;
+}
+
+const camp = (x: number, z: number, ...members: [EnemyKind, number, number][]): Spawn[] =>
+  members.map(([kind, dx, dz]) => ({ kind, x: x + dx, z: z + dz }));
+
+export const SPAWNS: Spawn[] = [
+  ...camp(-20, 118, ['bandit', 0, 0]),
+  ...camp(-50, 98, ['bandit', -2, 2], ['bandit', 3, -3]),
+  ...camp(-34, 72, ['wolf', 0, 0], ['wolf', 4, 2], ['wolf', -3, 4]),
+  ...camp(-74, 82, ['bandit', 0, 0], ['archer', -9, -3]),
+  ...camp(-118, 66, ['bandit', 0, 0], ['bandit', 4, 3], ['archer', -4, 6]),
+  ...camp(-60, 40, ['wolf', 0, 0], ['wolf', 3, -4]),
+  ...camp(-120, 24, ['bandit', 0, 0], ['archer', -5, -4]),
+  ...camp(24, 100, ['wolf', 0, 0], ['wolf', 3, 3]),
+  ...camp(-90, 4, ['guardian', 0, 0]),
+  ...camp(-112, -10, ['archer', 0, 0], ['bandit', 5, 2]),
+  ...camp(-112, -58, ['archer', 0, -2]),
+  ...camp(-100, -77, ['bandit', 0, 0], ['bandit', 3, 3]),
+  ...camp(-63, -85, ['guardian', 0, 0]),
+  ...camp(-61, -120, ['archer', -2, 0], ['bandit', 2, 2]),
+  ...camp(74, 62, ['wraith', 0, 0], ['wraith', 6, -7]),
+  ...camp(112, 8, ['wraith', 0, 0], ['wraith', 8, -6]),
+  ...camp(146, 58, ['wraith', 0, 0], ['wraith', -8, 5]),
+  ...camp(20, 60, ['guardian', 0, 0], ['bandit', 6, 4]),
+];
+
+export interface Pickup {
+  id: number;
+  x: number;
+  z: number;
+  /** Given when it stands on something other than the terrain. */
+  y?: number;
+}
+
+const roof = (i: number): Omit<Pickup, 'id'> => ({ x: BUILDINGS[i].x, z: BUILDINGS[i].z, y: BUILDINGS[i].base + BUILDINGS[i].ridge });
+const onMesa = (m: Mesa): Omit<Pickup, 'id'> => ({ x: m.x, z: m.z, y: m.top });
+
+/** Spirit lotuses give a lot of essence, once each. */
+export const LOTUSES: Pickup[] = [
+  { x: -122, z: 78 },
+  { x: -46, z: 58 },
+  { x: -70, z: 18 },
+  roof(5),
+  roof(2),
+  onMesa(STAIRS[1]),
+  onMesa(STAIRS[5]),
+  { x: 64, z: 92 },
+  { x: ISLAND.x + 9, z: ISLAND.z - 5 },
+  onMesa(FLOATING[0]),
+  onMesa(FLOATING[1]),
+  onMesa(FLOATING[2]),
+  onMesa(FLOATING[3]),
+  onMesa(FLOATING[4]),
+].map((p, id) => ({ id, ...p }));
+
+/** Herbs are kept for healing and grow back after a rest. */
+export const HERBS: Pickup[] = ([
+  [-8, 140], [-30, 114], [-56, 88], [-78, 66], [-100, 58], [-92, 34], [-108, 12], [-94, -8], [-84, -22],
+  [12, 116], [32, 92], [40, 70], [-24, 88], [-52, 28], [118, 24], [136, 38], [6, 72],
+] as [number, number][]).map(([x, z], id) => ({ id, x, z }));
+
+export interface Npc {
+  id: 'elder' | 'ferryman' | 'healer';
+  name: string;
+  x: number;
+  z: number;
+  yaw: number;
+}
+
+export const NPCS: Npc[] = [
+  { id: 'elder', name: 'Elder Wen', x: 3.5, z: 172, yaw: 0.2 },
+  { id: 'ferryman', name: 'Old Bao, ferryman', x: -5, z: 197, yaw: 1.2 },
+  { id: 'healer', name: 'Sister Lan, healer', x: -9, z: 163, yaw: 1.3 },
+];

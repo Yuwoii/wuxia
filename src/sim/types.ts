@@ -1,0 +1,158 @@
+import type { EnemyKind } from './level';
+import type { Attack, StrikeShape } from './tuning';
+
+export interface Input {
+  /** Wanted direction on the ground in world space, length 0..1. */
+  mx: number;
+  mz: number;
+  /** Where the camera looks. Flight follows it. */
+  yaw: number;
+  pitch: number;
+  sprint: boolean;
+  guard: boolean;
+  /** Rise while flying. */
+  jumpHeld: boolean;
+  /** The rest are true only on the tick when pressed. */
+  jump: boolean;
+  attack: boolean;
+  dodge: boolean;
+  heal: boolean;
+  interact: boolean;
+  fly: boolean;
+  /** 0 for none, else the technique number. */
+  technique: number;
+}
+
+export const idleInput = (): Input => ({
+  mx: 0, mz: 0, yaw: 0, pitch: 0, sprint: false, guard: false, jumpHeld: false,
+  jump: false, attack: false, dodge: false, heal: false, interact: false, fly: false, technique: 0,
+});
+
+export type PlayerState =
+  | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'meditate' | 'sink' | 'dead';
+
+export interface Player {
+  x: number; y: number; z: number;
+  vx: number; vy: number; vz: number;
+  yaw: number;
+  grounded: boolean;
+  onWater: boolean;
+  state: PlayerState;
+  /** Seconds in the current state. */
+  t: number;
+  hp: number;
+  qi: number;
+  realm: number;
+  essence: number;
+  herbs: number;
+  combo: number;
+  technique: number;
+  jumps: number;
+  /** Seconds since the guard went up. */
+  guardAge: number;
+  sprinting: boolean;
+  /** Seconds left in which an early press still counts. */
+  wantJump: number;
+  wantAttack: number;
+  wantDodge: number;
+  coyote: number;
+  /** Seconds left before still water stops holding the player up. */
+  float: number;
+  dodgeWait: number;
+  /** Seconds left in which nothing can hurt. */
+  safeTime: number;
+  /** The current cut or technique has already taken effect. */
+  done: boolean;
+}
+
+export type EnemyState = 'idle' | 'chase' | 'windup' | 'recover' | 'stagger' | 'dead';
+
+export interface Enemy {
+  id: number;
+  kind: EnemyKind;
+  /** Later regions have tougher enemies. */
+  tier: number;
+  maxHp: number;
+  x: number; y: number; z: number;
+  vx: number; vy: number; vz: number;
+  yaw: number;
+  homeX: number; homeY: number; homeZ: number;
+  state: EnemyState;
+  t: number;
+  hp: number;
+  poise: number;
+  attack: Attack | null;
+  /** How long the current windup takes. */
+  windup: number;
+  rest: number;
+  strafe: number;
+  alert: boolean;
+  /** Seconds of forward dash left. */
+  dash: number;
+}
+
+/** A coming hit, drawn on the ground until it lands. */
+export interface Strike {
+  id: number;
+  shape: StrikeShape;
+  x: number; y: number; z: number;
+  yaw: number;
+  size: number;
+  spread: number;
+  t: number;
+  warn: number;
+  damage: number;
+  heavy: boolean;
+  owner: number;
+  kind: 'blade' | 'lightning' | 'brush';
+}
+
+export interface Shot {
+  id: number;
+  kind: 'arrow' | 'orb' | 'crescent' | 'sword';
+  x: number; y: number; z: number;
+  vx: number; vy: number; vz: number;
+  friendly: boolean;
+  damage: number;
+  poise: number;
+  radius: number;
+  life: number;
+  hit: number[];
+}
+
+export type GameEvent =
+  | { type: 'swing'; combo: number }
+  | { type: 'hit'; x: number; y: number; z: number; damage: number; heavy: boolean; enemy: number; killed: boolean }
+  | { type: 'hurt'; damage: number }
+  | { type: 'block' } | { type: 'deflect'; x: number; y: number; z: number }
+  | { type: 'jump'; second: boolean } | { type: 'land'; speed: number } | { type: 'plunge' }
+  | { type: 'dodge' } | { type: 'splash'; x: number; z: number } | { type: 'sink' }
+  | { type: 'cast'; technique: number } | { type: 'ripple'; x: number; y: number; z: number }
+  | { type: 'heal' } | { type: 'noQi' }
+  | { type: 'herb'; id: number } | { type: 'lotus'; id: number }
+  | { type: 'essence'; amount: number } | { type: 'full' }
+  | { type: 'windup'; enemy: number; name: string }
+  | { type: 'strike'; strike: Strike }
+  | { type: 'shoot'; kind: Shot['kind'] }
+  | { type: 'alert'; enemy: number }
+  | { type: 'stagger'; enemy: number }
+  | { type: 'rest'; shrine: number }
+  | { type: 'tribulation' } | { type: 'tribulationFailed' }
+  | { type: 'breakthrough'; realm: number }
+  | { type: 'fly'; on: boolean }
+  | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
+  | { type: 'talk'; name: string; lines: string[] }
+  | { type: 'notice'; text: string }
+  | { type: 'died' } | { type: 'respawn' };
+
+export interface Save {
+  version: 1;
+  realm: number;
+  essence: number;
+  herbs: number;
+  shrine: number;
+  lotuses: number[];
+  bossDown: boolean;
+  met: boolean;
+  time: number;
+}

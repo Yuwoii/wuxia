@@ -1,0 +1,493 @@
+import { clamp, dist2, makeRng, type Rng } from './math';
+import { HERBS, LOTUSES, NPCS, PEAK, SHRINES, SPAWN, SPAWNS, type EnemyKind, type Npc } from './level';
+import { SOLIDS, Terrain } from './terrain';
+import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ENEMIES, ESSENCE, REALMS, TICK, TIER, TRIBULATION } from './tuning';
+import type { Enemy, GameEvent, Input, Player, Save, Shot, Strike } from './types';
+import { bufferInput, damagePlayer, stepPlayer } from './player';
+import { stepEnemy } from './enemies';
+import { talk } from './story';
+
+export const WATER = 0;
+const WAKE_DISTANCE = 85;
+
+export interface Tribulation {
+  t: number;
+  dur: number;
+  next: number;
+  shrine: number;
+  count: number;
+}
+
+export interface Boss {
+  enemy: Enemy;
+  phase: number;
+  /** Radius of the arena that is still painted. */
+  floor: number;
+}
+
+let sharedTerrain: Terrain | undefined;
+
+export class World {
+  readonly terrain = (sharedTerrain ??= new Terrain());
+  readonly rng: Rng;
+  readonly player: Player;
+  enemies: Enemy[] = [];
+  strikes: Strike[] = [];
+  shots: Shot[] = [];
+  events: GameEvent[] = [];
+  tribulation: Tribulation | null = null;
+  boss: Boss | null = null;
+  bossDown = false;
+  met = false;
+  /** The last shrine rested at, or -1 for the village. */
+  shrine = -1;
+  time = 0;
+  /** Seconds the whole world holds still after a solid hit. */
+  freeze = 0;
+  readonly takenLotuses = new Set<number>();
+  readonly takenHerbs = new Set<number>();
+  /** Last dry footing, for climbing out of water. */
+  safe = { x: SPAWN.x, y: 0, z: SPAWN.z };
+  private nextId = 1;
+
+  constructor(seed = 1, save?: Save) {
+    this.rng = makeRng(seed);
+    this.player = {
+      x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: SPAWN.yaw, grounded: true, onWater: false, state: 'move', t: 0,
+      hp: 0, qi: 0, realm: 0, essence: 0, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
+      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, safeTime: 0, done: false,
+    };
+    if (save) {
+      this.player.realm = clamp(save.realm, 0, REALMS.length - 1);
+      this.player.essence = save.essence;
+      this.player.herbs = save.herbs;
+      this.shrine = save.shrine;
+      this.bossDown = save.bossDown;
+      this.met = save.met;
+      this.time = save.time;
+      for (const id of save.lotuses) this.takenLotuses.add(id);
+    }
+    this.placeAtShrine();
+  }
+
+  get realm() {
+    return REALMS[this.player.realm];
+  }
+
+  get inCombat() {
+    return !!this.tribulation || !!this.boss || this.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, this.player.x, this.player.z) < 22);
+  }
+
+  id() {
+    return this.nextId++;
+  }
+
+  emit(e: GameEvent) {
+    this.events.push(e);
+  }
+
+  toSave(): Save {
+    const p = this.player;
+    return {
+      version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
+      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time,
+    };
+  }
+
+  /** Highest surface that something at height y stands on or falls to. */
+  floor(x: number, z: number, y: number) {
+    let best = this.terrain.height(x, z);
+    for (const s of SOLIDS) {
+      if (Math.abs(x - s.x) > s.reach || Math.abs(z - s.z) > s.reach) continue;
+      const top = s.topAt(x, z);
+      if (top !== undefined && top > best && top <= y + 0.6) best = top;
+    }
+    return best;
+  }
+
+  /** True when a body of the given height at y would be inside something. */
+  blocked(x: number, z: number, y: number, height: number) {
+    if (this.terrain.height(x, z) > y + 1.2) return true;
+    for (const s of SOLIDS) {
+      if (Math.abs(x - s.x) > s.reach || Math.abs(z - s.z) > s.reach) continue;
+      const top = s.topAt(x, z);
+      if (top !== undefined && top > y + 0.6 && s.bottom < y + height) return true;
+    }
+    return false;
+  }
+
+  spawn(kind: EnemyKind, x: number, z: number, y = 200): Enemy {
+    const ground = kind === 'wraith' ? Math.max(WATER, this.floor(x, z, y)) : this.floor(x, z, y);
+    const tier = kind === 'abbot' || kind === 'shade' ? 0 : x > 60 && z < 80 ? 2 : z < -5 ? 1 : 0;
+    const maxHp = Math.round(ENEMIES[kind].hp * (1 + tier * TIER.hp));
+    const e: Enemy = {
+      id: this.id(), kind, tier, maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
+      state: 'idle', t: 0, hp: maxHp, poise: 0, attack: null, windup: 0, rest: 1, strafe: this.rng() < 0.5 ? 1 : -1, alert: false, dash: 0,
+    };
+    this.enemies.push(e);
+    return e;
+  }
+
+  addStrike(s: Omit<Strike, 'id' | 't'>) {
+    const strike: Strike = { ...s, id: this.id(), t: 0 };
+    this.strikes.push(strike);
+    return strike;
+  }
+
+  addShot(s: Omit<Shot, 'id' | 'hit'>) {
+    this.shots.push({ ...s, id: this.id(), hit: [] });
+    this.emit({ type: 'shoot', kind: s.kind });
+  }
+
+  /** Puts the player at the last shrine and brings back enemies and herbs. */
+  placeAtShrine() {
+    const p = this.player;
+    const s = SHRINES[this.shrine];
+    p.x = s ? s.x : SPAWN.x;
+    p.z = s ? s.z + 4 : SPAWN.z;
+    p.y = this.floor(p.x, p.z, s?.top !== undefined ? s.top + 1 : 50);
+    p.vx = p.vy = p.vz = 0;
+    p.state = 'move';
+    p.t = 0;
+    p.grounded = true;
+    p.safeTime = 1;
+    this.safe = { x: p.x, y: p.y, z: p.z };
+    this.tribulation = null;
+    this.boss = null;
+    this.refresh();
+  }
+
+  refresh() {
+    const p = this.player;
+    p.hp = this.realm.hp;
+    p.qi = this.realm.qi;
+    this.takenHerbs.clear();
+    this.enemies = [];
+    this.strikes = [];
+    this.shots = [];
+    for (const s of SPAWNS) this.spawn(s.kind, s.x, s.z);
+  }
+
+  gainEssence(amount: number) {
+    const p = this.player;
+    const need = this.realm.need;
+    if (amount <= 0 || !Number.isFinite(need) || p.essence >= need) return;
+    p.essence = Math.min(need, p.essence + amount);
+    this.emit({ type: 'essence', amount });
+    if (p.essence >= need) this.emit({ type: 'full' });
+  }
+
+  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean) {
+    if (e.state === 'dead') return;
+    const def = ENEMIES[e.kind];
+    const dealt = Math.round(damage * this.realm.power * (e.state === 'stagger' ? 1.35 : 1) * (0.92 + this.rng() * 0.16));
+    e.hp -= dealt;
+    e.alert = true;
+    e.poise += poise;
+    const killed = e.hp <= 0;
+    this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, heavy, enemy: e.id, killed });
+    this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
+    if (killed) {
+      e.state = 'dead';
+      e.t = 0;
+      e.attack = null;
+      this.dropStrikes(e.id);
+      this.gainEssence(def.essence);
+      if (e === this.boss?.enemy) this.winBoss();
+    } else if (e.poise >= def.poise) {
+      this.stagger(e);
+    }
+  }
+
+  stagger(e: Enemy) {
+    e.state = 'stagger';
+    e.t = 0;
+    e.poise = 0;
+    e.attack = null;
+    e.dash = 0;
+    this.dropStrikes(e.id);
+    this.emit({ type: 'stagger', enemy: e.id });
+  }
+
+  dropStrikes(owner: number) {
+    this.strikes = this.strikes.filter((s) => s.owner !== owner);
+  }
+
+  /** Called by the player when interacting. Returns what the button would do. */
+  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | null {
+    const p = this.player;
+    for (const s of SHRINES) {
+      if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
+    }
+    for (const npc of NPCS) if (dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
+    return null;
+  }
+
+  /** The shrine where this realm ends, or -1 in the last realm. */
+  get goalShrine() {
+    return this.player.realm < SHRINES.length ? this.player.realm : -1;
+  }
+
+  get canBreakThrough() {
+    return this.player.essence >= this.realm.need;
+  }
+
+  interact() {
+    const near = this.nearby();
+    if (!near || this.tribulation) return;
+    if (near.kind === 'npc') {
+      talk(this, near.npc);
+      return;
+    }
+    if (this.inCombat) {
+      this.emit({ type: 'notice', text: 'You cannot settle your mind while enemies are near.' });
+      return;
+    }
+    const p = this.player;
+    this.shrine = near.id;
+    p.state = 'meditate';
+    p.t = 0;
+    p.vx = p.vz = 0;
+    this.refresh();
+    this.emit({ type: 'rest', shrine: near.id });
+    if (this.canBreakThrough && near.id === this.goalShrine) {
+      const dur = TRIBULATION.seconds[p.realm];
+      this.tribulation = { t: 0, dur, next: 2.2, shrine: near.id, count: 0 };
+      this.emit({ type: 'tribulation' });
+    } else if (this.canBreakThrough && this.goalShrine >= 0) {
+      this.emit({ type: 'notice', text: `Your essence is full. Break through at the ${SHRINES[this.goalShrine].name}.` });
+    }
+  }
+
+  step(input: Input) {
+    this.events = [];
+    bufferInput(this.player, input);
+    if (this.freeze > 0) {
+      this.freeze -= TICK;
+      return;
+    }
+    this.time += TICK;
+    stepPlayer(this, input, TICK);
+    for (const e of this.enemies) {
+      if (e.state === 'dead') {
+        e.t += TICK;
+        continue;
+      }
+      if (this.tribulation) continue;
+      if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, TICK);
+    }
+    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5);
+    this.stepStrikes();
+    this.stepShots();
+    if (this.tribulation) this.stepTribulation(this.tribulation);
+    this.stepBoss();
+    this.pickUp();
+    if (this.player.state === 'dead' && this.player.t > 2.6) this.respawn();
+  }
+
+  private respawn() {
+    const p = this.player;
+    if (Number.isFinite(this.realm.need) && p.essence < this.realm.need) p.essence = Math.floor(p.essence * (1 - DEATH_ESSENCE_LOSS));
+    this.placeAtShrine();
+    this.emit({ type: 'respawn' });
+  }
+
+  private strikeCovers(s: Strike, x: number, y: number, z: number, pad: number) {
+    if (y > s.y + 2.4 || y < s.y - 3) return false;
+    const dx = x - s.x;
+    const dz = z - s.z;
+    const d = Math.hypot(dx, dz);
+    if (s.shape === 'circle') return d < s.size + pad;
+    const forward = dx * Math.sin(s.yaw) + dz * Math.cos(s.yaw);
+    const side = dx * Math.cos(s.yaw) - dz * Math.sin(s.yaw);
+    if (s.shape === 'line') return forward > -pad && forward < s.size + pad && Math.abs(side) < s.spread / 2 + pad;
+    return d < s.size + pad && (d < 0.8 || Math.abs(Math.atan2(side, forward)) < s.spread / 2 + 0.1);
+  }
+
+  /** Is this spot about to be hit? Bots use it, and so does the danger vignette. */
+  threat(x: number, y: number, z: number, within: number) {
+    let soonest: Strike | null = null;
+    for (const s of this.strikes) {
+      const left = s.warn - s.t;
+      if (left < within && this.strikeCovers(s, x, y, z, 0.5) && (!soonest || left < soonest.warn - soonest.t)) soonest = s;
+    }
+    return soonest;
+  }
+
+  private stepStrikes() {
+    const p = this.player;
+    const landed: Strike[] = [];
+    for (const s of this.strikes) {
+      s.t += TICK;
+      if (s.t >= s.warn) landed.push(s);
+    }
+    if (!landed.length) return;
+    this.strikes = this.strikes.filter((s) => s.t < s.warn);
+    for (const s of landed) {
+      this.emit({ type: 'strike', strike: s });
+      if (this.strikeCovers(s, p.x, p.y, p.z, 0.35)) damagePlayer(this, s.damage, s.x, s.z, s.heavy, this.enemies.find((e) => e.id === s.owner), s.kind === 'lightning');
+    }
+  }
+
+  private stepShots() {
+    const p = this.player;
+    for (const s of this.shots) {
+      s.life -= TICK;
+      s.x += s.vx * TICK;
+      s.y += s.vy * TICK;
+      s.z += s.vz * TICK;
+      if (s.friendly) {
+        for (const e of this.enemies) {
+          if (e.state === 'dead' || s.hit.includes(e.id)) continue;
+          const def = ENEMIES[e.kind];
+          if (dist2(e.x, e.z, s.x, s.z) < s.radius + def.radius && s.y > e.y - 0.8 && s.y < e.y + def.height + 0.8) {
+            s.hit.push(e.id);
+            this.hitEnemy(e, s.damage, s.poise, false);
+            if (s.kind === 'arrow') s.life = 0;
+          }
+        }
+      } else if (p.state !== 'dead' && dist2(p.x, p.z, s.x, s.z) < s.radius + 0.4 && s.y > p.y - 0.2 && s.y < p.y + 2) {
+        const result = damagePlayer(this, s.damage, s.x - s.vx, s.z - s.vz, false);
+        if (result === 'deflected') {
+          s.friendly = true;
+          s.vx *= -1.3;
+          s.vy = 0;
+          s.vz *= -1.3;
+          s.damage *= 1.4;
+          s.life = 2;
+        } else if (result !== 'missed') s.life = 0;
+      }
+      if (s.life > 0 && s.kind !== 'sword' && this.floor(s.x, s.z, s.y + 30) > s.y + 0.1 && this.blocked(s.x, s.z, s.y - 0.4, 0.2)) s.life = 0;
+      if (s.kind === 'sword' && s.y < this.floor(s.x, s.z, s.y + 1)) s.life = 0;
+    }
+    this.shots = this.shots.filter((s) => s.life > 0);
+  }
+
+  private stepTribulation(tr: Tribulation) {
+    const p = this.player;
+    if (p.state === 'dead') {
+      this.tribulation = null;
+      this.strikes = [];
+      this.emit({ type: 'tribulationFailed' });
+      return;
+    }
+    tr.t += TICK;
+    const s = SHRINES[tr.shrine];
+    // The storm keeps you near the shrine.
+    const radius = Math.min(TRIBULATION.radius, s.top !== undefined ? 13.5 : 15);
+    const d = dist2(p.x, p.z, s.x, s.z);
+    if (d > radius) {
+      p.x = s.x + ((p.x - s.x) / d) * radius;
+      p.z = s.z + ((p.z - s.z) / d) * radius;
+    }
+    if (tr.t >= tr.next && tr.t < tr.dur - TRIBULATION.warn) {
+      const [slow, fast] = TRIBULATION.gap[p.realm];
+      tr.next = tr.t + slow + (fast - slow) * (tr.t / tr.dur);
+      tr.count++;
+      const bolt = (x: number, z: number, warn = TRIBULATION.warn, r = TRIBULATION.strikeRadius) => {
+        if (dist2(x, z, s.x, s.z) > radius + 3) return;
+        this.addStrike({
+          shape: 'circle', x, y: this.floor(x, z, p.y + 3), z, yaw: 0, size: r, spread: 0, warn,
+          damage: Math.round(this.realm.hp * TRIBULATION.damageShare), heavy: false, owner: 0, kind: 'lightning',
+        });
+      };
+      // Every strike is aimed at where the player is or will be. Later realms add shapes to read.
+      const lead = this.rng() < 0.5 ? 0.6 : 0;
+      bolt(p.x + p.vx * lead, p.z + p.vz * lead);
+      if (tr.count % 4 === 0) {
+        const n = 5 + p.realm;
+        const turn = this.rng() * 6;
+        for (let i = 0; i < n; i++) bolt(p.x + Math.sin(turn + (i / n) * 6.283) * 6, p.z + Math.cos(turn + (i / n) * 6.283) * 6, 1.25, 2.1);
+      }
+      if (p.realm >= 1 && tr.count % 5 === 0) {
+        const a = this.rng() * 6.283;
+        for (let i = -4; i <= 4; i++) bolt(s.x + Math.sin(a) * i * 3.6, s.z + Math.cos(a) * i * 3.6, 1.1 + (i + 4) * 0.07, 2);
+      }
+    }
+    if (tr.t >= tr.dur) {
+      this.tribulation = null;
+      this.strikes = [];
+      p.realm++;
+      p.essence = 0;
+      p.hp = this.realm.hp;
+      p.qi = this.realm.qi;
+      this.emit({ type: 'breakthrough', realm: p.realm });
+    }
+  }
+
+  private stepBoss() {
+    const p = this.player;
+    if (!this.boss) {
+      const here = dist2(p.x, p.z, PEAK.x, PEAK.z) < PEAK.r - 4 && Math.abs(p.y - PEAK.top) < 6;
+      if (here && !this.bossDown && p.state !== 'dead') {
+        const enemy = this.spawn('abbot', PEAK.x, PEAK.z - 8, PEAK.top + 2);
+        enemy.alert = true;
+        enemy.rest = 2.4;
+        enemy.yaw = 0;
+        this.boss = { enemy, phase: 0, floor: PEAK.r };
+        this.emit({ type: 'bossStart' });
+      }
+      return;
+    }
+    const b = this.boss;
+    const share = b.enemy.hp / b.enemy.maxHp;
+    if (b.phase < BOSS_PHASES.length && share < BOSS_PHASES[b.phase]) {
+      b.phase++;
+      this.dropStrikes(b.enemy.id);
+      this.stagger(b.enemy);
+      this.emit({ type: 'bossPhase', phase: b.phase });
+      if (b.phase === 1) {
+        this.spawn('shade', PEAK.x - 9, PEAK.z, PEAK.top + 2).alert = true;
+        this.spawn('shade', PEAK.x + 9, PEAK.z, PEAK.top + 2).alert = true;
+      }
+    }
+    const target = b.phase === 2 ? 19 : PEAK.r;
+    if (b.floor > target) b.floor = Math.max(target, b.floor - TICK * 1.6);
+    const d = dist2(p.x, p.z, PEAK.x, PEAK.z);
+    if (p.state !== 'dead') {
+      if (d > PEAK.r - 1) {
+        p.x = PEAK.x + ((p.x - PEAK.x) / d) * (PEAK.r - 1);
+        p.z = PEAK.z + ((p.z - PEAK.z) / d) * (PEAK.r - 1);
+      }
+      if (d > b.floor) {
+        // Standing where the painting is gone rubs you out too.
+        p.hp -= 14 * TICK;
+        if (p.hp <= 0) damagePlayer(this, 1, p.x, p.z, true);
+      }
+    }
+  }
+
+  private winBoss() {
+    for (const e of this.enemies) {
+      if (e.kind === 'shade' && e.state !== 'dead') {
+        e.state = 'dead';
+        e.t = 0;
+      }
+    }
+    this.strikes = [];
+    this.boss = null;
+    this.bossDown = true;
+    this.freeze = 0.35;
+    this.emit({ type: 'bossDown' });
+  }
+
+  private pickUp() {
+    const p = this.player;
+    if (p.state === 'dead') return;
+    for (const h of HERBS) {
+      if (!this.takenHerbs.has(h.id) && dist2(p.x, p.z, h.x, h.z) < 1.6 && Math.abs(p.y - this.terrain.height(h.x, h.z)) < 2) {
+        this.takenHerbs.add(h.id);
+        p.herbs = Math.min(9, p.herbs + 1);
+        this.emit({ type: 'herb', id: h.id });
+      }
+    }
+    for (const l of LOTUSES) {
+      if (!this.takenLotuses.has(l.id) && dist2(p.x, p.z, l.x, l.z) < 2 && Math.abs(p.y - (l.y ?? this.terrain.height(l.x, l.z))) < 2.5) {
+        this.takenLotuses.add(l.id);
+        this.emit({ type: 'lotus', id: l.id });
+        this.gainEssence(ESSENCE.lotus);
+      }
+    }
+  }
+}
+
