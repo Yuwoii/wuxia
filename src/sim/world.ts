@@ -1,6 +1,6 @@
 import { clamp, dist2, makeRng, type Rng } from './math';
 import { HERBS, LOTUSES, NPCS, PEAK, SHRINES, SPAWN, SPAWNS, type EnemyKind, type Npc } from './level';
-import { SOLIDS, Terrain } from './terrain';
+import { forest, Grove, SOLIDS, Terrain } from './terrain';
 import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ENEMIES, ESSENCE, REALMS, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Player, Save, Shot, Strike } from './types';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
@@ -26,9 +26,11 @@ export interface Boss {
 }
 
 let sharedTerrain: Terrain | undefined;
+let sharedGrove: Grove | undefined;
 
 export class World {
   readonly terrain = (sharedTerrain ??= new Terrain());
+  readonly grove = (sharedGrove ??= new Grove(this.terrain));
   readonly rng: Rng;
   readonly player: Player;
   enemies: Enemy[] = [];
@@ -76,6 +78,14 @@ export class World {
 
   get inCombat() {
     return !!this.tribulation || !!this.boss || this.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, this.player.x, this.player.z) < 22);
+  }
+
+  get bamboo() {
+    return this.grove.stems;
+  }
+
+  forest(x: number, z: number) {
+    return forest(x, z);
   }
 
   id() {

@@ -1,3 +1,20 @@
 # Status
 
-Milestone 1 (rough slice) is in progress. Nothing is playable yet.
+Milestones 1 to 3 are playable from a new game to the end of the boss. Milestone 4 (feel) needs phish's
+hands on a real device: frame rate and combat feel cannot be judged on the cloud machine.
+
+## Works
+- All four realms, three shrines and tribulations, gated terrain, saves in the browser.
+- Bandit, archer, wolf, guardian, wraith, shade, and the Pale Abbot in three phases.
+- Ink look, animated figures, music and sound, keyboard and mouse, touch, gamepad.
+
+## Next
+1. Fix what the first real playtest turns up.
+2. Bots sometimes get stuck between the rocks of the Stairs. Check whether a person can too.
+3. More to find: a waterfall, side paths, one optional fight.
+
+## Checking a change
+- `npm test` covers the rules, including a bot that must finish the game.
+- `npm run playtest 3 steady` reports times and deaths. Use `novice`, `steady` or `master`, and `-v` for a trace.
+- `dist/index.html?test` exposes `window.game` with `load`, `play`, `skip` and `frame`. `tools/shots.ts` opens it in
+  Chromium. Add `&low` for the phone settings.

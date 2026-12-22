@@ -1,0 +1,314 @@
+import './style.css';
+import * as THREE from 'three';
+import { Sound } from './audio';
+import { Controls } from './input';
+import { loadGame, loadSettings, saveGame, saveSettings } from './save';
+import { Bot, SKILLS } from './sim/bot';
+import { angleDelta, damp, lerp } from './sim/math';
+import { TICK } from './sim/tuning';
+import { idleInput, type Save } from './sim/types';
+import { World } from './sim/world';
+import { Interface } from './ui';
+import { Actors } from './view/actors';
+import { ChaseCamera } from './view/camera';
+import { Effects } from './view/fx';
+import { InkPass, shared } from './view/ink';
+import { Scenery } from './view/scenery';
+
+const canvas = document.getElementById('view') as HTMLCanvasElement;
+const root = document.getElementById('ui')!;
+const query = new URLSearchParams(location.search);
+const settings = loadSettings();
+const controls = new Controls(canvas, root);
+const sound = new Sound();
+
+const phone = controls.touch;
+const fine = query.has('low') ? false : settings.quality === 'high' || (settings.quality === 'auto' && !phone);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: query.has('test') });
+renderer.info.autoReset = false;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+const pass = new InkPass(renderer, fine ? 4 : 0);
+
+const SUN = new THREE.Vector3(-70, 88, 26);
+const PAPER_LIGHT = new THREE.Color('#f2ecdf');
+const STORM_LIGHT = new THREE.Color('#8a93a8');
+
+/** One playthrough and everything that draws it. */
+class Stage {
+  readonly scene = new THREE.Scene();
+  readonly scenery: Scenery;
+  readonly actors: Actors;
+  readonly effects: Effects;
+  readonly view: ChaseCamera;
+  readonly sun = new THREE.DirectionalLight('#fff1d8', 2.3);
+  readonly sky = new THREE.HemisphereLight('#f2ecdf', '#8d8f8a', 1.55);
+  private readonly before = new THREE.Vector3();
+  readonly at = new THREE.Vector3();
+  storm = 0;
+
+  constructor(readonly w: World) {
+    this.scenery = new Scenery(w, fine ? 1 : 0.4);
+    this.actors = new Actors(w);
+    this.effects = new Effects(w);
+    this.view = new ChaseCamera(w);
+    const size = fine ? 2048 : 1024;
+    const reach = fine ? 42 : 28;
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(size, size);
+    this.sun.shadow.bias = -0.0008;
+    this.sun.shadow.normalBias = 0.06;
+    Object.assign(this.sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 260 });
+    this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.actors.group, this.effects.group);
+    this.cut();
+  }
+
+  /** Moves the camera at once, after a jump in place. */
+  cut() {
+    const p = this.w.player;
+    this.before.set(p.x, p.y, p.z);
+    this.at.copy(this.before);
+    this.view.snap(p.x, p.y, p.z, p.yaw);
+  }
+
+  dispose() {
+    this.scene.traverse((o) => {
+      if (o instanceof THREE.InstancedMesh) o.dispose();
+      if (o instanceof THREE.Mesh) o.geometry.dispose();
+    });
+    this.sun.shadow.map?.dispose();
+  }
+
+  remember() {
+    const p = this.w.player;
+    this.before.set(p.x, p.y, p.z);
+  }
+
+  draw(dt: number, time: number, between: number) {
+    const p = this.w.player;
+    if (Math.hypot(p.x - this.before.x, p.y - this.before.y, p.z - this.before.z) > 3) this.before.set(p.x, p.y, p.z);
+    this.at.set(lerp(this.before.x, p.x, between), lerp(this.before.y, p.y, between), lerp(this.before.z, p.z, between));
+    const { x, y, z } = this.at;
+    this.view.update(dt, x, y, z, this.effects.shake, time, controls.touch);
+    this.actors.update(dt, time, x, y, z);
+    this.effects.update(dt);
+    const eye = this.view.camera.position;
+    this.scenery.update(eye, time, fine ? 1 : 0.72);
+    this.storm = damp(this.storm, this.w.tribulation ? 1 : 0, 1.2, dt);
+    shared.uTime.value = time;
+    shared.uStorm.value = this.storm;
+    shared.uPlayer.value.set(x, y, z);
+    shared.uHaze.value = lerp(p.y > 60 ? 0.0036 : 0.0052, 0.012, this.storm);
+    this.sun.intensity = lerp(2.3, 0.5, this.storm) + this.effects.flash * 2;
+    this.sky.color.lerpColors(PAPER_LIGHT, STORM_LIGHT, this.storm);
+    // Move the shadow in whole steps, so that edges do not crawl.
+    const step = 2;
+    const f = this.view.yaw;
+    const ahead = fine ? 16 : 9;
+    this.sun.target.position.set(Math.round((x + Math.sin(f) * ahead) / step) * step, Math.round(y / step) * step, Math.round((z + Math.cos(f) * ahead) / step) * step);
+    this.sun.position.copy(this.sun.target.position).add(SUN);
+    pass.uniforms.uFlash.value = Math.min(0.85, this.effects.flash * 0.6);
+    const low = 1 - p.hp / this.w.realm.hp;
+    pass.uniforms.uHurt.value = Math.max(0, low - 0.55) * 1.8 + (p.state === 'hurt' ? 0.35 : 0);
+    renderer.info.reset();
+    pass.render(this.scene, this.view.camera);
+  }
+}
+
+const saved: Save | null = loadGame();
+let stage = new Stage(new World(Date.now() & 0xffff, saved ?? undefined));
+const ui = new Interface(root, controls, settings, stage.w, !!saved);
+
+let mode: 'title' | 'play' | 'pause' = 'title';
+let sheet = 1;
+let sheetGoal = 0;
+let scale = 1;
+let time = 0;
+let owed = 0;
+let sinceSave = 0;
+let bot: Bot | null = null;
+
+function applySettings() {
+  controls.sensitivity = settings.speed;
+  controls.invert = settings.invert;
+  sound.setVolume(settings.volume);
+  saveSettings(settings);
+  resize();
+}
+
+function resize() {
+  const ratio = Math.min(devicePixelRatio, fine ? 1.75 : 1.25);
+  const w = innerWidth;
+  const h = innerHeight;
+  renderer.setPixelRatio(ratio);
+  renderer.setSize(w, h, false);
+  stage.view.camera.aspect = w / h;
+  stage.view.camera.updateProjectionMatrix();
+  pass.resize(w * ratio, h * ratio, scale);
+}
+
+const mark = () => {
+  saveGame(stage.w.toSave());
+  sinceSave = 0;
+};
+
+ui.onBegin = (fresh) => {
+  sound.start();
+  if (fresh) {
+    stage.dispose();
+    stage = new Stage(new World(Date.now() & 0xffff));
+    ui.setWorld(stage.w);
+    resize();
+    sheet = 1;
+  }
+  stage.cut();
+  mode = 'play';
+  controls.release();
+  controls.enabled = true;
+  controls.capture();
+  if (!stage.w.met) ui.words('', 'Ferry Village', 'At the foot of an unfinished mountain', 4.5);
+};
+const pause = () => {
+  if (mode !== 'play') return;
+  mode = 'pause';
+  controls.enabled = false;
+  controls.release();
+  document.exitPointerLock?.();
+  sound.pause(true);
+  ui.paused(true);
+  mark();
+};
+ui.onPause = controls.onPause = pause;
+ui.onResume = () => {
+  mode = 'play';
+  controls.enabled = true;
+  sound.pause(false);
+  ui.paused(false);
+  controls.capture();
+};
+ui.onSettings = applySettings;
+controls.onDevice = () => ui.device();
+controls.onLock = () => stage.view.toggleLock();
+addEventListener('resize', resize);
+addEventListener('pagehide', () => mode !== 'title' && mark());
+document.addEventListener('visibilitychange', () => document.hidden && pause());
+
+function tick() {
+  const { w, view, effects } = stage;
+  stage.remember();
+  let input = bot ? bot.think() : controls.read(view.yaw, w.player.state === 'fly' ? view.pitch + 0.2 : view.pitch, w.player.state === 'fly');
+  if (ui.talking) {
+    if (input.interact || input.attack || input.jump) ui.advance();
+    input = { ...idleInput(), yaw: view.yaw };
+  }
+  // A locked enemy is what the next cut goes for.
+  if (view.lock && !bot && (input.attack || input.technique) && Math.hypot(input.mx, input.mz) < 0.1) {
+    const e = view.lock;
+    const d = Math.hypot(e.x - w.player.x, e.z - w.player.z) || 1;
+    input.mx = ((e.x - w.player.x) / d) * 0.06;
+    input.mz = ((e.z - w.player.z) / d) * 0.06;
+  }
+  w.step(input);
+  if (bot) view.yaw += angleDelta(view.yaw, w.player.yaw) * 0.03;
+  effects.handleEvents(view.camera.position);
+  ui.handleEvents();
+  sound.play(w.events, w);
+  for (const e of w.events) {
+    if (e.type === 'rest' || e.type === 'breakthrough' || e.type === 'lotus' || e.type === 'bossDown') mark();
+    if (e.type === 'died') sheetGoal = 1;
+    if (e.type === 'respawn') {
+      stage.cut();
+      sheetGoal = 0;
+    }
+    if (e.type === 'hurt') navigator.vibrate?.(40);
+  }
+}
+
+function frame(dt: number) {
+  if (mode === 'pause') return;
+  time += dt;
+  if (mode === 'play') {
+    const [lx, ly] = controls.look();
+    stage.view.turn(lx, ly);
+    owed = Math.min(owed + dt, 0.1);
+    while (owed >= TICK) {
+      tick();
+      owed -= TICK;
+    }
+    sinceSave += dt;
+    if (sinceSave > 25 && !stage.w.inCombat) mark();
+    sound.update(stage.w);
+  } else {
+    // Drift slowly over the village behind the title.
+    stage.view.yaw = Math.PI + Math.sin(time * 0.06) * 0.35 - 0.12;
+    stage.view.pitch = -0.02;
+  }
+  sheet = damp(sheet, sheetGoal, sheetGoal ? 1.5 : 1.7, dt);
+  if (sheet < 0.004) sheet = 0;
+  pass.uniforms.uBlank.value = sheet;
+  stage.draw(dt, time, mode === 'play' ? owed / TICK : 1);
+  if (mode === 'play') ui.update(dt, stage.view.camera, stage.view.lock);
+}
+
+// Lower the resolution when frames run late, and raise it again when there is room.
+let slow = 0;
+let last = 0;
+function adapt(dt: number) {
+  if (settings.quality === 'high' || document.hidden) return;
+  slow = slow * 0.96 + (dt > 1 / 47 ? 1 : dt < 1 / 57 ? -0.35 : 0) * 0.04;
+  if (slow > 0.45 && scale > 0.55) scale -= 0.1;
+  else if (slow < -0.3 && scale < 1) scale += 0.05;
+  else return;
+  slow = 0;
+  resize();
+}
+
+function loop(now: number) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.1, (now - last) / 1000 || 0.016);
+  last = now;
+  adapt(dt);
+  frame(dt);
+}
+
+applySettings();
+if (query.has('test')) {
+  // Tests and screenshots step the clock themselves.
+  Object.assign(window, {
+    game: {
+      get w() { return stage.w; },
+      get cost() { return { ...renderer.info.render }; },
+      get stage() { return stage; },
+      load(s: Partial<Save>) {
+        stage = new Stage(new World(3, { version: 1, realm: 0, essence: 0, herbs: 5, shrine: -1, lotuses: [], bossDown: false, met: true, time: 0, ...s }));
+        ui.setWorld(stage.w);
+        resize();
+        root.querySelector('.title')!.classList.remove('on');
+        root.querySelector('.hud')!.classList.remove('off');
+        mode = 'play';
+        controls.enabled = true;
+        sheet = sheetGoal = 0;
+      },
+      play(skill: string) { bot = skill ? new Bot(stage.w, SKILLS[skill]) : null; },
+      /** Runs up to this many seconds without drawing, or until the check says stop. */
+      skip(seconds: number, until?: (w: World) => boolean) {
+        for (let i = 0; i < seconds / TICK; i++) {
+          tick();
+          time += TICK;
+          if (i % 2) stage.effects.update(TICK * 2);
+          if (until?.(stage.w)) break;
+        }
+        // Catch the picture up with where the rules have got to.
+        const { w, view } = stage;
+        const foe = w.boss?.enemy ?? w.enemies.find((e) => e.state === 'windup');
+        stage.cut();
+        if (foe) view.yaw = Math.atan2(foe.x - w.player.x, foe.z - w.player.z) + 0.35;
+        stage.storm = w.tribulation ? 1 : 0;
+        ui.update(6, view.camera, null);
+        ui.update(6, view.camera, null);
+      },
+      frame,
+    },
+    ready: true,
+  });
+} else requestAnimationFrame(loop);

@@ -176,6 +176,7 @@ function move(w: World, dt: number) {
       }
     }
   }
+  if (p.state !== 'fly') w.grove.push(p, 0.3);
   p.y += p.vy * dt;
   if (p.vy > 0 && w.blocked(p.x, p.z, p.y, 1.7)) {
     p.y -= p.vy * dt;

@@ -1,0 +1,363 @@
+import * as THREE from 'three';
+import type { Controls } from './input';
+import { dist2 } from './sim/math';
+import { SHRINES } from './sim/level';
+import { objective } from './sim/story';
+import { ENEMIES, REALMS, TECHNIQUES } from './sim/tuning';
+import type { Enemy } from './sim/types';
+import type { World } from './sim/world';
+import { heightOf } from './view/actors';
+
+const html = /* html */ `
+<div class="hud off">
+  <div class="self"><div class="seal"><span></span></div>
+    <div class="bars"><div class="realm"><span class="name"></span><span class="herbs"></span></div>
+      <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div></div></div>
+  <div class="goal"></div><div class="pin"></div>
+  <div class="top" hidden><span></span><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
+  <div class="foes"></div>
+  <div class="tip" role="status"></div>
+  <div class="keys"></div>
+  <div class="stick"><i></i></div>
+  <button class="act" data-press="interact"></button>
+  <button class="lockon" data-press="lock" aria-label="Lock on to an enemy"></button>
+  <div class="pad">
+    <button class="atk" data-press="attack">Strike</button><button class="jmp" data-press="jump" data-hold="jump">Jump</button>
+    <button class="ddg" data-press="dodge">Dodge</button><button class="grd" data-press="" data-hold="guard">Guard</button>
+    <button class="hea" data-press="heal">Herb</button><button class="fly" data-press="fly">Fly</button>
+    <button class="t1" data-press="tech1">Cres-<br>cent</button><button class="t2" data-press="tech2">Ripple</button><button class="t3" data-press="tech3">Sword<br>Rain</button>
+  </div>
+  <button class="menu" aria-label="Pause">❚❚</button>
+</div>
+<div class="words" role="status"></div>
+<div class="talk"></div>
+<div class="sheet title on"><div><h1>The Unpainted Peak</h1>
+  <p>The mountain is a painting, and its painter stopped before the summit. Climb it anyway.</p>
+  <div class="choices"><button class="begin"></button><button class="second fresh">New game</button></div></div></div>
+<div class="sheet pause"><div class="panel"><h2>Paused</h2>
+  <label>Sound <input type="range" class="volume" min="0" max="1" step="0.05"></label>
+  <label>Camera speed <input type="range" class="speed" min="0.3" max="2.2" step="0.1"></label>
+  <label>Invert up and down <input type="checkbox" class="invert"></label>
+  <label>Picture <select class="quality"><option value="auto">Automatic</option><option value="low">Fast</option><option value="high">Fine</option></select></label>
+  <div class="list"><kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look</span><kbd>Left click</kbd><span>Strike</span><kbd>Right click</kbd><span>Guard, or C</span>
+    <kbd>Shift</kbd><span>Dodge, or fly fast</span><kbd>Space</kbd><span>Jump, or fly up</span><kbd>Q</kbd><span>Eat a herb</span><kbd>E</kbd><span>Talk, meditate</span>
+    <kbd>1 2 3</kbd><span>Techniques</span><kbd>Tab</kbd><span>Lock on</span><kbd>F</kbd><span>Fly</span><kbd>Esc</kbd><span>Pause</span></div>
+  <div class="row"><button class="go resume">Continue</button></div></div></div>`;
+
+export interface Settings {
+  volume: number;
+  speed: number;
+  invert: boolean;
+  quality: 'auto' | 'low' | 'high';
+}
+
+interface Lesson {
+  id: string;
+  when: (w: World) => boolean;
+  done: (w: World) => boolean;
+  keys: string;
+  touch: string;
+}
+
+const near = (w: World, r: number) => w.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, w.player.x, w.player.z) < r);
+
+export class Interface {
+  onBegin = (_fresh: boolean) => {};
+  onResume = () => {};
+  onPause = () => {};
+  onSettings = () => {};
+  private readonly root: HTMLElement;
+  private readonly foes: { el: HTMLElement; bar: HTMLElement; poise: HTMLElement }[] = [];
+  private lines: string[] = [];
+  private speaker = '';
+  private wordsLeft = 0;
+  private readonly learned = new Set<string>();
+  private lesson: Lesson | null = null;
+  private lessonAge = 0;
+  private notice = '';
+  private noticeLeft = 0;
+  private readonly v = new THREE.Vector3();
+  private readonly lessons: Lesson[] = [
+    { id: 'move', when: (w) => w.time > 0.5 && w.player.realm === 0, done: (w) => w.time > 6 && Math.hypot(w.player.vx, w.player.vz) > 3, keys: '<kbd>W A S D</kbd> to run, and the mouse to look round', touch: 'Drag on the left to run, and on the right to look round' },
+    { id: 'strike', when: (w) => near(w, 14), done: () => this.did.has('swing'), keys: '<kbd>Left click</kbd> to strike. Three in a row ends in a heavy cut', touch: 'Tap <b>Strike</b>. Three in a row ends in a heavy cut' },
+    { id: 'dodge', when: (w) => w.strikes.length > 0 && near(w, 9), done: () => this.did.has('dodge'), keys: 'Red ink shows where a blow will land. <kbd>Shift</kbd> to dodge out of it', touch: 'Red ink shows where a blow will land. Tap <b>Dodge</b> to get out of it' },
+    { id: 'guard', when: (w) => this.learned.has('dodge') && near(w, 8), done: () => this.did.has('deflect') || this.did.has('block'), keys: '<kbd>Right click</kbd> to guard. Raise it at the last moment and the blow is thrown back', touch: 'Hold <b>Guard</b>. Raise it at the last moment and the blow is thrown back' },
+    { id: 'heal', when: (w) => w.player.hp < w.realm.hp * 0.55 && w.player.herbs > 0, done: () => this.did.has('heal'), keys: '<kbd>Q</kbd> to eat a herb', touch: 'Tap <b>Herb</b> to heal' },
+    { id: 'leap', when: (w) => w.player.realm >= 1 && !w.tribulation, done: () => this.did.has('second'), keys: '<kbd>Space</kbd> to leap, and again in the air. Hold it to go higher', touch: '<b>Jump</b>, and again in the air. Hold it to go higher' },
+    { id: 'crescent', when: (w) => w.player.realm >= 1 && near(w, 18), done: () => this.did.has('cast'), keys: '<kbd>1</kbd> for Crescent, a cut that flies. It costs qi, and every hit gives some back', touch: '<b>Crescent</b> is a cut that flies. It costs qi, and every hit gives some back' },
+    { id: 'plunge', when: (w) => w.player.realm >= 1 && !w.player.grounded && near(w, 16), done: () => this.did.has('plunge'), keys: '<kbd>Left click</kbd> in the air to plunge', touch: '<b>Strike</b> in the air to plunge' },
+    { id: 'water', when: (w) => w.player.realm >= 2 && !w.tribulation, done: (w) => w.player.onWater, keys: 'Keep running and the water holds you', touch: 'Keep running and the water holds you' },
+    { id: 'fly', when: (w) => w.player.realm >= 3 && !w.tribulation && !w.boss, done: () => this.did.has('fly'), keys: '<kbd>F</kbd> to step onto your sword. Look where you want to go. <kbd>Space</kbd> rises and <kbd>C</kbd> sinks', touch: 'Tap <b>Fly</b>. Look where you want to go. Hold <b>Jump</b> to rise and <b>Guard</b> to sink' },
+  ];
+  private readonly did = new Set<string>();
+
+  constructor(root: HTMLElement, private readonly controls: Controls, private readonly settings: Settings, private w: World, private canContinue: boolean) {
+    this.root = root;
+    root.innerHTML = html;
+    for (let i = 0; i < 10; i++) {
+      const el = document.createElement('div');
+      el.className = 'foe';
+      el.innerHTML = '<div class="bar"><i class="now"></i></div><div class="poise"></div>';
+      this.$('.foes').append(el);
+      this.foes.push({ el, bar: el.querySelector('.now')!, poise: el.querySelector('.poise')! });
+    }
+    this.titleButtons();
+    this.$('.begin').onclick = () => this.begin(false);
+    this.$('.fresh').onclick = () => {
+      const b = this.$('.fresh');
+      if (b.dataset.sure) this.begin(true);
+      else {
+        b.dataset.sure = '1';
+        b.textContent = 'Erase your save and start over?';
+      }
+    };
+    this.$('.talk').onclick = () => this.advance();
+    this.$('.menu').onclick = () => this.onPause();
+    this.$('.resume').onclick = () => this.onResume();
+    const s = this.settings;
+    const bind = <K extends keyof Settings>(sel: string, key: K, read: (e: HTMLInputElement) => Settings[K]) => {
+      const el = this.$(sel) as HTMLInputElement;
+      if (el.type === 'checkbox') el.checked = !!s[key];
+      else el.value = String(s[key]);
+      el.oninput = () => {
+        s[key] = read(el);
+        this.onSettings();
+      };
+    };
+    bind('.volume', 'volume', (e) => Number(e.value));
+    bind('.speed', 'speed', (e) => Number(e.value));
+    bind('.invert', 'invert', (e) => e.checked);
+    bind('.quality', 'quality', (e) => e.value as Settings['quality']);
+    this.device();
+  }
+
+  private $(s: string) {
+    return this.root.querySelector<HTMLElement>(s)!;
+  }
+
+  private begin(fresh: boolean) {
+    this.$('.title').classList.remove('on');
+    this.$('.hud').classList.remove('off');
+    this.onBegin(fresh);
+  }
+
+  private titleButtons() {
+    this.$('.begin').textContent = this.canContinue ? 'Continue' : 'Begin';
+    this.$('.fresh').hidden = !this.canContinue;
+    this.$('.fresh').style.display = this.canContinue ? '' : 'none';
+  }
+
+  setWorld(w: World) {
+    this.w = w;
+    this.lesson = null;
+    this.learned.clear();
+    this.did.clear();
+  }
+
+  device() {
+    this.root.classList.toggle('touch', this.controls.touch);
+  }
+
+  paused(on: boolean) {
+    this.$('.pause').classList.toggle('on', on);
+    if (on) this.$('.resume').focus();
+  }
+
+  get talking() {
+    return this.lines.length > 0;
+  }
+
+  advance() {
+    this.lines.shift();
+    this.showLine();
+  }
+
+  private showLine() {
+    const t = this.$('.talk');
+    t.classList.toggle('on', this.talking);
+    if (!this.talking) return;
+    t.innerHTML = '<b></b><span></span><small></small>';
+    t.children[0].textContent = this.speaker;
+    t.children[1].textContent = this.lines[0];
+    t.children[2].textContent = this.controls.touch ? 'Tap to go on' : 'E to go on';
+  }
+
+  words(big: string, title: string, text: string, seconds: number) {
+    const el = this.$('.words');
+    el.innerHTML = '<big></big><b></b><em></em>';
+    el.children[0].textContent = big;
+    el.children[1].textContent = title;
+    el.children[2].textContent = text;
+    el.classList.add('on');
+    this.wordsLeft = seconds;
+  }
+
+  say(text: string) {
+    this.notice = text;
+    this.noticeLeft = 3.5;
+  }
+
+  handleEvents() {
+    for (const e of this.w.events) {
+      this.did.add(e.type);
+      switch (e.type) {
+        case 'jump': if (e.second) this.did.add('second'); break;
+        case 'talk': this.speaker = e.name; this.lines = [...e.lines]; this.showLine(); break;
+        case 'notice': this.say(e.text); break;
+        case 'lotus': this.say(Number.isFinite(this.w.realm.need) ? 'A spirit lotus. Its essence joins yours.' : 'A spirit lotus. You keep it for its scent.'); break;
+        case 'full': this.words('', 'Your essence is full', `Meditate at the ${SHRINES[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
+        case 'rest': this.say('You rest. The mountain stirs again behind you.'); break;
+        case 'tribulation': this.words('劫', 'Tribulation', 'The sky objects. Keep moving.', 3); break;
+        case 'tribulationFailed': this.say('The storm breaks you. Sit again when you are ready.'); break;
+        case 'breakthrough': {
+          const gifts = ['', 'Leap to the rooftops, and cut from afar with Crescent', 'Run on water, and break a circle of foes with Ripple', 'Ride your sword into the sky, and call down Sword Rain'];
+          this.words(REALMS[e.realm].seal, REALMS[e.realm].name, gifts[e.realm], 6);
+          break;
+        }
+        case 'bossStart': this.words('', 'The Pale Abbot', 'He rubs out what others have painted', 4); break;
+        case 'bossPhase': this.words('', e.phase === 1 ? 'He draws himself again' : 'The edges are going', e.phase === 1 ? '' : 'Stay where there is still ground', 3); break;
+        case 'bossDown': this.words('成', 'The peak is painted', 'You finished it. The valley can see its summit again.', 9); break;
+        case 'died': this.words('', 'The ink runs', '', 2.4); break;
+        case 'noQi': {
+          const q = this.$('.qi');
+          q.classList.add('short');
+          setTimeout(() => q.classList.remove('short'), 260);
+          break;
+        }
+      }
+    }
+  }
+
+  private place(el: HTMLElement, x: number, y: number, z: number, camera: THREE.Camera) {
+    const v = this.v.set(x, y, z).project(camera);
+    if (v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.1) return false;
+    el.style.transform = `translate(${((v.x + 1) / 2) * innerWidth}px, ${((1 - v.y) / 2) * innerHeight}px)`;
+    return true;
+  }
+
+  update(dt: number, camera: THREE.Camera, lock: Enemy | null) {
+    const { w } = this;
+    const p = w.player;
+    const set = (sel: string, share: number) => (this.$(sel).style.transform = `scaleX(${Math.max(0, Math.min(1, share)).toFixed(3)})`);
+    set('.hp .now', p.hp / w.realm.hp);
+    set('.hp .lag', p.hp / w.realm.hp);
+    set('.qi .now', p.qi / w.realm.qi);
+    const text = (sel: string, t: string) => {
+      const el = this.$(sel);
+      if (el.textContent !== t) el.textContent = t;
+    };
+    text('.seal span', w.realm.seal);
+    text('.realm .name', w.realm.name);
+    text('.realm .herbs', `Herbs ${p.herbs}`);
+    const seal = this.$('.seal');
+    seal.style.setProperty('--fill', String(Number.isFinite(w.realm.need) ? p.essence / w.realm.need : 1));
+    seal.classList.toggle('full', w.canBreakThrough);
+
+    // Boss and storm share the place at the top.
+    const top = this.$('.top');
+    const boss = w.boss?.enemy;
+    top.hidden = !boss && !w.tribulation;
+    if (boss) {
+      top.className = 'top';
+      text('.top span', 'The Pale Abbot');
+      set('.top .now', boss.hp / boss.maxHp);
+      set('.top .lag', boss.hp / boss.maxHp);
+    } else if (w.tribulation) {
+      top.className = 'top storm';
+      text('.top span', 'Endure the storm');
+      set('.top .now', 1 - w.tribulation.t / w.tribulation.dur);
+      set('.top .lag', 0);
+    }
+
+    const goal = w.boss || w.tribulation ? null : objective(w);
+    text('.goal', goal?.text ?? '');
+    const pin = this.$('.pin');
+    const d = goal ? Math.hypot(goal.x - p.x, goal.z - p.z) : 0;
+    pin.hidden = !goal || d < 9;
+    if (goal && !pin.hidden) {
+      const v = this.v.set(goal.x, goal.y + 4, goal.z).project(camera);
+      if (v.z > 1) {
+        v.x = v.x > 0 ? -1 : 1;
+        v.y = -0.2;
+      }
+      const x = Math.max(-0.9, Math.min(0.9, v.x));
+      const y = Math.max(-0.55, Math.min(0.62, v.y));
+      pin.style.transform = `translate(${((x + 1) / 2) * innerWidth}px, ${((1 - y) / 2) * innerHeight}px) translate(-50%, 0)`;
+      const label = `${Math.round(d / 5) * 5} m`;
+      if (pin.textContent !== label) pin.textContent = label;
+    }
+
+    let n = 0;
+    for (const e of w.enemies) {
+      if (n >= this.foes.length) break;
+      if (e === boss || e.state === 'dead' || !(e.alert || e.hp < e.maxHp || e === lock) || dist2(e.x, e.z, p.x, p.z) > 26) continue;
+      const f = this.foes[n];
+      if (!this.place(f.el, e.x, e.y + heightOf(e) + 0.45, e.z, camera)) continue;
+      f.el.hidden = false;
+      f.el.classList.toggle('lock', e === lock);
+      f.bar.style.transform = `scaleX(${Math.max(0, e.hp / e.maxHp)})`;
+      f.poise.style.transform = `scaleX(${Math.min(1, e.poise / ENEMIES[e.kind].poise)})`;
+      n++;
+    }
+    for (; n < this.foes.length; n++) this.foes[n].el.hidden = true;
+
+    // What the action button would do.
+    const at = p.grounded && !w.tribulation && !this.talking && p.state !== 'meditate' ? w.nearby() : null;
+    const act = this.$('.act');
+    act.classList.toggle('on', !!at);
+    if (at) {
+      const what = at.kind === 'npc' ? `Talk to ${at.npc.name}` : w.canBreakThrough && at.id === w.goalShrine ? 'Meditate and break through' : 'Meditate and rest';
+      const label = this.controls.touch ? what : `E  ${what}`;
+      if (act.textContent !== label) act.textContent = label;
+    }
+
+    if (this.controls.touch) {
+      for (let i = 0; i < 3; i++) {
+        const b = this.$(`.t${i + 1}`);
+        b.hidden = p.realm <= i;
+        b.classList.toggle('no', p.qi < TECHNIQUES[i].cost);
+      }
+      this.$('.fly').hidden = p.realm < 3 || !!w.boss;
+      this.$('.hea').classList.toggle('no', p.herbs === 0);
+    } else {
+      const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < t.cost ? 'no' : ''}"><kbd>${i + 1}</kbd><br>${t.name}</div>`);
+      parts.unshift(`<div class="${p.herbs ? '' : 'no'}"><kbd>Q</kbd><br>Herb</div>`);
+      if (p.realm >= 3 && !w.boss) parts.push('<div><kbd>F</kbd><br>Fly</div>');
+      const joined = parts.join('');
+      const keys = this.$('.keys');
+      if (keys.dataset.now !== joined) {
+        keys.dataset.now = joined;
+        keys.innerHTML = joined;
+      }
+    }
+
+    if (this.wordsLeft > 0 && (this.wordsLeft -= dt) <= 0) this.$('.words').classList.remove('on');
+    this.teach(dt);
+  }
+
+  private teach(dt: number) {
+    const tip = this.$('.tip');
+    if (this.noticeLeft > 0) {
+      this.noticeLeft -= dt;
+      tip.textContent = this.notice;
+      tip.classList.add('on');
+      return;
+    }
+    if (this.lesson) {
+      this.lessonAge += dt;
+      if (this.lesson.done(this.w) || this.lessonAge > 14) {
+        this.learned.add(this.lesson.id);
+        this.lesson = null;
+      }
+    }
+    if (!this.lesson && !this.talking) {
+      this.lesson = this.lessons.find((l) => !this.learned.has(l.id) && l.when(this.w)) ?? null;
+      this.lessonAge = 0;
+    }
+    if (this.lesson) {
+      const want = this.controls.touch ? this.lesson.touch : this.lesson.keys;
+      if (tip.innerHTML !== want) tip.innerHTML = want;
+    }
+    tip.classList.toggle('on', !!this.lesson && !this.talking);
+  }
+}

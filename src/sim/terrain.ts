@@ -1,5 +1,5 @@
-import { clamp, dist2, fbm, lerp, smooth } from './math';
-import { ISLAND, LAKE, PATHS, SHRINES, VILLAGE, type Building, type Mesa, BUILDINGS, MESAS } from './level';
+import { clamp, dist2, fbm, lerp, makeRng, smooth } from './math';
+import { ISLAND, LAKE, PATHS, SHRINES, SPAWNS, VILLAGE, type Building, type Mesa, BUILDINGS, MESAS } from './level';
 
 export const WORLD_SIZE = 560;
 export const CELLS = 224;
@@ -129,3 +129,68 @@ const buildingSolid = (b: Building): Solid => ({
 });
 
 export const SOLIDS: Solid[] = [...MESAS.map(mesaSolid), ...BUILDINGS.map(buildingSolid)];
+
+export interface Bamboo {
+  x: number;
+  y: number;
+  z: number;
+  turn: number;
+  scale: number;
+}
+
+/** 0..1, how deep in the bamboo forest a place is. */
+export function forest(x: number, z: number) {
+  const d = Math.min(dist2(x, z, -92, 62), dist2(x, z, -62, 48) + 14, dist2(x, z, -112, 20) + 16);
+  return smooth(64, 34, d + (fbm(x / 22 + 5, z / 22, 2) - 0.5) * 34);
+}
+
+const STEM = 0.14;
+const BUCKET = 4;
+
+/** Bamboo stems, looked up by place so that the player bumps into them. */
+export class Grove {
+  readonly stems: Bamboo[] = [];
+  private readonly buckets = new Map<number, Bamboo[]>();
+
+  constructor(t: Terrain) {
+    const rng = makeRng(55);
+    for (let i = 0; i < 5200; i++) {
+      const x = -175 + rng() * 165;
+      const z = -20 + rng() * 150;
+      if (rng() > forest(x, z) * 0.62) continue;
+      const y = t.height(x, z);
+      if (y < 1.5 || pathDistance(x, z) < 3.4) continue;
+      if (SHRINES.some((s) => dist2(x, z, s.x, s.z) < 17) || SPAWNS.some((s) => dist2(x, z, s.x, s.z) < 4.5)) continue;
+      if (SOLIDS.some((s) => dist2(x, z, s.x, s.z) < s.reach + 2) || this.near(x, z, 1.3)) continue;
+      const stem = { x, y, z, turn: rng() * 6.28, scale: 0.85 + rng() * 0.5 };
+      this.stems.push(stem);
+      const key = this.key(x, z);
+      const list = this.buckets.get(key);
+      if (list) list.push(stem);
+      else this.buckets.set(key, [stem]);
+    }
+  }
+
+  private key(x: number, z: number) {
+    return Math.floor((x + 300) / BUCKET) * 1000 + Math.floor((z + 300) / BUCKET);
+  }
+
+  /** The closest stem within r, if any. */
+  near(x: number, z: number, r: number): Bamboo | null {
+    for (let i = -1; i <= 1; i++) {
+      for (let j = -1; j <= 1; j++) {
+        for (const s of this.buckets.get(this.key(x + i * BUCKET, z + j * BUCKET)) ?? []) if (dist2(x, z, s.x, s.z) < r) return s;
+      }
+    }
+    return null;
+  }
+
+  /** Pushes a body of radius r out of a stem. */
+  push(body: { x: number; y: number; z: number }, r: number) {
+    const s = this.near(body.x, body.z, r + STEM);
+    if (!s || body.y > s.y + 9 * s.scale) return;
+    const d = dist2(body.x, body.z, s.x, s.z) || 0.01;
+    body.x = s.x + ((body.x - s.x) / d) * (r + STEM);
+    body.z = s.z + ((body.z - s.z) / d) * (r + STEM);
+  }
+}
