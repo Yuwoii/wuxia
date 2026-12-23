@@ -3,7 +3,7 @@ import { clamp, lerp, makeRng, smooth } from '../sim/math';
 import { ART } from '../sim/tuning';
 import type { World } from '../sim/world';
 import { swordGeometry } from './figure';
-import { GOLD, inkMaterial, shared } from './ink';
+import { GOLD, shared } from './ink';
 
 /** The great moments: the ink double of a late dodge, and the sky full of swords. */
 
@@ -67,6 +67,7 @@ export class Spectacle {
   private from = { x: 0, y: 0, z: 0 };
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
+  private readonly roll = new THREE.Quaternion();
   private readonly at = new THREE.Vector3();
   private readonly size = new THREE.Vector3();
   private readonly way = new THREE.Vector3();
@@ -97,11 +98,12 @@ export class Spectacle {
     this.double.mesh.visible = false;
     this.double.mesh.frustumCulled = false;
 
-    const bright = inkMaterial({ vertexColors: true, emissive: '#b98a35' });
+    // Brighter than white, so that they shine through the dark and glow in the fine picture.
+    const bright = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(1.7, 1.25, 0.62) });
     this.swords = new THREE.InstancedMesh(swordGeometry(1.5, '#fff1c9'), bright, COUNT);
     this.swords.frustumCulled = false;
     this.swords.visible = false;
-    this.great = new THREE.Mesh(swordGeometry(1.5, '#fff1c9'), inkMaterial({ vertexColors: true, emissive: '#c99a45' }));
+    this.great = new THREE.Mesh(swordGeometry(1.5, '#fff1c9'), bright);
     this.great.frustumCulled = false;
     this.great.visible = false;
     this.circle = new THREE.Mesh(
@@ -191,8 +193,8 @@ export class Spectacle {
       const ring = i % 3;
       const shown = smooth(0.25 + (i / COUNT) * 0.85, 0.55 + (i / COUNT) * 0.85, t);
       const angle = (i / COUNT) * Math.PI * 2 * 1 + ring * 0.13 + t * (ring === 1 ? -0.55 : 0.55);
-      const r = 6.5 + ring * 2.2;
-      const home = this.at.set(from.x + Math.sin(angle) * r, from.y + 9 + ring * 1.7 + Math.sin(t * 2 + i) * 0.15, from.z + Math.cos(angle) * r);
+      const r = 9.5 + ring * 2.4;
+      const home = this.at.set(from.x + Math.sin(angle) * r, from.y + 4.6 + ring * 2.3 + Math.sin(t * 2 + i) * 0.15, from.z + Math.cos(angle) * r);
       // Upright in the ring, points outward and up. Then over, and down.
       const tip = smooth(1.05, 1.45, t);
       this.way.set(Math.sin(angle) * (1 - tip), lerp(0.9, -1.4, tip), Math.cos(angle) * (1 - tip));
@@ -203,9 +205,9 @@ export class Spectacle {
         this.way.set(a.x - home.x, a.y - home.y, a.z - home.z).normalize();
         home.lerp(this.size.set(a.x, a.y + 0.75, a.z), k * k);
       }
-      this.q.setFromUnitVectors(FORWARD, this.way.normalize());
+      this.q.setFromUnitVectors(FORWARD, this.way.normalize()).multiply(this.roll.setFromAxisAngle(FORWARD, i * 1.3));
       const gone = smooth(ART.time + 1.5, ART.time + 0.5, t);
-      this.m.compose(home, this.q, this.size.setScalar(Math.max(0.001, shown * gone * 1.55)));
+      this.m.compose(home, this.q, this.size.set(3, 3, 1.35).multiplyScalar(Math.max(0.001, shown * gone * 1.9)));
       this.swords.setMatrixAt(i, this.m);
     }
     this.swords.instanceMatrix.needsUpdate = true;
@@ -216,7 +218,7 @@ export class Spectacle {
     this.great.visible = t > ART.last - 0.75 && t < ART.time + 1.5;
     this.great.position.set(mid.x, mid.y + lerp(26, 6.5, drop * drop), mid.z);
     this.great.rotation.set(Math.PI / 2, 0, 0.6 + (1 - drop) * 0.5);
-    this.great.scale.setScalar(9 * smooth(ART.last - 0.75, ART.last - 0.3, t) * smooth(ART.time + 1.5, ART.time + 0.9, t) + 0.001);
+    this.great.scale.set(2.4, 2.4, 1).multiplyScalar(9 * smooth(ART.last - 0.75, ART.last - 0.3, t) * smooth(ART.time + 1.5, ART.time + 0.9, t) + 0.001);
   }
 
   /** Where the great sword stands. */

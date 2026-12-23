@@ -84,7 +84,7 @@ export class ChaseCamera {
     const art = p.state === 'art';
     this.taken = damp(this.taken, finish || art ? 1 : 0, finish ? 13 : art ? 5 : 6, dt);
     if (finish) Object.assign(this.shot, { yaw: p.yaw + 2.15 - p.t * 0.35, pitch: 0.03, room: 3.7 + p.t * 0.6 });
-    else if (art) Object.assign(this.shot, p.t < 1.4 ? { yaw: p.yaw + Math.PI * 0.9 - p.t * 0.5, pitch: 0.34, room: 6.2 } : { yaw: p.yaw + 0.25, pitch: -0.24, room: 13 });
+    else if (art) Object.assign(this.shot, p.t < 1.4 ? { yaw: p.yaw + Math.PI * 0.72 - p.t * 0.45, pitch: 0.32, room: 5 } : { yaw: p.yaw + 0.25, pitch: -0.24, room: 13 });
     const yaw = this.yaw + angleDelta(this.yaw, this.shot.yaw) * this.taken;
     const pitch = this.pitch + (this.shot.pitch - this.pitch) * this.taken;
     const wanted = this.distance + (this.shot.room - this.distance) * this.taken;

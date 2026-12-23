@@ -325,15 +325,18 @@ export class Interface {
       if (pin.textContent !== label) pin.textContent = label;
     }
 
+    // The one that a Last Stroke would take.
+    const kneels = w.enemies.filter((e) => e.state === 'stagger' && (REEL[e.kind] || p.finishWait <= 0) && dist2(e.x, e.z, p.x, p.z) < 7).sort((a, b) => dist2(a.x, a.z, p.x, p.z) - dist2(b.x, b.z, p.x, p.z))[0];
+    this.$('.hud').classList.toggle('scene', p.state === 'finish' || p.state === 'art');
     let n = 0;
     for (const e of w.enemies) {
       if (n >= this.foes.length) break;
-      if (e === boss || e.state === 'dead' || !(e.alert || e.hp < e.maxHp || e === lock) || dist2(e.x, e.z, p.x, p.z) > 26) continue;
+      if ((e === boss && e !== kneels) || e.state === 'dead' || !(e.alert || e.hp < e.maxHp || e === lock) || dist2(e.x, e.z, p.x, p.z) > 26) continue;
       const f = this.foes[n];
       if (!this.place(f.el, e.x, e.y + heightOf(e) + 0.45, e.z, camera)) continue;
       f.el.hidden = false;
       f.el.classList.toggle('lock', e === lock);
-      f.el.classList.toggle('kneels', e.state === 'stagger' && (!!REEL[e.kind] || p.finishWait <= 0));
+      f.el.classList.toggle('kneels', e === kneels);
       f.bar.style.transform = `scaleX(${Math.max(0, e.hp / e.maxHp)})`;
       f.poise.style.transform = `scaleX(${Math.min(1, e.poise / ENEMIES[e.kind].poise)})`;
       n++;
