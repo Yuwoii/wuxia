@@ -7,7 +7,8 @@ import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
 import { Blot, charcoalMaterial } from './inkfolk';
 import { inkMaterial } from './ink';
-import { amazed, kneels } from '../sim/mercy';
+import { bentAt } from '../sim/bamboo';
+import { amazed, kneels, MERCY } from '../sim/mercy';
 import { MASTER_ENDS, MASTER_MOVES, MASTER_SCALE, YIELD } from './masters';
 import { box, join, paint } from './shapes';
 import * as P from './poses';
@@ -18,6 +19,8 @@ const stroke = new Float32Array(P.COUNT);
 const FLOWER = 0.95;
 /** Seconds to pull up from a run. */
 const HALT = 0.55;
+/** Seconds in which a throw from bamboo turns twice. */
+const SPIN = 0.5;
 /** When the sword leaves the hand in the great art. */
 const THROWN = 0.96;
 
@@ -98,10 +101,31 @@ export class PlayerActor {
     this.tassel = new Tassel(this.sword);
   }
 
+  /** From where the rules have the hero to where the hands on a stem put the body, and how much of it is shown. */
+  private readonly hung = new THREE.Vector3();
+  private holds = 0;
+  private spin = 0;
+
   /** World position of the blade's tip and guard, for trails. */
   blade(tip: THREE.Vector3, base: THREE.Vector3) {
     this.sword.localToWorld(tip.set(0, 0, 1.1));
     this.sword.localToWorld(base.set(0, 0, 0.35));
+  }
+
+  /** Moves the body so that its hands are on the stem, wherever that has bent to, and lets go of it softly. */
+  private sling(p: Player, w: World, dt: number, sin: number, cos: number) {
+    const s = p.state === 'stem' ? w.bamboo[p.stem] : undefined;
+    if (s) {
+      const pitch = this.figure.pose[P.at.pitch];
+      const up = p.hold + lerp(1.6, 1.1, clamp(p.t / BAMBOO.draw, 0, 1));
+      const [bx, by, bz] = bentAt(s, up, p.bendX, p.bendZ);
+      const high = P.GRIP[0] * Math.cos(pitch) - P.GRIP[1] * Math.sin(pitch);
+      const far = P.GRIP[0] * Math.sin(pitch) + P.GRIP[1] * Math.cos(pitch);
+      this.hung.set(s.x + bx - p.x - sin * far, s.y + up + by - p.y - high, s.z + bz - p.z - cos * far);
+    } else this.hung.multiplyScalar(Math.exp(-9 * dt));
+    this.holds = damp(this.holds, 1, 16, dt);
+    if (!s && this.hung.lengthSq() < 1e-5) this.holds = 0;
+    this.figure.group.position.addScaledVector(this.hung, this.holds);
   }
 
   update(p: Player, w: World, dt: number, time: number, x: number, y: number, z: number) {
@@ -137,6 +161,9 @@ export class PlayerActor {
     // How the hero stands off from a wall underfoot.
     let aside = 0;
     let ahead = 0;
+    let spin = 0;
+    // The step changes late in the gathering, where it can be seen to happen.
+    const swift = p.state === 'move' && p.grounded ? smooth(0.35, 1, p.swift) * smooth(7, 10, speed) : 0;
     const { side } = p;
     const slower = speed < this.pace - dt * 8;
     if (this.ran > 0.3 && slower && speed < 4 && !w.inCombat) {
@@ -163,19 +190,10 @@ export class PlayerActor {
       case 'air': play(`air${Math.min(p.combo, 2)}`, AIR.time, 0.06); plant = false; break;
       case 'art': play('art', ART.time, 0.14); break;
       case 'stem': {
-        // Hanging from the stem with both hands, knees drawn up as it bends, and then stretched for the throw.
-        const pull = clamp(p.t / BAMBOO.draw, 0, 1);
-        o.set(P.FALL);
-        for (const [hand, s] of [[P.at.rx, -1], [P.at.lx, 1]] as const) {
-          o[hand] = s * 0.07;
-          o[hand + 1] = s > 0 ? 1.78 : 1.6;
-          o[hand + 2] = 0.34;
-        }
-        o[P.at.pitch] = -0.35 - pull * 0.5;
-        o[P.at.rfx + 1] = 0.25 + pull * 0.3;
-        o[P.at.rfx + 2] = 0.35 + pull * 0.2;
-        o[P.at.lfx + 1] = 0.12 + pull * 0.2;
-        o[P.at.lfx + 2] = 0.2;
+        // Caught with both hands, then drawn back with the stem like an arrow on its string.
+        const pull = 1 - (1 - clamp(p.t / BAMBOO.draw, 0, 1)) ** 2;
+        for (let c = 0; c < P.COUNT; c++) o[c] = lerp(P.HANG[c], P.DRAWN[c], pull);
+        o[P.at.roll] += Math.sin(time * 41) * 0.012 * pull;
         action = 'stem';
         blend = 0.12;
         plant = false;
@@ -219,7 +237,15 @@ export class PlayerActor {
         plant = false;
         break;
       default:
-        if (!p.grounded) {
+        if (p.flung && !p.grounded && flip >= 1) {
+          // Loosed: along the line of flight, twice round like a drill, then open for the next stem or the ground.
+          const straight = p.t < SPIN || (p.bough < 0 && p.vy > 0);
+          o.set(straight ? P.FLUNG : p.bough >= 0 ? P.REACH : P.FALL);
+          if (straight) o[P.at.pitch] = clamp(Math.atan2(speed, p.vy), 0.5, 1.75);
+          spin = smooth(0, SPIN, p.t) * Math.PI * 4;
+          action = straight ? 'flung' : p.bough >= 0 ? 'reach' : 'fall';
+          blend = straight ? 0.09 : 0.2;
+        } else if (!p.grounded) {
           const rising = p.vy > 2;
           o.set(rising ? P.RISE : P.FALL);
           action = rising ? 'rise' : 'fall';
@@ -234,8 +260,12 @@ export class PlayerActor {
           action = 'halt';
           blend = 0.1;
         } else if (speed > 0.6) {
-          this.phase = (this.phase + (dt * speed) / P.bound(speed)) % 1;
+          this.phase = (this.phase + (dt * speed) / lerp(P.bound(speed), P.SKIM, swift)) % 1;
           P.run(o, this.phase, speed);
+          if (swift > 0) {
+            P.skim(stroke, this.phase, time);
+            for (let c = 0; c < P.COUNT; c++) o[c] = lerp(o[c], stroke[c], swift);
+          }
           // Into a start or a new way with the whole body, low and leaning.
           const push = clamp((speed - this.pace) / Math.max(dt, 0.001) / 40, 0, 1);
           this.brace = damp(this.brace, Math.max(push, smooth(1.2, 2.6, Math.abs(angleDelta(this.yaw, p.yaw)))), 14, dt);
@@ -273,6 +303,10 @@ export class PlayerActor {
     this.hover += ((p.state === 'meditate' ? 0.35 + Math.sin(time * 1.5) * 0.06 : riding ? 0.13 : fly ? 0.32 + Math.sin(time * 2.2) * 0.05 : 0) - this.hover) * Math.min(1, dt * 4);
     const [sin, cos] = [Math.sin(this.yaw), Math.cos(this.yaw)];
     f.group.position.set(x + cos * aside + sin * ahead, y + this.hover, z - sin * aside + cos * ahead);
+    this.sling(p, w, dt, sin, cos);
+    if (spin) this.spin = spin % (Math.PI * 2);
+    else this.spin = damp(this.spin > Math.PI ? this.spin - Math.PI * 2 : this.spin, 0, 14, dt);
+    f.spin = Math.abs(this.spin) < 0.002 ? 0 : this.spin;
     // On the sword the body goes with the slope.
     this.slope = damp(this.slope, riding && speed > 3 ? clamp(-Math.atan2(p.vy, speed), -0.6, 0.6) * 0.8 : 0, 9, dt);
     f.group.rotation.set(this.slope, this.yaw, 0, 'YXZ');
@@ -388,6 +422,9 @@ function sweeping(o: Float32Array, time: number) {
   o[P.at.by] += Math.max(0, Math.cos(time * 1.7)) * 0.1;
 }
 
+/** Seconds to get down and put the weapon away. */
+const BEG = 1;
+
 /** Thrown up into the air by a blow. */
 const lifted = (e: Enemy) => e.state === 'lifted';
 
@@ -421,6 +458,8 @@ export class PersonActor {
       blend = fade;
     };
     f.draw = -1;
+    // Put down once, it stays down, unless they are left alone and take heart.
+    f.laid = e.state === 'yield' ? f.laid || (kneels(e) && e.t > BEG * 0.52) : e.state === 'dead' && f.laid;
     const moves = MASTER_MOVES[e.kind]?.[attack] ?? OWN[e.kind]?.[attack] ?? MOVES[attack] ?? MOVES.slash;
     const ends = MASTER_ENDS[e.kind] ?? ENDS[e.kind];
     if (e.state === 'windup') {
@@ -439,7 +478,17 @@ export class PersonActor {
       o[P.at.turn] = e.t * 1.7;
       plant = false;
     } else if (kneels(e)) {
-      play('kneel', e.t / 0.9, 0.18);
+      play(e.kind === 'archer' ? 'surrenderBow' : 'surrender', e.t / BEG, 0.12);
+      if (e.t > BEG) {
+        // The clasped hands shake, and the head goes down between two looks up.
+        const plead = Math.sin(time * 2.1 + e.id);
+        o[P.at.ry] += Math.sin(time * 13) * 0.012 * Math.max(0, plead);
+        o[P.at.ly] += Math.sin(time * 13) * 0.012 * Math.max(0, plead);
+        o[P.at.chestX] += 0.12 - plead * 0.12;
+        o[P.at.headX] += 0.14 - plead * 0.2;
+      }
+    } else if (e.state === 'yield' && f.laid && e.t < MERCY.rise) {
+      play('thanks', e.t / MERCY.rise, 0.1);
     } else if (e.state === 'dead') {
       if (ends) play(ends, e.t / (e.kind in MASTER_ENDS ? YIELD : 1.6), 0.2);
       else play('dead', e.t / 0.9, 0.08);
@@ -447,7 +496,7 @@ export class PersonActor {
     } else if (speed > 0.4 && !ghost) {
       this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
       const ready = P.READY[e.kind];
-      P.gait(o, this.phase, speed, e.kind === 'guardian' || e.kind === 'sealer' ? 'heavy' : e.kind === 'archer' ? 'free' : 'armed');
+      P.gait(o, this.phase, speed, e.kind === 'guardian' || e.kind === 'sealer' ? 'heavy' : e.kind === 'archer' || f.laid ? 'free' : 'armed');
       if (f.hangs || e.kind === 'sealer') {
         // A long pole would drag on the ground behind a runner, and a seal is not swung.
         const carried = e.alert && ready ? ready : P.STAND[e.kind];
@@ -592,7 +641,7 @@ export class Actors {
   readonly player = new PlayerActor();
   private readonly enemies = new Map<number, EnemyActor>();
   private readonly sketches = new Map<number, Sketch>();
-  private readonly people: { figure: Figure; id: string; name: string; yaw: number; met: number }[] = [];
+  private readonly people: { figure: Figure; id: string; name: string; yaw: number; met: number; guest?: boolean }[] = [];
 
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
@@ -602,6 +651,18 @@ export class Actors {
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
       this.people.push({ figure, id: n.look ?? n.id, name: n.id, yaw: n.yaw, met: 9 });
+    }
+  }
+
+  /** Once the picture is finished, those who were spared sit by the noodle stall like anybody else. */
+  private seatGuests() {
+    for (const [id, x, z] of [['abbot', 9.4, 169.6], ['lastlamp', 8.4, 172.4], ['copyist', 9.6, 175.2]] as const) {
+      const figure = new Figure(id, { ...OUTFITS[id], weapon: undefined }, 1);
+      const yaw = Math.atan2(12.8 - x, 172.2 - z);
+      figure.group.position.set(x, this.w.floor(x, z, 99), z);
+      figure.group.rotation.y = yaw;
+      this.group.add(figure.group);
+      this.people.push({ figure, id, name: id, yaw, met: 9, guest: true });
     }
   }
 
@@ -617,6 +678,7 @@ export class Actors {
   update(dt: number, time: number, x: number, y: number, z: number) {
     const p = this.w.player;
     this.player.update(p, this.w, dt, time, x, y, z);
+    if (this.w.finished && this.w.region.id === 'valley' && !this.people.some((n) => n.guest)) this.seatGuests();
     const seen = new Set<number>();
     for (const e of this.w.enemies) {
       const d = Math.hypot(e.x - p.x, e.z - p.z);
@@ -649,7 +711,7 @@ export class Actors {
       // Whoever crosses swords is drawn as the one who fights.
       g.visible = d < 90 && n.id !== this.w.duel?.master.id;
       if (!g.visible) continue;
-      const want = d < 6 || (d < 13 && amazed(this.w, n.name)) ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
+      const want = d < 6 || (d < 13 && !n.guest && amazed(this.w, n.name)) ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
       g.rotation.y = dampAngle(g.rotation.y, want, 3, dt);
       n.figure.distant = d > 45;
       const o = n.figure.target;
@@ -660,7 +722,7 @@ export class Actors {
       // Whoever has a hand free greets a guest, once each visit.
       n.met = d > 9 ? -1 : n.met < 0 ? (d < 4.5 ? 0 : -1) : n.met + dt;
       // Someone who has come up a tier is seen from farther off, and is bowed to for longer.
-      const awe = d < 13 && !OUTFITS[n.id].weapon && amazed(this.w, n.name);
+      const awe = d < 13 && !n.guest && !OUTFITS[n.id].weapon && amazed(this.w, n.name);
       const greets = awe || (n.met >= 0.35 && n.met < 1.7 && !OUTFITS[n.id].weapon);
       if (greets) o.set(P.SALUTE);
       if (awe) {

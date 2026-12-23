@@ -64,6 +64,7 @@ Birth, karma, ways, the four houses, storms and the heart demon. The design and 
   `main.ts` answers the `travel` event with a new `Stage`.
 - Every realm opens by rank alone (`RANKING.realm`, `World.ripe`), so fighting is always enough. Essence only lends a glow (`GLOW`) that makes insight come faster for a while.
 - Movement: swift step (`SWIFT`: Shift held, a way tapped twice, the stick past its ring) and the bamboo sling (`src/sim/bamboo.ts`, view in `src/view/bows.ts`).
+- `src/sim/vault.ts`: a rider who nears a gulf gets a moment to leap (`player.leapFor`), and one press is thrown so that it lands. A miss goes back above the edge. `Region.run` places the banners (`src/view/banners.ts`); `pace` in `src/main.ts` slows the clock.
 - `src/sim/mercy.ts`: weak foes kneel or flee, and so does the last of a band (`lastOfBand`); spared, cut down or left waiting, they teach the same. `World.onWaited` may decide what follows the wait. `settings.ease` gives more time to deflect and is on by default on touch screens.
 - Echo Step: `World.echoTarget` finds the lamp near the line of sight, `ECHO` has its numbers. Open Hand: `World.paint`
   lays a bridge and leans it towards a rock near the line of sight, `PAINT` has its numbers.

@@ -1,3 +1,4 @@
+import { VAULT, vault, watchLeap } from './vault';
 import { catchStem, stepStem, toStem } from './bamboo';
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
@@ -326,6 +327,16 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     }
   }
 
+  // Whoever has missed the leap is not left at the bottom, a long climb away.
+  if (p.over && p.state !== 'sink') {
+    if (p.y < p.leapY - VAULT.lost) {
+      p.over = false;
+      p.leapFor = p.vault = 0;
+      enter(p, 'sink');
+      return;
+    }
+    if (p.grounded && p.state !== 'ride') p.over = false;
+  }
   if (p.state === 'ride') {
     if (stepRide(w, input, wish, dt)) return;
     enter(p, 'move');
@@ -682,13 +693,16 @@ function settle(w: World, wish: number) {
 /** Over the ground on the flat of the sword: downhill gathers speed, and a leap keeps it. False when it ends. */
 function stepRide(w: World, input: Input, wish: number, dt: number): boolean {
   const p = w.player;
-  if (!canRide(w) || input.fly || p.wantAttack > 0 || p.wantDodge > 0) return false;
+  p.vault -= dt;
+  if (!canRide(w) || (p.vault <= 0 && (input.fly || p.wantAttack > 0 || p.wantDodge > 0))) return false;
   let speed = Math.hypot(p.vx, p.vz);
   let heading = speed > 1 ? Math.atan2(p.vx, p.vz) : p.yaw;
-  if (wish > 0.05) {
+  if (wish > 0.05 && p.vault <= 0) {
     // The faster, the wider the turn.
     const most = RIDE.turn * (p.grounded ? 1 : 0.4) * clamp(24 / Math.max(speed, 6), 0.7, 2.6) * dt;
     heading += clamp(angleDelta(heading, Math.atan2(input.mx, input.mz)), -most, most);
+    // From a stand the rider turns on the spot.
+    if (speed <= 1) p.yaw = heading;
   }
   const onTerrain = p.grounded && !p.onWater && Math.abs(p.y - w.terrain.height(p.x, p.z)) < 0.3;
   const [sx, sz] = onTerrain ? w.terrain.slope(p.x, p.z) : [0, 0];
@@ -713,7 +727,9 @@ function stepRide(w: World, input: Input, wish: number, dt: number): boolean {
   if (speed > 0.5) p.yaw = dampAngle(p.yaw, Math.atan2(p.vx, p.vz), 12, dt);
   p.sprinting = speed > RIDE.cruise + 2;
 
-  if (p.wantJump > 0 && p.coyote > 0) {
+  watchLeap(w, p, heading, dt);
+  if (p.wantJump > 0 && p.leapFor > 0) vault(w, p);
+  else if (p.wantJump > 0 && p.coyote > 0) {
     p.wantJump = p.coyote = 0;
     // Leaving the ground on a rise throws the rider higher.
     p.vy = RIDE.jump + Math.max(0, p.vy) * 0.6;
@@ -762,7 +778,9 @@ function stepRide(w: World, input: Input, wish: number, dt: number): boolean {
     p.coyote = JUMP.coyote;
     p.jumps = 0;
     if (wet && Math.floor(w.time * 9) !== Math.floor((w.time - TICK) * 9)) w.emit({ type: 'splash', x: p.x, z: p.z });
-    if (!wet && floor > 0.5 && steep < 0.7) w.safe = { x: p.x, y: p.y, z: p.z };
+    if (!wet && p.leapFor <= 0) p.over = false;
+    p.vault = 0;
+    if (!wet && !p.over && floor > 0.5 && steep < 0.7) w.safe = { x: p.x, y: p.y, z: p.z };
   } else {
     if (was) p.vy = rising;
     p.grounded = false;

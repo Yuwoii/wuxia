@@ -33,11 +33,11 @@ export const kneels = (e: Enemy) => e.state === 'yield' && !e.leaving;
 
 /** Whether a foe is a whole tier below the player, and would rather not. */
 export const outgrown = (w: World, e: Enemy) =>
-  !w.boss && !w.tribulation && !w.duel && !w.bout && (KNEEL.includes(e.kind) || RUN.includes(e.kind)) && e.rank <= w.player.rank - PER_TIER;
+  !w.boss && !w.tribulation && !w.duel && !w.writing && !w.bout && (KNEEL.includes(e.kind) || RUN.includes(e.kind)) && e.rank <= w.player.rank - PER_TIER;
 
 /** Whether this is the last one standing of a band that has lost others. */
 export function lastOfBand(w: World, e: Enemy) {
-  if (!KNEEL.includes(e.kind) || w.boss || w.tribulation || w.duel || w.bout || !w.felled) return false;
+  if (!KNEEL.includes(e.kind) || w.boss || w.tribulation || w.duel || w.writing || w.bout || !w.felled) return false;
   if (w.time - w.felled.time > MERCY.lately || dist2(e.x, e.z, w.felled.x, w.felled.z) > MERCY.near) return false;
   return !w.enemies.some((o) => o !== e && KNEEL.includes(o.kind) && o.state !== 'dead' && o.state !== 'yield' && dist2(o.x, o.z, e.x, e.z) < MERCY.near);
 }

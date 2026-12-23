@@ -644,7 +644,7 @@ function person(o: Outfit) {
 
 /** Weapons lie along +z from the right hand, except the bow, which stands along +z in the left. */
 function arm(t: Tailor, kind: Outfit['weapon']) {
-  const put = (g: THREE.BufferGeometry, color: string, shade?: (x: number, y: number, z: number) => number) => t.solid(g.translate(...(REST.handR as Vec)).translate(0, -0.035, 0), color, ID.handR, shade);
+  const put = (g: THREE.BufferGeometry, color: string, shade?: (x: number, y: number, z: number) => number) => t.solid(g.translate(...(REST.handR as Vec)).translate(0, -0.035, 0), color, ID.heldR, shade);
   switch (kind) {
     case 'sabre': {
       // A broad curved blade, widest near its tip.
@@ -809,10 +809,10 @@ function arm(t: Tailor, kind: Outfit['weapon']) {
       const y = hy - 0.035;
       // The belly faces the archer, who is towards +y from the hand.
       const stave = table([[0, 0.13, -0.68], [0.08, 0.115, -0.6], [0.3, 0.0, -0.33], [0.5, 0.0, 0], [0.7, 0.0, 0.33], [0.92, 0.115, 0.6], [1, 0.13, 0.68]]);
-      t.sheet({ rows: 18, cols: 5, closed: true, color: '#4a3226', tie: ID.handL,
+      t.sheet({ rows: 18, cols: 5, closed: true, color: '#4a3226', tie: ID.heldL,
         point: (v, u) => { const [d, z] = stave(v); const r = 0.009 + Math.sin(v * 3.14) * 0.012; return [hx + Math.sin(u * 6.283) * r, y + d + Math.cos(u * 6.283) * r, z]; } });
       for (const s of [-1, 1]) {
-        t.sheet({ rows: 1, cols: 3, closed: true, color: '#d8cfb8', tie: (v) => [[v ? ID.nock : ID.handL, 1]],
+        t.sheet({ rows: 1, cols: 3, closed: true, color: '#d8cfb8', tie: (v) => [[v ? ID.nock : ID.heldL, 1]],
           point: (v, u) => [hx + Math.sin(u * 6.283) * 0.004, y + lerp(0.125, 0.185, v), lerp(s * 0.64, 0, v) + Math.cos(u * 6.283) * 0.004] });
       }
       const n = REST.arrow;

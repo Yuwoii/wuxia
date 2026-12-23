@@ -1,6 +1,6 @@
 /**
  * The end of the story, around the tenth tier, and what the climb after it means. docs/LORE.md says why it goes like this.
- * Words only: the rules that show them are not built yet.
+ * Words only: the rules are in src/sim/ending.ts. SIGNING is not built yet.
  */
 
 /** The four treasures, one from each of those the hero let live and one from a friend. */

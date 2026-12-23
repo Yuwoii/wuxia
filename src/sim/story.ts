@@ -6,6 +6,10 @@ import { ECHO, PAINT } from './tuning';
 import { SECT_OF_NPC } from './sects';
 import type { World } from './world';
 import { PEOPLE } from '../lore/names';
+import { AFTERWARDS, GIFTS } from '../lore/ending';
+import { TIERS } from '../lore/ranks';
+import { place } from './cultivation';
+import { brushWaits, readyToWrite } from './ending';
 
 /** What people say, by realm. Who they are, and why they say it, is in docs/LORE.md. */
 const LINES: Record<string, string[][]> = {
@@ -69,6 +73,15 @@ export function talk(w: World, npc: Npc) {
     meetMaster(w, npc);
     return;
   }
+  if (npc.id === 'porter' && brushWaits(w)) {
+    w.receive('brush');
+    return;
+  }
+  if (npc.id === 'cook' && w.finished && !w.dined) {
+    w.dined = true;
+    w.emit({ type: 'dinner' });
+    return;
+  }
   const house = SECT_OF_NPC[npc.id];
   // The Elder says first what he has to say to each realm. Only then does he speak of his house.
   const told = `elder ${w.fallen.has(w.region.id) ? 'after' : w.player.realm}`;
@@ -91,7 +104,7 @@ export function talk(w: World, npc: Npc) {
     w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...npc.talks[Math.min(n, npc.talks.length - 1)]] });
     return;
   }
-  w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...(w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)])] });
+  w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...(w.finished && AFTERWARDS[npc.id] ? AFTERWARDS[npc.id] : w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)])] });
 }
 
 export interface Objective {
@@ -101,6 +114,39 @@ export interface Objective {
   y: number;
 }
 
+/** Where to go for a region, from where the player is: the arena, or the boat on the way there. */
+function wayTo(w: World, id: World['region']['id']) {
+  const { arena, ferry, onward: boat } = w.region;
+  const order = ['valley', 'farbank', 'inkstone'];
+  if (id === w.region.id) return { x: arena!.x, y: arena!.top, z: arena!.z };
+  const by = boat && order.indexOf(id) > order.indexOf(w.region.id) ? boat : ferry;
+  return { x: by.x, y: w.terrain.height(by.x, by.z), z: by.z };
+}
+
+/** After the three bosses: their treasures one after another, the brush, the whole word, and dinner. */
+export function epilogue(w: World): Objective | null {
+  if (w.fallen.size < 3 || w.dined) return null;
+  const p = w.player;
+  const here = { x: p.x, y: p.y, z: p.z };
+  const stall = w.region.id === 'valley';
+  if (w.finished) return { text: 'Everyone is hungry. Go down to Aunt Qiu', ...(stall ? { x: 12.8, y: 4, z: 172.2 } : wayTo(w, 'valley')) };
+  const homes = ['valley', 'farbank', 'inkstone'] as const;
+  const places = { valley: 'the valley', farbank: 'Lantern Gorge', inkstone: 'the Inkstone' };
+  const i = homes.findIndex((_, n) => !p.treasures.includes(GIFTS[n].id));
+  if (i >= 0) {
+    const [g, id] = [GIFTS[i], homes[i]];
+    const depth = (g.tier - 1) * 10;
+    // Above this the climb itself is the goal, and the panel shows it.
+    if (w.deepestAllowed < depth) return null;
+    if (id !== w.region.id) return { text: `${g.from} waits in ${places[id]}`, ...wayTo(w, id) };
+    if (w.deep === null || w.deep < depth) return { text: `Have ${places[id]} repainted at ${TIERS[g.tier - 1].name} or deeper, and face ${g.from} again`, ...here };
+    return { text: `Face ${g.from} again`, ...wayTo(w, id) };
+  }
+  if (place(p.rank).tier < GIFTS[3].tier - 1) return null;
+  if (!readyToWrite(w)) return { text: 'Young Tao has something for you', ...(stall ? { x: -9.2, y: 4, z: 199 } : wayTo(w, 'valley')) };
+  return { text: w.written ? 'Finish the word on the first peak' : 'Write the whole word on the first peak', ...wayTo(w, 'valley') };
+}
+
 /** To the boat that goes on to the next region, until its boss is beaten too. */
 function onward(w: World): Objective | null {
   const boat = w.region.onward;
@@ -108,6 +154,7 @@ function onward(w: World): Objective | null {
 }
 
 export function objective(w: World): Objective | null {
+  if (w.fallen.size >= 3) return epilogue(w);
   if (w.region.id === 'farbank') {
     const shrine = w.region.shrines[w.goalShrine];
     if (shrine && w.canBreakThrough) return { text: `Meditate at the ${shrine.name} to break through`, x: shrine.x, y: shrine.level, z: shrine.z };
@@ -122,7 +169,15 @@ export function objective(w: World): Objective | null {
     if (shrine) {
       const at = { x: shrine.x, y: shrine.level, z: shrine.z };
       if (w.canBreakThrough) return { text: `Meditate at the ${shrine.name} to break through`, ...at };
-      return { text: shrine.id === 0 ? 'Fight your way up the long slope' : 'Ride down from the shoulder, leap the crack, and fight at the studio', ...at };
+      if (shrine.id === 0) return { text: 'Fight your way up the long slope', ...at };
+      const p = w.player;
+      const { x, z, dx, dz, long } = w.region.run!;
+      const down = (x - p.x) * dx + (z - p.z) * dz;
+      if (p.y > 36 && p.z < -90 && down > long + 20) return { text: 'Fight your way to the studio', ...at };
+      // First to where the ride starts, then to the edge.
+      const to = down > -4 && down < long && p.y > 40 ? long : 0;
+      const [ax, az] = [x - dx * to, z - dz * to];
+      return { text: 'Ride your sword down between the red banners, and leap the crack', x: ax, y: w.terrain.height(ax, az), z: az };
     }
     const first = w.region.sketch![0];
     return w.player.y > 45 ? { text: 'Follow the sketched line up to the light on the ink stick', x: STICK.x, y: STICK.top, z: STICK.z } : { text: 'Ink the sketched line at the edge of the terrace', x: first.ax, y: first.ay, z: first.az };

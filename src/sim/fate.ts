@@ -196,8 +196,8 @@ export class Fate {
     if (b?.root === 'sharp') g.insight *= 1.15;
     if (b?.root === 'dull') g.insight *= 0.9;
     if (b?.body === 'jade') [g.hp, g.qi] = [1.15, 0.85];
-    if (b?.body === 'flawless') g.hp = g.qi = g.blade = 1.08;
-    if (b && this.purity >= FATE.whole) g.intent *= 1.25;
+    if (b?.body === 'flawless') g.hp = g.qi = g.blade = 1.05;
+    if (b && this.purity >= FATE.whole) g.intent *= 1.15;
     if (this.path === 'crooked') g.deflect += PATHS.window;
     if (this.sect === 'sleeves') g.insight *= 0.9;
     if (this.sect === 'beggars') for (const k of ['hp', 'qi', 'blade', 'art', 'flash', 'insight'] as const) g[k] *= BEGGAR.share;
@@ -470,12 +470,12 @@ export class Fate {
     }
     if (this.cloud) {
       this.cloudFor += TICK;
-      const calm = w.boss || w.duel || w.bout || w.tribulation || !w.inCombat;
+      const calm = w.boss || w.duel || w.writing || w.bout || w.tribulation || !w.inCombat;
       if (this.cloudFor > STORM.wait && this.faced > 2.5 && this.faced - TICK <= 2.5 && !calm && this.worthy() && w.rng() < STORM.chance) this.breakStorm(false);
     }
     const s = this.storm;
     if (!s) return;
-    if (w.boss || w.duel || w.bout || w.tribulation) return;
+    if (w.boss || w.duel || w.writing || w.bout || w.tribulation) return;
     s.next -= TICK;
     if (s.left > 0 && s.next <= 0) {
       s.left--;

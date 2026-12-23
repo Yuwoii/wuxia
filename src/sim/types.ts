@@ -4,6 +4,7 @@ import type { Path, SectId } from './sects';
 import type { Step } from './cultivation';
 import type { Vessels } from './meridians';
 import type { TwistId } from './twists';
+import type { TreasureId } from './ending';
 import type { Attack, StrikeShape } from './tuning';
 
 export interface Input {
@@ -68,6 +69,8 @@ export interface Player {
   /** Vessels whose great knot works, and the option chosen for each of the WAYS, or -1. */
   circuit: number[];
   ways: number[];
+  /** What the three who were spared gave, and the friend. */
+  treasures: TreasureId[];
   /** Seconds that the fifth stroke has been held back. */
   charge: number;
   /** The cut that a dodge has kept, and for how long. */
@@ -96,6 +99,13 @@ export interface Player {
   guarding: boolean;
   /** Seconds that the settings add to the moment for a deflection. */
   ease: number;
+  /** Riding: seconds left of the moment to leap a gulf, and where that leap comes down. */
+  leapFor: number;
+  leapX: number; leapY: number; leapZ: number;
+  /** Seconds left of that leap, which nothing turns aside. */
+  vault: number;
+  /** Has come to a gulf, and not to firm ground since. */
+  over: boolean;
   /** Seconds that the sword stays still because someone has just knelt before it. */
   stay: number;
   /** Seconds until a guard raised out of a cut lets the sword go again. */
@@ -283,6 +293,7 @@ export type GameEvent =
   | { type: 'bout'; kind: 'trial' | 'rival' | 'demon' } | { type: 'demon'; how: 'owned' | 'struck' } | { type: 'envy'; what: 'cloud' | 'breaks' | 'called' | 'done' | 'clean' }
   | { type: 'frost'; x: number; y: number; z: number; r: number; great: boolean } | { type: 'frozen'; x: number; y: number; z: number; /** 0 for the player. */ enemy: number }
   | { type: 'chime'; x: number; y: number; z: number; notes: number } | { type: 'yong'; x: number; y: number; z: number }
+  | { type: 'treasure'; id: TreasureId } | { type: 'write'; stroke: number } | { type: 'stroke'; n: number } | { type: 'oldSelf'; n: number; down: boolean } | { type: 'whole' } | { type: 'dinner' }
   | { type: 'died' } | { type: 'respawn' };
 
 export interface Save {
@@ -321,4 +332,10 @@ export interface Save {
   deepest?: Partial<Record<Region['id'], number>>;
   /** Birth, body, karma and house. Missing in saves from before there were any. */
   fate?: Partial<FateSave>;
+  /** The four treasures, and how far the end of the story has got. */
+  treasures?: string[];
+  written?: number;
+  faced?: number;
+  finished?: boolean;
+  dined?: boolean;
 }

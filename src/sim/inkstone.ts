@@ -15,7 +15,7 @@ const SHOULDER = 72;
 const CRACKS = [0.84, -0.92];
 
 /** Starts beside the shrine and points back up the hill. */
-const CHUTE = { x: 187, z: -88, dx: 0.669, dz: 0.743 };
+export const CHUTE = { x: 187, z: -88, dx: 0.669, dz: 0.743 };
 
 const PATHS: Path[] = [
   [[0, 203], [-10, 176], [-22, 148], [20, 118], [74, 92], [132, 74], [178, 44], [196, 2], [192, -44], [190, -72]],
@@ -165,7 +165,7 @@ export const INKSTONE: Region = {
     phases: [['He has watched you longer than you thought', '"Yes. Like that. I have it now."'], ['There is nothing left to copy', 'He lifts the brush for a line of his own']],
     won: ['始', 'The first line is drawn', 'It is crooked, and it is his. He laughs until he has to sit down. The wind has gone from the lake.'],
   },
-  wind: true,
+  wind: true, run: { ...CHUTE, long: 43 },
   ferry: { x: -6, z: 203, to: 'farbank' },
   npcs: [
     {

@@ -53,6 +53,12 @@ export class Figure {
   readonly material: THREE.MeshToonMaterial;
   /** Extra turn of the whole body, for somersaults. */
   flip = 0;
+  /** Turn about the long axis of the body, however the body is tipped. */
+  spin = 0;
+  /** The weapon lies on the ground, and stays there. */
+  laid = false;
+  private down = 0;
+  private readonly place = new THREE.Matrix4();
   /** 0..1, how close the elbows are held to the ribs. */
   tuck = 0;
   /** Too far away for anyone to see cloth move. */
@@ -138,7 +144,26 @@ export class Figure {
     for (let i = 0; i < COUNT; i++) p[i] = this.target[i] + this.offset[i] * left;
     this.solve(planted);
     this.group.updateMatrixWorld(true);
+    if (this.laid || this.down > 0) this.putDown(dt);
     if (this.skirt.length && !this.distant) this.sway(dt, time);
+  }
+
+  /** Flat on the ground before the knees, from where the hand let it go. */
+  private putDown(dt: number) {
+    const bow = this.outfit.weapon === 'bow';
+    const held = this.bones[bow ? 'heldL' : 'heldR'];
+    if (this.down === 0) {
+      xAxis.set(0, 1, 0);
+      zAxis.set(1, 0, 0.14).normalize();
+      yAxis.crossVectors(zAxis, xAxis);
+      this.place.makeBasis(xAxis, yAxis, zAxis).setPosition(bow ? 0.06 : -0.4, 0.04, 0.62).premultiply(this.group.matrixWorld);
+    }
+    this.down = this.laid ? Math.min(1, this.down + dt * 9) : Math.max(0, this.down - dt * 5);
+    m1.copy(held.parent!.matrixWorld).invert().multiply(this.place).decompose(v1, q1, v2);
+    const k = smooth(0, 1, this.down);
+    held.position.copy(v1).multiplyScalar(k);
+    held.quaternion.identity().slerp(q1, k);
+    held.updateMatrixWorld(true);
   }
 
   private solve(planted: boolean) {
@@ -147,6 +172,7 @@ export class Figure {
     const turn = (bone: THREE.Bone, world: THREE.Quaternion, parent: THREE.Quaternion) => bone.quaternion.copy(q1.copy(parent).invert()).multiply(world);
 
     b.root.quaternion.setFromEuler(euler.set(p[at.pitch] + this.flip, p[at.turn], p[at.roll]));
+    if (this.spin) b.root.quaternion.multiply(q1.setFromAxisAngle(v1.set(0, 1, 0), this.spin));
     v1.set(0, MIDDLE, 0);
     b.root.position.set(0, p[at.up], 0);
     if (p[at.mid]) b.root.position.addScaledVector(v1, p[at.mid]).sub(v2.copy(v1).applyQuaternion(b.root.quaternion).multiplyScalar(p[at.mid]));

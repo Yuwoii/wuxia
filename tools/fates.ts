@@ -2,9 +2,13 @@
  * How much stronger do birth, way and house make a player? npx tsx tools/fates.ts [seeds] [part of a name]
  * A bot fights at tier 10 against a boss, and against three waves of three. For each build it finds how strong the foes
  * may be before the bot loses half of its fights. Plain is 1.00, and nothing should be above 1.25.
+ * `npx tsx tools/fates.ts 40 demon` fights the heart demon with bots that miss more or less of what is coming.
+ * `npx tsx tools/fates.ts 4 envy` plays the valley and counts the clouds.
  */
+import { readHabits, startBout } from '../src/sim/bouts';
 import { CHAPTERS } from '../src/sim/regions';
-import type { Birth, Fate } from '../src/sim/fate';
+import { Bot, SKILLS } from '../src/sim/bot';
+import { FATE, type Birth, type Fate } from '../src/sim/fate';
 import { dist2, makeRng, yawTo } from '../src/sim/math';
 import type { Path, SectId } from '../src/sim/sects';
 import { ENEMIES, TICK } from '../src/sim/tuning';
@@ -12,7 +16,9 @@ import { type Enemy, idleInput } from '../src/sim/types';
 import { World } from '../src/sim/world';
 
 interface Build { name: string; birth?: Partial<Birth>; path?: Path; sect?: SectId; storm?: boolean; purity?: number }
-type Scene = 'boss' | 'waves';
+type Scene = 'boss' | 'waves' | 'demon';
+/** How long the last fight took, and the health that was left. */
+const last = { time: 0, hp: 0 };
 const RANK = 282;
 
 function fight(b: Build, scene: Scene, k: number, seed: number, guard: number, notice = 0.93): boolean {
@@ -45,6 +51,10 @@ function fight(b: Build, scene: Scene, k: number, seed: number, guard: number, n
   if (b.storm) {
     f.cloud = true;
     f.callStorm();
+  }
+  if (scene === 'demon') {
+    f.habits = ['left', 'left', 'left', 'right', 'deflect', 'deflect', 'left', 'left'];
+    startBout(w, p, { kind: 'demon', rule: { rule: 'win', need: 1, seconds: Infinity, foes: ['demon'] }, readings: readHabits(f.habits, 1) });
   }
   let judged = 0;
   let plan = '';
@@ -96,6 +106,11 @@ function fight(b: Build, scene: Scene, k: number, seed: number, guard: number, n
   };
   for (let t = 0; t < 240; t += TICK) {
     w.step(think());
+    Object.assign(last, { time: t, hp: p.hp / w.realm.hp });
+    if (scene === 'demon') {
+      if (w.bout && w.bout.foes[0].state !== 'yield') continue;
+      return !!w.bout;
+    }
     if (w.events.some((e) => e.type === 'died')) return false;
     if (scene === 'boss' ? w.events.some((e) => e.type === 'bossDown') : !w.enemies.some((e) => e.state !== 'dead')) {
       if (!waves) return true;
@@ -128,6 +143,40 @@ const BUILDS: Build[] = [
   { name: 'all chime-flawless-right-sleeves', birth: { blood: 'chime', body: 'flawless' }, path: 'right', sect: 'sleeves' },
   { name: 'all chime-flawless-dark-borrowed', birth: { blood: 'chime', body: 'flawless' }, path: 'dark', sect: 'borrowed' },
 ];
-const plain = { boss: edge({ name: 'plain' }, 'boss'), waves: edge({ name: 'plain' }, 'waves') };
-console.log('plain'.padEnd(36), 'beats', plain.boss.toFixed(2), plain.waves.toFixed(2));
-for (const b of BUILDS) if (!process.argv[3] || new RegExp(process.argv[3]).test(b.name)) console.log(b.name.padEnd(36), 'boss', (edge(b, 'boss') / plain.boss).toFixed(2), ' waves', (edge(b, 'waves') / plain.waves).toFixed(2));
+const mode = process.argv[3];
+if (mode === 'demon') {
+  for (const notice of [0.4, 0.6, 0.8, 0.93]) {
+    let [won, time, hp] = [0, 0, 0];
+    for (let q = 1; q <= seeds; q++) {
+      if (fight({ name: 'plain' }, 'demon', 1, q * 7, 0.4, notice)) [won, hp] = [won + 1, hp + last.hp];
+      time += last.time;
+    }
+    console.log(`sees ${notice * 100}% of what comes: wins ${Math.round((won / seeds) * 100)}%, ${(time / seeds).toFixed(0)}s, ${Math.round((hp / Math.max(1, won)) * 100)}% health left`);
+  }
+} else if (mode === 'envy') {
+  // Heaven looks at everybody at once here, since the valley is over before it would.
+  FATE.envied = 0;
+  for (const [skill, body] of [['novice', 'mortal'], ['steady', 'mortal'], ['master', 'mortal'], ['steady', 'jade'], ['steady', 'flawless'], ['master', 'flawless']] as const) {
+    const counts = { cloud: 0, breaks: 0, minutes: 0, deaths: 0 };
+    for (let q = 1; q <= seeds; q++) {
+      const w = new World(q);
+      const bot = new Bot(w, SKILLS[skill], q * 31);
+      w.fate.be({ blood: 'plain', body, root: 'middling' });
+      while (w.time < 1500 && !w.bossDown) {
+        w.step(bot.think());
+        for (const e of w.events) {
+          if (e.type === 'died') counts.deaths++;
+          if (e.type === 'envy' && (e.what === 'cloud' || e.what === 'breaks')) counts[e.what]++;
+        }
+        // A cloud that hangs for two minutes is called down, as a player would.
+        if (w.fate.cloudFor > 120 && w.fate.cloud) w.fate.callStorm();
+      }
+      counts.minutes += w.time / 60;
+    }
+    console.log(`${skill} ${body}: a cloud every ${(counts.minutes / counts.cloud).toFixed(1)} min, ${counts.breaks} of ${counts.cloud} broke by themselves, ${counts.deaths} deaths in ${counts.minutes.toFixed(0)} min`);
+  }
+} else {
+  const plain = { boss: edge({ name: 'plain' }, 'boss'), waves: edge({ name: 'plain' }, 'waves') };
+  console.log('plain'.padEnd(36), 'beats', plain.boss.toFixed(2), plain.waves.toFixed(2));
+  for (const b of BUILDS) if (!mode || new RegExp(mode).test(b.name)) console.log(b.name.padEnd(36), 'boss', (edge(b, 'boss') / plain.boss).toFixed(2), ' waves', (edge(b, 'waves') / plain.waves).toFixed(2));
+}

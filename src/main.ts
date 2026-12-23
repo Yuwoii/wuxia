@@ -17,7 +17,9 @@ import { Effects } from './view/fx';
 import { InkPass, keepMask, shared } from './view/ink';
 import { MOODS, nightOf, setMood, type Mood } from './view/mood';
 import { Scenery } from './view/scenery';
+import { Banners } from './view/banners';
 import { Signs } from './view/signs';
+import { Word } from './view/word';
 
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 const root = document.getElementById('ui')!;
@@ -46,8 +48,10 @@ class Stage {
   readonly scene = new THREE.Scene();
   readonly scenery: Scenery;
   readonly signs: Signs;
+  readonly banners: Banners;
   readonly actors: Actors;
   readonly effects: Effects;
+  private readonly word: Word | null;
   readonly view: ChaseCamera;
   readonly sun = new THREE.DirectionalLight();
   readonly sky = new THREE.HemisphereLight();
@@ -64,9 +68,12 @@ class Stage {
     this.light();
     this.scenery = new Scenery(w, fine ? 1 : 0.4);
     this.signs = new Signs(w);
+    this.banners = new Banners(w);
     this.actors = new Actors(w);
     this.effects = new Effects(w, () => this.actors.player.figure.mesh);
     this.view = new ChaseCamera(w);
+    this.word = this.region.id === 'valley' ? new Word(w) : null;
+    if (this.word) this.scene.add(this.word.group);
     const size = fine ? 2048 : 1024;
     const reach = fine ? 42 : 28;
     this.sun.castShadow = true;
@@ -74,7 +81,7 @@ class Stage {
     this.sun.shadow.bias = -0.0008;
     this.sun.shadow.normalBias = 0.06;
     Object.assign(this.sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 260 });
-    this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.signs.group, this.actors.group, this.effects.group);
+    this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.signs.group, this.banners.group, this.actors.group, this.effects.group);
     if (fine) keepMask(this.scene);
     this.cut();
   }
@@ -82,7 +89,7 @@ class Stage {
   /** Sets the hour of the picture, which a repainting may change. */
   light() {
     const day = MOODS[this.region.id];
-    const m = (this.mood = this.w.rule === 'night' ? nightOf(day) : day);
+    const m = (this.mood = this.w.rule === 'night' || (this.w.finished && !this.w.dined && this.region.id === 'valley') ? nightOf(day) : day);
     setMood(m, shared.uMist.value);
     this.sun.color.set(m.sunLight);
     this.from.set(...m.sunFrom);
@@ -123,10 +130,12 @@ class Stage {
     const { x, y, z } = this.at;
     this.view.update(dt, x, y, z, this.effects.shake, time, controls.touch);
     this.actors.update(dt, time, x, y, z);
+    this.banners.update(time);
     this.effects.update(dt);
+    this.word?.update(dt);
     const eye = this.view.camera.position;
     this.scenery.update(eye, time, fine ? 1 : 0.72, effort());
-    this.storm = damp(this.storm, this.w.tribulation || this.w.fate.storm ? 1 : this.w.fate.cloud ? 0.45 : 0, 1.2, dt);
+    this.storm = damp(this.storm, this.w.tribulation || this.w.fate.storm ? 1 : this.w.writing ? 0.55 : this.w.fate.cloud ? 0.45 : 0, 1.2, dt);
     shared.uTime.value = time;
     shared.uStorm.value = this.storm;
     shared.uPlayer.value.set(x, y, z);
@@ -165,6 +174,8 @@ let sheetGoal = 0;
 let scale = 1;
 let time = 0;
 let owed = 0;
+/** How fast time runs: it holds its breath before a great leap. */
+let pace = 1;
 let sinceSave = 0;
 let bot: Bot | null = null;
 
@@ -264,6 +275,14 @@ ui.onRepaint = () => {
   sound.play(stage.w.events, stage.w);
   mark();
 };
+/** The hour of the picture changes under a blank sheet. */
+const turn = () => {
+  sheet = 1;
+  sheetGoal = 0;
+  stage.light();
+  mark();
+};
+ui.onFed = turn;
 ui.onResume = () => {
   mode = 'play';
   sound.pause(false);
@@ -316,7 +335,8 @@ function tick() {
   if (w.fate.offer !== shown) card();
   for (const e of w.events) {
     if (e.type === 'duel') view.lock = stage.w.duel?.enemy ?? null;
-    if (e.type === 'duelWon' || e.type === 'sect' || e.type === 'demon' || e.type === 'path') mark();
+    if (e.type === 'duelWon' || e.type === 'treasure' || e.type === 'stroke' || e.type === 'sect' || e.type === 'demon' || e.type === 'path') mark();
+    if (e.type === 'whole') turn();
     if (e.type === 'rest' || e.type === 'breakthrough' || (e.type === 'rankUp' && e.step !== 'grade') || e.type === 'lotus' || e.type === 'bossDown') mark();
     if (e.type === 'died') sheetGoal = 1;
     if (e.type === 'respawn') {
@@ -338,7 +358,9 @@ function frame(dt: number) {
   if (mode === 'play') {
     const [lx, ly] = controls.look();
     stage.view.turn(lx, ly);
-    owed = Math.min(owed + dt, 0.1);
+    const { player } = stage.w;
+    pace = damp(pace, player.leapFor > 0 && player.vault <= 0 && Math.hypot(player.vx, player.vz) > 8 ? 0.2 : 1, player.leapFor > 0 ? 16 : 7, dt);
+    owed = Math.min(owed + dt * pace, 0.1);
     while (owed >= TICK) {
       tick();
       owed -= TICK;
@@ -411,7 +433,7 @@ if (query.has('test')) {
         const foe = w.boss?.enemy ?? w.enemies.find((e) => e.state === 'windup');
         stage.cut();
         if (foe) view.yaw = Math.atan2(foe.x - w.player.x, foe.z - w.player.z) + 0.35;
-        stage.storm = w.tribulation || w.fate.storm ? 1 : w.fate.cloud ? 0.45 : 0;
+        stage.storm = w.tribulation || w.fate.storm ? 1 : w.writing ? 0.55 : w.fate.cloud ? 0.45 : 0;
         ui.update(6, view.camera, null, view);
         ui.update(6, view.camera, null, view);
       },
