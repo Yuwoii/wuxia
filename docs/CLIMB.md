@@ -3,6 +3,8 @@
 *Second draft, 2026-12-23, after two critics: one as a player, one on rules and balance. `CULTIVATION.md` says how the ladder works today. This page says what
 fills it. `FATE.md` owns birth, body, karma, sects and pills, `LORE.md` owns the story. Only their opening tiers appear here. ■ is built.*
 
+**What carries tiers 3 to 9**, chapter by chapter, is in [JOURNEY.md](JOURNEY.md).
+
 **The story ends at tier 10** (phish, 2026-12-23: "tier 10 it is then"). By then a player has met every main system and gets a real ending. Tiers 11 to 20 are a
 further climb for those who want it.
 
