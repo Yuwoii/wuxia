@@ -121,7 +121,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
       }
       return { group: a.figure.group, tall: 1.8 };
     } else if (s.state === 'cast') begin({ state: 'cast', technique: s.what as number });
-    else begin({ state: (s.state ?? 'move') as Player['state'], vz: speed, vy: s.vy ?? 0, grounded: !s.lift, jumps: s.what === 'flip' || s.what === 'whirl' ? 2 : 0 });
+    else begin({ state: (s.state ?? 'move') as Player['state'], vz: speed, vy: s.vy ?? 0, grounded: !s.lift, jumps: s.what === 'flip' || s.what === 'whirl' ? 2 : 0, ...(s.state === 'air' && { combo: s.what as number }), ...(s.state === 'wall' && { side: s.what }) });
     run(steps);
     return { group: a.figure.group, tall: 1.8 };
   }
