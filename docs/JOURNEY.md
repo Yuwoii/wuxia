@@ -88,6 +88,7 @@ Since the hour never changes, the region can open at any time of the player's ye
 - **Boss: Lian Shouyuan,** head of the house: holding that forgot letting go. She ties you to her people: tie them to each other. All the threads of the house hold her up, and grow back when cut. *Lead her cord round the gate post, and her own pull brings the gate down.* She is spared.
   "I counted them every night. I never asked if they were full."
 - *Then the pier:* the gate is open, and her daughter Qiao walks across the Fourth Bridge, as young as on that evening. Mother Ha, who carried their notes as a girl, is old, and comes to see it. "You are late." "So are you." Yuan lets go of the pillar.
+  The sixty years do not fall on those who come out. They stay as young as they were, in a world that went on without them. That is the price of the house.
 - *New foes:* the **runaway cart**, which two men push and nobody can stop, and the **mender**, who glues a fallen foe together unless touched.
 - *Choice:* the gate stays open, or gets a key, and you say who keeps it.
 
