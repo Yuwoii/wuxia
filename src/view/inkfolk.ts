@@ -96,7 +96,7 @@ function pour() {
 export class Blot {
   readonly group = new THREE.Group();
   readonly material = wetMaterial();
-  private readonly mesh: THREE.SkinnedMesh;
+  readonly mesh: THREE.SkinnedMesh;
   private readonly bones = {} as Record<Bone, THREE.Bone>;
   private tall = 0.5;
   private wide = 1;

@@ -1,6 +1,7 @@
 import { angleDelta, damp, dampAngle, dist2, yawTo } from './math';
 import { ENEMIES, GRAVITY, REEL, TIER, type Attack } from './tuning';
 import type { Enemy } from './types';
+import { NIGHT } from './twists';
 import { WATER, type World } from './world';
 
 /** Only this many may wind up a close attack at once, so groups stay fair. */
@@ -138,7 +139,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         wantX = Math.sin(yaw) * def.speed * 0.45;
         wantZ = Math.cos(yaw) * def.speed * 0.45;
       }
-      if (reachable && (e.alert || d < def.sight * (p.sprinting ? 1 : 0.75))) {
+      if (reachable && (e.alert || d < def.sight * (p.sprinting ? 1 : 0.75) * (w.rule === 'night' && !w.boss ? NIGHT.sight : 1))) {
         e.state = 'chase';
         e.t = 0;
         e.alert = true;
@@ -237,7 +238,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
       break;
     }
     case 'stagger':
-      if (e.t > (REEL[e.kind] ?? 0.9)) {
+      if (e.t > (REEL[e.kind] ?? 0.9) * w.bonus.kneel) {
         e.state = 'chase';
         e.t = 0;
         e.rest = 0.5;

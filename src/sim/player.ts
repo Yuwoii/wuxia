@@ -1,6 +1,6 @@
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
-  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, MANUAL, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK,
+  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, MANUAL, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK, TRIBULATION,
 } from './tuning';
 import { castShadow, startArt, startRise, stepArt, UNTOUCHED } from './arts';
 import { startWall, stepWall } from './wall';
@@ -73,6 +73,7 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       w.freeze = 0.09;
       w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8 });
       if (lightning) w.gainEssence(1);
+      if (lightning && w.tribulation?.gate) w.tribulation.t += TRIBULATION.deflected;
       if (by && by.state !== 'dead') {
         by.poise += 55;
         if (by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
@@ -141,7 +142,7 @@ function castTechnique(w: World) {
   if (p.technique === 1) {
     for (const off of w.bonus.crescents > 1 ? [-0.3, 0, 0.3] : [0]) w.addShot({
       kind: 'crescent', x: p.x + Math.sin(p.yaw), y: p.y + 1.1, z: p.z + Math.cos(p.yaw),
-      vx: Math.sin(p.yaw + off) * 27, vy: 0, vz: Math.cos(p.yaw + off) * 27, friendly: true, damage: tech.damage * w.bonus.art, poise: tech.poise, radius: 1.3, life: 0.75,
+      vx: Math.sin(p.yaw + off) * 27, vy: 0, vz: Math.cos(p.yaw + off) * 27, friendly: true, damage: tech.damage * w.bonus.art * (off ? 0.25 : 1), poise: tech.poise * (off ? 0.25 : 1), radius: 1.3, life: 0.75,
     });
   } else if (p.technique === 2) {
     w.emit({ type: 'ripple', x: p.x, y: p.y, z: p.z });
@@ -243,7 +244,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     w.trodden.clear();
     p.ground = p.y;
   }
-  p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6 * w.bonus.breath);
+  p.qi = Math.min(w.realm.qi, p.qi + dt * (w.rule === 'breath' ? 0 : 1.6) * w.bonus.breath);
 
   const wish = Math.min(1, Math.hypot(input.mx, input.mz));
   const wishYaw = wish > 0.05 ? Math.atan2(input.mx, input.mz) : p.yaw;
@@ -359,7 +360,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       p.vy = Math.max(0, p.vy);
       w.paint(input.yaw, input.pitch);
     } else w.emit({ type: 'noQi' });
-  } else if (input.heal && free && p.herbs > 0 && p.hp < w.realm.hp && p.grounded) {
+  } else if (input.heal && w.rule !== 'breath' && free && p.herbs > 0 && p.hp < w.realm.hp && p.grounded) {
     p.herbs--;
     enter(p, 'heal');
   } else if (input.interact && free && p.grounded) {

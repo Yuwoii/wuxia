@@ -135,7 +135,7 @@ export class Wolf {
   readonly group = new THREE.Group();
   readonly material = inkMaterial({ vertexColors: true, wash: 0.3 });
   private readonly bones = {} as Record<Bone, THREE.Bone>;
-  private readonly mesh: THREE.SkinnedMesh;
+  readonly mesh: THREE.SkinnedMesh;
   private readonly tail: Strand;
   private phase = Math.random();
   private crouch = 0;

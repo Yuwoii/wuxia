@@ -64,6 +64,13 @@ export const MOODS: Record<Region['id'], Mood> = {
   },
 };
 
+/** The same place by night: the lake's sky and moon over it, and little light. The lake itself, which is always dark, loses most of its moon. */
+export function nightOf(m: Mood): Mood {
+  const { mist, haze, skyTop, cloud, sunInk, sunGlow, sunAt, sunSize, sunLight, sunPower, sunFrom, skyLight, groundLight, skyPower, shallow, deep, margin, air } = MOODS.inkstone;
+  const dim = m === MOODS.inkstone ? 0.45 : 0.62;
+  return { ...m, mist: m === MOODS.inkstone ? '#33415f' : mist, haze: [haze[0] * 2.2, haze[1] * 1.6], skyTop, cloud, sunInk, sunGlow, sunAt, sunSize, sunLight, sunPower: sunPower * dim, sunFrom, skyLight, groundLight, skyPower: skyPower * dim, shallow, deep, margin, air };
+}
+
 const vec = () => ({ value: new THREE.Vector3() });
 /** What the sky and the water take from the mood. */
 export const moodUniforms = {
