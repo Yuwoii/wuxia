@@ -93,7 +93,7 @@ Rules for whoever builds or adds to this:
 - **A small version comes first.** With tier 10 reached and the three bosses fallen: the card 畫成, the dinner lines, the last card. The gifts, the eight strokes and the signing can follow
   one at a time. Without the gifts, leave out the pole.
 - **A fourth region** belongs to the climb: the painter's empty studio, past the corner of the scroll. The story must never need it.
-  A new region before tier 10 is welcome too, and has a slot: nobody gives the glue yet (膠, tier 8 和膠). It would be a place about what holds people together.
+  A new region before tier 10 is welcome too, and has a slot: the glue (膠, tier 8 和膠). See the draft of Plum Rain below.
 - **落款 is kept for the end of the climb.** Except in the list of tiers, no move, cry or sign uses the word before that.
 - Deeds may change who sits at the table and what they say. They never take away the dinner or the signature.
 
@@ -132,6 +132,44 @@ A cultivator is made the way the four treasures are made, step by step:
   story is over. See [How it ends](#how-it-ends).
 - Each realm opens one of the eight extraordinary vessels (奇經八脈): 任 督 衝 帶 陰維 陽維 陰蹻 陽蹻.
 - To paint a beaten region anew is 重繪, and how deep it is painted is 墨深.
+
+## The way from tier 3 to tier 10 (drafts, not yet seen by phish)
+
+**Second visits.** One coat of ink is pale, so the hero comes back when the season has turned, by a way that was shut, to people whom the first visit changed.
+
+| Place | First | Second | What has changed |
+|---|---|---|---|
+| Valley | 穀雨, late spring | 秋分, harvest | The White Sleeves carry loads again, and walk home up the valley. There is nothing at home yet. The old grudge with the House of Yong is waiting there |
+| Lantern Gorge | 重陽, late autumn | 元宵, first full moon of the year | Lamps for joy and not for duty. Mother Ha's fourth bridge, and the boy with the kite |
+| Inkstone | 冬至, winter solstice | 立春, the thaw | Grandmother Yin's chart is full. The ice opens, and shows what the academy sank in the lake |
+
+**A region for the glue: 梅雨塢, Plum Rain.** It fits tier 8, 和膠, between Song Wan's soot and Mo Lin's inkstone. Its season is the one the story lacks:
+summer, the plum rains, and 端午, the fifth of the fifth. An old farming book, 《齊民要術》, says that glue cannot be boiled in the hot months: 熱則不凝, in heat it does not set.
+So here the world comes unstuck. Walls leave their corners, names leave their faces, families forget who sits at their table. Everybody wears the five-coloured thread (長命縷) of the festival, and ties it to
+somebody else.
+
+- **What it is about:** what holds people together, and who paid for it. Glue is boiled hide.
+- **Its boss: 繆留, Miao Liu, the Binder.** She sews and glues the town together so that nobody is ever lost again, and nobody can leave. The virtue is care, and its lost half
+  is letting go. 繆 is a real surname, and the first half of 綢繆, to bind fast before the rain. That word comes from 《詩經・鴟鴞》, where a bird speaks whose young were taken, and who mends her nest: 迨天之未陰雨，徹彼桑土，綢繆牖戶.
+  She **is** that bird. She drew the outline of a woman round herself, and it has set. She is spared, like the others.
+- **How it ends:** the threads are cut and given to the river with the first rain. Those who stay do so because they like it here.
+- She gives the glue. It is what holds the soot, and is no fifth treasure: there are four. The ending must work without this region until it is built.
+
+## Beasts (drafts, not yet seen by phish)
+
+For the beast path, whose rules belong to its own thread.
+
+- People were drawn with an outline (勾勒), and an outline fixes a shape. Beasts were laid down as wash without one: 沒骨, "boneless", a real method that Shen Kuo describes in 《夢溪筆談》 17.
+  So a beast can become something else. To take human form (化形) is to draw an outline round oneself, and an outline is also a cage. Miao Liu is what that looks like from inside.
+- **Writing came from them.** 《說文解字》 says that Cang Jie, scribe of the Yellow Emperor, saw the tracks of birds and beasts and so first made writing: 見鳥獸蹄迒之跡 … 初造書契. The strokes of 永 still remember it: 啄 is a
+  peck, 趯 a leap, 勒 a rein, 策 a whip. The last two are what people did with it.
+- **Their grievance is just.** Glue is their hide, brushes are their hair. It is not a war of good beasts and bad people: most people never asked, and that is the fault.
+- **Their ending at tier 10** is the same peak and the same word. The porter writes 永 with a brush. A beast runs it, and leaves it as a track. It needs paper, soot and stone, but no brush: this time nobody's hair is taken. Elder Wen
+  looks at it for a long time and says that he has been copying it all his life. At dinner Aunt Qiu puts a bowl on the floor, looks again, and puts it on the table.
+- **Their last tier is 點睛**, the dotted eye, as 落款 is the porter's. In the old story Zhang Sengyou left the eyes of his painted dragons blank, and those he dotted flew away (《歷代名畫記》 7). Nobody can dot their own eye without seeing it: it takes still
+  water, or a friend. Then the beast may leave the scroll, and looks back.
+- The beast is a hero of its own, not the porter under a spell. When someone plays a beast alone, the porter is still about, one step behind with a load, and is met at the dinner.
+- No Fox of the painted skin, no White Snake of the lake: those are other people's stories.
 
 ## Schools and powers of the rivers and lakes (江湖)
 
@@ -256,9 +294,11 @@ This holds for every version of the game, the Unreal one too. **The world is wri
 
 ## Sources
 
-Checked against Chinese Wikisource on 2026-12-23: 《筆陣圖》, 《古畫品錄》 (six laws), 《苦瓜和尚畫語錄》 chapter 1 (shortened on the stone), 《畫筌》, 《無門關》
+Checked against Chinese Wikisource on 2026-12-23: 《說文解字》 15, 《歷代名畫記》 7, 《夢溪筆談》 17, 《詩經・鴟鴞》, 《齊民要術》 9 (glue) and 《荊楚歲時記》 (the five-coloured thread, by the name 長命縷), 《筆陣圖》, 《古畫品錄》 (six laws), 《苦瓜和尚畫語錄》 chapter 1 (shortened on the stone), 《畫筌》, 《無門關》
 case 32, 《道德經》 8 and 64, 《論語》 9, 《莊子・養生主》, 《帝京景物略》 book 2 (winter chart), and the poems of Wang Wei, Zhang Ji, Li Shen, Liu Zongyuan
 and Su Shi. 臨池學書，池水盡黑 is from Wei Heng's 《四體書勢》.
+
+From memory and still to be checked: that the festival threads are cut and given to the first rain.
 
 Taken from secondary sources only: the wording of the 石敢當 stone (other tellings write 壓 for 厭) and the palace chart's 亭前垂柳
 (some write 庭前). The names of the eight strokes are standard. Traditional door couplets (未晚先投宿, 但願世間人無病, 耕讀傳家久, 向陽門第春常在 and
