@@ -17,6 +17,7 @@ import { Effects } from './view/fx';
 import { InkPass, keepMask, shared } from './view/ink';
 import { MOODS, nightOf, setMood, type Mood } from './view/mood';
 import { Scenery } from './view/scenery';
+import { Banners } from './view/banners';
 import { Signs } from './view/signs';
 
 const canvas = document.getElementById('view') as HTMLCanvasElement;
@@ -46,6 +47,7 @@ class Stage {
   readonly scene = new THREE.Scene();
   readonly scenery: Scenery;
   readonly signs: Signs;
+  readonly banners: Banners;
   readonly actors: Actors;
   readonly effects: Effects;
   readonly view: ChaseCamera;
@@ -64,6 +66,7 @@ class Stage {
     this.light();
     this.scenery = new Scenery(w, fine ? 1 : 0.4);
     this.signs = new Signs(w);
+    this.banners = new Banners(w);
     this.actors = new Actors(w);
     this.effects = new Effects(w, () => this.actors.player.figure.mesh);
     this.view = new ChaseCamera(w);
@@ -74,7 +77,7 @@ class Stage {
     this.sun.shadow.bias = -0.0008;
     this.sun.shadow.normalBias = 0.06;
     Object.assign(this.sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 260 });
-    this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.signs.group, this.actors.group, this.effects.group);
+    this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.signs.group, this.banners.group, this.actors.group, this.effects.group);
     if (fine) keepMask(this.scene);
     this.cut();
   }
@@ -123,6 +126,7 @@ class Stage {
     const { x, y, z } = this.at;
     this.view.update(dt, x, y, z, this.effects.shake, time, controls.touch);
     this.actors.update(dt, time, x, y, z);
+    this.banners.update(time);
     this.effects.update(dt);
     const eye = this.view.camera.position;
     this.scenery.update(eye, time, fine ? 1 : 0.72, effort());
@@ -165,6 +169,8 @@ let sheetGoal = 0;
 let scale = 1;
 let time = 0;
 let owed = 0;
+/** How fast time runs: it holds its breath before a great leap. */
+let pace = 1;
 let sinceSave = 0;
 let bot: Bot | null = null;
 
@@ -306,7 +312,9 @@ function frame(dt: number) {
   if (mode === 'play') {
     const [lx, ly] = controls.look();
     stage.view.turn(lx, ly);
-    owed = Math.min(owed + dt, 0.1);
+    const { player } = stage.w;
+    pace = damp(pace, player.leapFor > 0 && player.vault <= 0 && Math.hypot(player.vx, player.vz) > 8 ? 0.2 : 1, player.leapFor > 0 ? 16 : 7, dt);
+    owed = Math.min(owed + dt * pace, 0.1);
     while (owed >= TICK) {
       tick();
       owed -= TICK;

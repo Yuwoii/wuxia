@@ -43,6 +43,8 @@ export interface Region {
   ferry: { x: number; z: number; to: Region['id'] };
   /** A second boat, to the next region, that comes once this region's boss is beaten. */
   onward?: { x: number; z: number; to: Region['id'] };
+  /** A slope to ride down to the edge of a gulf: where it starts, the way back up it, and its length. */
+  run?: { x: number; z: number; dx: number; dz: number; long: number };
   /** 0..1, how deep in the bamboo a place is. */
   forest(x: number, z: number): number;
 }

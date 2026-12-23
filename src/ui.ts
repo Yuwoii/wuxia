@@ -30,7 +30,7 @@ const html = /* html */ `
   <div class="goal"></div><div class="pin"></div><div class="lamp" hidden></div>
   <div class="top" hidden><span></span> <i class="zh"></i><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
   <div class="foes"></div>
-  <div class="tip" role="status"></div>
+  <div class="tip" role="status"></div><div class="leap" role="status" hidden><b class="zh">飛渡</b><span></span></div>
   <div class="keys"></div>
   <div class="stick"><i></i></div>
   <button class="act" data-press="interact"></button>
@@ -507,6 +507,12 @@ export class Interface {
       const label = `${Math.round(d / 5) * 5} m`;
       if (pin.textContent !== label) pin.textContent = label;
     }
+
+    // The moment to leap a gulf.
+    const leaps = p.leapFor > 0 && p.vault <= 0;
+    if (leaps && this.$('.leap').hidden) this.$('.leap span').innerHTML = this.controls.touch ? 'Tap <b>Jump</b> now' : `<kbd>Space</kbd> ${navigator.getGamepads?.().some((g) => g?.mapping === 'standard') ? 'or <kbd>A</kbd> ' : ''}Leap now`;
+    this.$('.leap').hidden = !leaps;
+    this.$('.jmp').classList.toggle('now', leaps);
 
     // The one that a Last Stroke would take.
     const kneels = w.enemies.filter((e) => e.state === 'stagger' && (REEL[e.kind] || p.finishWait <= 0) && dist2(e.x, e.z, p.x, p.z) < 7).sort((a, b) => dist2(a.x, a.z, p.x, p.z) - dist2(b.x, b.z, p.x, p.z))[0];

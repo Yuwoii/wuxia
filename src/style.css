@@ -302,3 +302,10 @@ h1 { font-size: clamp(38px, 8.6vmin, 88px); font-weight: 400; line-height: 1.02;
 .books .mine { color: var(--ink); }
 .books .zh { font-size: 20px; color: var(--red); }
 .stick.far { outline: 3px solid var(--red); outline-offset: 5px; }
+
+.leap { position: absolute; left: 50%; top: 27%; transform: translateX(-50%); text-align: center; font-size: 26px; padding: 12px 70px 20px; white-space: nowrap; color: var(--ink); background: radial-gradient(closest-side, rgb(239 231 214 / .95), rgb(239 231 214 / .88) 72%, transparent); animation: leap .5s ease-in-out infinite alternate; pointer-events: none; }
+.leap[hidden] { display: none; }
+.leap .zh { display: block; font-size: 46px; line-height: 1.1; color: var(--red); }
+.leap kbd { font-size: 22px; padding: 4px 16px; }
+.pad .jmp.now { background: var(--red); color: var(--paper); box-shadow: 0 0 0 7px rgb(201 52 31 / .35); }
+@keyframes leap { to { transform: translateX(-50%) scale(1.07); } }

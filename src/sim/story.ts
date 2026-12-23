@@ -111,7 +111,15 @@ export function objective(w: World): Objective | null {
     if (shrine) {
       const at = { x: shrine.x, y: shrine.level, z: shrine.z };
       if (w.canBreakThrough) return { text: `Meditate at the ${shrine.name} to break through`, ...at };
-      return { text: shrine.id === 0 ? 'Fight your way up the long slope' : 'Ride down from the shoulder, leap the crack, and fight at the studio', ...at };
+      if (shrine.id === 0) return { text: 'Fight your way up the long slope', ...at };
+      const p = w.player;
+      const { x, z, dx, dz, long } = w.region.run!;
+      const down = (x - p.x) * dx + (z - p.z) * dz;
+      if (p.y > 36 && p.z < -90 && down > long + 20) return { text: 'Fight your way to the studio', ...at };
+      // First to where the ride starts, then to the edge.
+      const to = down > -4 && down < long && p.y > 40 ? long : 0;
+      const [ax, az] = [x - dx * to, z - dz * to];
+      return { text: 'Ride your sword down between the red banners, and leap the crack', x: ax, y: w.terrain.height(ax, az), z: az };
     }
     const first = w.region.sketch![0];
     return w.player.y > 45 ? { text: 'Follow the sketched line up to the light on the ink stick', x: STICK.x, y: STICK.top, z: STICK.z } : { text: 'Ink the sketched line at the edge of the terrace', x: first.ax, y: first.ay, z: first.az };

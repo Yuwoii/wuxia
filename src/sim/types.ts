@@ -94,6 +94,13 @@ export interface Player {
   guarding: boolean;
   /** Seconds that the settings add to the moment for a deflection. */
   ease: number;
+  /** Riding: seconds left of the moment to leap a gulf, and where that leap comes down. */
+  leapFor: number;
+  leapX: number; leapY: number; leapZ: number;
+  /** Seconds left of that leap, which nothing turns aside. */
+  vault: number;
+  /** Has come to a gulf, and not to firm ground since. */
+  over: boolean;
   /** Seconds that the sword stays still because someone has just knelt before it. */
   stay: number;
   /** Seconds until a guard raised out of a cut lets the sword go again. */
