@@ -145,7 +145,8 @@ Twelve new foes and habits, nearly all on bodies that exist already. They grow b
 
 ## As a snake
 
-Every chapter must be crossed by a snake before it counts as made. Its kept moves and what grows on it between tiers 5 and 10 belong to the beast thread.
+Every chapter must be crossed by a snake before it counts as made. Its version of every kept move, and what grows on it at tiers 6, 7 and 8, are in `BEASTS.md` and `data/beasts/`.
+Animals are heard again after each first boss, and seen again step by step at tiers 5, 7 and 9: that is why a beast goes on.
 
 | Chapter | The snake |
 |---|---|
@@ -154,7 +155,7 @@ Every chapter must be crossed by a snake before it counts as made. Its kept move
 | The Sweepers | Too long for the patch: pile up, or wind the only post, which is Suchen |
 | Nine Seals | Long enough to lie across two seals at once and break them |
 | Dark Night | Feels warmth in the dark. Up the centre post, a lamp in a coil |
-| Round Hills | **It is the cord:** a loop on each of two foes. Its crate was on the way to this house, for the glue pot. "You were expected" |
+| Round Hills | **It is the cord:** a loop on each of two foes. Its crate was on the way to this house, for the glue pot, on an order sixty years old. "You were expected. For lunch, sixty years ago" |
 | His Own Line | Two bites are one opening. Wind, spit, spring and pile are others |
 
 The glue that is given comes from antlers, which deer shed by themselves.
