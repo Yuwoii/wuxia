@@ -256,7 +256,7 @@ export class Score {
 
   /**
    * Each beacon lit brings back one more bar of the gorge's tune, and the last one brings it all, sung.
-   * The notes go to the given bus, over the music that this silences.
+   * The notes go to the given bus, over the music that this silences. Returns how long it takes.
    */
   kindle(bus: Bus, lit: number, all: number) {
     const beat = 0.29;
@@ -277,7 +277,9 @@ export class Score {
       pos += len;
     }
     if (whole) this.synth.line(bus, 'fiddle', at, notes, 0.12, -0.15);
-    this.hold(1.1 + end * beat + 3);
+    const seconds = 1.1 + end * beat;
+    this.hold(seconds + 3);
+    return seconds;
   }
 
   /** The next calm song is the whole tune. */

@@ -4,8 +4,8 @@ import { riverAt, TOWER, TOWN } from './sim/farbank';
 import { LAKE, PEAK, VILLAGE, type Deck, type EnemyKind, type Region } from './sim/level';
 import { clamp, dist2, lerp, smooth } from './sim/math';
 import { deckHeight } from './sim/terrain';
-import { COMBO, REALMS } from './sim/tuning';
-import type { Enemy, GameEvent, Strike } from './sim/types';
+import { COMBO, ECHO, PAINT, REALMS } from './sim/tuning';
+import type { Enemy, GameEvent, Painted, Strike } from './sim/types';
 import { WATER, type World } from './sim/world';
 import { stride } from './view/poses';
 import { FALL } from './view/scenery';
@@ -19,6 +19,9 @@ interface Spot {
   wet: number;
 }
 const HERE: Spot = { gain: 1, pan: 0, wet: 0.06 };
+
+/** Steps to lamps in quick succession play through the start of the gorge's tune. */
+const LAMP_TUNE = [7, 9, 10, 9, 8, 7, 9, 8, 6, 8, 9, 7];
 
 const KINDS_WITH_BLADES: EnemyKind[] = ['bandit', 'shade'];
 
@@ -57,6 +60,8 @@ export class Sound {
   private nextCreak = 0;
   /** Quick pickups climb a scale. */
   private ladder = 0;
+  private lampNote = 0;
+  private nextDrip = 0;
   volume = 0.8;
 
   /** Browsers allow sound only after a tap or key. */
@@ -104,7 +109,7 @@ export class Sound {
     synth.want('grass', 0, 1, 2);
     synth.want('earth', 0, 1, 2);
     this.score = new Score(synth, this.duck);
-    for (const [name, n] of [['sweep', 2], ['gash', 2], ['hurt', 1], ['steel', 2], ['parry', 1], ['cloth', 2], ['burst', 1], ['stone', 2], ['boom', 1], ['growl', 1], ['bow', 1], ['rock', 3], ['wood', 3], ['splash', 3], ['bird', 4], ['heart', 1], ['sink', 1], ['thunder', 2], ['rumble', 1]] as [string, number][])
+    for (const [name, n] of [['sweep', 2], ['gash', 2], ['hurt', 1], ['steel', 2], ['parry', 1], ['cloth', 2], ['burst', 1], ['stone', 2], ['boom', 1], ['growl', 1], ['bow', 1], ['rock', 3], ['wood', 3], ['splash', 3], ['bird', 4], ['heart', 1], ['sink', 1], ['thunder', 2], ['rumble', 1], ['brush', 2], ['drip', 3], ['ink', 3]] as [string, number][])
       synth.want(name, ...Array.from({ length: n }, (_, i) => i));
     synth.want('chime', ...[10, 11, 12, 13, 14, 15, 16, 17, 18, 20].map(midi));
 
@@ -186,6 +191,8 @@ export class Sound {
     if (!this.ctx || this.ctx.state !== 'running') return;
     const t = this.ctx.currentTime;
     const { synth, fx } = this;
+    /** Later than now when a beacon's tune has to finish first. */
+    let after = t + 0.35;
     const find = (id: number) => w.enemies.find((e) => e.id === id);
     for (const e of events) {
       switch (e.type) {
@@ -248,8 +255,8 @@ export class Sound {
           break;
         }
         case 'full':
-          this.pluck([5, 7, 8, 10, 12, 13], t + 0.35, 0.08, 0.3);
-          synth.shot(fx, 'bell', 0, { at: t + 0.35, gain: 0.35, wet: 0.4 });
+          this.pluck(w.region.id === 'farbank' ? [5, 7, 9, 10, 12, 14] : [5, 7, 8, 10, 12, 13], after, 0.08, 0.3);
+          synth.shot(fx, 'bell', 0, { at: after, gain: 0.35, wet: 0.4 });
           this.dip(0.5, 1.2);
           break;
         case 'noQi': this.one('block', 1, HERE, 0.22, { rate: 0.5 }); this.one('block', 1, HERE, 0.16, { rate: 0.42, at: t + 0.09 }); break;
@@ -291,9 +298,9 @@ export class Sound {
           synth.shot(fx, 'bright', 0, { gain: 0.3, glide: 4, wet: 0.3 });
           this.dip(0.3, 1.2);
           break;
-        case 'breakthrough': this.triumph(t, e.realm); break;
+        case 'breakthrough': this.triumph(t, e.realm, w.region.id); break;
         case 'bossDown':
-          this.triumph(t, 3);
+          this.triumph(t, 3, 'valley');
           this.score.finish();
           break;
         case 'fly':
@@ -310,7 +317,11 @@ export class Sound {
         case 'respawn': synth.shot(fx, 'bell', 0, { gain: 0.32, wet: 0.5 }); break;
         case 'talk': this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.2); break;
         case 'depart': this.voyage(t); break;
-        case 'beacon': this.kindle(this.hear(w, e.x, e.z), w, t); break;
+        case 'beacon': after = t + this.kindle(this.hear(w, e.x, e.z), w, t) + 0.4; break;
+        case 'echo': this.echo(this.hear(w, e.toX, e.toZ), Math.hypot(e.toX - e.x, e.toY - e.y, e.toZ - e.z), t); break;
+        case 'echoed': this.echoed(t); break;
+        case 'paint': this.brush(e.bridge, w, t); break;
+        case 'faded': this.faded(e.bridge, w, t); break;
         case 'travel':
           this.last.set('travel', t);
           this.landing(t);
@@ -401,16 +412,19 @@ export class Sound {
     else if (kind !== 'archer' && kind !== 'wraith') this.one('sweep', 2, at, (kind === 'bandit' ? 0.4 : 0.55) * level, { rate: kind === 'guardian' ? 0.65 : kind === 'abbot' ? 0.8 : 1.1 });
   }
 
-  private triumph(t: number, realm: number) {
+  private triumph(t: number, realm: number, region: Region['id']) {
     const { synth, fx } = this;
     this.score.hold(6);
     synth.shot(fx, 'gong', 0, { gain: 0.6, rate: 1.12, wet: 0.4 });
     synth.shot(fx, 'bell', 0, { gain: 0.5, wet: 0.5 });
     // A sweep across every string, then the first notes of the tune, higher at each realm.
     this.pluck([-5, -3, -2, 0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13], t + 0.1, 0.042, 0.28);
-    const up = realm >= 3 ? 5 : 0;
-    const line = [[7, 0.9, 0.42], [8, 1.32, 0.14], [10, 1.46, 0.8], [12, 2.26, 0.3], [13, 2.56, 2]].map(([n, at, dur]) => ({ at: at - 0.9, dur, midi: midi(n + up) }));
+    // The gorge has a tune of its own, and comes home to another note.
+    const steps = region === 'farbank' ? [7, 9, 10, 13, 12] : [7, 8, 10, 12, 13];
+    const up = region === 'valley' && realm >= 3 ? 5 : 0;
+    const line = [[0.9, 0.42], [1.32, 0.14], [1.46, 0.8], [2.26, 0.3], [2.56, 2]].map(([at, dur], i) => ({ at: at - 0.9, dur, midi: midi(steps[i] + up) }));
     synth.line(fx, 'flute', t + 0.9, line, 0.17);
+    if (realm >= 5) synth.line(fx, 'fiddle', t + 0.9, line.map((n) => ({ ...n, midi: n.midi - 12 })), 0.12, -0.2);
     line.forEach((n) => synth.shot(fx, 'zheng', n.midi - 12, { at: t + 0.9 + n.at, gain: 0.4, wet: 0.3 }));
     for (const [i, k] of [0, 0.42, 0.56, 1.36, 1.66].entries()) synth.shot(fx, 'drum', 0, { at: t + 0.9 + k, gain: 0.35 + i * 0.06, wet: 0.2 });
     synth.shot(fx, 'cymbal', 0, { at: t + 2.56, gain: 0.3, wet: 0.4 });
@@ -421,6 +435,10 @@ export class Sound {
     if (p.onWater) return;
     const ground = w.terrain.height(p.x, p.z);
     const raised = p.y > ground + 0.5;
+    if (w.painted.some((b) => this.onInk(b, w))) {
+      this.one('ink', 3, HERE, gain * 1.3, { wet: 0.1 });
+      return;
+    }
     if (w.region.id === 'farbank') {
       const deck = this.deckUnder(w);
       if (deck) this.one('plank', 3, HERE, gain * 1.5, { wet: deck.kind === 'rope' ? 0.16 : 0.05 });
@@ -467,7 +485,7 @@ export class Sound {
   }
 
   /** A beacon catches, and the sky answers. */
-  private kindle(at: Spot, w: World, t: number) {
+  private kindle(at: Spot, w: World, t: number): number {
     const { synth, fx } = this;
     const all = w.region.beacons?.length ?? 1;
     const lit = w.litBeacons.size;
@@ -477,7 +495,73 @@ export class Sound {
     synth.shot(fx, 'drum', 0, { at: t + 0.52, gain: 0.5, rate: 0.85, wet: 0.3 });
     synth.shot(fx, 'bell', 0, { at: t + 0.55, gain: 0.3, wet: 0.5, rate: 4 / 3 });
     if (lit >= all) synth.shot(fx, 'gong', 0, { at: t + 0.55, gain: 0.5, wet: 0.4 });
-    this.score.kindle(fx, lit, all);
+    return this.score.kindle(fx, lit, all);
+  }
+
+  /** Gone into the light: air rushing towards the lamp, for exactly as long as the step takes. */
+  private echo(at: Spot, far: number, t: number) {
+    const { synth, fx } = this;
+    const seconds = clamp(far / ECHO.speed, 0.14, 0.6);
+    synth.swell(fx, t, seconds, 500, 4200, 1.1, 0.42, at.pan);
+    synth.tone(fx, t, seconds, 294, 1175, 0.06, 'sine', seconds * 0.7, at.pan);
+    this.one('cloth', 2, HERE, 0.2, { rate: 1.3 });
+  }
+
+  private echoed(t: number) {
+    const { synth, fx } = this;
+    this.lampNote = t - (this.last.get('echoed') ?? -9) < 4 ? (this.lampNote + 1) % LAMP_TUNE.length : 0;
+    this.last.set('echoed', t);
+    const step = LAMP_TUNE[this.lampNote];
+    synth.shot(fx, 'chime', midi(step + 5), { gain: 0.16, wet: 0.35 });
+    synth.shot(fx, 'zheng', midi(step), { gain: 0.24, wet: 0.3 });
+    this.one('lamp', 2, HERE, 0.3);
+    this.one('drum', 1, HERE, 0.16, { rate: 1.4 });
+  }
+
+  private brush(b: Painted, w: World, t: number) {
+    const { synth, fx } = this;
+    const far = this.hear(w, b.bx, b.bz);
+    // The stroke takes as long as the bridge needs to reach the other side.
+    synth.shot(fx, 'brush', Math.floor(Math.random() * 2), { gain: 0.5, rate: clamp((0.5 * PAINT.pace) / b.length, 0.85, 1.5), pan: far.pan * 0.5, wet: 0.12 });
+    synth.shot(fx, 'lute', midi(b.by > b.ay + 1 ? 2 : 0), { at: t + 0.02, gain: 0.3, wet: 0.2 });
+    synth.shot(fx, 'lute', midi(b.by > b.ay + 1 ? 5 : 2), { at: t + b.length / PAINT.pace, gain: 0.34, wet: 0.3, pan: far.pan * 0.5 });
+  }
+
+  /** The ink lets go all at once. */
+  private faded(b: Painted, w: World, t: number) {
+    const { x, z } = this.nearestOn(b, w);
+    const at = this.hear(w, x, z);
+    this.one('sink', 1, at, 0.3, { rate: 1.35, wet: 0.2 });
+    for (let i = 0; i < 7; i++) this.one('drip', 3, at, 0.14 - i * 0.012, { at: t + 0.15 + i * 0.09 + Math.random() * 0.06, rate: 0.7 + Math.random() * 0.5 });
+  }
+
+  /** The point of a painted bridge closest to the player, and how far aside and above it they are. */
+  private nearestOn(b: Painted, w: World) {
+    const p = w.player;
+    const dx = (b.bx - b.ax) / b.length;
+    const dz = (b.bz - b.az) / b.length;
+    const along = clamp((p.x - b.ax) * dx + (p.z - b.az) * dz, 0, b.length);
+    const x = b.ax + dx * along;
+    const z = b.az + dz * along;
+    return { x, z, aside: dist2(p.x, p.z, x, z), above: p.y - lerp(b.ay, b.by, along / b.length) };
+  }
+
+  private onInk(b: Painted, w: World) {
+    const { aside, above } = this.nearestOn(b, w);
+    return aside < PAINT.width / 2 + 0.2 && Math.abs(above) < 0.5;
+  }
+
+  /** In a bridge's last moments it drips, faster and faster. Loudest underfoot, where it matters. */
+  private dripping(w: World, now: number) {
+    if (now < this.nextDrip) return;
+    let left = 1.5;
+    let old: Painted | null = null;
+    for (const b of w.painted) if (PAINT.life - b.t < left) [left, old] = [PAINT.life - b.t, b];
+    if (!old) return;
+    this.nextDrip = now + lerp(0.06, 0.24, Math.max(0, left) / 1.5);
+    const { x, z } = this.nearestOn(old, w);
+    const at = this.onInk(old, w) ? HERE : this.hear(w, x, z);
+    this.one('drip', 3, at, at === HERE ? 0.34 : 0.16, { rate: lerp(1.5, 0.9, left / 1.5) });
   }
 
   /** Sets the next chance sounds of a region, and asks for what only it needs. */
@@ -520,6 +604,7 @@ export class Sound {
     } else this.stride = 0.6;
 
     this.weatherNow(w, now);
+    this.dripping(w, now);
 
     const share = p.hp / REALMS[p.realm].hp;
     if (share < 0.3 && p.state !== 'dead' && now > this.nextBeat) {

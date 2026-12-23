@@ -405,6 +405,28 @@ const BAKES: Record<string, Bake> = {
     }
     return d;
   },
+  /** A wide wet brush drawn hard across paper. */
+  brush: (r, v) => {
+    const d = blank(r, 0.6);
+    hiss(d, r, 0.5, 1.2, 0.9, (k) => (1500 + v * 250) * (0.6 + 0.8 * Math.sin(Math.PI * k)), swell(0.25, 1.1));
+    hiss(d, r, 0.46, 0.8, 1.2, slide(420, 260), swell(0.35, 1.3));
+    // The bristles let go of the paper one by one at the end.
+    for (let i = 0; i < 22; i++) hiss(d, r, 0.018, 0.5, 2.5, () => 2200 + Math.random() * 2600, decay(3), 0.08 + 0.42 * Math.sqrt(Math.random()));
+    thump(d, r, 210, 90, 0.03, 0.5, 0.12);
+    return d;
+  },
+  drip: (r, v) => {
+    const d = blank(r, 0.16);
+    drop(d, r, 620 + v * 190, 0.004, 1);
+    drop(d, r, 1100 + v * 260, 0.05, 0.35);
+    return d;
+  },
+  /** A foot on wet ink. */
+  ink: (r) => {
+    const d = step(r, 120, 800, 0.5, 0.09, 2);
+    drop(d, r, 480 + Math.random() * 200, 0.02, 0.35);
+    return d;
+  },
   /** Resin catching in a fire basket. */
   ember: (r, v) => {
     const d = blank(r, 0.5);
