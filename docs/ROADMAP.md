@@ -92,7 +92,7 @@ flowchart TD
   L --> S6["6 Fourth region"]
   S2 --> S6
   S5 --> S7
-  S6 --> S7["7 The long middle"]
+  S6 --> S7["7 The road to the ending"]
   S7 --> E{{"The story ends, around tier 10"}}
   E --> S8["8 The further climb, tiers 11 to 20"]
 ```
@@ -269,7 +269,7 @@ Questions that could bend the road. Only phish can close the first five. Until t
 | **Steam or an app store?** | A link is enough | phish wants a release | Low. Web games have reached Steam in a wrapper, and phone stores are harder |
 | **Unity, Roblox or stay?** | Stay with Three.js, as recommended to phish | Unity: realistic swappable characters, one huge seamless map, consoles. Roblox: friends there are the point, and losing the ink look is fine | Grows with each scene. Rules and data would carry over |
 | **Random or provoked lightning?** phish and a friend spoke of random strikes | Provoked by playing well, always with a warning | phish's answer | Low until stage 3 |
-| What is region four? | 筆 Brush is the lore's idea | A better pitch, with phish's yes | Low until its land is built |
+| What is region four? | 筆 Brush is the lore's idea | A better pitch, with phish's yes | Medium. The story needs it to get past tier 3 |
 | Is the title "The Unpainted Peak" right? | Yes, chosen by Claude | phish's taste | Low |
 
 **Told to phish, but changed since.** The drafts choose birth about ten minutes in rather than at the start, and drop the Beggar Sect's secret. Tell phish when those systems
