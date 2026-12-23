@@ -40,6 +40,8 @@ export const PULSE = {
   body: 'The second is the body: what were you given to carry all this in?',
   root: 'The third is the root: how do you learn?',
   later: 'Not today',
+  /** Said once the questions are over. */
+  where: 'Pause and open Fate to see this again, and to read where the four houses take people in.',
   laterNote: 'Nothing changes. The fate page in the pause menu asks again whenever you like.',
 };
 

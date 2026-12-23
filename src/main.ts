@@ -220,6 +220,7 @@ ui.onBegin = (fresh, from) => {
   controls.enabled = true;
   controls.capture();
   stage.w.fate.asks = true;
+  stage.w.fate.wake();
   if (!stage.w.met) ui.arrived();
 };
 /** A question on a card needs the pointer, and the world goes on behind it. */

@@ -25,6 +25,8 @@ export interface Debt { who: string; n: number }
 export const FATE = {
   /** The tiers, counted from 0, from which a pulse can be read, a birth is for good, and heaven looks at a mortal. */
   birth: 1, settled: 5, envied: 4,
+  /** Whoever was already past that when he was born can still change his mind for so many tiers. */
+  grace: 2,
   purity: { mortal: 40, jade: 70, flawless: 100 } as Record<Body, number>,
   /** Purity for a gate or a storm, and for one that never struck. A flawless body loses some for every bolt. */
   gate: [5, 8], storm: [6, 12], flaw: 4,
@@ -107,6 +109,9 @@ export interface FateSave {
   demons: number;
   sharp: number;
   habits: Habit[];
+  /** Whether the pulse has been offered, and the tier in which it was read, or -1. */
+  heard: boolean;
+  born: number;
 }
 
 const PATH_IDS: Path[] = ['right', 'crooked', 'dark'];
@@ -132,6 +137,8 @@ export class Fate {
   demons = 0;
   sharp = 0;
   habits: Habit[] = [];
+  heard = false;
+  born = -1;
 
   /** Whether questions come up by themselves. The game says so; bots and tests are asked nothing. */
   asks = false;
@@ -178,11 +185,13 @@ export class Fate {
     this.demons = num(save.demons, 0, 99, 0);
     this.sharp = num(save.sharp, 0, 9, 0);
     if (Array.isArray(save.habits)) this.habits = save.habits.filter((h) => HABITS.includes(h)).slice(-DEMONS.habits);
+    this.heard = save.heard === true;
+    this.born = num(save.born, -1, 99, -1);
   }
 
   toSave(): FateSave {
-    const { birth, purity, envy, cloud, debts, deeds, counts, silver, sect, slain, asked, demon, demons, sharp, habits } = this;
-    return { birth: birth && { ...birth }, purity, envy, cloud, debts: debts.map((d) => ({ ...d })), deeds: [...deeds], counts: { ...counts }, silver, sect, slain, asked, demon, demons, sharp, habits: [...habits] };
+    const { birth, purity, envy, cloud, debts, deeds, counts, silver, sect, slain, asked, demon, demons, sharp, habits, heard, born } = this;
+    return { birth: birth && { ...birth }, purity, envy, cloud, debts: debts.map((d) => ({ ...d })), deeds: [...deeds], counts: { ...counts }, silver, sect, slain, asked, demon, demons, sharp, habits: [...habits], heard, born };
   }
 
   get tier() {
@@ -275,7 +284,17 @@ export class Fate {
   // ---- Birth
 
   get canBeRead() {
-    return this.tier >= FATE.birth && (!this.birth || this.tier < FATE.settled) && !this.w.inCombat && !this.offer;
+    return this.tier >= FATE.birth && (!this.birth || this.tier < this.settled) && !this.w.inCombat && !this.offer;
+  }
+
+  /** The tier from which this birth is for good. */
+  get settled() {
+    return Math.max(FATE.settled, this.born + FATE.grace);
+  }
+
+  /** Offers the pulse to someone who is far enough and has never been asked, such as a player from before there was any of this. */
+  wake(seconds = 4) {
+    if (!this.birth && !this.heard && this.tier >= FATE.birth) this.due ??= { what: 'birth', in: seconds };
   }
 
   askBirth() {
@@ -298,6 +317,7 @@ export class Fate {
 
   be(birth: Birth) {
     const old = this.birth;
+    if (!old) this.born = this.tier;
     this.birth = birth;
     // What storms have done to the body stays when it is told again.
     this.purity = clamp(FATE.purity[birth.body] + (old ? this.purity - FATE.purity[old.body] : 0), 0, 100);
@@ -383,7 +403,10 @@ export class Fate {
     this.offer = null;
     this.p.safeTime = Math.max(this.p.safeTime, 0.8);
     if (o.id === 'blood' || o.id === 'body' || o.id === 'root') {
-      if (id === 'later') return;
+      if (id === 'later') {
+        this.w.emit({ type: 'notice', text: PULSE.where });
+        return;
+      }
       Object.assign(this.reading, { [o.id]: id });
       if (o.id === 'blood') this.ask('body');
       else if (o.id === 'body') this.ask('root');
@@ -725,6 +748,7 @@ export class Fate {
         this.cold = this.notes = this.wet = 0;
         if (this.asked > 0) this.asked--;
         if (w.tribulation) break;
+        this.wake(1.6);
         if (this.asked === 0 && this.sect) this.due = { what: 'rivals', in: 1.6 };
         else if (this.birth && this.tier >= this.demon && this.counts.spare + this.counts.take + this.counts.kill >= DEMONS.deeds) this.due = { what: 'demon', in: 1.6 };
         break;
@@ -741,7 +765,10 @@ export class Fate {
     const { w, p, due } = this;
     if (!due || !this.asks || this.offer || w.inCombat || w.crossing || p.state === 'dead' || !p.grounded || (due.in -= TICK) > 0) return;
     this.due = null;
-    if (due.what === 'birth') this.askBirth();
+    if (due.what === 'birth') {
+      this.heard = true;
+      this.askBirth();
+    }
     else if (due.what === 'rivals' && this.sect) {
       this.asked = -1;
       this.put({ id: 'rivals', han: RIVALS.han, name: RIVALS.name, text: SECT_LORE[this.sect].exposed, options: [

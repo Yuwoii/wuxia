@@ -26,6 +26,7 @@ const write = (file: string, rows: Row[]) => {
 const NOTES: Record<string, Record<string, string>> = {
   Fate: {
     birth: 'Tier from which a birth is offered', settled: 'Tier from which a birth is for good', envied: 'Tier from which heaven looks at a body that is not flawless',
+    grace: 'Tiers in which a birth that came later than that can still be changed',
     'purity.mortal': 'Purity at birth', 'purity.jade': 'Purity at birth', 'purity.flawless': 'Purity at birth',
     'gate.0': 'Purity for a tier whose storm struck you', 'gate.1': 'Purity for a tier whose storm never struck you', 'storm.0': 'Purity for a storm of envy that struck you', 'storm.1': 'Purity for one that never did',
     flaw: 'Purity that a flawless body loses for each bolt that lands', clear: 'Purity from which a bolt thrown back strikes the nearest foe', jade: 'Purity from which a deflection softens the next wound', whole: 'Purity from which sword intent grows faster',

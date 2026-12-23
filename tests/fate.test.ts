@@ -78,6 +78,27 @@ describe('birth', () => {
     w.player.rank = FATE.settled * PER_TIER;
     expect(f.canBeRead).toBe(false);
   });
+  it('comes to someone with a save from before, once, and can still be changed for a while', () => {
+    const old = JSON.parse(JSON.stringify(meet([], null, 8).w.toSave()));
+    delete old.fate;
+    const w = new World(1, old);
+    const f = w.fate;
+    f.asks = true;
+    f.wake();
+    run(w, 6);
+    expect(f.offer?.id).toBe('blood');
+    f.choose('later');
+    const next = new World(1, JSON.parse(JSON.stringify(w.toSave()))).fate;
+    next.wake();
+    expect(next.heard).toBe(true);
+    f.askBirth();
+    f.choose('yin');
+    f.choose('jade');
+    f.choose('dull');
+    expect(f.canBeRead).toBe(true);
+    w.player.rank += FATE.grace * PER_TIER;
+    expect(f.canBeRead).toBe(false);
+  });
   it('survives a save, and nonsense in a save does not', () => {
     const { w, f } = meet([], { blood: 'chime', body: 'jade', root: 'dull' });
     f.deed('kill');

@@ -26,7 +26,7 @@ rests until rivals come, tier of the next demon, demons met, one habit more or n
 ## Rules
 
 1. **Gifts** join those of gear and treasures by rule 8 of `../README.md`. Within Fate, the factors on the same number multiply first.
-2. **Birth** is offered at a shrine from tier `Fate.birth`, and can be told again below tier `Fate.settled`. Purity gained since stays.
+2. **Birth** is offered at a shrine from tier `Fate.birth`, and can be told again below tier `Fate.settled`, or for `Fate.grace` tiers by whoever was born later than that. A save from before all this is asked once, soon after it is loaded. Purity gained since stays.
 3. **Karma** is the sum of all debts, at most `Karma.most`. A new debt is `Karma.<why>` × the `karma` gifts, and joins an older one of the same name. Payment takes from the oldest first.
 4. **Kneeling.** The last human of a band kneels below `Kneeling.health`, if another fell within `Kneeling.near` metres and `Kneeling.lately` seconds. Presses do nothing for `Kneeling.stay`. Spare: pays off `Karma.spare`.
    Take the purse: silver between `Karma.purse.0` and `.1`, and a debt. Kill: a debt. All three teach the same.

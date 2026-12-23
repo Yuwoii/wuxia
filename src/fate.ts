@@ -1,6 +1,7 @@
 import { BLOOD_LORE, BODY_LORE, PHYSIQUE_LORE, SECT_LORE, TALENT_LORE, WAY_LORE } from './lore/fate';
 import { FATE, KARMA, type Offer, type Option } from './sim/fate';
-import type { Path, SectId } from './sim/sects';
+import { REGIONS } from './sim/regions';
+import { type Path, type SectId, SECTS } from './sim/sects';
 import type { World } from './sim/world';
 
 /** The fate page of the pause menu, and the card on which people and heaven put their questions. */
@@ -14,6 +15,18 @@ export function showOffer(root: HTMLElement, offer: Offer, choose: (id: string) 
   root.innerHTML = `<h2>${offer.name}</h2><p>${offer.text}</p><div class="picks ${lots ? 'lots' : ''}">${offer.options.map(one).join('')}</div>`;
   root.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) => (b.onclick = () => choose(b.dataset.pick!)));
   root.scrollTop = 0;
+}
+
+/** Where the door of a house is, seen from the player. */
+function wayTo(w: World, id: SectId) {
+  const { region, npc } = SECTS[id];
+  if (w.region.id !== region) return `In ${REGIONS[region].name}. The ferries go there.`;
+  const { x, z } = w.region.npcs.find((n) => n.id === npc)!;
+  const [dx, dz] = [x - w.player.x, z - w.player.z];
+  const far = Math.round(Math.hypot(dx, dz) / 10) * 10;
+  if (far < 20) return 'Right here.';
+  const side = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(Math.atan2(dx, -dz) / (Math.PI / 4) + 8) % 8];
+  return `${far} m to the ${side}.`;
 }
 
 const share = (n: number, of: number) => `<div class="flow"><i style="transform:scaleX(${Math.max(0, Math.min(1, n / of)).toFixed(3)})"></i></div>`;
@@ -31,7 +44,7 @@ export function showFate(root: HTMLElement, w: World, read: () => void) {
   root.innerHTML = `
     <h3>Birth</h3>
     ${b ? `<div class="lots">${lots.map((l) => `<div class="way">${l.name}${sides(l)}</div>`).join('')}</div>` : `<p>${f.tier < FATE.birth ? 'Nobody has asked yet. After the first gate somebody will.' : 'Blood, body and root. Nobody has told you yet which are yours.'}</p>`}
-    ${again}${b && f.tier < FATE.settled ? '<p><small>Free to change until the sixth tier.</small></p>' : ''}
+    ${again}${b && f.tier < f.settled ? `<p><small>Free to change until tier ${f.settled + 1}.</small></p>` : ''}
     ${b ? `<h3>Body</h3>
     <p>${body.name}, ${Math.round(f.purity)} of 100. ${body.rule}. ${next ? `<small>From ${next.from}, ${next.name}: ${next.rule}.</small>` : ''}</p>${share(f.purity, 100)}
     <h3>Envy</h3>
@@ -44,7 +57,7 @@ export function showFate(root: HTMLElement, w: World, read: () => void) {
     <h3>House</h3>
     ${house ? `<p>${house.name}. ${f.sect === 'beggars' ? '' : `You have learned ${house.art}.`}</p>${sides(house)}` : ''}
     <p>${f.silver} silver</p>
-    <ul class="rumours">${(Object.keys(SECT_LORE) as SectId[]).filter((id) => id !== f.sect).map((id) => `<li>${SECT_LORE[id].rumour}</li>`).join('')}</ul>`;
+    <ul class="rumours">${(Object.keys(SECT_LORE) as SectId[]).filter((id) => id !== f.sect).map((id) => `<li>${SECT_LORE[id].rumour} <small>${wayTo(w, id)}</small></li>`).join('')}</ul>`;
   const button = root.querySelector<HTMLElement>('[data-read]');
   if (button) button.onclick = read;
 }
