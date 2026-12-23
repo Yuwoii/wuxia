@@ -12,11 +12,11 @@ export const UNTOUCHED: PlayerState[] = ['flash', 'finish', 'art'];
 /** A dodge at the last moment: the world slows, and the next strike flashes to the attacker. */
 export function castShadow(w: World, by?: Enemy) {
   const p = w.player;
-  if (p.state !== 'dodge' || p.t > SHADOW.window || p.shadowWait > 0 || w.tribulation) return;
+  if (p.state !== 'dodge' || p.t > SHADOW.window + w.bonus.shadow || p.shadowWait > 0 || w.tribulation) return;
   const e = by && by.state !== 'dead' ? by : aimTarget(w, 14, p.yaw);
   w.slow = SHADOW.slow;
   p.flash = SHADOW.open;
-  p.shadowWait = SHADOW.wait;
+  p.shadowWait = SHADOW.wait * w.bonus.shadowWait;
   p.mark = e?.id ?? 0;
   p.qi = Math.min(w.realm.qi, p.qi + SHADOW.qi);
   w.gainIntent(INTENT.shadow);
@@ -57,7 +57,7 @@ export function startArt(w: World, input: Input, ready: boolean, yaw: number): b
   const p = w.player;
   if (input.art && ready && p.grounded && p.realm >= INTENT.realm) {
     if (p.intent >= INTENT.full) {
-      p.intent = 0;
+      p.intent = INTENT.full * w.bonus.keep;
       enter(p, 'art');
       w.emit({ type: 'art' });
       return true;
@@ -186,7 +186,7 @@ export function stepArt(w: World): boolean {
             w.emit({ type: 'finished', enemy: e.id, x: e.x, y: e.y + ENEMIES[e.kind].height * 0.6, z: e.z });
             w.gainIntent(INTENT.finish);
           }
-          w.hitEnemy(e, at.damage, flash ? FLASH.poise : 0, true);
+          w.hitEnemy(e, at.damage * (flash ? w.bonus.flash : w.bonus.blade), flash ? FLASH.poise : 0, true);
           // Whoever lives through it gets up again.
           if (!flash && e.state === 'stagger') {
             e.state = 'chase';
@@ -207,11 +207,11 @@ export function stepArt(w: World): boolean {
       const near = () => w.enemies.filter((e) => e.state !== 'dead' && dist2(p.x, p.z, e.x, e.z) < ART.reach && Math.abs(e.y - p.y) < 8);
       for (let n = 0; n < ART.waves; n++) if (p.t >= wave(n) && p.t - TICK < wave(n)) {
         w.emit({ type: 'artWave', n });
-        for (const e of near()) w.hitEnemy(e, ART.damage, ART.poise, false, true);
+        for (const e of near()) w.hitEnemy(e, ART.damage * w.bonus.art, ART.poise, false, true);
       }
       if (p.t >= ART.last && p.t - TICK < ART.last) {
         w.emit({ type: 'artEnd' });
-        for (const e of near()) w.hitEnemy(e, ART.end, ART.poise * 2, true, true);
+        for (const e of near()) w.hitEnemy(e, ART.end * w.bonus.art, ART.poise * 2, true, true);
       }
       if (p.t >= ART.time) enter(p, 'move');
       return false;

@@ -1,12 +1,12 @@
 import { clamp } from './sim/math';
 import { idleInput, type Input } from './sim/types';
 
-type Press = 'jump' | 'attack' | 'dodge' | 'heal' | 'interact' | 'fly' | 'echo' | 'paint' | 'art' | 'tech1' | 'tech2' | 'tech3' | 'lock' | 'pause';
+type Press = 'jump' | 'attack' | 'dodge' | 'heal' | 'interact' | 'fly' | 'echo' | 'paint' | 'art' | 'tech1' | 'tech2' | 'tech3' | 'lock' | 'pause' | 'ladder';
 type Hold = 'guard' | 'jump' | 'fast' | 'attack';
 
 const KEYS: Record<string, Press> = {
   Space: 'jump', KeyJ: 'attack', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyQ: 'heal', KeyE: 'interact', KeyF: 'fly', KeyR: 'echo', KeyG: 'paint', KeyT: 'art',
-  Digit1: 'tech1', Digit2: 'tech2', Digit3: 'tech3', Tab: 'lock', Escape: 'pause', KeyP: 'pause',
+  Digit1: 'tech1', Digit2: 'tech2', Digit3: 'tech3', Tab: 'lock', Escape: 'pause', KeyP: 'pause', KeyV: 'ladder',
 };
 const HOLDS: Record<string, Hold> = { Space: 'jump', KeyK: 'guard', KeyC: 'guard', KeyJ: 'attack', ShiftLeft: 'fast', ShiftRight: 'fast' };
 
@@ -18,6 +18,7 @@ export class Controls {
   enabled = false;
   onLock = () => {};
   onPause = () => {};
+  onLadder = () => {};
   onDevice = () => {};
   private readonly down = new Set<string>();
   private readonly pressed = new Set<Press>();
@@ -101,6 +102,7 @@ export class Controls {
 
   private press(p: Press) {
     if (p === 'pause') this.onPause();
+    else if (p === 'ladder') this.onLadder();
     else if (p === 'lock') this.onLock();
     else this.pressed.add(p);
   }

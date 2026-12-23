@@ -184,7 +184,7 @@ const SCENES: Scene[] = [
       for (const e of w.enemies) { e.x = w.player.x + 5; e.z = w.player.z + 3; e.alert = t > 8 && t < 45; }
     }) as Scene['each'],
   },
-  { name: 'storm', seconds: 24, each: ((w, t) => { w.enemies = []; w.tribulation = t < 20 ? { t, dur: 20, next: 99, shrine: 0, count: 0 } : null; }) as Scene['each'] },
+  { name: 'storm', seconds: 24, each: ((w, t) => { w.enemies = []; w.tribulation = t < 20 ? { t, dur: 20, next: 99, shrine: 0, count: 0, gate: false } : null; }) as Scene['each'] },
   { name: 'boss1', seconds: 50, realm: 3, each: boss(0) },
   { name: 'boss2', seconds: 50, realm: 3, each: boss(1) },
   { name: 'boss3', seconds: 50, realm: 3, each: boss(2) },
