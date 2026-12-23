@@ -111,6 +111,30 @@ const SCENES: Scene[] = [
   { name: 'events', seconds: SHEET.length * 2.5 + 3, dry: true, each: sheet(SHEET) },
   { name: 'gorge-events', seconds: GORGE_SHEET.length * 2.5 + 3, dry: true, region: 'farbank', each: sheet(GORGE_SHEET) },
   { name: 'ink-events', seconds: INK_SHEET.length * 2.5 + 3, dry: true, region: 'inkstone', each: sheet(INK_SHEET) },
+  {
+    name: 'moves-wall', seconds: 14,
+    // A run along a wall on the left, one straight up, and a kick away from each.
+    each: ((w, t, first) => {
+      const p = w.player;
+      const state = window as unknown as { done: number };
+      if (first) state.done = 0;
+      const due = (n: number, at: number) => state.done === n && t >= at && ++state.done > 0;
+      w.enemies = [];
+      if (due(0, 3)) {
+        Object.assign(p, { state: 'wall', side: 1 });
+        return [{ type: 'wall', side: 1 }];
+      }
+      if (due(2, 8)) {
+        Object.assign(p, { state: 'wall', side: 0 });
+        return [{ type: 'wall', side: 0 }];
+      }
+      if (due(1, 3.95) || due(3, 8.5)) {
+        p.state = 'move';
+        p.grounded = false;
+        return [{ type: 'jump', second: true }];
+      }
+    }) as Scene['each'],
+  },
   { name: 'moves-events', seconds: MOVES_SHEET.length * 2.5 + 5, dry: true, each: sheet(MOVES_SHEET) },
   {
     name: 'moves-duel', seconds: 45, realm: 3,

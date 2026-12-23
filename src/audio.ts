@@ -75,6 +75,10 @@ export class Sound {
   private yaw: number | undefined;
   private before = 0;
   private stride = 0;
+  /** When the next foot meets the wall, how many have, and when the player was last on one. */
+  private nextFoot = 0;
+  private feet = 0;
+  private walled = -9;
   private nextBird = 4;
   private nextRumble = 0;
   private nextBeat = 0;
@@ -320,7 +324,19 @@ export class Sound {
           this.one('steel', 2, HERE, 0.9, { wet: 0.4, rate: 1 });
           this.dip(0.4, 0.4);
           break;
+        case 'wall':
+          // Up from the ground in one breath, with the robe behind.
+          this.one('cloth', 2, HERE, 0.26, { rate: 1.2 });
+          synth.swell(fx, t, 0.42, 420, e.side ? 2100 : 2900, 1, 0.17, -0.3 * e.side);
+          this.nextFoot = t;
+          this.feet = 0;
+          break;
         case 'jump':
+          // Both feet against the wall.
+          if (t - this.walled < 0.12) {
+            this.one('rock', 3, HERE, 0.42, { rate: 0.85, wet: 0.12 });
+            this.one('cloth', 2, HERE, 0.2, { rate: 0.95 });
+          }
           this.one('cloth', 1, HERE, e.second ? 0.17 : 0.13, { rate: e.second ? 1.3 : 1 });
           if (e.second) this.pluck([13, 15], t, 0.05, 0.05, 'chime');
           break;
@@ -1167,6 +1183,15 @@ export class Sound {
         this.footstep(w, lerp(0.13, 0.22, pace));
       }
     } else this.stride = 0.6;
+    if (p.state === 'wall') {
+      this.walled = now;
+      if (now >= this.nextFoot) {
+        this.nextFoot = now + 0.11;
+        // On the toes: less of the body and more of the edge with every step.
+        this.synth.shot(this.fx, 'rock', this.feet % 3, { gain: 0.26 - 0.005 * this.feet, rate: 1.15 + 0.03 * this.feet, pan: -0.35 * p.side + (this.feet % 2 ? 0.08 : -0.08), wet: 0.12 });
+        this.feet++;
+      }
+    }
 
     this.spelled(w, now);
     this.weatherNow(w, now);
