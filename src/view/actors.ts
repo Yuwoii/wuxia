@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { clamp, dampAngle, lerp, smooth } from '../sim/math';
-import { NPCS } from '../sim/level';
 import { COMBO, DODGE, ENEMIES, HEAL, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import type { World } from '../sim/world';
@@ -257,12 +256,12 @@ export class Actors {
 
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
-    for (const n of NPCS) {
-      const figure = new Figure(n.id, OUTFITS[n.id]);
+    for (const n of w.region.npcs) {
+      const figure = new Figure(n.look ?? n.id, OUTFITS[n.look ?? n.id]);
       figure.group.position.set(n.x, w.floor(n.x, n.z, 20), n.z);
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
-      this.people.push({ figure, id: n.id, yaw: n.yaw });
+      this.people.push({ figure, id: n.look ?? n.id, yaw: n.yaw });
     }
   }
 

@@ -497,7 +497,7 @@ export class Effects {
     this.leafWait -= dt;
     if (this.leafWait > 0) return;
     this.leafWait = 0.22;
-    if (FALL && Math.hypot(p.x - FALL.x, p.z - FALL.z) < 130) {
+    if (FALL && this.w.region.id === 'valley' && Math.hypot(p.x - FALL.x, p.z - FALL.z) < 130) {
       // Spray where the waterfall strikes the lake.
       for (let i = 0; i < 2; i++) this.drops.add({ x: FALL.x - 1 + spread(1.5), y: 0.6, z: FALL.z + spread(FALL.width * 0.6), vx: -1 - rand(), vy: 1 + rand() * 1.6, vz: spread(1.4), size: 3 + rand() * 2, grow: 1.4, life: 1.8, color: PAPER, alpha: 0.5, kind: 1, drag: 0.8, spin: spread(0.4) });
     }

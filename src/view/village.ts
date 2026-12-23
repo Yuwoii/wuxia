@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { makeRng } from '../sim/math';
-import { PROPS, type PropKind } from '../sim/level';
+import type { Prop, PropKind } from '../sim/level';
 import type { Terrain } from '../sim/terrain';
 import { inkMaterial } from './ink';
 import { boulder, box, join, limb, paint } from './shapes';
@@ -23,7 +23,7 @@ function cloth(w: number, h: number, x: number, y: number, z: number, color: str
   return paint(g, color, (_x, py) => 0.86 + (py - y + h) * 0.1);
 }
 
-const MAKERS: Record<PropKind, () => Parts> = {
+const MAKERS: Record<PropKind, (lit: boolean) => Parts> = {
   well() {
     const out: Parts = [];
     for (let i = 0; i < 12; i++) {
@@ -111,10 +111,10 @@ const MAKERS: Record<PropKind, () => Parts> = {
     for (const [x, z, s, c] of [[-0.25, 0, 1, '#6d4a38'], [0.35, 0.12, 0.72, '#7f6350'], [0.05, 0.42, 0.55, '#59606a']] as const) out.push(paint(new THREE.LatheGeometry([[0.01, 0], [0.24, 0], [0.38, 0.35], [0.34, 0.62], [0.2, 0.76], [0.25, 0.84], [0.17, 0.8]].map(([a, b]) => new THREE.Vector2(a * s, b * s)), 10).translate(x, 0, z), c));
     return out;
   },
-  lantern() {
+  lantern(lit) {
     return [
       bar(v(0, 0, 0), v(0, 3.3, 0), 0.06), bar(v(-0.1, 3.15, 0), v(0.8, 3.15, 0), 0.04), bar(v(0, 2.7, 0), v(0.4, 3.15, 0), 0.03),
-      paint(new THREE.SphereGeometry(0.27, 9, 7).scale(1, 1.2, 1).translate(0.7, 2.68, 0), '#d8452b'),
+      paint(new THREE.SphereGeometry(0.27, 9, 7).scale(1, 1.2, 1).translate(0.7, 2.68, 0), lit ? '#e0552c' : '#d8452b', () => (lit ? 2.2 : 1)),
       drum(0.13, 0.13, 0.07, 0.7, 2.97, 0, DARK, 8), drum(0.12, 0.12, 0.06, 0.7, 2.33, 0, DARK, 8), bar(v(0.7, 2.35, 0), v(0.7, 2.05, 0), 0.025, '#d8a441', 4),
     ];
   },
@@ -152,12 +152,12 @@ const MAKERS: Record<PropKind, () => Parts> = {
 };
 
 /** One mesh for everything, so that a whole village costs one draw call. */
-export function villageProps(t: Terrain) {
+export function villageProps(t: Terrain, props: Prop[], lit: boolean) {
   const made = new Map<PropKind, THREE.BufferGeometry>();
   const parts: Parts = [];
-  for (const p of PROPS) {
+  for (const p of props) {
     let g = made.get(p.kind);
-    if (!g) made.set(p.kind, (g = join(MAKERS[p.kind]())));
+    if (!g) made.set(p.kind, (g = join(MAKERS[p.kind](lit))));
     parts.push(g.clone().rotateY(p.yaw).translate(p.x, t.height(p.x, p.z) - 0.02, p.z));
   }
   const mesh = new THREE.Mesh(join(parts), inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.26 }));

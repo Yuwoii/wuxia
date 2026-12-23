@@ -1,8 +1,8 @@
-import { PEAK, SHRINES, type Npc } from './level';
+import { PEAK, type Npc } from './level';
 import type { World } from './world';
 
 /** What people say, by realm. */
-const LINES: Record<Npc['id'], string[][]> = {
+const LINES: Record<string, string[][]> = {
   elder: [
     ['The peak has been blank since before my grandmother was born. Now the blank is spreading.', 'Bandits hold the bamboo road, and beasts have come down from the hills. Fight, gather lotus, fill yourself with essence.', 'When you are full to the brim, sit at the Bamboo Shrine, north-west of here. The sky will object. Do not stand still.'],
     ['You walk like something the wind forgot to carry off. Good.', 'Climb the Stairs, north of the bamboo. The Cliff Shrine waits on the last step.'],
@@ -47,7 +47,7 @@ const LINES: Record<Npc['id'], string[][]> = {
   ],
 };
 
-const AFTER = {
+const AFTER: Record<string, string[]> = {
   elder: ['Look at it. There is a summit. Someone finished it.', 'It was you, I think. Rest, and then see what lies beyond the frame.'],
   ferryman: ['The far bank is back! There is a whole country over there. I will need a bigger boat.'],
   healer: ['Every lotus in the valley opened at once. I wish you could have seen the village stop and stare.'],
@@ -59,6 +59,12 @@ const AFTER = {
 
 export function talk(w: World, npc: Npc) {
   if (npc.id === 'elder') w.met = true;
+  if (npc.talks) {
+    const n = w.talked.get(npc.id) ?? 0;
+    w.talked.set(npc.id, n + 1);
+    w.emit({ type: 'talk', name: npc.name, lines: npc.talks[Math.min(n, npc.talks.length - 1)] });
+    return;
+  }
   w.emit({ type: 'talk', name: npc.name, lines: w.bossDown ? AFTER[npc.id] : LINES[npc.id][w.player.realm] });
 }
 
@@ -70,9 +76,9 @@ export interface Objective {
 }
 
 export function objective(w: World): Objective | null {
-  if (w.bossDown) return null;
+  if (w.bossDown || w.region.id !== 'valley') return null;
   if (!w.met && w.player.realm === 0) return { text: 'Speak with Elder Wen in the village', x: 3.5, y: 4, z: 172 };
-  const goal = SHRINES[w.goalShrine];
+  const goal = w.region.shrines[w.goalShrine];
   if (!goal) return { text: 'Fly to the unpainted peak', x: PEAK.x, y: PEAK.top, z: PEAK.z };
   const at = { x: goal.x, y: goal.top ?? goal.level, z: goal.z };
   if (w.canBreakThrough) return { text: `Meditate at the ${goal.name} to break through`, ...at };

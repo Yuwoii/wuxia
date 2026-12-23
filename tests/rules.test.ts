@@ -102,6 +102,46 @@ describe('fighting', () => {
   it('breaks a held guard when heavy', () => expect(blow(() => ({ guard: true }), true)).toBe(30));
 });
 
+describe('the far bank', () => {
+  /** Follows a path on foot, without a jump, and returns how close it came to the end. */
+  const walk = (w: World, path: [number, number][]) => {
+    const p = w.player;
+    put(w, path[0][0], path[0][1]);
+    for (const [x, z] of path.slice(1)) {
+      for (let t = 0; t < 40 && Math.hypot(x - p.x, z - p.z) > 1.5; t += TICK) {
+        const d = Math.hypot(x - p.x, z - p.z);
+        w.step({ ...idleInput(), mx: (x - p.x) / d, mz: (z - p.z) / d, sprint: true });
+      }
+    }
+    const [x, z] = path[path.length - 1];
+    return Math.hypot(x - p.x, z - p.z);
+  };
+
+  it('can be walked from the landing to the tower and over both bridges by anyone', () => {
+    const w = start({ region: 'farbank' });
+    const [river, terraces, heights, south] = w.region.paths;
+    for (const path of [river, terraces, heights, south]) expect(walk(w, path), `from ${path[0]}`).toBeLessThan(2);
+    expect(walk(w, [[-64, -120], [-64, 21]])).toBeLessThan(2);
+    expect(w.player.y).toBeGreaterThan(30);
+    expect(walk(w, [[66, -92], [66, 18], [66, 29], [66, 56]])).toBeLessThan(2);
+    expect(w.player.y).toBeGreaterThan(30);
+  });
+
+  it('keeps people, lamps and shrines on dry ground', () => {
+    const w = start({ region: 'farbank' });
+    for (const s of [...w.region.npcs, ...w.region.props, ...w.region.shrines]) expect(w.terrain.height(s.x, s.z), `${'kind' in s ? s.kind : s.id} at ${s.x}`).toBeGreaterThan(0.4);
+  });
+
+  it('is remembered in a save, and older saves open in the valley', () => {
+    const w = start({ realm: 3 });
+    expect(w.region.id).toBe('valley');
+    w.travel('farbank');
+    expect(new World(1, w.toSave()).region.id).toBe('farbank');
+    w.travel('valley');
+    expect(w.player.z).toBeCloseTo(192, 0);
+  });
+});
+
 describe('scenery', () => {
   it('still has the rock that the waterfall runs from', () => {
     expect(MESAS.some((m) => Math.round(m.x) === 183 && Math.round(m.z) === 33)).toBe(true);

@@ -1,6 +1,6 @@
 /**
  * Photographs the way through the built game and puts the pictures on one sheet, with what each costs to draw:
- * tsx tools/tour.ts spots|play [low] [from] [to]
+ * tsx tools/tour.ts spots|gorge|play [low] [from] [to]
  */
 import { mkdirSync } from 'node:fs';
 import { openPage } from './shots';
@@ -17,6 +17,12 @@ const SPOTS: [string, number, number, number, number, number][] = [
   ['island', 120, 40, 60, -60, 3], ['ledge', -63, -85, 20, -150, 1], ['cliff', -38, -106, 28, -150, 1], ['summit', 28, -126, 28, -160, 3],
 ];
 
+const GORGE: typeof SPOTS = [
+  ['landing', -200, -35, -120, -30, 3], ['quay', -100, -42, -30, -40, 3], ['street', -62, -50, -20, -44, 3], ['shrine', -30, -52, -30, -80, 3],
+  ['river', -20, -10, 60, 10, 3], ['terraces', 50, -16, 120, -80, 3], ['climb', 104, -50, 40, 30, 3], ['bridge', -64, -108, -64, 40, 3],
+  ['middle', -64, -40, 60, 10, 3], ['pillar', 66, -80, 66, 60, 3], ['south', 30, 90, 100, -100, 3], ['bell', 0, 96, 6, 110, 3], ['heights', 112, -112, 188, -150, 3],
+];
+
 const W = low ? 600 : 640;
 const H = low ? 277 : 360;
 mkdirSync('shots/tour', { recursive: true });
@@ -27,10 +33,10 @@ const shoot = async (i: number, name: string) => {
   await page.screenshot({ path: `shots/tour/${what}${low ? 'low' : ''}_${String(i).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 86 });
   console.log(String(i).padStart(2), name.padEnd(30), c.calls, 'calls', Math.round(c.triangles / 1000), 'k triangles');
 };
-if (what === 'spots') {
-  for (const [i, [name, x, z, tx, tz, realm]] of SPOTS.entries()) {
+if (what !== 'play') {
+  for (const [i, [name, x, z, tx, tz, realm]] of (what === 'gorge' ? GORGE : SPOTS).entries()) {
     if (i < from || i > to) continue;
-    await page.evaluate(`(()=>{game.load({realm:${realm},shrine:${realm - 1}});const w=game.w,p=w.player;p.x=${x};p.z=${z};p.y=Math.max(0,w.floor(${x},${z},200));p.yaw=Math.atan2(${tx - x},${tz - z});w.enemies.length=0;game.skip(.4);game.stage.view.yaw=p.yaw;for(let k=0;k<4;k++)game.frame(1/60)})()`);
+    await page.evaluate(`(()=>{game.load({realm:${realm},shrine:${what === 'gorge' ? -1 : realm - 1},region:'${what === 'gorge' ? 'farbank' : 'valley'}'});const w=game.w,p=w.player;p.x=${x};p.z=${z};p.y=Math.max(0,w.floor(${x},${z},200));p.yaw=Math.atan2(${tx - x},${tz - z});w.enemies.length=0;game.skip(.4);game.stage.view.yaw=p.yaw;for(let k=0;k<4;k++)game.frame(1/60)})()`);
     await shoot(i, name);
   }
 } else {

@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { clamp, dist2, fbm, lerp, makeRng, noise, smooth, type Rng } from '../sim/math';
-import {
-  BUILDINGS, HERBS, ISLAND, LAKE, LOTUSES, MESAS, PEAK, SHRINES, STAIRS, VILLAGE, type Building,
-} from '../sim/level';
-import { CELL, CELLS, pathDistance, SOLIDS, type Terrain, WORLD_SIZE } from '../sim/terrain';
+import { riverAt, TOWN } from '../sim/farbank';
+import { ISLAND, LAKE, MESAS, PEAK, VILLAGE, type Building } from '../sim/level';
+import { CELL, CELLS, type Land, type Terrain, WORLD_SIZE } from '../sim/terrain';
 import type { World } from '../sim/world';
+import { Gorge } from './gorge';
 import { GOLD, inkMaterial, MIST_GLSL, shared } from './ink';
 import { Life } from './life';
+import { MOODS, moodUniforms, type Mood } from './mood';
 import { boulder, box, column, join, limb, paint } from './shapes';
 import { villageProps } from './village';
 
@@ -40,17 +41,19 @@ function tiles(g: THREE.BufferGeometry, material: THREE.Material, side: number) 
   return group;
 }
 
-function terrainMesh(t: Terrain) {
+function terrainMesh(land: Land, mood: Mood) {
+  const t = land.terrain;
+  const town = land.region.id === 'valley' ? VILLAGE : TOWN;
   const n = CELLS + 1;
   const pos = new Float32Array(n * n * 3);
   const col = new Float32Array(n * n * 3);
   const index: number[] = [];
-  const grass = new THREE.Color('#97a183');
-  const moss = new THREE.Color('#6f8068');
-  const dry = new THREE.Color('#c3b88f');
-  const rock = new THREE.Color('#8d8a82');
-  const earth = new THREE.Color('#cbbf9f');
-  const sand = new THREE.Color('#cdc1a0');
+  const grass = new THREE.Color(mood.grass);
+  const moss = new THREE.Color(mood.moss);
+  const dry = new THREE.Color(mood.dry);
+  const rock = new THREE.Color(mood.rock);
+  const earth = new THREE.Color(mood.earth);
+  const sand = new THREE.Color(mood.sand);
   const c = new THREE.Color();
   for (let j = 0; j < n; j++) {
     for (let i = 0; i < n; i++) {
@@ -63,8 +66,8 @@ function terrainMesh(t: Terrain) {
       const steep = Math.hypot(sx, sz);
       c.copy(grass).lerp(moss, smooth(0.4, 0.7, fbm(x / 34, z / 34, 3))).lerp(dry, smooth(0.55, 0.78, fbm(x / 21 + 40, z / 21, 3)) * 0.7);
       c.lerp(sand, smooth(1.8, 0.4, y));
-      const village = smooth(34, 20, dist2(x, z, VILLAGE.x, VILLAGE.z));
-      const path = smooth(3.4, 1.3, pathDistance(x, z) + (noise(x / 3, z / 3) - 0.5) * 1.6);
+      const village = smooth(34, 20, dist2(x, z, town.x, town.z));
+      const path = smooth(3.4, 1.3, land.pathDistance(x, z) + (noise(x / 3, z / 3) - 0.5) * 1.6);
       c.lerp(earth, Math.max(path * 0.9, village * 0.75));
       c.lerp(rock, smooth(0.7, 1.25, steep));
       if (y < -0.4) c.multiplyScalar(lerp(1, 0.45, smooth(-0.4, -5, y)));
@@ -82,7 +85,11 @@ function terrainMesh(t: Terrain) {
   return group;
 }
 
-function water(t: Terrain) {
+/** Where the water goes on past the edge of the ground. */
+const BEYOND = { valley: (_x: number, z: number) => z > 0, farbank: (x: number, z: number) => Math.abs(z - riverAt(x)) < 60 };
+
+function water({ terrain: t, region }: Land) {
+  const beyond = BEYOND[region.id];
   const size = WORLD_SIZE + 700;
   const cells = 150;
   const g = new THREE.PlaneGeometry(size, size, cells, cells).rotateX(-Math.PI / 2);
@@ -91,7 +98,7 @@ function water(t: Terrain) {
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i);
     const z = p.getZ(i);
-    depth[i] = Math.abs(x) > HALF || Math.abs(z) > HALF ? (z > 0 ? 8 : -5) : -t.height(x, z);
+    depth[i] = Math.abs(x) > HALF || Math.abs(z) > HALF ? (beyond(x, z) ? 8 : -5) : -t.height(x, z);
   }
   g.setAttribute('depth', new THREE.BufferAttribute(depth, 1));
   // Most of the sheet lies under dry land and would never be seen.
@@ -103,13 +110,13 @@ function water(t: Terrain) {
   }
   g.setIndex(wet);
   const m = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: true, uniforms: { ...shared },
+    transparent: true, depthWrite: true, uniforms: { ...shared, ...moodUniforms },
     vertexShader: /* glsl */ `
       attribute float depth; varying float vDepth; varying vec3 vWorld;
       void main() { vDepth = depth; vWorld = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: /* glsl */ `
       varying float vDepth; varying vec3 vWorld;
-      uniform sampler2D uNoise; uniform float uTime; ${MIST_GLSL}
+      uniform sampler2D uNoise; uniform float uTime; uniform vec3 uShallow, uDeep; ${MIST_GLSL}
       void main() {
         if (vDepth < -4.5) discard;
         vec2 p = vWorld.xz;
@@ -117,13 +124,12 @@ function water(t: Terrain) {
         float b = texture2D(uNoise, p * vec2(0.031, 0.083) - vec2(uTime * 0.008, 0.0)).g;
         float line = smoothstep(0.035, 0.0, abs(a * 0.62 + b * 0.38 - 0.5));
         float broken = smoothstep(0.42, 0.62, texture2D(uNoise, p * 0.045 + 0.3).a);
-        vec3 shallow = vec3(0.53, 0.58, 0.52), deep = vec3(0.24, 0.31, 0.33);
-        vec3 color = mix(shallow, deep, smoothstep(0.0, 6.0, vDepth));
+        vec3 color = mix(uShallow, uDeep, smoothstep(0.0, 6.0, vDepth));
         color *= 0.9 + a * 0.25;
         float eye = distance(vWorld, cameraPosition);
         color = mix(color, vec3(0.05, 0.06, 0.075), line * broken * 0.7 * exp(-eye * 0.012));
         float lap = vDepth + (b - 0.5) * 0.9 + sin(uTime * 0.8 + p.x * 0.2) * 0.12;
-        color = mix(color, vec3(0.86, 0.83, 0.74), smoothstep(0.75, 0.35, lap) * 0.75);
+        color = mix(color, uShallow * 0.4 + vec3(0.65, 0.6, 0.53) * dot(uShallow, vec3(0.61)), smoothstep(0.75, 0.35, lap) * 0.75);
         gl_FragColor = vec4(mistOver(color, vWorld, cameraPosition), smoothstep(-0.05, 0.5, vDepth) * 0.94);
       }`,
   });
@@ -136,10 +142,10 @@ function sky() {
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(900, 32, 20),
     new THREE.ShaderMaterial({
-      side: THREE.BackSide, depthWrite: false, uniforms: { ...shared },
+      side: THREE.BackSide, depthWrite: false, uniforms: { ...shared, ...moodUniforms },
       vertexShader: `varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: /* glsl */ `
-        varying vec3 vDir; uniform sampler2D uNoise; uniform float uTime, uStorm; uniform vec3 uMist;
+        varying vec3 vDir; uniform sampler2D uNoise; uniform float uTime, uStorm, uSunSize; uniform vec3 uMist, uSkyTop, uCloud, uSunInk, uSunAt;
         void main() {
           vec3 d = normalize(vDir);
           float h = clamp(d.y, 0.0, 1.0);
@@ -147,13 +153,13 @@ function sky() {
           float c1 = texture2D(uNoise, uv * 0.13 + uTime * 0.0012).r;
           float c2 = texture2D(uNoise, uv * 0.31 - uTime * 0.0009).g;
           float cloud = smoothstep(0.46, 0.78, c1 * 0.68 + c2 * 0.32);
-          vec3 color = mix(uMist, vec3(0.70, 0.665, 0.585), smoothstep(0.02, 0.75, h));
-          color = mix(color, vec3(0.52, 0.525, 0.53), cloud * 0.55 * smoothstep(0.04, 0.3, h));
+          vec3 color = mix(uMist, uSkyTop, smoothstep(0.02, 0.75, h));
+          color = mix(color, uCloud, cloud * 0.55 * smoothstep(0.04, 0.3, h));
           // A low red sun, half soaked into the sheet.
-          float sun = acos(clamp(dot(d, normalize(vec3(-0.52, 0.36, -0.78))), -1.0, 1.0));
-          float disc = smoothstep(0.066, 0.061, sun + (c2 - 0.5) * 0.006);
-          color = mix(color, vec3(0.62, 0.075, 0.035), disc * (0.62 + c2 * 0.35) * (1.0 - cloud * 0.5));
-          color += vec3(0.14, 0.05, 0.01) * exp(-sun * 6.0);
+          float sun = acos(clamp(dot(d, uSunAt), -1.0, 1.0));
+          float disc = smoothstep(uSunSize + 0.002, uSunSize - 0.003, sun + (c2 - 0.5) * 0.006);
+          color = mix(color, uSunInk, disc * (0.62 + c2 * 0.35) * (1.0 - cloud * 0.5));
+          color += uSunInk * vec3(0.226, 0.667, 0.286) * exp(-sun * 6.0);
           vec3 dark = mix(vec3(0.16, 0.165, 0.19), vec3(0.035, 0.036, 0.05), cloud);
           color = mix(color, mix(uMist * vec3(0.42, 0.44, 0.5), dark, smoothstep(0.0, 0.25, h)), uStorm);
           gl_FragColor = vec4(color, 1.0);
@@ -166,7 +172,7 @@ function sky() {
 }
 
 /** Layers of far ridges, dark along the crest and lost in mist below. */
-function ridges() {
+function ridges(open: (a: number) => number) {
   const group = new THREE.Group();
   const layers = [
     { r: 390, base: 34, tall: 80, ink: 0.4, seed: 3 },
@@ -182,12 +188,10 @@ function ridges() {
       const a = (i / n) * Math.PI * 2;
       const x = Math.sin(a) * l.r;
       const z = Math.cos(a) * l.r;
-      // Open river to the south.
-      const open = 1 - 0.72 * smooth(0.45, 0.9, Math.cos(a));
       const s = 3.2 * (l.r / 390);
       const peaks = Math.pow(fbm(Math.sin(a) * s + l.seed, Math.cos(a) * s, 3), 1.6) * 1.9;
       const spikes = Math.pow(noise(Math.sin(a) * s * 5 + l.seed, Math.cos(a) * s * 5), 3) * 0.6;
-      const top = (l.base + (peaks + spikes) * l.tall + fbm(a * 60, l.seed, 2) * 7) * open;
+      const top = (l.base + (peaks + spikes) * l.tall + fbm(a * 60, l.seed, 2) * 7) * open(a);
       pos.push(x, -20, z, x, top, z);
       crest.push(0, 1);
       if (i < n) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
@@ -328,7 +332,7 @@ function bambooGeometry(seed: number, full: boolean) {
   return join(parts);
 }
 
-function pineGeometry(seed: number, full: boolean) {
+function pineGeometry(seed: number, full: boolean, needles: string) {
   const rng = makeRng(seed);
   const parts: THREE.BufferGeometry[] = [];
   let p = new THREE.Vector3(0, -0.4, 0);
@@ -356,13 +360,13 @@ function pineGeometry(seed: number, full: boolean) {
       const z = c.z + (i ? Math.sin(a) * r * 0.6 : 0);
       const y = c.y + 0.2 + rng() * 0.22;
       const g = boulder(full ? 1 : 0, rng() * 50, full ? 0.7 : 0.3).scale(r * k, r * k * 0.5, r * k).translate(x, y, z);
-      parts.push(paint(g, '#46574a', (_x, h) => 0.75 + (h - c.y) * 0.8));
+      parts.push(paint(g, needles, (_x, h) => 0.75 + (h - c.y) * 0.8));
     }
   }
   return join(parts);
 }
 
-function plumGeometry(seed: number) {
+function plumGeometry(seed: number, [dark, middle, pale]: Mood['blossom'], thick: number) {
   const rng = makeRng(seed);
   const parts: THREE.BufferGeometry[] = [];
   const grow = (p: THREE.Vector3, dir: THREE.Vector3, r: number, len: number, depth: number) => {
@@ -370,8 +374,8 @@ function plumGeometry(seed: number) {
     parts.push(paint(limb(p, q, r, r * 0.68, 5), '#3c3230'));
     if (depth <= 1) {
       // Blossom is dabbed on: small round touches that face every way and are lit as one cloud.
-      for (let i = 0; i < 12; i++) {
-        const r1 = 0.075 + rng() * 0.075;
+      for (let i = 0; i < 12 * thick; i++) {
+        const r1 = (0.075 + rng() * 0.075) * Math.sqrt(thick);
         const b = new THREE.CircleGeometry(r1, 5).rotateX(rng() * 3.1).rotateY(rng() * 6.28).toNonIndexed();
         b.translate(q.x + (rng() - 0.5) * 0.95, q.y + (rng() - 0.4) * 0.6, q.z + (rng() - 0.5) * 0.95);
         const up = new Float32Array(b.attributes.position.count * 3);
@@ -379,7 +383,7 @@ function plumGeometry(seed: number) {
         b.setAttribute('normal', new THREE.BufferAttribute(up, 3));
         const deep = rng();
         const k = 0.9 + rng() * 0.2;
-        parts.push(paint(b, deep < 0.16 ? '#c4452f' : deep < 0.5 ? '#e0988c' : '#efc3b8', () => k));
+        parts.push(paint(b, deep < 0.16 ? dark : deep < 0.5 ? middle : pale, () => k));
       }
     }
     if (!depth) return;
@@ -433,7 +437,7 @@ function roofGeometry(w: number, d: number, eave: number, ridge: number) {
   return parts;
 }
 
-function houseGeometry(b: Building) {
+function houseGeometry(b: Building, lit: boolean) {
   const parts: THREE.BufferGeometry[] = [];
   const w = b.w - 1.5;
   const d = b.d - 1.6;
@@ -456,7 +460,8 @@ function houseGeometry(b: Building) {
         if (door) parts.push(paint(box(1.3, 2.2, 0.12, x, 1.4, d / 2 + 0.05), '#6e3a2a'));
         else {
           const y = f * high + high * 0.56;
-          parts.push(paint(box(1.25, 1, 0.1, x, y, s * (d / 2 + 0.03)), '#b9a884'));
+          const glowing = lit && noise(b.x + i * 3.1 + f * 7, b.z + s * 5) > 0.42;
+          parts.push(paint(box(1.25, 1, 0.1, x, y, s * (d / 2 + 0.03)), glowing ? '#f0a04a' : '#b9a884', () => (glowing ? 2.1 : 1)));
           for (const o of [-0.4, 0, 0.4]) parts.push(paint(box(0.06, 1, 0.16, x + o, y, s * (d / 2 + 0.05)), wood));
           for (const o of [-0.5, 0, 0.5]) parts.push(paint(box(1.3, 0.06, 0.16, x, y + o, s * (d / 2 + 0.05)), wood));
         }
@@ -468,7 +473,7 @@ function houseGeometry(b: Building) {
     for (const s of [-1, 1]) parts.push(paint(new THREE.BoxGeometry(b.w - 0.4, 0.16, 1.1).rotateX(s * 0.35).translate(0, 3.1, s * (d / 2 + 0.42)), '#4d5157'));
   }
   for (const s of [-1, 1]) {
-    parts.push(paint(new THREE.SphereGeometry(0.27, 8, 6).scale(1, 1.15, 1).translate(s * 1.25 , 2.35, d / 2 + 0.45), '#c9341f'));
+    parts.push(paint(new THREE.SphereGeometry(0.27, 8, 6).scale(1, 1.15, 1).translate(s * 1.25 , 2.35, d / 2 + 0.45), lit ? '#e0552c' : '#c9341f', () => (lit ? 2.2 : 1)));
     parts.push(paint(box(0.04, 0.5, 0.04, s * 1.25, 2.8, d / 2 + 0.45), '#2a2422'));
   }
   parts.push(...roofGeometry(b.w, b.d, b.eave, b.ridge));
@@ -568,7 +573,8 @@ function waterfall(f: NonNullable<typeof FALL>) {
 
 export class Scenery {
   readonly group = new THREE.Group();
-  private readonly life: Life;
+  private readonly life: { group: THREE.Object3D; update(time: number): void };
+  private readonly mood: Mood;
   private readonly chunks: Chunk[] = [];
   private readonly lotuses = new Map<number, THREE.Object3D>();
   private readonly herbs = new Map<number, THREE.Object3D>();
@@ -578,36 +584,54 @@ export class Scenery {
 
   constructor(private readonly w: World, detail: number) {
     const t = w.terrain;
-    this.skyGroup.add(sky(), ridges());
-    this.group.add(this.skyGroup, terrainMesh(t), water(t));
+    const valley = w.region.id === 'valley';
+    this.mood = MOODS[w.region.id];
+    // The river leaves the picture to the south of the valley, and at both ends of the gorge.
+    this.skyGroup.add(sky(), ridges(valley ? (a) => 1 - 0.72 * smooth(0.45, 0.9, Math.cos(a)) : (a) => 1 - 0.8 * smooth(0.9, 0.99, Math.abs(Math.sin(a)))));
+    this.group.add(this.skyGroup, terrainMesh(w.land, this.mood), water(w.land));
     this.addColumns();
-    this.addVillage(t);
+    const lamps = this.addTown(t);
+    if (valley) this.addLanding(t);
     this.addPlants(t, detail);
     this.addShrines(t);
     this.addPickups(t);
-    this.addPeak();
-    if (FALL) this.group.add(waterfall(FALL));
-    this.life = new Life(w);
+    if (valley) {
+      this.addPeak();
+      if (FALL) this.group.add(waterfall(FALL));
+    }
+    this.life = valley ? new Life(w) : new Gorge(w, lamps, detail);
     this.group.add(this.life.group);
   }
 
   private addColumns() {
     const rock = inkMaterial({ color: '#8f9391', vertexColors: true, strokes: 0.95, wash: 0.5 });
-    MESAS.forEach((m, i) => {
+    this.w.region.mesas.forEach((m, i) => {
       const from = m.bottom !== undefined ? m.bottom - 4 : Math.min(-6, this.w.terrain.height(m.x, m.z) - 6);
       const c = column(i * 3.7 + 1, m.r, m.top - from, m.bottom !== undefined);
-      const wall = new THREE.Mesh(m === PEAK ? c.wall : join([c.wall, paint(c.cap, '#c9d6b6')]), rock);
+      const wall = new THREE.Mesh(m === PEAK ? c.wall : join([c.wall, paint(c.cap, this.mood.cap)]), rock);
       wall.castShadow = wall.receiveShadow = true;
       wall.position.set(m.x, from, m.z);
       this.group.add(wall);
     });
   }
 
-  private addVillage(t: Terrain) {
+  /** Houses and clutter. Returns where lamps hang. */
+  private addTown(t: Terrain) {
+    const { buildings, props } = this.w.region;
+    const lit = this.mood.dusk;
     const m = inkMaterial({ vertexColors: true, wash: 0.26 });
-    const houses = new THREE.Mesh(join(BUILDINGS.map((b) => houseGeometry(b).rotateY(b.yaw).translate(b.x, b.base, b.z))), m);
+    const houses = new THREE.Mesh(join(buildings.map((b) => houseGeometry(b, lit).rotateY(b.yaw).translate(b.x, b.base, b.z))), m);
     houses.castShadow = houses.receiveShadow = true;
-    this.group.add(houses);
+    this.group.add(houses, villageProps(t, props, lit));
+    const lamps: THREE.Vector3[] = [];
+    const up = new THREE.Vector3(0, 1, 0);
+    for (const p of props) if (p.kind === 'lantern') lamps.push(new THREE.Vector3(0.7, 2.68, 0).applyAxisAngle(up, p.yaw).add(new THREE.Vector3(p.x, t.height(p.x, p.z), p.z)));
+    for (const b of buildings) for (const s of [-1, 1]) lamps.push(new THREE.Vector3(s * 1.25, 2.35, (b.d - 1.6) / 2 + 0.45).applyAxisAngle(up, b.yaw).add(new THREE.Vector3(b.x, b.base, b.z)));
+    return lamps;
+  }
+
+  private addLanding(t: Terrain) {
+    const m = inkMaterial({ vertexColors: true, wash: 0.26 });
     const gate = gateGeometry();
     for (const [x, z, yaw] of [[-13, 131, 0.35], [-88, 62, 0.1]]) {
       const mesh = new THREE.Mesh(gate, m);
@@ -616,7 +640,6 @@ export class Scenery {
       mesh.castShadow = true;
       this.group.add(mesh);
     }
-    this.group.add(villageProps(t));
     // The jetty and the idle ferry.
     const jetty: THREE.BufferGeometry[] = [];
     for (let i = 0; i < 14; i++) jetty.push(paint(box(2.6, 0.14, 0.82, 0, 0.7, i * 0.9), '#8a7558', () => 0.85 + (i % 3) * 0.1));
@@ -634,6 +657,10 @@ export class Scenery {
   }
 
   private addPlants(t: Terrain, detail: number) {
+    const { w, mood } = this;
+    const { land, region } = w;
+    const valley = region.id === 'valley';
+    const town = valley ? VILLAGE : TOWN;
     const rng = makeRng(9);
     const full = detail >= 1;
     const leaf = inkMaterial({ vertexColors: true, wind: 0.42, side: THREE.DoubleSide, wash: 0.3 });
@@ -641,13 +668,13 @@ export class Scenery {
     const stone = inkMaterial({ color: '#928f86', strokes: 0.5, wash: 0.4 });
     const blade = inkMaterial({ vertexColors: true, wind: 14, side: THREE.DoubleSide });
     const tufts = new Scatter(tuftGeometry(), blade, 78);
-    const pines = [21, 22, 23].map((s) => new Scatter(pineGeometry(s, full), wood, 330, true));
+    const pines = [21, 22, 23].map((s) => new Scatter(pineGeometry(s, full, mood.needles), wood, 330, true));
     const petal = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.2, side: THREE.DoubleSide });
-    const plums = [31, 32].map((s) => new Scatter(plumGeometry(s), petal, 200, true));
+    const plums = [31, 32].map((s) => new Scatter(plumGeometry(s, mood.blossom, valley ? 1 : full ? 2.2 : 1.3), petal, 200, true));
     const rocks = [1, 2].map((s) => new Scatter(boulder(full ? 2 : 1, s * 11), stone, 200, true));
     const bamboo = [41, 42, 43].map((s) => new Scatter(bambooGeometry(s, full), leaf, 190, full));
     const clear = (x: number, z: number, r: number) =>
-      SHRINES.every((s) => dist2(x, z, s.x, s.z) > 13) && SOLIDS.every((s) => dist2(x, z, s.x, s.z) > s.reach + r) && pathDistance(x, z) > 2.2 + r;
+      region.shrines.every((s) => dist2(x, z, s.x, s.z) > 13) && land.solids.every((s) => dist2(x, z, s.x, s.z) > Math.min(s.reach, 26) + r) && land.pathDistance(x, z) > 2.2 + r;
 
     for (const [i, p] of this.w.bamboo.entries()) bamboo[i % 3].add(p.x, p.y - 0.2, p.z, p.turn, 1, p.scale, 1);
 
@@ -656,28 +683,30 @@ export class Scenery {
       const x = (rng() - 0.5) * 460;
       const z = -215 + rng() * 420;
       const y = t.height(x, z);
-      if (y < 1.4 || pathDistance(x, z) < 2.4 || fbm(x / 17, z / 17, 2) < 0.42 || dist2(x, z, VILLAGE.x, VILLAGE.z) < 24) continue;
+      if (y < 1.4 || land.pathDistance(x, z) < 2.4 || fbm(x / 17, z / 17, 2) < 0.42 || dist2(x, z, town.x, town.z) < 24) continue;
       const [sx, sz] = t.slope(x, z);
       if (Math.hypot(sx, sz) > 0.8) continue;
       const s = 0.55 + rng() * 0.6;
-      tint.set(rng() < 0.7 ? '#76856a' : '#b5a873').multiplyScalar(0.85 + rng() * 0.3);
+      tint.set(mood.tufts[rng() < 0.7 ? 0 : 1]).multiplyScalar(0.85 + rng() * 0.3);
       tufts.add(x, y - 0.04, z, rng() * 6.28, s, s, s, 0, tint);
     }
     for (let i = 0; i < 900; i++) {
       const x = (rng() - 0.5) * 520;
       const z = -250 + rng() * 450;
       const y = t.height(x, z);
-      if (y < 1.6 || !clear(x, z, 2.5) || dist2(x, z, VILLAGE.x, VILLAGE.z) < 40) continue;
+      if (y < 1.6 || !clear(x, z, 2.5) || dist2(x, z, town.x, town.z) < 40) continue;
       const forest = this.w.forest(x, z);
       if (rng() < 0.36) rocks[i % 2].add(x, y, z, rng() * 6.28, 0.4 + rng() * rng() * 2.2, 0.4 + rng() * 1.1, 0.5 + rng() * 1.2);
       else if (forest < 0.15 && rng() < 0.55) {
         const s = 0.9 + rng() * 0.9;
-        pines[i % 3].add(x, y, z, rng() * 6.28, s);
+        // Autumn: most of the wood is maple.
+        if (!valley && rng() < 0.72) plums[i % 2].add(x, y, z, rng() * 6.28, s * 1.25);
+        else pines[i % 3].add(x, y, z, rng() * 6.28, s);
       }
     }
-    for (const m of MESAS) {
+    for (const m of region.mesas) {
       if (m === PEAK) continue;
-      const stair = STAIRS.includes(m);
+      const stair = region.stairs.includes(m);
       const n = stair ? 2 : 2 + Math.floor(rng() * 4);
       for (let i = 0; i < n; i++) {
         const a = rng() * 6.28;
@@ -686,35 +715,35 @@ export class Scenery {
         pines[i % 3].add(m.x + Math.cos(a) * r, m.top, m.z + Math.sin(a) * r, rng() * 6.28, s);
       }
     }
-    const plumAt: [number, number][] = [[-6, 176], [9, 160], [-22, 188], [26, 190], [-80, 40], [-98, 44], [-80, 58], [ISLAND.x - 9, ISLAND.z - 6], [ISLAND.x + 6, ISLAND.z + 10], [-36, 128]];
+    const plumAt: [number, number][] = !valley ? [[-37, TOWN.z + 4], [-21, TOWN.z - 14], [-66, TOWN.z + 8], [2, TOWN.z + 6], [-2, 110], [14, 98]] : [[-6, 176], [9, 160], [-22, 188], [26, 190], [-80, 40], [-98, 44], [-80, 58], [ISLAND.x - 9, ISLAND.z - 6], [ISLAND.x + 6, ISLAND.z + 10], [-36, 128]];
     plumAt.forEach(([x, z], i) => plums[i % 2].add(x, t.height(x, z), z, i * 1.9, 1 + (i % 3) * 0.18));
-    plums[0].add(-31, 50.5, -121, 1, 1.1);
+    if (valley) plums[0].add(-31, 50.5, -121, 1, 1.1);
     // Tall reeds in the shallows, and grass on the cliff tops.
     const reeds = makeRng(12);
-    for (let i = 0; i < 9000 * detail; i++) {
+    if (valley) for (let i = 0; i < 9000 * detail; i++) {
       const a = reeds() * 6.283;
       const r = LAKE.r - 18 + reeds() * 26;
       const x = LAKE.x + Math.cos(a) * r;
       const z = LAKE.z + Math.sin(a) * r;
       if (Math.abs(x) > 255 || fbm(x / 11 + 7, z / 11, 2) < 0.5) continue;
       const y = t.height(x, z);
-      if (y < -0.7 || y > 0.9 || pathDistance(x, z) < 6) continue;
+      if (y < -0.7 || y > 0.9 || land.pathDistance(x, z) < 6) continue;
       const s = 1 + reeds() * 0.5;
       tint.set(reeds() < 0.6 ? '#8d9468' : '#c2ab72').multiplyScalar(0.85 + reeds() * 0.25);
       tufts.add(x, y - 0.05, z, reeds() * 6.28, s, 2 + reeds() * 1.1, s, 0, tint);
     }
-    for (const m of MESAS) {
+    for (const m of region.mesas) {
       if (m === PEAK) continue;
       for (let i = 0; i < m.r * m.r * 0.5 * detail; i++) {
         const a = reeds() * 6.283;
         const r = Math.sqrt(reeds()) * m.r * 0.92;
         const s = 0.5 + reeds() * 0.55;
-        tint.set(reeds() < 0.75 ? '#7d8c6c' : '#b5a873').multiplyScalar(0.85 + reeds() * 0.3);
+        tint.set(mood.tufts[reeds() < 0.75 ? 0 : 1]).multiplyScalar(0.85 + reeds() * 0.3);
         tufts.add(m.x + Math.cos(a) * r, m.top - 0.04, m.z + Math.sin(a) * r, reeds() * 6.28, s, s, s, 0, tint);
       }
     }
     // Reeds of rock along the lake shore.
-    for (let i = 0; i < 70; i++) {
+    if (valley) for (let i = 0; i < 70; i++) {
       const a = rng() * 6.28;
       const r = LAKE.r - 12 + rng() * 14;
       const x = LAKE.x + Math.cos(a) * r;
@@ -730,8 +759,7 @@ export class Scenery {
     const stone = steleStone();
     const m = inkMaterial({ vertexColors: true });
     const sm = inkMaterial({ color: '#7f7c75', strokes: 0.4 });
-    ['雲', '水', '劍'].forEach((char, i) => {
-      const s = SHRINES[i];
+    this.w.region.shrines.forEach((s) => {
       const y = s.top ?? t.height(s.x, s.z);
       const g = new THREE.Group();
       g.position.set(s.x, y, s.z);
@@ -739,7 +767,7 @@ export class Scenery {
       const b = new THREE.Mesh(stone, sm);
       b.position.set(0, 0.2, -1.6);
       a.receiveShadow = b.receiveShadow = a.castShadow = b.castShadow = true;
-      const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), new THREE.MeshBasicMaterial({ map: glyph(char, '#d63a22'), transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }));
+      const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), new THREE.MeshBasicMaterial({ map: glyph(s.seal, '#d63a22'), transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }));
       mark.position.set(0, 2.5, -1.18);
       const halo = new THREE.Mesh(
         new THREE.CylinderGeometry(2.6, 2.6, 34, 24, 1, true).translate(0, 17, 0),
@@ -770,7 +798,7 @@ export class Scenery {
     petals.push(paint(new THREE.SphereGeometry(0.13, 6, 5).translate(0, 0.5, 0), '#e2a83c'));
     const lotus = join(petals);
     const lm = inkMaterial({ vertexColors: true, emissive: '#6b5330', wash: 0.1 });
-    for (const l of LOTUSES) {
+    for (const l of this.w.region.lotuses) {
       const mesh = new THREE.Mesh(lotus, lm);
       mesh.position.set(l.x, l.y ?? t.height(l.x, l.z), l.z);
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: GOLD, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -788,7 +816,7 @@ export class Scenery {
       paint(new THREE.CylinderGeometry(0.02, 0.03, 0.7, 4).translate(0, 0.35, 0), '#4f7a48'),
     ]);
     const hm = inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.1, emissive: '#10240f' });
-    for (const h of HERBS) {
+    for (const h of this.w.region.herbs) {
       const mesh = new THREE.Mesh(herb, hm);
       mesh.position.set(h.x, t.height(h.x, h.z), h.z);
       mesh.scale.setScalar(1.35);

@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
-import { SHRINES } from './sim/level';
 import { objective } from './sim/story';
 import { ENEMIES, REALMS, TECHNIQUES } from './sim/tuning';
 import type { Enemy } from './sim/types';
@@ -205,7 +204,7 @@ export class Interface {
         case 'talk': this.speaker = e.name; this.lines = [...e.lines]; this.showLine(); break;
         case 'notice': this.say(e.text); break;
         case 'lotus': this.say(Number.isFinite(this.w.realm.need) ? 'A spirit lotus. Its essence joins yours.' : 'A spirit lotus. You keep it for its scent.'); break;
-        case 'full': this.words('', 'Your essence is full', `Meditate at the ${SHRINES[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
+        case 'full': this.words('', 'Your essence is full', `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
         case 'rest': this.say('You rest. The mountain stirs again behind you.'); break;
         case 'tribulation': this.words('劫', 'Tribulation', 'The sky objects. Keep moving.', 3); break;
         case 'tribulationFailed': this.say('The storm breaks you. Sit again when you are ready.'); break;

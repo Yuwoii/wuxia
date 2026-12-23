@@ -1,4 +1,4 @@
-import type { EnemyKind } from './level';
+import type { EnemyKind, Region } from './level';
 import type { Attack, StrikeShape } from './tuning';
 
 export interface Input {
@@ -143,6 +143,7 @@ export type GameEvent =
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; lines: string[] }
   | { type: 'notice'; text: string }
+  | { type: 'travel'; region: Region['id'] }
   | { type: 'died' } | { type: 'respawn' };
 
 export interface Save {
@@ -155,4 +156,6 @@ export interface Save {
   bossDown: boolean;
   met: boolean;
   time: number;
+  /** Missing in saves from before there was a second region. */
+  region?: Region['id'];
 }

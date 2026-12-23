@@ -24,7 +24,7 @@ lightning tribulation, use the new movement to reach the next place.
 **Combat.** Three-hit combo, plunge attack, dodge with invulnerability, guard that deflects when
 timed. Every enemy attack is announced by its pose and by an ink mark on the ground.
 
-**Out of scope for now.** Multiplayer, inventory, crafting, accounts, a second region.
+**Out of scope for now.** Multiplayer, inventory, crafting, accounts.
 
 ## Technology
 
@@ -65,7 +65,39 @@ Each one ends with something playable, a green build, and a push.
    *Check:* a full playthrough by phish on a phone.
 5. **Polish and performance.** Quality levels, loading, tutorial prompts, balance from playtests.
    *Check:* smooth on a mid-range phone.
-6. **Expand.** A second region, chosen after phish has played the first.
+6. **Expand.** A second region, the Far Bank, described below. The land comes first, because nothing about
+   how combat feels can overturn it. Its enemies, techniques and boss wait until phish has played the first.
+   *Check:* the first region plays exactly as before, and the second can be walked from end to end.
+
+## The second region: the Far Bank
+
+*A proposal by Claude. phish has not seen or approved it yet.*
+
+**Premise.** When the abbot falls, the far bank of the river is back, and it belongs to another scroll.
+It is evening there, and it is autumn. The people of Lantern Gorge light ten thousand lamps every night, because
+whatever stands in lamplight cannot be rubbed out. Each night a few more lamps fail to catch.
+
+**Why it feels different.** The valley is wide, pale and green, and is climbed towards one white peak. The gorge is
+deep, narrow and dusky, red with maples and lit by lamps, and is crossed from side to side over bridges.
+
+**Flight is not a shortcut.** The sky over the gorge is still blank paper, and a flying sword finds nothing to hold.
+Each lit beacon paints a piece of sky, and flight works again beneath it. So the player keeps what they earned and
+earns it back in a new shape.
+
+| Realm | Gained at | New movement | New technique | Opens |
+|---|---|---|---|---|
+| 5. Echo Step | Lantern Shrine | a step through to a lamp in sight | to be decided | upper terraces, far side |
+| 6. Open Hand | Bell Shrine | paint a bridge of ink that lasts a few seconds | to be decided | the gaps before the Unlit Tower |
+
+**The way through.** Ferry landing, Lantern Town on the north quay, rice terraces, high bridges, the bell cliff
+on the south side, and the Unlit Tower, where the last region's boss is the lamplighter who stopped.
+
+**Order of work**
+
+1. The game can hold more than one region. The first one must play tick for tick as before.
+2. Land, river, town, terraces, bridges and light, with people but no enemies. Hidden from players until step 4.
+3. Beacons and sky that is painted back. Then the two realms.
+4. Enemies, boss and balance, once combat in the first region has been judged by a person.
 
 ## Risks
 

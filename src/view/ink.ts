@@ -195,6 +195,8 @@ export class InkPass {
       /** 1 is an empty sheet, 0 is the full picture. */
       uBlank: { value: 1 },
       uFlash: { value: 0 },
+      /** Tone of the margin, which is dimmer in the evening. */
+      uMargin: { value: new THREE.Color(1, 1, 1) },
     };
     const mesh = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
@@ -205,6 +207,7 @@ export class InkPass {
           uniform sampler2D tColor, tDepth, uNoise;
           uniform vec2 uSize;
           uniform float uNear, uFar, uLine, uTime, uHurt, uBlank, uFlash;
+          uniform vec3 uMargin;
           float depthAt(vec2 uv) {
             float z = texture2D(tDepth, uv).x * 2.0 - 1.0;
             return 2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear));
@@ -235,7 +238,7 @@ export class InkPass {
             float margin = pow(max(m.x, m.y), 5.0) * 0.6 + pow(length(m) * 0.72, 5.0) * 0.6;
             float torn = texture2D(uNoise, sheet * 0.9).r;
             vec3 paper = vec3(0.855, 0.79, 0.665) * (1.0 + grain * 0.08);
-            color = mix(color, paper, clamp(margin * (0.25 + torn * 0.55), 0.0, 0.62));
+            color = mix(color, paper * uMargin, clamp(margin * (0.25 + torn * 0.55), 0.0, 0.62));
             color = mix(color, vec3(0.58, 0.035, 0.012), clamp(uHurt * margin * 1.5, 0.0, 0.8));
             color = mix(color, vec3(1.0, 0.98, 0.92), uFlash);
             float soak = texture2D(uNoise, sheet * 0.55).r * 0.75 + texture2D(uNoise, sheet * 2.1).g * 0.25;

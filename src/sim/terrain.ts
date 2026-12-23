@@ -1,5 +1,5 @@
-import { clamp, dist2, fbm, lerp, makeRng, smooth } from './math';
-import { ISLAND, LAKE, PATHS, SHRINES, SPAWNS, VILLAGE, type Building, type Mesa, BUILDINGS, MESAS, PROPS } from './level';
+import { clamp, dist2, lerp, makeRng } from './math';
+import type { Building, Deck, Mesa, Path, Region } from './level';
 
 export const WORLD_SIZE = 560;
 export const CELLS = 224;
@@ -14,9 +14,9 @@ function segmentDistance(px: number, pz: number, ax: number, az: number, bx: num
   return dist2(px, pz, ax + dx * t, az + dz * t);
 }
 
-export function pathDistance(x: number, z: number) {
+function pathDistance(paths: Path[], x: number, z: number) {
   let best = Infinity;
-  for (const path of PATHS) {
+  for (const path of paths) {
     for (let i = 1; i < path.length; i++) {
       best = Math.min(best, segmentDistance(x, z, path[i - 1][0], path[i - 1][1], path[i][0], path[i][1]));
     }
@@ -24,41 +24,16 @@ export function pathDistance(x: number, z: number) {
   return best;
 }
 
-function shape(x: number, z: number) {
-  const rough = fbm(x / 46 + 3, z / 46 - 8) - 0.5;
-  const fine = fbm(x / 13, z / 13, 3) - 0.5;
-  const calm = smooth(2, 16, pathDistance(x, z));
-  let h = 4 + 6 * smooth(130, -60, z) + rough * lerp(5, 13, calm) + fine * 1.6 * calm;
-  h = Math.max(h, 1.6);
-
-  // The village sits on a level terrace.
-  h = lerp(4, h, smooth(36, 62, dist2(x, z, VILLAGE.x, VILLAGE.z)));
-
-  // Lake basin with an island in it.
-  const lakeD = dist2(x, z, LAKE.x, LAKE.z) + (fbm(x / 30, z / 30, 2) - 0.5) * 16;
-  h = lerp(-7, h, smooth(LAKE.r - 14, LAKE.r + 12, lakeD));
-  h = lerp(2.2, h, smooth(ISLAND.r - 3, ISLAND.r + 19, dist2(x, z, ISLAND.x, ISLAND.z)));
-
-  // The river the ferry crosses closes off the south.
-  h = lerp(h, -7, smooth(204, 224, z + rough * 8));
-
-  // Steep hills close off the other sides.
-  const edge = Math.max(Math.abs(x), -z);
-  h += smooth(214, 268, edge + rough * 24) * 74 * smooth(236, 190, z);
-
-  for (const s of SHRINES) {
-    if (s.top !== undefined) continue;
-    h = lerp(s.level, h, smooth(15, 30, dist2(x, z, s.x, s.z)));
-  }
-  return h;
-}
-
 export class Terrain {
   readonly heights = new Float32Array(N * N);
 
-  constructor() {
+  constructor(region: Region) {
     for (let j = 0; j < N; j++) {
-      for (let i = 0; i < N; i++) this.heights[j * N + i] = shape(i * CELL - HALF, j * CELL - HALF);
+      for (let i = 0; i < N; i++) {
+        const x = i * CELL - HALF;
+        const z = j * CELL - HALF;
+        this.heights[j * N + i] = region.shape(x, z, pathDistance(region.paths, x, z));
+      }
     }
   }
 
@@ -128,11 +103,32 @@ const buildingSolid = (b: Building): Solid => ({
   },
 });
 
-/** Props stand on the village terrace, which is level. */
-const TERRACE = 4;
-const propSolids = PROPS.flatMap((p) => (p.r ? [mesaSolid({ x: p.x, z: p.z, r: p.r, top: TERRACE + (p.h ?? 1) })] : []));
+/** Height of a deck's planks, given the distance along it from its middle. */
+export const deckHeight = (d: Deck, along: number) => d.top - (d.sag ?? 0) * (1 - Math.pow((2 * along) / d.d, 2));
 
-export const SOLIDS: Solid[] = [...MESAS.map(mesaSolid), ...BUILDINGS.map(buildingSolid), ...propSolids];
+const deckSolid = (d: Deck): Solid => {
+  const c = Math.cos(d.yaw);
+  const s = Math.sin(d.yaw);
+  return {
+    x: d.x,
+    z: d.z,
+    reach: Math.hypot(d.w, d.d) / 2,
+    bottom: d.top - (d.sag ?? 0) - 0.5,
+    topAt: (x, z) => {
+      const dx = x - d.x;
+      const dz = z - d.z;
+      const along = dx * s + dz * c;
+      return Math.abs(dx * c - dz * s) < d.w / 2 && Math.abs(along) < d.d / 2 ? deckHeight(d, along) : undefined;
+    },
+  };
+};
+
+const solidsOf = (r: Region): Solid[] => [
+  ...r.mesas.map(mesaSolid),
+  ...r.buildings.map(buildingSolid),
+  ...r.props.flatMap((p) => (p.r ? [mesaSolid({ x: p.x, z: p.z, r: p.r, top: r.terrace + (p.h ?? 1) })] : [])),
+  ...r.decks.map(deckSolid),
+];
 
 export interface Bamboo {
   x: number;
@@ -140,12 +136,6 @@ export interface Bamboo {
   z: number;
   turn: number;
   scale: number;
-}
-
-/** 0..1, how deep in the bamboo forest a place is. */
-export function forest(x: number, z: number) {
-  const d = Math.min(dist2(x, z, -92, 62), dist2(x, z, -62, 48) + 14, dist2(x, z, -112, 20) + 16);
-  return smooth(64, 34, d + (fbm(x / 22 + 5, z / 22, 2) - 0.5) * 34);
 }
 
 const STEM = 0.14;
@@ -156,16 +146,17 @@ export class Grove {
   readonly stems: Bamboo[] = [];
   private readonly buckets = new Map<number, Bamboo[]>();
 
-  constructor(t: Terrain) {
+  constructor(region: Region, t: Terrain, solids: Solid[]) {
+    if (region.id !== 'valley') return;
     const rng = makeRng(55);
     for (let i = 0; i < 5200; i++) {
       const x = -175 + rng() * 165;
       const z = -20 + rng() * 150;
-      if (rng() > forest(x, z) * 0.62) continue;
+      if (rng() > region.forest(x, z) * 0.62) continue;
       const y = t.height(x, z);
-      if (y < 1.5 || pathDistance(x, z) < 3.4) continue;
-      if (SHRINES.some((s) => dist2(x, z, s.x, s.z) < 17) || SPAWNS.some((s) => dist2(x, z, s.x, s.z) < 4.5)) continue;
-      if (SOLIDS.some((s) => dist2(x, z, s.x, s.z) < s.reach + 2) || this.near(x, z, 1.3)) continue;
+      if (y < 1.5 || pathDistance(region.paths, x, z) < 3.4) continue;
+      if (region.shrines.some((s) => dist2(x, z, s.x, s.z) < 17) || region.spawns.some((s) => dist2(x, z, s.x, s.z) < 4.5)) continue;
+      if (solids.some((s) => dist2(x, z, s.x, s.z) < s.reach + 2) || this.near(x, z, 1.3)) continue;
       const stem = { x, y, z, turn: rng() * 6.28, scale: 0.85 + rng() * 0.5 };
       this.stems.push(stem);
       const key = this.key(x, z);
@@ -196,5 +187,29 @@ export class Grove {
     const d = dist2(body.x, body.z, s.x, s.z) || 0.01;
     body.x = s.x + ((body.x - s.x) / d) * (r + STEM);
     body.z = s.z + ((body.z - s.z) / d) * (r + STEM);
+  }
+}
+
+/** A region with its ground worked out. Slow to build, so each is made once. */
+export class Land {
+  private static readonly made = new Map<string, Land>();
+  readonly terrain: Terrain;
+  readonly solids: Solid[];
+  readonly grove: Grove;
+
+  private constructor(readonly region: Region) {
+    this.terrain = new Terrain(region);
+    this.solids = solidsOf(region);
+    this.grove = new Grove(region, this.terrain, this.solids);
+  }
+
+  static of(region: Region) {
+    let land = Land.made.get(region.id);
+    if (!land) Land.made.set(region.id, (land = new Land(region)));
+    return land;
+  }
+
+  pathDistance(x: number, z: number) {
+    return pathDistance(this.region.paths, x, z);
   }
 }

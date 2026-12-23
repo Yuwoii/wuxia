@@ -1,6 +1,46 @@
-import { dist2, makeRng } from './math';
+import { dist2, fbm, lerp, makeRng, smooth } from './math';
 
-/** Everything placed by hand, in metres. North is -z. */
+/** What a region is made of, and everything placed by hand in the first one. In metres. North is -z. */
+
+export interface Region {
+  id: 'valley' | 'farbank';
+  name: string;
+  /** Shown under the name on arrival. */
+  motto: string;
+  spawn: { x: number; z: number; yaw: number };
+  /** Ground level of the town, where the props stand. */
+  terrace: number;
+  paths: Path[];
+  mesas: Mesa[];
+  stairs: Mesa[];
+  decks: Deck[];
+  shrines: Shrine[];
+  buildings: Building[];
+  props: Prop[];
+  spawns: Spawn[];
+  lotuses: Pickup[];
+  herbs: Pickup[];
+  npcs: Npc[];
+  /** Height of the bare ground. `path` is the distance to the nearest path. */
+  shape(x: number, z: number, path: number): number;
+  /** 0..1, how deep in the bamboo a place is. */
+  forest(x: number, z: number): number;
+}
+
+/** A bridge or a platform: a level rectangle that can be walked over and under. */
+export interface Deck {
+  x: number;
+  z: number;
+  yaw: number;
+  /** Across. */
+  w: number;
+  /** Along. */
+  d: number;
+  top: number;
+  /** How far the middle hangs below the ends. */
+  sag?: number;
+  kind: 'rope' | 'quay';
+}
 
 export const VILLAGE = { x: 0, z: 165 };
 export const LAKE = { x: 122, z: 38, r: 82 };
@@ -47,6 +87,10 @@ const FLOATING: Mesa[] = [
 export interface Shrine {
   id: number;
   name: string;
+  /** The realm that ends here. Without it, the shrine is only a place to rest. */
+  realm?: number;
+  /** The character cut into the stone. */
+  seal: string;
   x: number;
   z: number;
   /** Ground level, used when the shrine is on the terrain. */
@@ -56,9 +100,9 @@ export interface Shrine {
 }
 
 export const SHRINES: Shrine[] = [
-  { id: 0, name: 'Bamboo Shrine', x: -88, z: 48, level: 9 },
-  { id: 1, name: 'Cliff Shrine', x: -38, z: -114, level: 50.5, top: 50.5 },
-  { id: 2, name: 'Island Shrine', x: ISLAND.x, z: ISLAND.z, level: 2.2 },
+  { id: 0, name: 'Bamboo Shrine', realm: 0, seal: '雲', x: -88, z: 48, level: 9 },
+  { id: 1, name: 'Cliff Shrine', realm: 1, seal: '水', x: -38, z: -114, level: 50.5, top: 50.5 },
+  { id: 2, name: 'Island Shrine', realm: 2, seal: '劍', x: ISLAND.x, z: ISLAND.z, level: 2.2 },
 ];
 
 export interface Building {
@@ -222,7 +266,11 @@ export const HERBS: Pickup[] = ([
 ] as [number, number][]).map(([x, z], id) => ({ id, x, z }));
 
 export interface Npc {
-  id: 'elder' | 'ferryman' | 'healer' | 'cook' | 'watchman' | 'porter' | 'weaver';
+  /** Also names the outfit, unless `look` does. */
+  id: string;
+  look?: string;
+  /** What they say, one talk after another. The valley's people speak by realm instead, in story.ts. */
+  talks?: string[][];
   name: string;
   x: number;
   z: number;
@@ -238,3 +286,44 @@ export const NPCS: Npc[] = [
   { id: 'porter', name: 'Young Tao, porter', x: -9.2, z: 199, yaw: 0.6 },
   { id: 'weaver', name: 'Weaver Shu', x: 23, z: 188.4, yaw: 2.4 },
 ];
+
+function valleyShape(x: number, z: number, path: number) {
+  const rough = fbm(x / 46 + 3, z / 46 - 8) - 0.5;
+  const fine = fbm(x / 13, z / 13, 3) - 0.5;
+  const calm = smooth(2, 16, path);
+  let h = 4 + 6 * smooth(130, -60, z) + rough * lerp(5, 13, calm) + fine * 1.6 * calm;
+  h = Math.max(h, 1.6);
+
+  // The village sits on a level terrace.
+  h = lerp(4, h, smooth(36, 62, dist2(x, z, VILLAGE.x, VILLAGE.z)));
+
+  // Lake basin with an island in it.
+  const lakeD = dist2(x, z, LAKE.x, LAKE.z) + (fbm(x / 30, z / 30, 2) - 0.5) * 16;
+  h = lerp(-7, h, smooth(LAKE.r - 14, LAKE.r + 12, lakeD));
+  h = lerp(2.2, h, smooth(ISLAND.r - 3, ISLAND.r + 19, dist2(x, z, ISLAND.x, ISLAND.z)));
+
+  // The river the ferry crosses closes off the south.
+  h = lerp(h, -7, smooth(204, 224, z + rough * 8));
+
+  // Steep hills close off the other sides.
+  const edge = Math.max(Math.abs(x), -z);
+  h += smooth(214, 268, edge + rough * 24) * 74 * smooth(236, 190, z);
+
+  for (const s of SHRINES) {
+    if (s.top !== undefined) continue;
+    h = lerp(s.level, h, smooth(15, 30, dist2(x, z, s.x, s.z)));
+  }
+  return h;
+}
+
+/** 0..1, how deep in the bamboo forest a place is. */
+function forest(x: number, z: number) {
+  const d = Math.min(dist2(x, z, -92, 62), dist2(x, z, -62, 48) + 14, dist2(x, z, -112, 20) + 16);
+  return smooth(64, 34, d + (fbm(x / 22 + 5, z / 22, 2) - 0.5) * 34);
+}
+
+export const VALLEY: Region = {
+  id: 'valley', name: 'Ferry Village', motto: 'At the foot of an unfinished mountain', spawn: SPAWN, terrace: 4,
+  paths: PATHS, mesas: MESAS, stairs: STAIRS, decks: [], shrines: SHRINES, buildings: BUILDINGS, props: PROPS, spawns: SPAWNS,
+  lotuses: LOTUSES, herbs: HERBS, npcs: NPCS, shape: valleyShape, forest,
+};

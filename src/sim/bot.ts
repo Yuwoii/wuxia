@@ -1,6 +1,5 @@
 import { dist2, makeRng, yawTo } from './math';
 import { HERBS, LOTUSES, PEAK, SHRINES, STAIRS } from './level';
-import { SOLIDS } from './terrain';
 import { ENEMIES, TECHNIQUES } from './tuning';
 import { idleInput, type Enemy, type Input } from './types';
 import type { World } from './world';
@@ -322,7 +321,7 @@ export class Bot {
         const z = (j + 0.5) * STEP - HALF;
         const h = w.terrain.height(x, z);
         const [sx, sz] = w.terrain.slope(x, z);
-        const solid = SOLIDS.some((s) => s.bottom < h + 2 && dist2(x, z, s.x, s.z) < s.reach + 1.6);
+        const solid = w.land.solids.some((s) => s.bottom < h + 2 && dist2(x, z, s.x, s.z) < s.reach + 1.6);
         wall[j * SPAN + k] = solid || Math.hypot(sx, sz) > 1 ? 1 : h < 0 ? 2 : 0;
       }
     }

@@ -13,6 +13,7 @@ import { Actors } from './view/actors';
 import { ChaseCamera } from './view/camera';
 import { Effects } from './view/fx';
 import { InkPass, shared } from './view/ink';
+import { MOODS, setMood, type Mood } from './view/mood';
 import { Scenery } from './view/scenery';
 
 const canvas = document.getElementById('view') as HTMLCanvasElement;
@@ -30,8 +31,6 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 const pass = new InkPass(renderer, fine ? 4 : 0);
 
-const SUN = new THREE.Vector3(-70, 88, 26);
-const PAPER_LIGHT = new THREE.Color('#f2ecdf');
 const STORM_LIGHT = new THREE.Color('#8a93a8');
 
 /** One playthrough and everything that draws it. */
@@ -41,13 +40,26 @@ class Stage {
   readonly actors: Actors;
   readonly effects: Effects;
   readonly view: ChaseCamera;
-  readonly sun = new THREE.DirectionalLight('#fff1d8', 2.3);
-  readonly sky = new THREE.HemisphereLight('#f2ecdf', '#8d8f8a', 1.55);
+  readonly sun = new THREE.DirectionalLight();
+  readonly sky = new THREE.HemisphereLight();
+  readonly region;
+  private readonly mood: Mood;
+  private readonly calm = new THREE.Color();
+  private readonly from = new THREE.Vector3();
   private readonly before = new THREE.Vector3();
   readonly at = new THREE.Vector3();
   storm = 0;
 
   constructor(readonly w: World) {
+    this.region = w.region;
+    const m = (this.mood = MOODS[w.region.id]);
+    setMood(m, shared.uMist.value);
+    this.sun.color.set(m.sunLight);
+    this.from.set(...m.sunFrom);
+    this.calm.set(m.skyLight);
+    pass.uniforms.uMargin.value.setRGB(...m.margin);
+    this.sky.groundColor.set(m.groundLight);
+    this.sky.intensity = m.skyPower;
     this.scenery = new Scenery(w, fine ? 1 : 0.4);
     this.actors = new Actors(w);
     this.effects = new Effects(w);
@@ -98,15 +110,15 @@ class Stage {
     shared.uTime.value = time;
     shared.uStorm.value = this.storm;
     shared.uPlayer.value.set(x, y, z);
-    shared.uHaze.value = lerp(p.y > 60 ? 0.0036 : 0.0052, 0.012, this.storm);
-    this.sun.intensity = lerp(2.3, 0.5, this.storm) + this.effects.flash * 2;
-    this.sky.color.lerpColors(PAPER_LIGHT, STORM_LIGHT, this.storm);
+    shared.uHaze.value = lerp(this.mood.haze[p.y > 60 ? 1 : 0], 0.012, this.storm);
+    this.sun.intensity = lerp(this.mood.sunPower, 0.5, this.storm) + this.effects.flash * 2;
+    this.sky.color.lerpColors(this.calm, STORM_LIGHT, this.storm);
     // Move the shadow in whole steps, so that edges do not crawl.
     const step = 2;
     const f = this.view.yaw;
     const ahead = fine ? 16 : 9;
     this.sun.target.position.set(Math.round((x + Math.sin(f) * ahead) / step) * step, Math.round(y / step) * step, Math.round((z + Math.cos(f) * ahead) / step) * step);
-    this.sun.position.copy(this.sun.target.position).add(SUN);
+    this.sun.position.copy(this.sun.target.position).add(this.from);
     pass.uniforms.uFlash.value = Math.min(0.85, this.effects.flash * 0.6);
     const low = 1 - p.hp / this.w.realm.hp;
     pass.uniforms.uHurt.value = Math.max(0, low - 0.55) * 1.8 + (p.state === 'hurt' ? 0.35 : 0);

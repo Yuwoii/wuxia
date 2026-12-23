@@ -1,6 +1,7 @@
 import { clamp, dist2, makeRng, type Rng } from './math';
-import { HERBS, LOTUSES, NPCS, PEAK, SHRINES, SPAWN, SPAWNS, type EnemyKind, type Npc } from './level';
-import { forest, Grove, SOLIDS, Terrain } from './terrain';
+import { PEAK, type EnemyKind, type Npc, type Region } from './level';
+import { REGIONS } from './regions';
+import { Land } from './terrain';
 import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ENEMIES, ESSENCE, REALMS, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Player, Save, Shot, Strike } from './types';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
@@ -25,12 +26,8 @@ export interface Boss {
   floor: number;
 }
 
-let sharedTerrain: Terrain | undefined;
-let sharedGrove: Grove | undefined;
-
 export class World {
-  readonly terrain = (sharedTerrain ??= new Terrain());
-  readonly grove = (sharedGrove ??= new Grove(this.terrain));
+  land: Land;
   readonly rng: Rng;
   readonly player: Player;
   enemies: Enemy[] = [];
@@ -49,13 +46,16 @@ export class World {
   readonly takenLotuses = new Set<number>();
   readonly takenHerbs = new Set<number>();
   /** Last dry footing, for climbing out of water. */
-  safe = { x: SPAWN.x, y: 0, z: SPAWN.z };
+  safe = { x: 0, y: 0, z: 0 };
+  /** How often each person has been spoken to. */
+  readonly talked = new Map<string, number>();
   private nextId = 1;
 
   constructor(seed = 1, save?: Save) {
     this.rng = makeRng(seed);
+    this.land = Land.of(REGIONS[save?.region ?? 'valley']);
     this.player = {
-      x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: SPAWN.yaw, grounded: true, onWater: false, state: 'move', t: 0,
+      x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
       hp: 0, qi: 0, realm: 0, essence: 0, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
       wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, safeTime: 0, done: false,
     };
@@ -72,6 +72,27 @@ export class World {
     this.placeAtShrine();
   }
 
+  get region(): Region {
+    return this.land.region;
+  }
+
+  get terrain() {
+    return this.land.terrain;
+  }
+
+  get grove() {
+    return this.land.grove;
+  }
+
+  /** Leaves for another region and arrives at its landing. */
+  travel(id: Region['id']) {
+    this.land = Land.of(REGIONS[id]);
+    this.shrine = -1;
+    this.player.yaw = this.region.spawn.yaw;
+    this.placeAtShrine();
+    this.emit({ type: 'travel', region: id });
+  }
+
   get realm() {
     return REALMS[this.player.realm];
   }
@@ -85,7 +106,7 @@ export class World {
   }
 
   forest(x: number, z: number) {
-    return forest(x, z);
+    return this.region.forest(x, z);
   }
 
   id() {
@@ -100,14 +121,14 @@ export class World {
     const p = this.player;
     return {
       version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
-      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time,
+      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id,
     };
   }
 
   /** Highest surface that something at height y stands on or falls to. */
   floor(x: number, z: number, y: number) {
     let best = this.terrain.height(x, z);
-    for (const s of SOLIDS) {
+    for (const s of this.land.solids) {
       if (Math.abs(x - s.x) > s.reach || Math.abs(z - s.z) > s.reach) continue;
       const top = s.topAt(x, z);
       if (top !== undefined && top > best && top <= y + 0.6) best = top;
@@ -118,7 +139,7 @@ export class World {
   /** True when a body of the given height at y would be inside something. */
   blocked(x: number, z: number, y: number, height: number) {
     if (this.terrain.height(x, z) > y + 1.2) return true;
-    for (const s of SOLIDS) {
+    for (const s of this.land.solids) {
       if (Math.abs(x - s.x) > s.reach || Math.abs(z - s.z) > s.reach) continue;
       const top = s.topAt(x, z);
       if (top !== undefined && top > y + 0.6 && s.bottom < y + height) return true;
@@ -152,9 +173,10 @@ export class World {
   /** Puts the player at the last shrine and brings back enemies and herbs. */
   placeAtShrine() {
     const p = this.player;
-    const s = SHRINES[this.shrine];
-    p.x = s ? s.x : SPAWN.x;
-    p.z = s ? s.z + 4 : SPAWN.z;
+    const { shrines, spawn } = this.region;
+    const s = shrines[this.shrine];
+    p.x = s ? s.x : spawn.x;
+    p.z = s ? s.z + 4 : spawn.z;
     p.y = this.floor(p.x, p.z, s?.top !== undefined ? s.top + 1 : 50);
     p.vx = p.vy = p.vz = 0;
     p.state = 'move';
@@ -175,7 +197,7 @@ export class World {
     this.enemies = [];
     this.strikes = [];
     this.shots = [];
-    for (const s of SPAWNS) this.spawn(s.kind, s.x, s.z);
+    for (const s of this.region.spawns) this.spawn(s.kind, s.x, s.z);
   }
 
   gainEssence(amount: number) {
@@ -226,16 +248,16 @@ export class World {
   /** Called by the player when interacting. Returns what the button would do. */
   nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | null {
     const p = this.player;
-    for (const s of SHRINES) {
+    for (const s of this.region.shrines) {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
     }
-    for (const npc of NPCS) if (dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
+    for (const npc of this.region.npcs) if (dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
     return null;
   }
 
   /** The shrine where this realm ends, or -1 in the last realm. */
   get goalShrine() {
-    return this.player.realm < SHRINES.length ? this.player.realm : -1;
+    return this.region.shrines.findIndex((s) => s.realm === this.player.realm);
   }
 
   get canBreakThrough() {
@@ -265,7 +287,7 @@ export class World {
       this.tribulation = { t: 0, dur, next: 2.2, shrine: near.id, count: 0 };
       this.emit({ type: 'tribulation' });
     } else if (this.canBreakThrough && this.goalShrine >= 0) {
-      this.emit({ type: 'notice', text: `Your essence is full. Break through at the ${SHRINES[this.goalShrine].name}.` });
+      this.emit({ type: 'notice', text: `Your essence is full. Break through at the ${this.region.shrines[this.goalShrine].name}.` });
     }
   }
 
@@ -383,7 +405,7 @@ export class World {
       return;
     }
     tr.t += TICK;
-    const s = SHRINES[tr.shrine];
+    const s = this.region.shrines[tr.shrine];
     // The storm keeps you near the shrine.
     const radius = Math.min(TRIBULATION.radius, s.top !== undefined ? 13.5 : 15);
     const d = dist2(p.x, p.z, s.x, s.z);
@@ -428,6 +450,7 @@ export class World {
 
   private stepBoss() {
     const p = this.player;
+    if (this.region.id !== 'valley') return;
     if (!this.boss) {
       const here = dist2(p.x, p.z, PEAK.x, PEAK.z) < PEAK.r - 4 && Math.abs(p.y - PEAK.top) < 6;
       if (here && !this.bossDown && p.state !== 'dead') {
@@ -485,14 +508,14 @@ export class World {
   private pickUp() {
     const p = this.player;
     if (p.state === 'dead') return;
-    for (const h of HERBS) {
+    for (const h of this.region.herbs) {
       if (!this.takenHerbs.has(h.id) && dist2(p.x, p.z, h.x, h.z) < 1.6 && Math.abs(p.y - this.terrain.height(h.x, h.z)) < 2) {
         this.takenHerbs.add(h.id);
         p.herbs = Math.min(9, p.herbs + 1);
         this.emit({ type: 'herb', id: h.id });
       }
     }
-    for (const l of LOTUSES) {
+    for (const l of this.region.lotuses) {
       if (!this.takenLotuses.has(l.id) && dist2(p.x, p.z, l.x, l.z) < 2 && Math.abs(p.y - (l.y ?? this.terrain.height(l.x, l.z))) < 2.5) {
         this.takenLotuses.add(l.id);
         this.emit({ type: 'lotus', id: l.id });

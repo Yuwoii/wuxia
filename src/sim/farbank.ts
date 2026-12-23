@@ -1,0 +1,168 @@
+import { clamp, dist2, fbm, lerp, noise, smooth } from './math';
+import type { Building, Deck, Mesa, Path, Prop, Region } from './level';
+
+/** Lantern Gorge, on the far bank: evening, autumn, and a river running east between two cliffs. */
+
+const QUAY = 3;
+/** Middle of the river at a given x. */
+export const riverAt = (x: number) => Math.sin(x / 78) * 26 + Math.sin(x / 31 + 2) * 5;
+/** The town stands where the north bank is widest. */
+export const TOWN = { x: -30, z: riverAt(-30) - 44 };
+export const TOWER = { x: 188, z: -150, r: 22, top: 74 };
+/** Height of the ground above each cliff. */
+const NORTH = 31;
+const SOUTH = 36;
+
+const PATHS: Path[] = [
+  [[-206, riverAt(-206) - 27], [-160, riverAt(-160) - 27], [-110, riverAt(-110) - 28], [-70, riverAt(-70) - 30], [-30, riverAt(-30) - 32], [14, riverAt(14) - 30], [60, riverAt(60) - 28]],
+  [[60, riverAt(60) - 28], [84, -20], [104, -52], [92, -84], [112, -112], [150, -128]],
+  [[92, -84], [66, -92], [36, -112], [-20, -122], [-64, -120]],
+  [[-64, 21], [-58, 50], [-34, 84], [0, 96], [40, 88], [66, 56]],
+  [[40, 88], [90, 96], [132, 84]],
+];
+
+function shape(x: number, z: number, path: number) {
+  const rough = fbm(x / 40 + 11, z / 40 + 3) - 0.5;
+  const fine = fbm(x / 12 + 5, z / 12, 3) - 0.5;
+  const side = z - riverAt(x) + rough * 7;
+  const d = Math.abs(side);
+  const calm = smooth(2, 14, path);
+  let h: number;
+  if (side < 0) {
+    // North: a quay, wide at the town, and then the cliff.
+    const wide = 38 + 34 * smooth(105, 55, Math.abs(x - TOWN.x));
+    h = lerp(QUAY, NORTH + rough * 10 * calm + fine * 1.5, smooth(wide, wide + 13, d));
+    // Rice terraces climb out of the gorge in the east, each step low enough to walk.
+    const field = smooth(48, 74, x) * smooth(176, 146, x);
+    if (field > 0) {
+      const ramp = clamp((d - 30) / 74, 0, 1) * (NORTH - QUAY) + QUAY + rough * 2.4;
+      const step = 1.7;
+      const k = ramp / step;
+      const terraced = (Math.floor(k) + smooth(0.72, 1, k - Math.floor(k))) * step;
+      h = lerp(h, lerp(ramp, terraced, smooth(1.5, 5, path)), field);
+    }
+  } else {
+    // South: a sheer wall straight out of a strip of shingle.
+    h = lerp(1.2 + fine, SOUTH + rough * 12 * calm + fine * 2, smooth(28, 38, d));
+  }
+  h = lerp(-7, h, smooth(15, 25, d));
+  // Hills close off the north, the south and both ends.
+  const edge = Math.max(Math.abs(z), Math.abs(x) - 6);
+  h += smooth(206, 262, edge + rough * 22) * 80 * smooth(16, 60, d + Math.max(0, Math.abs(x) - 262) * 0.5);
+  return h;
+}
+
+const PINNACLES: Mesa[] = [
+  // Pillars left standing in the river.
+  { x: -128, z: riverAt(-128) + 6, r: 6, top: 25 },
+  { x: 66, z: riverAt(66) + 8, r: 7, top: 33 },
+  { x: 118, z: riverAt(118) + 2, r: 8, top: 41 },
+  { x: 176, z: riverAt(176) - 6, r: 6.5, top: 29 },
+  { x: 214, z: riverAt(214) + 10, r: 9, top: 52 },
+  // And on the heights behind.
+  { x: -150, z: -118, r: 12, top: 72 },
+  { x: -96, z: -150, r: 9, top: 86 },
+  { x: -34, z: -168, r: 13, top: 78 },
+  { x: 34, z: -158, r: 8, top: 92 },
+  { x: 92, z: -164, r: 11, top: 70 },
+  { x: -176, z: 96, r: 10, top: 78 },
+  { x: -112, z: 132, r: 13, top: 90 },
+  { x: -34, z: 142, r: 9, top: 74 },
+  { x: 38, z: 150, r: 12, top: 96 },
+  { x: 108, z: 142, r: 9, top: 80 },
+  { x: 176, z: 116, r: 12, top: 88 },
+  { x: TOWER.x, z: TOWER.z, r: TOWER.r, top: TOWER.top },
+];
+
+/** A bridge between two points at the same height. */
+function span(ax: number, az: number, bx: number, bz: number, top: number, sag: number, w = 2.6): Deck {
+  return { x: (ax + bx) / 2, z: (az + bz) / 2, yaw: Math.atan2(bx - ax, bz - az), w, d: dist2(ax, az, bx, bz), top, sag, kind: 'rope' };
+}
+
+export const BRIDGES: Deck[] = [
+  // From the heights over the town to the south side, by way of a pillar.
+  span(-64, -116, -64, 17, 36, 9),
+  span(66, -86, 66, riverAt(66) + 1.6, 33, 5),
+  span(66, riverAt(66) + 14.4, 66, 52, 33, 1.2),
+];
+/** Level ground where a bridge comes down. */
+const LANDINGS: [number, number, number][] = [[-64, -120, 36], [-64, 21, 36], [66, -90, 33], [66, 56, 33]];
+const QUAYS: Deck[] = [-52, -30, -8].map((x) => ({ x, z: riverAt(x) - 22, yaw: 0, w: 3, d: 13, top: 1.5, kind: 'quay' }));
+
+const at = (x: number, back: number, yaw: number, w: number, d: number, kind: Building['kind'] = 'house'): Building => ({
+  x, z: riverAt(x) - back, yaw, w, d, base: QUAY, eave: kind === 'inn' ? 6.4 : 3.4, ridge: kind === 'inn' ? 9.4 : 5.8, kind,
+});
+const BUILDINGS: Building[] = [
+  at(-84, 42, 0.12, 9, 7), at(-72, 52, 0.05, 10, 7, 'inn'), at(-58, 43, -0.08, 9, 7), at(-45, 43, 0.06, 9, 7.5), at(-46, 57, 0.1, 13, 8.5, 'inn'),
+  at(-14, 43, -0.05, 10, 7), at(-1, 44, 0.08, 9, 7), at(-10, 57, -0.08, 12, 8, 'inn'), at(13, 46, 0.12, 10, 7), at(9, 58, 0, 9, 7), at(-88, 56, 0.2, 9, 7),
+];
+
+const PROPS: Prop[] = [
+  { kind: 'stall', x: -56, z: riverAt(-56) - 35, yaw: 0.05, r: 1.35, h: 2.5 },
+  { kind: 'stall', x: -40, z: riverAt(-40) - 36, yaw: -0.1, r: 1.35, h: 2.5 },
+  { kind: 'stall', x: -9, z: riverAt(-9) - 36, yaw: 0.1, r: 1.35, h: 2.5 },
+  { kind: 'well', x: -28, z: riverAt(-28) - 42, yaw: 0.8, r: 1.05, h: 2.3 },
+  { kind: 'crates', x: -50, z: riverAt(-50) - 28, yaw: 0.4, r: 0.8, h: 1.2 },
+  { kind: 'barrels', x: -11.5, z: riverAt(-11.5) - 28, yaw: 1.2, r: 0.9, h: 1 },
+  { kind: 'cart', x: 4, z: riverAt(4) - 36, yaw: 1.2, r: 1.25, h: 1.05 },
+  { kind: 'pots', x: -51.2, z: riverAt(-51) - 38, yaw: 1, r: 0.6, h: 0.8 },
+  { kind: 'wood', x: -65, z: riverAt(-65) - 44, yaw: 1.5, r: 0.95, h: 1.15 },
+  { kind: 'nets', x: -34, z: riverAt(-34) - 27.5, yaw: 0.2 },
+  { kind: 'rack', x: -17, z: riverAt(-17) - 28, yaw: 0.1 },
+  { kind: 'washing', x: -22, z: riverAt(-22) - 62, yaw: 0.1 },
+  ...Array.from({ length: 17 }, (_, i): Prop => {
+    const x = -104 + i * 8.6;
+    return { kind: 'lantern', x, z: riverAt(x) - (i % 2 ? 26.5 : 34), yaw: i % 2 ? Math.PI / 2 : -Math.PI / 2 };
+  }),
+];
+
+export const FARBANK: Region = {
+  id: 'farbank', name: 'Lantern Gorge', motto: 'Where the lamps are lit before the dark', terrace: QUAY,
+  spawn: { x: -204, z: riverAt(-204) - 27, yaw: Math.PI / 2 },
+  paths: PATHS, mesas: PINNACLES, stairs: [], decks: [...BRIDGES, ...QUAYS],
+  shrines: [
+    { id: 0, name: 'Lantern Shrine', seal: '燈', x: TOWN.x, z: TOWN.z - 10, level: QUAY },
+    { id: 1, name: 'Bell Shrine', seal: '鐘', x: 6, z: 104, level: SOUTH },
+  ],
+  buildings: BUILDINGS, props: PROPS, spawns: [],
+  lotuses: [], herbs: [],
+  npcs: [
+    {
+      id: 'lamplighter', look: 'elder', name: 'Old Sung, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,
+      talks: [
+        ['You came over the water. Nobody has come over the water since there was water.', 'Stay in the light after the bell. What the lamps do not touch is not always there in the morning.'],
+        ['Ten thousand lamps. I light the first, and my daughter lights the last, up in the tower.', 'She has not lit it for nine nights.'],
+        ['Look up. That is not cloud. That is bare paper, and a flying sword finds nothing there to hold.'],
+      ],
+    },
+    {
+      id: 'tea', look: 'cook', name: 'Mother Ha, tea seller', x: -56, z: riverAt(-56) - 36.4, yaw: 0,
+      talks: [
+        ['Chestnut or barley? Barley, for you. You look as if you have been struck by lightning.', 'Three times? Then two cups.'],
+        ['There were four bridges when I was a girl. I remember walking on the fourth. Nobody else does.'],
+      ],
+    },
+    {
+      id: 'bridgekeeper', look: 'watchman', name: 'Dao, bridge keeper', x: 45, z: riverAt(45) - 30, yaw: -1.2,
+      talks: [
+        ['The terraces are the only way up on foot. The bridges start at the top.', 'Hold the rope. It is older than the town, and in a worse temper.'],
+        ['I oil the planks and count them. One hundred and six. Tell me if you count fewer.'],
+      ],
+    },
+  ],
+  shape: (x, z, path) => {
+    let h = shape(x, z, path);
+    h = lerp(QUAY, h, smooth(12, 20, dist2(x, z, TOWN.x, TOWN.z - 10)));
+    h = lerp(SOUTH, h, smooth(13, 26, dist2(x, z, 6, 104)));
+    for (const [lx, lz, top] of LANDINGS) h = lerp(top, h, smooth(5, 13, dist2(x, z, lx, lz)));
+    // Keep the lip of the cliff out from under the planks, or feet would catch on it.
+    for (const b of BRIDGES) {
+      const along = (x - b.x) * Math.sin(b.yaw) + (z - b.z) * Math.cos(b.yaw);
+      const across = Math.abs((x - b.x) * Math.cos(b.yaw) - (z - b.z) * Math.sin(b.yaw));
+      const left = b.d / 2 - Math.abs(along);
+      if (left > 0 && across < 5) h = Math.min(h, b.top - (b.sag ?? 0) * (1 - Math.pow((2 * along) / b.d, 2)) - 1.3 * smooth(0, 5, left));
+    }
+    return h + (noise(x / 5, z / 5) - 0.5) * 0.2 * smooth(3, 9, path) * smooth(4, 8, h);
+  },
+  forest: () => 0,
+};
