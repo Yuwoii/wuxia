@@ -38,8 +38,8 @@ export const TIERS: { han: string; name: string; says: string }[] = [
   { han: '落款', name: 'The Signature', says: 'The painter\'s own height. You may sign your name on the world.' },
 ];
 
-/** Low, mid and high within each level. */
-export const GRADES = [{ han: '初期', name: 'Low' }, { han: '中期', name: 'Mid' }, { han: '後期', name: 'High' }];
+/** Early, middle and late within each level. */
+export const GRADES = [{ han: '初期', name: 'Early' }, { han: '中期', name: 'Middle' }, { han: '後期', name: 'Late' }];
 export const LEVEL_HAN = '一二三四五六七八九十';
 
 /** What the panel and the messages call things. */

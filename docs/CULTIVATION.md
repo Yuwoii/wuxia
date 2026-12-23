@@ -10,7 +10,7 @@ good, and easy to put down because nothing is lost: no paid chances, no waiting 
 
 | | Realms 境 | Ladder 修為 |
 |---|---|---|
-| How many | 8, the strokes of 永 | 20 tiers × 10 levels × low, mid, high = 600 ranks |
+| How many | 8, the strokes of 永 | 20 tiers × 10 levels × early, middle, late = 600 ranks |
 | Gives | movement and techniques | might |
 | Gained | at set places in the story | from everything the player does |
 | Limits | where one can go | who one can beat |
