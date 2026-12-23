@@ -71,6 +71,12 @@ const INK_SHEET: string[] = [
   `{type:'ride',on:true}`, `{type:'launch',speed:14}`, `{type:'launch',speed:42}`, `{type:'ride',on:false}`,
   `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossPhase',phase:2}`, `{type:'breakthrough',realm:7}`,
 ];
+/** The moves of a master, and all five cuts. */
+const MOVES_SHEET: string[] = [
+  ...[0, 1, 2, 3, 4].map((n) => `{type:'swing',combo:${n}}`), `{type:'shadow',x:0,y:0,z:0,yaw:0,enemy:1}`, `{type:'flash',x:0,y:0,z:0,toX:0,toY:0,toZ:0}`,
+  `{type:'rise'}`, `{type:'lifted',enemy:1}`, ...[0, 1, 2].map((n) => `{type:'air',combo:${n}}`), `{type:'tread',enemy:1}`, `{type:'intentFull'}`,
+  `{type:'finish',enemy:1}`, `{type:'finished',enemy:1,x:0,y:0,z:0}`, `{type:'art'}`, ...[0, 5].map((n) => `{type:'artWave',n:${n}}`), `{type:'artEnd'}`, `{type:'bossDown'}`,
+];
 const sheet = (list: string[]) => `(w, t, first) => {
   const list = [${list.join(',')}];
   const p = w.player;
@@ -104,6 +110,66 @@ const SCENES: Scene[] = [
   { name: 'events', seconds: SHEET.length * 2.5 + 3, dry: true, each: sheet(SHEET) },
   { name: 'gorge-events', seconds: GORGE_SHEET.length * 2.5 + 3, dry: true, region: 'farbank', each: sheet(GORGE_SHEET) },
   { name: 'ink-events', seconds: INK_SHEET.length * 2.5 + 3, dry: true, region: 'inkstone', each: sheet(INK_SHEET) },
+  { name: 'moves-events', seconds: MOVES_SHEET.length * 2.5 + 5, dry: true, each: sheet(MOVES_SHEET) },
+  {
+    name: 'moves-duel', seconds: 45, realm: 3,
+    // Real moves at their real pace, against bandits who do not die: Ink Shadow and flash, five forms, Rising Dragon, the finisher, and the great art.
+    each: ((w, t, first) => {
+      const p = w.player;
+      const state = window as unknown as { done: number };
+      if (first) {
+        state.done = 0;
+        Object.assign(p, { x: -20, z: 118, y: w.floor(-20, 118, 200), yaw: 0 });
+        w.enemies.splice(0);
+        for (const x of [-20, -17]) w.spawn('bandit', x, 121, w.floor(x, 121, 200)).alert = true;
+      }
+      const [foe] = w.enemies;
+      for (const e of w.enemies) e.hp = e.maxHp = 9999;
+      p.hp = 9999;
+      p.qi = 0;
+      const input = { mx: 0, mz: 0, yaw: 0, pitch: 0, sprint: false, guard: false, jumpHeld: false, jump: false, attack: false, attackHeld: false, dodge: false, heal: false, interact: false, fly: false, echo: false, paint: false, art: false, technique: 0 };
+      const due = (n: number, at: number) => state.done === n && t >= at && ++state.done > 0;
+      const back = () => {
+        w.enemies.forEach((e, i) => Object.assign(e, { state: 'chase', t: 0, poise: 0, rest: 1, x: -20 + i * 3, z: 121, y: w.floor(-20 + i * 3, 121, 200) }));
+        Object.assign(p, { x: -20, z: 118, yaw: 0 });
+      };
+      // Tries until one of the dodges is late enough.
+      if (state.done === 0 && t > 8) {
+        if (w.slow > 0) state.done = 1;
+        else if (p.state === 'move') input.dodge = w.enemies.some((e) => e.state === 'windup' && e.windup - e.t < 0.1 && Math.hypot(e.x - p.x, e.z - p.z) < 3);
+      }
+      if (w.slow > 0 && w.slow < 0.7 && p.flash > 0) input.attack = true;
+      if (t > 14 && t < 17.4) input.attack = Math.floor(t * 60) % 6 === 0;
+      if (due(1, 14)) back();
+      if (due(2, 19)) {
+        back();
+        input.attack = true;
+      }
+      if (t > 19 && t < 19.5) input.attackHeld = true;
+      if (t > 19.7 && t < 21) input.attack = Math.floor(t * 60) % 6 === 0;
+      if (due(3, 25)) {
+        back();
+        w.stagger(foe);
+      }
+      if (due(4, 25.4)) input.attack = true;
+      if (due(5, 31)) w.gainIntent(100);
+      if (due(6, 33)) {
+        back();
+        input.art = true;
+      }
+      w.step(input as unknown as Parameters<World['step']>[0]);
+      return w.events;
+    }) as Scene['each'],
+  },
+  {
+    name: 'moves-slow', seconds: 30,
+    // Only the music of a fight, while time slows for 1.2 seconds, five times over.
+    each: ((w, t, first) => {
+      if (first) { w.enemies.splice(3); w.player.x = -20; w.player.z = 118; w.player.y = w.floor(-20, 118, 200); }
+      for (const e of w.enemies) { e.x = w.player.x + 5; e.z = w.player.z + 3; e.alert = true; }
+      w.slow = t > 10 && t < 30 ? 1.2 - (t % 4) : 0;
+    }) as Scene['each'],
+  },
   { name: 'village', seconds: 90, each: still(0, 170) },
   { name: 'forest', seconds: 90, each: still(-90, 58) },
   { name: 'stairs', seconds: 90, realm: 1, each: still(-63, -85) },
@@ -281,7 +347,7 @@ await server.listen();
 const base = `http://localhost:${(server.httpServer!.address() as { port: number }).port}`;
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 mkdirSync(folder, { recursive: true });
-for (const [name, list] of [['events', SHEET], ['gorge-events', GORGE_SHEET], ['ink-events', INK_SHEET]] as const)
+for (const [name, list] of [['events', SHEET], ['gorge-events', GORGE_SHEET], ['ink-events', INK_SHEET], ['moves-events', MOVES_SHEET]] as const)
   if (name.includes(only)) writeFileSync(`${folder}/${name}.txt`, list.map((s, i) => `${(i * 2.5 + 0.3).toFixed(1)} ${s.replace(/type:|[{}']/g, '')}`).join('\n'));
 
 async function render(s: Scene) {

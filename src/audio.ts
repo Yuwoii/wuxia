@@ -5,7 +5,7 @@ import { STICK, STUDIO, WAYHOUSE, WELL } from './sim/inkstone';
 import { LAKE, PEAK, VILLAGE, type Deck, type EnemyKind, type Region } from './sim/level';
 import { clamp, dist2, lerp, smooth } from './sim/math';
 import { deckHeight } from './sim/terrain';
-import { COMBO, ECHO, PAINT, REALMS, RIDE } from './sim/tuning';
+import { ART, COMBO, ECHO, FINISH, FLASH, PAINT, REALMS, RIDE, RISE } from './sim/tuning';
 import type { Enemy, GameEvent, Painted, Strike } from './sim/types';
 import { WATER, type World } from './sim/world';
 import { stride } from './view/poses';
@@ -33,13 +33,28 @@ const HEAT: Partial<Record<EnemyKind, number>> = { guardian: 0.65, wolf: 0.2, sn
 const OPENING: Record<Region['id'], number[]> = { valley: [7, 8, 10, 12, 13], farbank: [7, 9, 10, 13, 12], inkstone: [6, 8, 9, 12, 11] };
 const SWEEP: Record<Region['id'], number[]> = { valley: [5, 7, 8, 10, 12, 13], farbank: [5, 7, 9, 10, 12, 14], inkstone: [6, 8, 9, 11, 13, 14] };
 
+/** What enemies do. All of it sounds lower while time is slow for them. */
+const THEIRS: GameEvent['type'][] = ['strike', 'windup', 'alert', 'shoot'];
+
+/** How long the music may fall behind while time is slow. */
+const LAG = 0.32;
+
 export class Sound {
   private ctx: AudioContext | null = null;
   private master!: GainNode;
   private duck!: GainNode;
+  /** Slowed time: the music goes dull, sinks in pitch as it falls behind, and grows faint. */
+  private dull!: BiquadFilterNode;
+  private lag!: DelayNode;
+  private hush!: GainNode;
+  /** 0 when time runs as it should, 1 when it is slow, 2 when the player holds it still for a great move. */
+  private spell = 0;
+  private drag = 1;
   private synth!: Synth;
   private score!: Score;
   private fx!: Bus;
+  /** Warnings that grow until a blow lands. When time changes its pace they have to be begun again. */
+  private omens!: Bus;
   private nature!: Bus;
   private wind!: GainNode;
   private windTone!: BiquadFilterNode;
@@ -111,11 +126,15 @@ export class Sound {
 
     this.synth = new Synth(ctx, mix);
     this.fx = new Bus(ctx, mix, this.synth.hall, 0);
+    this.omens = new Bus(ctx, mix, this.synth.hall, 0);
     this.nature = new Bus(ctx, mix, this.synth.hall, 0.1);
     this.duck = ctx.createGain();
     const music = ctx.createGain();
     music.gain.value = 0.62;
-    this.duck.connect(music).connect(mix);
+    this.dull = filter(ctx, 'lowpass', 20000);
+    this.lag = ctx.createDelay(0.5);
+    this.hush = ctx.createGain();
+    this.duck.connect(this.dull).connect(this.lag).connect(this.hush).connect(music).connect(mix);
 
     // Combat first: a fight can start seconds after the first tap.
     const { synth } = this;
@@ -124,9 +143,10 @@ export class Sound {
     synth.want('grass', 0, 1, 2);
     synth.want('earth', 0, 1, 2);
     this.score = new Score(synth, this.duck);
-    for (const [name, n] of [['sweep', 2], ['gash', 2], ['hurt', 1], ['steel', 2], ['parry', 1], ['cloth', 2], ['burst', 1], ['stone', 2], ['boom', 1], ['growl', 1], ['bow', 1], ['rock', 3], ['wood', 3], ['splash', 3], ['bird', 4], ['heart', 1], ['sink', 1], ['thunder', 2], ['rumble', 1], ['brush', 2], ['drip', 3], ['ink', 3]] as [string, number][])
+    for (const [name, n] of [['sweep', 2], ['gash', 2], ['hurt', 1], ['steel', 2], ['parry', 1], ['cloth', 2], ['burst', 1], ['stone', 2], ['boom', 1], ['growl', 1], ['bow', 1], ['rock', 3], ['wood', 3], ['splash', 3], ['bird', 4], ['heart', 1], ['sink', 1], ['thunder', 2], ['rumble', 1], ['brush', 2], ['silk', 2], ['plummet', 3], ['drip', 3], ['ink', 3]] as [string, number][])
       synth.want(name, ...Array.from({ length: n }, (_, i) => i));
-    synth.want('chime', ...[10, 11, 12, 13, 14, 15, 16, 17, 18, 20].map(midi));
+    synth.want('chime', ...[10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 8, 9].map(midi));
+    synth.want('pipa', ...[0, 3, 15].map(midi));
 
     [this.wind, this.windTone] = this.weather('bandpass', 380, 0.7);
     [this.leaves] = this.weather('bandpass', 4200, 0.6);
@@ -194,7 +214,7 @@ export class Sound {
 
   private one(name: string, kinds: number, spot: Spot, gain: number, o: ShotOptions = {}) {
     this.synth.shot(this.fx, name, Math.floor(Math.random() * kinds), {
-      ...o, gain: gain * spot.gain, pan: spot.pan, wet: o.wet ?? spot.wet, rate: (o.rate ?? 1) * (0.96 + Math.random() * 0.08),
+      ...o, gain: gain * spot.gain, pan: spot.pan, wet: o.wet ?? spot.wet, rate: (o.rate ?? 1) * (spot === HERE ? 1 : this.drag) * (0.96 + Math.random() * 0.08),
     });
   }
 
@@ -210,10 +230,57 @@ export class Sound {
     let after = t + 0.35;
     const find = (id: number) => w.enemies.find((e) => e.id === id);
     for (const e of events) {
+      this.drag = w.pace < 1 && THEIRS.includes(e.type) ? 0.7 : 1;
       switch (e.type) {
-        case 'swing':
-          if (e.combo === COMBO.length - 1) this.one('sweep', 1, HERE, 0.27, { at: t + COMBO[e.combo].hit - 0.19 });
-          else synth.shot(fx, 'swish', Math.min(e.combo, 2), { gain: 0.2, rate: 0.95 + Math.random() * 0.1, wet: 0.05 });
+        case 'swing': this.swing(e.combo, t); break;
+        case 'shadow': this.inkShadow(t); break;
+        case 'flash': {
+          const to = this.hear(w, e.toX, e.toZ);
+          synth.swell(fx, t, FLASH.travel, 700, 5200, 1.1, 0.5, to.pan);
+          this.one('cloth', 2, HERE, 0.25, { rate: 1.4 });
+          // Heard once the cut is already made.
+          this.one('steel', 2, HERE, 0.3, { at: t + FLASH.hit, rate: 1.26, wet: 0.45 });
+          this.one('silk', 2, HERE, 0.34, { at: t + FLASH.hit - 0.02, rate: 1.4, wet: 0.2 });
+          break;
+        }
+        case 'rise':
+          synth.swell(fx, t, RISE.hit + 0.16, 320, 3000, 1.2, 0.34);
+          synth.tone(fx, t + RISE.hit - 0.04, 0.34, 147, 587, 0.13, 'triangle', 0.08);
+          this.one('sweep', 1, HERE, 0.26, { rate: 1.25 });
+          this.pluck([5, 7, 8, 10], t + RISE.hit, 0.04, 0.17, 'pipa');
+          break;
+        case 'lifted': {
+          const foe = find(e.enemy);
+          if (!foe || !this.free('lifted', 0.05)) break;
+          const at = this.hear(w, foe.x, foe.z);
+          this.one('tom', 1, at, 0.4, { rate: 1.15 });
+          this.one('cloth', 2, at, 0.35, { at: t + 0.05, rate: 0.8 });
+          break;
+        }
+        case 'air':
+          // Each cut one step higher. The tune wants the plunge to answer it.
+          if (e.combo < 2) synth.shot(fx, 'swish', e.combo, { gain: 0.24, rate: 1.12 + e.combo * 0.1, wet: 0.08 });
+          else this.one('sweep', 1, HERE, 0.27, { rate: 1.3 });
+          this.pluck([[10], [11], [13, 15]][Math.min(e.combo, 2)], t + 0.08, 0.05, 0.22, 'pipa');
+          break;
+        case 'tread': {
+          const foe = find(e.enemy);
+          this.one('muyu', 1, foe ? this.hear(w, foe.x, foe.z) : HERE, 0.4, { rate: 1.3 });
+          this.one('cloth', 1, HERE, 0.2, { rate: 1.35 });
+          this.pluck([12, 15], t + 0.02, 0.07, 0.12, 'float');
+          break;
+        }
+        case 'finish': this.drawn(t); break;
+        case 'finished': this.lastStroke(this.hear(w, e.x, e.z), t); break;
+        case 'art': this.gather(t); break;
+        case 'artWave': this.volley(e.n, t); break;
+        case 'artEnd': this.oneLine(t); break;
+        case 'intentFull':
+          // Two bronze bells a fifth apart, and the blade hums with them.
+          synth.shot(fx, 'zhong', midi(10), { at: t + 0.06, gain: 0.25, wet: 0.35 });
+          synth.shot(fx, 'zhong', midi(13), { at: t + 0.24, gain: 0.3, wet: 0.4 });
+          synth.shot(fx, 'steel', 0, { at: t + 0.24, gain: 0.1, wet: 0.5 });
+          this.dip(0.55, 0.6);
           break;
         case 'hit': {
           if (!this.free('hit', 0.03)) break;
@@ -364,6 +431,12 @@ export class Sound {
           break;
         case 'breakthrough': this.triumph(t, e.realm, w.region.id); break;
         case 'bossDown':
+          // The heaviest stroke in the game, whatever follows it.
+          synth.shot(fx, 'boom', 0, { gain: 1, rate: 0.62, wet: 0.35 });
+          synth.shot(fx, 'thunder', 1, { gain: 0.6, rate: 0.7, wet: 0.3 });
+          synth.shot(fx, 'daluo', 0, { gain: 0.75, rate: 0.85, wet: 0.3 });
+          synth.shot(fx, 'drum', 0, { gain: 0.7, rate: 0.8, wet: 0.2 });
+          this.dip(0.1, 1.5);
           if (w.region.id === 'farbank') this.towerLit(t);
           else if (w.region.id === 'inkstone') this.firstLine(t);
           else this.triumph(t, 3, 'valley');
@@ -423,6 +496,156 @@ export class Sound {
     return best ? this.hear(w, best.x, best.z) : { gain: 0.5, pan: 0, wet: 0.2 };
   }
 
+  private swing(combo: number, t: number) {
+    const { synth, fx } = this;
+    const { hit } = COMBO[combo];
+    if (combo === COMBO.length - 1) {
+      // The Immortal Points the Way: drawn back without a sound, then one thin line.
+      this.one('cloth', 2, HERE, 0.17, { rate: 0.9 });
+      synth.swell(fx, t + hit - 0.14, 0.14, 1300, 6200, 1.5, 0.42);
+      this.one('steel', 2, HERE, 0.09, { at: t + hit - 0.05, rate: 1.5, wet: 0.4 });
+      this.one('sweep', 1, HERE, 0.2, { at: t + hit - 0.12, rate: 1.4 });
+    } else if (combo === 3) {
+      // The butterfly turns over twice, and the blade goes round with it.
+      this.one('cloth', 2, HERE, 0.22);
+      synth.shot(fx, 'swish', 1, { gain: 0.16, rate: 1.05, pan: -0.25, wet: 0.05 });
+      this.one('sweep', 1, HERE, 0.27, { at: t + hit - 0.19 });
+    } else if (combo === 2) this.one('sweep', 1, HERE, 0.23, { at: t + hit - 0.19, rate: 1.12 });
+    else synth.shot(fx, 'swish', combo, { gain: 0.2, rate: 0.95 + Math.random() * 0.1, wet: 0.05 });
+  }
+
+  /** Ink Shadow: time runs down like a top. One harmonic of the qin hangs over it, and a heart beats twice. */
+  private inkShadow(t: number) {
+    const { synth, fx } = this;
+    synth.tone(fx, t, 0.75, 784, 73, 0.13, 'sine', 0.01);
+    synth.swell(fx, t, 0.5, 3600, 240, 1, 0.3);
+    this.one('brush', 2, HERE, 0.45, { rate: 1.1, wet: 0.35 });
+    synth.shot(fx, 'float', midi(12), { at: t + 0.04, gain: 0.15, wet: 0.6 });
+    synth.shot(fx, 'qin', midi(0), { at: t + 0.04, gain: 0.24, glide: 5, wet: 0.4 });
+    for (const at of [0.42, 0.98]) synth.shot(fx, 'heart', 0, { at: t + at, gain: 0.4, wet: 0.1 });
+  }
+
+  /** Before the Last Stroke: nothing but the clapper, closer and closer, and a breath. */
+  private drawn(t: number) {
+    const { synth, fx } = this;
+    this.one('steel', 1, HERE, 0.13, { rate: 0.75, wet: 0.5 });
+    [0, 0.15, 0.27, 0.35, 0.4].forEach((at, i) => synth.shot(fx, 'block', 0, { at: t + at, gain: 0.13 + i * 0.035, rate: 0.9, wet: 0.25 }));
+    synth.swell(fx, t + 0.1, FINISH.from - 0.12, 380, 1500, 1.3, 0.16);
+    synth.swell(fx, t + FINISH.from, FINISH.hit - FINISH.from, 1500, 6500, 1.2, 0.5);
+  }
+
+  /** The Last Stroke lands. Four strings at once, like torn silk. */
+  private lastStroke(at: Spot, t: number) {
+    const { synth, fx } = this;
+    const { pan } = at;
+    this.dip(0.1, 0.7);
+    synth.shot(fx, 'silk', 0, { gain: 0.95, rate: 0.9, pan, wet: 0.35 });
+    synth.shot(fx, 'gash', 1, { gain: 0.8, rate: 0.75, pan, wet: 0.2 });
+    synth.shot(fx, 'boom', 0, { gain: 0.75, rate: 0.9, wet: 0.25 });
+    synth.shot(fx, 'daluo', 0, { gain: 0.6, wet: 0.3 });
+    synth.shot(fx, 'naobo', 0, { gain: 0.35, pan: -0.2, wet: 0.2 });
+    this.pluck([0, 3, 5, 10], t, 0.006, 0.34, 'pipa');
+    // The same stroke, as a brush makes it on paper.
+    synth.shot(fx, 'brush', 0, { at: t + 0.02, gain: 0.7, rate: 0.85, wet: 0.3 });
+    synth.shot(fx, 'steel', 0, { at: t + 0.03, gain: 0.32, rate: 0.75, pan: -pan, wet: 0.6 });
+    synth.shot(fx, 'gong', 0, { at: t + 0.02, gain: 0.4, rate: 0.9, wet: 0.4 });
+  }
+
+  /** A Thousand Swords, One Line. The sky goes dark, and the swords are drawn in it one by one, faster than can be counted. */
+  private gather(t: number) {
+    const { synth, fx } = this;
+    const { from } = ART;
+    synth.shot(fx, 'gong', 0, { gain: 0.5, rate: 0.7, wet: 0.45 });
+    synth.shot(fx, 'steel', 1, { at: t + 0.05, gain: 0.26, rate: 0.75, wet: 0.5 });
+    this.one('rumble', 1, HERE, 0.5, { rate: 1.4 });
+    synth.drone(fx, t, from + 0.3, midi(-5), 0.16, 900);
+    synth.swell(fx, t + 0.1, from - 0.16, 180, 3400, 0.9, 0.42);
+    const SWORDS = 18;
+    for (let i = 0; i < SWORDS; i++) {
+      const k = i / SWORDS;
+      const at = t + 0.25 + (from - 0.35) * Math.sqrt(k);
+      synth.shot(fx, 'chime', midi(8 + Math.floor(k * 11)), { at, gain: 0.05 + 0.07 * k, pan: Math.sin(i * 2.4) * 0.8, wet: 0.4 });
+      synth.shot(fx, i % 3 ? 'tom' : 'drum', 0, { at, gain: 0.1 + 0.3 * k * k, rate: i % 3 ? 0.9 : 1, pan: i % 3 ? 0.2 : 0, wet: 0.15 });
+    }
+    synth.line(fx, 'suona', t + 0.7, [{ at: 0, dur: 0.24, midi: midi(8) }, { at: 0.24, dur: 0.46, midi: midi(10) }], 0.11);
+  }
+
+  /** One flight of the thousand comes down. Each of the six is nearer, higher and harder. */
+  private volley(n: number, t: number) {
+    const { synth, fx } = this;
+    const k = n / (ART.waves - 1);
+    const side = n % 2 ? 0.45 : -0.45;
+    synth.shot(fx, 'plummet', n % 3, { gain: 0.8 + 0.3 * k, pan: side, rate: 1 + 0.12 * k, wet: 0.15 });
+    synth.shot(fx, 'plummet', (n + 1) % 3, { at: t + 0.05, gain: 0.62 + 0.25 * k, pan: -side, rate: 1.12, wet: 0.2 });
+    synth.shot(fx, 'drum', 0, { gain: 0.32 + 0.25 * k, rate: 0.9, wet: 0.15 });
+    synth.shot(fx, 'naobo', 0, { gain: 0.1 + 0.1 * k, pan: side * 0.4, wet: 0.1 });
+    this.pluck([5 + n, 8 + n], t, 0.03, 0.2, 'pipa');
+  }
+
+  /** And the thousand become one. */
+  private oneLine(t: number) {
+    const { synth, fx } = this;
+    this.dip(0.1, 1.3);
+    synth.shot(fx, 'boom', 0, { gain: 0.85, rate: 0.72, wet: 0.35 });
+    synth.shot(fx, 'thunder', 0, { gain: 0.6, rate: 0.85, wet: 0.3 });
+    synth.shot(fx, 'silk', 1, { gain: 1, rate: 0.7, wet: 0.45 });
+    synth.shot(fx, 'daluo', 0, { gain: 0.7, rate: 0.9, wet: 0.3 });
+    synth.shot(fx, 'cymbal', 0, { gain: 0.35, wet: 0.4 });
+    synth.shot(fx, 'gong', 0, { at: t + 0.02, gain: 0.75, rate: 0.85, wet: 0.45 });
+    // The line itself, drawn from one side to the other.
+    synth.shot(fx, 'brush', 0, { at: t + 0.04, gain: 0.6, rate: 0.6, pan: -0.3, wet: 0.4 });
+    this.pluck([0, 3, 5, 10], t, 0.006, 0.4, 'pipa');
+    synth.shot(fx, 'zhong', midi(5), { at: t + 0.02, gain: 0.45, wet: 0.5 });
+    synth.shot(fx, 'zhong', midi(8), { at: t + 0.02, gain: 0.3, wet: 0.5 });
+    synth.shot(fx, 'steel', 0, { at: t + 0.1, gain: 0.3, rate: 0.75, wet: 0.7 });
+  }
+
+  /** Follows the pace of time. The music sinks as it falls behind, and skips back into step when time runs again. */
+  private spelled(w: World, now: number) {
+    const { state } = w.player;
+    const spell = w.pace === 1 ? 0 : state === 'art' || state === 'finish' ? 2 : 1;
+    if (spell === this.spell) return;
+    const { dull, lag, hush, nature } = this;
+    if (!this.spell) {
+      lag.delayTime.cancelScheduledValues(now);
+      lag.delayTime.setValueAtTime(0, now);
+      lag.delayTime.linearRampToValueAtTime(LAG, now + 1.2);
+      dull.frequency.cancelScheduledValues(now);
+      dull.frequency.setTargetAtTime(420, now, 0.05);
+      nature.out.gain.setTargetAtTime(0.35, now, 0.08);
+    }
+    hush.gain.cancelScheduledValues(now);
+    if (spell) hush.gain.setTargetAtTime(spell === 2 ? 0.25 : 0.7, now, 0.05);
+    else {
+      // Silent for the instant in which it skips.
+      const back = now + 0.07;
+      hush.gain.setTargetAtTime(0, now, 0.012);
+      lag.delayTime.cancelScheduledValues(back);
+      lag.delayTime.setValueAtTime(0, back);
+      hush.gain.setTargetAtTime(1, back + 0.02, this.spell === 2 ? 0.3 : 0.06);
+      dull.frequency.setTargetAtTime(20000, back, 0.12);
+      nature.out.gain.setTargetAtTime(1, now, 0.25);
+    }
+    if (!this.spell || !spell) this.recue(w, now);
+    this.spell = spell;
+  }
+
+  /** Begins every warning again, so that it still ends when the blow lands. */
+  private recue(w: World, now: number) {
+    if (w.pace < 1) {
+      this.omens.close(0.25);
+      this.omens = new Bus(this.ctx!, this.nature.to, this.synth.hall, 0);
+    }
+    for (const e of w.enemies) {
+      if (e.state !== 'windup') continue;
+      const left = (e.windup - e.t) / w.pace;
+      // Most blows wait for the end of the slow time, and are warned of then.
+      if (left < 0.12 || (w.pace < 1 && left > w.slow)) continue;
+      const at = this.hear(w, e.x, e.z);
+      if (at.gain >= 0.12) this.rising(e, left, at, now);
+    }
+  }
+
   private cast(technique: number, t: number) {
     const { synth, fx } = this;
     if (technique === 1) {
@@ -459,25 +682,27 @@ export class Sound {
   private windup(e: Enemy, w: World, t: number) {
     const at = this.hear(w, e.x, e.z);
     if (at.gain < 0.12) return;
-    const { synth, fx } = this;
+    if (w.pace < 1) {
+      // It will take longer than anyone can tell now. The rest of the warning comes when time runs again.
+      this.one('block', 1, at, 0.35, { rate: 0.7 });
+      return;
+    }
+    const { synth, fx, omens } = this;
     const { windup } = e;
     // Nearly full loudness within reach, because this matters more than how far away it is.
     const loud = Math.sqrt(at.gain);
     if (e.attack?.heavy) {
-      // It cannot be guarded: a sour rising horn that nothing else in the game uses.
-      synth.tone(fx, t, windup, 196, 294, 0.19 * loud, 'sawtooth', windup * 0.6, at.pan);
-      synth.tone(fx, t, windup, 208, 311, 0.19 * loud, 'sawtooth', windup * 0.6, at.pan);
       synth.shot(fx, 'bright', 0, { gain: 0.3 * loud, rate: 0.8, pan: at.pan, wet: 0.15 });
     } else if (e.kind === 'wolf') this.one('growl', 1, at, 0.75);
     else if (KINDS_WITH_BLADES.includes(e.kind)) synth.shot(fx, 'chime', midi(12), { gain: 0.24 * loud, rate: 1.5, pan: at.pan });
-    else if (e.kind === 'archer') synth.tone(fx, t, windup, 160, 330, 0.12 * loud, 'sawtooth', windup * 0.5, at.pan);
-    else if (e.kind === 'wraith') synth.tone(fx, t, windup, 880, 1318, 0.14 * loud, 'sine', windup * 0.6, at.pan);
+    else if (e.kind === 'archer') synth.tone(omens, t, windup, 160, 330, 0.12 * loud, 'sawtooth', windup * 0.5, at.pan);
+    else if (e.kind === 'wraith') synth.tone(omens, t, windup, 880, 1318, 0.14 * loud, 'sine', windup * 0.6, at.pan);
     else if (e.kind === 'guardian') this.one('stone', 2, at, 0.5, { rate: 0.55 });
     else if (e.kind === 'moth') this.one('flutter', 2, at, 0.7, { rate: 1.15 });
     else if (e.kind === 'husk') {
       // Two notes a hair apart, brighter and brighter, like a lamp turned up too far.
-      synth.tone(fx, t, windup, 440, 698, 0.12 * loud, 'triangle', windup * 0.6, at.pan);
-      synth.tone(fx, t, windup, 446, 716, 0.1 * loud, 'triangle', windup * 0.6, at.pan);
+      synth.tone(omens, t, windup, 440, 698, 0.12 * loud, 'triangle', windup * 0.6, at.pan);
+      synth.tone(omens, t, windup, 446, 716, 0.1 * loud, 'triangle', windup * 0.6, at.pan);
     } else if (e.kind === 'snuffer') synth.shot(fx, 'iron', 0, { gain: 0.34 * loud, rate: 1.1, pan: at.pan, wet: 0.1 });
     else if (e.kind === 'lastlamp') {
       if (e.attack?.name === 'lamps') this.pluck([20, 18, 17, 15, 14, 12], t, windup / 6, 0.13, 'chime');
@@ -488,14 +713,26 @@ export class Sound {
       synth.shot(fx, 'chime', midi(13), { at: t + windup * 0.5, gain: 0.22 * loud, rate: 1.5, pan: at.pan });
     } else if (e.kind === 'blot' || e.kind === 'droplet') {
       const up = e.kind === 'blot' ? 1 : 1.7;
-      synth.tone(fx, t, windup, 130 * up, 330 * up, 0.17 * loud, 'triangle', windup * 0.6, at.pan);
+      synth.tone(omens, t, windup, 130 * up, 330 * up, 0.17 * loud, 'triangle', windup * 0.6, at.pan);
       for (let i = 0; i < 3; i++) this.one('drip', 3, at, 0.3, { at: t + (i * windup) / 4, rate: up * (0.6 + i * 0.12) });
     } else if (e.kind === 'sealer') this.one('stone', 2, at, 0.65, { rate: 0.7 });
     else if (e.kind === 'copyist') this.copyWarning(e.attack?.name ?? '', windup, loud, at, t);
     else this.one('block', 1, at, 0.35, { rate: 0.7 });
     if (e.attack?.name === 'stroke') this.dip(0.3, windup);
+    this.rising(e, windup, at, t);
+  }
+
+  /** The part of a warning that grows for `seconds` and ends with the blow. */
+  private rising(e: Enemy, seconds: number, at: Spot, t: number) {
+    const { synth, omens } = this;
+    const loud = Math.sqrt(at.gain);
+    if (e.attack?.heavy) {
+      // It cannot be guarded: a sour rising horn that nothing else in the game uses.
+      synth.tone(omens, t, seconds, 196, 294, 0.19 * loud, 'sawtooth', seconds * 0.6, at.pan);
+      synth.tone(omens, t, seconds, 208, 311, 0.19 * loud, 'sawtooth', seconds * 0.6, at.pan);
+    }
     const huge = e.kind === 'guardian' || e.kind === 'sealer';
-    synth.swell(fx, t, windup, huge ? 300 : 700, huge ? 1300 : 3400, 2.2, 0.95 * loud, at.pan);
+    synth.swell(omens, t, seconds, huge ? 300 : 700, huge ? 1300 : 3400, 2.2, 0.95 * loud, at.pan);
   }
 
   private strike(s: Strike, w: World) {
@@ -617,13 +854,13 @@ export class Sound {
 
   /** What he is about to copy, told by the notes. The three cuts count themselves: one, two, three. */
   private copyWarning(name: string, windup: number, loud: number, at: Spot, t: number) {
-    const { synth, fx } = this;
+    const { synth, fx, omens } = this;
     const ping = (steps: number[], every: number, gain: number) => steps.forEach((n, i) => synth.shot(fx, 'chime', midi(n), { at: t + i * every, gain: gain * loud, rate: 1, pan: at.pan, wet: 0.15 }));
     if (name.startsWith('cut')) ping([{ cut: 10, cut1: 12 }[name] ?? 15], 0, 0.26);
-    else if (name === 'crescent') synth.tone(fx, t, windup, 523, 784, 0.12 * loud, 'triangle', windup * 0.6, at.pan);
+    else if (name === 'crescent') synth.tone(omens, t, windup, 523, 784, 0.12 * loud, 'triangle', windup * 0.6, at.pan);
     else if (name === 'rain') ping([10, 12, 13, 15, 17, 18], windup / 6, 0.15);
     else if (name === 'echo') {
-      synth.tone(fx, t, windup, 294, 1175, 0.12 * loud, 'sine', windup * 0.7, at.pan);
+      synth.tone(omens, t, windup, 294, 1175, 0.12 * loud, 'sine', windup * 0.7, at.pan);
       this.one('cloth', 2, at, 0.35, { rate: 1.3 });
     } else if (name === 'stroke') synth.shot(fx, 'brush', 1, { gain: 0.7 * loud, rate: 0.6 / windup, pan: at.pan, wet: 0.25 });
   }
@@ -893,6 +1130,7 @@ export class Sound {
       }
     } else this.stride = 0.6;
 
+    this.spelled(w, now);
     this.weatherNow(w, now);
     this.dripping(w, now);
     if (w.region.id !== 'valley') this.nearDark(w, now);
