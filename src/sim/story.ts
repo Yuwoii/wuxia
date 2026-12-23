@@ -3,6 +3,7 @@ import { hail } from './mercy';
 import { STICK } from './inkstone';
 import { PEAK, type Npc } from './level';
 import { ECHO, PAINT } from './tuning';
+import { SECT_OF_NPC } from './sects';
 import type { World } from './world';
 import { PEOPLE } from '../lore/names';
 
@@ -68,7 +69,17 @@ export function talk(w: World, npc: Npc) {
     meetMaster(w, npc);
     return;
   }
-  if (npc.id === 'elder') w.met = true;
+  const house = SECT_OF_NPC[npc.id];
+  // The Elder says first what he has to say to each realm. Only then does he speak of his house.
+  const told = `elder ${w.fallen.has(w.region.id) ? 'after' : w.player.realm}`;
+  if (house && (npc.id !== 'elder' || ((w.talked.get(told) ?? 0) > 0))) {
+    w.fate.meet(house);
+    return;
+  }
+  if (npc.id === 'elder') {
+    w.met = true;
+    w.talked.set(told, 1);
+  }
   const first = hail(w, npc.id);
   if (npc.after && w.fallen.has(w.region.id)) {
     w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...npc.after] });

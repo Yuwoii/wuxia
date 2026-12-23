@@ -1,785 +1,760 @@
-import { clamp, dist2, lerp, makeRng, yawTo, type Rng } from './math';
-import { BODY_LORE, DEMON, GRADES, PILL_LORE, SECT_LORE } from '../lore/fate';
-import { startBrew, stepBrew, PILLS, POISON, RECIPES, STRENGTH, type Brew, type Grade, type PillKind } from './pills';
-import { SECT_OF_NPC, SECTS, type Mods, type SectId, type TrialRule, type Way } from './sects';
-import { REALMS, TICK, type Realm } from './tuning';
-import { idleInput, type Enemy, type Input } from './types';
+import { BLOOD_LORE, DEEDS, DEMON, PHYSIQUE_LORE, PULSE, RIVALS, SECT_LORE, TALENT_LORE } from '../lore/fate';
+import { type Habit, firm, readHabits, sideOf, startBout, stepBout } from './bouts';
+import { place } from './cultivation';
+import { clamp, dist2 } from './math';
+import type { Bonus } from './meridians';
+import { type Path, type SectId, SECTS, type Sect } from './sects';
+import { ENEMIES, GLOW, INSIGHT, INTENT, TICK, TRIBULATION } from './tuning';
+import type { Enemy, GameEvent, Player, Strike } from './types';
 import type { World } from './world';
 
 /**
- * Birth, body, karma, heaven's envy, heart demons, the three ways, sects and pills.
- * They are one machine: a purer body draws envy, envy brings lightning, lightning tempers the body. Haste and foul deeds bring karma,
- * karma brings the heart demon, and every cure costs something from another part. docs/FATE.md has the whole design.
- * Whoever has not chosen a birth is untouched by all of it, so the bots and old saves play as before.
+ * Who one player is: birth, body, what heaven, people and the own heart hold against them, and whose house they belong to.
+ * One for each player. It is handed its player and never asks the world who the hero is. The design is in docs/FATE.md.
  */
 
-export type Talent = 'sharp' | 'middling' | 'dull';
-export type Physique = 'mortal' | 'jade' | 'stone' | 'flawless';
-export type Blood = 'plain' | 'yin' | 'yang' | 'ink';
-export interface Birth {
-  talent: Talent;
-  physique: Physique;
-  blood: Blood;
-}
+export type Root = keyof typeof TALENT_LORE;
+export type Body = keyof typeof PHYSIQUE_LORE;
+export type Blood = keyof typeof BLOOD_LORE;
+export interface Birth { blood: Blood; body: Body; root: Root }
+export type Deed = 'spare' | 'take' | 'kill';
+export const PATH_OF: Record<Deed, Path> = { spare: 'right', take: 'crooked', kill: 'dark' };
 
-export const TALENTS: Record<Talent, { mods: Partial<Mods>; debt?: number; growth?: number }> = {
-  sharp: { mods: { essence: 1.4 }, debt: 12 },
-  middling: { mods: {} },
-  dull: { mods: { essence: 0.75, karma: 0.5 }, growth: 0.05 },
-};
-export const PHYSIQUES: Record<Physique, { mods: Partial<Mods>; purity: number }> = {
-  mortal: { mods: {}, purity: 50 },
-  jade: { mods: { hp: 1.2, qi: 0.85 }, purity: 72 },
-  stone: { mods: { hp: 1.4, essence: 0.85 }, purity: 35 },
-  flawless: { mods: { hp: 1.1, qi: 1.1, power: 1.1 }, purity: 100 },
-};
-export const BLOODS: Record<Blood, { mods: Partial<Mods>; envy: number }> = {
-  plain: { mods: {}, envy: 0 },
-  yin: { mods: {}, envy: 14 },
-  yang: { mods: { power: 1.15 }, envy: 14 },
-  ink: { mods: { hp: 0.85 }, envy: 8 },
-};
+export interface Debt { who: string; n: number }
 
 export const FATE = {
-  /** Karma from which a heart demon answers a rest, and what beating it is worth. */
-  demon: 35, calmed: 30, devoured: 15, eaten: 0.03,
-  /** Envy below this goes unnoticed. Seconds between storms at the least and the most envy. */
-  notice: 20, seldom: 420, often: 110,
-  bolt: 0.14,
-  /** Most times that lightning can temper a flawless body, and what each is worth. */
-  tempers: 9, temper: 0.03,
-  yield: { share: 0.35, chance: 0.65, seconds: 5, reach: 3 },
-  /** Seconds of peace before a bribe comes back. */
-  debt: 240,
-  /** Deeds that make a way, and how far ahead it must be. */
-  way: 5, lead: 2,
-  chill: { hit: 7, out: 40, fade: 5, hurt: 0.14, slow: 0.5, seconds: 2.5 },
-  furnace: { x: -5.6, z: 159.6, region: 'valley' },
+  /** The tiers, counted from 0, from which a pulse can be read, a birth is for good, and heaven looks at a mortal. */
+  birth: 1, settled: 5, envied: 4,
+  purity: { mortal: 40, jade: 70, flawless: 100 } as Record<Body, number>,
+  /** Purity for a gate or a storm, and for one that never struck. A flawless body loses some for every bolt. */
+  gate: [5, 8], storm: [6, 12], flaw: 4,
+  clear: 70, jade: 85, whole: 100,
+  way: { of: 5, need: 3 },
 };
+/** What deeds cost and pay back. */
+export const KARMA = { kill: 12, take: 4, bribe: 8, betray: 15, root: 6, loan: 1, spare: 5, storm: 5, purse: [5, 9], drop: 1, most: 200 };
+/** Envy for each deed of skill, and by how much a body draws it. */
+export const ENVY_FOR = { deflect: 1.6, shadow: 1.6, finished: 1.2, clean: 5, flawless: 2, jade: 1.33, whole: 1.66 };
+export const STORM = {
+  /** The owner of heaven's bolts. */
+  owner: -3,
+  bolts: 6, per: 10, most: 14, gap: 1.35, calledGap: 1.05, warn: 1.15, damage: 0.13, foes: 60, poise: 40,
+  /** Seconds that the cloud hangs before it may break, and how likely a worthy fight is to break it. */
+  wait: 40, chance: 0.5, gather: 2.6, lead: 0.35, insight: 40,
+};
+export const YIN = { own: 7, foe: 16, slow: 0.5, slowFirm: 0.8, half: 50, warm: 4, fade: 10, least: 20, burst: 0.32, great: 80, share: 1.4, reach: 4.5, hurt: 0.12, shake: 40 };
+export const CHIME = { most: 5, last: 12, play: [0, 10, 22, 36, 52, 70], others: 0.5, reach: 7, poise: 5 };
+export const PATHS = { shake: 20, window: -0.03, splash: 14, splashPoise: 25, wet: 0.06, wetMost: 0.24, dry: 0.015, herbs: 0.5 };
+export const ARTS = { last: 8, free: 4, all: 8, reach: 8, shake: 110, load: 26, loadPoise: 32, loadReach: 6.5, hand: 1.5 };
+/** What the Beggar Sect does to its members. There is nothing else, and a test says so. */
+export const BEGGAR = { share: 0.9, herbs: 3 };
+export const RIVAL = { rests: 2, price: 10 };
+export const DEMONS = { from: 2, every: 3, deeds: 3, habits: 40 };
 
-export interface FateSave {
-  birth: Birth | null;
-  karma: number;
-  deeds: Record<Way, number>;
-  silver: number;
-  purity: number;
-  toxin: number;
-  temper: number;
-  growth: number;
-  eaten: number;
-  /** A heart demon has won, and has not been beaten since. */
-  haunted: boolean;
-  sect: SectId | null;
-  /** Seconds until someone asks about a bribe, or null when all is honest. */
-  debt: number | null;
-  /** Kneeling people killed since joining. */
-  killed: number;
-  pills: Record<PillKind, [number, number, number]>;
-  /** How much softer the next tribulation is, 0 to 1. */
-  ward: number;
-  /** Seconds to the next storm of envy. */
-  storm: number;
-}
-
-const blank = (): FateSave => ({
-  birth: null, karma: 0, deeds: { right: 0, crooked: 0, dark: 0 }, silver: 0, purity: 50, toxin: 0, temper: 0, growth: 0, eaten: 0, haunted: false,
-  sect: null, debt: null, killed: 0, pills: { barrier: [0, 0, 0], bone: [0, 0, 0], heart: [0, 0, 0] }, ward: 0, storm: -1,
-});
+/** The eight kinds of blow, as the strokes of 永, in the order in which they are written. */
+export const STROKES = ['plunge', 'cut', 'deflect', 'shadow', 'flash', 'air', 'cast', 'finished'] as const;
+export type Stroke = (typeof STROKES)[number];
 
 export interface Option {
   id: string;
-  label: string;
+  han?: string;
+  name: string;
   note?: string;
-  off?: boolean;
+  good?: string;
+  bad?: string;
+  /** Why it cannot be picked. */
+  shut?: string;
 }
 export interface Offer {
-  from: SectId | 'furnace';
-  title: string;
+  id: string;
   han: string;
+  name: string;
   text: string;
   options: Option[];
 }
 
-export interface Trial {
-  sect: SectId;
-  rule: TrialRule;
-  /** Someone came about a bribe, and this is no entrance. */
-  exposed: boolean;
-  at: { x: number; z: number };
-  begun: boolean;
+export interface Storm {
+  /** Bolts still to come, and all of them. */
   left: number;
-  done: number;
-  foes: number[];
-}
-
-export interface EnvyStorm {
+  of: number;
   next: number;
-  left: number;
-  all: number;
-  hurt: boolean;
+  hits: number;
+  called: boolean;
 }
 
-const HUMAN = ['bandit', 'archer'];
-const same: Mods = { hp: 1, qi: 1, power: 1, essence: 1, karma: 1, envy: 1, silver: 1 };
+export interface FateSave {
+  birth: Birth | null;
+  purity: number;
+  envy: number;
+  cloud: boolean;
+  debts: Debt[];
+  deeds: Path[];
+  counts: Record<Deed, number>;
+  silver: number;
+  sect: SectId | null;
+  slain: number;
+  /** Rests until somebody asks about a bribe, or -1. */
+  asked: number;
+  demon: number;
+  demons: number;
+  sharp: number;
+  habits: Habit[];
+}
+
+const PATH_IDS: Path[] = ['right', 'crooked', 'dark'];
+const HABITS: Habit[] = ['left', 'right', 'back', 'deflect'];
+const num = (v: unknown, from: number, to: number, or: number) => (Number.isFinite(v) ? clamp(v as number, from, to) : or);
 
 export class Fate {
-  s = blank();
+  birth: Birth | null = null;
+  purity = 40;
+  /** 0 to 100. Full, it hangs a cloud over the player. */
+  envy = 0;
+  cloud = false;
+  debts: Debt[] = [];
+  /** The last few answers to someone on the knees. */
+  deeds: Path[] = [];
+  counts: Record<Deed, number> = { spare: 0, take: 0, kill: 0 };
+  silver = 0;
+  sect: SectId | null = null;
+  slain = 0;
+  asked = -1;
+  /** The tier from which the next demon comes, how many were met, and how many habits more the next one knows. */
+  demon = DEMONS.from;
+  demons = 0;
+  sharp = 0;
+  habits: Habit[] = [];
+
+  /** Whether questions come up by themselves. The game says so; bots and tests are asked nothing. */
+  asks = false;
   offer: Offer | null = null;
-  brew: Brew | null = null;
-  trial: Trial | null = null;
-  storm: EnvyStorm | null = null;
-  /** The heart demon, while it is being fought. */
-  demon: Enemy | null = null;
-  private demonIn = 0;
-  /** Those who kneel and ask for their lives, with the seconds they wait. */
-  readonly kneeling = new Map<number, number>();
-  /** Those who have been let go. */
-  private readonly leaving = new Map<number, number>();
-  private readonly asked = new Set<number>();
-  /** Those slowed by cold yin. */
-  private readonly chilled = new Map<number, number>();
-  /** Cold in the player's own blood, 0 to 100. */
-  chill = 0;
-  /** Pockets in from the cold of lying down: karma as last shown to the player. */
-  private readonly rng: Rng;
-  private readonly shaped: Realm = { ...REALMS[0] };
+  storm: Storm | null = null;
+  /** Cold in the blood 0 to 100, notes and how long they still sound. */
+  cold = 0;
+  notes = 0;
+  noteFor = 0;
+  /** Wet ink over the health, in points of health. */
+  wet = 0;
+  strokes = new Set<Stroke>();
+  private strokeFor = 0;
+  /** The next technique costs nothing, and hits as `loaded` says once it is under way. */
+  free = false;
+  hand = false;
+  loaded = 1;
+  /** Seconds in which the next wound is lighter. */
+  soft = 0;
+  private reading: Partial<Birth> = {};
+  private due: { what: 'birth' | 'rivals' | 'demon'; in: number } | null = null;
+  private clean = false;
+  private faced = 0;
+  private fighting = false;
+  private cloudFor = 0;
+  private struck = 0;
 
-  constructor(private readonly w: World, seed: number, save?: FateSave) {
-    this.rng = makeRng((seed ^ 0x5a1e) + 1);
-    if (save) this.s = { ...blank(), ...structuredClone(save) };
-    if (this.s.sect && !SECTS[this.s.sect]) this.s.sect = null;
+  constructor(readonly w: World, readonly p: Player, save?: Partial<FateSave>) {
+    if (!save) return;
+    const b = save.birth;
+    if (b && b.blood in BLOOD_LORE && b.body in PHYSIQUE_LORE && b.root in TALENT_LORE) this.birth = { blood: b.blood, body: b.body, root: b.root };
+    this.purity = num(save.purity, 0, 100, 40);
+    this.envy = num(save.envy, 0, 100, 0);
+    this.cloud = save.cloud === true;
+    if (Array.isArray(save.debts)) this.debts = save.debts.filter((d) => typeof d?.who === 'string' && Number.isFinite(d.n) && d.n > 0).map((d) => ({ who: d.who.slice(0, 80), n: Math.min(d.n, KARMA.most) })).slice(0, 12);
+    if (Array.isArray(save.deeds)) this.deeds = save.deeds.filter((d) => PATH_IDS.includes(d)).slice(-FATE.way.of);
+    for (const k of ['spare', 'take', 'kill'] as const) this.counts[k] = num(save.counts?.[k], 0, 1e6, 0);
+    this.silver = num(save.silver, 0, 1e6, 0);
+    this.sect = save.sect && save.sect in SECTS ? save.sect : null;
+    this.slain = num(save.slain, 0, 99, 0);
+    this.asked = num(save.asked, -1, 9, -1);
+    this.demon = num(save.demon, 0, 99, DEMONS.from);
+    this.demons = num(save.demons, 0, 99, 0);
+    this.sharp = num(save.sharp, 0, 9, 0);
+    if (Array.isArray(save.habits)) this.habits = save.habits.filter((h) => HABITS.includes(h)).slice(-DEMONS.habits);
   }
 
-  get born() {
-    return !!this.s.birth;
+  toSave(): FateSave {
+    const { birth, purity, envy, cloud, debts, deeds, counts, silver, sect, slain, asked, demon, demons, sharp, habits } = this;
+    return { birth: birth && { ...birth }, purity, envy, cloud, debts: debts.map((d) => ({ ...d })), deeds: [...deeds], counts: { ...counts }, silver, sect, slain, asked, demon, demons, sharp, habits: [...habits] };
   }
 
-  toSave(): FateSave | undefined {
-    return this.born ? structuredClone(this.s) : undefined;
+  get tier() {
+    return place(this.p.rank).tier;
   }
 
-  bear(birth: Birth) {
-    this.s = { ...blank(), birth: { ...birth }, purity: PHYSIQUES[birth.physique].purity };
-    this.setStorm(0.5);
-    const p = this.w.player;
-    p.hp = this.w.realm.hp;
-    p.qi = this.w.realm.qi;
+  get karma() {
+    return Math.round(this.debts.reduce((n, d) => n + d.n, 0));
   }
 
-  /** The way that the player's deeds have made. */
-  get way(): Way | null {
-    const [first, second] = (Object.entries(this.s.deeds) as [Way, number][]).sort((a, b) => b[1] - a[1]);
-    return first[1] >= FATE.way && first[1] >= second[1] + FATE.lead ? first[0] : null;
+  /** The way that the last few deeds make, or null. */
+  get path(): Path | null {
+    return PATH_IDS.find((w) => this.deeds.filter((d) => d === w).length >= FATE.way.need) ?? null;
   }
 
-  mod(key: keyof Mods) {
-    const { birth, sect } = this.s;
-    if (!birth) return same[key];
-    let m = (TALENTS[birth.talent].mods[key] ?? 1) * (PHYSIQUES[birth.physique].mods[key] ?? 1) * (BLOODS[birth.blood].mods[key] ?? 1) * (sect ? SECTS[sect].mods[key] ?? 1 : 1);
-    if (key === 'envy' && this.way === 'crooked') m *= 0.6;
-    if (key === 'qi' && this.way === 'crooked') m *= 0.9;
-    return m;
+  /** What all of this adds to the player's numbers. */
+  gift(): Partial<Bonus> {
+    const g = { hp: 1, qi: 1, blade: 1, art: 1, flash: 1, insight: 1, intent: 1, deflect: 0 };
+    const { birth: b } = this;
+    if (b?.root === 'sharp') g.insight *= 1.15;
+    if (b?.root === 'dull') g.insight *= 0.9;
+    if (b?.body === 'jade') [g.hp, g.qi] = [1.15, 0.85];
+    if (b?.body === 'flawless') g.hp = g.qi = g.blade = 1.08;
+    if (b && this.purity >= FATE.whole) g.intent *= 1.25;
+    if (this.path === 'crooked') g.deflect += PATHS.window;
+    if (this.sect === 'sleeves') g.insight *= 0.9;
+    if (this.sect === 'beggars') for (const k of ['hp', 'qi', 'blade', 'art', 'flash', 'insight'] as const) g[k] *= BEGGAR.share;
+    return g;
   }
 
-  /** The realm's numbers as this body has them. How far it runs and leaps never changes, because the land is built on that. */
-  shape(r: Realm): Realm {
-    const { s, w } = this;
-    if (!s.birth) return r;
-    const o = Object.assign(this.shaped, r);
-    const haunted = s.haunted ? 0.85 : 1;
-    o.hp = Math.round(r.hp * this.mod('hp') * (0.92 + (0.16 * s.purity) / 100) * (1 + s.temper * FATE.temper));
-    o.qi = Math.round(r.qi * this.mod('qi') * (1 - (0.3 * s.toxin) / 100) * haunted);
-    o.power = r.power * this.mod('power') * (1 + s.growth + s.eaten * FATE.eaten + s.temper * 0.01) * haunted;
-    if (this.way === 'dark') o.power *= 1 + s.karma / 500;
-    if (s.birth.blood === 'ink') o.power *= 1 + 0.35 * clamp(1 - w.player.hp / o.hp, 0, 1);
-    return o;
+  get herbsMost() {
+    return this.sect === 'beggars' ? BEGGAR.herbs : 9;
   }
 
-  get body() {
-    return BODY_LORE.find((b) => this.s.purity >= b.from)!;
+  /** How much of its healing a herb still has. */
+  get herbShare() {
+    return this.path === 'dark' ? PATHS.herbs : 1;
   }
 
-  /** 0..100, how much heaven minds. */
-  get envy() {
-    const { birth, purity, temper } = this.s;
-    if (!birth) return 0;
-    return clamp((Math.max(0, purity - 65) * 1.3 + BLOODS[birth.blood].envy + temper * 4) * this.mod('envy'), 0, 100);
+  // ---- Karma, deeds and silver
+
+  owe(why: keyof typeof DEEDS.debts, n: number) {
+    n *= (this.birth?.root === 'dull' ? 0.5 : 1) * (this.sect === 'borrowed' ? 1.5 : 1);
+    const who = DEEDS.debts[why];
+    const old = this.debts.find((d) => d.who === who);
+    const room = Math.max(0, KARMA.most - this.karma);
+    if (old) old.n += Math.min(room, n);
+    else if (room > 0) this.debts.push({ who, n: Math.min(room, n) });
   }
 
-  /** How hard a tribulation strikes, against the usual 1. */
-  get wrath() {
-    return this.born ? (1 + this.s.karma / 150) * (1 - this.s.ward) : 1;
-  }
-
-  get healing() {
-    return this.s.birth?.blood === 'yang' ? 0.6 : 1;
-  }
-
-  get herbs() {
-    return (this.s.sect && SECTS[this.s.sect].herbs) || 9;
-  }
-
-  addKarma(n: number) {
-    if (!this.born || !n) return;
-    const { s } = this;
-    if (n > 0) n *= this.mod('karma');
-    s.karma = clamp(s.karma + n, 0, 100);
-    this.w.emit({ type: 'karma', amount: Math.round(n) });
-  }
-
-  private deed(way: Way, n = 1) {
-    const was = this.way;
-    this.s.deeds[way] += n;
-    if (this.way && this.way !== was) this.w.emit({ type: 'way', way: this.way });
-  }
-
-  private earn(n: number) {
-    const got = Math.round(n * this.mod('silver'));
-    if (got > 0) {
-      this.s.silver += got;
-      this.w.emit({ type: 'silver', amount: got });
+  /** Pays off the oldest debts first. */
+  repay(n: number) {
+    while (n > 0 && this.debts.length) {
+      const paid = Math.min(n, this.debts[0].n);
+      n -= paid;
+      if ((this.debts[0].n -= paid) < 0.01) this.debts.shift();
     }
   }
 
-  private setStorm(share = 1) {
-    this.s.storm = share * lerp(FATE.seldom, FATE.often, this.envy / 100) * (0.8 + this.rng() * 0.4);
+  earn(n: number) {
+    if (this.sect !== 'beggars') this.silver += n;
   }
 
-  // ---- What the buttons do ----
+  private walk(path: Path) {
+    const before = this.path;
+    this.deeds = [...this.deeds, path].slice(-FATE.way.of);
+    if (this.path === before) return;
+    this.w.measure();
+    if (this.path) this.w.emit({ type: 'path', path: this.path });
+  }
 
-  /** Someone kneeling, or the furnace. */
-  near(): { kind: 'kneel'; enemy: Enemy } | { kind: 'furnace' } | null {
-    const { w } = this;
-    const p = w.player;
-    for (const id of this.kneeling.keys()) {
-      const e = w.enemies.find((o) => o.id === id);
-      if (e && dist2(e.x, e.z, p.x, p.z) < FATE.yield.reach && Math.abs(e.y - p.y) < 2) return { kind: 'kneel', enemy: e };
+  deed(d: Deed) {
+    this.counts[d]++;
+    if (d === 'spare') this.repay(KARMA.spare);
+    else this.owe(d, KARMA[d]);
+    if (d === 'kill') {
+      if (this.path === 'right') this.p.intent = 0;
+      this.slain++;
+      const most = this.sect && SECTS[this.sect].mercy;
+      if (most && this.slain >= most) this.expel();
     }
-    const f = FATE.furnace;
-    if (w.region.id === f.region && dist2(p.x, p.z, f.x, f.z) < 2.6 && Math.abs(p.y - w.terrain.height(f.x, f.z)) < 1.5) return { kind: 'furnace' };
-    return null;
+    this.walk(PATH_OF[d]);
   }
 
-  /** True when the button has been used up here. */
-  interact(): boolean {
-    const near = this.near();
-    if (!near) return false;
-    const { w } = this;
-    if (near.kind === 'kneel') {
-      const { enemy: e } = near;
-      this.letGo(e);
-      w.gainEssence(5);
-      this.deed('right');
-      this.addKarma(-4);
-      w.emit({ type: 'mercy', enemy: e.id, how: 'spared' });
-    } else if (!this.born) w.emit({ type: 'unborn' });
-    else if (w.inCombat || this.storm) w.emit({ type: 'notice', text: 'Not with company.' });
-    else this.openFurnace();
-    return true;
+  /** Takes the purse of someone on the knees. He keeps his life. */
+  rob(e: Enemy) {
+    const [low, high] = KARMA.purse;
+    const n = low + Math.floor(this.w.rng() * (high - low + 1));
+    this.earn(n);
+    this.deed('take');
+    this.w.letGo(e);
+    this.w.emit({ type: 'notice', text: this.sect === 'beggars' ? SECT_LORE.beggars.member : DEEDS.purse.replace('{n}', String(n)) });
   }
 
-  /** Called when someone has been spoken to. */
-  spoke(npc: string) {
-    const sect = SECT_OF_NPC[npc];
-    if (!sect || this.trial || this.storm || this.w.inCombat) return;
-    if (!this.born) {
-      if (npc !== 'elder') this.w.emit({ type: 'unborn' });
+  // ---- Birth
+
+  get canBeRead() {
+    return this.tier >= FATE.birth && (!this.birth || this.tier < FATE.settled) && !this.w.inCombat && !this.offer;
+  }
+
+  askBirth() {
+    if (!this.canBeRead) return;
+    this.reading = {};
+    this.ask('blood');
+  }
+
+  private ask(what: keyof Birth) {
+    const lots: Record<string, { han: string; name: string; says: string; good: string; bad: string }> = what === 'blood' ? BLOOD_LORE : what === 'body' ? PHYSIQUE_LORE : TALENT_LORE;
+    const options: Option[] = Object.entries(lots).map(([id, l]) => ({ id, han: l.han, name: l.name, note: l.says, good: l.good, bad: l.bad }));
+    if (what === 'blood') options.push({ id: 'later', name: PULSE.later, note: PULSE.laterNote });
+    this.put({ id: what, han: PULSE.han, name: PULSE.name, text: PULSE[what], options });
+  }
+
+  private put(o: Offer) {
+    this.offer = o;
+    this.w.emit({ type: 'offer' });
+  }
+
+  be(birth: Birth) {
+    const old = this.birth;
+    this.birth = birth;
+    // What storms have done to the body stays when it is told again.
+    this.purity = clamp(FATE.purity[birth.body] + (old ? this.purity - FATE.purity[old.body] : 0), 0, 100);
+    this.cold = this.notes = 0;
+    this.w.measure();
+    this.p.hp = Math.min(this.p.hp, this.w.realm.hp);
+    this.p.qi = Math.min(this.p.qi, this.w.realm.qi);
+    this.w.emit({ type: 'born', blood: birth.blood });
+  }
+
+  // ---- Houses
+
+  /** Somebody who can let people in has been spoken to. */
+  meet(s: Sect) {
+    const l = SECT_LORE[s.id];
+    const stay: Option = { id: 'later', name: this.sect === s.id ? 'Stay' : 'Not today' };
+    if (this.sect === s.id) {
+      this.put({ id: `house ${s.id}`, han: l.han, name: l.name, text: l.member, options: [stay, { id: 'leave', name: 'Leave the house', note: 'It costs nothing. The art stays here' }] });
       return;
     }
-    const { s } = this;
-    const lore = SECT_LORE[sect.id];
-    const options: Option[] = [];
-    let text = lore.offer;
-    if (s.sect === sect.id) {
-      text = lore.member;
-      options.push({ id: 'quit', label: 'Leave the sect', note: 'Karma +5' });
-    } else if ((sect.most !== undefined && s.karma > sect.most) || (sect.least !== undefined && s.karma < sect.least)) text = lore.refuses!;
-    else {
-      const poor = s.silver < sect.bribe;
-      const leaving = s.sect ? `You would leave the ${SECT_LORE[s.sect].name}. Karma +5. ` : '';
-      options.push({ id: 'trial', label: lore.trial, note: leaving + lore.trialNote });
-      options.push({ id: 'bribe', label: lore.bribe.replace('{n}', String(sect.bribe)), note: poor ? `You have ${s.silver} silver` : `${leaving}Karma +${8}, and somebody may ask about it later`, off: poor });
+    if (s.most !== undefined && this.karma > s.most) {
+      this.put({ id: `house ${s.id}`, han: l.han, name: l.name, text: `${l.refuses} (Karma ${this.karma}. Below ${s.most + 1} the door opens.)`, options: [stay] });
+      return;
     }
-    options.push({ id: 'no', label: 'Not today' });
-    this.show({ from: sect.id, title: `${lore.name}: ${lore.who}`, han: lore.han, text: `${text}`, options });
-  }
-
-  private openFurnace() {
-    const { s, w } = this;
-    this.show({
-      from: 'furnace', title: "Sister Lan's furnace", han: '丹爐',
-      text: `"Lampblack, glue and herbs, rolled like an ink stick. Feed the fire by hand and keep it where the pill wants it." You have ${w.player.herbs} herbs and ${s.silver} silver.`,
+    const away = this.sect ? ` ${SECT_LORE[this.sect].name} will hear of it, and that is ${KARMA.betray} karma.` : '';
+    const poor = this.silver < s.bribe;
+    this.put({
+      id: `house ${s.id}`, han: l.han, name: l.name, text: l.offer,
       options: [
-        ...PILLS.map((k) => {
-          const { herbs, silver } = RECIPES[k];
-          return { id: k, label: `${PILL_LORE[k].name} ${PILL_LORE[k].han}`, note: `${PILL_LORE[k].does}. ${herbs} herbs, ${silver} silver`, off: w.player.herbs < herbs || s.silver < silver };
-        }),
-        { id: 'no', label: 'Leave it' },
+        { id: 'trial', name: l.trial, note: l.trialNote + away, good: s.id === 'beggars' ? l.good : `${l.art}. ${l.good}`, bad: l.bad },
+        { id: 'bribe', name: l.bribe.replace('{n}', String(s.bribe)), note: (s.bribe ? `Somebody else was next. ${KARMA.bribe} karma, and you have ${this.silver} silver.` : 'Nobody was next.') + away, shut: poor ? `You have ${this.silver} silver` : undefined },
+        stay,
       ],
     });
   }
 
-  private show(offer: Offer) {
-    this.offer = offer;
-    this.w.emit({ type: 'offer' });
-  }
-
-  choose(id: string) {
-    const { offer, s, w } = this;
-    const option = offer?.options.find((o) => o.id === id);
-    if (!offer || !option || option.off) return;
-    this.offer = null;
-    if (id === 'no') return;
-    if (offer.from === 'furnace') {
-      const pill = id as PillKind;
-      w.player.herbs -= RECIPES[pill].herbs;
-      s.silver -= RECIPES[pill].silver;
-      this.brew = startBrew(pill, this.rng() * 6.283);
-      return;
+  join(id: SectId, bribed: boolean) {
+    const s = SECTS[id];
+    if (this.sect) this.owe('betray', KARMA.betray);
+    this.sect = id;
+    this.slain = 0;
+    this.asked = -1;
+    this.strokes.clear();
+    this.free = this.hand = false;
+    this.loaded = 1;
+    if (id === 'beggars') this.silver = 0;
+    else if (bribed) {
+      this.silver -= s.bribe;
+      this.owe('bribe', KARMA.bribe);
+      this.asked = RIVAL.rests;
     }
-    const sect = SECTS[offer.from];
-    if (id === 'quit') {
-      s.sect = null;
-      s.debt = null;
-      this.addKarma(5);
-      this.late.push({ type: 'sect', sect: sect.id, how: 'left' });
-    } else if (id === 'trial') {
-      const p = w.player;
-      this.trial = { sect: sect.id, rule: sect.trial, exposed: false, at: sect.trial.at ?? { x: p.x, z: p.z }, begun: false, left: sect.trial.seconds, done: 0, foes: [] };
-    } else {
-      if (sect.id === 'beggars') {
-        s.silver = 0;
-        w.player.herbs = 0;
-      } else s.silver -= sect.bribe;
-      this.join(sect.id);
-      s.debt = FATE.debt;
-      this.deed('crooked', 2);
-      this.addKarma(8);
-      this.late.push({ type: 'sect', sect: sect.id, how: 'bribed' });
-    }
+    this.p.herbs = Math.min(this.p.herbs, this.herbsMost);
+    if (s.path) this.walk(s.path);
+    this.w.measure();
+    this.p.hp = Math.min(this.p.hp, this.w.realm.hp);
+    this.p.qi = Math.min(this.p.qi, this.w.realm.qi);
+    this.w.emit({ type: 'sect', id, how: bribed ? 'bribed' : 'won' });
   }
 
-  /** What happened between two ticks, told on the next. */
-  private late: Parameters<World['emit']>[0][] = [];
-
-  private join(id: SectId) {
-    const { s, w } = this;
-    if (s.sect && s.sect !== id) this.addKarma(5);
-    s.sect = id;
-    s.debt = null;
-    s.killed = 0;
-    if (SECTS[id].mods.silver === 0) s.silver = 0;
-    w.player.herbs = Math.min(w.player.herbs, this.herbs);
-  }
-
-  /** Takes the best pill of a kind. */
-  take(kind: PillKind) {
-    const { s } = this;
-    const grade = ([3, 2, 1] as const).find((g) => s.pills[kind][g - 1] > 0);
-    if (!grade || this.w.tribulation || this.w.boss) return;
-    s.pills[kind][grade - 1]--;
-    const much = STRENGTH[grade];
-    s.toxin = clamp(s.toxin + POISON[grade], 0, 100);
-    if (kind === 'barrier') s.ward = Math.max(s.ward, 0.4 * much);
-    else if (kind === 'bone') this.purify(8 * much);
-    else this.addKarma(-14 * much);
-    this.late.push({ type: 'pill', pill: kind, grade });
-  }
-
-  /** Poison sets a limit to how pure a body can be. */
-  private purify(n: number) {
-    const { s } = this;
-    const was = this.body;
-    s.purity = clamp(s.purity + n, 0, Math.max(s.purity, 100 - s.toxin * 0.5));
-    if (this.body !== was && this.body.from > was.from) this.late.push({ type: 'body', name: this.body.name });
-  }
-
-  // ---- What goes on by itself ----
-
-  /** The furnace and an open question have the hands and the ear of the player. */
-  steer(input: Input): Input {
-    if (!this.brew && !this.offer) return input;
-    const p = this.w.player;
-    p.wantAttack = p.wantJump = p.wantDodge = 0;
-    if (this.brew) {
-      if (input.dodge) {
-        this.brew = null;
-        this.w.emit({ type: 'brewed', pill: 'bone', grade: 0 });
-      } else this.fed = input.attackHeld || input.jumpHeld;
-    }
-    return { ...idleInput(), yaw: input.yaw, pitch: input.pitch };
-  }
-  fed = false;
-
-  /** Moves those who do not fight. True when the enemy needs nothing else this tick. */
-  leads(e: Enemy, dt: number) {
-    const wait = this.kneeling.get(e.id);
-    if (wait !== undefined && e.state === 'stagger') {
-      e.t = 0.3;
-      e.vx = e.vz = 0;
-      if (wait - dt <= 0) {
-        // Nobody spoke, so he bought his life.
-        this.earn(5);
-        this.deed('crooked');
-        this.w.emit({ type: 'mercy', enemy: e.id, how: 'bought' });
-        this.letGo(e);
-      } else this.kneeling.set(e.id, wait - dt);
-      return true;
-    }
-    const left = this.leaving.get(e.id);
-    if (left === undefined) return false;
-    const { w } = this;
-    e.yaw = yawTo(w.player.x, w.player.z, e.x, e.z);
-    e.vx = Math.sin(e.yaw) * 6.5;
-    e.vz = Math.cos(e.yaw) * 6.5;
-    const [x, z] = [e.x + e.vx * dt, e.z + e.vz * dt];
-    if (!w.blocked(x, z, e.y, 1.7) && w.floor(x, z, e.y) > 0) {
-      e.x = x;
-      e.z = z;
-      e.y = w.floor(x, z, e.y + 0.5);
-    }
-    if (left - dt <= 0) {
-      this.leaving.delete(e.id);
-      w.enemies = w.enemies.filter((o) => o !== e);
-    } else this.leaving.set(e.id, left - dt);
-    return true;
-  }
-
-  /** Can this one still be fought? Those let go cannot. */
-  gone(e: Enemy) {
-    return this.leaving.has(e.id);
-  }
-
-  /** How fast an enemy moves, against the usual 1. A blow on its way keeps its time, or the mark on the ground would lie. */
-  pace(e: Enemy) {
-    return this.chilled.has(e.id) && e.state !== 'windup' && e.state !== 'recover' ? FATE.chill.slow : 1;
-  }
-
-  private letGo(e: Enemy) {
-    this.kneeling.delete(e.id);
-    this.leaving.set(e.id, 3.5);
-    e.state = 'chase';
-    e.alert = false;
-    e.attack = null;
-  }
-
-  step() {
-    const { w, s } = this;
-    for (const e of this.late.splice(0)) w.emit(e);
-    if (!s.birth) return;
-    const p = w.player;
-    // A copy, because what follows adds events of its own.
-    for (const e of [...w.events]) {
-      if (e.type === 'hit') this.struck(e.enemy, e.killed);
-      else if (e.type === 'breakthrough') this.broke();
-      else if (e.type === 'rest') this.rested();
-      else if (e.type === 'deflect' || e.type === 'cast') {
-        this.chill = Math.max(0, this.chill - FATE.chill.out);
-        if (e.type === 'deflect' && this.trial?.begun && this.trial.rule.rule === 'return') this.trial.done++;
-      } else if (e.type === 'hurt') {
-        if (this.storm) this.storm.hurt = true;
-        if (this.trial?.begun && this.trial.rule.rule === 'endure') this.trial.done++;
-        if (this.brew) {
-          this.brew = null;
-          w.emit({ type: 'brewed', pill: 'bone', grade: 0 });
-        }
-      } else if (e.type === 'swing' && this.trial?.begun && this.trial.rule.rule === 'endure') this.endTrial(false);
-      else if (e.type === 'died') this.died();
-      else if (e.type === 'tribulationFailed') s.ward = 0;
-      else if (e.type === 'travel' || e.type === 'respawn') this.scatter();
-    }
-    const { realm } = w;
-    p.hp = Math.min(p.hp, realm.hp);
-    p.qi = Math.min(p.qi, realm.qi);
-    p.herbs = Math.min(p.herbs, this.herbs);
-    if (p.state === 'dead') return;
-    for (const [id, left] of this.chilled) if (left <= TICK) this.chilled.delete(id); else this.chilled.set(id, left - TICK);
-    if (this.chill > 0) this.stepChill();
-    if (this.brew) this.stepFire(this.brew);
-    if (this.trial) this.stepTrial(this.trial);
-    if (this.demonIn > 0 && !w.tribulation && (this.demonIn -= TICK) <= 0) this.rouse();
-    if (this.demon) this.stepDemon(this.demon);
-    this.stepEnvy();
-    if (s.debt !== null && this.calm && (s.debt -= TICK) <= 0) this.expose();
-  }
-
-  /** Nothing is going on that heaven or a creditor would interrupt. */
-  get calm() {
-    const { w } = this;
-    const p = w.player;
-    return !w.inCombat && !w.crossing && !(w as { duel?: unknown }).duel && !this.offer && !this.brew && !this.trial && !this.storm && !this.demon && this.demonIn <= 0 && p.grounded && !p.onWater && p.state === 'move';
-  }
-
-  private struck(id: number, killed: boolean) {
-    const { s, w } = this;
-    const e = w.enemies.find((o) => o.id === id);
-    if (!e) return;
-    if (s.birth!.blood === 'yin') {
-      this.chilled.set(id, FATE.chill.seconds);
-      this.chill += FATE.chill.hit;
-    }
-    const human = HUMAN.includes(e.kind) && !this.trial?.foes.includes(id);
-    if (killed) {
-      if (e === this.demon) this.beatDemon();
-      if (!human) return;
-      this.earn(2 + Math.floor(this.rng() * 2));
-      if (this.kneeling.delete(id)) {
-        this.deed('dark');
-        this.addKarma(this.way === 'right' ? 12 : 6);
-        w.emit({ type: 'mercy', enemy: id, how: 'killed' });
-        if (s.sect && SECTS[s.sect].mercy && ++s.killed >= SECTS[s.sect].mercy!) this.expel();
-      }
-    } else if (human && !this.asked.has(id) && e.hp < e.maxHp * FATE.yield.share && e.state !== 'lifted') {
-      this.asked.add(id);
-      if (this.rng() > FATE.yield.chance) return;
-      w.stagger(e);
-      e.alert = false;
-      this.kneeling.set(id, FATE.yield.seconds);
-      w.emit({ type: 'kneel', enemy: id });
-    }
-  }
-
-  private broke() {
-    const { s } = this;
-    const t = TALENTS[s.birth!.talent];
-    s.growth += t.growth ?? 0;
-    s.ward = 0;
-    this.addKarma(t.debt ?? 0);
-    this.purify(6);
-  }
-
-  private rested() {
-    const { s, w } = this;
-    this.kneeling.clear();
-    this.leaving.clear();
-    this.chilled.clear();
-    this.chill = 0;
-    if (this.way === 'right') this.addKarma(-Math.min(10, s.karma));
-    else if (this.way !== 'dark') this.addKarma(-Math.min(3, s.karma));
-    if (s.karma >= FATE.demon && !w.tribulation) this.demonIn = 1.4;
-  }
-
-  private died() {
-    if (this.demon) this.s.haunted = true;
-    if (this.trial) this.endTrial(false);
-    this.storm = null;
-  }
-
-  /** Whatever was going on here is over. */
-  private scatter() {
-    this.demon = this.storm = this.offer = this.brew = null;
-    this.demonIn = 0;
-    if (this.trial?.exposed) this.expel();
-    this.trial = null;
-    this.chill = 0;
-    this.kneeling.clear();
-    this.leaving.clear();
-  }
-
-  private stepChill() {
-    const { w } = this;
-    const p = w.player;
-    this.chill = Math.max(0, this.chill - FATE.chill.fade * TICK);
-    if (this.chill < 100) return;
-    this.chill = 30;
-    p.hp = Math.max(1, p.hp - w.realm.hp * FATE.chill.hurt);
-    p.qi *= 0.5;
-    w.emit({ type: 'frozen' });
-  }
-
-  private stepFire(b: Brew) {
-    const { s, w } = this;
-    const grade = stepBrew(b, this.fed, TICK);
-    if (grade === null) return;
-    this.brew = null;
-    if (grade > 0) s.pills[b.pill][grade - 1]++;
-    // Heaven looks up when something comes out perfect.
-    if (grade === 3 && s.storm > 0) s.storm *= 0.6;
-    w.emit({ type: 'brewed', pill: b.pill, grade });
-  }
-
-  /** A free spot this far from a place, if there is one. */
-  private spot(x: number, z: number, r: number, turn: number) {
-    const { w } = this;
-    const y = w.floor(x, z, w.player.y + 3);
-    for (let k = 0; k < 12; k++) {
-      const a = turn + (k / 12) * 6.283;
-      const [sx, sz] = [x + Math.sin(a) * r, z + Math.cos(a) * r];
-      const ground = w.floor(sx, sz, y + 1.5);
-      if (!w.blocked(sx, sz, ground, 2) && ground > 0.3 && Math.abs(ground - y) < 2) return { x: sx, z: sz, y: ground + 0.5 };
-    }
-    return { x, z, y: y + 0.5 };
-  }
-
-  private summon(kind: Enemy['kind'], x: number, z: number, r: number, turn: number) {
-    const { w } = this;
-    const at = this.spot(x, z, r, turn);
-    const e = w.spawn(kind, at.x, at.z, at.y);
-    e.alert = true;
-    e.rest = 1.6;
-    e.yaw = yawTo(e.x, e.z, w.player.x, w.player.z);
-    this.asked.add(e.id);
-    return e;
-  }
-
-  private stepTrial(t: Trial) {
-    const { w } = this;
-    const p = w.player;
-    const d = dist2(p.x, p.z, t.at.x, t.at.z);
-    if (!t.begun) {
-      if (d > 7 || !p.grounded || w.tribulation || w.boss) return;
-      t.begun = true;
-      t.foes = t.rule.foes.map((k, i) => this.summon(k, t.at.x, t.at.z, 7, p.yaw + (i / t.rule.foes.length) * 6.283).id);
-      w.emit({ type: 'trial', how: 'begun', sect: t.sect });
-      return;
-    }
-    t.left -= TICK;
-    const foes = w.enemies.filter((e) => t.foes.includes(e.id) && e.state !== 'dead');
-    if (t.rule.rule === 'win') t.done = t.foes.length - foes.length;
-    // The stone is there to strike, not to be broken.
-    else for (const e of foes) e.hp = e.maxHp;
-    for (const e of foes) e.alert = true;
-    if (t.done >= t.rule.need) this.endTrial(true);
-    else if (t.left <= 0 || d > 32) this.endTrial(false);
-  }
-
-  private endTrial(won: boolean) {
-    const { w, s } = this;
-    const t = this.trial!;
-    this.trial = null;
-    w.enemies = w.enemies.filter((e) => !t.foes.includes(e.id) || e.state === 'dead');
-    for (const id of t.foes) w.dropStrikes(id);
-    if (t.exposed) {
-      if (!won) {
-        this.expel();
-        return;
-      }
-      s.debt = null;
-      w.emit({ type: 'sect', sect: t.sect, how: 'settled' });
-    } else if (won) {
-      this.join(t.sect);
-      const { way } = SECTS[t.sect];
-      if (way) this.deed(way, 2);
-      w.emit({ type: 'sect', sect: t.sect, how: 'joined' });
-    } else w.emit({ type: 'trial', how: 'lost', sect: t.sect });
-  }
-
-  private expose() {
-    const { s, w } = this;
-    s.debt = null;
-    if (!s.sect) return;
-    const p = w.player;
-    const rule: TrialRule = { rule: 'win', need: 2, seconds: 90, foes: ['bandit', 'bandit'] };
-    this.trial = { sect: s.sect, rule, exposed: true, at: { x: p.x, z: p.z }, begun: false, left: rule.seconds, done: 0, foes: [] };
+  leave() {
+    this.sect = null;
+    this.slain = 0;
+    this.asked = -1;
+    this.strokes.clear();
+    this.free = this.hand = false;
+    this.loaded = 1;
+    this.w.measure();
   }
 
   private expel() {
-    const { s, w } = this;
-    if (!s.sect) return;
-    const { sect } = s;
-    s.sect = null;
-    s.debt = null;
-    this.addKarma(5);
-    w.emit({ type: 'sect', sect, how: 'expelled' });
+    const id = this.sect;
+    if (!id) return;
+    this.leave();
+    this.w.emit({ type: 'sect', id, how: 'expelled' });
   }
 
-  private rouse() {
-    const { w, s } = this;
-    const p = w.player;
-    if (w.boss || p.state === 'dead') return;
-    if (p.state === 'meditate') p.state = 'move';
-    const e = this.summon('demon', p.x, p.z, 6, p.yaw);
-    // As strong as whoever made it.
-    e.tier = p.realm;
-    e.maxHp = e.hp = Math.round(e.hp * w.realm.power * (1 + s.karma / 120) * (this.way === 'dark' ? 1.25 : 1));
-    this.demon = e;
-    w.emit({ type: 'demon', how: 'come' });
+  // ---- Answers
+
+  choose(id: string) {
+    const o = this.offer;
+    const pick = o?.options.find((x) => x.id === id);
+    if (!o || !pick || pick.shut) return;
+    this.offer = null;
+    this.p.safeTime = Math.max(this.p.safeTime, 0.8);
+    if (o.id === 'blood' || o.id === 'body' || o.id === 'root') {
+      if (id === 'later') return;
+      Object.assign(this.reading, { [o.id]: id });
+      if (o.id === 'blood') this.ask('body');
+      else if (o.id === 'body') this.ask('root');
+      else this.be(this.reading as Birth);
+    } else if (o.id.startsWith('house ')) {
+      const s = SECTS[o.id.slice(6) as SectId];
+      if (id === 'leave') this.leave();
+      else if (id === 'bribe') this.join(s.id, true);
+      else if (id === 'trial') startBout(this.w, this.p, { kind: 'trial', sect: s.id, rule: s.trial });
+    } else if (o.id === 'rivals') {
+      if (id === 'fight') startBout(this.w, this.p, { kind: 'rival', sect: this.sect!, rule: { rule: 'win', need: 2, seconds: 120, foes: ['bandit', 'bandit'] } });
+      else if (id === 'pay') this.silver -= RIVAL.price;
+      else {
+        this.leave();
+        this.debts = this.debts.filter((d) => d.who !== DEEDS.debts.bribe);
+        this.w.emit({ type: 'notice', text: RIVALS.owned });
+      }
+    } else if (o.id === 'demon' && id === 'fight') this.faceDemon();
   }
 
-  private stepDemon(e: Enemy) {
-    const { w } = this;
-    if (!w.enemies.includes(e) || dist2(e.x, e.z, w.player.x, w.player.z) > 38 || w.boss) {
-      // Whoever runs from it takes it along.
-      this.demon = null;
-      this.s.haunted = true;
-      w.enemies = w.enemies.filter((o) => o !== e);
-      w.dropStrikes(e.id);
-      w.emit({ type: 'demon', how: 'fled' });
+  faceDemon() {
+    const readings = readHabits(this.habits, 1 + (this.demons >= 2 ? 1 : 0) + this.sharp);
+    startBout(this.w, this.p, { kind: 'demon', rule: { rule: 'win', need: 1, seconds: Infinity, foes: ['demon'] }, readings });
+    const e = this.w.bout!.foes[0];
+    e.hp = e.maxHp = Math.round(e.maxHp * (1 + this.karma / KARMA.most));
+  }
+
+  /** The demon kneels, and this is what comes of it. */
+  answerDemon(own: boolean) {
+    const b = this.w.bout;
+    if (b?.kind !== 'demon' || b.over >= 0) return;
+    b.over = 0;
+    b.won = true;
+    this.demons++;
+    this.demon = this.tier + DEMONS.every;
+    this.sharp = own ? 0 : 1;
+    this.w.letGo(b.foes[0], !own);
+    if (own) this.debts = this.debts.map((d) => ({ ...d, n: d.n / 2 })).filter((d) => d.n >= 0.5);
+    else if (this.p.realm >= INTENT.realm) this.p.intent = INTENT.full;
+    this.w.gainInsight(INSIGHT.boss, this.p.rank);
+    this.w.emit({ type: 'demon', how: own ? 'owned' : 'struck' });
+  }
+
+  // ---- Heaven
+
+  private get envied() {
+    const { birth: b } = this;
+    if (!b || (b.body !== 'flawless' && this.tier < FATE.envied)) return 0;
+    return (b.body === 'flawless' ? ENVY_FOR.flawless : 1) * (this.purity >= FATE.whole ? ENVY_FOR.whole : this.purity >= FATE.jade ? ENVY_FOR.jade : 1);
+  }
+
+  provoke(n: number) {
+    if (this.cloud || this.storm || this.w.tribulation || !this.envied) return;
+    this.envy = Math.min(100, this.envy + n * this.envied);
+    if (this.envy < 100) return;
+    this.cloud = true;
+    this.cloudFor = 0;
+    this.w.emit({ type: 'envy', what: 'cloud' });
+  }
+
+  /** Has the storm come down now, at a shrine. */
+  callStorm() {
+    if (this.cloud && !this.storm) this.breakStorm(true);
+  }
+
+  private breakStorm(called: boolean) {
+    this.cloud = false;
+    const of = Math.min(STORM.most, STORM.bolts + Math.floor(this.karma / STORM.per));
+    this.storm = { left: of, of, next: STORM.gather, hits: 0, called };
+    this.w.emit({ type: 'envy', what: called ? 'called' : 'breaks' });
+  }
+
+  /** A fight that heaven would stop to watch. */
+  private worthy() {
+    const { w, p } = this;
+    const near = w.enemies.filter((e) => e.alert && e.state !== 'dead' && e.state !== 'yield' && dist2(e.x, e.z, p.x, p.z) < 22);
+    return near.length >= 3 || near.some((e) => GLOW.strong.includes(e.kind) || e.rank > p.rank);
+  }
+
+  private stepHeaven() {
+    const { w, p } = this;
+    if (p.state === 'dead') {
+      if (this.storm) {
+        this.storm = null;
+        this.envy = 50;
+      }
       return;
     }
-    e.alert = true;
-  }
-
-  private beatDemon() {
-    const { s, w } = this;
-    this.demon = null;
-    s.haunted = false;
-    const eats = this.way === 'dark' && s.eaten < 5;
-    if (eats) s.eaten++;
-    this.addKarma(-(eats ? FATE.devoured : FATE.calmed));
-    w.emit({ type: 'demon', how: eats ? 'devoured' : 'calmed' });
-  }
-
-  private stepEnvy() {
-    const { s, w } = this;
-    const p = w.player;
-    if (!this.storm) {
-      if (this.envy < FATE.notice || !this.calm) return;
-      if (s.storm < 0) this.setStorm(0.5);
-      // The timer was set for the envy of that day, and more envy hurries it.
-      if ((s.storm -= TICK * (0.7 + this.envy / 140)) > 0) return;
-      const n = 5 + Math.round(this.envy / 14) + p.realm;
-      this.storm = { next: 2.6, left: n, all: n, hurt: false };
-      w.emit({ type: 'envy', how: 'begun' });
-      return;
+    if (this.cloud) {
+      this.cloudFor += TICK;
+      const calm = w.boss || w.duel || w.bout || w.tribulation || !w.inCombat;
+      if (this.cloudFor > STORM.wait && this.faced > 2.5 && this.faced - TICK <= 2.5 && !calm && this.worthy() && w.rng() < STORM.chance) this.breakStorm(false);
     }
-    const st = this.storm;
-    if (w.boss || w.tribulation || w.crossing) {
+    const s = this.storm;
+    if (!s) return;
+    if (w.boss || w.duel || w.bout || w.tribulation) return;
+    s.next -= TICK;
+    if (s.left > 0 && s.next <= 0) {
+      s.left--;
+      s.next = s.called ? STORM.calledGap : STORM.gap;
+      const [x, z] = [p.x + p.vx * STORM.lead, p.z + p.vz * STORM.lead];
+      w.addStrike({ shape: 'circle', x, y: w.floor(x, z, p.y + 1), z, yaw: 0, size: TRIBULATION.strikeRadius, spread: 0, warn: STORM.warn, damage: Math.round(w.realm.hp * STORM.damage), heavy: false, owner: STORM.owner, kind: 'lightning' });
+    } else if (s.left <= 0 && !w.strikes.some((o) => o.owner === STORM.owner)) {
       this.storm = null;
-      this.setStorm(0.5);
-      return;
-    }
-    if ((st.next -= TICK) > 0) return;
-    if (st.left <= 0) {
-      this.weathered(st);
-      return;
-    }
-    const k = 1 - st.left / st.all;
-    st.left--;
-    st.next = st.left ? lerp(1.05, 0.62, k) : 1.4;
-    const bolt = (x: number, z: number, warn = 0.95) => w.addStrike({
-      shape: 'circle', x, y: w.floor(x, z, p.y + 3), z, yaw: 0, size: 2.5, spread: 0, warn, damage: Math.round(w.realm.hp * FATE.bolt), heavy: false, owner: 0, kind: 'lightning',
-    });
-    const lead = this.rng() < 0.5 ? 0.6 : 0;
-    bolt(p.x + p.vx * lead, p.z + p.vz * lead);
-    if (st.left % 3 === 0) {
-      const a = this.rng() * 6.283;
-      for (const side of [-1, 1]) bolt(p.x + Math.sin(a) * side * 5.5, p.z + Math.cos(a) * side * 5.5, 1.2);
+      this.envy = 0;
+      this.repay(KARMA.storm);
+      this.purify(s.hits ? FATE.storm[0] : FATE.storm[1]);
+      w.gainInsight(STORM.insight, p.rank);
+      w.emit({ type: 'envy', what: s.hits ? 'done' : 'clean' });
     }
   }
 
-  private weathered(st: EnvyStorm) {
-    const { s, w } = this;
-    this.storm = null;
-    const pure = s.purity >= 100;
-    // Lightning burns the poison out first.
-    s.toxin = Math.max(0, s.toxin - 30);
-    if (!pure) this.purify(st.hurt ? 5 : 8);
-    else if (s.temper < FATE.tempers) s.temper++;
-    this.setStorm();
-    w.emit({ type: 'envy', how: pure ? 'tempered' : 'weathered' });
+  purify(n: number) {
+    if (!this.birth) return;
+    const before = this.purity;
+    this.purity = clamp(before + n, 0, 100);
+    // Only crossing the last line changes a number.
+    if ((before >= FATE.whole) !== (this.purity >= FATE.whole)) this.w.measure();
   }
 
-  /** What the player should be told is going on, or nothing. */
-  get goal(): { text: string; x: number; y: number; z: number } | null {
-    const t = this.trial;
-    if (!t) return null;
-    const y = this.w.terrain.height(t.at.x, t.at.z);
-    const what = t.rule.rule === 'win' ? 'beaten' : t.rule.rule === 'return' ? 'blows thrown back' : 'blows taken';
-    const { name } = SECT_LORE[t.sect];
-    return { text: t.begun ? `${t.done} of ${t.rule.need} ${what}, ${Math.ceil(t.left)} s left` : `Go to the practice ground of the ${name}`, ...t.at, y };
+  /** Heaven's bolts strike whoever is there, the foes first. */
+  boltLands(s: Strike) {
+    for (const e of [...this.w.enemies]) if (e.state !== 'dead' && e.state !== 'yield' && dist2(e.x, e.z, s.x, s.z) < s.size + ENEMIES[e.kind].radius && Math.abs(e.y - s.y) < 3) this.w.hitEnemy(e, STORM.foes, STORM.poise, true, true, true, this.p);
+  }
+
+  // ---- In a fight
+
+  /** Makes a wound smaller, for whatever reason there is. */
+  wound(damage: number, sky: boolean) {
+    if (this.soft > 0 && this.birth && this.purity >= FATE.jade && !sky) {
+      this.soft = 0;
+      damage *= 0.75;
+    }
+    // Heaven wants to be feared, and the dead fear nothing.
+    if (sky && this.storm) damage = Math.min(damage, Math.max(0, this.p.hp + this.wet - 1));
+    const run = Math.min(this.wet, damage);
+    this.wet -= run;
+    return damage - run;
+  }
+
+  /** The player's sword has gone through these, all in one stroke. */
+  landed(struck: Enemy[]) {
+    if (this.birth?.blood !== 'yin' || !struck.length) return;
+    for (const e of struck) this.chill(e, YIN.foe);
+    this.cold = Math.min(100, this.cold + YIN.own);
+  }
+
+  private chill(e: Enemy, n: number) {
+    if (e.state === 'dead' || e.state === 'yield') return;
+    e.chill = (e.chill ?? 0) + n;
+    if (e.chill < 100) return;
+    e.chill = firm(e) ? 25 : 45;
+    this.w.emit({ type: 'frozen', x: e.x, y: e.y, z: e.z, enemy: e.id });
+    if (firm(e)) this.w.shake(e, YIN.shake);
+    if (e.state !== 'lifted' && (!firm(e) || e.poise >= ENEMIES[e.kind].poise)) this.w.stagger(e);
+  }
+
+  private letColdOut() {
+    if (this.cold < YIN.least) return;
+    const { w, p, cold } = this;
+    const great = cold >= YIN.great;
+    this.cold = 0;
+    w.emit({ type: 'frost', x: p.x, y: p.y, z: p.z, r: YIN.reach, great });
+    for (const e of [...w.enemies]) {
+      if (e.state === 'dead' || e.state === 'yield' || dist2(e.x, e.z, p.x, p.z) > YIN.reach + ENEMIES[e.kind].radius || Math.abs(e.y - p.y) > 3) continue;
+      w.hitEnemy(e, cold * YIN.burst * (great ? YIN.share : 1), 8, great, false, true, p);
+      this.chill(e, great ? 60 : cold / 2);
+    }
+  }
+
+  private playNotes() {
+    if (!this.notes) return;
+    const { w, p, notes } = this;
+    this.notes = 0;
+    w.emit({ type: 'chime', x: p.x, y: p.y, z: p.z, notes });
+    const near = w.enemies.filter((e) => e.state !== 'dead' && e.state !== 'yield' && Math.abs(e.y - p.y) < 4 && dist2(e.x, e.z, p.x, p.z) < CHIME.reach + ENEMIES[e.kind].radius).sort((a, b) => dist2(a.x, a.z, p.x, p.z) - dist2(b.x, b.z, p.x, p.z));
+    near.forEach((e, i) => w.hitEnemy(e, CHIME.play[notes] * (i ? CHIME.others : 1), CHIME.poise * notes, notes >= 3, false, true, p));
+  }
+
+  private stroke(s: Stroke) {
+    if (this.sect !== 'yong') return;
+    this.strokeFor = ARTS.last;
+    if (this.strokes.has(s)) return;
+    this.strokes.add(s);
+    if (this.strokes.size === ARTS.free) this.free = true;
+    if (this.strokes.size < ARTS.all) return;
+    const { w, p } = this;
+    this.strokes.clear();
+    w.emit({ type: 'yong', x: p.x, y: p.y, z: p.z });
+    for (const e of [...w.enemies]) {
+      if (e.state === 'dead' || e.state === 'yield' || dist2(e.x, e.z, p.x, p.z) > ARTS.reach || Math.abs(e.y - p.y) > 4) continue;
+      if (firm(e)) w.shake(e, ARTS.shake);
+      if (e.state !== 'lifted' && e.state !== 'stagger' && (!firm(e) || e.poise >= ENEMIES[e.kind].poise)) w.stagger(e);
+    }
+  }
+
+  private threwBack(enemy?: number) {
+    const { w, p } = this;
+    const by = w.enemies.find((e) => e.id === enemy && e.state !== 'dead');
+    if (this.path === 'right' && by) {
+      w.shake(by, PATHS.shake);
+      if (by.state !== 'stagger' && by.state !== 'lifted' && by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
+    }
+    if (this.sect !== 'sleeves' || !by) return;
+    const next = w.enemies.filter((e) => e !== by && e.state !== 'dead' && e.state !== 'yield' && dist2(e.x, e.z, p.x, p.z) < ARTS.loadReach && Math.abs(e.y - p.y) < 3).sort((a, b) => dist2(a.x, a.z, by.x, by.z) - dist2(b.x, b.z, by.x, by.z))[0];
+    if (next) w.hitEnemy(next, ARTS.load, ARTS.loadPoise, true, false, true, p);
+  }
+
+  /** The player has dodged out of this blow, and others still stand in it. */
+  slipped(s: Strike, covers: (e: Enemy) => boolean) {
+    if (this.path !== 'crooked' || !s.damage) return;
+    for (const e of [...this.w.enemies]) if (e.id !== s.owner && e.state !== 'dead' && e.state !== 'yield' && covers(e)) this.w.hitEnemy(e, PATHS.splash, PATHS.splashPoise, true, false, true, this.p);
+  }
+
+  /** The end of one tick of the world: hears what has happened in it. */
+  step() {
+    const { w, p } = this;
+    if (this.offer) p.safeTime = Math.max(p.safeTime, 0.5);
+    const inBout = w.bout;
+    // What one deed sets off may set off another, but never the first again.
+    for (let i = 0; i < w.events.length; i++) this.hear(w.events[i]);
+    if (inBout) {
+      const { sect, kind } = inBout;
+      const end = w.bout === inBout ? stepBout(w, p, TICK, w.events) : null;
+      if (end) this.boutOver(kind, sect, end === 'won');
+    }
+    // Time takes everything back.
+    const fight = w.inCombat;
+    if (!fight) this.cold = Math.max(0, this.cold - YIN.fade * TICK);
+    this.wet = Math.max(0, this.wet - w.realm.hp * PATHS.dry * TICK);
+    this.soft -= TICK;
+    if (this.notes && (this.noteFor -= TICK) <= 0) this.notes = 0;
+    if (this.strokes.size && (this.strokeFor -= TICK) <= 0) this.strokes.clear();
+    if (fight && !this.fighting) {
+      this.clean = true;
+      this.faced = 0;
+    }
+    if (fight) this.faced += TICK;
+    if (!fight && this.fighting && this.clean && this.faced > 4 && p.state !== 'dead') this.provoke(ENVY_FOR.clean);
+    this.fighting = fight;
+    if (this.cold >= 100 && p.grounded && p.state !== 'dead' && !['flash', 'finish', 'art'].includes(p.state)) {
+      this.cold = 0;
+      p.hp = Math.max(Math.min(p.hp, w.realm.hp * 0.05), p.hp - w.realm.hp * YIN.hurt);
+      p.state = 'hurt';
+      p.t = -0.5;
+      p.done = false;
+      w.emit({ type: 'frozen', x: p.x, y: p.y, z: p.z, enemy: 0 });
+    }
+    this.stepHeaven();
+    this.stepDue();
+  }
+
+  private hear(e: GameEvent) {
+    const { w, p } = this;
+    const yin = this.birth?.blood === 'yin';
+    const chime = this.birth?.blood === 'chime';
+    switch (e.type) {
+      case 'swing': if (e.combo === 2) this.stroke('cut'); break;
+      case 'air': this.stroke('air'); break;
+      case 'plunge': this.stroke('plunge'); break;
+      case 'flash': this.stroke('flash'); break;
+      case 'shadow':
+        this.stroke('shadow');
+        this.provoke(ENVY_FOR.shadow);
+        break;
+      case 'deflect': {
+        this.stroke('deflect');
+        this.soft = 6;
+        this.habit('deflect');
+        if (chime) {
+          this.notes = Math.min(CHIME.most, this.notes + 1);
+          this.noteFor = CHIME.last;
+        }
+        if (yin) this.letColdOut();
+        if (!e.sky) this.provoke(ENVY_FOR.deflect);
+        else if (this.birth && this.purity >= FATE.clear) {
+          const near = w.enemies.filter((o) => o.state !== 'dead' && o.state !== 'yield' && dist2(o.x, o.z, p.x, p.z) < 16).sort((a, b) => dist2(a.x, a.z, p.x, p.z) - dist2(b.x, b.z, p.x, p.z))[0];
+          if (near && !w.tribulation) w.hitEnemy(near, STORM.foes, STORM.poise, true, true, true, p);
+        }
+        this.threwBack(e.enemy);
+        break;
+      }
+      case 'dodge': {
+        const foe = w.enemies.filter((o) => o.alert && o.state !== 'dead' && o.state !== 'yield').sort((a, b) => dist2(a.x, a.z, p.x, p.z) - dist2(b.x, b.z, p.x, p.z))[0];
+        if (foe && dist2(foe.x, foe.z, p.x, p.z) < 14) this.habit(sideOf(p, foe));
+        break;
+      }
+      case 'cast':
+        this.stroke('cast');
+        this.loaded = this.hand ? ARTS.hand : 1;
+        if (this.hand) this.owe('loan', KARMA.loan);
+        this.free = this.hand = false;
+        if (yin) this.letColdOut();
+        if (chime) this.playNotes();
+        break;
+      case 'finished':
+        this.stroke('finished');
+        this.provoke(ENVY_FOR.finished);
+        if (this.sect === 'borrowed') this.hand = true;
+        if (yin) this.letColdOut();
+        if (chime) this.playNotes();
+        break;
+      case 'block': this.notes = 0; break;
+      case 'hurt':
+        this.clean = false;
+        this.notes = Math.max(0, this.notes - 1);
+        if (!e.sky) break;
+        if (w.tribulation) this.struck++;
+        if (this.storm) this.storm.hits++;
+        if (this.birth?.body === 'flawless') this.purify(-FATE.flaw);
+        break;
+      case 'tribulation': this.struck = 0; break;
+      case 'tribulationFailed': this.struck = 0; break;
+      case 'spared':
+        if (e.by === p && w.enemies.find((o) => o.id === e.enemy)?.last) this.deed('spare');
+        break;
+      case 'hit': {
+        if (!e.killed || e.by !== p) break;
+        const foe = w.enemies.find((o) => o.id === e.enemy);
+        if (this.path === 'dark') this.wet = Math.min(w.realm.hp * PATHS.wetMost, this.wet + w.realm.hp * PATHS.wet);
+        if (foe?.kind === 'bandit' || foe?.kind === 'archer') this.earn(KARMA.drop);
+        if (foe?.last) this.deed('kill');
+        break;
+      }
+      case 'rankUp':
+        if (e.step !== 'tier') break;
+        if (this.birth?.root === 'sharp') this.owe('root', KARMA.root);
+        this.purify(FATE.gate[this.struck ? 0 : 1]);
+        if (!this.birth && this.tier >= FATE.birth) this.due = { what: 'birth', in: 5 };
+        break;
+      case 'rest':
+        this.cold = this.notes = this.wet = 0;
+        if (this.asked > 0) this.asked--;
+        if (w.tribulation) break;
+        if (this.asked === 0 && this.sect) this.due = { what: 'rivals', in: 1.6 };
+        else if (this.birth && this.tier >= this.demon && this.counts.spare + this.counts.take + this.counts.kill >= DEMONS.deeds) this.due = { what: 'demon', in: 1.6 };
+        break;
+    }
+  }
+
+  private habit(h: Habit) {
+    this.habits.push(h);
+    if (this.habits.length > DEMONS.habits) this.habits.shift();
+  }
+
+  /** Puts the next question once all is quiet. */
+  private stepDue() {
+    const { w, p, due } = this;
+    if (!due || !this.asks || this.offer || w.inCombat || w.crossing || p.state === 'dead' || !p.grounded || (due.in -= TICK) > 0) return;
+    this.due = null;
+    if (due.what === 'birth') this.askBirth();
+    else if (due.what === 'rivals' && this.sect) {
+      this.asked = -1;
+      this.put({ id: 'rivals', han: RIVALS.han, name: RIVALS.name, text: SECT_LORE[this.sect].exposed, options: [
+        { id: 'fight', name: RIVALS.fight, note: RIVALS.fightNote },
+        { id: 'pay', name: RIVALS.pay.replace('{n}', String(RIVAL.price)), note: RIVALS.payNote, shut: this.silver < RIVAL.price ? `You have ${this.silver} silver` : undefined },
+        { id: 'own', name: RIVALS.own, note: RIVALS.ownNote },
+      ] });
+    } else if (due.what === 'demon') {
+      this.put({ id: 'demon', han: DEMON.han, name: DEMON.name, text: DEMON.waits, options: [{ id: 'fight', name: DEMON.face, note: DEMON.faceNote }, { id: 'later', name: DEMON.later, note: DEMON.laterNote }] });
+    }
+  }
+
+  private boutOver(kind: 'trial' | 'rival' | 'demon', sect: SectId | undefined, won: boolean) {
+    const { w, p } = this;
+    if (kind !== 'demon' && won) p.hp = w.realm.hp;
+    if (kind === 'trial' && sect) {
+      if (won) this.join(sect, false);
+      else w.emit({ type: 'sect', id: sect, how: 'lost' });
+    } else if (kind === 'rival' && sect) {
+      if (won) w.emit({ type: 'sect', id: sect, how: 'settled' });
+      else this.expel();
+    } else if (kind === 'demon' && !won) w.emit({ type: 'notice', text: DEMON.lost });
   }
 }
 
-export const gradeName = (g: Grade) => GRADES[g];
-export const demonLore = DEMON;
+/** How fast a foe can still move in the cold. */
+export const paceOf = (e: Enemy) => ((e.chill ?? 0) >= YIN.half ? (firm(e) ? YIN.slowFirm : YIN.slow) : 1);

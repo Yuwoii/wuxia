@@ -17,7 +17,7 @@ Birth sets how you fight.
 
 ## Birth ■
 
-Offered at any shrine from the second tier on, about ten minutes in, and never before. "Not today" is an answer. Free to change until tier 5.
+Offered at any shrine from the second tier on, about ten minutes in, and never before. "Not today" is an answer. Free to change until tier 6.
 
 | | Gift | Price |
 |---|---|---|

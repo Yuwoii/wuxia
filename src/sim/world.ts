@@ -1,4 +1,6 @@
-import { begForLife, begging, lastOfBand, MERCY, spare } from './mercy';
+import { begForLife, begging, lastOfBand, letGo, MERCY, spare } from './mercy';
+import { yieldInBout, type Bout } from './bouts';
+import { Fate, paceOf, STORM, YIN } from './fate';
 import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
 import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
@@ -79,6 +81,10 @@ export class World {
   /** Crossing swords with a hidden master, who is one of `masters` the rest of the time. */
   duel: Duel | null = null;
   readonly manuals = new Set<ManualId>();
+  /** A fight in a ring: the trial of a house, a rival, or the heart demon. */
+  bout: Bout | null = null;
+  /** Who the player is. */
+  readonly fate: Fate;
   /** Whose heads were trodden on since the player last stood on the ground. */
   readonly trodden = new Set<number>();
   /** Which way the player looks. */
@@ -159,6 +165,8 @@ export class World {
       for (const id of save.manuals ?? []) if (isMaster(id)) this.manuals.add(id);
       for (const s of ALL_STONES) if (save.read?.includes(s.id)) this.read.add(s.id);
     }
+    this.fate = new Fate(this, this.player, save?.fate);
+    this.gifts.push(() => this.fate.gift());
     this.placeAtShrine();
   }
 
@@ -291,7 +299,7 @@ export class World {
   }
 
   techniqueCost(technique: number) {
-    return TECHNIQUES[technique - 1].cost * this.bonus.cost;
+    return this.fate.free || this.fate.hand ? 0 : TECHNIQUES[technique - 1].cost * this.bonus.cost;
   }
 
   /** Damage of an enemy's blow, by how far its rank is from the player's. */
@@ -399,7 +407,7 @@ export class World {
   }
 
   get inCombat() {
-    return !!this.tribulation || !!this.boss || !!this.duel || this.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, this.player.x, this.player.z) < 22);
+    return !!this.tribulation || !!this.boss || !!this.duel || !!this.bout || !!this.fate.storm || this.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, this.player.x, this.player.z) < 22);
   }
 
   get bamboo() {
@@ -433,7 +441,7 @@ export class World {
     return {
       version: 1, realm: p.realm, herbs: p.herbs, shrine: this.shrine,
       lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read], manuals: [...this.manuals],
-      rank: p.rank, insight: p.insight, vessels: [...p.vessels], circuit: [...p.circuit], ways: [...p.ways], depth: this.depth, twist: this.twist, recent: [...this.recent], fresh: this.fresh, deepest: { ...this.deepest },
+      rank: p.rank, insight: p.insight, vessels: [...p.vessels], circuit: [...p.circuit], ways: [...p.ways], depth: this.depth, twist: this.twist, recent: [...this.recent], fresh: this.fresh, deepest: { ...this.deepest }, fate: this.fate.toSave(),
     };
   }
 
@@ -587,7 +595,7 @@ export class World {
     const deep = this.deep !== null;
     const native = REALMS[NATIVE[kind] ?? this.player.realm];
     const now = REALMS[this.player.realm];
-    const plain = kind === this.region.arena?.boss || isMaster(kind);
+    const plain = kind === this.region.arena?.boss || isMaster(kind) || kind === 'demon';
     const ground = kind === 'wraith' ? Math.max(WATER, this.floor(x, z, y)) : this.floor(x, z, y);
     // The gorge has numbers of its own, so nothing there needs a tier.
     const tier = this.region.id !== 'valley' || kind === 'abbot' || kind === 'shade' ? 0 : x > 60 && z < 80 ? 2 : z < -5 ? 1 : 0;
@@ -616,6 +624,8 @@ export class World {
   /** Puts the player at the last shrine and brings back enemies and herbs. */
   placeAtShrine() {
     this.duel = null;
+    this.bout = null;
+    this.fate.storm = null;
     const p = this.player;
     const { shrines, spawn } = this.region;
     const s = shrines[this.shrine];
@@ -670,7 +680,11 @@ export class World {
   /** `sure` also hits those that a blade would pass through. `quiet` is for what goes on by itself: it neither stops the world nor feeds the player. */
   hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false, quiet = false, by = this.player) {
     // In the middle of a fight the blade goes round those who have given up.
-    if (e.state === 'dead' || (e.state === 'yield' && (this.inCombat || (e.last && e.t < MERCY.stay)))) return;
+    if (e.state === 'dead') return;
+    if (e.state === 'yield') {
+      if (e.why === 'demon' && e.t > MERCY.stay && !quiet) this.fate.answerDemon(false);
+      if (e.why === 'demon' || this.inCombat || (e.last && e.t < MERCY.stay)) return;
+    }
     if (!sure && !solid(e)) {
       e.alert = true;
       this.emit({ type: 'pass', enemy: e.id });
@@ -693,6 +707,11 @@ export class World {
     if (begs) {
       this.freeze = Math.max(this.freeze, 0.09);
       begForLife(this, e, by);
+      return;
+    }
+    if (killed && this.bout?.foes.includes(e)) {
+      this.freeze = Math.max(this.freeze, 0.09);
+      yieldInBout(this, e);
       return;
     }
     if (!quiet || killed) this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
@@ -746,14 +765,14 @@ export class World {
     e.leap = undefined;
     e.t = 0;
     e.poise = 0;
-    if (e === this.boss?.enemy || isMaster(e.kind)) e.steady = STEADY.time;
+    if (e === this.boss?.enemy || isMaster(e.kind) || e.kind === 'demon') e.steady = STEADY.time;
     e.attack = null;
     e.dash = 0;
     this.dropStrikes(e.id);
     this.emit({ type: 'stagger', enemy: e.id });
     if (this.bonus.topple && upright && !this.toppling) {
       this.toppling = true;
-      const near = this.enemies.filter((o) => o !== e && o.state !== 'dead' && o.state !== 'stagger' && o.state !== 'lifted' && o.state !== 'yield' && !REEL[o.kind] && !isMaster(o.kind) && dist2(o.x, o.z, e.x, e.z) < 5);
+      const near = this.enemies.filter((o) => o !== e && o.state !== 'dead' && o.state !== 'stagger' && o.state !== 'lifted' && o.state !== 'yield' && !REEL[o.kind] && !isMaster(o.kind) && o.kind !== 'demon' && dist2(o.x, o.z, e.x, e.z) < 5);
       for (const o of near.sort((a, b) => dist2(a.x, a.z, e.x, e.z) - dist2(b.x, b.z, e.x, e.z)).slice(0, 3)) {
         this.stagger(o);
         // They are up again in half the time.
@@ -782,12 +801,14 @@ export class World {
   /** Called by the player when interacting. Returns what the button would do. */
   nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'mercy'; enemy: Enemy } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | null {
     const p = this.player;
+    const enemy = begging(this);
+    // In a ring there is nothing else to do.
+    if (this.bout && enemy?.why !== 'demon') return null;
+    if (enemy) return { kind: 'mercy', enemy };
     for (const s of this.region.shrines) {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
     }
     for (const npc of [...this.region.npcs, ...this.masters]) if (npc.id !== this.duel?.master.id && dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
-    const enemy = begging(this);
-    if (enemy) return { kind: 'mercy', enemy };
     for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && Math.abs(p.y - this.beaconBase(beacon)) < 3) return { kind: 'beacon', beacon };
     const { ferry } = this.region;
     if (this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
@@ -822,7 +843,8 @@ export class World {
       return;
     }
     if (near.kind === 'mercy') {
-      spare(this, near.enemy, this.player);
+      if (near.enemy.why === 'demon') this.fate.answerDemon(true);
+      else spare(this, near.enemy, this.player);
       return;
     }
     if (near.kind === 'stone') {
@@ -858,6 +880,12 @@ export class World {
     p.t = 0;
     p.vx = p.vz = 0;
     this.refresh();
+    // Under a cloud there is no rest. Whoever sits down calls the storm.
+    if (this.fate.cloud && !this.gateReady && !(this.canBreakThrough && near.id === this.goalShrine)) {
+      p.state = 'move';
+      this.fate.callStorm();
+      return;
+    }
     this.emit({ type: 'rest', shrine: near.id });
     if (this.canBreakThrough && near.id === this.goalShrine) {
       const dur = TRIBULATION.seconds[p.realm];
@@ -898,6 +926,7 @@ export class World {
     this.slow -= TICK;
     if (this.burst && this.slow <= 0) this.burstInk(this.burst);
     if (this.decoy && (this.decoy.left -= TICK * this.pace) <= 0) this.decoy = null;
+    this.takePurse(input);
     stepPlayer(this, input, TICK);
     const pace = TICK * this.pace;
     for (const b of [...this.painted]) if ((b.t += TICK) > (b.life ?? PAINT.life)) this.fade(b);
@@ -907,8 +936,9 @@ export class World {
         continue;
       }
       // Nobody comes between two who cross swords.
-      if (this.tribulation || (this.duel && e !== this.duel.enemy)) continue;
-      if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, pace);
+      if (this.tribulation || (this.duel && e !== this.duel.enemy) || (this.bout && !this.bout.foes.includes(e))) continue;
+      if (e.chill) e.chill = Math.max(0, e.chill - YIN.warm * TICK);
+      if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, pace * paceOf(e));
     }
     this.enemies = this.enemies.filter((e) => !e.gone && (e.state !== 'dead' || e.t < 2.5 || e === this.duel?.enemy || SPARED.includes(e.kind)));
     this.stepStrikes(pace);
@@ -918,14 +948,27 @@ export class World {
     this.stepThunder();
     this.stepBoss();
     stepDuel(this, TICK);
+    this.fate.step();
     this.pickUp();
     if (this.player.state === 'dead' && this.player.t > 2.6) this.respawn();
+  }
+
+  /** Guard, raised over someone on the knees, asks for the purse. */
+  private takePurse(input: Input) {
+    if (!input.guard || this.player.guarding || this.inCombat) return;
+    const e = begging(this);
+    if (e?.last && e.t > MERCY.stay) this.fate.rob(e);
+  }
+
+  /** Whoever has been dealt with gets up and goes, and has taught what he had to teach. */
+  letGo(e: Enemy, falls = false) {
+    letGo(this, e, falls);
   }
 
   private respawn() {
     const p = this.player;
     p.glow = 0;
-    p.herbs = Math.max(p.herbs, 4);
+    p.herbs = Math.min(this.fate.herbsMost, Math.max(p.herbs, 4));
     this.placeAtShrine();
     this.emit({ type: 'respawn' });
   }
@@ -956,7 +999,9 @@ export class World {
     const p = this.player;
     const landed: Strike[] = [];
     for (const s of this.strikes) {
-      s.t += dt;
+      // The blow of someone who is cold comes as late as they do.
+      const by = this.enemies.find((e) => e.id === s.owner);
+      s.t += by ? dt * paceOf(by) : dt;
       if (s.t >= s.warn) landed.push(s);
     }
     if (!landed.length) return;
@@ -966,9 +1011,13 @@ export class World {
       if (s.kind === 'lightning' && this.rule === 'thunder' && !this.tribulation) {
         for (const e of [...this.enemies]) if (e.state !== 'dead' && this.strikeCovers(s, e.x, e.y, e.z, ENEMIES[e.kind].radius)) this.hitEnemy(e, THUNDER.damage, THUNDER.poise, true, true);
       }
+      if (s.owner === STORM.owner) this.fate.boltLands(s);
       if (this.strikeCovers(s, p.x, p.y, p.z, 0.35)) damagePlayer(this, s.damage, s.x, s.z, s.heavy, this.enemies.find((e) => e.id === s.owner), s.kind === 'lightning');
       // The dodge itself carries the player out of most blows.
-      else if (p.state === 'dodge' && s.damage > 0 && this.strikeCovers(s, p.fromX, p.y, p.fromZ, 0.35)) castShadow(this, this.enemies.find((e) => e.id === s.owner));
+      else if (p.state === 'dodge' && s.damage > 0 && s.owner !== STORM.owner && this.strikeCovers(s, p.fromX, p.y, p.fromZ, 0.35)) {
+        castShadow(this, this.enemies.find((e) => e.id === s.owner));
+        this.fate.slipped(s, (e) => this.strikeCovers(s, e.x, e.y, e.z, ENEMIES[e.kind].radius));
+      }
     }
   }
 
@@ -1007,7 +1056,7 @@ export class World {
   /** Whom a foe takes for the player: common ones are fooled by a shadow that was left behind. */
   seenBy(e: Enemy): Player {
     const { decoy, player } = this;
-    if (!decoy || e === this.boss?.enemy || isMaster(e.kind) || dist2(e.x, e.z, decoy.x, decoy.z) > WAY.decoy.reach) return player;
+    if (!decoy || e === this.boss?.enemy || isMaster(e.kind) || e.kind === 'demon' || dist2(e.x, e.z, decoy.x, decoy.z) > WAY.decoy.reach) return player;
     return { ...player, x: decoy.x, y: decoy.y, z: decoy.z };
   }
 
@@ -1141,7 +1190,7 @@ export class World {
   /** Lightning that walks with every fight, aimed at the player for the foes to be led under. */
   private stepThunder() {
     const p = this.player;
-    if (this.rule !== 'thunder' || this.tribulation || this.duel || !this.inCombat || p.state === 'dead') return;
+    if (this.rule !== 'thunder' || this.tribulation || this.duel || this.bout || !this.inCombat || p.state === 'dead') return;
     if ((this.thunder -= TICK) > 0) return;
     this.thunder = THUNDER.every;
     this.addStrike({ shape: 'circle', x: p.x, y: this.floor(p.x, p.z, p.y + 1), z: p.z, yaw: 0, size: 3.2, spread: 0, warn: 1.25, damage: Math.round(this.realm.hp * 0.16), heavy: false, owner: 0, kind: 'lightning' });
@@ -1224,7 +1273,7 @@ export class World {
     for (const h of this.region.herbs) {
       if (!this.takenHerbs.has(h.id) && dist2(p.x, p.z, h.x, h.z) < 1.6 && Math.abs(p.y - this.terrain.height(h.x, h.z)) < 2) {
         this.takenHerbs.add(h.id);
-        p.herbs = Math.min(9, p.herbs + 1);
+        p.herbs = Math.min(this.fate.herbsMost, p.herbs + 1);
         this.emit({ type: 'herb', id: h.id });
       }
     }

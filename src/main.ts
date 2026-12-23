@@ -126,7 +126,7 @@ class Stage {
     this.effects.update(dt);
     const eye = this.view.camera.position;
     this.scenery.update(eye, time, fine ? 1 : 0.72, effort());
-    this.storm = damp(this.storm, this.w.tribulation ? 1 : 0, 1.2, dt);
+    this.storm = damp(this.storm, this.w.tribulation || this.w.fate.storm ? 1 : this.w.fate.cloud ? 0.45 : 0, 1.2, dt);
     shared.uTime.value = time;
     shared.uStorm.value = this.storm;
     shared.uPlayer.value.set(x, y, z);
@@ -208,7 +208,36 @@ ui.onBegin = (fresh, from) => {
   controls.release();
   controls.enabled = true;
   controls.capture();
+  stage.w.fate.asks = true;
   if (!stage.w.met) ui.arrived();
+};
+/** A question on a card needs the pointer, and the world goes on behind it. */
+let shown: World['fate']['offer'] = null;
+const card = () => {
+  shown = stage.w.fate.offer;
+  const open = !!shown;
+  ui.asking();
+  if (mode !== 'play') return;
+  controls.enabled = !open;
+  controls.release();
+  if (open) document.exitPointerLock?.();
+  else controls.capture();
+};
+ui.onChoose = (id) => {
+  const { w } = stage;
+  // This happens between two steps, so what the last one said is over.
+  w.events = [];
+  w.fate.choose(id);
+  card();
+  stage.effects.handleEvents(stage.view.camera.position);
+  ui.handleEvents();
+  sound.play(w.events, w);
+  if (w.bout) stage.view.lock = w.bout.foes[0];
+  mark();
+};
+ui.onRead = () => {
+  stage.w.fate.askBirth();
+  ui.onResume();
 };
 const pause = () => {
   if (mode !== 'play') return;
@@ -237,10 +266,11 @@ ui.onRepaint = () => {
 };
 ui.onResume = () => {
   mode = 'play';
-  controls.enabled = true;
   sound.pause(false);
   ui.paused(false);
-  controls.capture();
+  controls.enabled = true;
+  if (stage.w.fate.offer) card();
+  else controls.capture();
 };
 ui.onSettings = applySettings;
 controls.onDevice = () => ui.device();
@@ -270,6 +300,7 @@ function tick() {
     if (input.interact || input.attack || input.jump) ui.advance();
     input = { ...idleInput(), yaw: view.yaw };
   }
+  if (w.fate.offer) input = { ...idleInput(), yaw: view.yaw };
   // A locked enemy is what the next cut goes for.
   if (view.lock && !bot && (input.attack || input.technique) && Math.hypot(input.mx, input.mz) < 0.1) {
     const e = view.lock;
@@ -282,9 +313,10 @@ function tick() {
   effects.handleEvents(view.camera.position);
   ui.handleEvents();
   sound.play(w.events, w);
+  if (w.fate.offer !== shown) card();
   for (const e of w.events) {
     if (e.type === 'duel') view.lock = stage.w.duel?.enemy ?? null;
-    if (e.type === 'duelWon') mark();
+    if (e.type === 'duelWon' || e.type === 'sect' || e.type === 'demon' || e.type === 'path') mark();
     if (e.type === 'rest' || e.type === 'breakthrough' || (e.type === 'rankUp' && e.step !== 'grade') || e.type === 'lotus' || e.type === 'bossDown') mark();
     if (e.type === 'died') sheetGoal = 1;
     if (e.type === 'respawn') {
@@ -379,7 +411,7 @@ if (query.has('test')) {
         const foe = w.boss?.enemy ?? w.enemies.find((e) => e.state === 'windup');
         stage.cut();
         if (foe) view.yaw = Math.atan2(foe.x - w.player.x, foe.z - w.player.z) + 0.35;
-        stage.storm = w.tribulation ? 1 : 0;
+        stage.storm = w.tribulation || w.fate.storm ? 1 : w.fate.cloud ? 0.45 : 0;
         ui.update(6, view.camera, null, view);
         ui.update(6, view.camera, null, view);
       },

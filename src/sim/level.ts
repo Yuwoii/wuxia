@@ -267,7 +267,7 @@ export const PINNACLES = scatterPinnacles();
 export const MESAS: Mesa[] = [...STAIRS, ...FLOATING, PEAK, ...PINNACLES];
 
 export type EnemyKind = 'bandit' | 'archer' | 'wolf' | 'guardian' | 'wraith' | 'shade' | 'abbot' | 'snuffer' | 'moth' | 'husk' | 'lastlamp' | 'draft' | 'blot' | 'droplet' | 'sealer' | 'copyist'
-  | 'leisandan' | 'kuzhu' | 'yanjiu' | 'liuwuxian' | 'lubushu';
+  | 'leisandan' | 'kuzhu' | 'yanjiu' | 'liuwuxian' | 'lubushu' | 'demon';
 
 export interface Spawn {
   kind: EnemyKind;
@@ -356,6 +356,10 @@ export const NPCS: Npc[] = [
   { id: 'watchman', name: 'Rong, night watchman', x: -7.4, z: 135.5, yaw: 0.35 },
   { id: 'porter', name: 'Young Tao, porter', x: -9.2, z: 199, yaw: 0.6 },
   { id: 'weaver', name: 'Weaver Shu', x: 23, z: 188.4, yaw: 2.4 },
+  // The doors of three houses. The fourth is Elder Wen's.
+  { id: 'sleeve', name: 'Third Aunt Meng', x: -14, z: 126, yaw: 0.8 },
+  { id: 'borrower', name: 'Master Jie', x: 30, z: -20, yaw: 0.6 },
+  { id: 'beggar', name: 'Old Nine Bags', x: 8.4, z: 156.4, yaw: 0.9 },
 ];
 
 function valleyShape(x: number, z: number, path: number) {

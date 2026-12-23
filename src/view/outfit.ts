@@ -889,6 +889,12 @@ export const OUTFITS: Record<string, Outfit> = {
   healer: { robe: '#8fa88f', trim: '#efe7d6', sash: '#d9a07f', skin: '#dfbe9b', hair: '#1f1c20', hairStyle: 'long', ribbon: '#d9a07f', skirt: 0.9, sleeve: 0.8, loops: '#d8b25c', jade: '#7fb59a', collar: '#d9a07f', waves: { thread: '#efe0b0', near: '#5f8f78', far: '#76a08a' } },
   cook: { robe: '#a0674c', trim: '#e6dcc6', sash: '#e6dcc6', skin: '#d3a77f', hair: '#2a2422', hairStyle: 'knot', skirt: 0.8, sleeve: 0.12, bulk: 1.1 },
   watchman: { robe: '#4f565c', trim: '#a08a5e', sash: '#7c3227', skin: '#b98d68', hair: '#3a3634', hairStyle: 'knot', beard: '#4a4542', trousers: '#4a4a50', weapon: 'staff', skirt: 0.5, sleeve: 0.1, bulk: 1.08 },
+  // Doors of three houses.
+  sleeve: { robe: '#4a3a40', trim: '#e8e1d0', sash: '#8a7558', skin: '#c99f78', hair: '#8d8780', inner: '#efe7d6', hairStyle: 'knot', ribbon: '#e8e1d0', skirt: 0.86, sleeve: 0.95, sleeves: '#f1ecdf', bulk: 1.08, stain: '#1f1d22', collar: '#efe7d6' },
+  borrower: { robe: '#17161a', trim: '#4b464f', sash: '#7c3227', skin: '#ded3c4', hair: '#17161a', inner: '#3a363e', hat: 'scholar', hairStyle: 'long', beard: '#17161a', skirt: 0.95, sleeve: 1, stain: '#0c0b0e', soak: 1, inky: true },
+  beggar: { robe: '#7d745f', trim: '#5f5746', sash: '#8a7558', skin: '#a97a55', hair: '#b7b0a2', hairStyle: 'short', beard: '#c9c2b4', trousers: '#6a604f', weapon: 'staff', coil: '#a08a58', skirt: 0.4, sleeve: 0.1, stain: '#4a4438', torn: true },
+  // The player, as the player would rather not be seen.
+  demon: { robe: '#17161b', trim: '#5a1f1a', sash: '#c9341f', skin: '#cfc8bd', hair: '#0f0e12', trousers: '#17161b', hairStyle: 'knot', ribbon: '#c9341f', skirt: 0.76, sleeve: 0.8, collar: '#b8352a', inky: true, weapon: 'sword', stain: '#c9341f' },
   // Lantern Gorge.
   lamplighter: { robe: '#8a5a3a', trim: '#3d3a44', sash: '#c98a3a', skin: '#c99f78', hair: '#d9d6cc', inner: '#d9cdb4', hat: 'scarf', scarf: '#3d3a44', hairStyle: 'short', beard: '#e3e0d6', trousers: '#4d4a50', weapon: 'lamp', skirt: 0.58, sleeve: 0.28 },
   tea: { robe: '#5f7f78', trim: '#33474a', sash: '#c9783f', skin: '#d3a77f', hair: '#57504e', inner: '#efe0c4', hat: 'scarf', scarf: '#b5532f', hairStyle: 'short', apron: '#e2d3b4', weapon: 'tray', skirt: 0.84, sleeve: 0.08, bulk: 1.12 },

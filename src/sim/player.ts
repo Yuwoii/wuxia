@@ -5,6 +5,7 @@ import {
 } from './tuning';
 import { castShadow, startArt, startRise, stepArt, UNTOUCHED } from './arts';
 import { startWall, stepWall } from './wall';
+import { loseBout } from './bouts';
 import { loseDuel } from './duels';
 import type { Lamp } from './level';
 import type { Enemy, Input, Player, PlayerState } from './types';
@@ -93,7 +94,7 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       p.carry = GUARD.carry;
       w.gainIntent(INTENT.deflect);
       w.freeze = 0.09;
-      w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8 });
+      w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8, enemy: by?.id, sky: lightning });
       if (lightning) w.gainInsight(2);
       if (lightning && w.tribulation?.gate) w.tribulation.t += TRIBULATION.deflected;
       if (by && by.state !== 'dead') {
@@ -119,10 +120,12 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       }
     }
   }
-  if (w.duel && w.duel.won >= 0) return 'missed';
+  if ((w.duel && w.duel.won >= 0) || (w.bout && w.bout.over >= 0)) return 'missed';
+  damage = w.fate.wound(damage, lightning);
   p.hp -= damage;
-  w.emit({ type: 'hurt', damage });
+  w.emit({ type: 'hurt', damage, sky: lightning });
   if (w.duel && p.hp <= 0) loseDuel(w);
+  if (w.bout && p.hp <= 0) loseBout(w, p);
   w.freeze = Math.max(w.freeze, 0.05);
   if (p.hp <= 0 && w.bonus.cling && !p.clung) {
     p.clung = true;
@@ -157,25 +160,27 @@ export function cut(w: World, range: number, arc: number, damage: number, poise:
     p.qi = Math.min(w.realm.qi, p.qi + 4 * w.bonus.sip);
     struck.push(e);
   }
+  w.fate.landed(struck);
   return struck;
 }
 
 function castTechnique(w: World) {
   const p = w.player;
   const tech = TECHNIQUES[p.technique - 1];
+  const art = w.bonus.art * w.fate.loaded;
   if (p.technique === 1) {
     const broad = w.follows('broad');
     for (const off of w.bonus.crescents > 1 ? [-0.3, 0, 0.3] : [0]) w.addShot({
       ...(off ? {} : { way: 'out' as const }),
       kind: 'crescent', x: p.x + Math.sin(p.yaw), y: p.y + 1.1, z: p.z + Math.cos(p.yaw),
-      vx: Math.sin(p.yaw + off) * (broad && !off ? WAY.broad.speed : 27), vy: 0, vz: Math.cos(p.yaw + off) * (broad && !off ? WAY.broad.speed : 27), friendly: true, damage: tech.damage * w.bonus.art * (off ? 0.25 : 1), poise: tech.poise * (off ? 0.25 : 1), radius: broad && !off ? WAY.broad.radius : 1.3, life: broad && !off ? WAY.broad.life : 0.75,
+      vx: Math.sin(p.yaw + off) * (broad && !off ? WAY.broad.speed : 27), vy: 0, vz: Math.cos(p.yaw + off) * (broad && !off ? WAY.broad.speed : 27), friendly: true, damage: tech.damage * art * (off ? 0.25 : 1), poise: tech.poise * (off ? 0.25 : 1), radius: broad && !off ? WAY.broad.radius : 1.3, life: broad && !off ? WAY.broad.life : 0.75,
     });
   } else if (p.technique === 2) {
     w.emit({ type: 'ripple', x: p.x, y: p.y, z: p.z });
     for (const e of [...w.enemies]) {
       const d = dist2(p.x, p.z, e.x, e.z);
       if (e.state === 'dead' || d > 7.5 || Math.abs(e.y - p.y) > 4) continue;
-      w.hitEnemy(e, tech.damage * w.bonus.art, tech.poise, true);
+      w.hitEnemy(e, tech.damage * art, tech.poise, true);
       const push = REEL[e.kind] ? 3 : 11;
       e.vx += ((e.x - p.x) / (d || 1)) * push;
       e.vz += ((e.z - p.z) / (d || 1)) * push;
@@ -189,7 +194,7 @@ function castTechnique(w: World) {
       const x = (e ? e.x : p.x + Math.sin(p.yaw) * 7) + Math.sin(a) * spread;
       const z = (e ? e.z : p.z + Math.cos(p.yaw) * 7) + Math.cos(a) * spread;
       const y = (e ? e.y : p.y) + 13 + i * 2.6;
-      w.addShot({ kind: 'sword', x, y, z, vx: 0, vy: -34, vz: 0, friendly: true, damage: tech.damage * w.bonus.art, poise: tech.poise, radius: 0.9, life: 2.5 });
+      w.addShot({ kind: 'sword', x, y, z, vx: 0, vy: -34, vz: 0, friendly: true, damage: tech.damage * art, poise: tech.poise, radius: 0.9, life: 2.5 });
     }
   }
 }
@@ -522,7 +527,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       wantX = input.mx * 1.5;
       wantZ = input.mz * 1.5;
       if (p.t >= HEAL.time) {
-        p.hp = Math.min(w.realm.hp, p.hp + w.realm.hp * HEAL.share);
+        p.hp = Math.min(w.realm.hp, p.hp + w.realm.hp * HEAL.share * w.fate.herbShare);
         w.emit({ type: 'heal' });
         enter(p, 'move');
       }

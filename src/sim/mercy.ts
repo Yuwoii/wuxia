@@ -33,11 +33,11 @@ export const kneels = (e: Enemy) => e.state === 'yield' && !e.leaving;
 
 /** Whether a foe is a whole tier below the player, and would rather not. */
 export const outgrown = (w: World, e: Enemy) =>
-  !w.boss && !w.tribulation && !w.duel && (KNEEL.includes(e.kind) || RUN.includes(e.kind)) && e.rank <= w.player.rank - PER_TIER;
+  !w.boss && !w.tribulation && !w.duel && !w.bout && (KNEEL.includes(e.kind) || RUN.includes(e.kind)) && e.rank <= w.player.rank - PER_TIER;
 
 /** Whether this is the last one standing of a band that has lost others. */
 export function lastOfBand(w: World, e: Enemy) {
-  if (!KNEEL.includes(e.kind) || w.boss || w.tribulation || w.duel || !w.felled) return false;
+  if (!KNEEL.includes(e.kind) || w.boss || w.tribulation || w.duel || w.bout || !w.felled) return false;
   if (w.time - w.felled.time > MERCY.lately || dist2(e.x, e.z, w.felled.x, w.felled.z) > MERCY.near) return false;
   return !w.enemies.some((o) => o !== e && KNEEL.includes(o.kind) && o.state !== 'dead' && o.state !== 'yield' && dist2(o.x, o.z, e.x, e.z) < MERCY.near);
 }
@@ -78,6 +78,14 @@ export function spare(w: World, e: Enemy, by: Player) {
   w.emit({ type: 'spared', enemy: e.id, by, text: THANKS[e.id % THANKS.length] });
 }
 
+/** He gets up and goes, or `falls` where he knelt. What he teaches is the same. */
+export function letGo(w: World, e: Enemy, falls = false) {
+  if (e.why !== 'demon') learn(w, e);
+  e.leaving = true;
+  e.t = 0;
+  if (falls) e.state = 'dead';
+}
+
 /** The nearest one on the knees within reach. */
 export function begging(w: World): Enemy | null {
   const p = w.player;
@@ -96,6 +104,7 @@ export function stepYield(w: World, e: Enemy, dt: number): [number, number] {
   const to = yawTo(e.x, e.z, p.x, p.z);
   if (!e.leaving) {
     e.yaw = dampAngle(e.yaw, to, 6, dt);
+    if (e.why === 'demon') return [0, 0];
     if (e.last) {
       if (e.t < MERCY.patience || e.t - dt >= MERCY.patience) return [0, 0];
       w.emit({ type: 'waited', enemy: e.id });

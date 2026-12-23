@@ -106,6 +106,10 @@ export const READY: Record<string, Float32Array> = {
 /** A keyed action: poses at shares of its length. */
 export type Clip = [number, Float32Array][];
 
+// The heart demon stands as the drawn swordsman does.
+STAND.demon = STAND.draft;
+READY.demon = READY.draft;
+
 // Feet for the sword forms: the right foot leads, the left foot leads, and a low lunge.
 export const bowR: Spec = { at: [0, -0.2, 0.06], fR: [-0.09, 0.4, 0.05], fL: [0.13, -0.36, 0.85, 0.25] };
 export const bowL: Spec = { at: [0, -0.2, 0.06], fL: [0.09, 0.4, 0.05], fR: [-0.13, -0.36, 0.85, 0.3] };
