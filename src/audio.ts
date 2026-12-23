@@ -201,8 +201,8 @@ export class Sound {
     for (const e of events) {
       switch (e.type) {
         case 'swing':
-          if (e.combo === COMBO.length - 1) this.one('sweep', 1, HERE, 0.27, { at: t + 0.05 });
-          else synth.shot(fx, 'swish', e.combo, { gain: 0.2, rate: 0.95 + Math.random() * 0.1, wet: 0.05 });
+          if (e.combo === COMBO.length - 1) this.one('sweep', 1, HERE, 0.27, { at: t + COMBO[e.combo].hit - 0.19 });
+          else synth.shot(fx, 'swish', Math.min(e.combo, 2), { gain: 0.2, rate: 0.95 + Math.random() * 0.1, wet: 0.05 });
           break;
         case 'hit': {
           if (!this.free('hit', 0.03)) break;

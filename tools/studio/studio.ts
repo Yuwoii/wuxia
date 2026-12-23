@@ -75,7 +75,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
   const speed = s.speed ?? 0;
   if (s.who === 'player') {
     const a = new PlayerActor();
-    const w = { inCombat: !!s.fight, realm: { hp: 100 }, painted: [], echo: null } as unknown as World;
+    const w = { inCombat: !!s.fight, realm: { hp: 100 }, painted: [], echo: null } as unknown as { -readonly [K in keyof World]: World[K] } & World;
     const p = player({ yaw: 0 });
     a.yaw = 0;
     const run = (n: number) => {
@@ -87,7 +87,9 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
     };
     let clock = 0;
     if (s.state === 'paint' && speed) p.vz = speed;
+    w.inCombat ||= s.what === 'flower';
     run(40);
+    w.inCombat = !!s.fight;
     const begin = (o: Partial<Player>) => Object.assign(p, { t: 0 }, o);
     if (s.state === 'attack') {
       // Play the cuts that come before, as the combo does.
@@ -119,7 +121,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
       }
       return { group: a.figure.group, tall: 1.8 };
     } else if (s.state === 'cast') begin({ state: 'cast', technique: s.what as number });
-    else begin({ state: (s.state ?? 'move') as Player['state'], vz: speed, vy: s.vy ?? 0, grounded: !s.lift, jumps: s.what === 'flip' ? 2 : 0 });
+    else begin({ state: (s.state ?? 'move') as Player['state'], vz: speed, vy: s.vy ?? 0, grounded: !s.lift, jumps: s.what === 'flip' || s.what === 'whirl' ? 2 : 0 });
     run(steps);
     return { group: a.figure.group, tall: 1.8 };
   }
