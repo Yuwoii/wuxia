@@ -1,0 +1,486 @@
+import { Bus, type Synth, type Tone } from './synth';
+
+/**
+ * The written music. One tune, "The Mountain", runs through the game: quiet in the village, chopped up
+ * in fights, bowed and heavy for the boss, and whole only once the painting is finished.
+ */
+
+export type Place = 'village' | 'forest' | 'stairs' | 'lake' | 'sky' | 'peak';
+export type Mood = 'still' | 'calm' | 'fight' | 'storm' | 'boss';
+
+export interface Scene {
+  mood: Mood;
+  place: Place;
+  /** How dangerous a fight is, 0..1. */
+  heat: number;
+  /** Boss phase 0..2. */
+  phase: number;
+  /** How far through a tribulation, 0..1. */
+  storm: number;
+  /** The painting is finished. */
+  whole: boolean;
+}
+
+// D minor pentatonic, as a guzheng is often tuned. Step 0 is D3 and step 5 is D4.
+const STEPS = [0, 3, 5, 7, 10];
+const note = (step: number) => 50 + 12 * Math.floor(step / 5) + STEPS[((step % 5) + 5) % 5];
+export const midi = note;
+
+const REST = -99;
+/** [step, length in eighths] */
+type Phrase = [number, number][];
+/** Three steps that sound well together, lowest first. */
+const CHORDS: Record<string, [number, number, number]> = { D: [0, 3, 5], F: [1, 4, 6], G: [2, 5, 7], A: [3, 5, 8], C: [-1, 2, 4] };
+
+interface Part {
+  tune: Phrase;
+  chords: string;
+}
+
+const P = (chords: string, ...tune: number[]): Part => {
+  const out: Phrase = [];
+  for (let i = 0; i < tune.length; i += 2) out.push([tune[i], tune[i + 1]]);
+  return { chords, tune: out };
+};
+
+// Four bars each. A bar is eight eighths, or six in the forest.
+const TUNES: Record<string, Part> = {
+  // The Mountain: asks, answers, climbs, comes home.
+  M1: P('DFGD', 7, 3, 8, 1, 10, 4, 9, 2, 8, 1, 7, 1, 8, 4, 7, 2, 5, 2, 6, 3, 7, 1, 5, 6, REST, 2),
+  M2: P('DAFD', 10, 3, 11, 1, 12, 2, 10, 2, 9, 2, 10, 1, 9, 1, 8, 4, 7, 1, 8, 1, 9, 2, 8, 2, 6, 2, 5, 6, REST, 2),
+  M3: P('GDFC', 12, 3, 13, 1, 12, 2, 10, 2, 11, 2, 10, 1, 9, 1, 10, 4, 8, 2, 9, 1, 8, 1, 7, 2, 6, 2, 7, 6, REST, 2),
+  M4: P('DCAD', 8, 2, 7, 1, 6, 1, 5, 4, 4, 2, 5, 1, 6, 1, 7, 4, 8, 1, 10, 1, 8, 1, 7, 1, 6, 2, 7, 2, 5, 6, REST, 2),
+  // Bamboo, in three.
+  B1: P('DDGA', 5, 3, 6, 1, 7, 2, 8, 6, 7, 2, 6, 2, 5, 2, 3, 6),
+  B2: P('DGCA', 5, 3, 7, 1, 8, 2, 10, 6, 9, 2, 8, 2, 7, 2, 8, 6),
+  B3: P('DFGD', 10, 2, 9, 2, 8, 2, 9, 3, 8, 1, 7, 2, 6, 2, 7, 2, 6, 2, 5, 6),
+  // The Stairs: long notes and wide steps.
+  S1: P('DGDF', 10, 4, 13, 4, 12, 2, 11, 2, 10, 4, 8, 4, 10, 4, 9, 6, REST, 2),
+  S2: P('DGGD', 10, 4, 13, 4, 15, 4, 13, 2, 12, 2, 11, 2, 12, 2, 10, 4, 10, 6, REST, 2),
+  // The lake: hardly moves.
+  L1: P('DFGD', 8, 6, 7, 2, 6, 4, 5, 4, 7, 6, 6, 2, 5, 6, REST, 2),
+  L2: P('DFCD', 10, 6, 9, 2, 8, 4, 9, 4, 7, 3, 8, 1, 6, 4, 5, 6, REST, 2),
+  // The blank peak: the tune, with most of it rubbed out.
+  X1: P('DDDD', 7, 3, 8, 1, REST, 12, 7, 2, REST, 14),
+  X2: P('DDDD', 10, 3, REST, 13, 8, 4, REST, 12),
+};
+
+type Under = 'none' | 'sparse' | 'broken' | 'roll' | 'drone';
+interface Verse {
+  tune: string;
+  lead: 'zheng' | 'flute' | 'both' | 'fiddle';
+  under: Under;
+  /** Moves the lead by whole octaves. */
+  up?: number;
+}
+interface Song {
+  /** Seconds for an eighth note. */
+  beat: number;
+  bar: 6 | 8;
+  /** Seconds of only wind and birds after each song. */
+  hush: [number, number];
+  songs: Verse[][];
+}
+
+const v = (tune: string, lead: Verse['lead'], under: Under, up = 0): Verse => ({ tune, lead, under, up });
+
+const PLACES: Record<Place, Song> = {
+  village: {
+    beat: 0.4, bar: 8, hush: [9, 18],
+    songs: [
+      [v('M1', 'zheng', 'broken'), v('M2', 'zheng', 'broken'), v('M3', 'flute', 'broken'), v('M4', 'both', 'broken')],
+      [v('M3', 'zheng', 'sparse'), v('M4', 'flute', 'broken')],
+      [v('M1', 'flute', 'sparse'), v('M4', 'zheng', 'broken')],
+    ],
+  },
+  forest: {
+    beat: 0.46, bar: 6, hush: [12, 24],
+    songs: [
+      [v('B1', 'flute', 'sparse'), v('B2', 'flute', 'broken'), v('B3', 'flute', 'broken')],
+      [v('B1', 'zheng', 'none'), v('B3', 'zheng', 'sparse')],
+      [v('B2', 'zheng', 'broken'), v('B1', 'flute', 'broken'), v('B3', 'both', 'broken')],
+    ],
+  },
+  stairs: {
+    beat: 0.45, bar: 8, hush: [12, 22],
+    songs: [
+      [v('S1', 'flute', 'drone'), v('S2', 'flute', 'sparse')],
+      [v('M1', 'zheng', 'drone'), v('S2', 'both', 'broken')],
+    ],
+  },
+  lake: {
+    beat: 0.36, bar: 8, hush: [8, 16],
+    songs: [
+      [v('L1', 'flute', 'roll'), v('L2', 'flute', 'roll')],
+      [v('L1', 'zheng', 'roll', 1), v('L2', 'fiddle', 'roll'), v('L1', 'flute', 'roll')],
+    ],
+  },
+  sky: {
+    beat: 0.31, bar: 8, hush: [3, 6],
+    songs: [
+      [v('M3', 'flute', 'roll'), v('S2', 'flute', 'roll'), v('M4', 'both', 'roll')],
+      [v('S1', 'flute', 'roll'), v('S2', 'both', 'roll'), v('M2', 'flute', 'roll')],
+    ],
+  },
+  peak: { beat: 0.5, bar: 8, hush: [6, 10], songs: [[v('X1', 'zheng', 'drone')], [v('X2', 'flute', 'none')]] },
+};
+
+const WHOLE: Verse[] = [v('M1', 'zheng', 'broken'), v('M2', 'both', 'broken'), v('M3', 'flute', 'roll'), v('M4', 'both', 'roll'), v('M3', 'both', 'roll'), v('M4', 'zheng', 'sparse')];
+
+/** Drum patterns in sixteenths. Capitals are accents. */
+interface Beat {
+  drum: string;
+  tom: string;
+  block: string;
+}
+const BEATS: Record<'low' | 'mid' | 'high' | 'fill' | 'heavy', Beat> = {
+  low: { drum: 'X.......x.......', tom: '......x.....x.x.', block: '....x.......x...' },
+  mid: { drum: 'X.....x.x..x....', tom: '...x....X.....xx', block: '....x..x....x...' },
+  high: { drum: 'X..x..X.x..x..x.', tom: '..x.x..xX.x.xxxx', block: 'x...x.x.x...x.xx' },
+  heavy: { drum: 'X.......X..x....', tom: '......xx......x.', block: '............x...' },
+  fill: { drum: 'X...x...X.X.X.X.', tom: 'x.xxX.xxX.xxXxXX', block: 'x...x...x...x...' },
+};
+
+// Lute figures for one bar of sixteenths, as places in the chord.
+const FIGURES = ['0.0.1.0.2.0.1.0.', '0.010.2.0.012.1.', '0.2.1.2.0.2.1.21'];
+
+/** Eight bars of lead for a fight: scraps of the Mountain, in eighths. */
+const RIFFS: Part[] = [
+  P('DDFGDDCA', 10, 3, 11, 1, 12, 2, 10, 2, REST, 8, 9, 2, 10, 1, 9, 1, 8, 4, 7, 3, 8, 1, 7, 4, 10, 3, 11, 1, 12, 2, 13, 2, REST, 4, 12, 2, 10, 2, 9, 2, 8, 1, 7, 1, 9, 4, 8, 6, REST, 2),
+  P('DFGDDFAD', 7, 3, 8, 1, 10, 4, 9, 2, 8, 1, 7, 1, 8, 4, REST, 4, 7, 2, 6, 2, 5, 6, REST, 2, 10, 1, 10, 1, 11, 2, 13, 4, 11, 2, 10, 1, 9, 1, 11, 4, 8, 2, 10, 2, 9, 2, 8, 2, 10, 6, REST, 2),
+];
+
+const BOSS: { beat: number; beats: (keyof typeof BEATS)[]; tunes: string[]; lead: Verse['lead']; up: number }[] = [
+  { beat: 0.146, beats: ['heavy', 'heavy', 'heavy', 'mid'], tunes: ['M1', 'M2', 'M1', 'M4'], lead: 'fiddle', up: 0 },
+  { beat: 0.117, beats: ['mid', 'mid', 'high', 'mid'], tunes: ['M3', 'M4', 'M2', 'M1'], lead: 'both', up: 0 },
+  { beat: 0.104, beats: ['high', 'mid', 'high', 'high'], tunes: ['M2', 'M3', 'M2', 'M4'], lead: 'fiddle', up: 1 },
+];
+
+export class Score {
+  private bus: Bus | null = null;
+  private mood: Mood = 'still';
+  private phase = 0;
+  /** When the next piece of music is due. */
+  private next = 0;
+  private bar = 0;
+  private verse = 0;
+  private song: Verse[] = [];
+  private place: Place = 'village';
+  private readonly turn: Partial<Record<Place, number>> = {};
+  /** When danger was last seen, so that a fight does not end between two enemies. */
+  private danger = -9;
+  private riff = 0;
+  private finale = false;
+
+  constructor(private readonly synth: Synth, private readonly out: AudioNode) {
+    // Notes most likely to come first.
+    synth.want('zheng', ...[0, 5, 7, 8, 10, 3, 9, 6, 2, 1, 4, -5, -3, -2, -4, 11, 12, 13].map(note));
+    synth.want('drum');
+    synth.want('tom');
+    synth.want('block');
+    synth.want('lute', ...[-5, -4, -3, -2, -1, -6, 0, 1, 2, 3].map(note));
+    synth.want('gong');
+    synth.want('cymbal');
+    synth.want('bright');
+    synth.want('bell');
+  }
+
+  /** Nothing plays until this time, to leave room for a moment such as a breakthrough. */
+  hold(seconds: number) {
+    const now = this.synth.ctx.currentTime;
+    this.close(0.5);
+    this.next = now + seconds;
+    this.mood = 'still';
+  }
+
+  /** The next calm song is the whole tune. */
+  finish() {
+    this.finale = true;
+  }
+
+  private close(seconds: number) {
+    this.bus?.close(seconds);
+    this.bus = null;
+  }
+
+  private open(wet: number) {
+    this.close(0.6);
+    this.bus = new Bus(this.synth.ctx, this.out, this.synth.hall, wet);
+    this.bar = 0;
+  }
+
+  update(s: Scene) {
+    const now = this.synth.ctx.currentTime;
+    const rough = s.mood === 'fight' || s.mood === 'boss' || s.mood === 'storm';
+    if (rough) this.danger = now;
+    let mood = s.mood;
+    if (mood === 'calm' && this.mood === 'fight' && now - this.danger < 2.2) mood = 'fight';
+    if (mood !== this.mood) this.change(mood, now, s);
+    else if (mood === 'boss' && s.phase !== this.phase) {
+      this.phase = s.phase;
+      this.open(0.2);
+      this.next = now + 1.6;
+    } else if (mood === 'calm' && s.place === 'sky' && this.place !== 'sky' && this.verse >= this.song.length && !this.finale) {
+      // Taking off in a silence starts the music at once.
+      this.next = Math.min(this.next, now + 0.3);
+    }
+    if (mood === 'still') return;
+    // After a pause or a stutter, do not rush through what was missed.
+    if (this.next < now - 0.3) this.next = now + 0.05;
+    while (this.next < now + 0.3) this.write(mood, s);
+  }
+
+  private change(mood: Mood, now: number, s: Scene) {
+    const before = this.mood;
+    this.mood = mood;
+    const free = Math.max(now + 0.05, before === 'still' ? this.next : 0);
+    if (mood === 'still') {
+      this.close(2.4);
+      return;
+    }
+    if (mood === 'calm') {
+      this.close(1.6);
+      this.song = [];
+      this.verse = 0;
+      if (before === 'fight') {
+        // One low strum says that it is over.
+        this.open(0.35);
+        [-5, 0, 3, 5].forEach((n, i) => this.pluck(n, now + 0.25 + i * 0.09, 0.42 - i * 0.05));
+        this.synth.shot(this.bus!, 'drum', 0, { at: now + 0.25, gain: 0.4 });
+        this.next = now + 7 + Math.random() * 5;
+      } else this.next = free + (this.finale ? 0 : 1.5);
+      return;
+    }
+    this.open(mood === 'storm' ? 0.3 : 0.18);
+    this.next = free;
+    this.phase = s.phase;
+    if (mood === 'fight') {
+      this.riff = Math.floor(Math.random() * RIFFS.length);
+      // A pickup into the first bar.
+      const b = 0.119;
+      ['tom', 'tom', 'drum'].forEach((d, i) => this.synth.shot(this.bus!, d, 0, { at: free + i * b, gain: 0.3 + i * 0.12, wet: 0.1 }));
+      this.next = free + 4 * b;
+    }
+  }
+
+  private write(mood: Mood, s: Scene) {
+    if (mood === 'calm') this.calm(s);
+    else if (mood === 'fight') this.fight(s);
+    else if (mood === 'storm') this.storm(s);
+    else this.boss(s);
+  }
+
+  private pluck(step: number, at: number, gain: number, more: { bend?: number; pan?: number } = {}) {
+    // Low strings lie to the left of the player, as on the real thing.
+    this.synth.shot(this.bus!, 'zheng', note(step), { at: at + Math.random() * 0.012, gain: gain * (0.9 + Math.random() * 0.2), pan: more.pan ?? Math.max(-0.45, Math.min(0.45, (step - 5) * 0.05)), bend: more.bend });
+  }
+
+  // --- Calm ---
+
+  private calm(s: Scene) {
+    if (this.verse >= this.song.length) {
+      this.place = s.place;
+      this.verse = 0;
+      if (this.finale) {
+        this.song = WHOLE;
+        this.finale = false;
+      } else if (s.whole && Math.random() < 0.5) this.song = WHOLE;
+      else {
+        const list = PLACES[s.place].songs;
+        const n = this.turn[s.place] ?? 0;
+        this.turn[s.place] = n + 1;
+        this.song = list[n % list.length];
+      }
+      this.open(s.place === 'peak' ? 0.7 : s.place === 'village' ? 0.26 : 0.42);
+    }
+    const p = this.song === WHOLE ? PLACES.village : PLACES[this.place];
+    const verse = this.song[this.verse++];
+    const part = TUNES[verse.tune];
+    const at = this.next;
+    // Written in eights except the forest, so each part says how long its bars are.
+    const bar = part.tune.reduce((n, [, len]) => n + len, 0) / 4;
+    const { beat } = p;
+    this.under(verse.under, part.chords, at, beat, bar);
+    this.lead(verse, part.tune, at, beat);
+    this.next = at + bar * 4 * beat;
+    if (this.verse >= this.song.length) {
+      this.next += p.hush[0] + Math.random() * (p.hush[1] - p.hush[0]);
+      // The last string rings on under the wind.
+      this.pluck(-5, at + bar * 4 * beat, 0.3);
+      this.pluck(0, at + bar * 4 * beat + 0.12, 0.2);
+    }
+  }
+
+  private lead(verse: Verse, tune: Phrase, at: number, beat: number, loud = 1) {
+    const up = (verse.up ?? 0) * 5;
+    const flute = verse.lead === 'flute' || verse.lead === 'both';
+    if (verse.lead === 'zheng' || verse.lead === 'both') this.strings(tune, at, beat, up, (flute ? 0.34 : 0.5) * loud);
+    if (verse.lead === 'zheng') return;
+    // With the zither the flute doubles an octave above, unless that would be shrill.
+    const lift = verse.lead === 'both' && Math.max(...tune.map(([n]) => n)) + up <= 12 ? 5 : 0;
+    this.sing(flute ? 'flute' : 'fiddle', tune, at, beat, up + lift, (!flute ? 0.13 : lift ? 0.06 : 0.085) * loud);
+  }
+
+  /** The tune on the zither, with the grace notes, shakes and rolls that a player adds to long notes. */
+  private strings(tune: Phrase, at: number, beat: number, up: number, gain: number) {
+    let t = at;
+    for (const [i, [step, len]] of tune.entries()) {
+      if (step !== REST) {
+        const n = step + up;
+        const strong = i === 0 || len >= 3;
+        const seconds = len * beat;
+        const r = Math.random();
+        if (len >= 4 && r < 0.4) {
+          // A roll: the same string over and over, growing and fading.
+          const every = 0.092;
+          const count = Math.floor((seconds * 0.8) / every);
+          this.pluck(n, t, gain);
+          for (let k = 2; k < count; k++) this.pluck(n, t + k * every, gain * (0.22 + 0.3 * Math.sin((Math.PI * k) / count)));
+        } else {
+          if (strong && r > 0.72) {
+            this.pluck(n - 1, t - 0.075, gain * 0.5);
+          }
+          this.pluck(n, t, gain * (strong ? 1 : 0.8), { bend: len >= 3 && r > 0.45 ? 0.45 : undefined });
+        }
+        if (strong && Math.random() < 0.5) this.pluck(n - 5, t + 0.01, gain * 0.55);
+      }
+      t += len * beat;
+    }
+  }
+
+  private sing(kind: 'flute' | 'fiddle', tune: Phrase, at: number, beat: number, up: number, gain: number) {
+    let t = 0;
+    let breath: Tone[] = [];
+    const flush = () => {
+      if (breath.length) this.synth.line(this.bus!, kind, at, breath, gain, kind === 'flute' ? 0.18 : -0.15);
+      breath = [];
+    };
+    for (const [step, len] of tune) {
+      const dur = len * beat;
+      if (step === REST) flush();
+      else {
+        const m = note(step + up);
+        // A quick turn from the note above now and then, as a flute player would.
+        if (kind === 'flute' && len >= 3 && breath.length && Math.random() < 0.35) {
+          breath.push({ at: t, dur: 0.07, midi: note(step + up + 1) }, { at: t + 0.07, dur: dur - 0.07, midi: m });
+        } else breath.push({ at: t, dur, midi: m });
+        if (t > 0 && breath.length > 5 && len >= 4) flush();
+      }
+      t += dur;
+    }
+    flush();
+  }
+
+  private under(kind: Under, chords: string, at: number, beat: number, bar: number) {
+    [...chords].forEach((name, i) => {
+      const [a, b, c] = CHORDS[name];
+      const t = at + i * bar * beat;
+      const play = (step: number, pos: number, gain: number) => this.pluck(step, t + pos * beat, gain);
+      if (kind === 'drone') {
+        if (i % 2 === 0) this.synth.drone(this.bus!, t, bar * beat * 2.1, note(a - 5), 0.05);
+        if (i === 0) play(a - 5, 0, 0.3);
+      } else if (kind === 'sparse') {
+        play(a - 5 < -5 ? a : a - 5, 0, 0.34);
+        play(i % 2 ? b : c, bar / 2, 0.2);
+      } else if (kind === 'broken') {
+        const low = a - 5 < -5 ? a : a - 5;
+        const notes = bar === 6 ? [low, b, c, b, c, b] : i % 2 ? [low, a, b, c, b, REST, a, b] : [low, a, b, REST, c, b, a, REST];
+        notes.forEach((n, k) => n !== REST && play(n, k, k === 0 ? 0.34 : 0.15 + (k === bar / 2 ? 0.05 : 0)));
+      } else if (kind === 'roll') {
+        const low = a - 5 < -5 ? a : a - 5;
+        [low, a, b, c, a + 5, c, b, a].forEach((n, k) => play(n, k, k === 0 ? 0.32 : 0.13 + 0.05 * Math.sin((k / 7) * Math.PI)));
+      }
+    });
+  }
+
+  // --- Danger ---
+
+  private drums(beat: Beat, at: number, step: number, loud: number, wet = 0.08) {
+    for (const name of ['drum', 'tom', 'block'] as const) {
+      const level = { drum: 0.62, tom: 0.34, block: 0.13 }[name];
+      [...beat[name]].forEach((c, i) => {
+        if (c === '.') return;
+        this.synth.shot(this.bus!, name, 0, {
+          at: at + i * step + Math.random() * 0.005, gain: level * loud * (c === 'X' ? 1 : 0.62) * (0.92 + Math.random() * 0.16),
+          rate: 0.985 + Math.random() * 0.03, pan: { drum: 0, tom: 0.22, block: -0.3 }[name], wet,
+        });
+      });
+    }
+  }
+
+  private lutes(chord: string, figure: number, at: number, step: number, gain: number) {
+    const tones = CHORDS[chord];
+    [...FIGURES[figure]].forEach((c, i) => {
+      if (c === '.') return;
+      const n = tones[Number(c)] - 5 < -6 ? tones[Number(c)] : tones[Number(c)] - 5;
+      this.synth.shot(this.bus!, 'lute', note(n), { at: at + i * step, gain: gain * (i % 4 ? 0.7 : 1), pan: -0.25 });
+    });
+  }
+
+  private fight(s: Scene) {
+    const step = 0.119;
+    const at = this.next;
+    const n = this.bar % 8;
+    const riff = RIFFS[this.riff % RIFFS.length];
+    const hot = s.heat > 0.6;
+    this.drums(n === 7 ? BEATS.fill : hot ? BEATS.high : s.heat > 0.3 || this.bar >= 8 ? BEATS.mid : BEATS.low, at, step, 0.9);
+    this.lutes(riff.chords[n], hot ? 1 + (n % 2) : n % 2, at, step, 0.42);
+    if (n === 0) {
+      if (this.bar) this.synth.shot(this.bus!, 'cymbal', 0, { at, gain: 0.16, pan: 0.3, wet: 0.2 });
+      this.pluck(-5, at, 0.5);
+      // Rest from the tune every third time round, so that it does not wear out.
+      const round = Math.floor(this.bar / 8);
+      if (round % 3 !== 2) {
+        const verse: Verse = { tune: '', lead: hot ? 'both' : round % 2 ? 'flute' : 'zheng', under: 'none' };
+        this.lead(verse, riff.tune, at, step * 2, 0.95);
+      }
+    }
+    if (n === 7) this.riff += Math.floor(this.bar / 8) % 2;
+    this.bar++;
+    this.next = at + 16 * step;
+  }
+
+  /** A heartbeat that quickens. It leaves the middle and the top free for the warnings of the bolts. */
+  private storm(s: Scene) {
+    const at = this.next;
+    const step = 0.17 - 0.065 * s.storm;
+    const n = this.bar;
+    const bus = this.bus!;
+    this.synth.shot(bus, 'drum', 0, { at, gain: 0.6, wet: 0.2 });
+    this.synth.shot(bus, 'drum', 0, { at: at + 3 * step, gain: 0.42, rate: 0.94, wet: 0.2 });
+    if (n >= 2) this.synth.shot(bus, 'tom', 0, { at: at + 6 * step, gain: 0.2 + 0.15 * s.storm, wet: 0.15 });
+    if (s.storm > 0.5) for (const k of [5, 7]) this.synth.shot(bus, 'tom', 0, { at: at + k * step, gain: 0.22, pan: 0.3, wet: 0.15 });
+    if (n % 4 === 0) this.synth.shot(bus, 'gong', 0, { at, gain: 0.2 + 0.1 * s.storm, rate: 0.9 });
+    // A low string climbs one step at a time as the sky closes in.
+    const climb = [0, 1, 2, 3, 4, 5][Math.min(5, Math.floor(s.storm * 6))];
+    this.synth.drone(bus, at, step * 8 * 1.25, note(climb - 5), 0.09, 700);
+    for (let k = 0; k < 8; k++) this.pluck(climb + (k % 2 ? 5 : 0), at + k * step, 0.08 + 0.14 * s.storm * (k / 8));
+    this.bar++;
+    this.next = at + 8 * step;
+  }
+
+  private boss(s: Scene) {
+    const b = BOSS[Math.min(2, s.phase)];
+    const at = this.next;
+    const n = this.bar % 16;
+    const verse = Math.floor(n / 4);
+    const part = TUNES[b.tunes[verse]];
+    const bus = this.bus!;
+    this.bar++;
+    this.next = at + 16 * b.beat;
+    // In the last phase the music is rubbed out too: a bar with one note left in it.
+    if (s.phase === 2 && n === 15) {
+      this.synth.shot(bus, 'bell', 0, { at, gain: 0.3, rate: 2, wet: 0.5 });
+      return;
+    }
+    this.drums(n % 8 === 7 ? BEATS.fill : BEATS[b.beats[n % 4]], at, b.beat, 1, 0.14);
+    this.lutes(part.chords[n % 4], s.phase === 0 ? 0 : 1 + (n % 2), at, b.beat, s.phase === 0 ? 0.4 : 0.46);
+    if (n % 8 === 0) this.synth.shot(bus, 'gong', 0, { at, gain: 0.32, wet: 0.2 });
+    else if (n % 4 === 0) this.synth.shot(bus, 'bright', 0, { at, gain: 0.15, glide: 2, pan: 0.3, wet: 0.2 });
+    if (n % 2 === 0) this.synth.drone(bus, at, b.beat * 34, note(CHORDS[part.chords[n % 4]][0] - 5), s.phase === 0 ? 0.1 : 0.06, 900);
+    if (n % 4 === 0) {
+      const tune = s.phase === 2 && n === 12 ? part.tune.filter((_, i, all) => all.slice(0, i).reduce((x, [, l]) => x + l, 0) < 24) : part.tune;
+      this.lead({ tune: '', lead: b.lead, under: 'none', up: b.up }, tune, at, b.beat * 2, 1.15);
+    }
+  }
+}
