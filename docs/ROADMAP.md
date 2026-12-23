@@ -22,7 +22,7 @@ karma, sects and pills and the one for co-op are still moving. [Anchors](#anchor
 | [CULTIVATION](CULTIVATION.md) | How the 600 ranks, gates, vessels and repainting work |
 | [CLIMB](CLIMB.md) | What each of the 20 tiers brings, and when each system opens |
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
-| `FATE.md` | Birth, karma, sects, pills. Only on branch `claude/project-thread-67hzxz` so far |
+| `FATE.md` | Birth, karma, sects, pills. |
 | [Lessons from other cultivation games](https://claude.ai/artifact/7APAfqffqaQkV5TW1crUd1) | What players love and hate in this genre |
 
 ## Where we are going

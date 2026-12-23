@@ -106,18 +106,13 @@ function fight(b: Build, scene: Scene, k: number, seed: number, guard: number, n
 }
 
 const seeds = Number(process.argv[2] ?? 12);
-/** The strength of foes that is beaten half the time, for the habit that suits the build best. */
+/** The strength of foes that is beaten half the time, for the habit that suits the build best: the wins over a ladder of strengths, added up. */
 function edge(b: Build, scene: Scene) {
+  const [from, step, rungs] = [Math.log(1.6), 0.17, 13];
   return Math.max(...[0.15, 0.7].map((guard) => {
-    let [lo, hi] = [Math.log(0.4), Math.log(6)];
-    for (let q = 0; q < 6; q++) {
-      const k = (lo + hi) / 2;
-      let won = 0;
-      for (let s = 1; s <= seeds; s++) if (fight(b, scene, Math.exp(k), s * 13 + q, guard)) won++;
-      if (won * 2 >= seeds) lo = k;
-      else hi = k;
-    }
-    return Math.exp((lo + hi) / 2);
+    let won = 0;
+    for (let q = 0; q < rungs; q++) for (let s = 1; s <= seeds; s++) if (fight(b, scene, Math.exp(from + q * step), s * 13 + q, guard)) won++;
+    return Math.exp(from + (won / seeds - 0.5) * step);
   }));
 }
 
@@ -134,4 +129,5 @@ const BUILDS: Build[] = [
   { name: 'all chime-flawless-dark-borrowed', birth: { blood: 'chime', body: 'flawless' }, path: 'dark', sect: 'borrowed' },
 ];
 const plain = { boss: edge({ name: 'plain' }, 'boss'), waves: edge({ name: 'plain' }, 'waves') };
-for (const b of BUILDS) if (!process.argv[3] || b.name.includes(process.argv[3])) console.log(b.name.padEnd(36), 'boss', (edge(b, 'boss') / plain.boss).toFixed(2), ' waves', (edge(b, 'waves') / plain.waves).toFixed(2));
+console.log('plain'.padEnd(36), 'beats', plain.boss.toFixed(2), plain.waves.toFixed(2));
+for (const b of BUILDS) if (!process.argv[3] || new RegExp(process.argv[3]).test(b.name)) console.log(b.name.padEnd(36), 'boss', (edge(b, 'boss') / plain.boss).toFixed(2), ' waves', (edge(b, 'waves') / plain.waves).toFixed(2));
