@@ -35,7 +35,7 @@ If two styles ever answer an attack the same way, one of them goes.
 - **1, 2, 3** are three skills, **T** is a finisher that spends a full bar of Intent. All four are chosen freely from everything learned, from any style, and changed for nothing outside a fight.
 - **One stance** is held. It gives the weapon, the last two of the five cuts, the footwork, and **one rule** that changes what guarding, dodging or striking does.
 - **Each skill has a line that works only at home,** in its own stance. So mixing is free, and staying whole is rewarded with play and not with percent.
-- A skill from another hand is fought with a weapon of ink: it appears, and the one you hold fades for a moment.
+- A skill from another hand is fought with a weapon of qi: it appears, and the one you hold fades for a moment.
 - One inner art is worn. It works in every stance.
 - Nothing new on the buttons. Some skills ask for a hold, a second press or a direction, never two of these.
 
@@ -81,7 +81,7 @@ From tier 8 on a step may also buy a **meeting**, a named joint move of two styl
 - **Sects** (`FATE.md`): a house is whom you owe, a style is what your hands do. No style asks anybody to join, and no house teaches one. **The Beggar Sect teaches nothing,** and the drunkard has nothing to do with it.
 - **Karma:** the Blood Demon Cult's art writes one named debt of 8 when it is learned. Using it costs only blood.
 - **Beasts** (`BEASTS.md`) learn no styles. They have trails of their own.
-- **Names:** schools the painter knew only by hearsay look exactly as everybody imagines them (`LORE.md`). Moves out of novels and other games are not used. Wudang and Tang stand inside the game and not in its title. A lawyer should look before a store page does.
+- **Names:** schools are the ones everybody knows from the tales (`LORE.md`). Moves out of novels and other games are not used. Wudang and Tang stand inside the game and not in its title. A lawyer should look before a store page does.
 
 ## Building it
 
