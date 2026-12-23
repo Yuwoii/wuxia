@@ -1,0 +1,298 @@
+{
+ "id": "yong",
+ "title": "House of Yong",
+ "han": "永字門",
+ "hand": "sword",
+ "answer": "It turns the blow aside with the edge and goes on with its own sentence where it was interrupted.",
+ "rule": "Your five cuts are one sentence. A deflect, a dodge or any skill is only a comma: strike again within a breath and the next cut follows.",
+ "price": "Nothing comes by itself. Pause longer than a breath, or be hurt, and the sentence starts again.",
+ "loop": "Two cuts, deflect his answer, the third cut, a Crescent, and cuts four and five land inside the opening he meant for himself. A good player ends every sentence and never begins two.",
+ "door": {
+  "tier": 1,
+  "who": "Elder Wen, last of the House",
+  "where": "Ferry Village, in the yard of the ruined school",
+  "trial": "Give the post five cuts. Between any two of them Elder Wen throws a pine cone. Turn it aside and finish the sentence."
+ },
+ "cuts": [
+  "Butterfly Loves the Flower: a turning cut all the way round, light on the feet, 18 damage and 18 balance.",
+  "The Immortal Points the Way: one long straight thrust of five metres, the full stop of the sentence, 34 damage and 40 balance."
+ ],
+ "skills": [
+  {
+   "id": "crescent",
+   "title": "Crescent",
+   "han": "殘月",
+   "verb": "send",
+   "does": "A curved edge of ink leaves the sword and flies twenty metres, through everyone in its way.",
+   "home": "The next cut carries you to the last foe it struck, up to nine metres.",
+   "when": "You press this when he is out of reach and walking away.",
+   "kind": "line",
+   "use": "tap",
+   "qi": 14,
+   "time": 0.42,
+   "hit": 0.16,
+   "reach": 20,
+   "damage": 20,
+   "poise": 18,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "Returning Moon",
+     "does": "At the end of its way it turns and cuts again coming back, half as hard."
+    },
+    {
+     "title": "Full Moon",
+     "does": "Slow and wide. It passes through walls and wipes arrows out of the air."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "ripple",
+   "title": "Ripple",
+   "han": "漣漪",
+   "verb": "open",
+   "does": "The point touches the ground and a ring runs out. Everyone within seven metres is shaken and thrown back.",
+   "home": "The next cut draws in everyone the ring threw back, in front of your blade.",
+   "when": "You press this when they stand all round you and you need room.",
+   "kind": "circle",
+   "use": "tap",
+   "qi": 24,
+   "time": 0.6,
+   "hit": 0.26,
+   "reach": 7.5,
+   "damage": 26,
+   "poise": 60,
+   "asks": "",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Rain on Water",
+     "does": "Everyone the ring strikes sends out a small ring of his own."
+    },
+    {
+     "title": "Two Rings",
+     "does": "A second ring follows from the same place, twice as wide and half as strong."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "rain",
+   "title": "Sword Rain",
+   "han": "劍雨",
+   "verb": "pour",
+   "does": "Eight swords of ink fall on foes within twenty metres, at most four on any one of them.",
+   "home": "The swords still in the air bend towards whoever your next cut strikes.",
+   "when": "You press this when several are far off, or a big one stands still.",
+   "kind": "field",
+   "use": "tap",
+   "qi": 38,
+   "time": 0.7,
+   "hit": 0.3,
+   "reach": 20,
+   "damage": 52,
+   "poise": 56,
+   "asks": "a foe who stands still while they fall",
+   "state": "",
+   "turns": [
+    {
+     "title": "Waiting Rain",
+     "does": "The swords hang above you. Each cut or deflect sends one at whoever you look at."
+    },
+    {
+     "title": "Standing Swords",
+     "does": "They stay in the ground six seconds. A Crescent or Ripple that touches them throws them again."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "dot",
+   "title": "Dot the Wrist",
+   "han": "點腕",
+   "verb": "stop",
+   "does": "Two fingers. His blow dies and that arm hangs numb for two seconds. A great foe's blow only comes late, and never twice running.",
+   "home": "After a blow that died, the next cut takes twice the balance.",
+   "when": "You press this when he raises his arm and you stand close.",
+   "kind": "strike",
+   "use": "tap",
+   "qi": 12,
+   "time": 0.34,
+   "hit": 0.12,
+   "reach": 3.4,
+   "damage": 13,
+   "poise": 28,
+   "asks": "before his windup is two thirds over",
+   "state": "",
+   "turns": [
+    {
+     "title": "Through the Sleeve",
+     "does": "You slip under the numb arm and stand at his back."
+    },
+    {
+     "title": "Two Wrists",
+     "does": "The numbness jumps to the nearest foe within three metres."
+    }
+   ],
+   "clips": 2,
+   "work": "system"
+  },
+  {
+   "id": "rein",
+   "title": "Rein In",
+   "han": "勒馬",
+   "verb": "leave",
+   "does": "A step back of five metres as soon as a cut has landed. The sword cuts level across the place you leave.",
+   "home": "If a blow falls on the place you left, the sentence jumps to its fifth cut.",
+   "when": "You press this when a circle closes under your own feet.",
+   "kind": "strike",
+   "use": "tap",
+   "qi": 14,
+   "time": 0.45,
+   "hit": 0.14,
+   "reach": 3.2,
+   "damage": 22,
+   "poise": 24,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "Step Aside",
+     "does": "Push a way and you go round him instead, ending at his shoulder."
+    },
+    {
+     "title": "Short Rein",
+     "does": "You go only two metres. Whoever lunges after you runs onto the point, shaken twice as much."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "trace",
+   "title": "Trace the Red",
+   "han": "描紅",
+   "verb": "repeat",
+   "does": "An ink outline repeats your last strike, line, circle or Rain from where you cast it, weaker, at half its qi. Each cast copies once.",
+   "home": "If cut four or five came last, it writes that cut, for eight qi.",
+   "when": "You press this when your last skill was cast from a better place.",
+   "kind": "call",
+   "use": "tap",
+   "qi": 12,
+   "time": 0.25,
+   "hit": 0.1,
+   "reach": 7.5,
+   "damage": 16,
+   "poise": 36,
+   "asks": "a skill already cast in a good place; costs half of it, at least 8; figures are for a copied Ripple",
+   "state": "",
+   "turns": [
+    {
+     "title": "Grey Hand",
+     "does": "The outline waits, ten seconds at most, and writes when you next deflect a blow."
+    },
+    {
+     "title": "From Behind",
+     "does": "It writes from the far side of the foe, back towards you."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  }
+ ],
+ "air": {
+  "skill": "ripple",
+  "does": "Cast in the air, you fall with it: the higher you were, the wider the ring."
+ },
+ "finishers": [
+  {
+   "id": "thousand",
+   "title": "A Thousand Tips, One Stroke",
+   "han": "千鋒一筆",
+   "does": "A thousand swords rise behind you, fall in six waves on everyone within twenty-two metres, and close as one last stroke.",
+   "time": 2.6,
+   "damage": 224,
+   "poise": 176,
+   "silhouette": "A small figure under a fan of a thousand swords.",
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "wild",
+   "title": "Wild Script",
+   "han": "狂草",
+   "does": "For six seconds the sentence has no end. The first cut follows the fifth, every cut reaches eight metres and one unbroken ribbon of ink runs through them all. You can still be hurt.",
+   "time": 6,
+   "damage": 170,
+   "poise": 130,
+   "silhouette": "A running figure inside one long, looping, ragged ribbon.",
+   "clips": 2,
+   "work": "clips"
+  }
+ ],
+ "footwork": {
+  "title": "The Hook",
+  "han": "趯",
+  "does": "Dodge again at the end of a dodge and you spring back to where you came from. Once, and nothing protects you on the way back."
+ },
+ "inner": {
+  "title": "Corrected in Red",
+  "han": "朱筆",
+  "does": "The blow that hurt you last shows its moment in red when it next comes. Deflect or dodge it then, and a third of what it cost you comes back."
+ },
+ "whole": {
+  "title": "Still Wet",
+  "han": "墨未乾",
+  "does": "Every cut hangs wet in the air where you made it. When a sentence held two commas, its fifth cut makes them all fall again at once, a third as hard."
+ },
+ "meetings": [
+  {
+   "with": "wudang",
+   "title": "Moon in the Clouds",
+   "does": "A Crescent that enters the wheel of Cloud Hands runs once round it and leaves the way you look, with everything else that was caught."
+  },
+  {
+   "with": "Tied",
+   "title": "The Swung Cord",
+   "does": "A Ripple that throws one of two tied foes swings the other round on the cord, and he strikes whoever stands in the circle."
+  }
+ ],
+ "one": "It never gives up the fifth cut: each deflect, Dot or Rein In is a comma inside the boss's own chain, so the long thrust lands while he recovers.",
+ "many": "Ripple throws them out, the next cut draws them in, cut four turns through all of them, and the Hook leaves before the two who may strike do so.",
+ "weak": "Whoever holds a raised blow and lets the breath run out, and three who strike from three sides. It has no trick for what it cannot read.",
+ "foe": "A master of the House deflects you between two of your own cuts and goes on with exactly the cut that was due, so you learn to count to five. Turn that fifth cut aside three times and you may take Dot the Wrist.",
+ "calls": [
+  "Intent",
+  "Interrupt",
+  "Displace",
+  "Hit",
+  "Nature",
+  "Missile"
+ ],
+ "clips_own": 12,
+ "small": {
+  "skills": [
+   "crescent",
+   "ripple",
+   "rain"
+  ],
+  "finisher": "thousand"
+ },
+ "boss": 1.05,
+ "band": 1.0,
+ "sources": [
+  "The eight strokes of the character for forever as the root of all writing, as in docs/LORE.md; Rein In is the level stroke, the Hook is the hook: names standard, checked by the lore page",
+  "One-stroke writing, linked with Zhang Zhi: Zhang Huaiguan, Shu Duan, middle scroll, says his urgent cursive was completed in one stroke: checked on Wikisource 2026-12-23",
+  "The brush breaks off, the intent goes on (saying about calligraphy): unchecked",
+  "Intent before the brush, in the Battle Plan of the Brush ascribed to Lady Wei: checked by the lore page",
+  "Zhang Xu's cursive grew after he saw Lady Gongsun's sword dance: preface to Du Fu's poem: unchecked, the page could not be fetched",
+  "Tracing red characters, how children learn to write; a teacher's corrections in red ink: common custom, unchecked",
+  "Striking points on the body with the fingers, as in old tales of martial art: unchecked",
+  "Butterfly Loves the Flower, The Immortal Points the Way: old names of sword postures, already in the game: unchecked"
+ ]
+}

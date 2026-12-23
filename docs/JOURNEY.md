@@ -26,9 +26,9 @@ region deeper and fight again", which is the most common complaint about this ge
 
 ## Something to learn at every level
 
-phish wants many different skills and finishers, by style: Wudang, Tang poison, a fire clan, demons, the drunken fighter, and really different ones, not one skill in five colours. **The styles themselves are designed in a thread of their own.** This is the place they get in the climb, a proposal until that design is ready:
+phish wants many different skills and finishers, by style: Wudang, Tang poison, a fire clan, demons, the drunken fighter, and really different ones, not one skill in five colours. **The twelve styles are in [ARTS.md](ARTS.md).** This is the place they get in the climb:
 
-- **The first style from tier 2,** about twenty minutes in. Then a new door about every tier and a half. By the ending a player knows about four.
+- **The first style from tier 2,** about twenty minutes in. Then doors at 3, 4, 6, 7 and 8, and on the further climb at 10, 12, 13, 15 and 17. By the ending a player has about four whole, or a piece of seven.
 - **A style is found** at a person or a place, and begins with a trial. Never in a menu.
 - **One step in an art with every level**, about 80 until the ending and 110 after it. A skill for 1, 2 or 3, the finisher on T, or a real choice between two ways to use one.
 - **Mixing is free** outside a fight. No style opens a gate, and the best build stays within 25% of the plainest.

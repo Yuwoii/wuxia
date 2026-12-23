@@ -1,0 +1,300 @@
+{
+ "id": "drunken",
+ "title": "Drunken Fist",
+ "han": "醉八仙拳",
+ "hand": "empty",
+ "answer": "He has already fallen over, on purpose and exactly where he meant to: the swing goes through the air above him and the man who charges trips on him.",
+ "rule": "Dodge is a fall. For one breath swings and arrows pass over you, and chargers trip on you. Any button gets you up, each its own way.",
+ "price": "There is no block, only the deflect. Stamps, and any blow after that breath, hurt half again while you lie.",
+ "loop": "Fall under the swing, get up heels first into his chin, stumble into him elbow first, press a cup on him so that his next blow hits his friend, and fall over before the third man arrives.",
+ "door": {
+  "tier": 3,
+  "who": "Du Nine-Tenths, a clown: nine tenths of it is acting. The white took the other seven of his troupe, so he plays all Eight Immortals alone. His gourd holds cold tea",
+  "where": "The waterside stage on the quay of Lantern Town, in the gorge",
+  "trial": "In the middle of Du's play: let four of his blows pass over you or trip on you, and get up a different way each time."
+ },
+ "cuts": [
+  "Zhang Guolao's donkey: hands on the ground, both heels go up under the chin. This is also how Strike gets up from a fall.",
+  "He trips over his own foot, flies four metres and arrives elbow first, then leans on the foe like an old friend."
+ ],
+ "skills": [
+  {
+   "id": "jade",
+   "title": "Jade Mountain",
+   "han": "玉山將崩",
+   "verb": "topple",
+   "does": "Stagger on, leaning further back, out of reach of swings. Let go and fall on him with your whole weight, harder the longer you leaned.",
+   "home": "You end lying down with a fresh breath, so all four ways of getting up are open.",
+   "when": "You press this when you have a moment and he has his feet together.",
+   "kind": "strike",
+   "use": "hold",
+   "qi": 22,
+   "time": 0.5,
+   "hit": 0.35,
+   "reach": 3.5,
+   "damage": 36,
+   "poise": 66,
+   "asks": "the full lean, 0.8 s, while walking",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Landslide",
+     "does": "You roll on over him and flatten the next two foes behind."
+    },
+    {
+     "title": "Feather Bed",
+     "does": "A light foe stays pinned under you until you get up. Others hesitate to strike."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "cup",
+   "title": "Guest's Cup",
+   "han": "碧筒勸酒",
+   "verb": "toast",
+   "does": "Press a leaf cup on him. Push left or right: his next blow goes a wide step to that side, into whoever stands there.",
+   "home": "Offered from the floor, he has to bend: his next blow goes into the ground and trips him.",
+   "when": "You press this when his friend stands right beside him.",
+   "kind": "mark",
+   "use": "direction",
+   "qi": 14,
+   "time": 0.5,
+   "hit": 0.22,
+   "reach": 3,
+   "damage": 6,
+   "poise": 20,
+   "asks": "early in his windup, else the next blow. No great foe twice running",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Bottoms Up",
+     "does": "If the wide blow hits another foe, both lose balance as if they had tripped."
+    },
+    {
+     "title": "Long Arm",
+     "does": "The cup reaches eight metres and draws him three steps closer to drink it."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "shoe",
+   "title": "The Shoe",
+   "han": "藍采和踢靴",
+   "verb": "fling",
+   "does": "Kick your shoe off, sixteen metres. It spoils his aim and bounces up. Stand under it, and it flies again free, twice at most.",
+   "home": "From the floor both feet go: a second shoe follows. Nobody asks whose it is.",
+   "when": "You press this when an archer draws and you are far away.",
+   "kind": "line",
+   "use": "tap",
+   "qi": 10,
+   "time": 0.4,
+   "hit": 0.16,
+   "reach": 16,
+   "damage": 12,
+   "poise": 14,
+   "asks": "be where it comes down, for the free kicks",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Wrong Foot",
+     "does": "It jumps from head to head, three foes at most, and comes down behind the last."
+    },
+    {
+     "title": "Flower Basket",
+     "does": "It turns round by itself and hits the back of his head on its way home."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "drum",
+   "title": "Fish Drum",
+   "han": "魚鼓",
+   "verb": "drum",
+   "does": "Two light slaps, and each delays the blow he is raising by a third of a second. Press again on the beat for the heavy one.",
+   "home": "From the floor you drum on his shins, and the heavy beat trips him.",
+   "when": "You press this when his blow would come a moment too soon.",
+   "kind": "strike",
+   "use": "again",
+   "qi": 16,
+   "time": 0.6,
+   "hit": 0.45,
+   "reach": 2.4,
+   "damage": 26,
+   "poise": 38,
+   "asks": "press again on the heavy beat",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Both Cheeks",
+     "does": "The light slaps go to two foes, and hold both blows back to the same moment."
+    },
+    {
+     "title": "Empty Belly",
+     "does": "The heavy beat booms through him and shakes everyone within three and a half metres."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "seat",
+   "title": "Take a Seat",
+   "han": "國舅就座",
+   "verb": "sit",
+   "does": "Sit down on whoever is close, and drink. Each swig makes your next fall shake the ground three metres wider, three swigs at most.",
+   "home": "Swings pass over you while you sit. Dodge off the seat, and your breath is fresh.",
+   "when": "You press this when the others are still on their way.",
+   "kind": "strike",
+   "use": "hold",
+   "qi": 12,
+   "time": 0.5,
+   "hit": 0.35,
+   "reach": 2.2,
+   "damage": 14,
+   "poise": 70,
+   "asks": "three swigs, half a second each",
+   "state": "Tied",
+   "turns": [
+    {
+     "title": "Court Is in Session",
+     "does": "Common foes in front of you wait politely until you stand up."
+    },
+    {
+     "title": "The Stool Too",
+     "does": "When you get up, the stool slides eight metres and bowls over whoever it meets."
+    }
+   ],
+   "clips": 2,
+   "work": "system"
+  },
+  {
+   "id": "loan",
+   "title": "Borrowed Sword",
+   "han": "呂祖借劍",
+   "verb": "borrow",
+   "does": "Stagger against him and make one wide, sober cut with his weapon. For two seconds he looks for it. A great foe's next blow comes late.",
+   "home": "From the floor you pull yourself up by his weapon, and it comes along.",
+   "when": "You press this when his weapon is longer than your arms.",
+   "kind": "strike",
+   "use": "tap",
+   "qi": 18,
+   "time": 0.5,
+   "hit": 0.3,
+   "reach": 3.6,
+   "damage": 26,
+   "poise": 28,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "Three More",
+     "does": "It stays for your next three cuts, and they reach a metre further."
+    },
+    {
+     "title": "Returned with Thanks",
+     "does": "The cut becomes a throw, handle first, twelve metres, at the next foe."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  }
+ ],
+ "air": {
+  "skill": "shoe",
+  "does": "An overhead kick: the shoe hits half again as hard, and you land lying with a fresh breath."
+ },
+ "finishers": [
+  {
+   "id": "donkey",
+   "title": "The Paper Donkey",
+   "han": "倒騎紙驢",
+   "does": "Zhang Guolao. Unfold a paper donkey, spit wine on it, sit on it backwards and wave. It bolts three times through everybody and kicks the last one out of sight.",
+   "time": 3.6,
+   "damage": 170,
+   "poise": 150,
+   "silhouette": "A rider sitting backwards on a bolting donkey, gourd raised",
+   "clips": 2,
+   "work": "One donkey model from the porter's pack animals or a horse, three passes along lines, the unfolding as an effect. No riding system"
+  },
+  {
+   "id": "nap",
+   "title": "Li Steps Out",
+   "han": "鐵拐離魂",
+   "does": "Iron-Crutch Li. You pass out. Your soul gets up from the snoring body and fights for six seconds, untouchable. Blows at the sleeper miss: he turns over, and his neighbour is struck.",
+   "time": 6,
+   "damage": 50,
+   "poise": 140,
+   "silhouette": "A man snoring on his back, his shadow rising out of him",
+   "clips": 1,
+   "work": "Pass out = fall back, wake = get up, both reused. The soul plays normal cuts in an ink material. Foes aim at the body (Aim). Damage is the waking kick only, without your own cuts"
+  }
+ ],
+ "footwork": {
+  "title": "Old Friend",
+  "han": "勾肩搭背",
+  "does": "Fall toward a foe who is close, and you catch yourself on his neck, swing round and stand behind his back. Under a great foe you roll between the legs. His blow goes where you were."
+ },
+ "inner": {
+  "title": "The Drunk and the Cart",
+  "han": "醉者墜車",
+  "does": "Thrown by a blow, push the way you fly and press Dodge: you roll with it and are on your feet at once. The wound stays, the helpless moment is gone."
+ },
+ "whole": {
+  "title": "The Eight Fall Down",
+  "han": "八仙同醉",
+  "does": "Each blow that passes over you or trips on you seats an Immortal beside the fight, in bare outline. When eight sit there, your next fall brings them all down, on everybody within ten metres."
+ },
+ "meetings": [
+  {
+   "with": "fire",
+   "title": "The Flaming Cup",
+   "does": "A cup pressed on a burning foe goes up: a cone of flame four metres long, to the side you chose for his blow. It eats the fire on him."
+  },
+  {
+   "with": "tang",
+   "title": "Bad Wine",
+   "does": "A foe with Venom who drinks your cup feels all of it bite with his next, wide blow, and whoever that blow hits takes the same count."
+  }
+ ],
+ "one": "Swings pass over, charges trip, and rolling out of a stamp's mark counts too. Each takes his balance and fills your qi, the cup sends every second blow wide, and Jade Mountain spends the opening.",
+ "many": "Every fall, cup and stool turns one bandit into the thing the next one trips over, so he wants to be in the thickest of it.",
+ "weak": "Whoever stamps, and whoever waits: stone guardians and seal bearers from above, burning ground from below, and the iron body, which neither swings wide nor ever charges.",
+ "foe": "Du falls under your cuts, gets up inside your guard and offers you a cup, after which your own next cut goes wide to the side he leaned to: aim it the other way and it lands. Do not strike him on the floor, wait one breath and hit him as he gets up. Throw his shoe back three times and The Shoe is yours (the third is not from his own feet).",
+ "calls": [
+  "Aim",
+  "Intent",
+  "Interrupt",
+  "Seize",
+  "Displace",
+  "Hit",
+  "Status",
+  "Missile",
+  "Nature"
+ ],
+ "clips_own": 18,
+ "small": {
+  "skills": [
+   "jade",
+   "cup",
+   "shoe"
+  ],
+  "finisher": "donkey"
+ },
+ "boss": 0.92,
+ "band": 0.65,
+ "sources": [
+  "Song of the Drunken Eight Immortals in the boxing manual Quanjing quanfa beiyao, Qing, eight verses, one for each Immortal, with the refrain 'let him have his way' and 'though it looks like ..., it must be ...'. This is the rule and gave six of the moves: checked on Chinese Wikisource (dating of the manual itself: disputed)",
+  "Zhuangzi 19: the drunk who falls from the cart is hurt and does not die, because his spirit is whole: checked",
+  "Shishuo xinyu 14: Ji Kang drunk 'leaned like a mountain of jade about to collapse': checked",
+  "Taiping guangji 30: Zhang Guo folds his white donkey like paper and spits water on it to have it back: checked. That he rides backwards: folk tradition, unchecked",
+  "Youyang zazu 7: drinking from a lotus leaf through its stem, the 'green tube cup': checked. He Xiangu holding it is ours",
+  "Lan Caihe with one shoe on and one foot bare; Li Tieguai's soul leaving the body: folk tradition, unchecked",
+  "The drunk who is sober, and the clown with tea in the gourd: ours. Du after Du Kang, legendary maker of the first wine: by LORE.md, unchecked"
+ ]
+}
