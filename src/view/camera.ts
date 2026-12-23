@@ -77,6 +77,11 @@ export class ChaseCamera {
       const side = Math.sin(Math.atan2(p.vx, p.vz) - this.yaw);
       this.yaw += side * dt * (p.state === 'ride' ? 1.7 : 0.95);
     }
+    if (p.state === 'wall' && p.side && !this.lock && this.idle > 0.25) {
+      // Round behind the run and a little off the wall, or the eaves come between.
+      const out = angleDelta(p.yaw, yawTo(0, 0, -p.wallX, -p.wallZ)) * 0.22;
+      this.yaw = dampAngle(this.yaw, p.yaw + out, 3.5, dt);
+    }
     const fly = p.state === 'fly' || p.state === 'ride';
     const boss = this.w.boss ? 1.6 : 0;
     this.distance = damp(this.distance, (fly ? 8.5 : 5.4) + boss + (this.lock ? 0.9 : 0) + clamp(speed - 8, 0, 20) * 0.07, 3, dt);
@@ -102,12 +107,14 @@ export class ChaseCamera {
     const dz = -Math.cos(yaw) * cp;
     const wall = p.state === 'wall' && p.side ? 2.1 : 0;
     this.off.set(damp(this.off.x, p.wallX * wall, wall ? 7 : 3, dt), damp(this.off.y, p.wallZ * wall, wall ? 7 : 3, dt));
+    // Tiles and horns stand up from a roof, so a wall runner needs more room over it.
+    const over = p.state === 'wall' ? 0.6 : 0;
     let free = wanted;
     for (let s = 0.5; s <= wanted; s += 0.3) {
       const cx = this.focus.x + this.off.x + dx * s;
       const cy = this.focus.y + dy * s;
       const cz = this.focus.z + this.off.y + dz * s;
-      if (cy < Math.max(0.25, this.w.terrain.height(cx, cz) + 0.3) || this.w.blocked(cx, cz, cy - 0.7, 0.9)) {
+      if (cy < Math.max(0.25, this.w.terrain.height(cx, cz) + 0.3) || this.w.blocked(cx, cz, cy - 0.7 - over, 0.9 + over)) {
         free = Math.max(0.9, s - 0.35);
         break;
       }
