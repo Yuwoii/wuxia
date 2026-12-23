@@ -24,7 +24,7 @@
    "title": "Shadow Swap",
    "han": "移形換影",
    "verb": "swap",
-   "does": "Blink up to 10 m to trade places with your puppet. Both of you cut the enemy between you. {d} damage. Invincible during the Blink.",
+   "does": "Blink up to 10 m to trade places with your puppet. Both of you cut the enemy between you. Invincible during the Blink.",
    "home": "At the last moment, the attack hits the puppet without breaking it.",
    "when": "Use it to escape an attack and reach the enemy's back.",
    "kind": "strike",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "10 m range",
+   "per": ""
   },
   {
    "id": "fling",
    "title": "Flying Corpse Throw",
    "han": "飛屍擲",
    "verb": "hurl",
-   "does": "Throw the puppet 9 m through all enemies. {d} damage. It stays behind the last one for 1 s.",
+   "does": "Throw the puppet through all enemies. It stays behind the last one for 1 s.",
    "home": "It repeats your next cut as soon as it lands.",
    "when": "Use it on archers and stragglers.",
    "kind": "line",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "9 m line",
+   "per": ""
   },
   {
    "id": "embrace",
    "title": "Dead Man's Embrace",
    "han": "死人抱",
    "verb": "embrace",
-   "does": "The puppet grabs an enemy within 9 m. Root 3 s, heavy enemies 1.5 s. {b} balance damage. Bosses: Interrupt 1 light attack, never twice in a row.",
+   "does": "The puppet grabs an enemy. Root 3 s, heavy enemies 1.5 s. Bosses: Interrupt 1 light attack, never twice in a row.",
    "home": "It keeps repeating your cuts while it holds on.",
    "when": "Use it to hold one strong enemy.",
    "kind": "call",
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 1,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "9 m range",
+   "per": ""
   },
   {
    "id": "sleeves",
    "title": "Thousand Blade Sleeves",
    "han": "千刃袖",
    "verb": "whirl",
-   "does": "Hold to wind up while walking. Release and the puppet spins with blades. {d} damage and {b} balance damage within 4 m.",
+   "does": "Hold to wind up while walking. Release and the puppet spins with blades.",
    "home": "No enemy targets you during the spin, even if you walk.",
    "when": "Use it when enemies crowd around the puppet.",
    "kind": "circle",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "4 m radius",
+   "per": ""
   },
   {
    "id": "apart",
    "title": "Scattered Limbs",
    "han": "分屍陣",
    "verb": "scatter",
-   "does": "The puppet splits into 3 pieces that fly up to 6 m. Recast to call them back. {d} damage and {b} balance damage in total.",
+   "does": "The puppet splits into 3 pieces that fly out. Recast to call them back.",
    "home": "Before you Recast, each piece repeats your next cut.",
    "when": "Use it on scattered enemies.",
    "kind": "circle",
@@ -172,14 +184,17 @@
     }
    ],
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "6 m radius",
+   "per": "out and back"
   },
   {
    "id": "living",
    "title": "Living Puppet Art",
    "han": "活人傀儡術",
    "verb": "possess",
-   "does": "Control an enemy who has to Kneel for 6 s. It repeats your cuts against other enemies. {d} damage. Bosses hit themselves until they get up.",
+   "does": "Control an enemy who has to Kneel for 6 s. It repeats your cuts against other enemies. Bosses hit themselves until they get up.",
    "home": "Your puppet repeats your cuts too, even while you move.",
    "when": "Use it when one enemy kneels and the others still stand.",
    "kind": "mark",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "9 m range",
+   "per": "over 6 s"
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "hands",
    "title": "Hands of the Puppet God",
    "han": "傀神之手",
-   "does": "2 giant hands grab an enemy, control it for 3 steps and drop it. {d} damage and {b} balance damage.",
+   "does": "2 giant hands grab an enemy, control it for 3 steps and drop it.",
    "time": 2.6,
    "damage": 180,
    "poise": 150,
    "silhouette": "Two giant hands in the sky, a foe hanging between them",
    "clips": 1,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "1 enemy",
+   "per": ""
   },
   {
    "id": "house",
    "title": "Hundred Ghosts Parade",
    "han": "百鬼夜行",
-   "does": "12 puppets drop among the enemies. For 6 s they Taunt and repeat every cut, then attack together. {d} damage and {b} balance damage in total.",
+   "does": "12 puppets drop among the enemies. For 6 s they Taunt and repeat every cut, then attack together.",
    "time": 1.2,
    "damage": 210,
    "poise": 130,
    "silhouette": "Twelve figures hanging in the air, one standing below",
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "all enemies nearby",
+   "per": "over 6 s"
   }
  ],
  "footwork": {

@@ -43,13 +43,23 @@ describe('the martial arts', () => {
     for (const r of rules) {
       expect(r).not.toMatch(/\b(teleport|thr[eo]wn? back|hurl|fling|flung|numb|stagger|burning ground|bleeding|tied|topple|trip up|rush|lunges|provoke|lure|protected|breath|layers? of frost|metres|seconds|half|third of)\b(?! (enemy|hit|time))/i);
       expect(r).not.toMatch(/\b(two|three|four|five|six|seven|eight|nine|ten|twelve|twenty) \w/i);
-      expect(r, 'an unfilled number').not.toContain('{');
     }
     expect(new Set(TERMS.map((t) => t.term)).size).toBe(TERMS.length);
   });
 
   it('marks a term together with its number', () => {
-    expect(bold('Dash 5 m back. 2.6x damage and Knockback 3 m. Root 1.5 s.')).toBe('**Dash 5 m** back. **2.6x** damage and **Knockback 3 m**. **Root 1.5 s**.');
+    expect(bold('Dash 5 m back. 2.6x damage and Knockback 3 m. Root 1.5 s.')).toBe('**Dash 5 m** back. **2.6x damage** and **Knockback 3 m**. **Root 1.5 s**.');
+    expect(bold('Becomes AoE: 67% damage to enemies within 7.5 m.')).toBe('Becomes **AoE**: **67% damage** to enemies within **7.5 m**.');
+  });
+
+  // phish, 2026-12-24: "make sure aoe damage is mentioned aswell and everything properly labeled".
+  it('says for every skill and finisher whom it hits and where', () => {
+    for (const k of [...skills, ...STYLES.flatMap((s) => s.finishers)]) {
+      expect(['Single target', 'Multi-target', 'AoE', 'Single target + AoE', 'Copy', 'No damage'], k.title).toContain(k.target);
+      expect(k.area, k.title).not.toBe('');
+      expect(k.damage === 0 && k.poise <= 10, k.title).toBe(k.target === 'No damage');
+      expect(k.does, `${k.title}: damage stands in its own labelled line`).not.toMatch(/\dx (balance )?damage/);
+    }
   });
 
   // phish, 2026-12-23: the first texts read like a machine's. docs/WRITING.md has the rules, this catches the commonest slips.

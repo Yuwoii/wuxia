@@ -24,7 +24,7 @@
    "title": "Plum Blossom Needles",
    "han": "梅花針",
    "verb": "pierce",
-   "does": "Throw 5 needles. {d} damage in total. Within 4 m: 3 stacks of Black Venom. Farther away, up to 12 m: 1 stack.",
+   "does": "Throw 5 needles. Within 4 m: 3 stacks of Black Venom. Farther away: 1 stack.",
    "home": "Against a raised weapon all 5 needles hit at any range.",
    "when": "Use it up close when an enemy raises a weapon.",
    "kind": "line",
@@ -40,7 +40,7 @@
    "turns": [
     {
      "title": "Scattered Petals",
-     "does": "Hits up to 5 enemies with 1 stack each."
+     "does": "Multi-target: up to 5 enemies, 1 stack each."
     },
     {
      "title": "Sleeve Pin",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "12 m range",
+   "per": "in 5 hits, with the first Venom trigger"
   },
   {
    "id": "dust",
    "title": "White Bone Powder",
    "han": "白骨散",
    "verb": "cloud",
-   "does": "Throw a cloud that lasts 5 s. Adds White Venom to enemies inside and hides you from archers. {d} damage in total.",
+   "does": "Throw a cloud that lasts 5 s. Adds White Venom to enemies inside and hides you from archers.",
    "home": "Needles thrown through the cloud also add White Venom.",
    "when": "Use it on a group or against archers.",
    "kind": "field",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "cloud, thrown up to 9 m",
+   "per": "with Venom, over 5 s"
   },
   {
    "id": "tomb",
    "title": "Tomb Guardian Crossbow",
    "han": "守陵弩",
    "verb": "set",
-   "does": "Place a crossbow for 12 s. It fires 3 bolts at the next enemy within 6 m that raises a weapon. {d} damage and White Venom.",
+   "does": "Place a crossbow for 12 s. It fires 3 bolts at the next enemy that raises a weapon. Adds White Venom.",
    "home": "Hit it with a needle to fire it at once.",
    "when": "Use it where you expect the next fight.",
    "kind": "call",
@@ -110,7 +116,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "6 m range",
+   "per": "in 3 hits, with Venom"
   },
   {
    "id": "dip",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 2,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "your next 3 hits",
+   "per": "from the added Venom"
   },
   {
    "id": "shadow",
    "title": "Shadow Biting Sand",
    "han": "射影沙",
    "verb": "spread",
-   "does": "Mark an enemy within 10 m. The next time its Venom triggers, up to 5 stacks trigger again after 0.5 s and hit all enemies within 3 m.",
+   "does": "Mark an enemy. The next time its Venom triggers, up to 5 stacks trigger again after 0.5 s and hit all enemies around it.",
    "home": "The second trigger also gives qi.",
    "when": "Use it on a heavily poisoned enemy with others nearby.",
    "kind": "mark",
@@ -172,14 +184,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target + AoE",
+   "area": "10 m range, then 3 m radius",
+   "per": "at 5 stacks of Venom"
   },
   {
    "id": "bow",
    "title": "Bowing Crossbow",
    "han": "低頭弩",
    "verb": "bow",
-   "does": "Hold to bow, release to fire a bolt at close range. {d} damage, White Venom and Knockback. Closer enemies fly farther.",
+   "does": "Hold to bow, release to fire a bolt. Adds White Venom. Knockback, farther the closer the enemy is.",
    "home": "Release at the last moment and the enemy's attack misses you.",
    "when": "Use it on an enemy right in front of you when you need space.",
    "kind": "strike",
@@ -195,7 +210,7 @@
    "turns": [
     {
      "title": "Deep Bow",
-     "does": "At full Hold the bolt hits everyone in a line. No Knockback."
+     "does": "At full Hold the bolt becomes AoE and hits everyone in a line. No Knockback."
     },
     {
      "title": "Venom Burst",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "4 m range",
+   "per": ""
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "drawers",
    "title": "Rain of Ten Thousand Needles",
    "han": "滿天花雨",
-   "does": "Fire needles at all enemies in front of you. {d} damage, Black and White Venom. Interrupt their next 2 attacks.",
+   "does": "Fire needles at all enemies in front of you. Adds Black and White Venom. Interrupt their next 2 attacks.",
    "time": 2.4,
    "damage": 186,
    "poise": 110,
    "silhouette": "A small figure before a towering wall of open drawers",
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "everyone in front of you",
+   "per": ""
   },
   {
    "id": "seven",
    "title": "Seven Steps to the Grave",
    "han": "七步斷魂",
-   "does": "Mark an enemy. Each of its next 7 steps or attacks hurts more than the last. {d} damage in total.",
+   "does": "Mark an enemy. Each of its next 7 steps or attacks hurts more than the last.",
    "time": 1.5,
    "damage": 215,
    "poise": 80,
    "silhouette": "One man walking off, one frozen in the middle of a stride",
    "clips": 2,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "1 marked enemy",
+   "per": "over 7 steps or attacks"
   }
  ],
  "footwork": {

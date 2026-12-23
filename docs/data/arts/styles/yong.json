@@ -15,7 +15,7 @@
   "trial": "Hit the training post 5 times. Between 2 of the cuts, deflect a pine cone and finish the combo."
  },
  "cuts": [
-  "Cut 4, Butterfly Among Flowers: 1.8x damage and 1.8x balance damage to all enemies around you.",
+  "Cut 4, Butterfly Among Flowers: 1.8x AoE damage and 1.8x balance damage to all enemies around you.",
   "Cut 5, Immortal Points the Way: 5 m thrust. 3.4x damage and 4x balance damage."
  ],
  "skills": [
@@ -24,7 +24,7 @@
    "title": "Waning Moon Slash",
    "han": "殘月斬",
    "verb": "send",
-   "does": "Send out a crescent of sword qi that flies 20 m through all enemies. {d} damage.",
+   "does": "Send out a crescent of sword qi that flies through all enemies.",
    "home": "Your next cut lets you Dash up to 9 m to the last enemy hit.",
    "when": "Use it on enemies out of reach.",
    "kind": "line",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "20 m line",
+   "per": ""
   },
   {
    "id": "ripple",
    "title": "Rippling Water Sword",
    "han": "漣漪劍",
    "verb": "open",
-   "does": "Strike the ground. {d} damage, {b} balance damage and Knockback to all enemies within 7 m.",
+   "does": "Strike the ground. Knockback to all enemies around you.",
    "home": "Your next cut applies Pull and brings those enemies in front of you.",
    "when": "Use it when you are surrounded.",
    "kind": "circle",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "7.5 m radius",
+   "per": ""
   },
   {
    "id": "rain",
    "title": "Sword Rain",
    "han": "劍雨",
    "verb": "pour",
-   "does": "8 swords fall on enemies within 20 m, up to 4 on the same target. {d} damage in total.",
+   "does": "8 swords fall on the enemies around you, up to 4 on the same enemy.",
    "home": "Swords still in the air turn toward the enemy your next cut hits.",
    "when": "Use it on scattered enemies or a large one standing still.",
    "kind": "field",
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "20 m radius",
+   "per": "to an enemy hit by 4 swords, 1.3x per sword"
   },
   {
    "id": "dot",
    "title": "Meridian Sealing Finger",
    "han": "封脈指",
    "verb": "stop",
-   "does": "Strike a pressure point. {d} damage, Interrupt, and the enemy cannot attack for 2 s. Elites: Delay only, never twice in a row.",
+   "does": "Strike a pressure point. Interrupt, and the enemy cannot attack for 2 s. Elites: Delay only, never twice in a row.",
    "home": "If you Interrupt an attack, your next cut deals 2x balance damage.",
    "when": "Use it up close when an enemy raises a weapon.",
    "kind": "strike",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "3.4 m range",
+   "per": ""
   },
   {
    "id": "rein",
    "title": "Rein at the Cliff",
    "han": "懸崖勒馬",
    "verb": "leave",
-   "does": "After a cut lands, Dash 5 m back and slash the spot you left. {d} damage.",
+   "does": "After a cut lands, Dash 5 m back and slash the spot you left.",
    "home": "If an attack hits the spot you left, your combo skips to cut 5.",
    "when": "Use it when the ground under you is about to be struck.",
    "kind": "strike",
@@ -172,7 +184,10 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "3.2 m arc",
+   "per": ""
   },
   {
    "id": "trace",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Copy",
+   "area": "same as the copied skill",
+   "per": "for a copied Rippling Water Sword"
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "thousand",
    "title": "Ten Thousand Swords Descend",
    "han": "萬劍齊落",
-   "does": "6 waves of swords hit all enemies within 22 m. {d} damage and {b} balance damage in total.",
+   "does": "6 waves of swords hit all enemies around you.",
    "time": 2.6,
    "damage": 224,
    "poise": 176,
    "silhouette": "A small figure under a fan of a thousand swords.",
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "22 m radius",
+   "per": "in 6 waves"
   },
   {
    "id": "wild",
    "title": "Wild Cursive Sword",
    "han": "狂草劍",
-   "does": "For 6 s your combo loops without end and every cut reaches 8 m. {d} damage in total. You are not Invincible.",
+   "does": "For 6 s your combo loops without end and every cut reaches 8 m. You are not Invincible.",
    "time": 6,
    "damage": 170,
    "poise": 130,
    "silhouette": "A running figure inside one long, looping, ragged ribbon.",
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "8 m arc",
+   "per": "over 6 s"
   }
  ],
  "footwork": {

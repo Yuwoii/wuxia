@@ -1,4 +1,11 @@
 Name,Kind,Means
+"Single target","Who it hits","Hits 1 enemy"
+"Multi-target","Who it hits","Hits several enemies, up to the number named. Each takes the full damage"
+"AoE","Who it hits","Area of effect. Hits every enemy in the area, and each takes the full damage unless the skill says otherwise"
+"Damage","Numbers","Taken from health. 1x is one basic cut"
+"Balance damage","Numbers","Taken from balance, the enemy's second bar. When it is empty, the enemy has to Kneel. 1x is one basic cut"
+"Qi","Numbers","What skills on 1, 2 and 3 cost"
+"Intent","Numbers","What finishers on T cost. A full bar is 100"
 "Dash","You move","Move fast along the ground. Walls stop you"
 "Blink","You move","Appear at another place at once. Nothing on the way matters"
 "Leap","You move","Move through the air and land"
