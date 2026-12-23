@@ -10,7 +10,7 @@ export const WORLD: Record<string, Words> = {
     Tier20: { Says: 'Nothing stands above you, and time cannot touch you. Your name may stand on the stone of the Sword Saint.' },
   },
   twists: {
-    splash: { Han: '散霧', Title: 'Splitting Mist', Rule: 'Every enemy you kill splits into 2 small mistlings' },
+    splash: { Han: '裂霧', Title: 'Splitting Mist', Rule: 'Every enemy you kill splits into 2 small mistlings' },
   },
   foes: {
     wolf: { Han: '蒼狼', Title: 'Pale wolf' },
