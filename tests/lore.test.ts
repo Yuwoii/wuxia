@@ -59,7 +59,7 @@ describe('the ending', () => {
   it('gives its treasures in order, the last with the Martial Saint', () => {
     const tiers = GIFTS.map((g) => g.tier);
     expect(tiers).toEqual([...tiers].sort((a, b) => a - b));
-    expect(tiers.map((t) => TIERS[t - 1].han)).toEqual(['靈丹', '大宗師', '武王', '武聖']);
+    expect(tiers.map((t) => TIERS[t - 1].han)).toEqual(['結丹', '大宗師', '武王', '武聖']);
   });
 });
 

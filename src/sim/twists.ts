@@ -15,14 +15,14 @@ export interface Twist {
 }
 
 export const TWISTS: Twist[] = [
-  { id: 'splash', han: '潑墨', name: 'Splitting Ink', rule: 'Every enemy you kill splits into two small ink droplets that attack you', tier: 2, teach: 1 },
-  { id: 'guests', han: '客串', name: 'Uninvited Guests', rule: 'Enemies from other regions take the place of the usual ones', tier: 3, teach: 1.05 },
-  { id: 'seals', han: '落印', name: 'Burning Ground', rule: 'The ground where an enemy dies bursts into flame twice. Step away from it', tier: 4, teach: 1.05 },
-  { id: 'night', han: '夜行', name: 'Night Raid', rule: 'Enemies see less than half as far. Strike one that has not noticed you for 4 times the damage', tier: 5, teach: 1 },
-  { id: 'breath', han: '一氣呵成', name: 'Single Breath', rule: 'You cannot eat herbs and your qi does not recover. Every kill restores health and qi', tier: 6, teach: 1.2 },
-  { id: 'outline', han: '白描', name: 'Phantom Bodies', rule: 'You can only hurt enemies while they attack or stagger', tier: 7, teach: 1.25 },
-  { id: 'thunder', han: '天雷', name: 'Heavenly Thunder', rule: 'Lightning strikes every 4 seconds during a fight. It hits enemies too', tier: 8, teach: 1.15 },
-  { id: 'edgeless', han: '無鋒', name: 'Blunt Blades', rule: 'Your cuts deal very little damage, but break balance twice as fast. Kill enemies while they kneel', tier: 9, teach: 1.2 },
+  { id: 'splash', han: '潑墨', name: 'Splitting Ink', rule: 'Every enemy you kill splits into 2 small ink droplets', tier: 2, teach: 1 },
+  { id: 'guests', han: '客串', name: 'Uninvited Guests', rule: 'Enemies from other regions replace the usual ones', tier: 3, teach: 1.05 },
+  { id: 'seals', han: '落印', name: 'Burning Ground', rule: 'The ground explodes twice where an enemy dies, after 1.1 s and 2.2 s. Radius 3.4 m', tier: 4, teach: 1.05 },
+  { id: 'night', han: '夜行', name: 'Night Raid', rule: 'Enemies see 60% less far. 4x damage to enemies who have not seen you', tier: 5, teach: 1 },
+  { id: 'breath', han: '一氣呵成', name: 'Single Breath', rule: 'No herbs, and qi does not recover. Each kill restores 10% health and 25 qi', tier: 6, teach: 1.2 },
+  { id: 'outline', han: '白描', name: 'Phantom Bodies', rule: 'You can only hurt enemies while they attack or Kneel', tier: 7, teach: 1.25 },
+  { id: 'thunder', han: '天雷', name: 'Heavenly Thunder', rule: 'Lightning strikes every 4 s in a fight. It deals 4.5x damage to enemies too', tier: 8, teach: 1.15 },
+  { id: 'edgeless', han: '無鋒', name: 'Blunt Blades', rule: '85% less damage and 2.2x balance damage. Kneeling enemies take full damage', tier: 9, teach: 1.2 },
 ];
 export const twistOf = (id: TwistId | null) => TWISTS.find((t) => t.id === id) ?? null;
 

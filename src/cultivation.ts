@@ -1,3 +1,4 @@
+import { bold } from '../tools/terms';
 import { GRADES, STAGES, TIERS, VESSELS } from './lore/ranks';
 import { atGate, brief, edge, LEVELS, need, place, PER_TIER, shown, spell, TOP } from './sim/cultivation';
 import { CIRCUIT, circuitPlaces, KNOTS, spent, VESSEL_MAX, VESSEL_TEXT } from './sim/meridians';
@@ -18,6 +19,9 @@ const levelName = (depth: number) => {
   const { tier, level } = place(depth * 3);
   return `${TIERS[tier].name} ${level + 1}`;
 };
+
+/** A rule for the screen, with the fixed terms and their numbers in bold. */
+const mark = (rule: string) => bold(rule).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
 /** The depth that the player is choosing, by region, until the region is repainted. */
 let choice: { region: string; depth: number; twist: TwistId | null } | null = null;
@@ -51,13 +55,13 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     if (!wayOpen(i, p.rank)) return `<div class="way shut">${way.move}<small>Opens with ${TIERS[way.tier].name}</small></div>`;
     const chosen = way.options[p.ways[i]];
     return `<div class="way"><div>${way.move}</div><div class="rules">${way.options.map((o, k) => `<button data-key="way${i}${k}" data-way="${i}" data-n="${k}" aria-pressed="${p.ways[i] === k}" ${w.inCombat ? 'disabled' : ''}>${o.name}</button>`).join('')}</div>
-      ${chosen ? `<p>${chosen.rule}.</p>` : `<ul>${way.options.map((o) => `<li><b>${o.name}.</b> ${o.rule}.</li>`).join('')}</ul>`}</div>`;
+      ${chosen ? `<p>${mark(chosen.rule)}.</p>` : `<ul>${way.options.map((o) => `<li><b>${o.name}.</b> ${mark(o.rule)}.</li>`).join('')}</ul>`}</div>`;
   }).join('');
 
   const pieces = (list: { id: GearId; name: string; trait: string; deed: string }[], mine: GearId) => {
     const now = list.find((g) => g.id === mine)!;
     const waiting = list.filter((g) => !p.earned.includes(g.id));
-    return `<div class="rules">${list.map((g) => `<button data-key="gear${g.id}" data-gear="${g.id}" aria-pressed="${g.id === mine}" ${w.inCombat || !p.earned.includes(g.id) ? 'disabled' : ''}>${g.name}</button>`).join('')}</div><p>${now.trait}.</p>${waiting.length ? `<ul>${waiting.map((g) => `<li><b>${g.name}</b>: ${g.deed}. ${g.trait}.</li>`).join('')}</ul>` : ''}`;
+    return `<div class="rules">${list.map((g) => `<button data-key="gear${g.id}" data-gear="${g.id}" aria-pressed="${g.id === mine}" ${w.inCombat || !p.earned.includes(g.id) ? 'disabled' : ''}>${g.name}</button>`).join('')}</div><p>${mark(now.trait)}.</p>${waiting.length ? `<ul>${waiting.map((g) => `<li><b>${g.name}</b>: ${mark(g.deed)}. ${mark(g.trait)}.</li>`).join('')}</ul>` : ''}`;
   };
   const gear = [
     [swordsOpen, 'Sword', SWORDS, p.sword, GEAR.swords] as const, [robesOpen, 'Robe', ROBES, p.robe, GEAR.robes] as const,
@@ -69,7 +73,7 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     const t = VESSEL_TEXT[i];
     if (!open) return `<div class="vessel shut"><div>${v.name}<small>Opens with ${REALMS[i].name}</small></div></div>`;
     const on = p.circuit.includes(i);
-    const knots = [t.ten, t.full].map((text, k) => `<li class="${n >= KNOTS[k] && (!k || on) ? 'on' : ''}">At ${KNOTS[k]}${k ? ', on the circuit' : ''}: ${text}</li>`).join('');
+    const knots = [t.ten, t.full].map((text, k) => `<li class="${n >= KNOTS[k] && (!k || on) ? 'on' : ''}">At ${KNOTS[k]}${k ? ', on the circuit' : ''}: ${mark(text)}</li>`).join('');
     const no = w.inCombat || !w.points || n >= VESSEL_MAX ? 'disabled' : '';
     return `<div class="vessel"><div>${v.name} <em>${n} of ${VESSEL_MAX}</em><small>${t.each} a point</small><div class="flow"><i style="transform:scaleX(${n / VESSEL_MAX})"></i></div><ul>${knots}</ul>${n >= VESSEL_MAX && places ? `<button class="link" data-key="link${i}" data-link="${i}" aria-pressed="${on}" ${w.inCombat ? 'disabled' : ''}>${on ? 'On the circuit' : 'Put on the circuit'}</button>` : ''}</div>
       <span class="add"><button data-key="one${i}" data-fill="${i}" data-n="1" ${no} aria-label="One point into ${v.name}">+1</button><button data-key="five${i}" data-fill="${i}" data-n="5" ${no} aria-label="Five points into ${v.name}">+5</button></span></div>`;
@@ -152,7 +156,7 @@ function depths(root: HTMLElement, w: World, again: () => void, repainted: () =>
       <div><strong>${levelName(c.depth)}</strong><small>Enemies here would be ${feel}${master ? `, the last of them ${master >= 1 ? `${master.toFixed(master < 10 ? 1 : 0)} times your might` : `${Math.max(1, Math.round(master * 100))}% of your might`}` : ''}</small></div>
       <button data-key="up1" data-by="1" ${c.depth >= most ? 'disabled' : ''} aria-label="A level deeper">+1</button><button data-key="up10" data-by="10" ${c.depth >= most ? 'disabled' : ''} aria-label="A tier deeper">+10</button></div>
     <div class="rules">${rules}</div>
-    <p>${twist ? `${twist.rule}. ${twist.teach > 1 ? `Enemies give ${Math.round((twist.teach - 1) * 100)}% more insight.` : ''}` : 'Enemies are stronger. Nothing else changes.'} <small>You gain ${Math.round((FRESH.bonus - 1) * 100)}% more insight if this is not one of your last ${FRESH.kept} repaintings.${waiting ? ` Next rule: ${waiting.name}, at ${TIERS[waiting.tier].name}.` : ''}</small></p>
+    <p>${twist ? `${mark(twist.rule)}. ${twist.teach > 1 ? `Enemies give ${Math.round((twist.teach - 1) * 100)}% more insight.` : ''}` : 'Enemies are stronger. Nothing else changes.'} <small>You gain ${Math.round((FRESH.bonus - 1) * 100)}% more insight if this is not one of your last ${FRESH.kept} repaintings.${waiting ? ` Next rule: ${waiting.name}, at ${TIERS[waiting.tier].name}.` : ''}</small></p>
     <div class="row small"><button class="go" data-key="paint" data-paint ${busy ? 'disabled' : ''}>Repaint ${name}</button><button class="second" data-key="match" data-match>Match my level</button>${w.deep === null ? '' : `<button class="second" data-key="calm" data-calm ${busy ? 'disabled' : ''}>As the story left it</button>`}</div>
     <p><small>${busy ? 'Not while enemies are near.' : 'You wake at the last shrine you rested at.'}</small></p>`;
   root.querySelectorAll<HTMLElement>('[data-by]').forEach((b) => (b.onclick = () => {

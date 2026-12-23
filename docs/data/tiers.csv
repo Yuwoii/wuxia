@@ -3,7 +3,7 @@ Name,Tier,Han,Title,Says,Stage,FirstRank,CircuitPlaces
 "Tier2",2,"鐵身","Iron Body","Your muscles and bones are as hard as iron. A wooden staff breaks when it hits you.","Mortal",30,0
 "Tier3",3,"金身","Golden Body","Your skin shines like bronze in the sun, and ordinary blades no longer cut it.","Mortal",60,1
 "Tier4",4,"靈脈","Spirit Vein","Your meridians open, and qi flows through your body for the first time.","Mortal",90,1
-"Tier5",5,"靈丹","Spirit Core","The qi in your belly condenses into a core. Your mortal training is complete.","Mortal",120,1
+"Tier5",5,"結丹","Spirit Core","The qi in your belly condenses into a core. Your mortal training is complete.","Mortal",120,1
 "Tier6",6,"宗師","Grandmaster","Your name is known in every teahouse, and schools send students to learn from you.","Master",150,2
 "Tier7",7,"大宗師","Great Grandmaster","You could found a school of your own. Few people alive can last ten moves against you.","Master",180,2
 "Tier8",8,"武尊","Martial Lord","Your qi leaves the body and strikes from a distance. Sect leaders bow when you enter.","Master",210,2

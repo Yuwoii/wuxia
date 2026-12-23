@@ -28,7 +28,7 @@ Times are for a person at 170 insight a minute, half of what a steady bot earns.
 | 2 Iron Body 鐵身 | 0:11 | ■ Way of the Five Strokes, ■ first trial | ■ Birth: blood, body and root (FATE) | The valley |
 | 3 Golden Body 金身 | 0:25 | ■ The first heart demon (FATE), after three deeds | ■ first place on the circuit. ■ Splitting Ink, once a boss is beaten | Gorge |
 | 4 Spirit Vein 靈脈 | 0:41 | ■ Way of the Ink Shadow | ■ Uninvited Guests | The lake |
-| 5 Spirit Core 靈丹 | 1:00 | Pills (FATE) | First sword. ■ Heaven envies everyone from here (FATE). ■ Burning Ground | Rematch in the valley: the paper |
+| 5 Spirit Core 結丹 | 1:00 | Pills (FATE) | First sword. ■ Heaven envies everyone from here (FATE). ■ Burning Ground | Rematch in the valley: the paper |
 | 6 Grandmaster 宗師 | 1:20 | The door of the Tang Clan, a martial style ([ARTS.md](ARTS.md)). ■ Way of the Crescent, in the browser game only: in Unreal it is part of the first style | ■ Second place on the circuit. ■ Night Raid | |
 | 7 Great Grandmaster 大宗師 | 1:43 | The hanging scroll 立軸 | ■ Single Breath | Rematch in the gorge: the soot |
 | 8 Martial Lord 武尊 | 2:08 | ■ Way of the Guard | ■ Phantom Bodies | |
