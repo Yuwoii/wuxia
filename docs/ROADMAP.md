@@ -202,7 +202,7 @@ Bring over **one system at a time, and only once it changes a fight.** The Begga
 **Stage 5. Beasts.** Eight snakes first, up to the Assassin Viper, then the snake to tier 10, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
 
 - **Foes are the price, more than bodies.** `BEASTS.md` designs 44 forms for the snake and 15 for each of four others. Most share their starter's skeleton, 9 of 104 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same fourteen calls, so **the first bandit is built with them.**
-- **Promised first: 12 forms,** the snake to its fourth stage. Then the first two stages of fox and tiger. The other 55 are a store of ideas until those are fun.
+- **Promised first: eight snakes,** up to the Assassin Viper, then the snake to tier 5 with 18 forms, then on to the ending along the ways that are fun, and the second bodies of fox and tiger. The rest is a store of ideas until those are fun.
 - A form must be recognisable as a black shape and must play differently.
 
 *Bot:* a beast and a swordsman of equal rank beat the same foe in similar time. *Person:* two snakes raised in different ways look and fight differently at tier 5.
