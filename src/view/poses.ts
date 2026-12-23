@@ -601,7 +601,7 @@ export function run(out: Float32Array, phase: number, speed: number) {
 /** Length of the swift step's stride. */
 export const SKIM = 9.4;
 /**
- * 草上飛, over the tips of the grass. The legs are held apart in the air and change places in a moment, on one touch
+ * cao shang fei, over the tips of the grass. The legs are held apart in the air and change places in a moment, on one touch
  * of the ball of the foot, while the body lies on the wind and both arms trail.
  */
 export function skim(out: Float32Array, phase: number, time: number) {
