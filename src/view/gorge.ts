@@ -5,6 +5,7 @@ import type { Deck } from '../sim/level';
 import { deckHeight } from '../sim/terrain';
 import type { World } from '../sim/world';
 import { inkMaterial, MIST_GLSL, shared } from './ink';
+import { stoneLamp } from './craft';
 import { box, join, limb, paint } from './shapes';
 
 /** What only Lantern Gorge has: hanging bridges, the Unlit Tower, and lamps, on posts and on the river. */
@@ -189,7 +190,7 @@ export class Gorge {
     t.castShadow = t.receiveShadow = true;
     this.group.add(t);
 
-    this.addBeacons(wood);
+    this.addBeacons(wood, detail >= 1);
     this.group.add(this.dark, this.lights.points);
     this.lightTower();
     this.addPerches(wood);
@@ -207,17 +208,9 @@ export class Gorge {
   }
 
   /** Great stone lamps. Each one lit sends up a column of light and brings back a piece of sky. */
-  private addBeacons(wood: THREE.Material) {
+  private addBeacons(wood: THREE.Material, fine: boolean) {
     const { region, litBeacons } = this.w;
-    const stone: THREE.BufferGeometry[] = [
-      paint(new THREE.CylinderGeometry(1.5, 1.8, 0.5, 8).translate(0, 0.2, 0), '#8a847a'),
-      paint(new THREE.CylinderGeometry(0.42, 0.62, 2.3, 8).translate(0, 1.55, 0), '#9a9388'),
-      paint(new THREE.CylinderGeometry(1.15, 0.5, 0.5, 8).translate(0, 2.9, 0), '#8a847a'),
-      paint(new THREE.CylinderGeometry(0.12, 1.65, 0.85, 8).translate(0, 4.75, 0), '#4d5157'),
-      paint(new THREE.SphereGeometry(0.22, 7, 5).translate(0, 5.25, 0), '#8a6a35'),
-    ];
-    for (let i = 0; i < 4; i++) stone.push(paint(box(0.18, 1.3, 0.18, 0.75, 3.75, 0).rotateY((i / 4) * 6.283 + 0.785), '#7c3227'));
-    const body = join(stone);
+    const body = join(stoneLamp(fine));
     const flame = paint(new THREE.SphereGeometry(0.55, 9, 7).scale(1, 1.15, 1).translate(0, 3.7, 0), '#ffa84e', (_x, y) => 3 - (y - 3.1) * 0.9);
     const fire = inkMaterial({ vertexColors: true, wash: 0.05 });
     const beam = new THREE.ShaderMaterial({

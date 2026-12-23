@@ -14,7 +14,7 @@ import { Interface } from './ui';
 import { Actors } from './view/actors';
 import { ChaseCamera } from './view/camera';
 import { Effects } from './view/fx';
-import { InkPass, shared } from './view/ink';
+import { InkPass, keepMask, shared } from './view/ink';
 import { MOODS, setMood, type Mood } from './view/mood';
 import { Scenery } from './view/scenery';
 
@@ -79,6 +79,7 @@ class Stage {
     this.sun.shadow.normalBias = 0.06;
     Object.assign(this.sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 260 });
     this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.actors.group, this.effects.group);
+    if (fine) keepMask(this.scene);
     this.cut();
   }
 

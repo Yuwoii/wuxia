@@ -23,6 +23,9 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - When frames run late, `adapt` in `main.ts` lowers the resolution first. `effort()` then thins the grass and drops the reflection.
 - On an RTX 4060 at 1080p a frame takes 3 to 5 ms, and 60 fps allows 16.7.
 - The words on the gates are in `GATES` in `scenery.ts`.
+- `src/view/craft.ts` has the lattices, doors, roof ornaments, lions, incense burners and the stone beacon, `trees.ts` the plum,
+  maple, ginkgo and persimmon. Both take a `fine` flag and make lighter shapes for phones. None of it is solid.
+- Anything see-through that is laid over grass must not write alpha, or blades get black roots. `keepMask` in `ink.ts` sees to it.
 
 ## Regions
 - `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge, `src/sim/inkstone.ts` the Inkstone.
