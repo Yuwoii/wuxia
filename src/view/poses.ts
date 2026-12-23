@@ -510,6 +510,94 @@ export function gait(out: Float32Array, phase: number, speed: number, bearing: B
   out[at.cx] = 0.4;
 }
 
+/** Where a foot is while it swings forward: share of the swing, then height and distance from the hip, for a jog and for a sprint. */
+const SWING: [number, number, number, number, number][] = [
+  [0, 0, -1, 0, -1], [0.18, 0.19, -1.14, 0.3, -1.22], [0.42, 0.28, -0.5, 0.46, -0.66], [0.66, 0.18, 0.4, 0.32, 0.3], [0.86, 0.08, 1.25, 0.15, 1.45], [1, 0, 1, 0, 1],
+];
+const FORE = 0.29;
+const HIND = 0.58;
+/** Length of the hero's stride. A sprint is a chain of long, low leaps. */
+export const bound = (speed: number) => lerp(stride(speed), 0.9 + speed * 0.42, smooth(2.2, 4.4, speed));
+
+const walked = new Float32Array(COUNT);
+/** The hero's run. The feet touch only shortly under the body, the head stays level, and the sword is carried back out of the way. */
+export function run(out: Float32Array, phase: number, speed: number) {
+  const k = smooth(2.2, 4.4, speed);
+  gait(out, phase, Math.min(speed, 4.4), 'armed');
+  if (k <= 0) return;
+  walked.set(out);
+  out.set(RELAX);
+  const fast = smooth(5.5, 9.5, speed);
+  const mix = (a: number, b: number) => lerp(a, b, fast);
+  const hind = mix(HIND - 0.12, HIND);
+  const duty = Math.min(0.5, (FORE + hind) / bound(speed));
+  const foot = (first: number, at: number, side: number) => {
+    at -= Math.floor(at);
+    out[first] = side * mix(0.07, 0.045);
+    out[first + 3] = 0.05;
+    if (at < duty) {
+      const g = at / duty;
+      out[first + 1] = 0;
+      out[first + 2] = lerp(FORE, -hind, g);
+      out[first + 4] = 0.1 * smooth(0.3, 0, g) + mix(0.85, 1.05) * smooth(0.4, 1, g);
+      return;
+    }
+    const g = (at - duty) / (1 - duty);
+    let i = 0;
+    while (i < SWING.length - 2 && g > SWING[i + 1][0]) i++;
+    // Smooth through the points, as the foot never halts in the air.
+    const point = (n: number) => {
+      const [t, y0, z0, y1, z1] = SWING[clamp(n, 0, SWING.length - 1)];
+      const z = mix(z0, z1);
+      return [t, mix(y0, y1), z < 0 ? z * hind : z * FORE];
+    };
+    const [a, b, c, d] = [point(i - 1), point(i), point(i + 1), point(i + 2)];
+    const h = c[0] - b[0];
+    const u = (g - b[0]) / h;
+    for (const n of [1, 2]) {
+      const m0 = i ? ((c[n] - a[n]) / (c[0] - a[0])) * h : c[n] - b[n];
+      const m1 = i < SWING.length - 2 ? ((d[n] - b[n]) / (d[0] - b[0])) * h : c[n] - b[n];
+      out[first + n] = (2 * u ** 3 - 3 * u * u + 1) * b[n] + (u ** 3 - 2 * u * u + u) * m0 + (3 * u * u - 2 * u ** 3) * c[n] + (u ** 3 - u * u) * m1;
+    }
+    out[first + 1] = Math.max(0, out[first + 1]);
+    out[first + 4] = lerp(mix(0.85, 1.05), 0.1, smooth(0.35, 0.95, g)) + Math.sin(Math.PI * Math.min(1, g * 1.5)) * 0.4;
+  };
+  foot(at.rfx, phase, -1);
+  foot(at.lfx, phase + 0.5, 1);
+  const a = phase * Math.PI * 2;
+  // 1 when the right leg is ahead.
+  const s = Math.cos(a - 0.15);
+  // 1 when a foot is under the body, and -1 between two steps.
+  const down = Math.cos(2 * (a - duty * Math.PI));
+  out[at.y] = -mix(0.05, 0.075) - down * mix(0.026, 0.034);
+  out[at.x] = -Math.cos(a - duty * Math.PI) * 0.014;
+  out[at.z] = mix(0.03, 0.08);
+  out[at.hipX] = mix(0.16, 0.34);
+  out[at.hipY] = s * mix(0.16, 0.24);
+  out[at.hipZ] = Math.cos(a - duty * Math.PI) * 0.05;
+  out[at.chestX] = mix(0.27, 0.62) + down * 0.02;
+  out[at.chestY] = -s * mix(0.17, 0.2);
+  out[at.chestZ] = -Math.cos(a - duty * Math.PI) * 0.03;
+  out[at.headX] = mix(0.02, 0.06);
+  // The free arm swings from the shoulder with the elbow bent.
+  const fore = s * 0.5 + 0.5;
+  const z = mix(0.06, 0.2);
+  out[at.lx] = lerp(0.27, 0.17, fore);
+  out[at.ly] = lerp(0.98, mix(1.12, 1.1), fore) - mix(0, 0.03);
+  out[at.lz] = lerp(-0.2, mix(0.26, 0.36), fore) + z;
+  out[at.cx] = lerp(0.05, -0.25, fore);
+  out[at.cy] = lerp(-0.5, 0.75, fore);
+  out[at.cz] = lerp(0.6, 0.7, fore);
+  // The sword arm swings less, and the blade lies back along the way.
+  out[at.rx] = -0.29;
+  out[at.ry] = mix(0.94, 0.98) + down * 0.008;
+  out[at.rz] = z - 0.13 - s * mix(0.12, 0.1);
+  out[at.bx] = -0.16;
+  out[at.by] = mix(-0.12, 0.1) - s * 0.07;
+  out[at.bz] = -1;
+  if (k < 1) for (let c = 0; c < COUNT; c++) out[c] = lerp(walked[c], out[c], k);
+}
+
 /** Reads a clip with smooth motion through its keys and without overshoot. */
 export function sample(out: Float32Array, clip: Clip, t: number) {
   const last = clip.length - 1;
@@ -674,3 +762,11 @@ Object.assign(CLIPS, {
 
 /** Fist in palm, with a slight bow: how people of the rivers and lakes greet each other. */
 export const SALUTE = from({ chest: [0.2, 0, 0], head: [0.3, 0, 0], R: [-0.02, 1.2, 0.34], B: [0.9, 0.2, 0.3], L: [0.035, 1.21, 0.355], C: [-0.7, 0.7, 0.2], fR: [-0.08, 0.02, 0.2], fL: [0.08, -0.02, 0.25] });
+
+// Out of a run: heels in and the weight thrown back, the sleeves swing on past him, and he straightens.
+CLIPS.halt = [
+  [0, from({ at: [0, -0.16, -0.1], hip: [-0.05, 0.35, 0], chest: [-0.12, 0.25, 0], head: [0.05, 0, 0], R: [-0.36, 0.98, -0.04], B: [-0.3, -0.1, -0.9], L: [0.34, 1.12, 0.3], C: [0.2, 0.3, 1], fL: [0.1, 0.4, 0.1, -0.25], fR: [-0.1, -0.2, 0.6, 0.35] })],
+  [0.3, from({ at: [0, -0.22, -0.1], hip: [0, 0.45, 0], chest: [-0.02, 0.4, 0], head: [0.05, 0, 0], R: [-0.46, 1.02, 0.14], B: [-0.75, -0.3, 0.2], L: [0.34, 1.2, 0.36], C: [0.2, 0.4, 1], fL: [0.1, 0.36, 0.1], fR: [-0.12, -0.24, 0.8, 0.1] })],
+  [0.62, from({ at: [0, -0.1, -0.02], hip: [0, 0.3, 0], chest: [0.05, 0.2, 0], R: [-0.42, 0.98, 0.1], B: [-0.8, 0.3, 0.1], L: [0.3, 1.0, 0.16], fL: [0.11, 0.18, 0.2], fR: [-0.11, -0.14, 0.5] })],
+  [1, STAND.player],
+];
