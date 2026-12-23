@@ -5,7 +5,7 @@ import { HUMAN, KNOWN, kitOf } from '../src/beasts/kits';
 import { coat, EVENTS, type Mark, MARKS, noTally, paint } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
 import { LENGTH } from '../src/beasts/snake';
-import { CROSSED, GESTURES, ORDER, OWN, POSES, STEPS, TRAILS } from '../src/beasts/trails';
+import { CROSSED, GESTURES, ORDER, OWN, POSES, STEPS, told, TRAILS } from '../src/beasts/trails';
 import { against, measure } from '../tools/beasts';
 
 describe('the forms', () => {
@@ -113,6 +113,27 @@ describe('the trails', () => {
   it('cross only where both trails can be finished, and speak English', () => {
     for (const c of CROSSED) for (const id of c.from) expect(TRAILS.find((t) => t.id === id)!.tier).toBeLessThan(c.tier);
     expect(JSON.stringify([TRAILS.map(({ han: _, ...t }) => t), CROSSED, OWN])).not.toMatch(/\p{Script=Han}/u);
+  });
+});
+
+describe('the texts', () => {
+  const rules = [...FORMS.flatMap((f) => [f.rule, f.traitRule, f.price, f.deed]), ...[...TRAILS.flatMap((t) => t.pieces), ...CROSSED].flatMap((p) => [told(p), ...p.twists]), ...STARTERS.flatMap((s) => OWN[s].rules ?? [])];
+
+  // phish, 2026-12-23: "be concise", "measureable things like 2x damage", "same words for similar things like dash". docs/WRITING.md, "Fixed terms".
+  it('are short, use digits and keep to the fixed terms', () => {
+    for (const r of rules) {
+      expect(r.split(' ').length, r).toBeLessThanOrEqual(30);
+      expect(r, 'an unfilled number').not.toContain('{');
+      expect(r).not.toMatch(/\b(teleport|thrown? back|hurl|fling|numb|stagger|burning|bleeding|tied|topple|lunge|provoke|lure|foes?|metres|seconds|illusions?|invisible|loops?|a (third|quarter|half|little)|briefly|two|three|four|five|six|seven|eight|nine|ten)\b(?! (gestures|deflecting))/i);
+    }
+  });
+
+  it('give a skill about the worth of its qi, and never clearly more', () => {
+    for (const p of [...TRAILS.flatMap((t) => t.pieces), ...CROSSED]) {
+      if (!p.hits || ('slot' in p && p.slot !== 'skill') || !p.cost) continue;
+      const many = /\beach\b/.test(p.rule) ? Number(/up to (\d) (?:missiles|times)|up to (\d)\.|(\d) carp/.exec(p.rule)?.slice(1).find(Boolean) ?? 1) : 1;
+      expect((many * (p.hits[0] + p.hits[1] / 2)) / (2.2 * p.cost), p.title).toBeLessThan(1.25);
+    }
   });
 });
 

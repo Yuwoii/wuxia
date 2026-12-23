@@ -40,7 +40,7 @@ export const STATES = [
   { Name: 'bleeding', Title: 'Bleed', Most: 4, Damage: 3, Poise: 0, Seconds: 0, Rule: 'Stacks. Each stack deals this damage per metre moved. Each metre uses 1 stack' },
   { Name: 'tied', Title: 'Root', Most: 1, Damage: 0, Poise: 0, Seconds: 2, Rule: 'Cannot move, can still attack. The skill says how long' },
   { Name: 'tether', Title: 'Tether', Most: 1, Damage: 0, Poise: 0, Seconds: 4, Rule: 'Joined to a person or another enemy. Cannot go farther away than the bond is long. The skill says how long it lasts' },
-  { Name: 'wound', Title: 'Wound round', Most: 5, Damage: 0, Poise: 0, Seconds: 0, Rule: 'Turns of a body or thread round the enemy. Only beasts lay it. A Root or Tether does not remove it' },
+  { Name: 'coil', Title: 'Coil', Most: 5, Damage: 0, Poise: 0, Seconds: 0, Rule: 'Turns of a body or thread round the enemy. Only beasts lay it. A Root or Tether does not remove it' },
   { Name: 'charged', Title: 'Charged', Most: 1, Damage: 12, Poise: 8, Seconds: 0, Rule: 'The next lightning or metal hit nearby jumps to this enemy' },
   { Name: 'afraid', Title: 'Fear', Most: 1, Damage: 0, Poise: 0, Seconds: 3, Rule: 'Backs away and does not attack. Common enemies only' },
 ];

@@ -101,7 +101,11 @@ One word, one meaning, for people, beasts, bloodlines and items. The list is `to
 | **Bleed** | Stacks up to 4. Each stack deals 0.3x damage per metre the enemy moves. Each metre uses 1 stack. |
 | **Frost** | Stacks up to 9. A Counter Cut shatters all stacks for 1.4x damage and 0.8x balance damage each. |
 | **Charged** | The next lightning nearby jumps to this enemy for 1.2x damage and 0.8x balance damage. |
+| **Coil** | Beasts only. Body or thread wound round the enemy. Snakes stack up to 3: 1 stack slows by 30%, 2 stacks Root, and each struggle of the enemy removes 1. Spiders stack up to 5, without Root. |
+| **Squeeze** | Beasts only. Tighten your Coil. Snakes deal 1.4x damage and 2.4x balance damage for 1 stack, or 3.4x and 6x with 3 stacks. Spiders spend all stacks for about 1x damage and 1x balance damage each, and the form gives the exact number. |
 | *Defence* | |
+| **Decoy** | A copy of you. Enemies attack it instead of you. |
+| **Unseen** | Enemies cannot see or target you until you strike. |
 | **Invincible** | Nothing can hurt you. |
 | **Unstoppable** | Hits still hurt, but cannot move or Interrupt you. |
 | *Input* | |
@@ -128,6 +132,9 @@ One word, one meaning, for people, beasts, bloodlines and items. The list is `to
 | Bleeding, a count of blood | Bleed, 2 stacks |
 | layers, counts (of a lasting effect) | stacks |
 | cannot be hurt, protected | Invincible |
+| invisible, hidden, out of sight | Unseen |
+| illusion, phantom, false copy | Decoy |
+| loop, turn of thread, wrap | Coil, 2 stacks |
 
 **Other words that never change:** enemy (light enemy, common enemy, elite, boss), cut, attack (light, heavy), deflect, dodge, guard, block, combo, balance, balance damage, qi, Intent, radius, stack. "Elites" includes bosses, unless bosses are named too.
 

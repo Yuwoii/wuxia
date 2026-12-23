@@ -5,6 +5,6 @@ Name,Title,Most,Damage,Poise,Seconds,Rule
 "bleeding","Bleed",4,3,0,0,"Stacks. Each stack deals this damage per metre moved. Each metre uses 1 stack"
 "tied","Root",1,0,0,2,"Cannot move, can still attack. The skill says how long"
 "tether","Tether",1,0,0,4,"Joined to a person or another enemy. Cannot go farther away than the bond is long. The skill says how long it lasts"
-"wound","Wound round",5,0,0,0,"Turns of a body or thread round the enemy. Only beasts lay it. A Root or Tether does not remove it"
+"coil","Coil",5,0,0,0,"Turns of a body or thread round the enemy. Only beasts lay it. A Root or Tether does not remove it"
 "charged","Charged",1,12,8,0,"The next lightning or metal hit nearby jumps to this enemy"
 "afraid","Fear",1,0,0,3,"Backs away and does not attack. Common enemies only"

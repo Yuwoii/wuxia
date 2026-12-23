@@ -6,10 +6,10 @@ export const MARKS = ['fang', 'hide', 'shadow', 'breath', 'roam'] as const;
 export type Mark = (typeof MARKS)[number];
 
 export const MARK_TEXT: Record<Mark, { han: string; title: string; earned: string; each: string; closed: string }> = {
-  fang: { han: '牙', title: 'Fang', earned: 'Land strikes and make enemies kneel', each: '+0.8% damage, but not for skills', closed: 'Enemies kneel a third longer' },
-  hide: { han: '皮', title: 'Hide', earned: 'Deflect and block, or take a blow without letting go of an enemy', each: '-0.7% damage taken', closed: 'Once between rests, you survive a fatal blow' },
-  shadow: { han: '影', title: 'Shadow', earned: 'Dodge blows and strike enemies who have not seen you', each: '+0.9% damage for 2 seconds after you dodge a blow', closed: 'After a last-moment dodge you can dodge again at once' },
-  breath: { han: '氣', title: 'Qi', earned: 'Use skills, venom, fire and song', each: '+1% skill damage', closed: 'Skills cost a quarter less qi' },
+  fang: { han: '牙', title: 'Fang', earned: 'Land strikes and make enemies kneel', each: '+0.8% damage, but not for skills', closed: 'Enemies Kneel 33% longer' },
+  hide: { han: '皮', title: 'Hide', earned: 'Deflect and block, or take a hit without letting go of an enemy', each: '-0.7% damage taken', closed: 'Once between rests, you survive a fatal blow' },
+  shadow: { han: '影', title: 'Shadow', earned: 'Dodge attacks and strike enemies who have not seen you', each: '+0.9% damage for 2 s after you dodge an attack', closed: 'After a last-moment dodge you can dodge again at once' },
+  breath: { han: '氣', title: 'Qi', earned: 'Use skills, venom, fire and song', each: '+1% skill damage', closed: 'Skills cost 25% less qi' },
   roam: { han: '遊', title: 'Roam', earned: 'Find new ground, heights, waters and inscriptions, and hunt far from your last fight', each: '+1.4% qi regained', closed: 'Each kill restores 3% of your health' },
 };
 
