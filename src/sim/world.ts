@@ -2,7 +2,7 @@ import { begging, spare } from './mercy';
 import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
 import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
-import { Land } from './terrain';
+import { type Bamboo, Land } from './terrain';
 import { isMaster, mastersOf, stepDuel, winDuel, type Duel, type ManualId, type MasterNpc } from './duels';
 import { AIR, ART, BOSS_PHASES, ECHO, ENEMIES, GLOW, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
@@ -127,7 +127,7 @@ export class World {
     this.land = Land.of(REGIONS[save?.region ?? 'valley']);
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
-      hp: 0, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: noVessels(), clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, weave: 0, next: 0, carry: 0, swift: 0, sprinting: false,
+      hp: 0, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: noVessels(), clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, weave: 0, next: 0, carry: 0, swift: 0, stem: -1, hold: 0, bendX: 0, bendZ: 0, flung: false, bough: -1, sprinting: false,
       wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
@@ -395,6 +395,16 @@ export class World {
 
   get bamboo() {
     return this.grove.stems;
+  }
+
+  stemNear(x: number, z: number, r: number, not = -1) {
+    let best: Bamboo | null = null;
+    for (const s of this.grove.around(x, z, r)) if (s !== this.bamboo[not] && (!best || dist2(x, z, s.x, s.z) < dist2(x, z, best.x, best.z))) best = s;
+    return best;
+  }
+
+  stemsAround(x: number, z: number, r: number) {
+    return this.grove.around(x, z, r);
   }
 
   forest(x: number, z: number) {

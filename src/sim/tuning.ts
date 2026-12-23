@@ -31,6 +31,8 @@ export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyot
 export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
 /** 神行, the swift step: `more` over the usual run, after `gather` seconds. From it a strike opens with the long third form. */
 export const SWIFT = { more: 0.5, gather: 0.55, lose: 0.3, ready: 0.8, form: 2 };
+/** Bamboo as a bow. `top` is how high on a stem the hands go, `lean` how far its tip is pulled, `far` how far off the next stem may be. */
+export const BAMBOO = { reach: 1.9, top: 6.4, climb: 6, curve: 1.6, lean: 6.5, draw: 0.5, quick: 0.12, most: 1.1, up: 9.5, out: 14, least: 4, far: 13, cone: 0.75 };
 /** `weave`: how long a guard raised out of a cut keeps the sword from the next one. `carry`: how long after a deflection the forms go on. */
 export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7, weave: 0.22, carry: 0.6 };
 /** Seconds the player can stand on water before sinking. */

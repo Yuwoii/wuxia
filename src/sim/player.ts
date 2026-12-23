@@ -1,3 +1,4 @@
+import { catchStem, stepStem, toStem } from './bamboo';
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
   AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, MANUAL, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, SWIFT, TECHNIQUES, TICK, TRIBULATION,
@@ -248,6 +249,8 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.held = input.attackHeld ? p.held + dt : 0;
   if (p.grounded) {
     p.air = p.walls = p.heads = p.glide = 0;
+    p.flung = false;
+    p.stem = p.bough = -1;
     w.trodden.clear();
     p.ground = p.y;
   }
@@ -296,6 +299,11 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   }
 
   if (p.state === 'wall' && stepWall(w, input, dt)) return;
+  if (p.state === 'stem') {
+    stepStem(w, p, input, dt);
+    return;
+  }
+  if (catchStem(w, p, input)) return;
   if (stepArt(w)) return;
   if (startArt(w, input, free || canCancel, wishYaw)) return;
   if (p.state === 'attack' && startRise(w)) return;
@@ -504,6 +512,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     p.vx = clamp((head.x - p.x) / left, -14, 14);
     p.vz = clamp((head.z - p.z) / left, -14, 14);
   } else p.glide = 0;
+  toStem(w, p);
   if (!p.grounded && p.state !== 'plunge') p.vy = Math.max(-38, p.vy - GRAVITY * (p.state === 'air' ? AIR.fall : 1) * (p.vy > 0 && !input.jumpHeld && p.state !== 'rise' && p.state !== 'air' ? 1.35 : 1) * dt);
   if (p.state === 'plunge') {
     p.vx *= 0.9;

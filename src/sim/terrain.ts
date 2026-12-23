@@ -183,6 +183,16 @@ export class Grove {
     return null;
   }
 
+  /** Every stem within r. */
+  around(x: number, z: number, r: number): Bamboo[] {
+    const n = Math.ceil(r / BUCKET);
+    const out: Bamboo[] = [];
+    for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+      for (const s of this.buckets.get(this.key(x + i * BUCKET, z + j * BUCKET)) ?? []) if (dist2(x, z, s.x, s.z) < r) out.push(s);
+    }
+    return out;
+  }
+
   /** Pushes a body of radius r out of a stem. */
   push(body: { x: number; y: number; z: number }, r: number) {
     const s = this.near(body.x, body.z, r + STEM);

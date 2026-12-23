@@ -46,7 +46,7 @@ export function showStone(card: HTMLElement, s: Stone, hint: string) {
 
 /** Every form of the sword known so far, with the realm that brings it. */
 function forms(realm: number): { han: string; name: string }[] {
-  const first = [MOVES.five, FORMS.swift, FORMS.dodge, MOVES.shadow, FORMS.guard, FORMS.deflect, MOVES.last];
+  const first = [MOVES.five, FORMS.swift, FORMS.stem, FORMS.dodge, MOVES.shadow, FORMS.guard, FORMS.deflect, MOVES.last];
   const later: [number, { han: string; name: string }][] = [
     [1, FORMS.plunge], [RISE.realm, MOVES.rising], [TREAD.realm, MOVES.dragonfly], [WALL.realm, MOVES.eaves], [INTENT.realm, MOVES.thousand],
     ...TECHNIQUES.map((t, i): [number, { han: string; name: string }] => [i + 1, { han: TECHNIQUE_HAN[i], name: t.name }]),

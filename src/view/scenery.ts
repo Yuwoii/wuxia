@@ -16,6 +16,7 @@ import { MOODS, moodUniforms, type Mood } from './mood';
 import { Meadow } from './meadow';
 import { Mirror } from './mirror';
 import { boulder, box, column, join, limb, paint } from './shapes';
+import { Bows } from './bows';
 import { doubleDoor, incenseBurner, lattice, LATTICES, lion, roofTrim } from './craft';
 import { ginkgoGeometry, mapleGeometry, persimmonGeometry, plumGeometry } from './trees';
 import { rangeTexture } from './scroll';
@@ -265,14 +266,17 @@ function ridges(open: (a: number) => number, dusk: boolean, fine: boolean) {
 
 /** Splits instances into chunks so that whole areas can be skipped. */
 class Scatter {
-  private readonly items: { m: THREE.Matrix4; c?: THREE.Color; x: number; z: number }[] = [];
+  private readonly items: { m: THREE.Matrix4; c?: THREE.Color; x: number; z: number; n: number }[] = [];
   constructor(private readonly geometry: THREE.BufferGeometry, private readonly material: THREE.Material, private readonly far: number, private readonly shadow = false) {}
+
+  /** Where each thing ended up, in the order in which they were added. */
+  readonly placed: { mesh: THREE.InstancedMesh; i: number; m: THREE.Matrix4 }[] = [];
 
   add(x: number, y: number, z: number, yaw: number, sx: number, sy = sx, sz = sx, tilt = 0, color?: THREE.Color) {
     const m = new THREE.Matrix4().compose(
       new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, yaw, 0, 'YXZ')), new THREE.Vector3(sx, sy, sz),
     );
-    this.items.push({ m, c: color, x, z });
+    this.items.push({ m, c: color, x, z, n: this.items.length });
   }
 
   build(into: THREE.Object3D, chunks: Chunk[]) {
@@ -289,6 +293,7 @@ class Scatter {
       let z = 0;
       list.forEach((it, i) => {
         mesh.setMatrixAt(i, it.m);
+        this.placed[it.n] = { mesh, i, m: it.m };
         if (it.c) mesh.setColorAt(i, it.c);
         x += it.x / list.length;
         z += it.z / list.length;
@@ -689,6 +694,7 @@ export class Scenery {
   private readonly stage: BossStage | null;
   private readonly weather: Weather;
   private last = 0;
+  private bows: Bows | null = null;
 
   constructor(private readonly w: World, detail: number) {
     this.fine = detail >= 1;
@@ -834,7 +840,8 @@ export class Scenery {
     // Among the maples of the gorge stand a few yellow ginkgos, and by the houses persimmons.
     const others = valley || winter ? [] : [ginkgoGeometry(51, full), persimmonGeometry(52, full)].map((g) => new Scatter(g, petal, 200, true));
     const rocks = [1, 2].map((s) => new Scatter(boulder(full ? 2 : 1, s * 11), stone, 200, true));
-    const bamboo = [41, 42, 43].map((s) => new Scatter(bambooGeometry(s, full), leaf, 190, full));
+    const stems = [41, 42, 43].map((s) => bambooGeometry(s, full));
+    const bamboo = stems.map((g) => new Scatter(g, leaf, 190, full));
     const clear = (x: number, z: number, r: number) =>
       region.shrines.every((s) => dist2(x, z, s.x, s.z) > 13) && !(region.sketch && dist2(x, z, region.sketch[0].ax, region.sketch[0].az) < 15) && land.solids.every((s) => dist2(x, z, s.x, s.z) > Math.min(s.reach, 26) + r) && land.pathDistance(x, z) > 2.2 + r;
 
@@ -922,6 +929,7 @@ export class Scenery {
       rocks[i % 2].add(x, Math.min(t.height(x, z), 0.2), z, rng() * 6.28, 0.5 + rng() * 1.4, 0.4 + rng() * 0.8, 0.5 + rng());
     }
     for (const s of [tufts, ...pines, ...plums, ...others, ...rocks, ...bamboo]) s.build(this.group, this.chunks);
+    if (this.w.bamboo.length) this.group.add((this.bows = new Bows(this.w, stems, leaf, (k) => bamboo[k % 3].placed[Math.floor(k / 3)])).group);
   }
 
   private addShrines(t: Terrain) {
@@ -1046,6 +1054,7 @@ export class Scenery {
     this.life.update(time);
     const dt = Math.min(0.1, Math.max(0, time - this.last));
     this.last = time;
+    this.bows?.update(dt);
     if (this.stage) {
       const { arena } = this.w.region;
       this.stage.group.visible = dist2(eye.x, eye.z, arena!.x, arena!.z) < 210;

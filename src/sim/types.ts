@@ -41,7 +41,7 @@ export const idleInput = (): Input => ({
 
 export type PlayerState =
   | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'ride' | 'echo' | 'meditate' | 'sink' | 'dead'
-  | 'flash' | 'rise' | 'air' | 'finish' | 'art' | 'wall';
+  | 'flash' | 'rise' | 'air' | 'finish' | 'art' | 'wall' | 'stem';
 
 export interface Player {
   x: number; y: number; z: number;
@@ -83,6 +83,14 @@ export interface Player {
   next: number;
   carry: number;
   sprinting: boolean;
+  /** The stem of bamboo last held, how high the hands are on it, and how far its tip is pulled. */
+  stem: number;
+  hold: number;
+  bendX: number;
+  bendZ: number;
+  /** Thrown by a stem and not yet down, and the stem that the throw goes to, or -1. */
+  flung: boolean;
+  bough: number;
   /** 0..1, how far a run has gathered into the swift step. */
   swift: number;
   /** Seconds left in which an early press still counts. */
@@ -236,7 +244,7 @@ export type GameEvent =
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; han: string; lines: string[] }
   | { type: 'read'; id: string; first: boolean }
-  | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
+  | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'stem'; stem: number } | { type: 'fling'; stem: number } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
   | { type: 'died' } | { type: 'respawn' };
