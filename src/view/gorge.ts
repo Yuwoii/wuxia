@@ -216,7 +216,7 @@ export class Gorge {
     const beam = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { ...shared },
       vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `varying vec2 vUv; uniform sampler2D uNoise; uniform float uTime; void main() { float n = texture2D(uNoise, vec2(vUv.x * 2.0, vUv.y * 0.9 - uTime * 0.05)).g; gl_FragColor = vec4(vec3(1.0, 0.6, 0.25) * smoothstep(0.35, 0.8, n) * pow(1.0 - vUv.y, 1.4) * 0.3, 1.0); }`,
+      fragmentShader: `varying vec2 vUv; uniform sampler2D uNoise; uniform float uTime; void main() { float n = texture2D(uNoise, vec2(vUv.x * 2.0, vUv.y * 0.9 - uTime * 0.05)).g; gl_FragColor = vec4(vec3(1.0, 0.6, 0.25) * smoothstep(0.35, 0.8, n) * pow(max(1.0 - vUv.y, 0.0), 1.4) * 0.3, 1.0); }`,
     });
     for (const b of region.beacons ?? []) {
       const y = this.w.beaconBase(b);

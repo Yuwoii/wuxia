@@ -64,6 +64,8 @@ export const shared = {
   uMist: { value: MIST.clone() },
   uHaze: { value: 0.0052 },
   uStorm: { value: 0 },
+  /** 0..1, how hard it rains. */
+  uRain: { value: 0 },
   /** The painting is erased beyond this distance from the peak while the boss fight lasts. */
   uPlayer: { value: new THREE.Vector3() },
 };
