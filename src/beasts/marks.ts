@@ -40,7 +40,7 @@ export const EVENTS: { id: string; mark: (typeof MARKS)[number]; counts: number;
   { id: 'technique', mark: 'breath', counts: 5, what: 'A skill hits' },
   { id: 'lingers', mark: 'breath', counts: 2, what: 'Venom, fire or song hurts an enemy, once for each use' },
   { id: 'faraway', mark: 'roam', counts: 12, what: 'The first enemy of a group falls more than 40 metres from the last group' },
-  { id: 'found', mark: 'roam', counts: 25, what: 'You find new ground, an inscription, a height or a crossing. Each counts once in a region, and again each time the region is repainted' },
+  { id: 'found', mark: 'roam', counts: 25, what: 'You find new ground, an inscription, a height or a crossing. Each counts once in a region, and again each time the region changes' },
 ];
 
 export type Tally = Record<Mark, number>;

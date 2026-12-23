@@ -10,17 +10,19 @@ and the stronger the evolution option the harder the condition is to obtain, som
 
 ## The idea
 
-People in the painting were drawn with an outline, and an outline fixes a shape. Beasts were laid down as wash without one. Chinese painters call that method "boneless". **So a beast can become something else, and a person cannot.**
+A person who cultivates keeps their body. A beast grows by shedding its body, again and again, and each shedding brings it closer to a long life. **So a beast can become something else, and a person cannot.**
 
 > A swordsman climbs by learning. **A beast climbs by changing shape, and it becomes what it does.**
 
 Three sentences a player needs, and no more:
 
-1. **Every level paints a mark on your hide,** and which one depends on how you fought.
+1. **Every level leaves a mark on your hide,** and which one depends on how you fought.
 2. **At a gate you evolve, a small step each time,** into any form whose condition you have met. The harder the condition, the stronger the form.
 3. **You keep every skin,** and can wear any of them again at a shrine.
 
 ## Who you are
+
+*phish chose a real world with the legend of a sword snake on 2026-12-23. It is no longer a painted scroll. This part, and the paragraph on human form, still tell the old story and will be written again once [`LORE.md`](LORE.md) has the new one.*
 
 You wake in a crate on a porter's back. The tag says *glue stock*. The order is sixty years old: the house that sent it has shut its gate, and nobody told the porters. Young Tao feels the crate breathing, and for the first time in his life puts down a load.
 The human story begins with a man who picks one up. This one begins with **the load that was put down**. The nameless porter is about too, always one step behind you, and you meet at dinner.
@@ -282,7 +284,7 @@ Five of 864 ways through:
 - **The poisoner:** Pit Viper → Five-Step Viper → Silver-Banded Snake → King Cobra → Nine-Headed Serpent → Poison Marsh Serpent → Crimson Eye Serpent → Torch Dragon
 - **The white one:** Python → White Jade Python → Two-Headed Snake → Four-Legged Python → Thousand-Skin Python → Horned Flood Dragon → Hornless Dragon → True Dragon
 
-**A long body** ([`rules.json`](data/beasts/rules.json), `snakeBody`). It grows from 6 to 18 m, but length is a look and reach is a number: in a fight at most 10 m is drawn and the rest thins into ink. Full length is for travel, shrines and the shedding.
+**A long body** ([`rules.json`](data/beasts/rules.json), `snakeBody`). It grows from 6 to 18 m, but length is a look and reach is a number: in a fight at most 10 m is drawn and the rest fades out. Full length is for travel, shrines and the shedding.
 
 *The other four, as drafted before. Bodies II to V open at tiers 2, 5, 9 and 15.*
 
@@ -389,17 +391,17 @@ A few wing-beats, given back by any perch. Enemies who are looked down on for to
 | 7 | Night Eyes | Evolution. The land of soot opens. Trail: Moth Style |
 | 8 | Inner Core | Third growth. Trail: Cicada Style |
 | 9 | Demon General | Evolution: your body for the ending. You meet a rival who has followed your tracks since tier 5. The inkstone opens. Trail: Ant Style |
-| 10 | Heavenly Eye | Young Tao paints your first eye, and you can read the word on the peak. The ending |
-| 11 | Bloodline Awakening | You can wear 1 more trait of your choice. Two finished trails join in a new skill, and 1 more with each tier up to 16. From here every grade paints a mark |
-| 12 | Mountain Guardian | Evolution. Repainted regions have two changes at once |
+| 10 | Heavenly Eye | Your Heavenly Eye opens, and you can read the word on the peak. The ending |
+| 11 | Bloodline Awakening | You can wear 1 more trait of your choice. Two finished trails join in a new skill, and 1 more with each tier up to 16. From here every grade leaves a mark |
+| 12 | Mountain Guardian | Evolution. Regions you return to have 2 changes at once |
 | 13 | Demon King | Once in each fight you can change into another of your forms. Hunters come for the form you wear most and prepare against it |
 | 14 | Three Tribulations | Defeat 3 bosses in a row, each in a different form |
 | 15 | Great Shedding | Evolution |
 | 16 | Sea Crossing | A new region, with crossings for beasts |
 | 17 | Demon Emperor | Duels that end with the first clean strike |
 | 18 | True Body | The last evolution, and the only legends. Your finisher shows your form at its full size |
-| 19 | World Breaking | You paint your own last fight and choose 3 rules, 1 boss and 1 place |
-| 20 | Divine Beast | A friend paints your second eye, or you do it yourself over still water. Then you leave the scroll or stay |
+| 19 | World Breaking | You choose your own last fight: 3 rules, 1 boss and 1 place |
+| 20 | Divine Beast | You complete the last change and become a divine beast |
 
 The demon with your own bare outline comes when [`FATE.md`](FATE.md) sends it, as for people.
 
@@ -532,7 +534,7 @@ Fox and tiger may share a four-legged skeleton and its walking, not their attack
 4. Is +5, +10 and +15% felt at all? If not, make a form's own move stronger, not the whole.
 5. Is hiding strong enough against a boss, and too strong against camps? The shadow way has to be tested first.
 6. Tier names and a few titles are drafts. No native reader has checked the Chinese, which stands only in the column `Han`.
-7. The tail of the story for a beast that chooses to leave the scroll at tier 20.
+7. What tier 20 means for a beast in the new story.
 8. Can a bot measure trails? The balance model does not know them yet. Until then each skill's worth follows from its price, about 2.2 times the qi in damage and half the balance, as for people.
 9. Sources named in the papers, not found again by a second reader yet: Tiger Binding Sea Spider (《廣東通志》), Sword Silk Spider (《本草綱目》), Dragon Fighting Spider (《畿輔通志》 and 《仕隱齋涉筆》). Check them before anything is quoted.
 10. The novel that phish named is very likely *Becoming the Doomsday Serpent*. We took its pace, small steps with a choice at each, and none of its forms or names: no white snake that grows horns, no crystal, no crown, no prince.

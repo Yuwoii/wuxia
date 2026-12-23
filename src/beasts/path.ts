@@ -16,17 +16,17 @@ export const BEAST_TIERS: { han: string; title: string; brings: string }[] = [
   { han: '夜瞳', title: 'Night Eyes', brings: 'Evolution. The land of soot opens. Trail: Moth Style' },
   { han: '內丹', title: 'Inner Core', brings: 'Third growth. Trail: Cicada Style' },
   { han: '妖將', title: 'Demon General', brings: 'Evolution: your body for the ending. You meet a rival who has followed your tracks since tier 5. The inkstone opens. Trail: Ant Style' },
-  { han: '天眼', title: 'Heavenly Eye', brings: 'Young Tao paints your first eye, and you can read the word on the peak. The ending' },
-  { han: '覺醒', title: 'Bloodline Awakening', brings: 'You can wear 1 more trait of your choice. Two finished trails join in a new skill, and 1 more with each tier up to 16. From here every grade paints a mark' },
-  { han: '鎮山', title: 'Mountain Guardian', brings: 'Evolution. Repainted regions have two changes at once' },
+  { han: '天眼', title: 'Heavenly Eye', brings: 'Your Heavenly Eye opens, and you can read the word on the peak. The ending' },
+  { han: '覺醒', title: 'Bloodline Awakening', brings: 'You can wear 1 more trait of your choice. Two finished trails join in a new skill, and 1 more with each tier up to 16. From here every grade leaves a mark' },
+  { han: '鎮山', title: 'Mountain Guardian', brings: 'Evolution. Regions you return to have 2 changes at once' },
   { han: '妖王', title: 'Demon King', brings: 'Once in each fight you can change into another of your forms. Hunters come for the form you wear most and prepare against it' },
   { han: '三劫', title: 'Three Tribulations', brings: 'Defeat 3 bosses in a row, each in a different form' },
   { han: '大蛻', title: 'Great Shedding', brings: 'Evolution' },
   { han: '渡海', title: 'Sea Crossing', brings: 'A new region, with crossings for beasts' },
   { han: '妖皇', title: 'Demon Emperor', brings: 'Duels that end with the first clean strike' },
   { han: '真身', title: 'True Body', brings: 'The last evolution, and the only legends. Your finisher shows your form at its full size' },
-  { han: '破界', title: 'World Breaking', brings: 'You paint your own last fight and choose 3 rules, 1 boss and 1 place' },
-  { han: '神獸', title: 'Divine Beast', brings: 'A friend paints your second eye, or you do it yourself over still water. Then you leave the scroll or stay' },
+  { han: '破界', title: 'World Breaking', brings: 'You choose your own last fight: 3 rules, 1 boss and 1 place' },
+  { han: '神獸', title: 'Divine Beast', brings: 'You complete the last change and become a divine beast' },
 ];
 
 /** What grows between the evolutions at tiers 5 and 10, whatever the form. Each is one rule on the move that the starter is about, and one thing to see on the body. */
