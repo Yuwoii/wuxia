@@ -344,6 +344,8 @@ export class Interface {
         case 'talk': this.speaker = e.name; this.speakerHan = e.han; this.lines = [...e.lines]; this.showLine(); break;
         case 'read': this.read(ALL_STONES.find((s) => s.id === e.id)!); break;
         case 'notice': this.say(e.text); break;
+        case 'yield': if (e.text) this.say(e.text); break;
+        case 'spared': this.say(e.text); break;
         case 'lotus': this.say(Number.isFinite(this.w.need) ? 'A spirit lotus. Its essence joins yours.' : 'A spirit lotus. You keep it for its scent.'); break;
         case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : 'Your essence is full', `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
         case 'rest': this.say('You rest. The mountain stirs again behind you.'); break;
@@ -516,7 +518,7 @@ export class Interface {
     act.classList.toggle('on', !!at);
     this.$('.hud').classList.toggle('asking', !!at);
     if (at) {
-      const what = at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
+      const what = at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'mercy' ? 'Spare them' : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
       const label = this.controls.touch ? what : `E  ${what}`;
       if (act.textContent !== label) act.textContent = label;
     }

@@ -42,7 +42,7 @@ export class ChaseCamera {
     const p = this.w.player;
     let best = Infinity;
     for (const e of this.w.enemies) {
-      if (e.state === 'dead') continue;
+      if (e.state === 'dead' || e.state === 'yield') continue;
       const d = Math.hypot(e.x - p.x, e.z - p.z);
       const off = Math.abs(((yawTo(p.x, p.z, e.x, e.z) - this.yaw + Math.PI * 5) % (Math.PI * 2)) - Math.PI);
       const score = d + off * 9;
@@ -67,7 +67,7 @@ export class ChaseCamera {
     if (this.lock) {
       const e = this.lock;
       const d = Math.hypot(e.x - x, e.z - z);
-      if (e.state === 'dead' || d > 34) this.lock = null;
+      if (e.state === 'dead' || e.state === 'yield' || d > 34) this.lock = null;
       else {
         this.yaw = dampAngle(this.yaw, yawTo(x, z, e.x, e.z), 5.5, dt);
         this.pitch = damp(this.pitch, clamp(-0.2 + (e.y - y) * 0.03, -0.6, 0.3), 3, dt);

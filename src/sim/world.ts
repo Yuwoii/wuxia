@@ -1,3 +1,4 @@
+import { begging, spare } from './mercy';
 import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
 import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
@@ -5,7 +6,7 @@ import { Land } from './terrain';
 import { isMaster, mastersOf, stepDuel, winDuel, type Duel, type ManualId, type MasterNpc } from './duels';
 import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
-import { atGate, edge, might, need as insightNeed, PER_TIER, RANKS, lesson, levelEffort, stepInto, TOP } from './cultivation';
+import { atGate, edge, might, need as insightNeed, PER_TIER, place, RANKS, lesson, levelEffort, stepInto, TOP } from './cultivation';
 import { stepTrial, trialRadius, TRIALS } from './trials';
 import { BREATH, EDGELESS, FRESH, GUESTS, NATIVE, THUNDER, twistOf, type TwistId } from './twists';
 import { bonus, combine, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, type Bonus } from './meridians';
@@ -99,6 +100,9 @@ export class World {
   readonly rammed = new Map<number, number>();
   /** How often each person has been spoken to. */
   readonly talked = new Map<string, number>();
+  /** The tier that each person has last wished the player well for, and the tier that the player came with. */
+  readonly hailed = new Map<string, number>();
+  arrivedAs = 0;
   private nextId = 1;
   /** Levels deep that beaten regions are painted, or null for as they were. */
   depth: number | null = null;
@@ -136,6 +140,7 @@ export class World {
       this.time = save.time;
       const p = this.player;
       p.rank = clamp(Math.floor(save.rank ?? Math.max(RANKING.realm[p.realm], RANKING.floor[save.region ?? 'valley'])), 0, TOP);
+      this.arrivedAs = place(p.rank).tier;
       p.insight = Math.max(0, save.insight ?? 0);
       p.vessels = sound(save.vessels, p.rank);
       this.depth = save.depth ?? null;
@@ -311,7 +316,7 @@ export class World {
   }
 
   /** What foes of this painting teach beyond their rank. */
-  private get teaches() {
+  get teaches() {
     return this.deep === null ? 1 : (twistOf(this.twist)?.teach ?? 1) * (this.fresh ? FRESH.bonus : 1);
   }
 
@@ -628,7 +633,8 @@ export class World {
 
   /** `sure` also hits those that a blade would pass through. */
   hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false) {
-    if (e.state === 'dead') return;
+    // In the middle of a fight the blade goes round those who have given up.
+    if (e.state === 'dead' || (e.state === 'yield' && this.inCombat)) return;
     if (!sure && !solid(e)) {
       e.alert = true;
       this.emit({ type: 'pass', enemy: e.id });
@@ -637,6 +643,8 @@ export class World {
     const def = ENEMIES[e.kind];
     const down = e.state === 'stagger' || e.state === 'lifted';
     const dealt = Math.max(1, Math.round(damage * this.realm.power * edge(this.player.rank, e.rank) * (down ? 1.35 * this.bonus.kneeling : this.rule === 'edgeless' && !sure ? EDGELESS.share : 1) * (0.92 + this.rng() * 0.16)));
+    // Whoever has thrown down the sword does not stand a cut.
+    if (e.state === 'yield') e.hp = Math.min(e.hp, dealt);
     e.hp -= dealt;
     e.alert = true;
     e.poise += poise * this.bonus.poise * (this.rule === 'edgeless' ? EDGELESS.poise : 1);
@@ -718,12 +726,14 @@ export class World {
   }
 
   /** Called by the player when interacting. Returns what the button would do. */
-  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | null {
+  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'mercy'; enemy: Enemy } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | null {
     const p = this.player;
     for (const s of this.region.shrines) {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
     }
     for (const npc of [...this.region.npcs, ...this.masters]) if (npc.id !== this.duel?.master.id && dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
+    const enemy = begging(this);
+    if (enemy) return { kind: 'mercy', enemy };
     for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && Math.abs(p.y - this.beaconBase(beacon)) < 3) return { kind: 'beacon', beacon };
     const { ferry } = this.region;
     if (this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
@@ -754,6 +764,10 @@ export class World {
     if (!near || this.tribulation) return;
     if (near.kind === 'npc') {
       talk(this, near.npc);
+      return;
+    }
+    if (near.kind === 'mercy') {
+      spare(this, near.enemy);
       return;
     }
     if (near.kind === 'stone') {
@@ -839,7 +853,7 @@ export class World {
       if (this.tribulation || (this.duel && e !== this.duel.enemy)) continue;
       if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, pace);
     }
-    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5 || e === this.duel?.enemy || SPARED.includes(e.kind));
+    this.enemies = this.enemies.filter((e) => !e.gone && (e.state !== 'dead' || e.t < 2.5 || e === this.duel?.enemy || SPARED.includes(e.kind)));
     this.stepStrikes(pace);
     this.stepShots(pace);
     if (this.tribulation) this.stepTribulation(this.tribulation);

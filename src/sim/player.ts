@@ -33,7 +33,8 @@ export function aimTarget(w: World, range: number, yaw: number): Enemy | null {
   for (const e of w.enemies) {
     if (e.state === 'dead') continue;
     const d = dist2(p.x, p.z, e.x, e.z) - ENEMIES[e.kind].radius;
-    if (d > range || Math.abs(e.y - p.y) > 4) continue;
+    // The hand does not look for those who have given up.
+    if (e.state === 'yield' || d > range || Math.abs(e.y - p.y) > 4) continue;
     const score = d + Math.abs(angleDelta(yaw, yawTo(p.x, p.z, e.x, e.z))) * 2.2;
     if (score < bestScore) {
       best = e;
