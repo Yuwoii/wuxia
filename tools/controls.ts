@@ -1,8 +1,10 @@
 /** Drives the built game with real touch, key and mouse events, and checks that the player answers. */
+import { pathToFileURL } from 'node:url';
 import { chromium, type Page } from 'playwright-core';
+import { BROWSER } from './shots';
 
 const FLAGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
-const url = `file://${process.cwd()}/dist/index.html?test&low`;
+const url = `${pathToFileURL('dist/index.html')}?test&low`;
 let failed = 0;
 const check = (name: string, ok: unknown) => {
   if (!ok) failed++;
@@ -11,7 +13,7 @@ const check = (name: string, ok: unknown) => {
 const state = (p: Page) => p.evaluate(`(()=>{const q=game.w.player,v=game.stage.view;return {x:q.x,z:q.z,s:q.state,t:q.t,yaw:v.yaw,g:q.grounded,j:q.jumps,herbs:q.herbs}})()`) as Promise<{ x: number; z: number; s: string; yaw: number; g: boolean; j: number; herbs: number }>;
 const frames = (p: Page, n: number) => p.evaluate(`(()=>{for(let i=0;i<${n};i++)game.frame(1/30)})()`);
 
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: FLAGS });
+const browser = await chromium.launch({ ...BROWSER, args: FLAGS });
 
 /** Before a lamp on the south side, with both powers of the gorge. */
 const GORGE = `(()=>{game.load({realm:5,region:'farbank'});const w=game.w,p=w.player,l=w.region.lamps[0];p.x=l.x+4;p.z=l.z-24;p.y=w.floor(p.x,p.z,60);p.yaw=Math.atan2(l.x-p.x,l.z-p.z);game.skip(.1)})()`;
