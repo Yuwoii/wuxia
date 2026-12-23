@@ -30,15 +30,16 @@ export interface Kit {
   hp: number;
   /** Share of its time in a fight in which it can strike at all. */
   reach: number;
-  /** Share of health that a kill, or a burst, gives back. */
+  /** Share of health that a kill gives back, and that the great thing gives back. */
   mend: number;
+  drink: number;
   /** How much of a herb still works. */
   herbs: number;
   /** How much of its great thing is ready as a fight begins, because it falls on foes or lies in wait. */
   ready: number;
 }
 
-const base: Kit = { chain: 25, poise: 26, charge: 'strike', need: 5, burst: 40, burstPoise: 50, burstTime: 1, spread: 0, sweep: 0.2, answer: 0, answerPoise: 0, thorns: 0, turned: 0, evade: 1, hurt: 1, hp: 1, reach: 0.8, mend: 0, herbs: 1, ready: 0 };
+const base: Kit = { chain: 25, poise: 26, charge: 'strike', need: 5, burst: 40, burstPoise: 50, burstTime: 1, spread: 0, sweep: 0.2, answer: 0, answerPoise: 0, thorns: 0, turned: 0, evade: 1, hurt: 1, hp: 1, reach: 0.8, mend: 0, drink: 0, herbs: 1, ready: 0 };
 
 /** What techniques and the great art add for everybody alike, a second. */
 export const EXTRA = { damage: 14, poise: 8 };
@@ -74,7 +75,7 @@ const CHANGES: Record<string, Change> = {
   feet: { reach: 0.86, need: 4.8, burst: 48, burstTime: 1.6, sweep: 0.4 },
   house: { answer: 5, answerPoise: 22, thorns: 0.15, hurt: 0.8, chain: 23, sweep: 0.45 },
   dragon: { need: 3, burst: 36, burstPoise: 26, burstTime: 0.8, spread: 0.7, chain: 22, hurt: 0.95 },
-  torch: { need: 6, burst: 84, burstPoise: 50, spread: 0.5, herbs: 0, mend: 0.04, evade: 1.03 },
+  torch: { need: 6, burst: 84, burstPoise: 50, spread: 0.5, herbs: 0, mend: 0.04, drink: 0.06, evade: 1.03 },
   ashline: { charge: 'avoid', need: 2, burst: 40, burstPoise: 50, burstTime: 0.7, spread: 0.6, hp: 0.95 },
   // Fox
   wildfox: {},
@@ -86,7 +87,7 @@ const CHANGES: Record<string, Change> = {
   usher: { evade: 1.12, turned: 1.1, answerPoise: 34, chain: 25 },
   icefox: { answer: 18, answerPoise: 22, turned: 1, need: 3.4 },
   unseen: { evade: 1.14, turned: 0.6, answer: 12, answerPoise: 20 },
-  drought: { evade: 1.1, hurt: 1.1, herbs: 0.5, spread: 0.5, chain: 29 },
+  drought: { evade: 1.1, hurt: 1.1, herbs: 0.67, spread: 0.5, chain: 29 },
   steed: { charge: 'strike', need: 1.8, burst: 30, burstPoise: 40, burstTime: 0.6, spread: 0.5, chain: 12, turned: 0.5, hp: 1 },
   mound: { evade: 1.1, answer: 9, answerPoise: 28 },
   ninetail: { sweep: 0.8, chain: 28, turned: 0.4, answerPoise: 18, hp: 1 },
@@ -143,7 +144,7 @@ const CHANGES: Record<string, Change> = {
 };
 
 /** Found by `npx tsx tools/beasts.ts tune`: the factor on all of a form's own damage that brings it level with the swordsman over the scenes. */
-export const BLOW: Record<string, number> = { hatchling: 1.23, viper: 1.01, python: 1.31, grass: 1.08, yongzhou: 1.19, hooktail: 1.07, twoheads: 0.89, mistwinder: 1.01, swallower: 1.27, flood: 1.23, feet: 1.11, house: 1.04, dragon: 1.22, torch: 1, ashline: 0.94, wildfox: 0.82, motley: 0.86, purple: 0.81, black: 0.97, skull: 0.75, pearl: 0.83, usher: 0.72, icefox: 0.68, unseen: 0.69, drought: 0.77, steed: 0.91, mound: 0.75, ninetail: 0.7, heavenfox: 0.9, mangy: 0.69, cub: 1.07, third: 0.87, climber: 1.04, bigbug: 1.04, general: 0.83, notadog: 0.92, warden: 1.06, son: 0.92, contrary: 0.85, unteachable: 1.12, bane: 0.94, whitebrow: 0.85, hilllord: 1.08, ninefold: 0.89, boneless: 0.86, happyspider: 1.01, weaver: 1.1, flytiger: 1.27, doorkeeper: 0.92, cloth: 1.15, oilfoot: 0.94, cinnabar: 1.06, coin: 0.83, seaspider: 1.07, zither: 1.22, oxtail: 0.77, guest: 0.96, slingshot: 1.36, teacher: 1.11, joy: 0.78, sparrow: 1.04, harrier: 0.85, swallow: 0.88, dove: 0.98, owl: 1.01, clam: 0.89, magpie: 1.08, bifang: 0.67, paired: 1.02, jingwei: 0.91, mirage: 0.95, doubleeye: 0.7, quail: 0.91, peng: 0.97, phoenix: 0.99 };
+export const BLOW: Record<string, number> = { hatchling: 1.38, viper: 1.21, python: 1.5, grass: 1.28, yongzhou: 1.38, hooktail: 1.22, twoheads: 0.94, mistwinder: 1.13, swallower: 1.47, flood: 1.36, feet: 1.25, house: 1.03, dragon: 1.43, torch: 1.25, ashline: 1.1, wildfox: 0.92, motley: 0.92, purple: 0.9, black: 1.05, skull: 0.8, pearl: 0.9, usher: 0.74, icefox: 0.77, unseen: 0.73, drought: 0.85, steed: 0.87, mound: 0.81, ninetail: 0.75, heavenfox: 0.95, mangy: 0.77, cub: 1.2, third: 0.97, climber: 1.11, bigbug: 1.18, general: 0.94, notadog: 1.02, warden: 1.14, son: 1, contrary: 1.04, unteachable: 1.25, bane: 1.04, whitebrow: 0.9, hilllord: 1.25, ninefold: 0.92, boneless: 0.95, happyspider: 1.21, weaver: 1.38, flytiger: 1.41, doorkeeper: 1.08, cloth: 1.37, oilfoot: 1.09, cinnabar: 1.36, coin: 0.91, seaspider: 1.25, zither: 1.46, oxtail: 0.92, guest: 1.09, slingshot: 1.47, teacher: 1.31, joy: 0.88, sparrow: 1.26, harrier: 0.85, swallow: 1.04, dove: 0.91, owl: 1.16, clam: 1, magpie: 1.3, bifang: 0.77, paired: 1.1, jingwei: 0.88, mirage: 1.15, doubleeye: 0.8, quail: 1.11, peng: 1.07, phoenix: 1.22 };
 
 export function kitOf(starter: Starter, id: string, blow = BLOW[id] ?? 1): Kit {
   const k = { ...START[starter], ...CHANGES[id] };

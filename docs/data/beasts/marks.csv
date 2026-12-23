@@ -1,6 +1,6 @@
 Name,Title,Han,EarnedBy,EachInCoat,PatternClosed
-"fang","Fang","牙","Blows that land, and foes brought to their knees","+0.6% damage","Foes stay on their knees a third longer"
-"hide","Hide","皮","Blows thrown back, blocked, or taken while you keep your hold","-0.4% damage taken","Once between rests, a fatal blow leaves you standing"
-"shadow","Shadow","影","Dodges that avoid a blow, and foes struck before they saw you","+0.8% damage for 2 s after an avoided blow","A dodge in the last moment is ready again at once"
-"breath","Breath","息","Techniques, and whatever is spat, sung, burned or poisoned","+0.8% technique damage","Techniques cost a quarter less"
-"roam","Roam","遊","New ground, heights, water, inscriptions, and foes beaten far from the last one","+1% breath regained","A kill gives back 3% of your health"
+"fang","Fang","牙","Blows that land, and foes brought to their knees","+1.1% damage, but not on techniques","Foes stay on their knees a third longer"
+"hide","Hide","皮","Blows thrown back, blocked, or taken while you keep your hold","-1% damage taken","Once between rests, a fatal blow leaves you standing"
+"shadow","Shadow","影","Dodges that avoid a blow, and foes struck before they saw you","+1.2% damage for 2 s after an avoided blow","A dodge in the last moment is ready again at once"
+"breath","Breath","息","Techniques, and whatever is spat, sung, burned or poisoned","+1.4% technique damage","Techniques cost a quarter less"
+"roam","Roam","遊","New ground, heights, water, inscriptions, and foes beaten far from the last one","+2% breath regained","A kill gives back 3% of your health"

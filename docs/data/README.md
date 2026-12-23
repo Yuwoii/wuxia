@@ -22,6 +22,7 @@ the CSV files. Ranks count from 0. In `checks.json`, `place` counts everything f
 | `trials.csv`, `twists.csv` | the storm into a tier; a rule for a repainted region |
 | `swords.csv`, `robes.csv`, `treasures.csv` | a piece of gear; a gift of the story |
 | `foes.csv`, `attacks.csv` | an enemy; one of its attacks (`Phase`: from which phase of a boss, `Next`: what follows it) |
+| `beasts/` | the beast path, with a README of its own. `beast_moves.csv` and `beast_forms.csv` are the snake of the proof, written by hand |
 | `rules.json` | everything that is no table: constants of movement and combat, the ending with its strokes and lines |
 | `checks.json` | inputs and the results a rebuild must give |
 

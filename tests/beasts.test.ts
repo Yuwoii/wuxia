@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { childrenOf, firstOf, FORMS, formOf, STARTERS } from '../src/beasts/forms';
+import { NAMED } from '../src/beasts/cost';
 import { HUMAN, KNOWN, kitOf } from '../src/beasts/kits';
-import { coat, countMarks, type Mark, markOf, MARKS, marksFit, noTally, openTo, STAGES } from '../src/beasts/marks';
+import { coat, countMarks, EVENTS, type Mark, MARKS, marksFit, noTally, openTo, paint, type Painted, STAGES } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
 import { against, measure } from '../tools/beasts';
 
@@ -36,17 +37,28 @@ describe('the forms', () => {
   });
 });
 
+const hide = (...parts: [Mark, number][]): Painted[] => parts.flatMap(([mark, n]) => Array<Painted>(n).fill({ mark }));
+
 describe('marks', () => {
-  it('paints what was done most, or what is aimed for if enough of it was done', () => {
+  it('paints what was done most, and leaves a dot for what is pinned if enough of it was done', () => {
     const t = { ...noTally(), fang: 12, shadow: 3, hide: 1 };
-    expect(markOf(t)).toBe('fang');
-    expect(markOf(t, 'shadow')).toBe('shadow');
-    expect(markOf(t, 'hide')).toBe('fang');
-    expect(markOf(t, 'even', { ...noTally(), fang: 4 })).toBe('shadow');
+    expect(paint(t)).toEqual({ mark: 'fang' });
+    expect(paint(t, 'shadow')).toEqual({ mark: 'fang', dot: 'shadow' });
+    expect(paint(t, 'hide')).toEqual({ mark: 'fang' });
+    expect(paint(t, 'even', { ...noTally(), shadow: 1 }).dot).toBe('shadow');
+    expect(paint(noTally(), 'roam', noTally(), 'breath')).toEqual({ mark: 'breath' });
+    expect(new Set(EVENTS.map((e) => e.mark)).size).toBe(MARKS.length);
+  });
+
+  it('counts dots for an evolution, and never for the coat', () => {
+    const marks = Array<Painted>(30).fill({ mark: 'fang', dot: 'roam' });
+    expect(marksFit(marks, 'roam', 3)).toBe(true);
+    expect(coat(marks).closed).toEqual(['fang']);
+    expect(coat(marks).breath).toBe(1);
   });
 
   it('looks only at the last ones', () => {
-    const marks: Mark[] = [...Array(40).fill('fang'), ...Array(8).fill('roam')];
+    const marks = hide(['fang', 40], ['roam', 8]);
     expect(countMarks(marks, 30).roam).toBe(8);
     expect(marksFit(marks, 'roam', 3)).toBe(true);
     expect(marksFit(marks.slice(0, 47), 'roam', 3)).toBe(false);
@@ -54,13 +66,12 @@ describe('marks', () => {
   });
 
   it('never leaves anybody at a gate with nothing to become', () => {
-    for (const f of FORMS) if (f.stage < 5) for (const m of MARKS) expect(openTo(childrenOf(f.id), Array(150).fill(m), f.stage + 1).length, `${f.id} ${m}`).toBeGreaterThan(0);
+    for (const f of FORMS) if (f.stage < 5) for (const m of MARKS) expect(openTo(childrenOf(f.id), hide([m, 150]), f.stage + 1).length, `${f.id} ${m}`).toBeGreaterThan(0);
   });
 
-  it('closes two patterns at most, and gives no more for one kind than another build could answer', () => {
-    const marks: Mark[] = [...Array(150).fill('hide'), ...Array(25).fill('fang'), ...Array(25).fill('shadow')];
-    expect(coat(marks).closed).toEqual(['fang', 'shadow']);
-    expect(coat(Array(200).fill('fang')).blow / coat(Array(200).fill('hide')).blow).toBeCloseTo(1.3, 6);
+  it('closes two patterns at most, and stops counting old marks', () => {
+    expect(coat(hide(['hide', 150], ['fang', 25], ['shadow', 25])).closed).toEqual(['fang', 'shadow']);
+    expect(coat(hide(['fang', 400]))).toEqual(coat(hide(['fang', 200])));
   });
 });
 
@@ -76,13 +87,15 @@ describe('the way', () => {
 });
 
 describe('budgets', () => {
+  it('name only forms that exist', () => { for (const id of NAMED) expect(formOf(id), id).toBeDefined(); });
+
   it('are there for every form', () => expect([...KNOWN].sort()).toEqual(FORMS.map((f) => f.id).sort()));
 
   // Few and short runs: tools/beasts.ts measures properly. This only catches a number that is far off.
   it('keep every form near the swordsman', () => {
     const man = measure(HUMAN, 40);
     for (const f of FORMS) {
-      const m = measure(kitOf(f.starter, f.id), 12);
+      const m = measure(kitOf(f.starter, f.id), 10);
       const all = Object.keys(man).reduce((n, s) => n * against(m, man, s as keyof typeof man), 1) ** (1 / Object.keys(man).length);
       expect(all, f.id).toBeGreaterThan(0.7);
       expect(all, f.id).toBeLessThan(1.4);

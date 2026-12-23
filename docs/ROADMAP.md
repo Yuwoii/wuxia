@@ -24,7 +24,7 @@ and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
 | `FATE.md`, on branch `claude/project-thread-67hzxz` | Birth, karma, storms, sects, the heart demon |
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
-| The beast path, being designed | Beast starters, marks, evolutions |
+| [BEASTS](BEASTS.md), [tables](data/beasts/README.md) | The beast path: five starters, 75 forms, marks, evolutions, what each costs, and the order of making |
 | [STATUS](STATUS.md), [PLAN](PLAN.md) | The browser game: how its code works, and the first design of its regions |
 | [Lessons from other cultivation games](https://claude.ai/artifact/7APAfqffqaQkV5TW1crUd1) | What players love and hate in this genre |
 
@@ -174,8 +174,8 @@ Bring over **one at a time, and only once it changes a fight.** The Beggar Sect 
 
 **Stage 5. Beasts.** The snake to tier 10 first, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
 
-- **Bodies are the price.** The beast thread's first frame has 17 forms for each of five starters. If each needs its own model and animations, that is more than all the rest of the game.
-  So every starter should have one skeleton, and forms should change by parts, size, skin, effects and moves. Only one or two forms for each starter get a body of their own.
+- **Foes are the price, more than bodies.** `BEASTS.md` designs 15 forms for each of five starters. Most share their starter's skeleton, 8 of 75 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same eleven calls, so **the first bandit is built with them.**
+- **Promised first: 12 forms,** the snake to its fourth stage. Then the first two stages of fox and tiger. The other 55 are a store of ideas until those are fun.
 - A form must be recognisable as a black shape and must play differently.
 
 *Bot:* a beast and a swordsman of equal rank beat the same foe in similar time. *Person:* two snakes raised in different ways look and fight differently at tier 5.
@@ -236,7 +236,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | **The Unreal project** | Build the first Unreal version | The compiler and an empty project, then the look | Yes. Nobody else starts an Unreal project there |
 | **Plan of the proof** | Add playing with friends | Plan written: `UNREAL.md`. Friends rest until stage 8 | No |
 | **Rules handover** | Build wuxia cultivation game | Part 1 of the handover is done, enough for the proof. Then part 2, and 2.3 after the fight has phish's yes | No |
-| **Beasts** | Create a playable beast path | The snake and its first evolution for the proof, then the full design as data | No |
+| **Beasts** | Create a playable beast path | Design, tables and balance model are done: `BEASTS.md`. Next, answers for the proof, and tuning once somebody has played it | No |
 | **Climb** | Build a huge cultivation levelling system | Numbers are exported. Next, the way from tier 3 to 10, for people and beasts | No |
 | **Who you are** | Add sects, bloodlines and karma | Finish the rules and tests on its branch. Leave the pictures | No |
 | **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
@@ -309,7 +309,7 @@ What this edition stands on, and what the next one waits for.
 | The proof | Planned in `UNREAL.md`, engine downloading | **Edition 3.** Sizes, order and the number of regions are guesses until then |
 | Friends | Decided by phish: a must, towards the end, after solo is great. Works between bots in the browser | phish's word that solo is great |
 | Rules handover | Part 1, tables and 16 runs on `main`. Not tried in Unreal | Stage 2 |
-| Beasts | Wanted by phish. Design under way, no critics yet | Sizes and order of stage 5 |
+| Beasts | Wanted by phish. Second draft after four critics, tables exported, nobody has played it | Whether winding is fun, in the proof. Then sizes and order of stage 5 |
 | Birth, karma, sects | Third draft after three critics, rules on a branch | Stage 4 |
 | Calendar, ladder, ending, swords and robes | Solid, for people. Hours were guesses for the browser game | The same for beasts |
 | phish's taste | "its very good" on the browser game, "music good so far" | The verdict on the proof |
@@ -344,3 +344,4 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | The climb now follows `CLIMB.md`. The ending becomes a stage of its own and starts small. Regions may start at any time | The calendar passed its critics, and the ending is written |
 | 2026-12-23 | Together 1 shrinks from M to L down to M. Engine and hosting stay open | A rough test between bots works, pull request 32 |
 | 2026-12-23 | **Edition 2.** The game is rebuilt in Unreal for the PC, a proof first. Beasts become a second path. The browser game becomes the description of the rules. Friends move behind the ending | phish: "now in unreal for pc first", "multiplayer towards the end of roadmap after solo is great" |
+| 2026-12-23 | The beast path is designed. The snake to stage IV comes first, and every foe answers a small set of common calls from the start | `BEASTS.md`, after a player's, a balance, a cost and a story critic |

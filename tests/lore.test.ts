@@ -21,7 +21,8 @@ const ids = Object.keys(REGIONS) as Region['id'][];
 describe('Chinese in the game', () => {
   it('has a brush letter for every character, or tools/font.py must be run again', () => {
     const have = new Set(BRUSH.flatMap((b) => [...b.chars]));
-    const used = files('src').filter((f) => !f.endsWith('brush.ts')).flatMap((f) => readFileSync(f, 'utf8').match(/[\u3400-\u9fff]/g) ?? []);
+    // The beast path is only data for the Unreal game. The browser game never draws its names.
+    const used = files('src').filter((f) => !f.endsWith('brush.ts') && !/[\\/]beasts[\\/]/.test(f)).flatMap((f) => readFileSync(f, 'utf8').match(/[\u3400-\u9fff]/g) ?? []);
     expect([...new Set(used)].filter((c) => !have.has(c)).join('')).toBe('');
   });
 
