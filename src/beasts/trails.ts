@@ -102,14 +102,14 @@ export const TRAILS: Trail[] = [
     ['Nobody Moves', 'curl', 0, 'Every quill on the field goes off at once, and you stand in the middle with all of them raised', 'It leaves a ring of quills for eight seconds', 'More quills already in a foe, more for him'],
     ['Bristle', 'habit', 0, 'Whoever strikes you from close by is pricked', 'So is whoever strikes you from behind', 'It pushes him a step away'],
   ]),
-  trail('moth', '蛾', 'Moth', 7, 'What does he look at?', 'Dust in the shape of wings on the lamps of the Unlit Tower, once they burn again', 'Reach the last lamp unseen, by going only while the others flicker', [
+  trail('moth', '蛾', 'Moth', 7, 'What does he look at?', 'Dust in the shape of wings on the dead lamp at the foot of the Unlit Tower. The trial waits inside, and the tower opens with A Dark Night', 'Reach the last lamp unseen, by going only while the others flicker', [
     ['Dust', 'throw', 14, 'A cloud that hangs for four seconds. Who stands in it strikes once at where you were a moment ago', 'It drifts the way you go', 'It catches fire from any flame'],
     ['Two Eyes', 'sweep', 24, 'Show the eyes on your back. Whoever stands behind you steps back. Common foes also do not strike for two seconds', 'Whoever steps away trips on whatever is behind him', 'It works to the front, on one foe'],
     ['Drawn to It', 'settle', 24, 'Make one foe the flame. For four seconds every missile and thrown thing on the field bends to him', 'Lesser foes stumble towards him', 'When it ends, he burns for each thing that hit him'],
     ['Ten Thousand Wings', 'curl', 0, 'You fall apart into shadows of moths and are nowhere for two seconds. Then you come together on the foe where most of them sit, 12 m away at most', 'You choose the foe', 'Each moth takes a little from the foe it sits on and brings it back to you'],
     ['Soft', 'habit', 0, 'Your first step after a skill passes through foes', 'A blow out of that step comes from behind', 'It works after the last blow of the plain chain too'],
   ]),
-  trail('cicada', '蟬', 'Cicada', 8, 'Loud, then gone', 'A husk on every tree of Round Hills, all facing the same way. Without that region: on the pines of the Inkstone', 'Sing one note with the husks and stop exactly when they do', [
+  trail('cicada', '蟬', 'Cicada', 8, 'Loud, then gone', 'A husk on every tree of Round Hills, all facing the same way. Until High Water has opened that region, or if it is never built: on the pines of the Inkstone', 'Sing one note with the husks and stop exactly when they do', [
     ['One Note', 'settle', 14, 'Sing as long as you hold the key, for six breath a second. Around you missiles slow down and foes wind up more slowly, bosses by a tenth', 'It moves with you', 'Stop at the moment a foe strikes, and the silence costs him his balance', 'Winding up at another speed'],
     ['Drum', 'sweep', 24, 'Three beats, each wider. Press in time, and each one is stronger', 'The third beat floors', 'Your plain blows in time with the beats count as beats', 'A beat that the player can hit'],
     ['Shell Drop', 'leap', 38, 'Leap straight up and leave your weight behind. It falls on the foe, and you come down where you like within 8 m', 'It falls twice, the second time for half', 'Strike in the air, and you come down with it'],
