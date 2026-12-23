@@ -1,14 +1,14 @@
 import { clamp } from './sim/math';
 import { idleInput, type Input } from './sim/types';
 
-type Press = 'jump' | 'attack' | 'dodge' | 'heal' | 'interact' | 'fly' | 'echo' | 'paint' | 'tech1' | 'tech2' | 'tech3' | 'lock' | 'pause';
-type Hold = 'guard' | 'jump' | 'fast';
+type Press = 'jump' | 'attack' | 'dodge' | 'heal' | 'interact' | 'fly' | 'echo' | 'paint' | 'art' | 'tech1' | 'tech2' | 'tech3' | 'lock' | 'pause';
+type Hold = 'guard' | 'jump' | 'fast' | 'attack';
 
 const KEYS: Record<string, Press> = {
-  Space: 'jump', KeyJ: 'attack', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyQ: 'heal', KeyE: 'interact', KeyF: 'fly', KeyR: 'echo', KeyG: 'paint',
+  Space: 'jump', KeyJ: 'attack', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyQ: 'heal', KeyE: 'interact', KeyF: 'fly', KeyR: 'echo', KeyG: 'paint', KeyT: 'art',
   Digit1: 'tech1', Digit2: 'tech2', Digit3: 'tech3', Tab: 'lock', Escape: 'pause', KeyP: 'pause',
 };
-const HOLDS: Record<string, Hold> = { Space: 'jump', KeyK: 'guard', KeyC: 'guard', ShiftLeft: 'fast', ShiftRight: 'fast' };
+const HOLDS: Record<string, Hold> = { Space: 'jump', KeyK: 'guard', KeyC: 'guard', KeyJ: 'attack', ShiftLeft: 'fast', ShiftRight: 'fast' };
 
 /** Keyboard and mouse, touch, and gamepad, all reduced to one Input. */
 export class Controls {
@@ -57,11 +57,15 @@ export class Controls {
         this.capture();
         return;
       }
-      if (e.button === 0) this.press('attack');
+      if (e.button === 0) {
+        this.press('attack');
+        this.hold('attack', true);
+      }
       if (e.button === 2) this.hold('guard', true);
       if (e.button === 1) this.press('lock');
     });
     addEventListener('mouseup', (e) => {
+      if (e.button === 0) this.hold('attack', false);
       if (e.button === 2) this.hold('guard', false);
     });
     addEventListener('mousemove', (e) => {
@@ -200,13 +204,14 @@ export class Controls {
     const dead = (v: number) => (Math.abs(v) < 0.16 ? 0 : v);
     this.lookX += dead(g.axes[2]) * 0.045;
     this.lookY += dead(g.axes[3]) * 0.03;
-    const map: (Press | null)[] = ['jump', 'dodge', 'attack', 'interact', null, 'fly', 'tech1', 'tech2', null, 'pause', null, 'lock', 'heal', 'paint', 'tech3', 'echo'];
+    const map: (Press | null)[] = ['jump', 'dodge', 'attack', 'interact', null, 'fly', 'tech1', 'tech2', null, 'pause', 'art', 'lock', 'heal', 'paint', 'tech3', 'echo'];
     g.buttons.forEach((b, k) => {
       const p = map[k];
       if (b.pressed && !this.padBefore[k] && p) this.press(p);
       this.padBefore[k] = b.pressed;
     });
     i.guard ||= g.buttons[4].pressed;
+    i.attackHeld ||= g.buttons[2].pressed;
     i.jumpHeld ||= g.buttons[0].pressed;
     this.fast ||= g.buttons[1].pressed;
     return [dead(g.axes[0]), dead(g.axes[1])];
@@ -224,6 +229,7 @@ export class Controls {
     this.fast = (this.held.get('fast') ?? 0) > 0;
     i.guard = (this.held.get('guard') ?? 0) > 0;
     i.jumpHeld = (this.held.get('jump') ?? 0) > 0;
+    i.attackHeld = (this.held.get('attack') ?? 0) > 0;
     const [px, py] = this.pad(i);
     const key = (a: string, b: string) => (this.down.has(a) || this.down.has(b) ? 1 : 0);
     let x = key('KeyD', 'ArrowRight') - key('KeyA', 'ArrowLeft') + this.stick.x + px;
@@ -249,6 +255,7 @@ export class Controls {
     i.fly = this.pressed.has('fly');
     i.echo = this.pressed.has('echo');
     i.paint = this.pressed.has('paint');
+    i.art = this.pressed.has('art');
     i.technique = this.pressed.has('tech1') ? 1 : this.pressed.has('tech2') ? 2 : this.pressed.has('tech3') ? 3 : 0;
     this.pressed.clear();
     return i;

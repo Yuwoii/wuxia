@@ -69,7 +69,7 @@ class Stage {
     this.sky.intensity = m.skyPower;
     this.scenery = new Scenery(w, fine ? 1 : 0.4);
     this.actors = new Actors(w);
-    this.effects = new Effects(w);
+    this.effects = new Effects(w, () => this.actors.player.figure.mesh);
     this.view = new ChaseCamera(w);
     const size = fine ? 2048 : 1024;
     const reach = fine ? 42 : 28;
@@ -128,6 +128,9 @@ class Stage {
     const ahead = fine ? 16 : 9;
     this.sun.target.position.set(Math.round((x + Math.sin(f) * ahead) / step) * step, Math.round(y / step) * step, Math.round((z + Math.cos(f) * ahead) / step) * step);
     this.sun.position.copy(this.sun.target.position).add(this.from);
+    pass.uniforms.uSlow.value = damp(pass.uniforms.uSlow.value, this.w.pace < 1 && p.state !== 'art' ? 1 : 0, this.w.pace < 1 ? 22 : 7, dt);
+    pass.uniforms.uDark.value = this.effects.great.dark;
+    pass.uniforms.uSlash.value = this.effects.slash;
     pass.uniforms.uFlash.value = Math.min(0.85, this.effects.flash * 0.6);
     const low = 1 - p.hp / this.w.realm.hp;
     pass.uniforms.uHurt.value = Math.max(0, low - 0.55) * 1.8 + (p.state === 'hurt' ? 0.35 : 0);

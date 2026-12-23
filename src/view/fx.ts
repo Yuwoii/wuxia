@@ -8,6 +8,7 @@ import { swordGeometry } from './figure';
 import { GOLD, INK, inkMaterial, PAPER, shared, VERMILION } from './ink';
 import { glowTexture } from './marks';
 import { FALL } from './scenery';
+import { Spectacle } from './spectacle';
 import { limb, paint } from './shapes';
 
 const rand = makeRng(99);
@@ -320,6 +321,9 @@ export class Effects {
   readonly group = new THREE.Group();
   readonly drops = new Drops();
   private readonly painted: PaintedBridges;
+  readonly great: Spectacle;
+  /** 1 when a Last Stroke has just cut the picture in two. */
+  slash = 0;
   shake = 0;
   flash = 0;
   private readonly cuts: Sweep[] = [];
@@ -332,9 +336,10 @@ export class Effects {
   private readonly models: Record<Shot['kind'], () => THREE.Object3D>;
   private leafWait = 0;
 
-  constructor(private readonly w: World) {
+  constructor(private readonly w: World, body: () => THREE.SkinnedMesh) {
     this.painted = new PaintedBridges(w);
-    this.group.add(this.drops.mesh, this.painted.group);
+    this.great = new Spectacle(w, body);
+    this.group.add(this.drops.mesh, this.painted.group, this.great.group);
     const pool = (list: Sweep[], n: number, g: THREE.BufferGeometry) => {
       for (let i = 0; i < n; i++) {
         const s = new Sweep(g);
@@ -443,6 +448,69 @@ export class Effects {
           this.splat(e.x, e.y, e.z, e.heavy ? 6 : 3, VERMILION, 4, 0.26);
           if (e.killed) this.mist(e.x, e.y - 0.4, e.z, 7, INK, 1.4, 2);
           this.shake = Math.max(this.shake, e.killed ? 0.32 : e.heavy ? 0.26 : 0.1);
+          break;
+        }
+        case 'shadow':
+          this.great.leave(e.x, e.z);
+          this.ring(e.x, e.y + 0.9, e.z, 2.6, 0.5, INK);
+          this.mist(e.x, e.y + 0.6, e.z, 8, INK, 0.9, 1.6);
+          break;
+        case 'flash': {
+          const [dx, dz] = [e.toX - e.x, e.toZ - e.z];
+          const n = Math.round(Math.hypot(dx, dz) * 5);
+          for (let i = 0; i < n; i++) {
+            const k = i / n;
+            this.drops.add({ x: e.x + dx * k + spread(0.12), y: e.y + 1.05 + spread(0.3), z: e.z + dz * k + spread(0.12), vx: dx * 0.25, vz: dz * 0.25, size: 0.16 + rand() * 0.4, life: 0.25 + k * 0.35, color: i % 4 ? INK : VERMILION, alpha: 0.9, drag: 1.5 });
+          }
+          const s = this.free(this.cuts);
+          s.mesh.position.set(e.toX - Math.sin(p.yaw), e.y + 1.1, e.toZ - Math.cos(p.yaw));
+          s.mesh.rotation.set(0.1, p.yaw + Math.PI, -0.5, 'YXZ');
+          s.mesh.scale.setScalar(1.5);
+          s.start(0.45, INK, 1, 0.1);
+          break;
+        }
+        case 'rise': {
+          const s = this.free(this.cuts);
+          s.mesh.position.set(p.x + Math.sin(p.yaw) * 0.3, p.y + 1.9, p.z + Math.cos(p.yaw) * 0.3);
+          // Upright: the brush goes from the ground to the sky.
+          s.mesh.rotation.set(0, p.yaw, Math.PI / 2, 'YXZ');
+          s.mesh.scale.setScalar(1.35);
+          s.start(0.5, INK, 1, 0.08);
+          this.ring(p.x, p.y, p.z, 2.6, 0.4, INK);
+          this.mist(p.x, p.y, p.z, 8, PAPER, 0.9, 2.4);
+          break;
+        }
+        case 'air': {
+          const s = this.free(this.cuts);
+          s.mesh.position.set(p.x, p.y + 1.1, p.z);
+          s.mesh.rotation.set([0.5, -0.4, 0.2][e.combo], p.yaw, [0.9, -0.8, 0][e.combo], 'YXZ');
+          s.mesh.scale.setScalar(e.combo === 2 ? 1.4 : 1.15);
+          s.start(0.34, INK, e.combo === 1 ? -1 : 1, 0.04);
+          break;
+        }
+        case 'tread': this.ring(p.x, p.y, p.z, 1.7, 0.4, PAPER); this.mist(p.x, p.y, p.z, 8, PAPER, 0.7, 2.2); this.shake = Math.max(this.shake, 0.14); break;
+        case 'finished':
+          this.slash = 1;
+          this.shake = Math.max(this.shake, 0.55);
+          this.splat(e.x, e.y, e.z, 30, INK, 9, 0.6);
+          this.splat(e.x, e.y, e.z, 18, VERMILION, 7, 0.36);
+          for (let i = 0; i < 26; i++) this.drops.add({ x: e.x + spread(1.2), y: e.y + rand() * 1.6, z: e.z + spread(1.2), vx: spread(3), vy: 1 + rand() * 3, vz: spread(3), size: 0.17, life: 1.6, fall: 1.4, color: VERMILION, drag: 1.4, kind: 2 });
+          break;
+        case 'intentFull':
+          this.ring(p.x, p.y, p.z, 2.2, 0.7, GOLD);
+          for (let i = 0; i < 24; i++) this.drops.add({ x: p.x + Math.sin(i) * 0.8, y: p.y + rand() * 0.4, z: p.z + Math.cos(i) * 0.8, vy: 2 + rand() * 2.5, size: 0.14, life: 1, color: GOLD, drag: 1 });
+          break;
+        case 'art': this.great.start(); this.ring(p.x, p.y, p.z, 7, 0.9, GOLD); this.mist(p.x, p.y, p.z, 14, INK, 1.4, 5); break;
+        case 'artWave': this.shake = Math.max(this.shake, 0.3); this.flash = Math.max(this.flash, 0.08); break;
+        case 'artEnd': {
+          const m = this.great.middle;
+          const y = p.y;
+          this.flash = 0.7;
+          this.shake = 1;
+          for (let i = 0; i < 4; i++) this.ring(m.x, y + i * 0.25, m.z, 6 + i * 5, 0.7 + i * 0.2, i % 2 ? GOLD : INK);
+          this.mist(m.x, y, m.z, 26, PAPER, 3, 12);
+          this.splat(m.x, y + 0.5, m.z, 50, INK, 13, 0.8);
+          for (let i = 0; i < 50; i++) this.drops.add({ x: m.x + spread(3), y: y + rand() * 5, z: m.z + spread(3), vx: spread(8), vy: 3 + rand() * 9, vz: spread(8), size: 0.2, life: 1.8, fall: 3, color: rand() < 0.7 ? GOLD : VERMILION, drag: 1 });
           break;
         }
         case 'launch': this.mist(p.x, p.y, p.z, 9, SNOW, 0.6, 3 + e.speed * 0.08); break;
@@ -589,6 +657,9 @@ export class Effects {
     if (p.state === 'plunge') this.drops.add({ x: p.x + spread(0.3), y: p.y + 1.5, z: p.z + spread(0.3), size: 0.5, life: 0.35, alpha: 0.7 });
     if (p.sprinting && p.grounded && !p.onWater && rand() < dt * 9) this.mist(p.x, p.y, p.z, 1, PAPER, 0.7, 0.5);
     this.painted.update();
+    this.great.update(dt);
+    if (p.state === 'rise' || p.state === 'air') this.drops.add({ x: p.x + spread(0.4), y: p.y + 0.5 + rand(), z: p.z + spread(0.4), size: 0.35, life: 0.4, alpha: 0.6 });
+    this.slash = Math.max(0, this.slash - dt * 1.5);
     this.drops.update(dt);
     for (const s of [...this.cuts, ...this.thrusts, ...this.rings, ...this.foeCuts]) s.update(dt);
     for (const b of this.bolts) b.update(dt);
