@@ -1,9 +1,9 @@
 Name,Han,Title,Rule,OpensAtTier,Teaches
-"splash","潑墨","Splitting Ink","Every enemy you kill splits into two small ink droplets that attack you",3,1
-"guests","客串","Uninvited Guests","Enemies from other regions take the place of the usual ones",4,1.05
-"seals","落印","Burning Ground","The ground where an enemy dies bursts into flame twice. Step away from it",5,1.05
-"night","夜行","Night Raid","Enemies see less than half as far. Strike one that has not noticed you for 4 times the damage",6,1
-"breath","一氣呵成","Single Breath","You cannot eat herbs and your qi does not recover. Every kill restores health and qi",7,1.2
-"outline","白描","Phantom Bodies","You can only hurt enemies while they attack or stagger",8,1.25
-"thunder","天雷","Heavenly Thunder","Lightning strikes every 4 seconds during a fight. It hits enemies too",9,1.15
-"edgeless","無鋒","Blunt Blades","Your cuts deal very little damage, but break balance twice as fast. Kill enemies while they kneel",10,1.2
+"splash","潑墨","Splitting Ink","Every enemy you kill splits into 2 small ink droplets",3,1
+"guests","客串","Uninvited Guests","Enemies from other regions replace the usual ones",4,1.05
+"seals","落印","Burning Ground","The ground explodes twice where an enemy dies, after 1.1 s and 2.2 s. Radius 3.4 m",5,1.05
+"night","夜行","Night Raid","Enemies see 60% less far. 4x damage to enemies who have not seen you",6,1
+"breath","一氣呵成","Single Breath","No herbs, and qi does not recover. Each kill restores 10% health and 25 qi",7,1.2
+"outline","白描","Phantom Bodies","You can only hurt enemies while they attack or Kneel",8,1.25
+"thunder","天雷","Heavenly Thunder","Lightning strikes every 4 s in a fight. It deals 4.5x damage to enemies too",9,1.15
+"edgeless","無鋒","Blunt Blades","85% less damage and 2.2x balance damage. Kneeling enemies take full damage",10,1.2
