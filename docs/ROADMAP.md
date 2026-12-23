@@ -4,9 +4,9 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-23, 20:50 UTC, `main` at `d5e565a`. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
+**Snapshot:** 2026-12-23, 22:35 UTC, `main` at `018cb5a`, with pull request 51 (martial arts) counted in. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
 and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
-In Unreal an empty project builds and tests itself, and the first valley scene is being put together. phish has not judged it yet. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
+In Unreal the first valley stands (phish: "i like the valley, looks great"), and the swordsman runs and cuts in it. The fight is next. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
 
 **Two minutes to get going**
 
@@ -22,7 +22,7 @@ In Unreal an empty project builds and tests itself, and the first valley scene i
 | [HANDOVER](HANDOVER.md), [data](data/README.md) | How hero and foes behave, all numbers as tables, and recorded runs to check a rebuild against |
 | [CLIMB](CLIMB.md), [CULTIVATION](CULTIVATION.md) | What each of the 20 tiers brings, and how ranks, gates and vessels work |
 | [JOURNEY](JOURNEY.md) | The way to the ending: length, chapters, things to do, an order of making |
-| The martial arts, being designed | Styles, their skills and finishers |
+| [ARTS](ARTS.md), [tables](data/arts/README.md) | Styles, their skills and finishers |
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
 | `FATE.md`, `data/fate/` | Birth, karma, storms, sects, the heart demon |
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
@@ -50,6 +50,8 @@ and what you become depends on how you fight, whom you spare and whose door you 
 | Wudang, Tang poison, a fire clan, demons, the drunken fighter, "different finisher moves, different 1,2,3 button skills", "yeah actually different skills sounds better" | Martial arts by style, each really different in the hand and not one skill in five colours |
 | "addictive progress cycle but not quite actually" | Hard to put down because it is good. No paid chances, timers or daily chores, and no rank or item is ever lost |
 | "tons of customization options", "tons of content and map" | Builds, looks and places, each different and not recoloured |
+| Bloodlines and bodies: a default when the hero is made, changed only by a legacy you find and choose, one at a time, with traits that grow | `FATE.md` is being reworked for it, and so is where birth sits in the climb |
+| "cool names" for the tiers in the manner of manhua realms, "dont copy one to one" | The levelling thread proposes twenty, and phish picks |
 | "i dont mind the cost" | Good bought models and animations are allowed. Free downloads need no question any more ("dont ask again in future, u got freedon"). **Paid ones still need phish's yes** |
 | "i bring ideas, you make them reality by effort and many agents and heavy thinking and designing" | Treat an idea as a seed: analyse it, design around it, attack the design, then build |
 
@@ -110,13 +112,22 @@ flowchart TD
 The thread on phish's PC builds it, by the plan in the private repository. In short: build, test and picture work from the command line; then **the look**; then the swordsman; then **the fight**; then a snake that evolves once.
 **phish judges twice, after the look and after the fight, and nothing goes on before the first yes.** Everything in the proof may be thrown away.
 
+| Step | State on 2026-12-23, 21:41 UTC |
+|---|---|
+| Build, test and picture from the command line | Works |
+| The look | **Passed.** phish: "i like the valley, looks great" |
+| The swordsman | Runs, brakes and does three cuts in a first clip, waiting for phish's word. His feet still slide a little, and guard has no pose. The rules match nine recorded runs of the browser game exactly |
+| The fight, the snake | Not begun |
+
 What this page adds:
 
 - **Three things carry the feel** (`HANDOVER.md`): remembered button presses, the short freeze when steel meets, and cuts that turn to the foe and drive forward. Animations alone will not save a fight without them.
 - **The camera is part of the fight.** Follow, keep the foe in view, let bamboo fade instead of hiding the hero. An optional lock on one foe is worth trying, on gamepad and mouse.
 - **Start from the handover's numbers, then trust the eye.** Timing, reach, speed and freeze may change when the feel asks for it. Write each change down. Leave damage, health and ranks alone.
 - **The rules say when a blow lands,** and the animation is fitted to that moment. In Unreal most tutorials do the opposite and let the animation decide.
-- **Unreal's movement carries the body, and our rules give it the velocity** (`HANDOVER.md`, "Who moves the body"). Nobody has tried it yet.
+- **Unreal's movement carries the body, and our rules give it the velocity** (`HANDOVER.md`, "Who moves the body").
+- **How the hero moves matters more to phish than anything around him.** An earlier run "looked really bad" to them. Show a short clip early and often.
+- **The hero of the proof is a stand-in** from a free pack. His looks, and a set of real Chinese sword moves, are the first things worth paying for, if phish agrees.
 
 **What the proof must tell us besides,** written down by whoever builds it:
 
@@ -183,8 +194,8 @@ The valley from the gate to the Pale Abbot, as a swordsman or a snake. Tiers 1 a
 They meet in the same valley, so each can be played as soon as it works. If hands are short, take the first piece of each in this order.
 
 **Stage 4. The climb and who you are.** In the order of `CLIMB.md`: gates and trials, vessels and ways, kneeling and karma, birth, the first sects with an honest bribe, storms, the heart demon, swords and robes, the furnace.
-**Martial arts are the largest part.** By the proposal in `JOURNEY.md` the first style opens in tier 2, a player knows about four by the ending, and every level gives one step in an art. The styles are being designed in a thread of their own.
-**Build one style completely first,** three skills and a finisher, on phish's own hands, and count what it cost. Only then decide how many there will be. Every style needs its own animations, and that decides the number.
+**Martial arts are the largest part.** By the proposal in `JOURNEY.md` the first style opens in tier 2, a player knows about four by the ending, and every level gives one step in an art. [ARTS.md](ARTS.md) has twelve, of which six are promised.
+**Build one style first, Wudang,** its rule, three skills and Sword Intent, on phish's own hands, and count what it cost. Only then decide how many there will be. Every style needs its own animations, and that decides the number.
 Bring over **one system at a time, and only once it changes a fight.** The Beggar Sect still only has disadvantages.
 *Person:* can you say in one sentence who your hero is?
 
@@ -264,8 +275,8 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | **Rules handover** | Build wuxia cultivation game | Part 1 of the handover is done, enough for the proof. Then part 2, and 2.3 after the fight has phish's yes | No |
 | **Beasts** | Create a playable beast path | Design, tables and balance model are done: `BEASTS.md`. Next, answers for the proof, and tuning once somebody has played it | No |
 | **Climb** | Build a huge cultivation levelling system | Numbers are exported, the way to the ending is designed (`JOURNEY.md`). Next, its pace together with the martial arts | No |
-| **Martial arts** | Design martial arts skills and styles | The rules for styles, then each style with its skills and finisher | No |
-| **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Next, what of it opens in the first valley | No |
+| **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Next, answers for the first build, and bots for crowds | No |
+| **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Next, bloodlines and bodies as found legacies, then what of it opens in the first valley | No |
 | **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
 | **Lore** | Make the world deeply Chinese | What a painted world means when it no longer looks painted. A check that bought models are Chinese and not Japanese | No |
 | **Sound** | Improve game sound and music | Tunes as files that Unreal can play in layers, and a list of sounds for the proof | No |
@@ -324,6 +335,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | 20 hours are filled with walking and waiting | A tier with fewer first times than its minutes promise (`tools/journey.ts` counts them) | Make the tier cheaper. Length follows content |
 | Styles multiply the animations | A style planned without a list of its clips | One style complete and counted, before the others |
 | The middle feels like repeating | The return test bores phish | Fewer chapters at a lower price, and a second new region |
+| Designs run far ahead of the game | Twelve styles, 75 beast forms and eight chapters on paper, one valley in Unreal | No new large design until the fight has phish's yes. Cloud threads sharpen what the first valley needs |
 | Two paths, one half as good | Beasts get what is left over | Every region and foe is tested as both |
 | Friends turn out dear in stage 8 | A rule that looks up "the player", a pause outside the one switch | The seven habits, checked at the end of each stage |
 | Bigger numbers, same fight | A tier that brings only might | Every tier gets a move, a habit, a form, a rule or a place |
@@ -335,15 +347,15 @@ What this edition stands on, and what the next one waits for.
 | Anchor | State | Then |
 |---|---|---|
 | Engine and platform | Decided by phish: Unreal 5.9, PC first | |
-| The proof | Empty project builds, the first scene is being put together | **Edition 3.** Sizes, order and the number of regions are guesses until then |
+| The proof | The look has passed, the swordsman is being made | **Edition 3.** Sizes, order and the number of regions are guesses until then |
 | Friends | Decided by phish: a must, towards the end, after solo is great. Works between bots in the browser | phish's word that solo is great |
 | Rules handover | Part 1, tables and 16 runs on `main`. Not tried in Unreal | Stage 2 |
 | Beasts | Wanted by phish. Second draft after four critics, tables exported, nobody has played it | Whether winding is fun, in the proof. Then sizes and order of stage 5 |
-| Birth, karma, sects | Third draft after three critics, rules and tables on `main` | Stage 4 |
+| Birth, karma, sects | Third draft after three critics, rules and tables on `main`. Bloodlines and bodies are being reworked after a new wish of phish | Stage 4 |
 | The way from tier 3 to 10 | Approved by phish, with more length: "return for now, rest sounds good" | The return test, and one chapter played |
-| Martial arts | Wanted by phish. Design has begun | How many styles, and their share in the pace |
+| Martial arts | Twelve designed, six promised, Wudang built first | How many styles, and their share in the pace |
 | Calendar, ladder, ending, swords and robes | Solid, for people. Hours were guesses for the browser game | The same for beasts |
-| phish's taste | "its very good" on the browser game, "music good so far" | The verdict on the proof |
+| phish's taste | "its very good" on the browser game, "music good so far", "i like the valley, looks great" on Unreal | The verdict on how the hero moves, then on the fight |
 
 ## A heavenly idea
 
@@ -379,3 +391,4 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | The beast path is designed. The snake to stage IV comes first, and every foe answers a small set of common calls from the start | `BEASTS.md`, after a player's, a balance, a cost and a story critic |
 | 2026-12-23 | Beasts learn too: eight trails left by vanished animals, a step every second level. A twelfth foe call, `Missile` | The longer climb left 14 hours between two evolutions |
 | 2026-12-23 | The climb grows to about 20 hours to the ending and 65 in all, filled by learning martial arts. One style is built completely before the others. Tiers 11 to 20 open with new regions | phish: "8-10 hours is to little", and the wish for many styles |
+| 2026-12-23 | The look has passed. Twelve martial arts are designed, and Wudang is built first. Large new designs wait for the fight | phish: "i like the valley, looks great". `ARTS.md` passed its critics |

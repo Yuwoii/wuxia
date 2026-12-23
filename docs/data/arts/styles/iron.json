@@ -1,0 +1,301 @@
+{
+ "id": "iron",
+ "title": "Iron Bell",
+ "han": "金鐘罩",
+ "hand": "empty",
+ "answer": "He does not move, and takes his hands away: the weapon breaks on him like a log on a bell, and everyone near is shaken by the sound.",
+ "rule": "Stand still and iron climbs you in four bands. A blow breaks one, a heavy one all four, and rings through all near. A step drops the iron.",
+ "price": "Guard hurries the iron but never deflects, and mutes the ring. Your cuts no longer carry you to the foe.",
+ "loop": "Call them, plant your feet and trade cuts from the spot while the bands take their blows. When a heavy blow is raised, grip Guard to hurry the last bands up, and let go just before it lands, because a bell with a hand on it does not ring.",
+ "door": {
+  "tier": 8,
+  "who": "Brother Blunt. When the abbot had the bell taken down for the sake of silence, Blunt carried it off on his back. The Temple of the Carried Bell is wherever he puts it down",
+  "where": "The empty bell frame on the terrace under the peak, where he comes back every night to stand in for the bell",
+  "trial": "Take Blunt's place for one hour of the night. Six swings of the log, the last a heavy one. All must ring. Step or guard, and it restarts."
+ },
+ "cuts": [
+  "Feet planted, the whole body turns once at the waist and both arms fly round like the cords of a rattle drum: everyone around is struck.",
+  "The fist stops an inch from his chest, and then goes in. It spends a band, and the blow comes out of his back at whoever stands within five metres behind."
+ ],
+ "skills": [
+  {
+   "id": "call",
+   "title": "The Assembly Bell",
+   "han": "鳴鐘集眾",
+   "verb": "call",
+   "does": "Strike your own chest. Light foes within fourteen metres come, and all may strike together. A great one answers with his quickest blow.",
+   "home": "It lifts one band, and none falls while they are on their way.",
+   "when": "You press this when they circle, wait, or shoot from far away.",
+   "kind": "call",
+   "use": "tap",
+   "qi": 10,
+   "time": 0.5,
+   "hit": 0.2,
+   "reach": 14,
+   "damage": 0,
+   "poise": 10,
+   "asks": "you must take what you called. Only in a foe's rest, then deaf 8 s",
+   "state": "",
+   "turns": [
+    {
+     "title": "Dinner Bell",
+     "does": "They come running, and all their blows land in the same moment."
+    },
+    {
+     "title": "Night Bell",
+     "does": "They come half asleep: their blows start half a second later, and you strike first."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "ram",
+   "title": "The Log",
+   "han": "鯨杵",
+   "verb": "ram",
+   "does": "Five metres, head first, like the log that strikes the bell. Light blows do not stop you, light foes are carried along.",
+   "home": "It counts as standing. All your bands come with you.",
+   "when": "You press this when you must be over there and keep your iron.",
+   "kind": "line",
+   "use": "tap",
+   "qi": 16,
+   "time": 0.45,
+   "hit": 0.2,
+   "reach": 5,
+   "damage": 22,
+   "poise": 26,
+   "asks": "",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "And Back",
+     "does": "The log swings back: you return to where you stood, through whoever closed in behind."
+    },
+    {
+     "title": "Knock First",
+     "does": "Whoever is carried into a wall or another foe is shaken twice."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "clamp",
+   "title": "Under the Arm",
+   "han": "夾刃",
+   "verb": "clamp",
+   "does": "Leave a gap under your arm. The next blow is caught there, his weapon is held, and so is he. Then your forehead.",
+   "home": "A clamped blow breaks no band, and your free hand may go on striking.",
+   "when": "You press this when one light, quick blow is already on its way.",
+   "kind": "self",
+   "use": "tap",
+   "qi": 18,
+   "time": 0.7,
+   "hit": 0.3,
+   "reach": 2.6,
+   "damage": 28,
+   "poise": 46,
+   "asks": "a blow within 0.7 s",
+   "state": "Tied",
+   "turns": [
+    {
+     "title": "Good Cover",
+     "does": "While you hold him, the next blow meant for you lands on him."
+    },
+    {
+     "title": "Swing Him",
+     "does": "Push a way: he is swung round by his own weapon into the others."
+    }
+   ],
+   "clips": 2,
+   "work": "system"
+  },
+  {
+   "id": "sink",
+   "title": "A Thousand Pounds",
+   "han": "千斤墜",
+   "verb": "sink",
+   "does": "For seven seconds the ground sinks into a dish four metres wide. Light foes slide towards you, and nobody charges through it.",
+   "home": "While you stand in the dish, iron climbs at full speed even while you strike.",
+   "when": "You press this when you have chosen the place where you will stay.",
+   "kind": "field",
+   "use": "tap",
+   "qi": 26,
+   "time": 0.5,
+   "hit": 0.25,
+   "reach": 4,
+   "damage": 14,
+   "poise": 52,
+   "asks": "",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Millstone",
+     "does": "Each of your cuts drags everyone in the dish a step round you."
+    },
+    {
+     "title": "The Well",
+     "does": "Half as wide and twice as deep: great foes cannot walk out either until they have struck you."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "shout",
+   "title": "Heng and Ha",
+   "han": "哼哈",
+   "verb": "shout",
+   "does": "Hold to breathe in, let go to shout: nine metres long, it stops missiles and shakes foes off their feet.",
+   "home": "Blows may break on you while you breathe in. Each lets the shout reach two metres further.",
+   "when": "You press this when they stand in a line before you, or arrows fly.",
+   "kind": "line",
+   "use": "hold",
+   "qi": 22,
+   "time": 0.5,
+   "hit": 0.3,
+   "reach": 9,
+   "damage": 24,
+   "poise": 56,
+   "asks": "a full breath, 0.8 s, standing among blows",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Heng",
+     "does": "The breath in draws foes three metres closer. The shout is shorter."
+    },
+    {
+     "title": "Ha",
+     "does": "Let go within a moment of a blow being raised, and that blow is broken off."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "cover",
+   "title": "Cover Him",
+   "han": "扣鐘",
+   "verb": "cover",
+   "does": "A bell falls over one foe. For three seconds he strikes nobody, and cuts shake him inside. A great foe only loses his next blow.",
+   "home": "Each blow that breaks on you rings the bell over him too.",
+   "when": "You press this when one of them is one too many.",
+   "kind": "mark",
+   "use": "tap",
+   "qi": 28,
+   "time": 0.6,
+   "hit": 0.35,
+   "reach": 10,
+   "damage": 14,
+   "poise": 76,
+   "asks": "cuts on the bell for the full balance",
+   "state": "Tied",
+   "turns": [
+    {
+     "title": "Room for Two",
+     "does": "The bell takes a second foe with it, and in the dark each strikes the other."
+    },
+    {
+     "title": "A Friend Under the Bell",
+     "does": "Drop it over yourself or a friend. It bursts outward with the third blow it takes."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  }
+ ],
+ "air": {
+  "skill": "shout",
+  "does": "From a jump you shout at the ground: it holds you up, and everyone below sits down."
+ },
+ "finishers": [
+  {
+   "id": "greatbell",
+   "title": "The Bell Returns",
+   "han": "鐘歸",
+   "does": "The carried bell hangs over the whole field, big as a hall, and you are its clapper. Silence, one stroke. Everyone inside kneels. A boss loses most of his balance.",
+   "time": 3.4,
+   "damage": 70,
+   "poise": 360,
+   "silhouette": "A tiny man standing inside a bell as big as a hall",
+   "clips": 1,
+   "work": "One bell model with writing cast into its wall, seen from inside. One ring outward. The silence before it is half the effect"
+  },
+  {
+   "id": "rooster",
+   "title": "The Wooden Rooster",
+   "han": "木雞",
+   "does": "Eyes half closed, for four seconds. All must strike you. Each weapon breaks, each owner kneels, a boss staggers. Then you clear your throat, and the rest sit down.",
+   "time": 4,
+   "damage": 0,
+   "poise": 400,
+   "silhouette": "A man standing, arms hanging, broken blades flying off him",
+   "clips": 1,
+   "work": "One standing pose, the foes do the acting (Provoke in the common queue of two, Interrupt). Hero safe throughout"
+  }
+ ],
+ "footwork": {
+  "title": "Wading Step",
+  "han": "趟泥步",
+  "does": "Dodge slides with both soles on the ground, two metres, safe only at its very start. It costs one band instead of all four."
+ },
+ "inner": {
+  "title": "Rooted",
+  "han": "落地生根",
+  "does": "In any stance: stand still for one second, and the next wound cannot throw you or break off what you do. It hurts, and your cut lands all the same."
+ },
+ "whole": {
+  "title": "Nobody's Hand on the Bell",
+  "han": "鐘鳴",
+  "does": "Let four blows in a row break on you, without a step and without Guard. A great bell of bronze light stands round you until you step, and every cut tolls it ten metres far."
+ },
+ "meetings": [
+  {
+   "with": "thunder",
+   "title": "The Struck Bell",
+   "does": "A bell is metal. A bolt called down on your own four bands does you no harm: it takes all four, and jumps to every foe the ring reaches as if they were all Charged."
+  },
+  {
+   "with": "zither",
+   "title": "The Answering Chime",
+   "does": "Bell and string of one pitch answer each other. A blow that breaks on you while a note of yours is in the air plays that note again, from you."
+  }
+ ],
+ "one": "Between a boss's chains the bands grow back, each blow rings through his balance and wounds him, and every heavy blow is one question: is the iron up to your crown, and dare you let go of Guard?",
+ "many": "The Assembly Bell lifts the courtesy that only two may strike at once: the blows break in the same moment, and each ring shakes everyone near.",
+ "weak": "Whoever moves his feet for him: hooks, ropes and pulls. Venom, which no iron stops, whoever stays ten metres away and does not shoot, and fast chains that peel four bands in two seconds.",
+ "foe": "Blunt stands, wears four bands you can see, and your cuts break on him and ring in your own balance; only your fifth cut and skills break a band, and only when he takes his one slow step for the heavy palm is he bare. He runs The Log at you head first: throw it back three times, and it is yours.",
+ "calls": [
+  "Provoke",
+  "Intent",
+  "Interrupt",
+  "Seize",
+  "Displace",
+  "Hit",
+  "Missile",
+  "Nature",
+  "Aim"
+ ],
+ "clips_own": 16,
+ "small": {
+  "skills": [
+   "call",
+   "ram",
+   "sink"
+  ],
+  "finisher": "rooster"
+ },
+ "boss": 0.9,
+ "band": 0.5,
+ "sources": [
+  "Book of Rites, Record on Learning: a good answer is like a bell, struck small it sounds small, struck great it sounds great. This is the rule: checked on Chinese Wikisource",
+  "Zhuangzi 19, the fighting cock that looks like wood, and no other cock dares to answer: checked. The same chapter as the drunk and the cart",
+  "Golden bell cover and iron shirt as names of hardening practices, Qing: known from secondary sources, unchecked",
+  "Sinew-changing classic, editions with chapters on the wooden pestle, mallet and stone bag for beating the body: chapter titles checked, text unchecked",
+  "The striking log carved as a whale, and Pulao on the bell who roars when the whale comes, old commentary in Wen xuan: checked in secondary sources only",
+  "Liu Binke jiahua lu: the monk's chime that sounded by itself whenever the bell was struck: checked. This is the meeting with the zither",
+  "Great bell of the Yongle emperor, about 230,000 characters cast into it: checked in secondary sources only",
+  "Heng and Ha, the temple gate generals; the thousand-pound drop; the mud-wading step of Bagua boxing: traditional, unchecked"
+ ]
+}

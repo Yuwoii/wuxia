@@ -213,7 +213,7 @@ were **heard of** have one person and a reputation. Schools from **hearsay** sta
 | Zither 聞鐘崖 | Liu No-String 柳無弦 | the Bell Cliff | heard |
 | Judge's Brush 臨池院 | Lu Writes-Nothing 陸不書. Strikes points, as if dotting a page | the pine by the crack | heard |
 | The Red Ledger 血帳, the demonic art | Master Huan 還先生, "pay back". He left Master Jie (借, "borrow") because he would borrow from nobody but himself | a pawnshop in Lantern Town | heard |
-| Wudang 武當 | Daoist Late Cloud 遲雲道人. He came down to buy salt, and there has been no clear day since | the valley. His pale peak is only there on clear days. Its hall has a front and no back: nobody had told the painter | hearsay |
+| Wudang 武當 | Daoist Late Cloud 遲雲道人. He came down to buy salt, and there has been no clear day since | Ferry Village. His pale peak is only there on clear days. Its hall has a front and no back: nobody had told the painter | hearsay |
 | Tang Clan 唐門 | Eleventh Aunt Tang 唐十一姑. Medicine and poison stand on one shelf | a colour shop in Lantern Town, which supplies Sister Lan | hearsay |
 | Iron Body 負鐘寺, Temple of the Carried Bell | Brother Blunt 釋鈍. When the abbot took the bell down, he carried it off on his back | wherever he puts it down | hearsay |
 | Thunder Rites 雷法 | Shen Does-Not-Duck 申不避, struck eleven times. 申 is the old drawing of lightning | the highest bare rock | hearsay |
@@ -227,6 +227,8 @@ Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is n
 Words in `src/lore/fate.ts`, rules in `FATE.md`.
 - **Three ways, three tips of the brush.** Orthodox 正道 writes with the upright tip 中鋒, unorthodox 旁門 with the slanted tip 偏鋒, demonic 魔道 is the ruined stroke 敗筆.
 - **Roots** 利根, 中根 and 鈍根 are how Buddhist teachers sort students. **Bodies** are 凡胎, 玉骨 and 無瑕, a jade without a flaw. **Blood** is 玄陰, 磬血, after the stone chime, or 凡血.
+- **Blood is lent** (draft, not yet seen by phish). Nobody was painted with fresh ink. The painter ground on yesterday's, and what sat on the stone overnight (宿墨) dries darker and stranger. The ink of the dead runs back to the stone and is used again.
+  Whoever the white rubbed out leaves none, so legacies are rare. Blood never looks for the hero. It takes whoever stops.
 - **Envy** 天妒: heaven is jealous of talent (天妒英才). The mark over the player is 嫉.
 - **Karma** is kept like the ledgers of merit and demerit 功過格 that households wrote in the Ming.
 - **House of Borrowed Ink 借墨宗**: Master Jie 借先生 drains what is left of the fallen. Others call them scrapers.
