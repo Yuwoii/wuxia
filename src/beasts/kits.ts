@@ -41,7 +41,7 @@ export interface Kit {
 
 const base: Kit = { chain: 25, poise: 26, charge: 'strike', need: 5, burst: 40, burstPoise: 50, burstTime: 1, spread: 0, sweep: 0.2, answer: 0, answerPoise: 0, thorns: 0, turned: 0, evade: 1, hurt: 1, hp: 1, reach: 0.8, mend: 0, drink: 0, herbs: 1, ready: 0 };
 
-/** What techniques and the great art add for everybody alike, a second. */
+/** What techniques and the finisher add for everybody alike, a second. */
 export const EXTRA = { damage: 14, poise: 8 };
 
 /** The swordsman as built, measured with the same stick. */

@@ -60,7 +60,7 @@ const SNAKE = grow('snake', [
   ],
   [
     ['swallower', '巴蛇', 'Swallower', 'hooktail twoheads yongzhou', 'fang', 'parts', 'Finish a seal bearer, or any foe as large', 'A jaw like a gate, and a bulge that travels',
-      'A finisher on a common foe swallows it for 12 s. Then spit it at the others, each in its own manner', 'Kept Bones: a finisher gives back 8% of your health', 'While full you are a quarter slower and cannot jump', 'The elephant took three years. Bandits are smaller.'],
+      'A Last Stroke on a common foe swallows it for 12 s. Then spit it at the others, each in its own manner', 'Kept Bones: a Last Stroke gives back 8% of your health', 'While full you are a quarter slower and cannot jump', 'The elephant took three years. Bandits are smaller.'],
     ['flood', '蛟', 'Flood Snake', 'hooktail mistwinder', 'roam', 'parts', 'Ride the gorge river from end to end, under every bridge, without leaving the water', 'One stub of horn, a mane of water',
       'Every third blow leaves a pool. From a pool you draw a sleeve of water: 4 m more to wind with, and the next blow washes you aside instead of hurting', 'Dripping: after touching water, one blow is taken by water', 'Dry, it is 3 m shorter than it should be', 'People hang a sword under the bridge for this. It ducks.'],
     ['feet', '添足', 'Painted Feet', 'mistwinder twoheads', 'even', 'parts', 'Carry a wound foe ten metres without letting go', 'A fine snake with four bad feet in somebody else\'s hand',
@@ -72,7 +72,7 @@ const SNAKE = grow('snake', [
     ['dragon', '龍', 'Dragon', 'flood feet swallower', 'roam', 'own', 'Swim the gorge upstream and leap from the water at its western end', 'Antlers, whiskers, never on the ground',
       'It fights in flight. Hold Strike to pass 12 m through everything in the way, and it brings its own rain', 'Clouds Follow: hold Jump to fall slowly', 'It can no longer wind. After each pass the scale at its throat lies open for 0.8 s', 'Everyone congratulates it. It misses holding things.'],
     ['torch', '燭陰', 'Torch-Shade', 'swallower flood house', 'breath', 'parts', 'Beat the Last Lamplighter again without a herb', 'Red and vast, one lidded eye on each side',
-      'Guard shuts its eyes and it is night: foes hardly see, and venom ripens. Open them, and every drop of venom on the field bites at once and feeds you', 'One Blink: a dodge in the last moment brings 2 s of night', 'No herbs, ever', 'It does not eat, drink or rest. It would like to be asked about it.'],
+      'Guard shuts its eyes and it is night: foes hardly see, and venom ripens. Open them, and every drop of venom on the field bites at once and feeds you', 'One Blink: a dodge in the last moment brings 2 s of night', 'No herbs, ever', 'It does not eat, drink or breathe. When it does breathe, that is the wind.'],
     ['ashline', '灰線', 'Ash Line', 'house feet', 'shadow', 'skin', 'Go back to where you hatched, and lie down', 'The hatchling again, one shade paler',
       'Wherever your body has been in the last 10 s a line of ash stays. Pull, and it goes taut through every foe it crosses', 'Foreshadowing: your last dodge leaves a tripping line', 'Six metres and one loop, for good', 'Fifteen tiers, and the ferryman still says: mind the little snake.'],
   ],

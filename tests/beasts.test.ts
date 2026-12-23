@@ -4,6 +4,7 @@ import { NAMED } from '../src/beasts/cost';
 import { HUMAN, KNOWN, kitOf } from '../src/beasts/kits';
 import { coat, countMarks, EVENTS, type Mark, MARKS, marksFit, noTally, openTo, paint, type Painted, STAGES } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
+import { CROSSED, GESTURES, ORDER, OWN, POSES, STEPS, TRAILS } from '../src/beasts/trails';
 import { against, measure } from '../tools/beasts';
 
 describe('the forms', () => {
@@ -83,6 +84,46 @@ describe('the way', () => {
       expect(GROWTHS.filter((g) => g.starter === s).map((g) => g.tier)).toEqual([6, 7, 8]);
     }
     expect(JSON.stringify([BEAST_TIERS.map((t) => [t.title, t.brings]), CROSSINGS, GROWTHS, KEPT])).not.toMatch(/\p{Script=Han}/u);
+  });
+});
+
+describe('the trails', () => {
+  const pieces = TRAILS.flatMap((t) => t.pieces);
+
+  it('have three skills, a finisher and a habit each, all with a name of their own', () => {
+    for (const t of TRAILS) {
+      expect(t.pieces.map((p) => p.slot).sort(), t.id).toEqual(['finisher', 'habit', 'skill', 'skill', 'skill']);
+      // One of each kind of gesture at most, or a trail would look like one skill.
+      const gestures = t.pieces.filter((p) => p.slot === 'skill').map((p) => p.body);
+      expect(new Set(gestures).size, t.id).toBe(3);
+    }
+    for (const p of [...pieces, ...CROSSED]) {
+      if (!('slot' in p)) expect(GESTURES).toContain(p.body);
+      else if (p.slot !== 'habit') expect<readonly unknown[]>(p.slot === 'skill' ? GESTURES : POSES).toContain(p.body);
+    }
+    const titles = [...pieces, ...CROSSED].map((p) => p.title).concat(STARTERS.flatMap((s) => [...OWN[s].skills, OWN[s].finisher]));
+    expect(titles.filter((t, i) => titles.indexOf(t) !== i)).toEqual([]);
+  });
+
+  it('teach each piece before its twists, and something new to do at every other step at the latest', () => {
+    expect(new Set(ORDER.map(String)).size).toBe(10);
+    for (const n of [1, 2, 3, 4, 5]) expect(ORDER.findIndex(([p, w]) => p === n && w === 'piece')).toBeLessThan(ORDER.findIndex(([p, w]) => p === n && w === 'twists'));
+    ORDER.forEach(([, what], i) => { if (i > 0 && what === 'twists') expect(ORDER[i - 1][1] === 'piece' || i === ORDER.length - 1).toBe(true); });
+  });
+
+  it('are half learned by the ending, and the whole climb has a use for every step', () => {
+    const steps = (tier: number) => ((tier + 1 - STEPS.fromTier) * 10) / STEPS.everyLevels;
+    const all = 4 + TRAILS.length * ORDER.length + CROSSED.length * 2;
+    expect(steps(9)).toBe(40);
+    expect(all).toBeGreaterThanOrEqual(steps(20));
+    expect(all).toBeLessThan(steps(20) + 5);
+    // Whoever comes to a new tier always finds more open than they have steps for.
+    for (let tier = 2; tier <= 20; tier++) expect(4 + TRAILS.filter((t) => t.tier <= tier).length * 10 + CROSSED.filter((c) => c.tier <= tier).length * 2, `tier ${tier}`).toBeGreaterThan(steps(tier));
+  });
+
+  it('cross only where both trails can be finished, and speak English', () => {
+    for (const c of CROSSED) for (const id of c.from) expect(TRAILS.find((t) => t.id === id)!.tier).toBeLessThan(c.tier);
+    expect(JSON.stringify([TRAILS.map(({ han: _, ...t }) => t), CROSSED, OWN])).not.toMatch(/\p{Script=Han}/u);
   });
 });
 

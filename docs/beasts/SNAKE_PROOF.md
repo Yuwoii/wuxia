@@ -55,7 +55,7 @@ Lose the last loop and you lie stunned beside him for 0.6 s.
 - One loop slows him to 0.7 of his pace, two hold him where he stands. After 5 s he gets free in any case.
 - **His friends still hit you,** and at least half the time one of them will. That is why Guard and Jump matter.
 
-A bandit has 42 health and 22 balance, so one squeeze brings him to his knees. **On a kneeling foe, Strike is the finisher:** two quick loops from the feet up, a pause, one jerk. As for the swordsman, 95 damage, and on common foes at most once in 8 s.
+A bandit has 42 health and 22 balance, so one squeeze brings him to his knees. **On a kneeling foe, Strike is the Last Stroke:** two quick loops from the feet up, a pause, one jerk. As for the swordsman, 95 damage, and on common foes at most once in 8 s.
 
 ## 3. The evolution: Hatchling to Python
 
@@ -84,7 +84,7 @@ The Chinese name, 蟒, may stand once as a large brushed character at this momen
 | Shed skin | The hatchling's mesh, frozen in its last pose, with a thin see-through material. Reveal by a mask that runs along the body |
 | Crawling, winding, swimming | From the path. **No clips** |
 | Clips for the front third (about 12 bones), laid over the path | Rear up and sway · bite left · bite right · hurt · stunned · taste the air · open jaws for the shedding. **Seven** |
-| Clips for the whole body | Tail sweep · pile up · squeeze · finisher · death. **Five**, and the squeeze may be only a pulse of thickness and spacing |
+| Clips for the whole body | Tail sweep · pile up · squeeze · Last Stroke · death. **Five**, and the squeeze may be only a pulse of thickness and spacing |
 | The bandit | Bound and swaying · straining · thrown · squeezed on his knees. **Four** |
 | Sound | Scales on leaves and on stone, a dry creak of tightening, a hiss, the drum |
 
