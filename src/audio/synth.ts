@@ -405,6 +405,16 @@ const BAKES: Record<string, Bake> = {
     }
     return d;
   },
+  /** Resin catching in a fire basket. */
+  ember: (r, v) => {
+    const d = blank(r, 0.5);
+    for (let i = 0; i < 3 + v * 3; i++) {
+      const at = Math.random() * 0.4;
+      hiss(d, r, 0.012, 1 + Math.random(), 1.2, () => 1500 + Math.random() * 3000, decay(3), at);
+      ring(d, r, 500 + Math.random() * 700, 0.25, 0.02, at);
+    }
+    return d;
+  },
   /** A paper lamp stirring in the wind, with the small ticks of its wick. */
   lamp: (r, v) => {
     const d = blank(r, 0.7);

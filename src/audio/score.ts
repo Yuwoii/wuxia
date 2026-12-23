@@ -7,7 +7,7 @@ import { Bus, type Synth, type Tone } from './synth';
  * Mountain leans on D, so the same strings sound like evening. Lute and fiddle carry it.
  */
 
-export type Place = 'village' | 'forest' | 'stairs' | 'lake' | 'sky' | 'peak' | 'town' | 'river' | 'terraces' | 'heights' | 'tower';
+export type Place = 'village' | 'forest' | 'stairs' | 'lake' | 'sky' | 'peak' | 'town' | 'river' | 'terraces' | 'heights' | 'tower' | 'lamplit';
 export type Mood = 'still' | 'calm' | 'fight' | 'storm' | 'boss';
 
 export interface Scene {
@@ -166,6 +166,14 @@ const PLACES: Record<Place, Song> = {
       [v('H1', 'flute', 'drone'), v('R2', 'duet', 'drone')],
     ],
   },
+  // Flying again, under sky that the beacons brought back.
+  lamplit: {
+    beat: 0.31, bar: 8, hush: [3, 6],
+    songs: [
+      [v('N3', 'flute', 'roll'), v('H2', 'flute', 'roll'), v('N1', 'both', 'roll')],
+      [v('H1', 'flute', 'roll'), v('N2', 'duet', 'roll'), v('N3', 'both', 'roll')],
+    ],
+  },
   tower: { beat: 0.5, bar: 8, hush: [7, 12], songs: [[v('T1', 'lute', 'drone')], [v('T2', 'fiddle', 'none')]] },
   peak: { beat: 0.5, bar: 8, hush: [6, 10], songs: [[v('X1', 'zheng', 'drone')], [v('X2', 'flute', 'none')]] },
 };
@@ -246,6 +254,32 @@ export class Score {
     this.finale = false;
   }
 
+  /**
+   * Each beacon lit brings back one more bar of the gorge's tune, and the last one brings it all, sung.
+   * The notes go to the given bus, over the music that this silences.
+   */
+  kindle(bus: Bus, lit: number, all: number) {
+    const beat = 0.29;
+    const at = this.synth.ctx.currentTime + 1.1;
+    const { tune } = TUNES.N1;
+    const whole = lit >= all;
+    const end = whole ? 32 : Math.min(lit, 4) * 8;
+    const notes: Tone[] = [];
+    let pos = 0;
+    for (const [step, len] of tune) {
+      if (pos >= end) break;
+      if (step !== REST) {
+        const t = at + pos * beat;
+        this.synth.shot(bus, 'chime', note(step + 5), { at: t, gain: 0.1, wet: 0.35 });
+        this.synth.shot(bus, 'zheng', note(step), { at: t, gain: 0.34, wet: 0.3 });
+        notes.push({ at: pos * beat, dur: len * beat, midi: note(step) });
+      }
+      pos += len;
+    }
+    if (whole) this.synth.line(bus, 'fiddle', at, notes, 0.12, -0.15);
+    this.hold(1.1 + end * beat + 3);
+  }
+
   /** The next calm song is the whole tune. */
   finish() {
     this.finale = true;
@@ -273,7 +307,7 @@ export class Score {
       this.phase = s.phase;
       this.open(0.2);
       this.next = now + 1.6;
-    } else if (mood === 'calm' && s.place === 'sky' && this.place !== 'sky' && this.verse >= this.song.length && !this.finale) {
+    } else if (mood === 'calm' && (s.place === 'sky' || s.place === 'lamplit') && this.place !== s.place && this.verse >= this.song.length && !this.finale) {
       // Taking off in a silence starts the music at once.
       this.next = Math.min(this.next, now + 0.3);
     }

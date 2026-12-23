@@ -39,6 +39,10 @@ export class Sound {
   private stream!: GainNode;
   private streamTone!: BiquadFilterNode;
   private streamSide!: StereoPannerNode;
+  /** The nearest lit beacon. */
+  private fire!: GainNode;
+  private fireSide!: StereoPannerNode;
+  private nextEmber = 0;
   private region: Region['id'] | null = null;
   /** When each kind of sound last played. */
   private readonly last = new Map<string, number>();
@@ -111,6 +115,9 @@ export class Sound {
     this.streamSide = ctx.createStereoPanner();
     this.streamSide.connect(this.nature.out);
     [this.stream, this.streamTone] = this.weather('bandpass', 800, 0.35, this.streamSide);
+    this.fireSide = ctx.createStereoPanner();
+    this.fireSide.connect(this.nature.out);
+    [this.fire] = this.weather('bandpass', 330, 0.5, this.fireSide);
     this.nextBird = ctx.currentTime + 2;
   }
 
@@ -302,9 +309,11 @@ export class Sound {
           break;
         case 'respawn': synth.shot(fx, 'bell', 0, { gain: 0.32, wet: 0.5 }); break;
         case 'talk': this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.2); break;
+        case 'depart': this.voyage(t); break;
+        case 'beacon': this.kindle(this.hear(w, e.x, e.z), w, t); break;
         case 'travel':
           this.last.set('travel', t);
-          this.voyage(t);
+          this.landing(t);
           break;
         case 'notice': this.one('block', 1, HERE, 0.2, { rate: 0.75 }); break;
       }
@@ -435,26 +444,52 @@ export class Sound {
     });
   }
 
-  /** Crossing to another region: the ferry bell, an oar or two, and quiet until the first song. */
+  /** The ferry leaves: its bell, and two pulls of the oar while the picture fades. */
   private voyage(t: number) {
+    this.score.depart(9);
+    this.synth.shot(this.fx, 'bell', 0, { at: t, gain: 0.4, wet: 0.5 });
+    this.oar(t + 0.35, 1, -0.4);
+    this.oar(t + 1.6, 0.8, 0.4);
+  }
+
+  /** And lands: one last pull, and the hull against the planks. */
+  private landing(t: number) {
+    this.score.depart(5);
+    this.oar(t + 0.3, 0.6, -0.4);
+    for (const [at, gain] of [[1.8, 0.4], [2.15, 0.2]]) this.synth.shot(this.fx, 'plank', 0, { at: t + at, gain, rate: 0.62, wet: 0.15 });
+  }
+
+  private oar(at: number, loud: number, pan: number) {
     const { synth, fx } = this;
-    this.score.depart(6);
-    synth.shot(fx, 'bell', 0, { at: t, gain: 0.4, wet: 0.5 });
-    for (const [i, at] of [0.5, 2.1, 3.7].entries()) {
-      const side = i % 2 ? 0.4 : -0.4;
-      synth.shot(fx, 'creak', i % 2, { at: t + at, gain: 0.16 - i * 0.03, pan: side, wet: 0.1 });
-      synth.shot(fx, 'splash', i, { at: t + at + 0.45, gain: 0.26 - i * 0.05, rate: 0.6, pan: side, wet: 0.15 });
-      synth.swell(fx, t + at + 0.4, 0.9, 420, 900, 0.7, 0.16 - i * 0.03, side * 0.5);
-    }
+    synth.shot(fx, 'creak', loud > 0.9 ? 0 : 1, { at, gain: 0.16 * loud, pan, wet: 0.1 });
+    synth.shot(fx, 'splash', loud > 0.7 ? 1 : 2, { at: at + 0.45, gain: 0.26 * loud, rate: 0.6, pan, wet: 0.15 });
+    synth.swell(fx, at + 0.4, 0.9, 420, 900, 0.7, 0.16 * loud, pan * 0.5);
+  }
+
+  /** A beacon catches, and the sky answers. */
+  private kindle(at: Spot, w: World, t: number) {
+    const { synth, fx } = this;
+    const all = w.region.beacons?.length ?? 1;
+    const lit = w.litBeacons.size;
+    synth.swell(fx, t, 0.55, 220, 1500, 0.8, 0.55, at.pan);
+    this.one('ember', 2, at, 0.5, { at: t + 0.1 });
+    synth.shot(fx, 'burst', 0, { at: t + 0.5, gain: 0.4, rate: 0.75, pan: at.pan, wet: 0.2 });
+    synth.shot(fx, 'drum', 0, { at: t + 0.52, gain: 0.5, rate: 0.85, wet: 0.3 });
+    synth.shot(fx, 'bell', 0, { at: t + 0.55, gain: 0.3, wet: 0.5, rate: 4 / 3 });
+    if (lit >= all) synth.shot(fx, 'gong', 0, { at: t + 0.55, gain: 0.5, wet: 0.4 });
+    this.score.kindle(fx, lit, all);
   }
 
   /** Sets the next chance sounds of a region, and asks for what only it needs. */
   private enter(id: Region['id'], now: number) {
     if (this.region && this.region !== id && now - (this.last.get('travel') ?? -99) > 6) this.score.depart(3);
     this.region = id;
-    if (id !== 'farbank') return;
+    if (id !== 'farbank') {
+      this.fire.gain.setTargetAtTime(0, now, 0.3);
+      return;
+    }
     const { synth } = this;
-    for (const [name, n] of [['plank', 3], ['lamp', 2], ['creak', 2], ['cricket', 3], ['frog', 2], ['owl', 1]] as [string, number][]) synth.want(name, ...Array.from({ length: n }, (_, i) => i));
+    for (const [name, n] of [['plank', 3], ['lamp', 2], ['creak', 2], ['cricket', 3], ['frog', 2], ['owl', 1], ['ember', 2]] as [string, number][]) synth.want(name, ...Array.from({ length: n }, (_, i) => i));
     synth.want('lute', ...[5, 6, 7, 8, 9, 10, 11, 12].map(midi));
     synth.want('chime', ...[9, 19, 21, 22].map(midi));
     this.nextBell = now + 16 + Math.random() * 10;
@@ -559,6 +594,21 @@ export class Sound {
     const { synth, nature } = this;
     const quiet = !w.inCombat;
 
+    let blaze = 0;
+    for (const b of w.region.beacons ?? []) {
+      if (!w.litBeacons.has(b.id)) continue;
+      const near = 1 / (1 + (Math.hypot(b.x - p.x, b.z - p.z, w.terrain.height(b.x, b.z) + 4 - p.y) / 8) ** 2);
+      if (near > blaze) {
+        blaze = near;
+        this.fireSide.pan.setTargetAtTime(this.hear(w, b.x, b.z).pan, now, 0.1);
+      }
+    }
+    this.fire.gain.setTargetAtTime(blaze * (0.16 + 0.1 * gust), now, 0.3);
+    if (blaze > 0.06 && now > this.nextEmber) {
+      this.nextEmber = now + 0.12 + Math.random() * 0.7;
+      synth.shot(nature, 'ember', Math.floor(Math.random() * 2), { gain: 0.3 * blaze * (0.4 + Math.random() * 0.6), rate: 0.8 + Math.random() * 0.5, pan: this.fireSide.pan.value, wet: 0.05 });
+    }
+
     if (now > this.nextLamp) {
       this.nextLamp = now + lerp(2.6, 0.9, gust) + Math.random() * 1.6;
       const near = w.region.props.filter((q) => q.kind === 'lantern' && dist2(q.x, q.z, p.x, p.z) < 16 && p.y < w.region.terrace + 10);
@@ -627,6 +677,7 @@ export class Sound {
   private place(w: World): Place {
     const p = w.player;
     if (w.region.id === 'farbank') {
+      if (p.state === 'fly') return 'lamplit';
       if (dist2(p.x, p.z, TOWER.x, TOWER.z) < 48) return 'tower';
       if (dist2(p.x, p.z, TOWN.x, TOWN.z) < 72 && p.y < w.region.terrace + 12 && p.z < riverAt(p.x)) return 'town';
       if (p.x > 48 && p.x < 176 && p.y > w.region.terrace + 2 && p.y < 29 && p.z < riverAt(p.x)) return 'terraces';
