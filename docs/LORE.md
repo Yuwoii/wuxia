@@ -14,106 +14,144 @@ which phish does not like. The browser game is on hold and keeps the old name.
 - **劍聖 jiànshèng** is the sword saint, the usual word for the greatest swordsman of an age. **劍蛇 jiànshé** is the sword snake. phish wants the play on the
   two, because a novel about a snake is what started this game.
 - **How well it works.** In pinyin only *-ng* separates them. In speech the tone differs too: *shèng* falls and *shé* rises. So it is a near miss that somebody
-  can mishear or miswrite, and not a pun that a Chinese player hears at once. The game has to show the second word once for the joke to land.
+  can mishear or miswrite, and not a pun that a Chinese player hears at once. The story is built on exactly that: history heard it wrong. See [the story](#the-story).
 - **Sword snakes are real.** 劍蛇 is the Chinese name of *Sibynophis*, a genus of small snakes without venom. The Chinese species is 黑頭劍蛇.
 - **永恆之路** begins with 永, the character that all sword practice in this world comes from, and tier 20 is 永恆至尊, Eternal Sovereign. So the path to eternity is
   the climb and the one word at the same time.
 - **On a logo:** 劍聖 large and 永恆之路 small. Traditional characters, as everywhere. On screens the title is in English letters.
 - 劍聖 and 永恆之路 are ordinary words. One quick search found no game with the whole title. That is no trademark check, which a release needs.
 
-*Open:* how much of the painted scroll below stays under this title. phish is being asked. Until then it stands as it is.
+## The idea: a real world with a lie at its root
 
-## The idea: the world is a painted scroll
+phish chose this on 2026-12-23, on a card: "Real world, sword snake legend". **The world is not a painting.** Mountains, towns, clans and people are as real as in any wuxia novel.
+What follows is Claude's draft of the story, and phish has not judged it yet.
 
-Everything Chinese in the game grows from one root: the world is a painted handscroll, 《萬里無款圖》,
-*Ten Thousand Li, Unsigned*. So its laws are the laws of ink. That gives us our own cultivation world, and not
-a copy of anybody's.
+*The texts in `src/lore/` and the browser game still tell the older story, in which the world was a painted scroll. That game is on hold and stays as it is. The older version of this page is in git at `5f69a76`.*
 
-- **Swordsmanship is calligraphy.** The oldest text on brushwork, 《筆陣圖》 (ascribed to Lady Wei, 4th century), already
-  calls the page a battlefield. The House of Yong took it at its word.
-- **Cultivation is one character.** 永, "forever", contains the eight strokes that every other character is made of
-  (永字八法). The game has eight realms. Each realm teaches one stroke, in the order of writing. The story ends
-  when the hero writes the whole word.
-- **The enemy is a half-read idea.** Leaving paper blank (留白) is the glory of Chinese painting. "Where nothing is painted,
-  all is wonder" is the second half of a line. The abbot forgot the first half: "Empty and full give birth to each other."
-- **Every area is a treasure of the study** (文房四寶): paper, ink, inkstone, brush.
-- **People write on what they love.** Chinese scrolls carry the notes and seals of everyone who owned them. The
-  inscriptions in the game are those notes.
+**In one sentence:** everyone worships the first Sword Saint 劍聖, and he was a murderer. His teacher was a sword snake 劍蛇.
+
+- **Swordsmanship is one character.** 永, "forever", holds the eight strokes that all writing is made of (永字八法). The House of Yong fights with them, and each of the eight realms teaches one.
+  The oldest dictionary says that 永 shows a long, winding river (《說文解字》). In our world it shows a snake.
+- **What lasts is what changes.** A snake grows old, sheds its skin and goes on. A teacher dies, and the art goes on in the pupil. That is the path to eternity. Everybody who tries to hold on to things as they are makes them worse.
+- **The White** is eternity gone wrong: a cold mist in which nothing ages, moves or remembers.
 
 ## The story
 
-The painter had no equal and no name: the scroll is 無款, unsigned. They stopped one stroke short of the summit and wrote on
-a rock: *I leave one stroke, for whoever comes after.* Then they left.
+**Seven hundred years ago** a great snake lived on the peak above Ferry Village. It moved so well that its track in the snow was a perfect sword art. A young woodcutter, **Han Yong 韓永**, copied the track with a stick, and the snake let him.
+It taught him seven strokes. The eighth, it said, he would see when it had finished its last shedding and became a dragon.
 
-For seven hundred years the people inside argued over the gap. Then what was blank began to spread.
+Han Yong could not wait. He was afraid that it would fly away and leave him with half an art. While it lay blind in its old skin he killed it, with a stroke of his own. That became the eighth stroke of his school, 磔, a word that also means to tear a body apart.
+He came down with a sword and a sword art. When people asked for his teacher he told the truth once: *jianshe*, a sword snake. They heard *jiansheng*, sword saint, and bowed. He never corrected them. He founded the House of Yong and carved seven strokes into the peak.
+People still say that he was too modest to carve the eighth. In truth he could not bring himself to do it.
 
-1. **紙 Paper, the valley of 野渡.** Abbot Suchen of the White Void Temple meant to set the world free by finishing
-   what the painter began: taking everything away. He is not cruel. He is tidy. The porter reaches the peak and draws the
-   missing stroke.
-2. **墨 Ink, 萬燈峽.** Ink is made from lamp soot. Ten thousand lamps burn so that the scroll never runs out of black.
-   Song Wan keeps the last lamp and wrote to her father that she was tired. He corrected her handwriting. She put the lamp
-   out. She is not evil either: nobody asked the wick.
-3. **硯 Inkstone, 硯池.** Mo Lin, best student of the Black Pool Academy, can copy anything and has never drawn a line of
-   his own. He has traced every stroke in the scroll to keep it alive, and what is traced too often wears through.
-4. **筆 Brush.** The hero's own carrying pole. See [How it ends](#how-it-ends).
+**The shedding never ended.** The snake was dead, and its old skin went on growing under the mountain. Han Yong pinned it down with his sword, and that held for more than six hundred years.
 
-Each boss is a virtue that lost its other half: emptiness without fullness, duty without rest, study without a self. Each
-is spared.
+**Sixty years ago** two friends of eighteen climbed the peak to see the Sword Saint's blade. They pulled it out. Their names were Wen and Suchen. The White came up behind them, and the first villages were gone that week.
+Wen kept the sword and said nothing. Suchen had read what was scratched into the rock beneath it, went into a temple, and said nothing either. They still drink tea together every Double Ninth, or did, until the White reached the valley.
 
-**The hero** is a porter with no name, member of the Carrying Pole Gang. Never say "chosen". Anybody could have done
-it. Nobody had put down what they were carrying.
+### The White 白霧
+
+- It is cold and quiet, and it creeps in low like a skin over the land. Colours go first, then sounds, then names.
+- **Whoever is lost in it sleeps.** They do not age. When the White goes back they wake up and think that it is still the same evening. So every place that the hero frees comes back with its people, some after a week and some after sixty years.
+- Lamplight, fire and moving water keep it off. So Lantern Gorge burns ten thousand lamps.
+- **It lies in layers.** To clear a place is to drive back the uppermost one. Below lies an older one with stronger things in it. Going back to a region one layer deeper is called **Reclaim**, which was "repaint" (重繪) before. The rules do not change.
+- Things that have slept in it too long come out pale and hostile: wolves, guardians, shades.
+
+### The three regions
+
+Each boss wants to stop time, for a good reason. Each is spared.
+
+1. **Ferry Village and its valley 野渡.** Abbot Suchen of the White Void Temple lets the White come down. The martial world was built on a murder, he says, and in the White nobody is hurt any more. He is not cruel, he is tired of guilt.
+   The hero beats him on the peak and drives the White out of the valley.
+2. **Lantern Gorge 萬燈峽.** The lamps must never go out. Song Wan has kept the last one for nine nights without sleep, and her father scolded her for her handwriting. She puts the lamp out. One night of rest for her is a night of White for the whole town.
+3. **The Inkstone 硯池**, a black lake where it has been winter for years, because the White holds the season still. Mo Lin of the Black Pool Academy copies everything before it is lost, sword arts too, and has never made anything of his own.
+   He also copied the oldest chronicle, twice. In one copy the first line says 劍聖, in the other 劍蛇, and he no longer knows which of them is true. This is the first time that the player hears of it.
+
+**The human hero** is a porter with no name, member of the Carrying Pole Gang. Never say "chosen". Anybody could have done it.
+**The snake hero** hatched from the last egg on the peak, was caught, and wakes up in a crate on its way to a cook. It does not know whose child it is, and nothing about it looks special.
+
+The two begin again what began on the peak, a person and a snake. That is also why playing together fits this story: in the first pair one killed the other, and this pair can do better.
+
+### How the secret comes out
+
+Nobody explains it before the end. The player can work it out, and each step also makes sense to somebody who has not.
+
+| Tier | Where | What there is to see |
+|---|---|---|
+| 1 | Ferry Village | The statue of the Sword Saint wears a robe down to the ground. No statue in the land shows his feet. The House of Yong bows before a fight with the whole body, low and to one side |
+| 2 | The peak | Seven strokes in the rock, each as wide as a cart. No sword is that wide |
+| 3 | Lantern Gorge | The oldest lantern in the New Year procession is a dragon without horns or legs. The Songs say that the frame maker was poor |
+| 4 | The Inkstone | Mo Lin's two copies. In the fight he asks: "Saint or snake? Tell me which one I should copy!" |
+| 5 | The peak | Suchen gives the hero a white scale as large as a hand and says: "Ask Wen where I got it" |
+| 6 | The Academy | Quan Shou the collector owns the first page of the chronicle and will not show it |
+| 7 | The Unlit Tower | On the dark night the forgotten dead come for their names. One very long shape has none, and Song Wan lights no lamp for it because she is afraid |
+| 8 | Round Hills | People who have slept for sixty years still know the old nursery rhyme, in which a snake teaches the woodcutter |
+| 9 | The Inkstone | Mo Lin has compared the ink. The snake is the older one, and the saint was written over it |
+| 10 | Ferry Village | Elder Wen tells the rest |
+
+For the texts of skills, clans and beasts this is a secret. The words "sword snake" stand nowhere before tier 4. Among beasts, some older snakes know a story and stop halfway.
 
 ## How it ends
 
-phish on 2026-12-23, asked whether the story should end around tier 10 or at tier 20: "tier 10 it is then". The rest of this section is
-Claude's reading of that. The words are in `src/lore/ending.ts`, the rules in `src/sim/ending.ts`.
-**Built: 1 to 5, and the lock on the gate into tier 20. Not built: signing (7).**
+phish on 2026-12-23, asked whether the story should end around tier 10 or at tier 20: "tier 10 it is then".
 
-The painter left two notes, and they are the two halves of the game.
+**1. Safe for now.** After Mo Lin the White has left all three regions, but only its top layer. It will come back, because nobody has touched the cause. So the hero returns to places that woke up, and drives it deeper. The spared bosses live there. They fight as practice, and are glad to lose.
 
-| | The note | Asks for | Tiers |
+**2. Four gifts, from four people.** The first three come after a rematch in a region that is reclaimed at least that deep.
+
+| Tier | Gift | From | What it is for |
 |---|---|---|---|
-| **The story** | 留一筆，待後來者. *I leave one stroke, for whoever comes after* | the work | 1 to 10, Mortal and Master |
-| **The climb** | 留此一角，待君落名. *I leave this corner, and wait for you to set down your name* | the one who did it | 11 to 20, Immortal and God |
+| 5 Spirit Core | **White Scale** 白鱗 | Abbot Suchen, who hid it for sixty years | The White opens before whoever carries it |
+| 7 Great Grandmaster | **Ever-Burning Lamp** 長明燈 | Song Wan, who has slept | Light under the mountain, where no other flame burns |
+| 9 Martial King | **True Page** 真本 | Mo Lin, who has compared the ink | Proof of what was written first |
+| 10 Martial Saint | **The carrying pole** 扁擔, mended with iron | Young Tao, who said he would look after it | Something heavy has to go up the mountain |
 
-**1. Saved, but thin.** After Mo Lin the wind is gone and nothing is being rubbed out, but all three regions have been painted back only once,
-and one coat of ink is pale. A painter builds depth by layers (積墨). That is why the hero returns to the regions and repaints them (重繪): it is the
-fourth act of the story and not a chore beside it. The spared bosses are there because they live there. They fight as practice, and are glad to lose.
+**3. The new stone.** Round Hills gives the stone: the threshold of the gate that was shut for sixty years. On the Fourth Bridge a stonecutter carves the true name into it, one night long, with ten thousand blows. People come to stop them, because half the martial world traces its fame back to the Sword Saint.
+Those you were good to come to help. The pole breaks that night under the stone, and Tao mends it. If this chapter is not built, Tao brings the stone along with the pole.
 
-**2. Four treasures, from four people.** Three of them come after a rematch in a region
-painted at least that deep.
+**4. Nine Turns.** The storm into the tenth tier is 九轉, the old alchemists' word for an elixir refined nine times. It can be passed before or after the gifts.
 
-| Tier | Treasure | From | Why it is given |
-|---|---|---|---|
-| 5 Spirit Core | 素紙, a blank sheet | Suchen, who kept it blank for forty years | He has understood that a sheet is there to be painted on |
-| 7 Great Grandmaster | 燈煙, nine nights of soot | Song Wan, who has slept | The finest ink is made from lamp soot |
-| 9 Martial King | 舊硯, a worn inkstone | Mo Lin, who no longer needs it for copying | It belonged to the painter |
-| 10 Martial Saint | 扁擔, the carrying pole, now a brush | Young Tao, who said he would look after it | What was put down is picked up again |
+**5. Under the mountain.** Elder Wen confesses at his table, with the third cup in front of him. Then the hero carries the stone up the peak. At the top the White opens, and the lamp shows the way down to the bones, a kilometre of them.
+There stands **Han Yong**, the last boss: the first thing that the White ever took, still young, still guarding his secret. Everyone has called him Sword Saint for seven hundred years, and he has not had one quiet hour. He fights with the hero's own school, seven strokes and the killing eighth.
+The three spared bosses hold back the White meanwhile, each on one side of the peak.
 
-**3. Nine Turns.** The storm into the tenth tier is 九轉, the old alchemists' word for an elixir refined nine times. It is the last test of the ladder in the story, and it can be passed before or after the gifts.
+**6. The eighth stroke.** He kneels, and asks for the stroke that he used. The hero gives him the true one. It is the press at the end of 永, in which the hand opens and lets go. The old skin tears from one end of the land to the other, and the White slides off the mountains like a slough.
+For a moment a dragon stands in the sky, as long as the valley. Then it is gone, and it is raining. The sleepers wake up.
+Han Yong takes the chisel and writes the second line on the new stone himself: *My teacher.* Then he is old, and then he is dust.
 
-**4. The whole word.** The ending opens with tier 10, the three bosses beaten, and the four treasures. On the first peak, where one stroke was missing, the hero writes
-永 from the first stroke to the last. Each stroke is drawn with the power of its realm, and the storm answers each. In between, the old selves of the three
-bosses come back in bare outline (白描), to ask whether it was meant. The real ones step in. No new villain: what comes back is what was given up.
+**7. Dinner.** Everyone eats at Aunt Qiu's, and the small debts of the story are paid: the three tiles, Tao's very large dinner, the third cup on Elder Wen's table, chilli for the abbot. On the last picture the new stone stands on the peak. 劍蛇, it says, and under it there is room for one more name.
 
-**5. Dinner.** The card says 畫成, the picture is finished. Then everyone eats at Aunt Qiu's, and the small debts of the story are paid: the three
-tiles, Tao's very large dinner, the third cup on Elder Wen's table, chilli for the abbot. The last card is the empty corner. Nobody mentions it.
+**As the snake.** The same way and the same gifts. The human stone is a riddle to it, but the scratches under the sword are a track, and it can read them: the last thing that its parent wrote. Tao walks one step behind with the stone on the pole. Han Yong sees it come and thinks that his teacher has come back.
+His eighth stroke strikes true, and the skin that it cuts is empty. The snake has shed. That is the true eighth stroke, and nobody has to be taught it who can do it.
 
-**6. The climb.** Nothing needs saving any more, and that is the point. The first half made the picture whole. The second half is about
-who made it. Up to tier 19, God Emperor, the climb is open to everyone, story or no story, so the ladder is never blocked. Only the gate into tier 20 waits
-for the ending.
+**As fox, tiger, spider or bird.** Every beast can read a track, so they read the scratches too: the last words of the snake that their old ones told them about. Han Yong's eighth stroke also misses them, each in its own way. He cuts the fox's illusion.
+He cuts the tiger's winter coat, which comes off in one piece. He cuts the husk that the spider has moulted, and it is still standing in its web. He cuts a cloud of old feathers, and the bird is above him. All of them leave something behind and go on, and that is the true eighth stroke.
 
-**7. 落款.** The hero signs. The player writes a name of their own, in any script, and from then on it stands with a red seal in the corner of the title
-picture and under the painter's last note. Who the painter was is never said. The scroll is not unsigned any more, and that is all.
+**8. The climb, tiers 11 to 20.** Nothing needs saving any more. Up there sit immortals who saw it all and wrote "sword saint" into the register of heaven, because no snake was to stand in it. The climb goes to the last name in that register. Up to tier 19 it is open to everyone, story or no story, so the ladder is never blocked. Only the gate into tier 20 waits for the ending.
+
+**9. The name.** At tier 20, Eternal Sovereign, the player writes a name of their own under the sword snake's, in any script. From then on it stands on the peak and in the title picture. The hero is the next Jiansheng.
 
 Rules for whoever builds or adds to this:
 
-- **A small version comes first.** With tier 10 reached and the three bosses fallen: the card 畫成, the dinner lines, the last card. The gifts, the eight strokes and the signing can follow
-  one at a time. Without the gifts, leave out the pole.
-- **A fourth region** belongs to the climb: the painter's empty studio, past the corner of the scroll. The story must never need it.
-  A new region before tier 10 is welcome too, and has a slot: the glue. See Round Hills below.
-- **落款 is kept for the end of the climb.** No tier, move, cry or sign uses the word before that.
-- Deeds may change who sits at the table and what they say. They never take away the dinner or the signature.
+- **A small version comes first:** tier 10 reached, the three bosses beaten, Wen's confession, the walk up, Han Yong, dinner. The gifts, the stone and the name can follow one at a time.
+- The ending must work while the middle chapters are not built.
+- Han Yong is spared like everyone else, and nobody forgives him in words.
+- Deeds may change who sits at the table and what they say. They never take away the dinner or the name.
+- No one says the moral out loud.
+
+### Words that change for Unreal
+
+| Before | Now |
+|---|---|
+| Repaint, painted at a depth, coat | Reclaim, layer |
+| Rubbed out, erased | Taken by the White, asleep |
+| Paper, soot, inkstone, brush | Scale, lamp, page, pole |
+| Soot and glue make ink (JOURNEY, chapters 6 and 8) | Round Hills gives the gate stone, and on the Fourth Bridge the carving is defended |
+| Painting your own footing (The Sweepers) | Clearing the mist off the floor. Whoever stands in it too long falls asleep |
+| Ink wolf, blot, droplet, draft | Pale wolf, mist wraith, mistling, echo: a pale copy of somebody who sleeps |
+| Splitting Ink | Splitting Mist |
+| Ink Shadow, Ink Burst, Bridge of Ink | They stay. The qi of the House of Yong is black, and people call it ink |
+| Sign the scroll | Write your name on the stone. "You may sign your name on the world" becomes "Your name may stand on the stone of the Sword Saint" |
 
 ## Realms
 
@@ -145,98 +183,95 @@ seem connected. The names are plain titles that a reader of the genre knows, and
 | Immortal 仙 | Half Immortal, Earth Immortal, Heaven Immortal, Immortal King, Immortal Emperor |
 | God 神 | Ascended God, War God, God King, God Emperor, Eternal Sovereign |
 
-- The names are titles for power and say nothing about the scroll. The laws of ink still explain the world, its places and its people.
-- The story ends at tier 10, Martial Saint, the peak of the martial world. The signature 落款 comes at tier 20, because the scroll is unsigned, and
+- The names are titles for power. In the story, half the world calls Han Yong a Martial Saint too, and the hero stands level with him when they meet.
+- The story ends at tier 10, Martial Saint, the peak of the martial world. The name on the stone comes at tier 20, and
   the gate into tier 20 waits until the story is over. See [How it ends](#how-it-ends).
 - Levels are counted in 層, never 重, which is a shade of ink. Grades are 初期, 中期, 後期.
 - Each realm opens one of the eight extraordinary vessels (奇經八脈): 任 督 衝 帶 陰維 陽維 陰蹻 陽蹻.
-- To paint a beaten region anew is 重繪, and how deep it is painted is 墨深.
+- To drive the White out of a region one layer deeper is Reclaim 收復. The old words 重繪 and 墨深 belong to the browser game.
 
 ## The way from tier 3 to tier 10 (draft, not yet seen by phish)
 
 The chapters are designed in `docs/JOURNEY.md`. This is what holds them to the world.
 
-One coat of ink is pale, so the hero comes back in another season, by a way that was shut, to people whom the first visit changed. A saved world has owners,
-collectors, monks nobody told, and its dead.
+The hero comes back in another season, by a way that was shut, to people whom the first visit changed. A saved world has owners, collectors, monks nobody told, sleepers who wake up in the wrong year, and its dead.
 
 **One year**, from the first walk's winter solstice to the ending on the Double Ninth, when Elder Wen sets out his cups:
 
 | Chapter | When | Why then |
 |---|---|---|
-| Two Names on a Door | 立春, first days of spring | New couplets go up, and here two families paste theirs on the same door. A ridge beam is raised with red cloth and couplets (上樑) |
+| Two Names on a Door | 立春, first days of spring | New couplets go up. One family moved into an empty house, the other has woken up in it, and both paste theirs on the same door. A ridge beam is raised with red cloth and couplets (上樑) |
 | High Water | 元宵, first full moon | The river ice breaks. Lamps for joy and not for duty |
-| The Sweepers | 立夏, summer begins | White noon on the peak |
-| Nine Seals | 小滿, "lesser fullness" | The high lake thaws last. The calendar has a lesser fullness and no greater one: something is always left over at the margin |
+| The Sweepers | 立夏, summer begins | White noon on the peak. The monks still call the mist down, and the floor has to be cleared of it |
+| Nine Seals | 小滿, "lesser fullness" | The high lake thaws last. Quan Shou buys up what woke up without an owner |
 | A Dark Night | 中元, middle of the seventh month | The night of the forgotten dead, who look for lamps on the river |
-| The House That Holds | 端午, for sixty years | Inside, it is still the evening on which the gate was shut |
+| The House That Holds | 端午, for sixty years | The house shut its gate, and the White closed over it. Inside, it is still that evening |
 | His Own Line | 白露, white dew | First dawn at the lake |
-| Ten Thousand Blows | 秋分, autumn equinox | Cool enough for glue to set |
+| Ten Thousand Blows | 秋分, autumn equinox | The new stone is carved |
 
-**The white came sixty years ago for the first time**, far out at the edge: Round Hills shut its gate, and the Fourth Bridge was lost. Suchen did not begin it. He saw it, and gave it a reason.
-
-**Round Hills 團嶺**, a new region about what holds people together: red rock, tea, and round earth houses with one gate. It was not rubbed out, it was kept.
-Its head is 連守圓, Lian Shouyuan ("she who guards the round"), the virtue of holding without its other half, letting go. Her daughter is 連翹, Lian Qiao, named after forsythia. The cords are the five-coloured thread of the
-festival (長命縷), tied on for a long life. The glue pots are cold for a reason that 《齊民要術》 gives: in heat it does not set, 熱則不凝. The glue here comes from antlers that deer have shed. It is no fifth treasure: soot and glue together are the ink.
+**Round Hills 團嶺** is a new region about what holds people together: red rock, tea, and round earth houses with one gate. It was the first place that the White reached, sixty years ago, and so was the Fourth Bridge.
+Its head is 連守圓, Lian Shouyuan ("she who guards the round"). She could have opened the gate and led everyone out, and kept it shut so that nobody would be lost. Her daughter is 連翹, Lian Qiao, named after forsythia. The cords are the five-coloured thread of the
+festival (長命縷), tied on for a long life. She gives the threshold of the gate, and that becomes the new stone.
 
 **Yuan 阿鳶**, the boy with the kite, waits at a pillar of the Fourth Bridge for a girl who did not come, like Weisheng in 《莊子・盜跖》, who held on to his pillar while the water rose. The drowned are free only when they take somebody in
 their place. In sixty years he never has. Mother Ha walked with him as far as the middle of the bridge. He was on his way to somebody else, and she has always known.
 
-**The pole.** Through the middle the hero carries again. In Ten Thousand Blows the pole is the pestle, and splits on the ink. Tao cuts the good half down, and that is the brush.
+**The pole.** Through the middle the hero carries again. In Ten Thousand Blows it breaks under the stone, and Tao mends it with iron.
 
 **Other names:** 上渡 Upper Ferry, home of the White Sleeves · 裴大 Pei · 全收, Quan Shou, the Connoisseur ("take it all"), whose men are the seal bearers (鈐印將) · 錢五 Fifth Qian.
 
-The ending must work while none of this is built.
-
-## Beasts (drafts, not yet seen by phish)
+## Beasts (draft, not yet seen by phish)
 
 For the beast path, whose rules belong to its own thread.
 
-- People were drawn with an outline (勾勒), and an outline fixes a shape. Beasts were laid down as wash without one: 沒骨, "boneless", a real method that Shen Kuo describes in 《夢溪筆談》 17.
-  So a beast can become something else. To take human form (化形) is to draw an outline round oneself, and an outline is also a cage.
-- **Writing came from them.** 《說文解字》 says that Cang Jie, scribe of the Yellow Emperor, saw the tracks of birds and beasts and so first made writing: 見鳥獸蹄迒之跡 … 初造書契. The strokes of 永 still remember it: 啄 is a
-  peck, 趯 a leap, 勒 a rein, 策 a whip. The last two are what people did with it.
-- **Their grievance is just.** Glue is their hide, brushes are their hair. It is not a war of good beasts and bad people: most people never asked, and that is the fault.
-- **Their ending at tier 10** is the same peak and the same word. The porter writes 永 with a brush. A beast runs it, and leaves it as a track. It needs paper, soot and stone, but no brush: this time nobody's hair is taken. Elder Wen
-  looks at it for a long time and says that he has been copying it all his life. At dinner Aunt Qiu puts a bowl on the floor, looks again, and puts it on the table.
-- **Their last tier is 點睛**, the dotted eye, as 落款 is the porter's. In the old story Zhang Sengyou left the eyes of his painted dragons blank, and those he dotted flew away (《歷代名畫記》 7). Nobody can dot their own eye without seeing it: it takes still
-  water, or a friend. Then the beast may leave the scroll, and looks back.
+- **A beast becomes something else because it sheds.** It leaves its old self behind and goes on. People cannot, and so they build monuments. No beast needs another explanation for its evolutions.
+- **The snake hero** comes from the last egg of the sword snake. The White kept it cold for seven hundred years and it did not age. When the White moved down the mountain, the egg rolled out of it. A trapper found the hatchling and sold it as soup, and Young Tao carries the crate without knowing what is in it.
+  It is an ordinary little snake and grows step by step like any other. Being the heir gives no bonus and no special form. It decides only how the ending plays.
+- **The dragon in the ending is the old snake,** which finishes its own shedding. The player does not become one there.
+- **Fox, tiger, spider and bird** have a stake of their own. They remember what people have forgotten: their old ones all knew the snake. When it was killed, the beasts stopped speaking to people, and since the White came they are silent among each other too. Each boss that falls brings some of their voices back. In the ending they carry the message to every beast in the land.
+- **Their grievance is just.** Hides, horns and gall are sold in every town, and most people never asked where they come from. It is not a war of good beasts and bad people.
+- **Human form 化形** at tier 6 is one more skin. A beast that has shed often enough can put on a human one for a while and take it off again. It keeps one thing that gives it away, such as its eyes or its shadow, and somebody has to trust it with a name first.
+- **Writing came from them.** 《說文解字》 says that Cang Jie, scribe of the Yellow Emperor, saw the tracks of birds and beasts and so first made writing: 見鳥獸蹄迒之跡 … 初造書契. So a snake whose track is a word is an old thought here.
+- **Their last tier** asks for the name on the stone as well. A beast does not write it. It leaves its track.
 - The beast is a hero of its own, not the porter under a spell. When someone plays a beast alone, the porter is still about, one step behind with a load, and is met at the dinner.
-- No Fox of the painted skin, no White Snake of the lake: those are other people's stories.
+- No Fox of the painted skin and no White Snake of the lake: those are other people's stories. The same goes for *Becoming the Doomsday Serpent*, the novel that phish likes. We take nothing from its plot, and the sword snake wins no horns, crystal or crown.
+
+Places and foes in the conditions for evolutions: the blank sheet is the **sleeping court** on the peak, which the White never quite leaves. The soot is the **lamp loft** of the Unlit Tower. The ink stick is the **Black Rock** in the lake. Ink wolves are **pale wolves**, paper moths are **lamp moths**, and sketched lines are **ice threads** over the lake, which hold for a moment.
 
 ## Schools and powers of the rivers and lakes (江湖)
 
 | | Chinese | Who they are | How to know them |
 |---|---|---|---|
-| House of Yong | 永字門 | Sword school that taught from a copybook. Ruined. Elder Wen is the last | Ink stain on the right cuff, straight sword (劍) |
+| House of Yong | 永字門 | Sword school of the eight strokes, founded by Han Yong, the "Sword Saint". Ruined. Elder Wen is the last | Ink stain on the right cuff, straight sword (劍) |
 | Carrying Pole Gang | 扁擔幫 | Porters. Four rules. Recognise each other by tea bowls laid out on a table, as the old secret societies did | One callused shoulder, straw sandals |
-| White Void Temple | 留白寺 | Monks who tended emptiness. Now the abbot and his shades | Undyed robes |
-| Ten Thousand Lantern Guild | 萬燈行 | The Song family. Light, soot and ink | Long snuffing pole, soot on the brow |
+| White Void Temple | 留白寺 | Monks who sought stillness, and found too much of it. Now the abbot and his shades | Undyed robes |
+| Ten Thousand Lantern Guild | 萬燈行 | The Song family. Their lamps keep the White out | Long snuffing pole, soot on the brow |
 | Black Pool Academy | 墨池書院 | Scholars who copied until the lake turned black (after Zhang Zhi, 臨池學書，池水盡黑) | Scholar's cap, inky nails |
-| White Sleeve Gang | 白袖幫 | Porters and villagers whose homes were rubbed out. They rob because there is nowhere to go back to | White sleeves, straw hats |
+| White Sleeve Gang | 白袖幫 | Porters and villagers whose homes the White took. They rob because there is nowhere to go back to | White sleeves, straw hats |
 
 Manners: hands meet as fist and palm (抱拳), right fist in left palm. Elders are named by surname and age: 文老, 殷婆婆.
 A guest taps the table to thank for tea. Debts are repaid. Nobody strikes a person who is eating.
 
 ## Where the martial schools come from (draft, not yet seen by phish)
 
-(From memory, the full text is still to be checked:) the 《公羊傳》 sorts what a book reports into what was seen, what was heard, and what was passed on by hearsay (所見, 所聞, 所傳聞). The painter painted all three, and it shows. Schools that were **seen** have wear on their steps. Schools that
-were **heard of** have one person and a reputation. Schools from **hearsay** stand far off in pale wash, look exactly as everybody imagines them, and are proud of it. That is how Wudang stands in an unsigned scroll: it is the Wudang of the tales, never a claim about the real mountain or its people.
+Twelve clans and sects have a style of their own. Some live near the hero's way, others far off, and have sent one teacher. Wudang is the Wudang of the tales, never a claim about the real mountain or its people.
+All of them honour the Sword Saint, and some trace their founder back to him. That is why the truth is unwelcome.
 
-| On the screen | Teacher | Place | Painted from |
-|---|---|---|---|
-| House of Yong 永字門 | Elder Wen 文老 | Ferry Village | seen |
-| Wudang Sect 武當派 | Daoist Yunchi 雲遲. He came down to buy salt, and there has been no clear day since | Ferry Village. His pale peak is only there on clear days | hearsay |
-| Drunken Immortal Sect 醉仙門 | Drunken Immortal Du Jiu 杜九, who plays all Eight Immortals alone, because the white took the other seven of his troupe | the river stage of Lantern Town | heard |
-| Crimson Flame Hall 赤焰堂 | Fire Crow Zhu Yan 祝炎, kiln master. 祝 as in 祝融, god of fire | the kilns of the gorge | seen |
-| Tang Clan 唐門 | Thousand Hands Tang Shiyi 唐十一. She sells medicine and poison | a paint shop in Lantern Town, which supplies Sister Lan | hearsay |
-| Blood Demon Cult 血魔教 | Blood Hand Huan 還, "pay back". He left Old Devil Jie (借, "borrow") | a pawnshop in Lantern Town | heard |
-| Vajra Temple 金剛寺 | Iron Arhat Juehai 覺海. When the abbot took the bell down, he carried it off on his back | wherever he puts it down | hearsay |
-| Iron Spear Escort Agency 鐵槍鏢局 | Iron Shoulder Lei Shan 雷山, chief escort. The pole came first, somebody put iron on it | the fields | seen |
-| Broken String Valley 斷弦谷 | Zither Ghost Liu Wuxian 柳無弦 | the Bell Cliff | heard |
-| Five Thunder Sect 五雷門 | Thunder Daoist Shen 申, struck eleven times. 申 is the old drawing of lightning | the highest bare rock | hearsay |
-| Cold Moon Palace 寒月宮 | Frost Matriarch Yin 殷婆婆. Nine strokes to a character on her winter chart, so the frost counts to nine | the wayhouse | seen |
-| Thousand Threads Sect 千絲門 | Ghost Hand Yan 偃 and his partner, after 偃師, who showed King Mu a man he had built (《列子・湯問》) | the river stage of Lantern Town at night | heard |
-| Black Pool Academy 墨池書院 (no style yet) | Iron Brush Lu Bushu 陸不書. Strikes points, as if dotting a page | the pine by the crack | heard |
+| On the screen | Teacher | Place |
+|---|---|---|
+| House of Yong 永字門 | Elder Wen 文老 | Ferry Village |
+| Wudang Sect 武當派 | Daoist Yunchi 雲遲. He came down to buy salt, and there has been no clear day since | Ferry Village. His pale peak is only there on clear days |
+| Drunken Immortal Sect 醉仙門 | Drunken Immortal Du Jiu 杜九, who plays all Eight Immortals alone, because the white took the other seven of his troupe | the river stage of Lantern Town |
+| Crimson Flame Hall 赤焰堂 | Fire Crow Zhu Yan 祝炎, kiln master. 祝 as in 祝融, god of fire | the kilns of the gorge |
+| Tang Clan 唐門 | Thousand Hands Tang Shiyi 唐十一. She sells medicine and poison | a paint shop in Lantern Town, which supplies Sister Lan |
+| Blood Demon Cult 血魔教 | Blood Hand Huan 還, "pay back". He left Old Devil Jie (借, "borrow") | a pawnshop in Lantern Town |
+| Vajra Temple 金剛寺 | Iron Arhat Juehai 覺海. When the abbot took the bell down, he carried it off on his back | wherever he puts it down |
+| Iron Spear Escort Agency 鐵槍鏢局 | Iron Shoulder Lei Shan 雷山, chief escort. The pole came first, somebody put iron on it | the fields |
+| Broken String Valley 斷弦谷 | Zither Ghost Liu Wuxian 柳無弦 | the Bell Cliff |
+| Five Thunder Sect 五雷門 | Thunder Daoist Shen 申, struck eleven times. 申 is the old drawing of lightning | the highest bare rock |
+| Cold Moon Palace 寒月宮 | Frost Matriarch Yin 殷婆婆. Nine strokes to a character on her winter chart, so the frost counts to nine | the wayhouse |
+| Thousand Threads Sect 千絲門 | Ghost Hand Yan 偃 and his partner, after 偃師, who showed King Mu a man he had built (《列子・湯問》) | the river stage of Lantern Town at night |
+| Black Pool Academy 墨池書院 (no style yet) | Iron Brush Lu Bushu 陸不書. Strikes points, as if dotting a page | the pine by the crack |
 
 Abbess Kuzhu has left the White Void Temple, and Night Swallow Yan Jiu never had a school. They teach what fits every style: an inner art and a way of moving.
 
@@ -246,11 +281,11 @@ Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is n
 Words in `src/lore/fate.ts`, rules in `FATE.md`.
 - **Three ways, three tips of the brush.** Orthodox 正道 writes with the upright tip 中鋒, unorthodox 旁門 with the slanted tip 偏鋒, demonic 魔道 is the ruined stroke 敗筆.
 - **Roots** 利根, 中根 and 鈍根 are how Buddhist teachers sort students. **Bodies** are 凡胎, 玉骨 and 無瑕, a jade without a flaw. **Blood** is 玄陰, 磬血, after the stone chime, or 凡血.
-- **Blood is lent** (draft, not yet seen by phish). Nobody was painted with fresh ink. The painter ground on yesterday's, and what sat on the stone overnight (宿墨) dries darker and stranger. The ink of the dead runs back to the stone and is used again.
-  Whoever the white rubbed out leaves none, so legacies are rare. Blood never looks for the hero. It takes whoever stops.
+- **Blood is inherited** (draft, not yet seen by phish). Somewhere in the family there was a person whom a great beast, an immortal, a curse or a strange pill had changed. A legacy lies where such a person died, and takes whoever finds it.
+  People whom the White took are asleep and not dead, so they leave none. A bloodline of the sword snake is not in the lists, because it would give the story away.
 - **Envy** 天妒: heaven is jealous of talent (天妒英才). The mark over the player is 嫉.
 - **Karma** is kept like the ledgers of merit and demerit 功過格 that households wrote in the Ming.
-- **Ink Devouring Sect 噬墨宗**: Old Devil Jie 借老魔 drains what is left of the fallen. Others call them scrapers.
+- **Ink Devouring Sect 噬墨宗**: Old Devil Jie 借老魔 drinks the qi of the dead, which comes out of them black as ink.
 - **The grudge.** When the white came, the villagers up the valley ran to the House of Yong and were told to wait. White Viper Meng Sanniang 孟三娘 of the White Sleeve Gang has not forgiven them. Elder Wen said it.
 - **Beggar Sect 丐幫**: The Nine-Bag Elder 九袋長老 offers nothing, says so, and it is true. Nine bags are the rank of an elder in the tales.
 
@@ -258,7 +293,7 @@ Words in `src/lore/fate.ts`, rules in `FATE.md`.
 
 | Name | Chinese | What they want |
 |---|---|---|
-| Elder Wen | 文老 | One more argument with his friend Suchen |
+| Elder Wen | 文老 | To tell somebody what he did when he was eighteen |
 | Old Bao, ferryman | 老鮑 | A river with two sides |
 | Sister Lan, healer | 蘭姑 | Dust on her medicine shelves |
 | Aunt Qiu, noodle seller | 邱嬸 | Her three tiles |
@@ -270,6 +305,7 @@ Words in `src/lore/fate.ts`, rules in `FATE.md`.
 | Mother Ha, tea seller | 哈媽媽 | Somebody else to remember the fourth bridge |
 | Uncle Dao, bridge keeper | 刀叔 | A hundred and six planks. 刀 is a real surname, and means knife |
 | Grandmother Yin | 殷婆婆 | The right day for the last stroke of her winter chart |
+| Han Yong, the "Sword Saint" | 韓永 | To be found out, after seven hundred years |
 | Abbot Suchen, the Pale Abbot | 素塵上人 | Silence. 素塵 is "plain dust", an old name for snow |
 | Mo Lin, the Copyist | 莫臨 | To be told what to draw. Read as a sentence, his name says "do not copy" |
 
@@ -277,14 +313,14 @@ Elders joke when it is serious. Nobody explains their own symbolism. Lines are s
 
 ## Foes
 
-白袖客 bandit · 白羽 archer · 墨狼 wolf · 石敢當 guardian (real stones that guard roads and doors, now without a village) · 水鬼 wraith (the
-drowned, who seek a substitute) · 素影 shade · 滅燭人 snuffer · 紙蛾 paper moth · 空燈 husk lantern · 白描 draft (a real term: drawing in pure line) ·
-潑墨 blot (a real term: splashed ink) · 墨滴 droplet · 鈐印將 seal bearer (a general who stamps seals)
+白袖客 bandit · 白羽 archer · 蒼狼 pale wolf · 石敢當 guardian (real stones that guard roads and doors, now without a village) · 水鬼 wraith (the
+drowned, who seek a substitute) · 素影 shade · 滅燭人 snuffer · 燈蛾 lamp moth · 空燈 husk lantern · 殘影 echo (a pale copy of somebody who sleeps) ·
+霧魅 mist wraith and 小霧魅 mistling · 鈐印將 seal bearer (a general who stamps seals)
 
 ## Sword forms
 
 The base moves are named after how a brush moves: 起・行・收 enter, travel, close (the combo) · 藏鋒 hidden tip (guard) · 回鋒
-returning tip (deflect) · 留白 leave it blank (dodge: be where no ink is) · 高峰墜石 (plunge).
+returning tip (deflect) · 留白 leave it blank (dodge: be where the blow is not) · 高峰墜石 (plunge).
 Techniques: 殘月 Crescent · 漣漪 Ripple · 劍雨 Sword Rain · 御劍 Sword Flight · 移燈換影 Echo Step · 墨橋 Bridge of Ink · 飛鴻踏雪 the snow
 ride · 一畫開天 First Line (an old saying about the first line of the trigrams).
 
@@ -326,7 +362,7 @@ sleeves for work. Hair up in a knot with a pin or cloth. Vermilion belongs to th
 **Weapons.** The straight two-edged 劍 for the player, with a tassel. Curved single-edged 刀 for bandits. No katana shapes, no
 long two-handed grips.
 **Trees.** Plum and peach with angular dark branches, Huangshan pine, bamboo, willow, ginkgo, persimmon. Avoid round pink cherry.
-**Colours.** Ink, paper, vermilion, indigo, gamboge, malachite. Gold only on boards and seals.
+**Colours.** Black, off-white, vermilion, indigo, gamboge, malachite. Gold only on boards and seals.
 **Sound.** Guqin, guzheng, xiao and dizi, erhu, pipa, temple block, bell stone. The pentatonic scale with 角 and 羽 modes. Watchman's
 clapper and gong at night. No shakuhachi, koto or taiko phrasing.
 
@@ -340,7 +376,7 @@ This holds for every version of the game, the Unreal one too. **The world is wri
 | The landscape: signs, boards, couplets, gates, stones, seals on shrines, flags | Bars, buttons, tips, menus, lists and their headings |
 | Reading an inscription: the characters large, the English beside them | Names of people, foes, moves, tiers, vessels, swords and places on a screen |
 | The title picture | Numbers. 15B, never 150億 |
-| A moment that comes once in the story: a realm gained (the strokes of 永 so far), a region's boss beaten for the first time (one seal), 永 at the end, the signature | Anything that comes back: finishers, ranks, storms, rematches, duels, arrivals |
+| A moment that comes once in the story: a realm gained (the strokes of 永 so far), a region's boss beaten for the first time (one seal), 永 and 劍蛇 at the end | Anything that comes back: finishers, ranks, storms, rematches, duels, arrivals |
 | | Dialogue. People speak English, with no Chinese phrase in front of it |
 
 - One moment shows **one** thing in Chinese, never a name, a seal and a line together.
@@ -363,6 +399,8 @@ This holds for every version of the game, the Unreal one too. **The world is wri
 
 ## Sources
 
+永 as a long winding river (象水巠理之長) is the entry in 《說文解字》, confirmed on 2026-12-23 in search results that quote it, not in the full text. That 磔 also means tearing a body apart is from memory and still has to be looked up in a dictionary.
+
 Checked against Chinese Wikisource on 2026-12-23: 《說文解字》 15, 《歷代名畫記》 7, 《夢溪筆談》 17, 《齊民要術》 9 (glue), 《莊子・盜跖》 (Weisheng) and 《荊楚歲時記》 (the five-coloured thread, by the name 長命縷), 《筆陣圖》, 《古畫品錄》 (six laws), 《苦瓜和尚畫語錄》 chapter 1 (shortened on the stone), 《畫筌》, 《無門關》
 case 32, 《道德經》 8 and 64, 《論語》 9, 《莊子・養生主》, 《帝京景物略》 book 2 (winter chart), and the poems of Wang Wei, Zhang Ji, Li Shen, Liu Zongyuan
 and Su Shi. 臨池學書，池水盡黑 is from Wei Heng's 《四體書勢》.
@@ -374,4 +412,4 @@ Taken from secondary sources only: the wording of the 石敢當 stone (other tel
 others) are common property and unsigned.
 
 Made for this game: 一肩挑日月 / 兩腳踏江湖, 墜石成一點 / 陣雲起千山, 有燈皆是岸 / 無墨不成山, 池水千年黑 / 梅花一夜開, 門外千山雪 / 爐中一點春, the
-guild rules, the painter's notes, and every inscription without an author.
+guild rules, and every inscription without an author.
