@@ -1,5 +1,4 @@
 import { angleDelta, damp, dampAngle, dist2, yawTo } from './math';
-import { PEAK } from './level';
 import { ENEMIES, GRAVITY, TIER, type Attack } from './tuning';
 import type { Enemy } from './types';
 import { WATER, type World } from './world';
@@ -16,7 +15,7 @@ function choose(w: World, e: Enemy, d: number): Attack | null {
 
 function begin(w: World, e: Enemy, a: Attack) {
   const p = w.player;
-  const hurry = e.kind === 'abbot' ? [1, 0.88, 0.76][w.boss?.phase ?? 0] : 1;
+  const hurry = e === w.boss?.enemy ? [1, 0.88, 0.76][w.boss?.phase ?? 0] : 1;
   e.state = 'windup';
   e.t = 0;
   e.attack = a;
@@ -60,11 +59,12 @@ function walk(w: World, e: Enemy, dt: number) {
   const def = ENEMIES[e.kind];
   const nx = e.x + e.vx * dt;
   const nz = e.z + e.vz * dt;
+  const kept = w.inArena(e) ? w.region.arena : undefined;
   const fits = (x: number, z: number) => {
     if (w.blocked(x, z, e.y, def.height)) return false;
     const ground = w.floor(x, z, e.y);
     if (e.kind === 'wraith') return ground < 1.5;
-    if (e.kind === 'abbot' || e.kind === 'shade') return dist2(x, z, PEAK.x, PEAK.z) < PEAK.r - 1.5;
+    if (kept) return dist2(x, z, kept.x, kept.z) < kept.r - 1.5;
     // Never walk into deep water or off a ledge.
     return ground > 0 && ground > e.y - 1.6;
   };
@@ -128,7 +128,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
     }
     case 'chase': {
       const far = dist2(e.x, e.z, e.homeX, e.homeZ) > 42 || d > def.sight * 2.2;
-      if (e.kind !== 'abbot' && e.kind !== 'shade' && (far || !reachable)) {
+      if (!w.inArena(e) && (far || !reachable)) {
         e.rest += dt;
         if (far || e.rest > 4) {
           e.state = 'idle';
@@ -190,7 +190,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         grip = 60;
       }
       if (e.t >= a.recover) {
-        const hurry = e.kind === 'abbot' ? 1 - (w.boss?.phase ?? 0) * 0.25 : 1;
+        const hurry = e === w.boss?.enemy ? 1 - (w.boss?.phase ?? 0) * 0.25 : 1;
         e.state = 'chase';
         e.t = 0;
         e.attack = null;

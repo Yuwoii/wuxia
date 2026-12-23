@@ -8,7 +8,9 @@ const QUAY = 3;
 export const riverAt = (x: number) => Math.sin(x / 78) * 26 + Math.sin(x / 31 + 2) * 5;
 /** The town stands where the north bank is widest. */
 export const TOWN = { x: -30, z: riverAt(-30) - 44 };
-export const TOWER = { x: 188, z: -150, r: 22, top: 67 };
+/** The rock the Unlit Tower stands on. The tower keeps to one side, and leaves a floor to fight on. */
+export const TOWER = { x: 190, z: -150, r: 32, top: 67 };
+export const PAGODA = { x: 203, z: -163, r: 9.5 };
 /** Height of the ground above each cliff. */
 const NORTH = 31;
 const SOUTH = 36;
@@ -54,9 +56,9 @@ function shape(x: number, z: number, path: number) {
 
 /** The way up to the tower: rocks that only a painted bridge can join. */
 const PIERS: Mesa[] = [
-  { x: 128, z: -150, r: 4.5, top: 40 },
-  { x: 134, z: -177, r: 4.5, top: 49 },
-  { x: 161, z: -185, r: 5, top: 58 },
+  { x: 124, z: -150, r: 4.5, top: 40 },
+  { x: 127, z: -178, r: 4.5, top: 49 },
+  { x: 154, z: -190, r: 5, top: 58 },
 ];
 /** And up to the Bell Beacon: each is one step from the last, for whoever can step to a lamp. */
 const BELL_WAY: Mesa[] = [
@@ -78,7 +80,7 @@ const PINNACLES: Mesa[] = [
   { x: -96, z: -150, r: 9, top: 86 },
   { x: -34, z: -168, r: 13, top: 78 },
   { x: 34, z: -158, r: 8, top: 92 },
-  { x: 92, z: -164, r: 11, top: 70 },
+  { x: 68, z: -178, r: 11, top: 70 },
   { x: -176, z: 96, r: 10, top: 78 },
   { x: -112, z: 132, r: 13, top: 90 },
   { x: 108, z: 142, r: 9, top: 80 },
@@ -151,12 +153,17 @@ export const FARBANK: Region = {
   ],
   beacons: [
     { id: 0, name: 'Quay Beacon', x: 24, z: riverAt(24) - 31, r: 78 },
-    { id: 1, name: 'Terrace Beacon', x: 98, z: -80, r: 34 },
+    { id: 1, name: 'Terrace Beacon', x: 98, z: -80, r: 30 },
     { id: 2, name: 'Height Beacon', x: -56, z: -126, r: 84 },
     { id: 3, name: 'Bell Beacon', x: 41, z: 153, r: 86, top: 96 },
-    { id: 4, name: 'Tower Beacon', x: 173, z: -158, r: 84, top: TOWER.top },
+    { id: 4, name: 'Tower Beacon', x: 176, z: -169, r: 84, top: TOWER.top },
   ],
-  lamps: LAMPS, piers: PIERS, walls: [{ x: TOWER.x, z: TOWER.z, r: 9.5, top: TOWER.top + 46 }], ceiling: 110,
+  lamps: LAMPS, piers: PIERS, walls: [{ ...PAGODA, top: TOWER.top + 46 }], ceiling: 110,
+  arena: {
+    x: 180, z: -140, r: 20, top: TOWER.top, boss: 'abbot', helper: 'shade', from: { x: 184, z: -148 }, narrow: 13, beacons: 5, name: 'The Last Lamplighter', opening: 'Nine nights she has let the tower stay dark',
+    phases: [['She puts out the small lamps', 'Something stirs where they stood'], ['Only her lamp is left', 'Stay inside its light']],
+    won: ['燈', 'The tower is lit', 'She has set down her pole. The gorge will be there in the morning.'],
+  },
   ferry: { x: -206, z: riverAt(-206) - 25, to: 'valley' },
   buildings: BUILDINGS, props: PROPS, spawns: [],
   lotuses: [],

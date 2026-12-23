@@ -1,5 +1,5 @@
 import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
-import { PEAK, type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
+import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
 import { Land } from './terrain';
 import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, PAINT, REALMS, TICK, TIER, TRIBULATION } from './tuning';
@@ -588,17 +588,24 @@ export class World {
     }
   }
 
+  /** The boss and whoever came to help: they keep to the arena and never lose interest. */
+  inArena(e: Enemy) {
+    const { arena } = this.region;
+    return !!this.boss && !!arena && (e === this.boss.enemy || e.kind === arena.helper) && dist2(e.x, e.z, arena.x, arena.z) < arena.r + 2 && Math.abs(e.y - arena.top) < 9;
+  }
+
   private stepBoss() {
     const p = this.player;
-    if (this.region.id !== 'valley') return;
+    const { arena: a } = this.region;
+    if (!a) return;
     if (!this.boss) {
-      const here = dist2(p.x, p.z, PEAK.x, PEAK.z) < PEAK.r - 4 && Math.abs(p.y - PEAK.top) < 6;
+      const here = dist2(p.x, p.z, a.x, a.z) < a.r - 4 && Math.abs(p.y - a.top) < 6 && this.litBeacons.size >= (a.beacons ?? 0);
       if (here && !this.bossDown && p.state !== 'dead') {
-        const enemy = this.spawn('abbot', PEAK.x, PEAK.z - 8, PEAK.top + 2);
+        const enemy = this.spawn(a.boss, a.from.x, a.from.z, a.top + 2);
         enemy.alert = true;
         enemy.rest = 2.4;
         enemy.yaw = 0;
-        this.boss = { enemy, phase: 0, floor: PEAK.r };
+        this.boss = { enemy, phase: 0, floor: a.r };
         this.emit({ type: 'bossStart' });
       }
       return;
@@ -611,17 +618,17 @@ export class World {
       this.stagger(b.enemy);
       this.emit({ type: 'bossPhase', phase: b.phase });
       if (b.phase === 1) {
-        this.spawn('shade', PEAK.x - 9, PEAK.z, PEAK.top + 2).alert = true;
-        this.spawn('shade', PEAK.x + 9, PEAK.z, PEAK.top + 2).alert = true;
+        this.spawn(a.helper, a.x - 9, a.z, a.top + 2).alert = true;
+        this.spawn(a.helper, a.x + 9, a.z, a.top + 2).alert = true;
       }
     }
-    const target = b.phase === 2 ? 19 : PEAK.r;
+    const target = b.phase === 2 ? a.narrow : a.r;
     if (b.floor > target) b.floor = Math.max(target, b.floor - TICK * 1.6);
-    const d = dist2(p.x, p.z, PEAK.x, PEAK.z);
+    const d = dist2(p.x, p.z, a.x, a.z);
     if (p.state !== 'dead') {
-      if (d > PEAK.r - 1) {
-        p.x = PEAK.x + ((p.x - PEAK.x) / d) * (PEAK.r - 1);
-        p.z = PEAK.z + ((p.z - PEAK.z) / d) * (PEAK.r - 1);
+      if (d > a.r - 1) {
+        p.x = a.x + ((p.x - a.x) / d) * (a.r - 1);
+        p.z = a.z + ((p.z - a.z) / d) * (a.r - 1);
       }
       if (d > b.floor) {
         // Standing where the painting is gone rubs you out too.
@@ -633,7 +640,7 @@ export class World {
 
   private winBoss() {
     for (const e of this.enemies) {
-      if (e.kind === 'shade' && e.state !== 'dead') {
+      if (this.inArena(e) && e.state !== 'dead') {
         e.state = 'dead';
         e.t = 0;
       }
