@@ -72,7 +72,7 @@ const SNAKE = grow('snake', [
     ['dragon', '龍', 'Dragon', 'flood feet swallower', 'roam', 'own', 'Swim the gorge upstream and leap from the water at its western end', 'Antlers, whiskers, never on the ground',
       'It fights in flight. Hold Strike to pass 12 m through everything in the way, and it brings its own rain', 'Clouds Follow: hold Jump to fall slowly', 'It can no longer wind. After each pass the scale at its throat lies open for 0.8 s', 'Everyone congratulates it. It misses holding things.'],
     ['torch', '燭陰', 'Torch-Shade', 'swallower flood house', 'breath', 'parts', 'Beat the Last Lamplighter again without a herb', 'Red and vast, one lidded eye on each side',
-      'Guard shuts its eyes and it is night: foes hardly see, and venom ripens. Open them, and every drop of venom on the field bites at once and feeds you', 'One Blink: a dodge in the last moment brings 2 s of night', 'No herbs, ever', 'It does not eat, drink or rest. It would like to be asked about it.'],
+      'Guard shuts its eyes and it is night: foes hardly see, and venom ripens. Open them, and every drop of venom on the field bites at once and feeds you', 'One Blink: a dodge in the last moment brings 2 s of night', 'No herbs, ever', 'It does not eat, drink or breathe. When it does breathe, that is the wind.'],
     ['ashline', '灰線', 'Ash Line', 'house feet', 'shadow', 'skin', 'Go back to where you hatched, and lie down', 'The hatchling again, one shade paler',
       'Wherever your body has been in the last 10 s a line of ash stays. Pull, and it goes taut through every foe it crosses', 'Foreshadowing: your last dodge leaves a tripping line', 'Six metres and one loop, for good', 'Fifteen tiers, and the ferryman still says: mind the little snake.'],
   ],

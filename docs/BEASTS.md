@@ -25,7 +25,7 @@ You wake in a crate on a porter's back. The tag says *glue stock*. The order is 
 The human story begins with a man who picks one up. This one begins with **the load that was put down**. The nameless porter is about too, always one step behind you, and you meet at dinner.
 
 **Why you climb.** Beasts have no outline, so the white rubbed them out first. The birds went before anybody noticed. Each region is silent until its boss falls. Then you hear them again, frogs, crows, wild geese, **and see none**. A voice is only one coat of ink. So you go on:
-on the blank sheet (tier 5) they leave tracks, from the soot (7) they get shadows, at the inkstone (9) they come to drink and have bodies. The word on the peak is a track that they can follow home.
+on the blank sheet (tier 5) they leave tracks, from the soot (7) they get shadows, with the glue (8) those shadows no longer fade at dawn, at the inkstone (9) they come to drink and have bodies. The word on the peak is a track that they can follow home.
 
 **The ending.** Same peak, same word, no brush: this time nobody's hair is taken. Tao dots one eye with his thumb, the beast sees the strokes lying on the peak, runs them, and leaves the word as a **track**. Writing was first made from the tracks of birds and beasts. The second eye waits for tier 20.
 There is no fox seductress and no White Snake.
@@ -331,3 +331,4 @@ Fox and tiger may share a four-legged skeleton and its walking, not their attack
 3. The weights of deeds are guesses. They are right when an ordinary player ends a level with about a fifth of each kind.
 4. Tier names and a few titles are drafts. No native reader has checked the Chinese, which stands only in the column `Han`.
 5. The tail of the story for a beast that chooses to leave the scroll at tier 20.
+6. Sources named in the papers, not found again by a second reader yet: Sea Spider (《廣東通志》), Ox-Tail Cutter (《本草綱目》), Who Fought the Dragon (《畿輔通志》 and 《仕隱齋涉筆》). Check them before anything is quoted.
