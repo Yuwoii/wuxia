@@ -10,7 +10,8 @@ function read(file: string) {
   const [head, ...lines] = readFileSync(new URL(`../docs/data/${file}`, import.meta.url), 'utf8').trim().split('\n').map(cells);
   return lines.map((line) => Object.fromEntries(line.map((x, i) => [head[i], x])));
 }
-/** Minutes for one of each, done for the first time. A style: find its door, pass its trial, first lessons in three skills, earn the finisher. */
+/** Minutes for one of each, done for the first time. A style: find its door, pass its trial, first lessons in three skills, earn the finisher.
+ *  The column says 0.7 at every tier with a door (docs/ARTS.md), because a typical player takes about two of three. */
 const EACH = { Styles: 56, Pockets: 8, Duels: 5, Storms: 4, Loads: 5, Road: 6, Scroll: 50, Fate: 10 };
 /** Lessons that plain fighting teaches a person in a minute. */
 const PACE = 110;
