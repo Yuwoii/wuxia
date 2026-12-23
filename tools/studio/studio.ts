@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { EnemyKind } from '../../src/sim/level';
-import { COMBO, ENEMIES, TECHNIQUES, TICK } from '../../src/sim/tuning';
+import { ECHO, COMBO, ENEMIES, TECHNIQUES, TICK } from '../../src/sim/tuning';
 import type { Enemy, Player } from '../../src/sim/types';
 import type { World } from '../../src/sim/world';
 import { PersonActor, PlayerActor, WolfActor } from '../../src/view/actors';
@@ -76,7 +76,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
   const speed = s.speed ?? 0;
   if (s.who === 'player') {
     const a = new PlayerActor();
-    const w = { inCombat: !!s.fight, realm: { hp: 100 } } as World;
+    const w = { inCombat: !!s.fight, realm: { hp: 100 }, painted: [], echo: null } as unknown as World;
     const p = player({ yaw: 0 });
     a.yaw = 0;
     const run = (n: number) => {
@@ -87,6 +87,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
       }
     };
     let clock = 0;
+    if (s.state === 'paint' && speed) p.vz = speed;
     run(40);
     const begin = (o: Partial<Player>) => Object.assign(p, { t: 0 }, o);
     if (s.state === 'attack') {
@@ -96,6 +97,28 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
         run(Math.round((COMBO[c].time * 0.64) / TICK));
       }
       begin({ state: 'attack', combo: s.what as number });
+    } else if (s.state === 'paint') w.painted = [{ id: 1 } as World['painted'][number]];
+    else if (s.state === 'echo') {
+      // `what` is how steep the way is, in degrees. The flight ends where the camera looks.
+      const up = ((s.what as number) * Math.PI) / 180;
+      const seconds = 0.35;
+      const [y, z] = [Math.sin(up), Math.cos(up)].map((v) => v * ECHO.speed * seconds);
+      w.echo = { x: 0, y: 0, z: 0, to: { x: 0, y, z }, seconds } as World['echo'];
+      const start = Math.min(steps * TICK, seconds);
+      const place = (at: number) => [(at / seconds) * y, (at / seconds) * z];
+      const end = place(start);
+      begin({ state: 'echo', grounded: false });
+      for (let i = 0; i < steps; i++) {
+        clock += TICK;
+        p.t += TICK;
+        if (p.t > seconds && p.state === 'echo') {
+          w.echo = null;
+          Object.assign(p, { state: 'move', vy: 5, vz: 7, jumps: 1 });
+        }
+        const at = place(Math.min(p.t, seconds));
+        a.update(p, w, TICK, clock, 0, at[0] - end[0], at[1] - end[1]);
+      }
+      return { group: a.figure.group, tall: 1.8 };
     } else if (s.state === 'cast') begin({ state: 'cast', technique: s.what as number });
     else begin({ state: (s.state ?? 'move') as Player['state'], vz: speed, vy: s.vy ?? 0, grounded: !s.lift, jumps: s.what === 'flip' ? 2 : 0 });
     run(steps);

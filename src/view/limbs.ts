@@ -67,6 +67,11 @@ export class Strand {
     this.wall = this.rest.map(() => new THREE.Vector3());
   }
 
+  /** Adds this much to how far the cloth moves in each step. */
+  push(by: THREE.Vector3) {
+    for (const p of this.old) p.sub(by);
+  }
+
   /** `hang` gives the wanted direction of each part in world space. */
   step(dt: number, time: number, scale: number, hang: (i: number, out: THREE.Vector3) => void) {
     const e = this.bones[0].matrixWorld.elements;

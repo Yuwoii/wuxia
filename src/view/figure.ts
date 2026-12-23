@@ -35,6 +35,10 @@ const behind = new THREE.Vector3();
 const from = new THREE.Vector3();
 const leg = new THREE.Vector3();
 
+const change = new THREE.Vector3();
+/** A faster change of speed than this, in m/s, takes the cloth along instead of throwing it about. */
+const JOLT = 9;
+
 const point = (p: readonly number[]) => new THREE.Vector3(p[0], p[1], p[2]);
 /** Height about which a somersault turns. */
 const MIDDLE = 1.0;
@@ -53,6 +57,8 @@ export class Figure {
   /** 0..1, how far a bow is drawn. Negative hides the arrow. */
   draw = -1;
   private action = '';
+  private readonly was = new THREE.Vector3();
+  private readonly speed = new THREE.Vector3();
   private readonly offset = new Float32Array(COUNT);
   private fade = 1;
   private readonly hair: Strand | null;
@@ -236,6 +242,7 @@ export class Figure {
     back.set(0, 0, -1).applyQuaternion(chestQ);
     hipBack.set(0, 0, -1).applyQuaternion(hipsQ);
     behind.set(0, 0, -1).applyQuaternion(headQ);
+    this.steady(dt, h);
 
     for (const panel of this.skirt) {
       const { strand, angle, side, hang } = panel;
@@ -281,6 +288,23 @@ export class Figure {
       for (let n = 0; n < steps; n++) k.step(h, time, s, (_i, out) => out.copy(DOWN));
       k.apply();
     }
+  }
+
+  private steady(dt: number, h: number) {
+    const at = this.group.position;
+    const moved = change.subVectors(at, this.was).length();
+    this.was.copy(at);
+    // Put somewhere else, not moved there.
+    if (moved > 3.5 * this.scale || dt <= 0) return;
+    change.divideScalar(dt);
+    const jolt = v1.subVectors(change, this.speed).length();
+    this.speed.copy(change);
+    if (jolt <= JOLT) return;
+    v1.multiplyScalar((1 - JOLT / jolt) * h);
+    for (const { strand } of this.skirt) strand.push(v1);
+    for (const k of this.sleeves) k.push(v1);
+    this.sash?.push(v1);
+    this.hair?.push(v1);
   }
 
   dispose() {
