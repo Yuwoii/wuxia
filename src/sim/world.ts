@@ -2,9 +2,10 @@ import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
 import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
 import { Land } from './terrain';
-import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, LINE, PAINT, REALMS, SPARED, TICK, TIER, TRIBULATION } from './tuning';
+import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INTENT, LINE, PAINT, REALMS, SHADOW, SPARED, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
+import { castShadow } from './arts';
 import { stepEnemy } from './enemies';
 import { ALL_STONES, STONES, type Stone } from '../lore/stones';
 import { talk } from './story';
@@ -32,8 +33,11 @@ export function solid(e: Enemy) {
   if (e.kind !== 'draft') return true;
   if (e.state === 'windup') return e.t > e.windup * 0.5;
   if (e.state === 'recover') return e.t < e.attack!.recover * 0.7;
-  return e.state === 'stagger' || e.state === 'dead';
+  return e.state === 'stagger' || e.state === 'lifted' || e.state === 'dead';
 }
+
+/** The buttons that count once, on the tick when they go down, and that nothing else remembers. */
+const PRESSES = ['heal', 'interact', 'fly', 'echo', 'paint', 'art'] as const;
 
 export class World {
   land: Land;
@@ -47,6 +51,11 @@ export class World {
   boss: Boss | null = null;
   /** Bridges of ink that have not run yet. */
   painted: Painted[] = [];
+  private late: Partial<Input> = {};
+  /** Seconds left of slowed time. */
+  slow = 0;
+  /** The path of a flash or a Last Stroke. */
+  way: { x: number; y: number; z: number; to: { x: number; y: number; z: number } } | null = null;
   /** The sketched way has led up to the boss once, and its ink stays from the next try on. */
   private climbed = false;
   /** The way through the air while stepping to a lamp. */
@@ -80,7 +89,7 @@ export class World {
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
       hp: 0, qi: 0, realm: 0, essence: 0, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
-      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
+      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
       this.player.realm = clamp(save.realm, 0, REALMS.length - 1);
@@ -128,6 +137,19 @@ export class World {
     this.player.yaw = this.region.spawn.yaw;
     this.placeAtShrine();
     this.emit({ type: 'travel', region: id });
+  }
+
+  /** How fast time runs for everyone but the player. */
+  get pace() {
+    const { state } = this.player;
+    return this.tribulation ? 1 : state === 'finish' ? FINISH.pace : state === 'art' ? ART.pace : this.slow > 0 ? SHADOW.pace : 1;
+  }
+
+  gainIntent(n: number) {
+    const p = this.player;
+    if (p.realm < INTENT.realm || p.intent >= INTENT.full || p.state === 'art') return;
+    p.intent = Math.min(INTENT.full, p.intent + n);
+    if (p.intent >= INTENT.full) this.emit({ type: 'intentFull' });
   }
 
   /** Essence that ends this realm here. */
@@ -355,6 +377,8 @@ export class World {
     p.t = 0;
     p.grounded = true;
     p.safeTime = 1;
+    this.slow = 0;
+    this.way = null;
     this.painted = [];
     if (this.climbed) (this.region.sketch ?? []).forEach((s, line) => this.painted.push({ ...s, id: this.id(), length: dist2(s.ax, s.az, s.bx, s.bz), t: 1, life: Infinity, line }));
     this.echo = null;
@@ -384,18 +408,21 @@ export class World {
     if (p.essence >= need) this.emit({ type: 'full' });
   }
 
-  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean) {
+  /** `sure` also hits those that a blade would pass through. */
+  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false) {
     if (e.state === 'dead') return;
-    if (!solid(e)) {
+    if (!sure && !solid(e)) {
       e.alert = true;
       this.emit({ type: 'pass', enemy: e.id });
       return;
     }
     const def = ENEMIES[e.kind];
-    const dealt = Math.round(damage * this.realm.power * (e.state === 'stagger' ? 1.35 : 1) * (0.92 + this.rng() * 0.16));
+    const dealt = Math.round(damage * this.realm.power * (e.state === 'stagger' || e.state === 'lifted' ? 1.35 : 1) * (0.92 + this.rng() * 0.16));
     e.hp -= dealt;
     e.alert = true;
     e.poise += poise;
+    if (e.state === 'lifted') e.vy = Math.max(e.vy, AIR.lift);
+    this.gainIntent(INTENT.hit);
     const killed = e.hp <= 0;
     this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, heavy, enemy: e.id, killed });
     this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
@@ -414,7 +441,7 @@ export class World {
         half.yaw = e.yaw;
         half.rest = 1.1;
       }
-    } else if (e.poise >= def.poise) {
+    } else if (e.poise >= def.poise && e.state !== 'lifted') {
       this.stagger(e);
     }
   }
@@ -524,8 +551,14 @@ export class World {
     bufferInput(this.player, input);
     if (this.freeze > 0) {
       this.freeze -= TICK;
+      for (const k of PRESSES) this.late[k] ||= input[k];
+      this.late.technique ||= input.technique;
       return;
     }
+    // What was pressed while a hit held the world still counts now.
+    for (const k of PRESSES) input[k] ||= !!this.late[k];
+    input.technique ||= this.late.technique ?? 0;
+    this.late = {};
     this.time += TICK;
     if (this.crossing) {
       this.crossing.left -= TICK;
@@ -536,7 +569,9 @@ export class World {
       }
       return;
     }
+    this.slow -= TICK;
     stepPlayer(this, input, TICK);
+    const pace = TICK * this.pace;
     for (const b of [...this.painted]) if ((b.t += TICK) > (b.life ?? PAINT.life)) this.fade(b);
     for (const e of this.enemies) {
       if (e.state === 'dead') {
@@ -544,11 +579,11 @@ export class World {
         continue;
       }
       if (this.tribulation) continue;
-      if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, TICK);
+      if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, pace);
     }
     this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5 || SPARED.includes(e.kind));
-    this.stepStrikes();
-    this.stepShots();
+    this.stepStrikes(pace);
+    this.stepShots(pace);
     if (this.tribulation) this.stepTribulation(this.tribulation);
     this.stepBoss();
     this.pickUp();
@@ -585,11 +620,11 @@ export class World {
     return soonest;
   }
 
-  private stepStrikes() {
+  private stepStrikes(dt: number) {
     const p = this.player;
     const landed: Strike[] = [];
     for (const s of this.strikes) {
-      s.t += TICK;
+      s.t += dt;
       if (s.t >= s.warn) landed.push(s);
     }
     if (!landed.length) return;
@@ -597,16 +632,19 @@ export class World {
     for (const s of landed) {
       this.emit({ type: 'strike', strike: s });
       if (this.strikeCovers(s, p.x, p.y, p.z, 0.35)) damagePlayer(this, s.damage, s.x, s.z, s.heavy, this.enemies.find((e) => e.id === s.owner), s.kind === 'lightning');
+      // The dodge itself carries the player out of most blows.
+      else if (p.state === 'dodge' && s.damage > 0 && this.strikeCovers(s, p.fromX, p.y, p.fromZ, 0.35)) castShadow(this, this.enemies.find((e) => e.id === s.owner));
     }
   }
 
-  private stepShots() {
+  private stepShots(slowed: number) {
     const p = this.player;
     for (const s of this.shots) {
-      s.life -= TICK;
-      s.x += s.vx * TICK;
-      s.y += s.vy * TICK;
-      s.z += s.vz * TICK;
+      const dt = s.friendly ? TICK : slowed;
+      s.life -= dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.z += s.vz * dt;
       if (s.friendly) {
         for (const e of this.enemies) {
           if (e.state === 'dead' || s.hit.includes(e.id)) continue;

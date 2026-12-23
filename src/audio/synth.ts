@@ -121,6 +121,22 @@ function bronze(rate: number, seconds: number, low: number, count: number, sprea
   return d;
 }
 
+/** A metal disc whose pitch slides by the share `bend` just after the blow. */
+function bent(rate: number, seconds: number, low: number, bend: number, parts: number[][]) {
+  const d = blank(rate, seconds);
+  for (const [k, a, fade] of parts) {
+    let phase = 0;
+    const n = Math.min(d.length, Math.floor(fade * 1.2 * rate));
+    for (let i = 0; i < n; i++) {
+      const t = i / rate;
+      phase += (Math.PI * 2 * low * k * (1 + bend * Math.exp(-t / 0.16))) / rate;
+      d[i] += Math.sin(phase) * a * Math.exp((-6.9 * t) / fade) * Math.min(1, t * 700);
+    }
+  }
+  hiss(d, rate, 0.06, 1.8, 0.7, () => 2800, decay(4));
+  return d;
+}
+
 function step(rate: number, body: number, bright: number, edge: number, seconds: number, grains: number) {
   const d = blank(rate, seconds + 0.03);
   thump(d, rate, body * 1.7, body, 0.015, 0.7, 0.07);
@@ -136,6 +152,61 @@ const BAKES: Record<string, Bake> = {
   // Instruments
   zheng: (r, m) => string(r, hz(m), m < 58 ? 3.6 : 2.8, 6.5 - (m - 38) * 0.075, 0.2, 0.13, 0.25),
   lute: (r, m) => string(r, hz(m), 0.9, 1.1, 0.3, 0.22, 0.1),
+  /** The pipa under fingernails: hard, bright, soon gone. */
+  pipa: (r, m) => {
+    const d = string(r, hz(m), 1.3, 1.5, 0.14, 0.09, 0.03);
+    hiss(d, r, 0.008, 0.5, 0.7, () => 4300, decay(2));
+    ring(d, r, 410, 0.12, 0.05);
+    return d;
+  },
+  /** The qin: long silk strings over a lacquered board. */
+  qin: (r, m) => {
+    const d = string(r, hz(m), 4.2, 7, 0.42, 0.24, 0.55);
+    thump(d, r, 150, 96, 0.02, 0.25, 0.09);
+    hiss(d, r, 0.02, 0.12, 0.8, () => 1500, decay(3));
+    return d;
+  },
+  /** Its harmonics, touched and not pressed. */
+  float: (r, m) => {
+    const d = blank(r, 2.6);
+    for (const [k, a, f] of [[1, 1, 2.5], [2, 0.32, 1.5], [3, 0.16, 0.9], [4, 0.06, 0.5]]) ring(d, r, hz(m) * k, a, f);
+    hiss(d, r, 0.01, 0.25, 0.8, () => 1900, decay(3));
+    return d;
+  },
+  /** A tuned bronze bell with an oval mouth. It holds two notes, and the second one, a third higher, always sounds a little. */
+  zhong: (r, m) => {
+    const d = blank(r, 2.8);
+    for (const [k, a, f] of [[1, 1, 2.6], [1.19, 0.2, 1.8], [2.02, 0.42, 1.3], [2.9, 0.26, 0.8], [4.17, 0.16, 0.45], [5.6, 0.1, 0.25]]) ring(d, r, hz(m) * k, a, f);
+    hiss(d, r, 0.02, 0.8, 0.7, () => 2600, decay(4));
+    return d;
+  },
+  /** The great gong of the opera, which falls in pitch as it is struck, and the small one, which rises. */
+  daluo: (r) => bent(r, 1.7, 236, 0.16, [[1, 1, 1.5], [1.48, 0.5, 0.9], [1.98, 0.5, 0.8], [2.71, 0.45, 0.6], [3.62, 0.36, 0.45], [5.05, 0.28, 0.3], [6.9, 0.18, 0.2]]),
+  xiaoluo: (r) => bent(r, 0.8, 690, -0.13, [[1, 1, 0.7], [1.5, 0.4, 0.4], [2.04, 0.5, 0.35], [2.8, 0.35, 0.25], [4.1, 0.25, 0.15]]),
+  /** A pair of cymbals clapped shut. */
+  naobo: (r) => {
+    const d = blank(r, 0.3);
+    for (let i = 0; i < 16; i++) ring(d, r, 1500 * Math.pow(4.6, i / 16) * (1 + rnd() * 0.05), 0.3 + Math.random() * 0.4, 0.1 + Math.random() * 0.14);
+    hiss(d, r, 0.16, 2.6, 0.6, () => 5600, decay(5));
+    return d;
+  },
+  /** A temple's wooden fish. */
+  muyu: (r) => {
+    const d = blank(r, 0.3);
+    thump(d, r, 520, 430, 0.02, 1, 0.16);
+    ring(d, r, 1010, 0.25, 0.06);
+    return d;
+  },
+  /** Two strings of the pipa wound round each other and beaten: the clash of weapons in the old battle pieces. */
+  twist: (r) => {
+    const d = blank(r, 0.62);
+    for (let i = 0; i < 9; i++) {
+      const at = i * 0.058;
+      for (let k = 0; k < 4; k++) ring(d, r, 620 + Math.random() * 2300, 0.4 * (1 - i / 14), 0.07, at);
+      hiss(d, r, 0.03, 1, 1, () => 2600 + Math.random() * 1500, decay(4), at);
+    }
+    return d;
+  },
   drum: (r) => {
     const d = blank(r, 1.1);
     thump(d, r, 150, 72, 0.035, 1, 0.9);
@@ -551,7 +622,9 @@ function drop(d: Float32Array, rate: number, freq: number, at: number, amp: numb
 }
 
 /** Sounds with nothing high in them, made at half the rate for half the work. */
-const DARK = new Set(['gong', 'bell', 'drum', 'boom', 'thunder', 'rumble', 'heart', 'sink', 'growl', 'owl', 'plank']);
+const DARK = new Set(['gong', 'bell', 'drum', 'boom', 'thunder', 'rumble', 'heart', 'sink', 'growl', 'owl', 'plank', 'daluo', 'qin', 'muyu']);
+
+export type Voice = 'flute' | 'xiao' | 'fiddle' | 'suona';
 
 export interface ShotOptions {
   at?: number;
@@ -618,6 +691,7 @@ export class Synth {
   readonly hall: ConvolverNode;
   readonly noise: AudioBuffer;
   private readonly pipe: PeriodicWave;
+  private readonly reed: PeriodicWave;
 
   constructor(readonly ctx: BaseAudioContext, out: AudioNode) {
     const rate = ctx.sampleRate;
@@ -630,6 +704,8 @@ export class Synth {
       for (let i = 0; i < d.length; i++) d[i] = rnd();
     }
     this.pipe = ctx.createPeriodicWave(new Float32Array(7), new Float32Array([0, 1, 0.34, 0.2, 0.06, 0.04, 0.015]));
+    // The dizi has a skin of reed glued over one hole. It buzzes, and lifts everything above the note.
+    this.reed = ctx.createPeriodicWave(new Float32Array(12), new Float32Array([0, 1, 0.5, 0.46, 0.34, 0.36, 0.2, 0.22, 0.13, 0.12, 0.07, 0.05]));
   }
 
   /** The echo of an open valley: a few early walls, then a tail that darkens as it fades. */
@@ -756,27 +832,28 @@ export class Synth {
   }
 
   /**
-   * One breath of a flute or one bow of a fiddle. The notes share an oscillator, so the pitch slides
+   * One breath of a flute (dizi, or the low soft xiao) or a shawm (suona), or one bow of a fiddle (erhu). The notes share an oscillator, so the pitch slides
    * from each to the next and only the first has a hard start.
    */
-  line(bus: Bus, kind: 'flute' | 'fiddle', at: number, notes: Tone[], gain: number, pan = 0) {
+  line(bus: Bus, kind: Voice, at: number, notes: Tone[], gain: number, pan = 0) {
     if (!notes.length) return;
     const { ctx } = this;
-    const flute = kind === 'flute';
+    const flute = kind === 'flute' || kind === 'xiao';
+    const loud = kind === 'suona';
     const last = notes[notes.length - 1];
     const end = at + last.at + last.dur;
     const o = ctx.createOscillator();
-    if (flute) o.setPeriodicWave(this.pipe);
+    if (flute) o.setPeriodicWave(kind === 'flute' ? this.reed : this.pipe);
     else o.type = 'sawtooth';
     const shake = ctx.createOscillator();
-    shake.frequency.value = flute ? 4.9 : 5.7;
+    shake.frequency.value = flute ? 4.9 : loud ? 6.3 : 5.7;
     // Cents, so that the shake is as wide on low notes as on high ones.
     const depth = ctx.createGain();
     depth.gain.setValueAtTime(0, at);
     shake.connect(depth).connect(o.detune);
     const env = ctx.createGain();
     env.gain.setValueAtTime(0, at);
-    const slur = flute ? 0.035 : 0.07;
+    const slur = flute ? 0.035 : loud ? 0.05 : 0.07;
     notes.forEach((n, i) => {
       const t = at + n.at;
       const f = hz(n.midi);
@@ -788,12 +865,12 @@ export class Synth {
         env.gain.setTargetAtTime(0.72, t, 0.012);
         env.gain.setTargetAtTime(1, t + 0.05, 0.05);
       } else {
-        o.frequency.setValueAtTime(f * (flute ? 0.972 : 0.95), t);
+        o.frequency.setValueAtTime(f * (flute ? 0.972 : loud ? 0.9 : 0.95), t);
         o.frequency.exponentialRampToValueAtTime(f, t + 0.09);
-        env.gain.setTargetAtTime(1, t, flute ? 0.045 : 0.07);
+        env.gain.setTargetAtTime(1, t, flute ? 0.045 : loud ? 0.02 : 0.07);
       }
       depth.gain.setTargetAtTime(0, t, 0.03);
-      if (n.dur > 0.5) depth.gain.setTargetAtTime(flute ? 16 : 26, t + 0.28, 0.25);
+      if (n.dur > 0.5) depth.gain.setTargetAtTime(flute ? 16 : loud ? 34 : 26, t + 0.28, 0.25);
       if (n.dur > 1.2) env.gain.setTargetAtTime(0.7, t + n.dur * 0.6, n.dur * 0.2);
       const next = notes[i + 1];
       if (!next || next.at > n.at + n.dur + 0.02) env.gain.setTargetAtTime(0, t + n.dur - 0.06, 0.06);
@@ -810,17 +887,17 @@ export class Synth {
       const f = filter(ctx, 'bandpass', hz(notes[0].midi) * 2, 2.5);
       for (const n of notes) f.frequency.setValueAtTime(hz(n.midi) * 2, at + n.at);
       const a = ctx.createGain();
-      a.gain.value = 0.16;
+      a.gain.value = kind === 'xiao' ? 0.3 : 0.16;
       air.connect(f).connect(a).connect(env);
       o.connect(env).connect(level);
       air.start(at, Math.random() * 3);
       air.stop(end + 0.5);
       bus.keep(air);
     } else {
-      // The small snakeskin body of an erhu: a hollow middle and a nasal ridge.
-      const soft = filter(ctx, 'lowpass', 3600);
+      // The small snakeskin body of an erhu: a hollow middle and a nasal ridge. The suona's brass bell sits higher.
+      const soft = filter(ctx, 'lowpass', loud ? 6500 : 3600);
       o.connect(soft);
-      for (const [freq, q, a] of [[430, 1.6, 0.8], [980, 3, 1], [2500, 3, 0.55]]) {
+      for (const [freq, q, a] of loud ? [[820, 1.4, 0.7], [1450, 2.5, 1], [3000, 3, 0.9]] : [[430, 1.6, 0.8], [980, 3, 1], [2500, 3, 0.55]]) {
         const f = filter(ctx, 'bandpass', freq, q);
         const g = ctx.createGain();
         g.gain.value = a;
@@ -832,6 +909,31 @@ export class Synth {
       s.start(at);
       s.stop(end + 0.5);
       bus.keep(s);
+    }
+  }
+
+  /** A mouth organ (sheng): free reeds that speak together, breathe in and breathe out. */
+  reeds(bus: Bus, at: number, dur: number, notes: number[], gain: number) {
+    const { ctx } = this;
+    const f = filter(ctx, 'lowpass', 1500);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(gain * 0.7, at + 0.07);
+    g.gain.linearRampToValueAtTime(gain, at + dur * 0.45);
+    g.gain.linearRampToValueAtTime(gain * 0.5, at + dur * 0.92);
+    g.gain.linearRampToValueAtTime(0, at + dur);
+    f.connect(g).connect(bus.out);
+    for (const [i, midi] of notes.entries()) {
+      const o = ctx.createOscillator();
+      o.type = i % 2 ? 'sawtooth' : 'square';
+      o.frequency.value = hz(midi);
+      o.detune.value = (i % 2 ? 4 : -3) + i;
+      const a = ctx.createGain();
+      a.gain.value = 1 / notes.length;
+      o.connect(a).connect(f);
+      o.start(at);
+      o.stop(at + dur + 0.05);
+      bus.keep(o);
     }
   }
 

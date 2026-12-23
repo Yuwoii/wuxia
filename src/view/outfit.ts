@@ -43,6 +43,12 @@ export interface Outfit {
   bulk?: number;
   /** Ink that has soaked up from the hem and the cuffs. */
   stain?: string;
+  /** Embroidery: waves of the sea along the hem, with this thread on their crests, and a line of it at the cuffs. */
+  waves?: { thread: string; near: string; far: string };
+  /** The collar between the shirt and the robe. */
+  collar?: string;
+  /** A ring of jade that hangs from the belt. */
+  jade?: string;
   /** How far up the stain has climbed, 0 to 1. */
   soak?: number;
   /** The hem hangs in rags. */
@@ -81,8 +87,16 @@ export function swordGeometry(length = 1.02, blade = '#dfe3e2') {
     paint(new THREE.ConeGeometry(0.022, 0.07, 4).rotateX(Math.PI + 0.9).translate(0, -0.055, 0.135), '#b08a3c'),
     paint(new THREE.CylinderGeometry(0.017, 0.015, 0.2, 6).rotateX(Math.PI / 2), '#2a2422'),
     paint(new THREE.SphereGeometry(0.027, 6, 5).scale(0.7, 1, 1).translate(0, 0, -0.115), '#b08a3c'),
-    paint(box(0.008, 0.07, 0.008, 0, -0.045, -0.12), '#c9341f'),
-    paint(new THREE.ConeGeometry(0.022, 0.17, 5).translate(0, -0.15, -0.12), '#c9341f'),
+  ]);
+}
+
+/** Hangs from the end of the hilt along -y: a red cord with a knot, a jade ring and a long fringe. */
+export function tasselGeometry() {
+  return join([
+    paint(new THREE.CylinderGeometry(0.004, 0.004, 0.1, 4).translate(0, -0.05, 0), '#c9341f'),
+    paint(new THREE.TorusGeometry(0.02, 0.008, 5, 10).translate(0, -0.122, 0), '#7fb59a'),
+    paint(new THREE.SphereGeometry(0.015, 6, 5).scale(1.2, 0.8, 1).translate(0, -0.155, 0), '#d8a83e'),
+    paint(new THREE.CylinderGeometry(0.013, 0.03, 0.22, 7, 3, true).translate(0, -0.27, 0), '#c9341f'),
   ]);
 }
 
@@ -158,7 +172,7 @@ function person(o: Outfit) {
     rows: 6, cols: 6, color: inner, tie: ID.spine, shade: (v) => 0.9 + v * 0.1,
     point: (v, u) => body((u - 0.5) * 1.55 * Math.pow(v, 0.8), 1.27 + v * 0.215, 0.004),
   });
-  if (!o.shawl) band([[-2.6, 1.478], [-1.5, 1.468], [-0.8, 1.425], [-0.25, 1.33], [0.0, 1.27]], 0.04, 0.006, inner);
+  if (!o.shawl) band([[-2.6, 1.478], [-1.5, 1.468], [-0.8, 1.425], [-0.25, 1.33], [0.0, 1.27]], 0.04, 0.006, o.collar ?? inner);
   band([[-3.1, 1.485], [-1.9, 1.475], [-1.0, 1.43], [-0.32, 1.31], [0.0, 1.23]], 0.052, 0.007, o.trim);
   band([[3.2, 1.485], [1.9, 1.475], [1.0, 1.43], [0.3, 1.31], [-0.35, 1.17], [-0.75, 1.06]], 0.056, 0.013, o.trim);
 
@@ -211,6 +225,38 @@ function person(o: Outfit) {
     if (o.stain) return mixed.copy(robe).lerp(stain, smooth(0.45 - (o.soak ?? 0) * 0.25, 1 - (o.soak ?? 0) * 0.35, v + Math.sin(u * 31) * 0.09 + Math.sin(u * 83) * 0.05));
     return v > border - 0.03 || u < 0.01 || u > 0.97 ? trim : robe;
   });
+
+  // A point on the outside of the skirt, `y` below the waist.
+  const onSkirt = (u: number, y: number, out: number): Vec => {
+    const angle = lap - u * round;
+    const v = y / long;
+    const rad = (0.142 * b + y * (0.17 + (b - 1) * 0.1) + u * 0.012 + out) * (1 + Math.sin(u * 62) * 0.05 * smooth(0.05, 0.5, v));
+    return [Math.sin(angle) * rad, WAIST - y, Math.cos(angle) * rad * lerp(0.78, 0.86, v)];
+  };
+  if (o.waves) {
+    const count = 15;
+    const crest = (u: number, row: number) => Math.abs(Math.sin((u * count + row * 0.5) * Math.PI)) * 0.075;
+    [[0.13, o.waves.far], [0.075, o.waves.near]].forEach(([top, color], row) => {
+      const edge = (u: number) => long - (top as number) - crest(u, row);
+      t.sheet({ rows: 1, cols: count * 8, color: color as string, shade: (v) => 1.1 - v * 0.25, tie: (_v, u, p) => hung((WAIST - p[1]) / long, lap - u * round),
+        point: (v, u) => onSkirt(u, lerp(edge(u), long - 0.004, v), 0.004 + row * 0.003) });
+      t.sheet({ rows: 1, cols: count * 8, color: o.waves!.thread, tie: (_v, u, p) => hung((WAIST - p[1]) / long, lap - u * round),
+        point: (v, u) => onSkirt(u, edge(u) + v * 0.013 - 0.004, 0.006 + row * 0.003) });
+    });
+  }
+  if (o.jade) {
+    // On the left hip: a cord, the ring and its fringe.
+    const angle = 0.62;
+    const u = (lap - angle + Math.PI * 2) / round;
+    const place = (y: number, out = 0.03) => onSkirt(u, y, out);
+    const tie = (y: number) => hung(y / long, lap - u * round);
+    const cord = (y0: number, y1: number, w0: number, w1: number, color: string) => t.sheet({ rows: 4, cols: 1, color, tie: (v) => tie(lerp(y0, y1, v)),
+      point: (v, k) => { const p = place(lerp(y0, y1, v)); return [p[0] + (k - 0.5) * lerp(w0, w1, v), p[1], p[2] - (k - 0.5) * lerp(w0, w1, v) * 0.7]; } });
+    cord(-0.03, 0.13, 0.01, 0.01, o.sash);
+    const at = place(0.165);
+    t.solid(new THREE.TorusGeometry(0.031, 0.012, 6, 14).rotateY(angle).translate(...at), o.jade, ID.frontL0);
+    cord(0.2, 0.36, 0.014, 0.034, o.sash);
+  }
 
   // Neck and head.
   t.sheet({
@@ -446,6 +492,17 @@ function person(o: Outfit) {
         return [[arm, 1 - bend], [fore, bend * (1 - loose)], [flap, bend * loose]];
       },
     });
+    if (o.waves) t.sheet({
+      rows: 1, cols: 12, closed: true, color: o.waves.thread,
+      point: (k, u) => {
+        const v = 0.86 + k * 0.022;
+        const p = path(v, u);
+        p[0] = x + (p[0] - x) * 1.06;
+        p[2] = p[2] * 1.05 - smooth(0.55, 1, v) * Math.max(0, -Math.cos(u * 6.283)) * hang * 1.03;
+        return p;
+      },
+      tie: (_v, u) => { const loose = sleeve * 0.93 * Math.max(0, -Math.cos(u * 6.283)); return [[fore, 1 - loose], [flap, loose]]; },
+    });
     if (sleeve < 0.2) t.sheet({ rows: 4, cols: 8, closed: true, color: o.trim, tie: fore, shade: (v) => 0.85 + Math.sin(v * 20) * 0.15,
       point: tube([[0, x, 1.03, 0, 0.051 * b, 0.053 * b], [1, x, wrist + 0.03, 0, 0.04 * b, 0.042 * b]]) });
     t.sheet({ rows: 1, cols: 7, closed: true, color: o.skin, point: tube([[0, x, 0.99, 0, 0.033, 0.035], [1, x, wrist - 0.01, 0, 0.026, 0.03]]), tie: fore });
@@ -664,7 +721,7 @@ export function dress(key: string, o: Outfit) {
 }
 
 export const OUTFITS: Record<string, Outfit> = {
-  player: { robe: '#39455a', trim: '#e6dcc6', sash: '#c9341f', skin: '#dcb893', hair: '#1f1c20', trousers: '#4a4a50', hairStyle: 'knot', ribbon: '#c9341f', skirt: 0.64, sleeve: 0.55 },
+  player: { robe: '#39455a', trim: '#e6dcc6', sash: '#c9341f', skin: '#dcb893', hair: '#1f1c20', trousers: '#4a4a50', hairStyle: 'knot', ribbon: '#c9341f', skirt: 0.76, sleeve: 0.8, collar: '#b8352a', jade: '#8fc4a6', waves: { thread: '#d9b25a', near: '#5f86a0', far: '#2f5672' } },
   bandit: { robe: '#7d5f45', trim: '#3d3029', sash: '#4a3a2c', skin: '#b98d68', hair: '#2a2220', inner: '#5a4636', trousers: '#51463c', hat: 'straw', hairStyle: 'short', mask: '#3d3029', weapon: 'sabre', skirt: 0.36, sleeve: 0, bulk: 1.14, shawl: '#8a7356' },
   archer: { robe: '#69704d', trim: '#4b5138', sash: '#3d3029', skin: '#b98d68', hair: '#2a2220', inner: '#8a8462', trousers: '#4d463a', hat: 'hood', hairStyle: 'short', weapon: 'bow', skirt: 0.4, sleeve: 0 },
   wraith: { robe: '#a9bcc2', trim: '#7e969e', sash: '#5f7a84', skin: '#cfd8d6', hair: '#17171c', hairStyle: 'long', legless: true, skirt: 1, sleeve: 1, blank: true, stain: '#2c4048', torn: true },

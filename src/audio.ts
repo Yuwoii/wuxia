@@ -212,8 +212,8 @@ export class Sound {
     for (const e of events) {
       switch (e.type) {
         case 'swing':
-          if (e.combo === COMBO.length - 1) this.one('sweep', 1, HERE, 0.27, { at: t + 0.05 });
-          else synth.shot(fx, 'swish', e.combo, { gain: 0.2, rate: 0.95 + Math.random() * 0.1, wet: 0.05 });
+          if (e.combo === COMBO.length - 1) this.one('sweep', 1, HERE, 0.27, { at: t + COMBO[e.combo].hit - 0.19 });
+          else synth.shot(fx, 'swish', Math.min(e.combo, 2), { gain: 0.2, rate: 0.95 + Math.random() * 0.1, wet: 0.05 });
           break;
         case 'hit': {
           if (!this.free('hit', 0.03)) break;
@@ -314,7 +314,10 @@ export class Sound {
         }
         case 'rest':
           synth.shot(fx, 'bell', 0, { gain: 0.5, wet: 0.5 });
-          this.pluck([0, 3, 5, 8], t + 0.25, 0.14, 0.34);
+          // The qin's harmonics, over a wooden fish.
+          this.pluck([5, 8, 10, 12, 10, 13], t + 0.3, 0.3, 0.24, 'float');
+          synth.shot(fx, 'qin', midi(0), { at: t + 0.3, gain: 0.5, wet: 0.3 });
+          for (let i = 0; i < 4; i++) synth.shot(fx, 'muyu', 0, { at: t + 0.3 + i * 0.6, gain: 0.16, wet: 0.3 });
           this.dip(0.35, 2);
           break;
         case 'tribulation':
@@ -324,8 +327,10 @@ export class Sound {
           break;
         case 'tribulationFailed': synth.shot(fx, 'gong', 0, { gain: 0.4, rate: 0.7, wet: 0.3 }); break;
         case 'bossStart':
-          this.score.hold(2.2);
-          synth.shot(fx, 'gong', 0, { gain: 0.9, wet: 0.3 });
+          // Four Blows, as when a general walks on in the opera. The last one falls as the boss begins to move.
+          this.score.hold(2.7);
+          this.score.opera(fx, 'four', t, 0.135, 1.3);
+          synth.shot(fx, 'gong', 0, { at: t + 16 * 0.135, gain: 0.6, wet: 0.3 });
           if (w.region.id === 'inkstone') {
             // Both of the bosses before him, note for note.
             this.score.hold(3.4);
@@ -341,8 +346,8 @@ export class Sound {
           synth.line(fx, 'fiddle', t + 0.5, [{ at: 0, dur: 0.5, midi: 69 }, { at: 0.5, dur: 1.1, midi: 62 }], 0.12);
           break;
         case 'bossPhase':
-          synth.shot(fx, 'gong', 0, { gain: 0.85, rate: 1.1, wet: 0.3 });
-          synth.shot(fx, 'bright', 0, { gain: 0.3, glide: 4, wet: 0.3 });
+          this.score.opera(fx, 'wind', t, 0.07, 1.1);
+          synth.shot(fx, 'gong', 0, { at: t + 0.56, gain: 0.8, rate: 1.1, wet: 0.3 });
           this.dip(0.3, 1.2);
           if (w.region.id === 'inkstone') {
             if (e.phase === 1) {
@@ -390,7 +395,7 @@ export class Sound {
           this.pluck([5, 3, 1, 0, -5], t + 0.3, 0.32, 0.4);
           break;
         case 'respawn': synth.shot(fx, 'bell', 0, { gain: 0.32, wet: 0.5 }); break;
-        case 'talk': this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.2); break;
+        case 'talk': this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.24, 'pipa'); break;
         case 'depart': this.voyage(t); break;
         case 'beacon': after = t + this.kindle(this.hear(w, e.x, e.z), w, t) + 0.4; break;
         case 'echo': this.echo(this.hear(w, e.toX, e.toZ), Math.hypot(e.toX - e.x, e.toY - e.y, e.toZ - e.z), t); break;
@@ -691,7 +696,11 @@ export class Sound {
     const line = [[0.9, 0.42], [1.32, 0.14], [1.46, 0.8], [2.26, 0.3], [2.56, 2]].map(([at, dur], i) => ({ at: at - 0.9, dur, midi: midi(steps[i] + up) }));
     synth.line(fx, 'flute', t + 0.9, line, 0.17);
     if (realm >= 5) synth.line(fx, 'fiddle', t + 0.9, line.map((n) => ({ ...n, midi: n.midi - 12 })), 0.12, -0.2);
-    line.forEach((n) => synth.shot(fx, 'zheng', n.midi - 12, { at: t + 0.9 + n.at, gain: 0.4, wet: 0.3 }));
+    line.forEach((n) => {
+      synth.shot(fx, 'zheng', n.midi - 12, { at: t + 0.9 + n.at, gain: 0.4, wet: 0.3 });
+      synth.shot(fx, 'zhong', n.midi - 12, { at: t + 0.9 + n.at, gain: 0.28, wet: 0.4 });
+    });
+    synth.reeds(fx, t + 2.5, 2.4, [line[4].midi - 12, line[4].midi - 5, line[4].midi], 0.09);
     for (const [i, k] of [0, 0.42, 0.56, 1.36, 1.66].entries()) synth.shot(fx, 'drum', 0, { at: t + 0.9 + k, gain: 0.35 + i * 0.06, wet: 0.2 });
     synth.shot(fx, 'cymbal', 0, { at: t + 2.56, gain: 0.3, wet: 0.4 });
   }

@@ -24,6 +24,14 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - `src/scroll.ts` draws the reading card and the journal in the pause menu.
 - The brush font is cut to the characters in use. After adding one, run `python3 tools/font.py`, as a test will ask.
 
+## The fine picture
+- Computers get it, phones and `?low` do not. `src/view/meadow.ts` is the grass, which the card places round the player,
+  `mirror.ts` the reflection in water at height 0, and `air.ts` the drifting mist, sun shafts and glow. `ink.ts` puts them together.
+- `Mood.air` tunes mist, shafts and glow for each region. `bare: true` on a material keeps brush lines off thin things.
+- When frames run late, `adapt` in `main.ts` lowers the resolution first. `effort()` then thins the grass and drops the reflection.
+- On an RTX 4060 at 1080p a frame takes 3 to 5 ms, and 60 fps allows 16.7.
+- The words on the gates are in `GATES` in `src/lore/names.ts`.
+
 ## Regions
 - `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge, `src/sim/inkstone.ts` the Inkstone.
 - `World.land` has the ground, the solids and the bamboo of the current region. `World.travel(id)` changes it.
@@ -55,5 +63,8 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   try in about 7 minutes, novices in 1 to 4 tries.
 - `npx tsx tools/gorge.ts 3 steady ink` plays the Inkstone. Steady and master bots take about 6 minutes, novices 3 to 6 tries at the boss.
 - `npx tsx tools/tour.ts spots [low]` photographs sixteen places in the valley, and `gorge` thirteen in the gorge, `inkstone` nine in the Inkstone, and says what each costs to draw.
+- `npx tsx tools/card.ts time|spots [low] [region] [place...]` does the same on a real graphics card in the installed Chrome, and
+  says how many milliseconds a frame takes at 1080p. Time it with nothing else running. `npx tsx tools/reel.ts <region> <realm> <x> <z>`
+  films a bot and lays the frames on one sheet.
 - `dist/index.html?test` exposes `window.game` with `load`, `play`, `skip` and `frame`. `tools/shots.ts` opens it in
   Chromium. Add `&low` for the phone settings.

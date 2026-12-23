@@ -66,7 +66,8 @@ export interface Shot {
 
 const player = (o: Partial<Player>): Player => ({
   x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, grounded: true, onWater: false, state: 'move', t: 0, hp: 100, qi: 0, realm: 0, essence: 0, herbs: 0,
-  combo: 0, technique: 0, jumps: 0, guardAge: 0, sprinting: false, wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false, ...o,
+  combo: 0, technique: 0, jumps: 0, guardAge: 0, sprinting: false, wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
+  fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, finishWait: 0, intent: 0, ...o,
 });
 
 function stage(s: Shot): { group: THREE.Object3D; tall: number } {
@@ -75,7 +76,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
   const speed = s.speed ?? 0;
   if (s.who === 'player') {
     const a = new PlayerActor();
-    const w = { inCombat: !!s.fight, realm: { hp: 100 }, painted: [], echo: null } as unknown as World;
+    const w = { inCombat: !!s.fight, realm: { hp: 100 }, painted: [], echo: null } as unknown as { -readonly [K in keyof World]: World[K] } & World;
     const p = player({ yaw: 0 });
     a.yaw = 0;
     const run = (n: number) => {
@@ -87,7 +88,9 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
     };
     let clock = 0;
     if (s.state === 'paint' && speed) p.vz = speed;
+    w.inCombat ||= s.what === 'flower';
     run(40);
+    w.inCombat = !!s.fight;
     const begin = (o: Partial<Player>) => Object.assign(p, { t: 0 }, o);
     if (s.state === 'attack') {
       // Play the cuts that come before, as the combo does.
@@ -119,7 +122,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
       }
       return { group: a.figure.group, tall: 1.8 };
     } else if (s.state === 'cast') begin({ state: 'cast', technique: s.what as number });
-    else begin({ state: (s.state ?? 'move') as Player['state'], vz: speed, vy: s.vy ?? 0, grounded: !s.lift, jumps: s.what === 'flip' ? 2 : 0 });
+    else begin({ state: (s.state ?? 'move') as Player['state'], vz: speed, vy: s.vy ?? 0, grounded: !s.lift, jumps: s.what === 'flip' || s.what === 'whirl' ? 2 : 0, ...(s.state === 'air' && { combo: s.what as number }), ...(s.state === 'wall' && { side: s.what }) });
     run(steps);
     return { group: a.figure.group, tall: 1.8 };
   }

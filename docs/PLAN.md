@@ -142,24 +142,24 @@ phish on 2026-12-23: "i want this game to be insanely good and cool animations a
 lore and very chinese. VERY chinese."
 
 **Aim.** A fight should look like a duel in a wuxia film and be decided by reading the other. Everything rewards
-timing, and everything works with the buttons a phone already has. Names are proposals until the lore thread settles them.
+timing, and everything works with the buttons a phone already has. Names, seals and lore are in `MOVES` in `src/lore/names.ts`.
 
 | # | Move | How | What it does |
 |---|---|---|---|
-| 1 | 五式 Five Forms | Strike x5 | Longer combo: butterfly twist, then "the immortal points the way" |
+| 1 | 連筆五式 Five Linked Strokes | Strike x5 | Longer combo: butterfly twist, then "the immortal points the way" |
 | 2 | 墨影 Ink Shadow | Dodge at the last moment | The world slows to a crawl for a breath, an ink double is left behind, and the next Strike flashes behind the attacker |
-| 3 | 升龍 Rising Dragon | Hold Strike | Throws a light enemy into the air and rises after it. Three cuts up there, then the plunge |
+| 3 | 魚躍龍門 Carp Leaps the Dragon Gate | Hold Strike | Throws a light enemy into the air and rises after it. Three cuts up there, then the plunge |
 | 4 | 絕筆 Last Stroke | Strike a foe on its knees | A finisher: camera swings in, one cut through, a brush character over the picture |
 | 5 | 劍意 Sword Intent | Filled by cuts, deflections and Ink Shadows | A full gauge lets loose one great art. Every realm of the boss line teaches its own |
-| 6 | 千劍同書 A Thousand Swords, One Line | Intent full, both Guard and Strike, or its own button | The sky darkens, swords are painted in a ring overhead and come down as one stroke |
-| 7 | 踏雪 Treading Snow | Jump onto an enemy's head | A springboard: no harm to it, a fresh leap for you, and it staggers |
-| 8 | 飛簷 Flying Eaves | Jump at a wall while sprinting | A short run along or up it, and a kick away. Never higher than a second leap already reaches, so no gate breaks |
+| 6 | 千鋒一筆 A Thousand Tips, One Stroke | Intent full, both Guard and Strike, or its own button | The sky darkens, swords are painted in a ring overhead and come down as one stroke |
+| 7 | 蜻蜓點水 Dragonfly Touches the Water | Jump onto an enemy's head | A springboard: no harm to it, a fresh leap for you, and it staggers |
+| 8 | 飛簷走壁 Flying Eaves, Walking Walls | Jump at a wall while sprinting | A short run along or up it, and a kick away. Never higher than a second leap already reaches, so no gate breaks |
 
 **Rules that stay.** Gates between places are proved by the tests, so 7 and 8 must pass them. The bots must still finish
 every region. Enemies stay readable: slow motion belongs to the player and is never needed to win.
 
 **Order.** 1, 2 and 4 first, because they change every fight. Then 3, 5 and 6. Then 7 and 8. After that, hidden masters
-who duel for a manual (秘笈), each teaching one variation of a move.
+who duel for a manual (秘笈), each teaching one variation of a move. Five are written in `src/lore/masters.ts`.
 
 ## Risks
 

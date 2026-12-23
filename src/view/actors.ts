@@ -3,7 +3,7 @@ import { clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
 import { COMBO, DODGE, ENEMIES, HEAL, REEL, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import { solid, type World } from '../sim/world';
-import { Figure, OUTFITS, swordGeometry } from './figure';
+import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
 import { Blot } from './inkfolk';
 import { inkMaterial } from './ink';
@@ -12,16 +12,66 @@ import * as P from './poses';
 import { Wolf } from './wolf';
 
 const stroke = new Float32Array(P.COUNT);
+/** Seconds to put the sword up after a fight. */
+const FLOWER = 0.95;
+/** The great art, and when the sword leaves the hand. */
+const ART = { time: 2.6, thrown: 0.96 };
+
+/** The tassel on the hilt swings by its own weight. */
+class Tassel {
+  private readonly mesh = new THREE.Mesh(tasselGeometry(), inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.1 }));
+  private readonly bob = new THREE.Vector3();
+  private readonly speed = new THREE.Vector3();
+  private started = false;
+
+  constructor(sword: THREE.Mesh) {
+    this.mesh.position.z = -0.135;
+    sword.add(this.mesh);
+  }
+
+  update(dt: number, shown: boolean) {
+    const { mesh, bob, speed } = this;
+    mesh.visible = shown;
+    if (!shown || dt <= 0) {
+      this.started &&= shown;
+      return;
+    }
+    mesh.parent!.updateWorldMatrix(true, false);
+    knot.copy(mesh.position).applyMatrix4(mesh.parent!.matrixWorld);
+    if (!this.started || bob.distanceTo(knot) > 3) {
+      this.started = true;
+      bob.copy(knot).y -= SWING;
+      speed.setScalar(0);
+    }
+    const was = swing.copy(bob);
+    speed.y -= 16 * dt;
+    speed.multiplyScalar(Math.exp(-3.2 * dt));
+    bob.addScaledVector(speed, dt).sub(knot).setLength(SWING).add(knot);
+    speed.subVectors(bob, was).divideScalar(dt).clampLength(0, 14);
+    was.subVectors(bob, knot).normalize().applyQuaternion(mesh.parent!.getWorldQuaternion(held).invert());
+    mesh.quaternion.setFromUnitVectors(DOWN, was);
+  }
+}
+const SWING = 0.3;
+const DOWN = new THREE.Vector3(0, -1, 0);
+const knot = new THREE.Vector3();
+const swing = new THREE.Vector3();
+const held = new THREE.Quaternion();
 
 export class PlayerActor {
   readonly figure = new Figure('player', OUTFITS.player);
   private readonly sword: THREE.Mesh;
+  private readonly tassel: Tassel;
   private phase = 0;
   private flipTime = 9;
   private lastJumps = 0;
+  /** The second leap is a turn upright instead of a somersault. */
+  private whirls = false;
+  private fought = false;
+  private flower = 9;
   yaw = Math.PI;
   private lean = 0;
-  private held: 'hand' | 'board' | 'float' = 'hand';
+  private held: 'hand' | 'board' | 'float' | 'sky' = 'hand';
   private settle = 1;
   hover = 0;
   /** How far the body is tipped forward on the way to a lamp. */
@@ -35,6 +85,7 @@ export class PlayerActor {
     this.sword.castShadow = true;
     this.sword.position.y = -0.035;
     this.figure.bones.handR.add(this.sword);
+    this.tassel = new Tassel(this.sword);
   }
 
   /** World position of the blade's tip and guard, for trails. */
@@ -54,7 +105,10 @@ export class PlayerActor {
     let blend = 0.1;
     let plant = p.grounded;
 
-    if (p.jumps === 2 && this.lastJumps < 2 && p.state === 'move') this.flipTime = 0;
+    if (p.jumps === 2 && this.lastJumps < 2 && p.state === 'move') {
+      this.flipTime = 0;
+      this.whirls = speed < 3;
+    }
     this.lastJumps = p.jumps;
     this.flipTime += dt;
     const flip = this.flipTime / 0.5;
@@ -63,20 +117,53 @@ export class PlayerActor {
     const tilt = way ? Math.atan2(Math.hypot(way.to.x - way.x, way.to.z - way.z), way.to.y - way.y) : 0;
     this.tilt = damp(this.tilt, tilt, way ? 26 : 10, dt);
     if (this.tilt < 0.002) this.tilt = 0;
-    f.flip = this.tilt + (flip < 1 && !p.grounded ? (1 - Math.pow(1 - flip, 2)) * Math.PI * 2 : 0);
+    f.flip = this.tilt + (flip < 1 && !p.grounded && !this.whirls ? (1 - Math.pow(1 - flip, 2)) * Math.PI * 2 : 0);
     const play = (name: string, length: number, fade: number) => {
       P.sample(o, P.CLIPS[name], clamp(p.t / length, 0, 1));
       action = name;
       blend = fade;
     };
 
-    switch (p.state) {
-      case 'attack': play(`cut${p.combo}`, COMBO[p.combo].time, 0.075); break;
+    // How the hero stands off from a wall underfoot.
+    let aside = 0;
+    let ahead = 0;
+    const { side = 0 } = p as { side?: number };
+    switch (p.state as Player['state'] | 'flash' | 'finish' | 'rise' | 'air' | 'art' | 'wall') {
+      case 'attack':
+        play(`cut${p.combo}`, COMBO[p.combo].time, 0.075);
+        // Cuts in the air have nothing to stand on: one knee up, the other leg trailing.
+        if (!p.grounded && p.combo < 2) for (let c = P.at.rfx; c < P.COUNT; c++) o[c] = P.RISE[c];
+        break;
       case 'cast': play(`cast${p.technique}`, TECHNIQUES[p.technique - 1].time, 0.09); break;
       case 'heal': play('heal', HEAL.time, 0.16); break;
       case 'hurt': play('hurt', 0.32, 0.04); break;
       case 'dead': play('dead', 0.9, 0.1); plant = false; break;
       case 'dodge': play('dodge', DODGE.time, 0.07); break;
+      case 'flash': play('flash', 0.34, 0.04); break;
+      case 'finish': play('finish', 1.25, 0.09); break;
+      case 'rise': play('rise', 0.5, 0.05); plant = false; break;
+      case 'air': play(`air${Math.min(p.combo, 2)}`, 0.34, 0.06); plant = false; break;
+      case 'art': play('art', ART.time, 0.14); break;
+      case 'wall': {
+        // The same run, with the wall for a floor.
+        const pace = Math.max(6, Math.hypot(speed, p.vy));
+        this.phase = (this.phase + (dt * pace) / P.stride(pace)) % 1;
+        P.gait(o, this.phase, pace, 'armed');
+        if (side) {
+          o[P.at.roll] = side * 1.05;
+          o[P.at.headZ] = -side * 0.5;
+          o[P.at.up] = 0.3;
+          aside = side * 0.4;
+        } else {
+          o[P.at.pitch] = -1.25;
+          o[P.at.up] = 0.2;
+          ahead = 0.4;
+        }
+        action = `wall${side}`;
+        blend = 0.12;
+        plant = false;
+        break;
+      }
       case 'guard': o.set(P.GUARD_POSE); break;
       case 'plunge': o.set(P.PLUNGE_POSE); blend = 0.12; plant = false; break;
       case 'land': o.set(P.LAND_POSE); blend = 0.05; break;
@@ -100,6 +187,11 @@ export class PlayerActor {
           o.set(rising ? P.RISE : P.FALL);
           action = rising ? 'rise' : 'fall';
           blend = rising ? 0.12 : 0.32;
+          if (this.whirls && flip < 1.1) {
+            o.set(P.WHIRL);
+            o[P.at.turn] = smooth(-0.1, 1.1, flip) * Math.PI * 2;
+            action = 'whirl';
+          }
         } else if (speed > 0.6) {
           this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
           P.gait(o, this.phase, speed, 'armed');
@@ -110,8 +202,17 @@ export class PlayerActor {
           action = w.inCombat ? 'ready' : 'stand';
           blend = 0.22;
           breathe(o, time, 1);
+          // The fight is over, or he has come to a halt after one.
+          if (this.fought && !w.inCombat) this.flower = 0;
+          this.fought = w.inCombat;
+          this.flower += dt;
+          if (this.flower < FLOWER && !w.inCombat) {
+            P.sample(o, P.CLIPS.flower, this.flower / FLOWER);
+            action = 'flower';
+          }
         }
     }
+    if (w.inCombat) this.fought = true;
     this.brush(p, w, dt, speed);
     const fast = clamp((speed - 4.2) / 3.6, 0, 1);
     this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.035 * fast : p.state === 'fly' ? -turning * 0.12 : p.state === 'ride' ? -turning * 0.2 : 0) - this.lean) * Math.min(1, dt * 8);
@@ -120,12 +221,14 @@ export class PlayerActor {
     const riding = p.state === 'ride';
     const fly = p.state === 'fly' || riding;
     this.hover += ((p.state === 'meditate' ? 0.35 + Math.sin(time * 1.5) * 0.06 : riding ? 0.13 : fly ? 0.32 + Math.sin(time * 2.2) * 0.05 : 0) - this.hover) * Math.min(1, dt * 4);
-    f.group.position.set(x, y + this.hover, z);
+    const [sin, cos] = [Math.sin(this.yaw), Math.cos(this.yaw)];
+    f.group.position.set(x + cos * aside + sin * ahead, y + this.hover, z - sin * aside + cos * ahead);
     // On the sword the body goes with the slope.
     this.slope = damp(this.slope, riding && speed > 3 ? clamp(-Math.atan2(p.vy, speed), -0.6, 0.6) * 0.8 : 0, 9, dt);
     f.group.rotation.set(this.slope, this.yaw, 0, 'YXZ');
-    this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : 'hand', dt, time);
+    this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : action === 'art' && p.t > ART.thrown ? 'sky' : 'hand', dt, time);
     f.update(dt, time, action, blend, plant);
+    this.tassel.update(dt, this.held === 'hand' || this.held === 'float');
     f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'echo' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);
   }
 
@@ -148,7 +251,7 @@ export class PlayerActor {
   }
 
   /** In the hand, underfoot, or hanging in the air behind someone who meditates. */
-  private carry(where: 'hand' | 'board' | 'float', dt: number, time: number) {
+  private carry(where: 'hand' | 'board' | 'float' | 'sky', dt: number, time: number) {
     const { sword, figure } = this;
     if (where !== this.held) {
       this.held = where;
@@ -165,6 +268,12 @@ export class PlayerActor {
       sword.rotation.z = Math.PI / 2;
       sword.scale.set(lerp(1, 2.4, k), lerp(1, 5.5, k), lerp(1, 1.9, k));
       sword.position.set(0, -0.02, -1.15 * k);
+    } else if (where === 'sky') {
+      // Thrown up turning, until it is one of the many up there.
+      const up = this.settle * 3.5;
+      sword.rotation.set(-Math.PI / 2, 0, up * 9);
+      sword.position.set(-0.2, 2 + this.settle * 6.5, 0.12);
+      sword.scale.setScalar(smooth(1, 0.55, this.settle));
     } else if (where === 'float') {
       sword.rotation.set(Math.PI / 2, 0, 0);
       sword.position.set(0, 1.62 + Math.sin(time * 1.1) * 0.04, -0.5 - (1 - k) * 0.5);
@@ -211,6 +320,9 @@ function deskGeometry() {
   return join(parts);
 }
 
+/** Thrown up into the air by a blow. */
+const lifted = (e: Enemy) => (e.state as string) === 'lifted';
+
 export class PersonActor {
   readonly figure: Figure;
   private desk: THREE.Mesh | null = null;
@@ -253,6 +365,10 @@ export class PersonActor {
     } else if (e.state === 'stagger') {
       play('reel', e.t / (REEL[e.kind] ?? 0.9), 0.06);
       if (f.hangs) [o[P.at.bx], o[P.at.by], o[P.at.bz]] = [-0.35, 0.9, 0.3];
+    } else if (lifted(e)) {
+      play('lifted', e.t / 0.6, 0.08);
+      o[P.at.turn] = e.t * 1.7;
+      plant = false;
     } else if (e.state === 'dead') {
       if (ends) play(ends, e.t / 1.6, 0.2);
       else play('dead', e.t / 0.9, 0.08);
@@ -325,13 +441,17 @@ function sidestep(o: Float32Array, along: number, across: number) {
 
 export class WolfActor {
   readonly wolf = new Wolf();
+  /** 0..1, thrown on its back. */
+  private turned = 0;
   private flash = 0;
   hit() {
     this.flash = 1;
   }
   update(e: Enemy, dt: number, time: number) {
     this.wolf.group.position.set(e.x, e.y - (e.state === 'dead' ? Math.max(0, e.t - 1.4) * 0.8 : 0), e.z);
-    this.wolf.group.rotation.y = e.yaw;
+    this.turned = damp(this.turned, lifted(e) ? 1 : 0, 9, dt);
+    this.wolf.group.position.y += this.turned * 1.5;
+    this.wolf.group.rotation.set(0, e.yaw + (lifted(e) ? e.t * 1.7 : 0), this.turned * 2.7, 'YXZ');
     this.flash = Math.max(0, this.flash - dt * 7);
     this.wolf.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
     this.wolf.update(e, dt, time);

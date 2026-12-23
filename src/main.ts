@@ -34,6 +34,11 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 const pass = new InkPass(renderer, fine ? 4 : 0);
 
+/** How much of the costly detail to draw: all of it, unless the resolution has already had to come down. */
+function effort() {
+  return Math.min(1, Math.max(0, (scale - 0.5) / 0.4));
+}
+
 const STORM_LIGHT = new THREE.Color('#8a93a8');
 
 /** One playthrough and everything that draws it. */
@@ -95,6 +100,8 @@ class Stage {
     });
     this.signs.dispose();
     this.sun.shadow.map?.dispose();
+    this.scenery.meadow?.dispose();
+    this.scenery.mirror?.target.dispose();
   }
 
   remember() {
@@ -111,12 +118,12 @@ class Stage {
     this.actors.update(dt, time, x, y, z);
     this.effects.update(dt);
     const eye = this.view.camera.position;
-    this.scenery.update(eye, time, fine ? 1 : 0.72);
+    this.scenery.update(eye, time, fine ? 1 : 0.72, effort());
     this.storm = damp(this.storm, this.w.tribulation ? 1 : 0, 1.2, dt);
     shared.uTime.value = time;
     shared.uStorm.value = this.storm;
     shared.uPlayer.value.set(x, y, z);
-    shared.uHaze.value = lerp(this.mood.haze[p.y > 60 ? 1 : 0], 0.012, this.storm);
+    shared.uHaze.value = lerp(this.mood.haze[p.y > 60 ? 1 : 0] * (fine ? 0.74 : 1), 0.012, this.storm);
     this.sun.intensity = lerp(this.mood.sunPower, 0.5, this.storm) + this.effects.flash * 2;
     this.sky.color.lerpColors(this.calm, STORM_LIGHT, this.storm);
     // Move the shadow in whole steps, so that edges do not crawl.
@@ -129,6 +136,11 @@ class Stage {
     const low = 1 - p.hp / this.w.realm.hp;
     pass.uniforms.uHurt.value = Math.max(0, low - 0.55) * 1.8 + (p.state === 'hurt' ? 0.35 : 0);
     renderer.info.reset();
+    const { mirror, meadow, water } = this.scenery;
+    if (mirror) {
+      if (y < 70 && effort() > 0.6) mirror.render(renderer, this.scene, this.view.camera, [water, this.effects.group, ...(meadow ? [meadow.mesh] : [])]);
+      else mirror.uniforms.uMirror.value = 0;
+    }
     pass.render(this.scene, this.view.camera);
   }
 }
@@ -163,6 +175,7 @@ function resize() {
   stage.view.camera.aspect = w / h;
   stage.view.camera.updateProjectionMatrix();
   pass.resize(w * ratio, h * ratio, scale);
+  stage.scenery.mirror?.resize(w * ratio * scale, h * ratio * scale);
 }
 
 const mark = () => {

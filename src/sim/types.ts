@@ -23,15 +23,20 @@ export interface Input {
   paint: boolean;
   /** 0 for none, else the technique number. */
   technique: number;
+  /** Strike is still down. */
+  attackHeld: boolean;
+  /** Let loose all Sword Intent. */
+  art: boolean;
 }
 
 export const idleInput = (): Input => ({
   mx: 0, mz: 0, yaw: 0, pitch: 0, sprint: false, guard: false, jumpHeld: false,
-  jump: false, attack: false, dodge: false, heal: false, interact: false, fly: false, echo: false, paint: false, technique: 0,
+  jump: false, attack: false, dodge: false, heal: false, interact: false, fly: false, echo: false, paint: false, technique: 0, attackHeld: false, art: false,
 });
 
 export type PlayerState =
-  | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'ride' | 'echo' | 'meditate' | 'sink' | 'dead';
+  | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'ride' | 'echo' | 'meditate' | 'sink' | 'dead'
+  | 'flash' | 'rise' | 'air' | 'finish' | 'art';
 
 export interface Player {
   x: number; y: number; z: number;
@@ -61,6 +66,20 @@ export interface Player {
   /** Seconds left before still water stops holding the player up. */
   float: number;
   dodgeWait: number;
+  /** Where the current dodge began. */
+  fromX: number;
+  fromZ: number;
+  /** Seconds left in which a strike flashes to the enemy that was dodged, and until the next Ink Shadow. */
+  flash: number;
+  mark: number;
+  shadowWait: number;
+  /** Seconds that Strike has been down. */
+  held: number;
+  /** Cuts made since leaving the ground. */
+  air: number;
+  finishWait: number;
+  /** Sword Intent, 0 to 100. */
+  intent: number;
   /** Seconds until the next step to a lamp, and the next painted bridge. */
   echoWait: number;
   paintWait: number;
@@ -70,7 +89,7 @@ export interface Player {
   done: boolean;
 }
 
-export type EnemyState = 'idle' | 'chase' | 'windup' | 'recover' | 'stagger' | 'dead';
+export type EnemyState = 'idle' | 'chase' | 'windup' | 'recover' | 'stagger' | 'lifted' | 'dead';
 
 export interface Enemy {
   id: number;
@@ -144,6 +163,11 @@ export type GameEvent =
   | { type: 'swing'; combo: number }
   | { type: 'hit'; x: number; y: number; z: number; damage: number; heavy: boolean; enemy: number; killed: boolean }
   | { type: 'pass'; enemy: number }
+  | { type: 'shadow'; x: number; y: number; z: number; yaw: number; enemy: number }
+  | { type: 'flash'; x: number; y: number; z: number; toX: number; toY: number; toZ: number }
+  | { type: 'rise' } | { type: 'lifted'; enemy: number } | { type: 'air'; combo: number } | { type: 'tread'; enemy: number }
+  | { type: 'finish'; enemy: number } | { type: 'finished'; enemy: number; x: number; y: number; z: number }
+  | { type: 'art' } | { type: 'artWave'; n: number } | { type: 'artEnd' } | { type: 'intentFull' }
   | { type: 'hurt'; damage: number }
   | { type: 'block' } | { type: 'deflect'; x: number; y: number; z: number }
   | { type: 'jump'; second: boolean } | { type: 'land'; speed: number } | { type: 'plunge' }

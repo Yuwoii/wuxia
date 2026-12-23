@@ -7,7 +7,7 @@ import { dress, type Outfit } from './outfit';
 import { at, COUNT, RELAX } from './poses';
 import { BONES, hemRest, LENGTH, PANELS, PARENT, REST, type Bone } from './skeleton';
 
-export { OUTFITS, swordGeometry, type Outfit } from './outfit';
+export { OUTFITS, swordGeometry, tasselGeometry, type Outfit } from './outfit';
 
 /** A jointed person. Poses say where hands, blade and feet are, and the joints follow from that. */
 
@@ -147,7 +147,8 @@ export class Figure {
     b.root.quaternion.setFromEuler(euler.set(p[at.pitch] + this.flip, p[at.turn], p[at.roll]));
     v1.set(0, MIDDLE, 0);
     b.root.position.set(0, p[at.up], 0);
-    if (this.flip) b.root.position.add(v1).sub(v2.copy(v1).applyAxisAngle(v3.set(1, 0, 0), this.flip));
+    if (p[at.mid]) b.root.position.addScaledVector(v1, p[at.mid]).sub(v2.copy(v1).applyQuaternion(b.root.quaternion).multiplyScalar(p[at.mid]));
+    else if (this.flip) b.root.position.add(v1).sub(v2.copy(v1).applyAxisAngle(v3.set(1, 0, 0), this.flip));
 
     // The feet come first, since they say how low the hips must be.
     const feet = [['R', at.rfx, -1], ['L', at.lfx, 1]] as const;
