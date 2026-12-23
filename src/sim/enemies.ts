@@ -1,3 +1,4 @@
+import { giveUp, outgrown, stepYield } from './mercy';
 import { angleDelta, damp, dampAngle, dist2, yawTo } from './math';
 import { ENEMIES, GRAVITY, REEL, TIER, type Attack } from './tuning';
 import type { Enemy } from './types';
@@ -141,6 +142,10 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         wantZ = Math.cos(yaw) * def.speed * 0.45;
       }
       if (reachable && (e.alert || d < def.sight * (p.sprinting ? 1 : 0.75) * (w.rule === 'night' && !w.boss ? NIGHT.sight : 1))) {
+        if (outgrown(w, e)) {
+          giveUp(w, e);
+          break;
+        }
         e.state = 'chase';
         e.t = 0;
         e.alert = true;
@@ -252,6 +257,9 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         e.state = 'stagger';
         e.t = 0;
       }
+      break;
+    case 'yield':
+      [wantX, wantZ] = stepYield(w, e, dt);
       break;
     case 'dead':
       return;

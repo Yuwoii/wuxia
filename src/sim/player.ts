@@ -34,7 +34,8 @@ export function aimTarget(w: World, range: number, yaw: number): Enemy | null {
   for (const e of w.enemies) {
     if (e.state === 'dead') continue;
     const d = dist2(p.x, p.z, e.x, e.z) - ENEMIES[e.kind].radius;
-    if (d > range || Math.abs(e.y - p.y) > 4) continue;
+    // The hand does not look for those who have given up.
+    if (e.state === 'yield' || d > range || Math.abs(e.y - p.y) > 4) continue;
     const score = d + Math.abs(angleDelta(yaw, yawTo(p.x, p.z, e.x, e.z))) * 2.2;
     if (score < bestScore) {
       best = e;
@@ -64,7 +65,7 @@ function drawTide(w: World) {
   const { reach, pull, heavy } = WAY.tide;
   for (const e of w.enemies) {
     const d = dist2(p.x, p.z, e.x, e.z);
-    if (e.state === 'dead' || d < 2 || d > reach || Math.abs(e.y - p.y) > 3 || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, e.x, e.z))) > 1.2) continue;
+    if (e.state === 'dead' || e.state === 'yield' || d < 2 || d > reach || Math.abs(e.y - p.y) > 3 || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, e.x, e.z))) > 1.2) continue;
     const speed = Math.min(d * 3, REEL[e.kind] ? heavy : pull);
     e.vx = ((p.x - e.x) / d) * speed;
     e.vz = ((p.z - e.z) / d) * speed;

@@ -10,4 +10,5 @@ npm run playtest   # bots play the whole game in Node
 npm run build      # one HTML file in dist/
 ```
 
-The plan is in [docs/PLAN.md](docs/PLAN.md) and the current state in [docs/STATUS.md](docs/STATUS.md).
+Where the game is headed is in [docs/ROADMAP.md](docs/ROADMAP.md), a guide that better ideas may change. The current state is in
+[docs/STATUS.md](docs/STATUS.md), and the first plan in [docs/PLAN.md](docs/PLAN.md).

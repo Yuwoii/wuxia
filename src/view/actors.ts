@@ -7,6 +7,7 @@ import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
 import { Blot, charcoalMaterial } from './inkfolk';
 import { inkMaterial } from './ink';
+import { amazed, kneels } from '../sim/mercy';
 import { MASTER_ENDS, MASTER_MOVES, MASTER_SCALE, YIELD } from './masters';
 import { box, join, paint } from './shapes';
 import * as P from './poses';
@@ -418,6 +419,8 @@ export class PersonActor {
       play('lifted', e.t / 0.6, 0.08);
       o[P.at.turn] = e.t * 1.7;
       plant = false;
+    } else if (kneels(e)) {
+      play('kneel', e.t / 0.9, 0.18);
     } else if (e.state === 'dead') {
       if (ends) play(ends, e.t / (e.kind in MASTER_ENDS ? YIELD : 1.6), 0.2);
       else play('dead', e.t / 0.9, 0.08);
@@ -570,7 +573,7 @@ export class Actors {
   readonly player = new PlayerActor();
   private readonly enemies = new Map<number, EnemyActor>();
   private readonly sketches = new Map<number, Sketch>();
-  private readonly people: { figure: Figure; id: string; yaw: number; met: number }[] = [];
+  private readonly people: { figure: Figure; id: string; name: string; yaw: number; met: number }[] = [];
 
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
@@ -579,7 +582,7 @@ export class Actors {
       figure.group.position.set(n.x, w.floor(n.x, n.z, 99), n.z);
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
-      this.people.push({ figure, id: n.look ?? n.id, yaw: n.yaw, met: 9 });
+      this.people.push({ figure, id: n.look ?? n.id, name: n.id, yaw: n.yaw, met: 9 });
     }
   }
 
@@ -627,7 +630,7 @@ export class Actors {
       // Whoever crosses swords is drawn as the one who fights.
       g.visible = d < 90 && n.id !== this.w.duel?.master.id;
       if (!g.visible) continue;
-      const want = d < 6 ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
+      const want = d < 6 || (d < 13 && amazed(this.w, n.name)) ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
       g.rotation.y = dampAngle(g.rotation.y, want, 3, dt);
       n.figure.distant = d > 45;
       const o = n.figure.target;
@@ -637,8 +640,16 @@ export class Actors {
       o[P.at.headX] += Math.sin(time * 0.9 + n.yaw * 3) * 0.05;
       // Whoever has a hand free greets a guest, once each visit.
       n.met = d > 9 ? -1 : n.met < 0 ? (d < 4.5 ? 0 : -1) : n.met + dt;
-      const greets = n.met >= 0.35 && n.met < 1.7 && !OUTFITS[n.id].weapon;
+      // Someone who has come up a tier is seen from farther off, and is bowed to for longer.
+      const awe = d < 13 && !OUTFITS[n.id].weapon && amazed(this.w, n.name);
+      const greets = awe || (n.met >= 0.35 && n.met < 1.7 && !OUTFITS[n.id].weapon);
       if (greets) o.set(P.SALUTE);
+      if (awe) {
+        // Down over the joined hands, and slowly up again.
+        const k = 0.5 + 0.5 * Math.sin(time * 1.5 + n.yaw * 3);
+        o[P.at.chestX] += 0.25 + k * 0.4;
+        o[P.at.headX] += 0.15 + k * 0.2;
+      }
       n.figure.update(dt, time, greets ? 'salute' : 'stand', 0.3, true);
     }
   }

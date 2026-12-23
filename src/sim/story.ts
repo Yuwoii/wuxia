@@ -1,4 +1,5 @@
 import { isMaster, meetMaster } from './duels';
+import { hail } from './mercy';
 import { STICK } from './inkstone';
 import { PEAK, type Npc } from './level';
 import { ECHO, PAINT } from './tuning';
@@ -68,17 +69,18 @@ export function talk(w: World, npc: Npc) {
     return;
   }
   if (npc.id === 'elder') w.met = true;
+  const first = hail(w, npc.id);
   if (npc.after && w.fallen.has(w.region.id)) {
-    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: npc.after });
+    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...npc.after] });
     return;
   }
   if (npc.talks) {
     const n = w.talked.get(npc.id) ?? 0;
     w.talked.set(npc.id, n + 1);
-    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: npc.talks[Math.min(n, npc.talks.length - 1)] });
+    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...npc.talks[Math.min(n, npc.talks.length - 1)]] });
     return;
   }
-  w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)] });
+  w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...(w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)])] });
 }
 
 export interface Objective {
