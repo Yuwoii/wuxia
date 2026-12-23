@@ -29,6 +29,11 @@ const SHEETS: Record<string, [columns: number, shots: Shot[], size?: number]> = 
   masterblows: [8, ([['leisandan', 'sweep'], ['leisandan', 'load'], ['leisandan', 'drop'], ['kuzhu', 'brush'], ['kuzhu', 'brush2'], ['kuzhu', 'gust'], ['kuzhu', 'leaves'], ['yanjiu', 'slash'], ['yanjiu', 'slash2'], ['yanjiu', 'leap'], ['yanjiu', 'cord'], ['liuwuxian', 'note'], ['liuwuxian', 'draw'], ['liuwuxian', 'hush'], ['lubushu', 'heng'], ['lubushu', 'pie'], ['lubushu', 'na'], ['lubushu', 'leap']] as const)
     .flatMap(([who, what]): Shot[] => [...times({ who, state: 'windup', what }, [0.2, 0.4, 0.6]), ...times({ who, state: 'recover', what }, [0.02, 0.08, 0.16, 0.28, 0.45])]).map((s) => ({ ...s, zoom: 0.62, view: 0.8 })), 240],
   yields: [8, ['leisandan', 'kuzhu', 'yanjiu', 'liuwuxian', 'lubushu'].flatMap((who) => times({ who, state: 'dead' }, [0.2, 0.5, 0.8, 1.1, 1.4, 1.7, 2, 2.4])).map((s) => ({ ...s, zoom: 0.8, view: 0.5 })), 240],
+  light: [8, [
+    ...[1.4, Math.PI - 0.3].flatMap((view) => times({ who: 'player', speed: 14, what: 'swift', view }, [0.5, 0.58, 0.66, 0.74, 0.82, 0.9, 0.98, 1.06])),
+    ...times({ who: 'player', speed: 13, vy: 6, lift: 1, what: 'flung', view: 1.4 }, [0.04, 0.1, 0.18, 0.26, 0.34, 0.42, 0.5, 0.65]),
+  ], 260],
+  mercy: [8, ['bandit', 'archer'].flatMap((who) => times({ who, state: 'yield' }, [0.2, 0.4, 0.55, 0.65, 0.8, 1, 1.5, 2.8])).map((s) => ({ ...s, view: 0.5 })), 260],
   cuts: [8, [0, 1].flatMap((what) => [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what, view, zoom: 0.75 }, cut)))],
   spin: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 2, view, zoom: 0.75 }, [0.04, 0.09, 0.14, 0.19, 0.24, 0.32, 0.45, 0.62]))],
   twist: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 3, view, zoom: 0.7 }, [0.05, 0.11, 0.17, 0.23, 0.29, 0.36, 0.45, 0.6]))],

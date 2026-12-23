@@ -7,6 +7,8 @@ export const BONES = [
   // Cloth and hair, moved by the wind and not by poses.
   'hair0', 'hair1', 'hair2', 'sash0', 'sash1', 'sash2', 'sleeveR', 'sleeveL',
   'frontR0', 'frontR1', 'sideR0', 'sideR1', 'backR0', 'backR1', 'backL0', 'backL1', 'sideL0', 'sideL1', 'frontL0', 'frontL1',
+  // What the hands hold, which can be put down.
+  'heldR', 'heldL',
   // The nock of a bow string, and the arrow on it.
   'nock', 'arrow',
 ] as const;
@@ -29,7 +31,8 @@ export const PARENT: Record<Bone, Bone | null> = {
   sleeveR: 'foreR', sleeveL: 'foreL',
   frontR0: 'hips', frontR1: 'frontR0', sideR0: 'hips', sideR1: 'sideR0', backR0: 'hips', backR1: 'backR0',
   backL0: 'hips', backL1: 'backL0', sideL0: 'hips', sideL1: 'sideL0', frontL0: 'hips', frontL1: 'frontL0',
-  nock: 'handL', arrow: 'nock',
+  heldR: 'handR', heldL: 'handL',
+  nock: 'heldL', arrow: 'nock',
 };
 
 /** Rest positions in the model. The figure faces +z, so the right side is -x. */
@@ -42,6 +45,7 @@ export const REST = {
   hair0: [0, 1.74, -0.115], hair1: [0, 1.54, -0.14], hair2: [0, 1.34, -0.15],
   sash0: [0.05, 1.0, -0.15], sash1: [0.06, 0.78, -0.2], sash2: [0.07, 0.56, -0.24],
   sleeveR: [-0.185, 0.93, -0.04], sleeveL: [0.185, 0.93, -0.04],
+  heldR: [-0.185, 0.87, 0], heldL: [0.185, 0.87, 0],
   nock: [0.185, 1.02, 0], arrow: [0.185, 1.02, 0],
 } as Record<Bone, Vec>;
 for (const p of PANELS) {
