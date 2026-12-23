@@ -237,7 +237,7 @@ function frame(dt: number) {
     }
     sinceSave += dt;
     if (sinceSave > 25 && !stage.w.inCombat) mark();
-    sound.update(stage.w);
+    sound.update(stage.w, stage.view.yaw);
   } else {
     // Drift slowly over the village behind the title.
     stage.view.yaw = Math.PI + Math.sin(time * 0.06) * 0.35 - 0.12;
