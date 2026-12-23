@@ -19,7 +19,7 @@ interface Scene {
   /** Realm to start in. */
   realm?: number;
   shrine?: number;
-  region?: 'valley' | 'farbank';
+  region?: 'valley' | 'farbank' | 'inkstone';
   /** Seconds of play to skip before recording. */
   skip?: number;
   /** Plays the game when set. Otherwise the world stands still and only `each` changes it. */
@@ -59,6 +59,18 @@ const GORGE_SHEET: string[] = [
   windup('lastlamp', 'toll', 1.05, true), blow('lastlamp', 'circle', 7.5, true), windup('lastlamp', 'lamps', 0.9), blow('lastlamp', 'circle', 2.3),
   `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossPhase',phase:2}`,
 ];
+const INK_SHEET: string[] = [
+  ...['draft', 'blot', 'droplet', 'sealer'].map((by) => `{type:'alert',enemy:1,by:'${by}'}`),
+  windup('draft', 'slash', 0.62), blow('draft', 'arc', 3), `{type:'pass',by:'draft',enemy:1}`,
+  windup('blot', 'leap', 1), blow('blot', 'circle', 3.4), windup('blot', 'spit', 0.8), `{type:'shoot',kind:'orb',by:'blot'}`, windup('droplet', 'leap', 0.85), blow('droplet', 'circle', 2.3),
+  windup('sealer', 'stamp', 1.15, true), blow('sealer', 'circle', 5, true), windup('sealer', 'shove', 0.85), blow('sealer', 'arc', 4.8),
+  ...['draft', 'blot', 'droplet', 'sealer'].map((by) => `{type:'hit',by:'${by}',enemy:1,heavy:false,killed:true,x:0,y:0,z:0,damage:10}`),
+  ...([['cut', 0.6], ['cut1', 0.42], ['cut2', 0.6]] as const).flatMap(([name, wait]) => [windup('copyist', name, wait), blow('copyist', 'arc', 4.8)]),
+  windup('copyist', 'crescent', 0.75), `{type:'shoot',kind:'crescent',by:'copyist'}`, windup('copyist', 'ripple', 1, true), blow('copyist', 'circle', 7.5, true),
+  windup('copyist', 'rain', 0.9), blow('copyist', 'circle', 2.6), windup('copyist', 'echo', 0.8), blow('copyist', 'line', 17), windup('copyist', 'stroke', 1.35, true), blow('copyist', 'line', 44, true),
+  `{type:'ride',on:true}`, `{type:'launch',speed:14}`, `{type:'launch',speed:42}`, `{type:'ride',on:false}`,
+  `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossPhase',phase:2}`, `{type:'breakthrough',realm:7}`,
+];
 const sheet = (list: string[]) => `(w, t, first) => {
   const list = [${list.join(',')}];
   const p = w.player;
@@ -67,7 +79,7 @@ const sheet = (list: string[]) => `(w, t, first) => {
   foe.id = 1; foe.x = p.x + 2; foe.z = p.z; foe.y = p.y;
   if (t < window.sheetNext * 2.5 + 0.3 || window.sheetNext >= list.length) return [];
   const e = list[window.sheetNext++];
-  if (e.by) Object.assign(foe, { kind: e.by, windup: e.wait, attack: { name: e.name, heavy: e.heavy } });
+  if (e.by) Object.assign(foe, { kind: e.by, windup: e.wait, attack: { name: e.name ?? foe.attack?.name, heavy: e.heavy } });
   if (e.type === 'strike') e.strike = { size: 3, ...e.strike, x: p.x + 1, y: p.y, z: p.z };
   if (e.type === 'hit') { e.x = p.x + 2; e.z = p.z; }
   return [e];
@@ -83,9 +95,15 @@ const lamplighter = (phase: number) => `(w) => {
   if (!w.boss) { w.enemies = []; const enemy = w.spawn('lastlamp', 184, -148, 70); enemy.alert = true; w.boss = { enemy, phase: ${phase}, floor: 13 }; }
 }` as unknown as Scene['each'];
 
+const copyist = (phase: number) => `(w) => {
+  const p = w.player; p.x = 0; p.z = -4; p.y = 84;
+  if (!w.boss) { w.enemies = []; const enemy = w.spawn('copyist', 2, -17, 86); enemy.alert = true; w.boss = { enemy, phase: ${phase}, floor: 13 }; }
+}` as unknown as Scene['each'];
+
 const SCENES: Scene[] = [
   { name: 'events', seconds: SHEET.length * 2.5 + 3, dry: true, each: sheet(SHEET) },
   { name: 'gorge-events', seconds: GORGE_SHEET.length * 2.5 + 3, dry: true, region: 'farbank', each: sheet(GORGE_SHEET) },
+  { name: 'ink-events', seconds: INK_SHEET.length * 2.5 + 3, dry: true, region: 'inkstone', each: sheet(INK_SHEET) },
   { name: 'village', seconds: 90, each: still(0, 170) },
   { name: 'forest', seconds: 90, each: still(-90, 58) },
   { name: 'stairs', seconds: 90, realm: 1, each: still(-63, -85) },
@@ -208,6 +226,51 @@ const SCENES: Scene[] = [
       return w.events;
     }) as Scene['each'],
   },
+  { name: 'ink-wayhouse', seconds: 60, region: 'inkstone', each: still(-22, 146) },
+  { name: 'ink-shore', seconds: 60, region: 'inkstone', each: still(20, 76) },
+  { name: 'ink-slope', seconds: 60, region: 'inkstone', each: still(178, 30) },
+  { name: 'ink-studio', seconds: 60, region: 'inkstone', each: still(-18, -160) },
+  { name: 'ink-stick', seconds: 60, region: 'inkstone', each: still(0, -2) },
+  {
+    name: 'ink-ride', seconds: 40, realm: 6, region: 'inkstone',
+    // Down the long slope from the shoulder, really ridden: towards the lake, with a leap on the way.
+    each: ((w, t, first) => {
+      const p = w.player;
+      if (first) Object.assign(p, { x: 178, z: -58, y: w.floor(178, -58, 200), yaw: -1.4 });
+      w.enemies = [];
+      const input = { mx: t < 3 ? 0 : -0.97, mz: t < 3 ? 0 : 0.24, sprint: false, jump: t > 6 && t < 6.03, attack: false, dodge: false, guard: t > 16, fly: t > 3 && t < 3.01 && p.state !== 'ride', heal: false, interact: false, lockOn: false, technique: 0, echo: false, paint: false, yaw: -1.4 };
+      w.step(input as unknown as Parameters<World['step']>[0]);
+      return w.events;
+    }) as Scene['each'],
+  },
+  {
+    name: 'ink-fight', seconds: 60, region: 'inkstone',
+    each: ((w, t, first) => {
+      const p = w.player;
+      if (first) { w.enemies.splice(3); p.x = 150; p.z = 66; p.y = w.floor(150, 66, 100); }
+      for (const e of w.enemies) { e.x = p.x + 5; e.z = p.z + 3; e.alert = t > 8 && t < 45; }
+    }) as Scene['each'],
+  },
+  { name: 'ink-boss1', seconds: 50, realm: 7, region: 'inkstone', each: copyist(0) },
+  { name: 'ink-boss2', seconds: 50, realm: 7, region: 'inkstone', each: copyist(1) },
+  { name: 'ink-boss3', seconds: 50, realm: 7, region: 'inkstone', each: copyist(2) },
+  {
+    name: 'ink-play-boss', seconds: 150, realm: 7, region: 'inkstone', bot: 'steady',
+    // The whole fight and what follows it. He is weakened, so that it fits.
+    each: ((w, _t, first) => {
+      const p = w.player;
+      if (first) {
+        w.enemies = [];
+        p.x = 0; p.z = 0; p.y = w.floor(0, 0, 100);
+      }
+      if (w.boss) {
+        const { enemy } = w.boss;
+        if (enemy.maxHp > 7000) enemy.hp = enemy.maxHp = 7000;
+        p.hp = Math.max(p.hp, 100);
+      }
+      return w.events;
+    }) as Scene['each'],
+  },
   { name: 'play-start', seconds: 120, bot: 'steady' },
   { name: 'play-stairs', seconds: 90, realm: 1, shrine: 0, bot: 'steady' },
   { name: 'play-boss', seconds: 120, realm: 3, shrine: 2, bot: 'steady' },
@@ -218,7 +281,7 @@ await server.listen();
 const base = `http://localhost:${(server.httpServer!.address() as { port: number }).port}`;
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 mkdirSync(folder, { recursive: true });
-for (const [name, list] of [['events', SHEET], ['gorge-events', GORGE_SHEET]] as const)
+for (const [name, list] of [['events', SHEET], ['gorge-events', GORGE_SHEET], ['ink-events', INK_SHEET]] as const)
   if (name.includes(only)) writeFileSync(`${folder}/${name}.txt`, list.map((s, i) => `${(i * 2.5 + 0.3).toFixed(1)} ${s.replace(/type:|[{}']/g, '')}`).join('\n'));
 
 async function render(s: Scene) {

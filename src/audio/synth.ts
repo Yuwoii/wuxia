@@ -476,6 +476,37 @@ const BAKES: Record<string, Bake> = {
     hiss(d, r, 0.86, 0.3, 0.8, () => 1500, swell(0.3, 1.3));
     return d;
   },
+  /** A foot into cold dry snow: many small crystals breaking, a little after one another. */
+  snow: (r, v) => {
+    const d = blank(r, 0.26);
+    thump(d, r, 130, 78, 0.02, 0.35, 0.09);
+    for (let i = 0; i < 26; i++) {
+      const at = 0.21 * (i / 26) + Math.random() * 0.01;
+      hiss(d, r, 0.016, (0.5 + Math.random()) * Math.sin(Math.PI * Math.min(1, 0.2 + i / 26)), 2.4, () => 1300 + v * 160 + Math.random() * 1500, decay(3), at);
+    }
+    return d;
+  },
+  /** A lake settling under its ice. High sounds run through the sheet faster than low ones, so each crack falls. */
+  ice: (r, v) => {
+    const d = blank(r, 1.5);
+    for (const [at, a] of [[0, 1], [0.21 + v * 0.09, 0.4]]) {
+      let phase = 0;
+      const from = Math.floor(at * r);
+      for (let i = 0; i < 1.2 * r; i++) {
+        const t = i / r;
+        phase += (Math.PI * 2 * ((230 + v * 60) + 2900 * Math.exp(-t * 17) + 500 * Math.exp(-t * 4))) / r;
+        d[from + i] += Math.sin(phase) * a * Math.min(1, t * 700) * Math.exp(-4.6 * t);
+      }
+    }
+    return d;
+  },
+  /** An ink stick going round on a wet stone. */
+  grind: (r, v) => {
+    const d = blank(r, 1);
+    hiss(d, r, 0.95, 1, 1.6, (k) => 760 + v * 90 + 420 * Math.sin(Math.PI * 2 * k), swell(0.45, 1));
+    hiss(d, r, 0.95, 0.5, 5, (k) => 300 + 70 * Math.sin(Math.PI * 2 * k), swell(0.5, 1));
+    return d;
+  },
   /** A paper lamp falls and goes up in flame. */
   fall: (r, v) => {
     const d = blank(r, 0.5);
