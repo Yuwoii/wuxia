@@ -238,13 +238,13 @@ export class Gorge {
   private addPerches(wood: THREE.Material) {
     const list = this.w.region.lamps ?? [];
     const post = join([
-      paint(limb(v(0, -4.2, 0), v(0.15, -1, 0), 0.16, 0.12, 6), '#5b2f26'),
+      paint(limb(v(0, -5.6, 0), v(0.15, -1, 0), 0.16, 0.12, 6), '#5b2f26'),
       paint(limb(v(0.15, -1, 0), v(-0.1, 1.5, 0), 0.12, 0.09, 6), '#5b2f26'),
       paint(limb(v(-0.1, 1.5, 0), v(1.1, 1.75, 0), 0.09, 0.05, 5), '#5b2f26'),
       paint(limb(v(1, 1.72, 0), v(1, 0.9, 0), 0.02, 0.02, 3), '#2a2422'),
     ]).translate(-1, 0, 0);
     const posts = new THREE.InstancedMesh(post, wood, list.length);
-    const bulbs = new THREE.InstancedMesh(lampGeometry().scale(2.3, 2.3, 2.3), inkMaterial({ vertexColors: true, wash: 0.05 }), list.length);
+    const bulbs = new THREE.InstancedMesh(lampGeometry().scale(1.8, 1.8, 1.8), inkMaterial({ vertexColors: true, wash: 0.05 }), list.length);
     const halo = new Glows(list.length, 6, [1, 0.6, 0.22]);
     list.forEach((l, i) => {
       posts.setMatrixAt(i, this.o.matrix.makeRotationY(i * 2.1).setPosition(l.x, l.y, l.z));

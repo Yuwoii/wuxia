@@ -431,8 +431,8 @@ function stepEcho(w: World) {
   if (k < 1) return;
   // Come out of the light rising a little, with a jump in hand and time to look for the next lamp.
   w.echo = null;
-  p.vx = Math.sin(p.yaw) * 7;
-  p.vz = Math.cos(p.yaw) * 7;
+  p.vx = Math.sin(p.yaw) * 10;
+  p.vz = Math.cos(p.yaw) * 10;
   p.vy = 5;
   p.jumps = 1;
   p.echoWait = ECHO.wait;

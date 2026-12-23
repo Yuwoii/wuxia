@@ -91,7 +91,7 @@ const PINNACLES: Mesa[] = [
 /** A lamp at the edge of a rock, on the side of whoever comes from (x, z). */
 function perch(m: Mesa, x: number, z: number, way?: Lamp['way']): Lamp {
   const d = dist2(m.x, m.z, x, z);
-  return { x: m.x + ((x - m.x) / d) * (m.r - 1.5), y: m.top + 4, z: m.z + ((z - m.z) / d) * (m.r - 1.5), way };
+  return { x: m.x + ((x - m.x) / d) * (m.r - 1.5), y: m.top + 5.4, z: m.z + ((z - m.z) / d) * (m.r - 1.5), way };
 }
 
 const LAMPS: Lamp[] = [
