@@ -21,8 +21,9 @@ type Scene = 'boss' | 'waves' | 'demon';
 const last = { time: 0, hp: 0 };
 const RANK = 282;
 
-function fight(b: Build, scene: Scene, k: number, seed: number, guard: number, notice = 0.93): boolean {
-  const w = new World(seed, { ...CHAPTERS[2], realm: 7, shrine: 1, fallen: ['valley', 'farbank', 'inkstone'], rank: RANK, depth: RANK / 3 - 1, vessels: Array(8).fill(11), herbs: 4 });
+function fight(b: Build, scene: Scene, k: number, seed: number, guard: number, notice = 0.93, early = false): boolean {
+  const rank = early ? 75 : RANK;
+  const w = new World(seed, { ...CHAPTERS[2], realm: early ? 2 : 7, shrine: 1, fallen: ['valley', 'farbank', 'inkstone'], rank, depth: rank / 3 - 1, vessels: Array(8).fill(early ? 2 : 11), herbs: 4 });
   const p = w.player;
   const f: Fate = w.fate;
   const a = w.region.arena!;
@@ -145,13 +146,13 @@ const BUILDS: Build[] = [
 ];
 const mode = process.argv[3];
 if (mode === 'demon') {
-  for (const notice of [0.4, 0.6, 0.8, 0.93]) {
+  for (const early of [true, false]) for (const notice of [0.3, 0.6, 0.93]) {
     let [won, time, hp] = [0, 0, 0];
     for (let q = 1; q <= seeds; q++) {
-      if (fight({ name: 'plain' }, 'demon', 1, q * 7, 0.4, notice)) [won, hp] = [won + 1, hp + last.hp];
+      if (fight({ name: 'plain' }, 'demon', 1, q * 7, 0.4, notice, early)) [won, hp] = [won + 1, hp + last.hp];
       time += last.time;
     }
-    console.log(`sees ${notice * 100}% of what comes: wins ${Math.round((won / seeds) * 100)}%, ${(time / seeds).toFixed(0)}s, ${Math.round((hp / Math.max(1, won)) * 100)}% health left`);
+    console.log(`tier ${early ? 3 : 10}, sees ${notice * 100}% of what comes: wins ${Math.round((won / seeds) * 100)}%, ${(time / seeds).toFixed(0)}s, ${Math.round((hp / Math.max(1, won)) * 100)}% health left`);
   }
 } else if (mode === 'envy') {
   // Heaven looks at everybody at once here, since the valley is over before it would.

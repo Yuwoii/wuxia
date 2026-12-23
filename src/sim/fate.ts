@@ -31,10 +31,18 @@ export const FATE = {
   clear: 70, jade: 85, whole: 100,
   way: { of: 5, need: 3 },
 };
+type Share = 'hp' | 'qi' | 'blade' | 'art' | 'flash' | 'insight' | 'intent';
+/** What a player's numbers are multiplied by. `karma` is how fast debts grow. */
+export const GIFTS: { root: Record<Root, Partial<Record<Share | 'karma', number>>>; body: Record<Body, Partial<Record<Share, number>>>; whole: Partial<Record<Share, number>>; sect: Record<SectId, Partial<Record<Share | 'karma', number>>> } = {
+  root: { sharp: { insight: 1.15 }, middling: {}, dull: { insight: 0.9, karma: 0.5 } },
+  body: { mortal: {}, jade: { hp: 1.15, qi: 0.85 }, flawless: { hp: 1.05, qi: 1.05, blade: 1.05 } },
+  whole: { intent: 1.15 },
+  sect: { yong: {}, sleeves: { insight: 0.9 }, borrowed: { karma: 1.5 }, beggars: { hp: 0.9, qi: 0.9, blade: 0.9, art: 0.9, flash: 0.9, insight: 0.9 } },
+};
 /** What deeds cost and pay back. */
 export const KARMA = { kill: 12, take: 4, bribe: 8, betray: 15, root: 6, loan: 1, spare: 5, storm: 5, purse: [5, 9], drop: 1, most: 200 };
 /** Envy for each deed of skill, and by how much a body draws it. */
-export const ENVY_FOR = { deflect: 1.6, shadow: 1.6, finished: 1.2, clean: 5, flawless: 2, jade: 1.33, whole: 1.66 };
+export const ENVY_FOR = { deflect: 1.4, shadow: 1.4, finished: 1.6, clean: 5, flawless: 1.5, jade: 1.2, whole: 1.4 };
 export const STORM = {
   /** The owner of heaven's bolts. */
   owner: -3,
@@ -42,12 +50,12 @@ export const STORM = {
   /** Seconds that the cloud hangs before it may break, and how likely a worthy fight is to break it. */
   wait: 40, chance: 0.5, gather: 2.6, lead: 0.35, insight: 40,
 };
-export const YIN = { own: 7, foe: 16, slow: 0.5, slowFirm: 0.8, half: 50, warm: 4, fade: 10, least: 20, burst: 0.32, great: 80, share: 1.4, reach: 4.5, hurt: 0.12, shake: 40 };
+export const YIN = { own: 7, foe: 16, slow: 0.5, slowFirm: 0.8, half: 50, warm: 4, fade: 10, least: 20, burst: 0.27, great: 80, share: 1.4, reach: 4.5, hurt: 0.12, shake: 40 };
 export const CHIME = { most: 5, last: 12, play: [0, 10, 22, 36, 52, 70], others: 0.5, reach: 7, poise: 5 };
-export const PATHS = { shake: 20, window: -0.03, splash: 14, splashPoise: 25, wet: 0.06, wetMost: 0.24, dry: 0.015, herbs: 0.5 };
+export const PATHS = { shake: 20, window: -0.03, splash: 14, splashPoise: 25, wet: 0.06, wetMost: 0.24, dry: 0.015, herbs: 0.7 };
 export const ARTS = { last: 8, free: 4, all: 8, reach: 8, shake: 110, load: 26, loadPoise: 32, loadReach: 6.5, hand: 1.5 };
 /** What the Beggar Sect does to its members. There is nothing else, and a test says so. */
-export const BEGGAR = { share: 0.9, herbs: 3 };
+export const BEGGAR = { herbs: 3 };
 export const RIVAL = { rests: 2, price: 10 };
 export const DEMONS = { from: 2, every: 3, deeds: 3, habits: 40 };
 
@@ -148,7 +156,8 @@ export class Fate {
   private clean = false;
   private faced = 0;
   private fighting = false;
-  private cloudFor = 0;
+  /** Seconds that the cloud has been there. */
+  cloudFor = 0;
   private struck = 0;
 
   constructor(readonly w: World, readonly p: Player, save?: Partial<FateSave>) {
@@ -193,14 +202,9 @@ export class Fate {
   gift(): Partial<Bonus> {
     const g = { hp: 1, qi: 1, blade: 1, art: 1, flash: 1, insight: 1, intent: 1, deflect: 0 };
     const { birth: b } = this;
-    if (b?.root === 'sharp') g.insight *= 1.15;
-    if (b?.root === 'dull') g.insight *= 0.9;
-    if (b?.body === 'jade') [g.hp, g.qi] = [1.15, 0.85];
-    if (b?.body === 'flawless') g.hp = g.qi = g.blade = 1.05;
-    if (b && this.purity >= FATE.whole) g.intent *= 1.15;
+    const parts = [b && GIFTS.root[b.root], b && GIFTS.body[b.body], b && this.purity >= FATE.whole && GIFTS.whole, this.sect && GIFTS.sect[this.sect]];
+    for (const part of parts) if (part) for (const k of ['hp', 'qi', 'blade', 'art', 'flash', 'insight', 'intent'] as const) g[k] *= part[k] ?? 1;
     if (this.path === 'crooked') g.deflect += PATHS.window;
-    if (this.sect === 'sleeves') g.insight *= 0.9;
-    if (this.sect === 'beggars') for (const k of ['hp', 'qi', 'blade', 'art', 'flash', 'insight'] as const) g[k] *= BEGGAR.share;
     return g;
   }
 
@@ -216,7 +220,7 @@ export class Fate {
   // ---- Karma, deeds and silver
 
   owe(why: keyof typeof DEEDS.debts, n: number) {
-    n *= (this.birth?.root === 'dull' ? 0.5 : 1) * (this.sect === 'borrowed' ? 1.5 : 1);
+    n *= ((this.birth && GIFTS.root[this.birth.root].karma) ?? 1) * ((this.sect && GIFTS.sect[this.sect].karma) ?? 1);
     const who = DEEDS.debts[why];
     const old = this.debts.find((d) => d.who === who);
     const room = Math.max(0, KARMA.most - this.karma);
@@ -550,6 +554,12 @@ export class Fate {
     }
   }
 
+  /** Someone else's ink over the player's health. */
+  private spill() {
+    const full = this.w.realm.hp;
+    if (this.path === 'dark') this.wet = Math.min(full * PATHS.wetMost, this.wet + full * PATHS.wet);
+  }
+
   private playNotes() {
     if (!this.notes) return;
     const { w, p, notes } = this;
@@ -678,6 +688,7 @@ export class Fate {
       case 'finished':
         this.stroke('finished');
         this.provoke(ENVY_FOR.finished);
+        this.spill();
         if (this.sect === 'borrowed') this.hand = true;
         if (yin) this.letColdOut();
         if (chime) this.playNotes();
@@ -699,7 +710,7 @@ export class Fate {
       case 'hit': {
         if (!e.killed || e.by !== p) break;
         const foe = w.enemies.find((o) => o.id === e.enemy);
-        if (this.path === 'dark') this.wet = Math.min(w.realm.hp * PATHS.wetMost, this.wet + w.realm.hp * PATHS.wet);
+        this.spill();
         if (foe?.kind === 'bandit' || foe?.kind === 'archer') this.earn(KARMA.drop);
         if (foe?.last) this.deed('kill');
         break;

@@ -26,7 +26,7 @@ Offered at any shrine from the second tier on, about ten minutes in, and never b
 | Blood: Plain 凡血 | Nothing | Nothing |
 | Body: Mortal 凡胎 | Heaven looks away until tier 5 | Purity starts at 40 |
 | Body: Jade 玉骨 | Health +15%, purity 70 | Qi −15% |
-| Body: Flawless 無瑕 | Health, qi and sword +8%, purity 100 | Heaven hates you from the first day, and doubly. Each bolt that lands leaves a flaw |
+| Body: Flawless 無瑕 | Health, qi and sword +5%, purity 100 | Heaven hates you from the first day, half again as much. Each bolt that lands leaves a flaw |
 | Root: Sharp 利根 | Insight +15% | Every tier adds 6 karma |
 | Root: Middling 中根 | Nothing | Nothing |
 | Root: Dull 鈍根 | Karma grows at half pace | Insight −10% |
@@ -38,7 +38,7 @@ Offered at any shrine from the second tier on, about ten minutes in, and never b
   Never at a boss, in a duel or while you sit.
 - A storm is six bolts, and one more for every ten karma, up to fourteen. It cannot kill. **Bolts strike foes too**, so a storm is also a weapon.
 - **Purity** 0 to 100 comes from tier gates and storms only. It gives rules, not strength: from 70 a bolt thrown back strikes the nearest foe,
-  from 85 a deflection softens the next blow by a quarter, at 100 sword intent grows a quarter faster. From 85 heaven envies you a third more, at 100 two thirds.
+  from 85 a deflection softens the next blow by a quarter, at 100 sword intent grows 15% faster. From 85 heaven envies you a fifth more, at 100 two fifths.
 
 ## People ■
 
@@ -50,7 +50,7 @@ Offered at any shrine from the second tier on, about ten minutes in, and never b
 |---|---|---|
 | Orthodox 正道 | A deflected foe loses 20 more balance | Killing one who kneels empties your sword intent |
 | Unorthodox 旁門 | A blow you dodge lands on the other foes in its mark | Less time to deflect, by 0.03 s |
-| Demonic 魔道 | A kill lays wet ink over your health, which takes the next wounds | Herbs heal half |
+| Demonic 魔道 | A kill or a Last Stroke lays wet ink over your health, which takes the next wounds | Herbs heal a third less |
 
 **Karma** is a list of debts with names: a man who knelt 12, a purse 4, a bribe 8, a betrayal 15. Sparing pays off 5, a storm 5, owning up to a demon half.
 

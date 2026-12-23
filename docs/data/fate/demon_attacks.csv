@@ -1,0 +1,6 @@
+Name,Shape,Size,Spread,Windup,Recover,Damage,MinRange,MaxRange,Weight,Dash,Shot,Next
+"cut","arc",3.2,2.2,0.55,0.12,15,0,3.4,3,8,0,"cut1"
+"cut1","arc",3.2,2.3,0.42,0.12,15,0,0,0,8,0,"cut2"
+"cut2","arc",4,2.8,0.55,0.95,22,0,0,0,11,0,""
+"crescent","line",20,1.4,0.75,0.6,19,5,40,1.5,0,24,""
+"echo","line",14,2,0.8,0.8,23,5,15,2,40,0,""

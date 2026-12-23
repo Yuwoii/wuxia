@@ -18,7 +18,7 @@ export const TALENT_LORE = {
 export const PHYSIQUE_LORE = {
   mortal: { han: '凡胎', name: 'Mortal body', says: 'It aches when it rains. Heaven has never once looked at it.', good: 'Heaven leaves you alone until the fifth tier', bad: 'Purity starts at 40 of 100' },
   jade: { han: '玉骨', name: 'Jade bones', says: 'They ring when struck. Try not to be struck.', good: 'Health up 15%. Purity starts at 70', bad: 'Qi down 15%' },
-  flawless: { han: '無瑕', name: 'Without a flaw', says: 'Heaven cannot bear a thing without a flaw. It will try to put one in.', good: 'Health, qi and sword up 8%. Purity starts at 100', bad: 'Heaven is jealous from the first day, twice over. Every bolt that lands leaves a flaw' },
+  flawless: { han: '無瑕', name: 'Without a flaw', says: 'Heaven cannot bear a thing without a flaw. It will try to put one in.', good: 'Health, qi and sword up 5%. Purity starts at 100', bad: 'Heaven is jealous from the first day, and more than of others. Every bolt that lands leaves a flaw' },
 } satisfies Record<string, Lot>;
 
 export const BLOOD_LORE = {
@@ -30,7 +30,7 @@ export const BLOOD_LORE = {
 export const WAY_LORE = {
   right: { han: '正道', name: 'Orthodox', tip: '中鋒', says: 'The upright tip.', good: 'A blow thrown back costs its owner much more balance', bad: 'Kill someone who kneels, and your sword intent is gone' },
   crooked: { han: '旁門', name: 'Unorthodox', tip: '偏鋒', says: 'The slanted tip.', good: 'A blow that you dodge lands on the others in its mark', bad: 'A little less time to throw a blow back' },
-  dark: { han: '魔道', name: 'Demonic', tip: '敗筆', says: 'The ruined stroke.', good: 'A kill lays wet ink over your health, and the next wounds run off it', bad: 'Herbs heal half' },
+  dark: { han: '魔道', name: 'Demonic', tip: '敗筆', says: 'The ruined stroke.', good: 'A kill or a Last Stroke lays wet ink over your health, and the next wounds run off it', bad: 'Herbs heal a third less' },
 };
 
 /** Said at the first question, and on the button that says no. */
@@ -64,7 +64,7 @@ export const TERMS = {
 
 /** Grades of the body, by purity, and what each adds to the ones below. */
 export const BODY_LORE: { from: number; han: string; name: string; rule: string }[] = [
-  { from: 100, han: '無瑕', name: 'Without a flaw', rule: 'Sword intent grows a quarter faster' },
+  { from: 100, han: '無瑕', name: 'Without a flaw', rule: 'Sword intent grows 15% faster' },
   { from: 85, han: '玉體', name: 'Jade', rule: 'After you throw a blow back, the next wound is a quarter lighter' },
   { from: 70, han: '清體', name: 'Clear', rule: 'Lightning thrown back strikes the nearest foe' },
   { from: 40, han: '凡體', name: 'Mortal', rule: 'Nothing yet' },

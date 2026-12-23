@@ -2,6 +2,7 @@ import { DEMON } from '../lore/fate';
 import { damp, dist2, yawTo } from './math';
 import { giveUp } from './mercy';
 import type { SectId, TrialRule } from './sects';
+import { PER_TIER } from './cultivation';
 import { ENEMIES, REEL, TIER } from './tuning';
 import type { EnemyKind } from './level';
 import type { Enemy, GameEvent, Player } from './types';
@@ -9,7 +10,7 @@ import type { World } from './world';
 
 /** Fights with a ring round them, that nobody dies of: the trial of a house, a rival with a question, and the heart demon. */
 
-export const BOUT = { ring: 17, demonRing: 20, mercy: 0.5, bow: 1.4, demon: 1500, late: 0.35, ahead: 3.3, breaks: 3, again: 12 };
+export const BOUT = { ring: 17, demonRing: 20, mercy: 0.5, bow: 1.4, demon: 2000, demonTier: 0.1, late: 0.35, ahead: 3.3, breaks: 3, again: 12 };
 
 /** A habit that the demon counts on. */
 export type Reading = 'left' | 'right' | 'late';
@@ -64,7 +65,7 @@ export function startBout(w: World, p: Player, over: Pick<Bout, 'kind' | 'rule'>
     const e = w.spawn(kind, p.x + Math.sin(open) * 6.5, p.z + Math.cos(open) * 6.5, p.y + 1);
     e.rank = p.rank;
     e.outline = false;
-    if (kind === 'demon') e.hp = e.maxHp = Math.round(BOUT.demon * w.realm.power);
+    if (kind === 'demon') e.hp = e.maxHp = Math.round(BOUT.demon * w.realm.power * (1 + BOUT.demonTier * Math.max(0, Math.floor(p.rank / PER_TIER) - 2)));
     // The stone is there to strike, not to be broken.
     if (over.rule.rule !== 'win') e.hp = e.maxHp = 1e7;
     e.tier = (w.realm.hp / 100 - 1) / TIER.damage;

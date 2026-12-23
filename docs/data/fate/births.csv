@@ -1,0 +1,10 @@
+Name,Slot,Id,Han,Title,Says,Good,Bad
+"Blood.yin","Blood","yin","玄陰","Cold yin","As a child you slept with frost on the pillow.","Your cuts chill a foe to half its pace, then freeze it. A technique, a blow thrown back or a Last Stroke lets your own cold out around you","Each cut chills you too. Hold it until it is full and you freeze"
+"Blood.chime","Blood","chime","磬血","Chime blood","Struck stone sings. So do you.","Each blow thrown back adds a note, five at most. A technique or a Last Stroke plays them all","A guard raised too early silences every note. A wound costs one"
+"Blood.plain","Blood","plain","凡血","Plain blood","Red, warm, and yours.","No surprises","No surprises"
+"Body.mortal","Body","mortal","凡胎","Mortal body","It aches when it rains. Heaven has never once looked at it.","Heaven leaves you alone until the fifth tier","Purity starts at 40 of 100"
+"Body.jade","Body","jade","玉骨","Jade bones","They ring when struck. Try not to be struck.","Health up 15%. Purity starts at 70","Qi down 15%"
+"Body.flawless","Body","flawless","無瑕","Without a flaw","Heaven cannot bear a thing without a flaw. It will try to put one in.","Health, qi and sword up 5%. Purity starts at 100","Heaven is jealous from the first day, and more than of others. Every bolt that lands leaves a flaw"
+"Root.sharp","Root","sharp","利根","Sharp root","You learn a form by watching it once. Heaven keeps count.","Foes teach you 15% more","Every tier you break into adds 6 karma"
+"Root.middling","Root","middling","中根","Middling root","You learn the way most people learn, which is by getting it wrong.","Nothing is held against you","Nothing is given to you"
+"Root.dull","Root","dull","鈍根","Dull root","Slow to take in, and slower to forget.","Karma sticks to you half as fast","Foes teach you 10% less"
