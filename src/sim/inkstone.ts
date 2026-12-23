@@ -1,5 +1,5 @@
 import { clamp, dist2, fbm, lerp, noise, smooth } from './math';
-import type { Building, Mesa, Path, Prop, Region } from './level';
+import type { Building, Mesa, Path, Prop, Region, Sketch, Spawn } from './level';
 
 /** The Inkstone, above the gorge: a winter night, and the black lake that every line in the scroll was drawn from. */
 
@@ -49,18 +49,33 @@ function shape(x: number, z: number, path: number) {
   for (const at of CRACKS) {
     if (dx * Math.sin(at) - dz * Math.cos(at) > 0) split = Math.min(split, Math.abs(dx * Math.cos(at) + dz * Math.sin(at) + rough * 9));
   }
-  h = lerp(-5, h, smooth(15, 20, split));
+  h = lerp(-5, h, smooth(19, 24, split));
 
   h = lerp(LOW, h, smooth(32, 56, dist2(x, z, WAYHOUSE.x, WAYHOUSE.z)));
   h = lerp(-7, h, smooth(WELL.r - 10, WELL.r + 8, d));
   // The frozen river to the south, and mountains everywhere else.
   h = lerp(h, -7, smooth(206, 224, z + rough * 8));
   const edge = Math.max(Math.abs(x), -z);
-  h += smooth(212, 266, edge + rough * 22) * 86 * smooth(236, 190, z) * smooth(14, 28, split);
+  h += smooth(212, 266, edge + rough * 22) * 86 * smooth(236, 190, z) * smooth(18, 32, split);
   return h + (noise(x / 6, z / 6) - 0.5) * 0.25 * smooth(3, 9, path) * smooth(4, 8, h);
 }
 
+/** Scraps of finished rock in the air round the stick. The painter sketched the way between them and never inked it. */
+const SCRAPS: Mesa[] = ([[22, -88, 48], [48, -62, 54], [58, -24, 60], [49, 16, 66], [17, 42, 72], [-22, 40, 78]] as const).map(([x, z, top]) => ({ x, z, r: 4.2, top, bottom: top - 7 }));
+
+/** A line between two rocks, from edge to edge. */
+function line(a: Mesa, b: Mesa): Sketch {
+  const d = dist2(a.x, a.z, b.x, b.z);
+  const [dx, dz] = [(b.x - a.x) / d, (b.z - a.z) / d];
+  return { ax: a.x + dx * (a.r - 1.2), ay: a.top, az: a.z + dz * (a.r - 1.2), bx: b.x - dx * (b.r - 1.2), by: b.top, bz: b.z - dz * (b.r - 1.2) };
+}
+/** Where the way up leaves the terrace. */
+export const FIRST: Mesa = { x: 2, z: -110, r: 2, top: STUDIO.level };
+const WAY = [FIRST, ...SCRAPS, STICK];
+const SKETCH = WAY.slice(1).map((m, i) => line(WAY[i], m));
+
 const PINNACLES: Mesa[] = [
+  ...SCRAPS,
   { x: -112, z: 74, r: 8, top: 46 },
   { x: -140, z: 118, r: 11, top: 62 },
   { x: -168, z: 60, r: 9, top: 78 },
@@ -101,21 +116,50 @@ const PROPS: Prop[] = [
   { kind: 'lantern', x: -10, z: -170, yaw: Math.PI },
 ];
 
+const SPAWNS: Spawn[] = [
+  // Round the lake.
+  { kind: 'blot', x: 12, z: 92 },
+  { kind: 'blot', x: -44, z: 88 },
+  // Up the long slope.
+  { kind: 'draft', x: 72, z: 96 },
+  { kind: 'draft', x: 108, z: 84 },
+  { kind: 'blot', x: 126, z: 70 },
+  { kind: 'sealer', x: 152, z: 60 },
+  { kind: 'draft', x: 182, z: 34 },
+  { kind: 'draft', x: 190, z: 26 },
+  { kind: 'blot', x: 194, z: -10 },
+  { kind: 'sealer', x: 194, z: -40 },
+  // On the terrace.
+  { kind: 'draft', x: 84, z: -164 },
+  { kind: 'draft', x: 76, z: -172 },
+  { kind: 'sealer', x: 48, z: -156 },
+  { kind: 'blot', x: 28, z: -132 },
+  { kind: 'draft', x: -62, z: -146 },
+  { kind: 'sealer', x: -74, z: -158 },
+  { kind: 'blot', x: -48, z: -128 },
+];
+
 export const INKSTONE: Region = {
   id: 'inkstone', name: 'The Inkstone', motto: 'Where every line was wet once', terrace: LOW,
   spawn: { x: 0, z: 198, yaw: Math.PI },
-  paths: PATHS, mesas: PINNACLES, stairs: [], decks: [], walls: [STICK],
-  // Only places to rest until the area's realms are built.
+  paths: PATHS, mesas: PINNACLES, stairs: [], decks: [], walls: [STICK], piers: SCRAPS, sketch: SKETCH,
   shrines: [
-    { id: 0, name: 'Shoulder Shrine', seal: '雪', x: 190, z: -80, level: SHOULDER },
-    { id: 1, name: 'Studio Shrine', seal: '稿', x: -18, z: -150, level: STUDIO.level },
+    { id: 0, name: 'Shoulder Shrine', realm: 5, essence: 260, seal: '雪', x: 190, z: -80, level: SHOULDER },
+    { id: 1, name: 'Studio Shrine', realm: 6, essence: 260, seal: '稿', x: -18, z: -150, level: STUDIO.level },
   ],
-  buildings: BUILDINGS, props: PROPS, spawns: [], lotuses: [],
+  buildings: BUILDINGS, props: PROPS, spawns: SPAWNS, lotuses: [],
   herbs: ([[14, 128], [-6, 98], [66, 100], [150, 60], [186, 24], [30, -164], [-60, -148]] as const).map(([x, z], i) => ({ id: 200 + i, x, z })),
+  arena: {
+    x: STICK.x, z: STICK.z, r: 20, top: STICK.top, boss: 'copyist', helper: 'draft', from: { x: STICK.x + 2, z: STICK.z - 7 }, narrow: 13, name: 'The Copyist', opening: 'Every stroke he knows is one he has seen',
+    phases: [['He has watched you longer than you thought', 'He steps as you step'], ['There is nothing left to copy', 'He lifts the brush for a line of his own']],
+    won: ['始', 'The first line is drawn', 'It is crooked, and it is his. The wind has gone from the lake.'],
+  },
+  wind: true,
   ferry: { x: -6, z: 203, to: 'farbank' },
   npcs: [
     {
       id: 'wayhouse', look: 'tea', name: 'Grandmother Yin, wayhouse keeper', x: -31, z: 146.5, yaw: 1.4,
+      after: ['Listen. No wind. I had forgotten what the snow sounds like.', 'He came down for paper. Only one sheet, he said. He wants to take his time over it.'],
       talks: [
         ['Shut the door behind you. The night gets in, and it does not wash out.', 'You want the lake? Everybody wants the lake. Nobody has ever wanted to look at it twice.'],
         ['That is no mountain in the middle. It is what is left of the ink. It was taller when I was young.'],
@@ -126,6 +170,7 @@ export const INKSTONE: Region = {
   shape: (x, z, path) => {
     let h = shape(x, z, path);
     h = lerp(SHOULDER, h, smooth(13, 28, dist2(x, z, 190, -80)));
+    h = lerp(STUDIO.level, h, smooth(5, 12, dist2(x, z, FIRST.x, FIRST.z)));
     h = lerp(STUDIO.level, h, smooth(38, 54, dist2(x, z, STUDIO.x, STUDIO.z - 8)));
     return h;
   },

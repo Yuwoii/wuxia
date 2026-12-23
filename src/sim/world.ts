@@ -2,7 +2,7 @@ import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
 import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
 import { Land } from './terrain';
-import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, PAINT, REALMS, TICK, TIER, TRIBULATION } from './tuning';
+import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, LINE, PAINT, REALMS, SPARED, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
 import { stepEnemy } from './enemies';
@@ -24,6 +24,14 @@ export interface Boss {
   phase: number;
   /** Radius of the arena that is still painted. */
   floor: number;
+}
+
+/** A draft is only outlines, except around the moment he strikes and while he reels. */
+export function solid(e: Enemy) {
+  if (e.kind !== 'draft') return true;
+  if (e.state === 'windup') return e.t > e.windup * 0.5;
+  if (e.state === 'recover') return e.t < e.attack!.recover * 0.7;
+  return e.state === 'stagger' || e.state === 'dead';
 }
 
 export class World {
@@ -55,6 +63,8 @@ export class World {
   readonly takenHerbs = new Set<number>();
   /** Last dry footing, for climbing out of water. */
   safe = { x: 0, y: 0, z: 0 };
+  /** When each enemy was last run into by a rider. */
+  readonly rammed = new Map<number, number>();
   /** How often each person has been spoken to. */
   readonly talked = new Map<string, number>();
   private nextId = 1;
@@ -111,6 +121,16 @@ export class World {
     this.player.yaw = this.region.spawn.yaw;
     this.placeAtShrine();
     this.emit({ type: 'travel', region: id });
+  }
+
+  /** Essence that ends this realm here. */
+  get need() {
+    return this.region.shrines[this.goalShrine]?.essence ?? this.realm.need;
+  }
+
+  /** The wind blows over the Inkstone until its boss is beaten. */
+  get windy() {
+    return !!this.region.wind && !this.fallen.has(this.region.id);
   }
 
   get realm() {
@@ -198,6 +218,38 @@ export class World {
     const bridge: Painted = {
       id: this.id(), ax, ay: p.y, az, bx: p.x + Math.sin(aim) * length, by: p.y + rise, bz: p.z + Math.cos(aim) * length, length: length + back, t: 0,
     };
+    this.painted.push(bridge);
+    if (this.painted.length > PAINT.most) this.fade(this.painted[0]);
+    this.emit({ type: 'paint', bridge });
+  }
+
+  /** The sketched line that starts nearest to the player's feet and leads where the eyes point. */
+  sketchTarget(yaw: number): { line: number; back: boolean } | null {
+    const p = this.player;
+    if (p.realm < LINE.realm || this.boss || this.tribulation) return null;
+    let best: { line: number; back: boolean } | null = null;
+    let score = Infinity;
+    (this.region.sketch ?? []).forEach((s, line) => {
+      if (this.painted.some((b) => b.line === line && b.t < LINE.life - 4)) return;
+      for (const back of [false, true]) {
+        const [x, y, z, tx, tz] = back ? [s.bx, s.by, s.bz, s.ax, s.az] : [s.ax, s.ay, s.az, s.bx, s.bz];
+        const d = dist2(p.x, p.z, x, z);
+        const off = Math.abs(angleDelta(yaw, yawTo(p.x, p.z, tx, tz)));
+        if (d > LINE.reach || Math.abs(p.y - y) > 3.5 || off > LINE.cone || d + off * 4 >= score) continue;
+        score = d + off * 4;
+        best = { line, back };
+      }
+    });
+    return best;
+  }
+
+  /** Lays ink along a sketched line, and it holds for a while. */
+  ink({ line, back }: { line: number; back: boolean }) {
+    const s = this.region.sketch![line];
+    const old = this.painted.find((b) => b.line === line);
+    if (old) this.fade(old);
+    const [ax, ay, az, bx, by, bz] = back ? [s.bx, s.by, s.bz, s.ax, s.ay, s.az] : [s.ax, s.ay, s.az, s.bx, s.by, s.bz];
+    const bridge: Painted = { id: this.id(), ax, ay, az, bx, by, bz, length: dist2(ax, az, bx, bz), t: 0, life: LINE.life, line };
     this.painted.push(bridge);
     if (this.painted.length > PAINT.most) this.fade(this.painted[0]);
     this.emit({ type: 'paint', bridge });
@@ -317,7 +369,7 @@ export class World {
 
   gainEssence(amount: number) {
     const p = this.player;
-    const need = this.realm.need;
+    const { need } = this;
     if (amount <= 0 || !Number.isFinite(need) || p.essence >= need) return;
     p.essence = Math.min(need, p.essence + amount);
     this.emit({ type: 'essence', amount });
@@ -326,6 +378,11 @@ export class World {
 
   hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean) {
     if (e.state === 'dead') return;
+    if (!solid(e)) {
+      e.alert = true;
+      this.emit({ type: 'pass', enemy: e.id });
+      return;
+    }
     const def = ENEMIES[e.kind];
     const dealt = Math.round(damage * this.realm.power * (e.state === 'stagger' ? 1.35 : 1) * (0.92 + this.rng() * 0.16));
     e.hp -= dealt;
@@ -341,6 +398,14 @@ export class World {
       this.dropStrikes(e.id);
       this.gainEssence(def.essence);
       if (e === this.boss?.enemy) this.winBoss();
+      // Ink that is cut runs in two.
+      if (e.kind === 'blot') for (const side of [-1, 1]) {
+        const at = [e.x + Math.cos(e.yaw) * side * 1.3, e.z - Math.sin(e.yaw) * side * 1.3] as const;
+        const half = this.spawn('droplet', ...(this.blocked(...at, e.y, 1) ? ([e.x, e.z] as const) : at), e.y + 1);
+        half.alert = true;
+        half.yaw = e.yaw;
+        half.rest = 1.1;
+      }
     } else if (e.poise >= def.poise) {
       this.stagger(e);
     }
@@ -348,6 +413,7 @@ export class World {
 
   stagger(e: Enemy) {
     e.state = 'stagger';
+    e.leap = undefined;
     e.t = 0;
     e.poise = 0;
     e.attack = null;
@@ -362,6 +428,7 @@ export class World {
 
   /** Is there sky over this place for a sword to hold on to? */
   hasSky(x: number, z: number) {
+    if (this.windy) return false;
     const { beacons } = this.region;
     return !beacons || beacons.some((b) => this.litBeacons.has(b.id) && dist2(x, z, b.x, b.z) < b.r);
   }
@@ -385,14 +452,14 @@ export class World {
   }
 
   get canBreakThrough() {
-    return this.fullness >= 1 && (Number.isFinite(this.realm.need) || this.goalShrine >= 0);
+    return this.fullness >= 1 && (Number.isFinite(this.need) || this.goalShrine >= 0);
   }
 
   /** 0..1, how close the realm is to its end: by essence, or by beacons where a shrine asks for them. */
   get fullness() {
     const asks = this.region.shrines[this.goalShrine]?.beacons;
     if (asks) return Math.min(1, this.litBeacons.size / asks);
-    return Number.isFinite(this.realm.need) ? this.player.essence / this.realm.need : 1;
+    return Number.isFinite(this.need) ? Math.min(1, this.player.essence / this.need) : 1;
   }
 
   interact() {
@@ -452,7 +519,7 @@ export class World {
       return;
     }
     stepPlayer(this, input, TICK);
-    for (const b of [...this.painted]) if ((b.t += TICK) > PAINT.life) this.fade(b);
+    for (const b of [...this.painted]) if ((b.t += TICK) > (b.life ?? PAINT.life)) this.fade(b);
     for (const e of this.enemies) {
       if (e.state === 'dead') {
         e.t += TICK;
@@ -461,7 +528,7 @@ export class World {
       if (this.tribulation) continue;
       if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, TICK);
     }
-    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5 || e.kind === 'lastlamp');
+    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5 || SPARED.includes(e.kind));
     this.stepStrikes();
     this.stepShots();
     if (this.tribulation) this.stepTribulation(this.tribulation);
@@ -472,7 +539,7 @@ export class World {
 
   private respawn() {
     const p = this.player;
-    if (Number.isFinite(this.realm.need) && p.essence < this.realm.need) p.essence = Math.floor(p.essence * (1 - DEATH_ESSENCE_LOSS));
+    if (Number.isFinite(this.need) && p.essence < this.need) p.essence = Math.floor(p.essence * (1 - DEATH_ESSENCE_LOSS));
     p.herbs = Math.max(p.herbs, 4);
     this.placeAtShrine();
     this.emit({ type: 'respawn' });

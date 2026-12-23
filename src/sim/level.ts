@@ -33,6 +33,10 @@ export interface Region {
   walls?: Mesa[];
   /** Where the region's boss fights. */
   arena?: Arena;
+  /** Lines the painter sketched and never inked. First Line can stand on them. */
+  sketch?: Sketch[];
+  /** Set where a freezing wind blows until the boss is beaten: no sword flies, and ink holds only on a sketched line. */
+  wind?: boolean;
   /** How high a sword can climb. */
   ceiling?: number;
   /** Where the ferry waits. */
@@ -71,6 +75,12 @@ export interface Arena {
   opening: string;
   phases: [title: string, text: string][];
   won: [seal: string, title: string, text: string];
+}
+
+/** From a to b, and it can be inked from either end. */
+export interface Sketch {
+  ax: number; ay: number; az: number;
+  bx: number; by: number; bz: number;
 }
 
 export interface Lamp {
@@ -145,6 +155,8 @@ export interface Shrine {
   realm?: number;
   /** How many beacons must burn before the realm can end, in place of essence. */
   beacons?: number;
+  /** How much essence the realm needs, where the realm itself does not say. */
+  essence?: number;
   /** The character cut into the stone. */
   seal: string;
   x: number;
@@ -254,7 +266,7 @@ function scatterPinnacles(): Mesa[] {
 export const PINNACLES = scatterPinnacles();
 export const MESAS: Mesa[] = [...STAIRS, ...FLOATING, PEAK, ...PINNACLES];
 
-export type EnemyKind = 'bandit' | 'archer' | 'wolf' | 'guardian' | 'wraith' | 'shade' | 'abbot' | 'snuffer' | 'moth' | 'husk' | 'lastlamp';
+export type EnemyKind = 'bandit' | 'archer' | 'wolf' | 'guardian' | 'wraith' | 'shade' | 'abbot' | 'snuffer' | 'moth' | 'husk' | 'lastlamp' | 'draft' | 'blot' | 'droplet' | 'sealer' | 'copyist';
 
 export interface Spawn {
   kind: EnemyKind;

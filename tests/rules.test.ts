@@ -186,20 +186,95 @@ describe('the Inkstone', () => {
     for (const s of [...w.region.npcs, ...w.region.props, ...w.region.shrines, ...w.region.herbs]) expect(w.floor(s.x, s.z, 90), `${'kind' in s ? s.kind : s.id} at ${s.x}`).toBeGreaterThan(0.4);
   });
 
-  it('parts the shoulder from the terrace by a crack too wide to leap', () => {
+  /** From the shoulder over the crack. Returns true with footing on the terrace. */
+  const cross = (w: World, x: number, z: number, input: (t: number) => Partial<Input>) => {
     const p = w.player;
-    for (const [x, z] of [[150, -100], [130, -92], [176, -112]]) {
-      put(w, x, z);
-      expect(p.y).toBeGreaterThan(30);
-      let fell = false;
-      run(w, 9, (t) => {
-        fell ||= p.y < 5;
-        // Until the fall, there must be no footing beyond.
-        if (!fell && p.grounded) expect(p.x * 0.67 + (p.z + 10) * 0.74, `from ${x},${z}`).toBeGreaterThan(0);
-        return { mx: -0.6, mz: -0.8, sprint: true, jump: Math.floor(t * 60) % 14 === 0, jumpHeld: true };
-      });
-      expect(fell, `from ${x},${z}`).toBe(true);
+    put(w, x, z);
+    expect(p.y).toBeGreaterThan(30);
+    let over = false;
+    let fell = false;
+    run(w, 9, (t) => {
+      only(w);
+      fell ||= p.y < 5;
+      over ||= !fell && p.grounded && p.x * 0.67 + (p.z + 10) * 0.74 < 0;
+      return { mx: -0.67, mz: -0.74, yaw: Math.atan2(-0.67, -0.74), ...input(t) };
+    });
+    return over;
+  };
+  const edges: [number, number][] = [[186, -86], [150, -100], [130, -92], [176, -112]];
+
+  it('has a crack too wide for legs, wings or bridges', () => {
+    for (const realm of [1, 5]) for (const [x, z] of edges) {
+      const w = start({ region: 'inkstone', realm });
+      const tick = (t: number, n: number, k = 0) => Math.floor(t * 60) % n === k;
+      expect(cross(w, x, z, (t) => ({ sprint: true, jump: tick(t, 14), jumpHeld: true })), `leap ${x}`).toBe(false);
+      expect(cross(w, x, z, (t) => ({ sprint: true, jump: tick(t, 14), jumpHeld: true, dodge: tick(t, 30, 9), fly: tick(t, 25), paint: tick(t, 31), echo: tick(t, 37) })), `all ${x}`).toBe(false);
     }
+  });
+
+  it('lets Wild Goose ride down from the shoulder and leap it', () => {
+    const w = start({ region: 'inkstone', realm: 6 });
+    let top = 0;
+    let gone = false;
+    const over = cross(w, 186, -86, (t) => {
+      const p = w.player;
+      top = Math.max(top, Math.hypot(p.vx, p.vz));
+      // Leap at the lip.
+      const lip = !gone && p.state === 'ride' && p.x * 0.67 + (p.z + 10) * 0.74 < 24;
+      gone ||= lip;
+      return { fly: t < TICK / 2, jump: lip };
+    });
+    expect(top).toBeGreaterThan(18);
+    expect(over).toBe(true);
+  });
+
+  it('rides faster downhill than on the flat, and never gains height by it', () => {
+    const w = start({ region: 'inkstone', realm: 6 });
+    const p = w.player;
+    const ride = (x: number, z: number, mx: number, mz: number) => {
+      put(w, x, z);
+      let best = 0;
+      run(w, 5, (t) => {
+        best = Math.max(best, Math.hypot(p.vx, p.vz));
+        return { mx, mz, fly: t < TICK / 2 };
+      });
+      return best;
+    };
+    expect(ride(0, 190, -0.4, -0.9)).toBeLessThan(20);
+    expect(ride(184, 20, -1, -0.1)).toBeGreaterThan(30);
+    ride(60, 100, 0.8, -0.2);
+    expect(p.y).toBeLessThan(45);
+  });
+
+  it('freezes the brush, except along a sketched line from First Line on', () => {
+    for (const realm of [5, 6, 7]) {
+      const w = start({ region: 'inkstone', realm });
+      const s = w.region.sketch![0];
+      put(w, s.ax, s.az);
+      const yaw = Math.atan2(s.bx - s.ax, s.bz - s.az);
+      run(w, 0.1, (t) => ({ yaw, paint: t < TICK / 2 }));
+      expect(w.painted.length, `realm ${realm}`).toBe(realm === 7 ? 1 : 0);
+    }
+  });
+
+  it('can be climbed to the top of the stick along the sketch', () => {
+    const w = start({ region: 'inkstone', realm: 7 });
+    const p = w.player;
+    const lines = w.region.sketch!;
+    put(w, lines[0].ax, lines[0].az);
+    for (const s of lines) {
+      const yaw = Math.atan2(s.bx - s.ax, s.bz - s.az);
+      let inked: boolean = false;
+      for (let t = 0; t < 14 && Math.hypot(p.x - s.bx, p.z - s.bz) > 1; t += TICK) {
+        const [x, z] = inked && w.drawn(w.painted.at(-1)!) > 0.3 ? [s.bx, s.bz] : [s.ax, s.az];
+        const d = Math.hypot(x - p.x, z - p.z);
+        const paint: boolean = !inked && d < 1;
+        inked ||= paint;
+        w.step({ ...idleInput(), yaw, mx: (x - p.x) / Math.max(1, d), mz: (z - p.z) / Math.max(1, d), sprint: true, paint });
+      }
+      expect(p.y, `to ${s.bx.toFixed(0)},${s.bz.toFixed(0)}`).toBeCloseTo(s.by, 0);
+    }
+    expect(p.y).toBeCloseTo(84, 0);
   });
 });
 

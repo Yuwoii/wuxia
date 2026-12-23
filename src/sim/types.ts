@@ -31,7 +31,7 @@ export const idleInput = (): Input => ({
 });
 
 export type PlayerState =
-  | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'echo' | 'meditate' | 'sink' | 'dead';
+  | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'ride' | 'echo' | 'meditate' | 'sink' | 'dead';
 
 export interface Player {
   x: number; y: number; z: number;
@@ -94,6 +94,8 @@ export interface Enemy {
   alert: boolean;
   /** Seconds of forward dash left. */
   dash: number;
+  /** Where a leap starts and ends. */
+  leap?: { x: number; z: number; toX: number; toZ: number };
 }
 
 /** A coming hit, drawn on the ground until it lands. */
@@ -132,11 +134,16 @@ export interface Painted {
   bx: number; by: number; bz: number;
   length: number;
   t: number;
+  /** Seconds until it runs, when not the usual. */
+  life?: number;
+  /** The sketched line it follows, if any. */
+  line?: number;
 }
 
 export type GameEvent =
   | { type: 'swing'; combo: number }
   | { type: 'hit'; x: number; y: number; z: number; damage: number; heavy: boolean; enemy: number; killed: boolean }
+  | { type: 'pass'; enemy: number }
   | { type: 'hurt'; damage: number }
   | { type: 'block' } | { type: 'deflect'; x: number; y: number; z: number }
   | { type: 'jump'; second: boolean } | { type: 'land'; speed: number } | { type: 'plunge' }
@@ -153,7 +160,7 @@ export type GameEvent =
   | { type: 'rest'; shrine: number }
   | { type: 'tribulation' } | { type: 'tribulationFailed' }
   | { type: 'breakthrough'; realm: number }
-  | { type: 'fly'; on: boolean }
+  | { type: 'fly'; on: boolean } | { type: 'ride'; on: boolean } | { type: 'launch'; speed: number }
   | { type: 'echo'; x: number; y: number; z: number; toX: number; toY: number; toZ: number } | { type: 'echoed' }
   | { type: 'paint'; bridge: Painted } | { type: 'faded'; bridge: Painted }
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
