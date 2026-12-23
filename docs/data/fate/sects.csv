@@ -1,0 +1,5 @@
+Name,Region,Keeper,Way,TrialRule,TrialNeed,TrialSeconds,TrialFoes,Bribe,MostKarma,MostKills,Exposes
+"yong","valley","elder","right","return",3,75,"guardian",30,40,2,true
+"sleeves","valley","sleeve","crooked","win",3,60,"bandit bandit bandit",20,-1,-1,true
+"borrowed","valley","borrower","dark","win",4,50,"wolf wolf wolf wolf",40,-1,-1,true
+"beggars","valley","beggar","","endure",3,60,"bandit",0,-1,-1,false

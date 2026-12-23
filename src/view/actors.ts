@@ -390,7 +390,7 @@ const MOVES: Record<string, [string, string]> = {
 const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1.95, wraith: 1.12, snuffer: 1.22, lastlamp: 1.6, sealer: 1.95, copyist: 1.6 };
 /** Attacks that look different in other hands. */
 const OWN: Partial<Record<Enemy['kind'], Record<string, [string, string]>>> = {
-  lastlamp: { sweep: MOVES.reap }, copyist: { rain: ['rainCopy', 'rainBlow'] },
+  lastlamp: { sweep: MOVES.reap }, demon: { rain: ['rainCopy', 'rainBlow'] }, copyist: { rain: ['rainCopy', 'rainBlow'] },
 };
 /** How those end who do not fall down. */
 const ENDS: Partial<Record<Enemy['kind'], string>> = { lastlamp: 'kneel', copyist: 'sit' };

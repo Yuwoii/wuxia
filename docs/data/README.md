@@ -20,6 +20,7 @@ the CSV files. Ranks count from 0. In `checks.json`, `place` counts everything f
 | `vessels.csv` | one of eight vessels: what one point, ten, 25, and 25 on the circuit give |
 | `ways.csv` | one of twelve options, three for each of four moves. Its numbers are in `rules.json` under `ways` |
 | `trials.csv`, `twists.csv` | the storm into a tier; a rule for a repainted region |
+| `fate/` | birth, karma, ways, houses, storms and the heart demon, with a README of its own |
 | `swords.csv`, `robes.csv`, `treasures.csv` | a piece of gear; a gift of the story |
 | `foes.csv`, `attacks.csv` | an enemy; one of its attacks (`Phase`: from which phase of a boss, `Next`: what follows it) |
 | `rules.json` | everything that is no table: constants of movement and combat, the ending with its strokes and lines |

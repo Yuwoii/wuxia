@@ -1,0 +1,423 @@
+{
+ "gifts": [
+  {
+   "birth": {
+    "blood": "plain",
+    "body": "mortal",
+    "root": "middling"
+   },
+   "sect": null,
+   "is": {
+    "hp": 1,
+    "qi": 1,
+    "blade": 1,
+    "art": 1,
+    "flash": 1,
+    "insight": 1,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "plain",
+    "body": "mortal",
+    "root": "middling"
+   },
+   "sect": "yong",
+   "is": {
+    "hp": 1,
+    "qi": 1,
+    "blade": 1,
+    "art": 1,
+    "flash": 1,
+    "insight": 1,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "plain",
+    "body": "mortal",
+    "root": "middling"
+   },
+   "sect": "sleeves",
+   "is": {
+    "hp": 1,
+    "qi": 1,
+    "blade": 1,
+    "art": 1,
+    "flash": 1,
+    "insight": 0.9,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "plain",
+    "body": "mortal",
+    "root": "middling"
+   },
+   "sect": "borrowed",
+   "is": {
+    "hp": 1,
+    "qi": 1,
+    "blade": 1,
+    "art": 1,
+    "flash": 1,
+    "insight": 1,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "plain",
+    "body": "mortal",
+    "root": "middling"
+   },
+   "sect": "beggars",
+   "is": {
+    "hp": 0.9,
+    "qi": 0.9,
+    "blade": 0.9,
+    "art": 0.9,
+    "flash": 0.9,
+    "insight": 0.9,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "yin",
+    "body": "jade",
+    "root": "dull"
+   },
+   "sect": null,
+   "is": {
+    "hp": 1.15,
+    "qi": 0.85,
+    "blade": 1,
+    "art": 1,
+    "flash": 1,
+    "insight": 0.9,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "yin",
+    "body": "jade",
+    "root": "dull"
+   },
+   "sect": "yong",
+   "is": {
+    "hp": 1.15,
+    "qi": 0.85,
+    "blade": 1,
+    "art": 1,
+    "flash": 1,
+    "insight": 0.9,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "yin",
+    "body": "jade",
+    "root": "dull"
+   },
+   "sect": "sleeves",
+   "is": {
+    "hp": 1.15,
+    "qi": 0.85,
+    "blade": 1,
+    "art": 1,
+    "flash": 1,
+    "insight": 0.81,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "yin",
+    "body": "jade",
+    "root": "dull"
+   },
+   "sect": "borrowed",
+   "is": {
+    "hp": 1.15,
+    "qi": 0.85,
+    "blade": 1,
+    "art": 1,
+    "flash": 1,
+    "insight": 0.9,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "yin",
+    "body": "jade",
+    "root": "dull"
+   },
+   "sect": "beggars",
+   "is": {
+    "hp": 1.035,
+    "qi": 0.765,
+    "blade": 0.9,
+    "art": 0.9,
+    "flash": 0.9,
+    "insight": 0.81,
+    "intent": 1,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "chime",
+    "body": "flawless",
+    "root": "sharp"
+   },
+   "sect": null,
+   "is": {
+    "hp": 1.05,
+    "qi": 1.05,
+    "blade": 1.05,
+    "art": 1,
+    "flash": 1,
+    "insight": 1.15,
+    "intent": 1.15,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "chime",
+    "body": "flawless",
+    "root": "sharp"
+   },
+   "sect": "yong",
+   "is": {
+    "hp": 1.05,
+    "qi": 1.05,
+    "blade": 1.05,
+    "art": 1,
+    "flash": 1,
+    "insight": 1.15,
+    "intent": 1.15,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "chime",
+    "body": "flawless",
+    "root": "sharp"
+   },
+   "sect": "sleeves",
+   "is": {
+    "hp": 1.05,
+    "qi": 1.05,
+    "blade": 1.05,
+    "art": 1,
+    "flash": 1,
+    "insight": 1.035,
+    "intent": 1.15,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "chime",
+    "body": "flawless",
+    "root": "sharp"
+   },
+   "sect": "borrowed",
+   "is": {
+    "hp": 1.05,
+    "qi": 1.05,
+    "blade": 1.05,
+    "art": 1,
+    "flash": 1,
+    "insight": 1.15,
+    "intent": 1.15,
+    "deflect": 0
+   }
+  },
+  {
+   "birth": {
+    "blood": "chime",
+    "body": "flawless",
+    "root": "sharp"
+   },
+   "sect": "beggars",
+   "is": {
+    "hp": 0.9450000000000001,
+    "qi": 0.9450000000000001,
+    "blade": 0.9450000000000001,
+    "art": 0.9,
+    "flash": 0.9,
+    "insight": 1.035,
+    "intent": 1.15,
+    "deflect": 0
+   }
+  }
+ ],
+ "deeds": [
+  {
+   "deeds": [
+    "spare",
+    "spare",
+    "spare"
+   ],
+   "root": "middling",
+   "sect": null,
+   "karma": 0,
+   "way": "right",
+   "stillIn": null
+  },
+  {
+   "deeds": [
+    "kill",
+    "take",
+    "kill",
+    "spare",
+    "kill"
+   ],
+   "root": "middling",
+   "sect": null,
+   "karma": 35,
+   "way": "dark",
+   "stillIn": null
+  },
+  {
+   "deeds": [
+    "kill",
+    "take",
+    "take",
+    "take"
+   ],
+   "root": "dull",
+   "sect": null,
+   "karma": 12,
+   "way": "crooked",
+   "stillIn": null
+  },
+  {
+   "deeds": [
+    "kill",
+    "kill",
+    "take"
+   ],
+   "root": "middling",
+   "sect": "borrowed",
+   "karma": 42,
+   "way": null,
+   "stillIn": "borrowed"
+  },
+  {
+   "deeds": [
+    "kill",
+    "kill"
+   ],
+   "root": "middling",
+   "sect": "yong",
+   "karma": 24,
+   "way": null,
+   "stillIn": null
+  }
+ ],
+ "bolts": [
+  {
+   "karma": 0,
+   "is": 6
+  },
+  {
+   "karma": 9,
+   "is": 6
+  },
+  {
+   "karma": 10,
+   "is": 7
+  },
+  {
+   "karma": 45,
+   "is": 10
+  },
+  {
+   "karma": 80,
+   "is": 14
+  },
+  {
+   "karma": 200,
+   "is": 14
+  }
+ ],
+ "habits": [
+  {
+   "habits": [],
+   "one": [
+    "left"
+   ],
+   "two": [
+    "left"
+   ]
+  },
+  {
+   "habits": [
+    "left",
+    "left",
+    "left",
+    "right"
+   ],
+   "one": [
+    "left"
+   ],
+   "two": [
+    "left"
+   ]
+  },
+  {
+   "habits": [
+    "right",
+    "right",
+    "right",
+    "left",
+    "deflect",
+    "deflect",
+    "deflect",
+    "deflect"
+   ],
+   "one": [
+    "right"
+   ],
+   "two": [
+    "right",
+    "late"
+   ]
+  },
+  {
+   "habits": [
+    "deflect",
+    "deflect",
+    "deflect",
+    "deflect",
+    "deflect"
+   ],
+   "one": [
+    "late"
+   ],
+   "two": [
+    "late"
+   ]
+  }
+ ]
+}

@@ -22,7 +22,7 @@ and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
 | [HANDOVER](HANDOVER.md), [data](data/README.md) | How hero and foes behave, all numbers as tables, and recorded runs to check a rebuild against |
 | [CLIMB](CLIMB.md), [CULTIVATION](CULTIVATION.md) | What each of the 20 tiers brings, and how ranks, gates and vessels work |
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
-| `FATE.md`, on branch `claude/project-thread-67hzxz` | Birth, karma, storms, sects, the heart demon |
+| `FATE.md`, `data/fate/` | Birth, karma, storms, sects, the heart demon |
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
 | The beast path, being designed | Beast starters, marks, evolutions |
 | [STATUS](STATUS.md), [PLAN](PLAN.md) | The browser game: how its code works, and the first design of its regions |

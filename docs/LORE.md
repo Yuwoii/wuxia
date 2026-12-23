@@ -198,6 +198,16 @@ For the beast path, whose rules belong to its own thread.
 Manners: hands meet as fist and palm (抱拳), right fist in left palm. Elders are named by surname and age: 文老, 殷婆婆.
 A guest taps the table to thank for tea. Debts are repaid. Nobody strikes a person who is eating.
 
+## Birth, ways and doors
+Words in `src/lore/fate.ts`, rules in `FATE.md`.
+- **Three ways, three tips of the brush.** Orthodox 正道 writes with the upright tip 中鋒, unorthodox 旁門 with the slanted tip 偏鋒, demonic 魔道 is the ruined stroke 敗筆.
+- **Roots** 利根, 中根 and 鈍根 are how Buddhist teachers sort students. **Bodies** are 凡胎, 玉骨 and 無瑕, a jade without a flaw. **Blood** is 玄陰, 磬血, after the stone chime, or 凡血.
+- **Envy** 天妒: heaven is jealous of talent (天妒英才). The mark over the player is 嫉.
+- **Karma** is kept like the ledgers of merit and demerit 功過格 that households wrote in the Ming.
+- **House of Borrowed Ink 借墨宗**: Master Jie 借先生 drains what is left of the fallen. Others call them scrapers.
+- **The grudge.** When the white came, the villagers up the valley ran to the House of Yong and were told to wait. Third Aunt Meng 孟三娘 of the White Sleeves still says that word when she drinks. Elder Wen said it.
+- **Beggar Sect 丐幫**: Old Nine Bags 九袋翁 offers nothing, says so, and it is true. Nine bags are the rank of an elder in the tales.
+
 ## People
 
 | Name | Chinese | What they want |

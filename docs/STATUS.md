@@ -31,6 +31,14 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - `npx tsx tools/builds.ts` compares ways and plays two abuse bots that must not win. Run it after any change to guard, balance or combos.
 - `INSIGHT` in `tuning.ts` holds the prices. Measure before raising one: a boss that pays well turns the whole climb into one fight.
 
+## Fate
+Birth, karma, ways, the four houses, storms and the heart demon. The design and its limits are in `FATE.md`.
+- `src/sim/fate.ts` holds one `Fate` for each player, handed its player. It hears the events of each tick, so most of it touches no other file.
+  `src/sim/bouts.ts` is the ring for trials, rivals and the demon, `src/sim/sects.ts` the houses, `src/lore/fate.ts` every word.
+- Its gifts go through `World.gifts`. Whoever has not been born, joined or decided anything plays as before, and `fate.asks` must be true
+  before questions come up by themselves. The game sets it, bots and `?test` do not.
+- `npx tsx tools/fates.ts 24 all` measures builds against plain. `npx tsx tools/fateshots.ts` takes pictures while `npx vite preview` runs.
+
 ## Things to read
 - `src/lore/stones.ts` places 26 inscriptions, `src/lore/signs.ts` says what hangs on each house (same order as the region's buildings), and
   `src/view/signs.ts` draws both from one texture per region. `World.read` holds what was read, and the save keeps it.

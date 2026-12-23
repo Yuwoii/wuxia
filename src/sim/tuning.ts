@@ -297,6 +297,17 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
       atk({ name: 'leap', shape: 'circle', size: 3.4, windup: 0.95, recover: 0.8, damage: 25, min: 4, max: 14, weight: 2 }),
     ],
   },
+  // The player's own forms, in the player's own robe.
+  demon: {
+    name: 'Heart demon', hp: 1500, speed: 5.6, radius: 0.45, height: 1.8, essence: 0, poise: 300, sight: 60, keep: 2.8, rest: [0.5, 1.1],
+    attacks: [
+      atk({ name: 'cut', size: 3.2, spread: 2.2, windup: 0.55, recover: 0.12, damage: 15, max: 3.4, weight: 3, dash: 8, next: 'cut1' }),
+      atk({ name: 'cut1', size: 3.2, spread: 2.3, windup: 0.42, recover: 0.12, damage: 15, max: 0, weight: 0, dash: 8, next: 'cut2' }),
+      atk({ name: 'cut2', size: 4, spread: 2.8, windup: 0.55, recover: 0.95, damage: 22, max: 0, weight: 0, dash: 11 }),
+      atk({ name: 'crescent', shape: 'line', size: 20, spread: 1.4, windup: 0.75, recover: 0.6, damage: 19, min: 5, max: 40, shot: 24, weight: 1.5 }),
+      atk({ name: 'echo', shape: 'line', size: 14, spread: 2, windup: 0.8, recover: 0.8, damage: 23, min: 5, max: 15, dash: 40, weight: 2 }),
+    ],
+  },
   abbot: {
     name: 'The Pale Abbot', hp: 4600, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 320, sight: 80, keep: 3.4, rest: [0.45, 1],
     attacks: [
@@ -325,7 +336,7 @@ export const MANUAL = {
   /** The Last Stroke as a line of ink. */
   grave: { reach: 6 },
 };
-export const REEL: Partial<Record<EnemyKind, number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8, leisandan: 1.7, kuzhu: 1.7, yanjiu: 1.7, liuwuxian: 1.7, lubushu: 1.7 };
+export const REEL: Partial<Record<EnemyKind, number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8, leisandan: 1.7, kuzhu: 1.7, yanjiu: 1.7, liuwuxian: 1.7, lubushu: 1.7, demon: 2.2 };
 /** Bosses who do not die, and stay where they were beaten. */
 export const SPARED: EnemyKind[] = ['lastlamp', 'copyist'];
 /** Added per tier. */

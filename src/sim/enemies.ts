@@ -1,3 +1,4 @@
+import { foresee } from './bouts';
 import { giveUp, outgrown, stepYield } from './mercy';
 import { angleDelta, damp, dampAngle, dist2, yawTo } from './math';
 import { ENEMIES, GRAVITY, REEL, TIER, type Attack } from './tuning';
@@ -64,7 +65,10 @@ function begin(w: World, e: Enemy, a: Attack) {
     if (w.blocked(to.toX, to.toZ, e.y + 1.5, 1) || w.floor(to.toX, to.toZ, e.y + 2) < Math.max(0.2, e.y - 3)) to = { toX: e.x, toZ: e.z };
     e.leap = { x: e.x, z: e.z, ...to };
     strike(to.toX, to.toZ, { y: w.floor(to.toX, to.toZ, e.y + 2) });
-  } else if (!a.shot) strike(e.x, e.z);
+  } else if (!a.shot) {
+    if (e.kind === 'demon' && (a.name === 'cut1' || a.name === 'cut2')) foresee(w, e, p);
+    strike(e.x, e.z);
+  }
 }
 
 const PLACED = ['rain', 'cross', 'lamps', 'leap'];
@@ -72,7 +76,8 @@ const PLACED = ['rain', 'cross', 'lamps', 'leap'];
 /** A strike still being aimed turns with its owner. */
 function follow(w: World, e: Enemy) {
   for (const s of w.strikes) {
-    if (s.owner !== e.id || PLACED.includes(e.attack?.name ?? '')) continue;
+    // What the demon foresaw stays where it was drawn.
+    if (s.owner !== e.id || (e.kind === 'demon' && s.kind === 'brush') || PLACED.includes(e.attack?.name ?? '')) continue;
     s.x = e.x;
     s.y = e.y;
     s.z = e.z;

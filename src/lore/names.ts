@@ -51,7 +51,7 @@ export const FORMS = {
 export const TECHNIQUE_HAN = [FORMS.crescent.han, FORMS.ripple.han, FORMS.rain.han];
 
 export const PEOPLE: Record<string, string> = {
-  elder: '文老', ferryman: '老鮑', healer: '蘭姑', cook: '邱嬸', watchman: '阿榮', porter: '小陶', weaver: '舒織娘',
+  elder: '文老', ferryman: '老鮑', healer: '蘭姑', cook: '邱嬸', watchman: '阿榮', porter: '小陶', weaver: '舒織娘', sleeve: '孟三娘', borrower: '借先生', beggar: '九袋翁',
   lamplighter: '宋掌燈', tea: '哈媽媽', bridgekeeper: '刀叔', wayhouse: '殷婆婆',
 };
 
@@ -59,7 +59,7 @@ export const FOES: Record<EnemyKind, string> = {
   bandit: '白袖客', archer: '白羽', wolf: '墨狼', guardian: '石敢當', wraith: '水鬼', shade: '素影', abbot: '素塵上人',
   snuffer: '滅燭人', moth: '紙蛾', husk: '空燈', lastlamp: '宋晚',
   draft: '白描', blot: '潑墨', droplet: '墨滴', sealer: '鈐印將', copyist: '莫臨',
-  leisandan: '雷三擔', kuzhu: '苦竹師太', yanjiu: '燕九娘', liuwuxian: '柳無弦', lubushu: '陸不書',
+  leisandan: '雷三擔', kuzhu: '苦竹師太', yanjiu: '燕九娘', liuwuxian: '柳無弦', lubushu: '陸不書', demon: '心魔',
 };
 
 export const SHRINES: Record<Place, string[]> = {
