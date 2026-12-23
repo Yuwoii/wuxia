@@ -212,7 +212,7 @@ A few wing-beats, given back by any perch. Foes who are looked down on for too l
 | 16 to 19 | Far Water, One Blow, True Size, Over the Wall | New region. Duels of one blow. The great art at the size of the old books. Paint the last fight |
 | 20 | The Second Eye | Dotted by a friend, or by yourself over still water. Then leave the scroll, or stay |
 
-The demon with your own bare outline comes when [`FATE.md`](https://github.com/yuwoii/wuxia/pull/39) sends it, as for people.
+The demon with your own bare outline comes when [`FATE.md`](FATE.md) sends it, as for people.
 
 **Growths** fill the long way between evolutions III and IV. They come with the tier, change the starter's main move by one rule, and can be seen on the body. If a later form gives that move up, **the growth follows what replaced it**: two foes struck in one pass of the Dragon are slammed together, and a sound of the Fourth Master yelps and hides him.
 
@@ -224,7 +224,7 @@ The demon with your own bare outline comes when [`FATE.md`](https://github.com/y
 | Spider | **Glue Foot:** a line tied to wall or tree holds until used | **Hum:** a line hums before its foe strikes | **Two on a Line:** pull, and two foes crash together |
 | Bird | **Crest:** a perch startles the foe under it | **Night Feathers:** the first fall out of a long glide is not seen coming | **Trailing Thread:** fly close past a foe, and he is dragged after you |
 
-**What the chapters give** ([`JOURNEY.md`](https://github.com/yuwoii/wuxia/pull/42), tiers 3 to 9) hangs on moves that every beast has: a strike out of a sprint, a blow from above, a last-moment dodge, a finisher, the plain chain. So each gift is one rule for all beasts, with one
+**What the chapters give** ([`JOURNEY.md`](JOURNEY.md), tiers 3 to 9) hangs on moves that every beast has: a strike out of a sprint, a blow from above, a last-moment dodge, a finisher, the plain chain. So each gift is one rule for all beasts, with one
 line of its own for the snake: [`kept.csv`](data/beasts/kept.csv). In Round Hills the snake already **is** the cord, so there the tie learns to hold without it. *"You were expected. For lunch, sixty years ago."*
 
 ## Getting about

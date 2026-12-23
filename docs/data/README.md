@@ -16,10 +16,12 @@ the CSV files. Ranks count from 0. In `checks.json`, `place` counts everything f
 | File | One row is |
 |---|---|
 | `ranks.csv` | one of 600 ranks: its names, might, and the insight it takes to leave it (`Need`, -1 at the top) |
+| `journey.csv` | a chapter between tier 3 and the ending. **Written by hand, a plan full of guesses**, read by `tools/journey.ts` and not by a game. See `docs/JOURNEY.md` |
 | `tiers.csv`, `realms.csv` | a tier of the ladder; a realm, with health, qi, power, speeds and the rank that opens it |
 | `vessels.csv` | one of eight vessels: what one point, ten, 25, and 25 on the circuit give |
 | `ways.csv` | one of twelve options, three for each of four moves. Its numbers are in `rules.json` under `ways` |
 | `trials.csv`, `twists.csv` | the storm into a tier; a rule for a repainted region |
+| `fate/` | birth, karma, ways, houses, storms and the heart demon, with a README of its own |
 | `swords.csv`, `robes.csv`, `treasures.csv` | a piece of gear; a gift of the story |
 | `foes.csv`, `attacks.csv` | an enemy; one of its attacks (`Phase`: from which phase of a boss, `Next`: what follows it) |
 | `beasts/` | the beast path, with a README of its own. `beast_moves.csv` and `beast_forms.csv` are the snake of the proof, written by hand |

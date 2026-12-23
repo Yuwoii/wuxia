@@ -12,13 +12,16 @@ import type { Enemy, Save } from './sim/types';
 import type { World } from './sim/world';
 import { MASTERS } from './lore/masters';
 import { TITLE } from './lore/names';
-import { DINNER, FINISHED, GIFTS, LAST, OLD_SELVES, STROKES } from './lore/ending';
+import { DINNER, FINISHED, GIFTS, LAST, OLD_SELVES, STROKES as WORD } from './lore/ending';
 import { pieceOf, robesOpen, SWORDS, swordsOpen } from './sim/gear';
 import { strokeLength, TREASURE_TEXT } from './sim/ending';
 import { ALL_STONES, type Stone } from './lore/stones';
 import { rankName, showLadder } from './cultivation';
 import { TIERS } from './lore/ranks';
 import { brief, place, shown, TOP } from './sim/cultivation';
+import { showFate, showOffer } from './fate';
+import { ENVY, DEMON, PULSE, SECT_LORE, WAY_LORE } from './lore/fate';
+import { CHIME, STROKES, YIN } from './sim/fate';
 import { showJournal, showStone, yong } from './scroll';
 import './view/brush';
 import { heightOf } from './view/actors';
@@ -28,6 +31,7 @@ const html = /* html */ `
   <div class="self"><div class="seal"><span></span></div>
     <div class="bars"><div class="realm"><span><span class="name"></span></span><span class="herbs"></span></div>
       <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div><div class="bar intent" hidden><i class="now"></i></div>
+      <div class="blood" hidden><div class="bar"><i class="now"></i></div><span class="zh"></span></div>
       <button class="rank" data-press="ladder" aria-label="Cultivation"><span></span><b hidden></b><div class="bar climb"><i class="now"></i></div><em></em></button></div></div>
   <div class="numbers" aria-hidden="true"></div><div class="climbed" role="status"></div>
   <div class="goal"></div><div class="pin"></div><div class="lamp" hidden></div>
@@ -49,6 +53,7 @@ const html = /* html */ `
 </div>
 <div class="words" role="status"></div>
 <div class="talk"></div>
+<div class="cold" aria-hidden="true"></div>
 <div class="stone"></div>
 <div class="sheet title on"><div class="brush zh" lang="zh-Hant" aria-hidden="true"><b>${TITLE.han}</b><i>${TITLE.scroll}</i></div><div><h1>The Unpainted Peak</h1>
   <p>The mountain is a painting, and its painter stopped before the summit. Climb it anyway.</p>
@@ -64,9 +69,11 @@ const html = /* html */ `
   <div class="list"><kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look</span><kbd>Left click</kbd><span>Strike</span><kbd>Right click</kbd><span>Guard, or C</span>
     <kbd>Shift</kbd><span>Dodge, or fly fast</span><kbd>Space</kbd><span>Jump, or fly up</span><kbd>Q</kbd><span>Eat a herb</span><kbd>E</kbd><span>Talk, meditate</span>
     <kbd>1 2 3</kbd><span>Techniques</span><kbd>Tab</kbd><span>Lock on</span><kbd>F</kbd><span>Fly, or ride the snow</span><kbd>R</kbd><span>Step to a lamp</span><kbd>G</kbd><span>Paint a bridge, or ink a sketch</span><kbd>V</kbd><span>Cultivation</span><kbd>Esc</kbd><span>Pause</span></div>
-  <div class="row"><button class="go resume">Continue</button><button class="second mount">Cultivation</button><button class="second open">Journal</button></div></div>
+  <div class="row"><button class="go resume">Continue</button><button class="second mount">Cultivation</button><button class="second kismet">Fate</button><button class="second open">Journal</button></div></div>
   <div class="panel ladder" hidden><h2>Cultivation</h2><div class="rungs"></div><div class="row"><button class="go down">Back</button></div></div>
-  <div class="panel journal" hidden><h2>Journal</h2><div class="pages"></div><div class="row"><button class="go close">Back</button></div></div></div>`;
+  <div class="panel journal" hidden><h2>Journal</h2><div class="pages"></div><div class="row"><button class="go close">Back</button></div></div>
+  <div class="panel ladder fate" hidden><h2>Fate</h2><div class="lines"></div><div class="row"><button class="go back">Back</button></div></div></div>
+<div class="sheet offer"><div class="panel ladder"></div></div>`;
 
 export interface Settings {
   volume: number;
@@ -100,6 +107,10 @@ export class Interface {
   onSettings = () => {};
   /** The region was repainted from the cultivation screen. */
   onRepaint = () => {};
+  /** An answer was given on the card. */
+  onChoose = (_id: string) => {};
+  /** The player asks to have the pulse read. */
+  onRead = () => {};
   /** The dinner after the story is over, and it is day again. */
   onFed = () => {};
   private readonly root: HTMLElement;
@@ -148,6 +159,9 @@ export class Interface {
   /** The boss of this region had never been beaten when the fight began. */
   private first = true;
   private readonly did = new Set<string>();
+  /** The meaning of the cloud has been told once. */
+  private clouded = false;
+  private born = false;
 
   constructor(root: HTMLElement, private readonly controls: Controls, private readonly settings: Settings, private w: World, private canContinue: boolean) {
     this.root = root;
@@ -188,6 +202,8 @@ export class Interface {
     this.$('.open').onclick = () => this.journal(true);
     this.$('.close').onclick = () => this.journal(false);
     this.$('.mount').onclick = () => this.ladder(true);
+    this.$('.kismet').onclick = () => this.fate(true);
+    this.$('.back').onclick = () => this.fate(false);
     this.$('.down').onclick = () => this.ladder(false);
     this.$('.menu').onclick = () => this.onPause();
     this.$('.resume').onclick = () => this.onResume();
@@ -229,6 +245,7 @@ export class Interface {
   setWorld(w: World) {
     this.w = w;
     this.lesson = null;
+    this.asking();
     this.learned.clear();
     this.did.clear();
   }
@@ -246,6 +263,7 @@ export class Interface {
     this.$('.pause').classList.toggle('on', on);
     this.journal(false);
     this.ladder(false);
+    this.fate(false);
     if (on) this.$('.resume').focus();
   }
 
@@ -255,6 +273,24 @@ export class Interface {
     this.$('.panel').hidden = on;
     if (on) showJournal(this.$('.pages'), this.w, (s) => this.read(s));
     else this.read(null);
+  }
+
+  /** Turns the pause menu over to the fate page, or back. */
+  private fate(on: boolean) {
+    this.$('.panel.fate').hidden = !on;
+    this.$('.panel').hidden = on;
+    if (!on) return;
+    showFate(this.$('.fate .lines'), this.w, () => this.onRead());
+    this.$('.panel.fate').scrollTop = 0;
+  }
+
+  /** Puts the open question on its card, or takes the card away. */
+  asking() {
+    const { offer } = this.w.fate;
+    this.$('.offer').classList.toggle('on', !!offer);
+    if (!offer) return;
+    showOffer(this.$('.offer .panel'), offer, (id) => this.onChoose(id));
+    this.$('.offer button').focus({ preventScroll: true });
   }
 
   /** Turns the pause menu over to the cultivation screen, or back. */
@@ -376,7 +412,7 @@ export class Interface {
           break;
         }
         case 'write': this.words(e.stroke ? 'The brush again' : 'The whole word', 'Run each stroke from the red mark to its end, and stay out of the lightning', 5); break;
-        case 'stroke': if (e.n < 7) this.words(STROKES[e.n], '', 3.4); break;
+        case 'stroke': if (e.n < 7) this.words(WORD[e.n], '', 3.4); break;
         case 'oldSelf': {
           const self = OLD_SELVES[e.n];
           if (e.down) this.words(self.helper, '', 5);
@@ -397,6 +433,30 @@ export class Interface {
           break;
         case 'read': this.read(ALL_STONES.find((s) => s.id === e.id)!); break;
         case 'notice': this.say(e.text); break;
+        case 'envy': {
+          if (e.what === 'done' || e.what === 'clean') this.say(ENVY[e.what]);
+          else if (e.what === 'cloud' && this.clouded) this.say(ENVY.again);
+          else {
+            const [, title, text] = ENVY[e.what];
+            this.words(title, text, e.what === 'cloud' ? 7 : 3);
+            this.clouded = true;
+          }
+          break;
+        }
+        case 'born': if (!this.born) this.say(PULSE.where); this.born = true; break;
+        case 'path': this.words(WAY_LORE[e.path].name, `${WAY_LORE[e.path].good}. ${WAY_LORE[e.path].bad}.`, 5); break;
+        case 'sect': {
+          const l = SECT_LORE[e.id];
+          if (e.how === 'won' || e.how === 'bribed') this.words(l.name, l[e.how], 8);
+          else this.say(l[e.how]);
+          break;
+        }
+        case 'bout': if (e.kind === 'demon') this.words(DEMON.name, `${DEMON[this.w.bout!.readings[0]]} ${DEMON.opening}`, 5); break;
+        case 'demon': {
+          const [, title, text] = DEMON[e.how];
+          this.words(title, text, 5);
+          break;
+        }
         case 'yield': if (e.text) this.say(e.text); break;
         case 'spared': this.say(e.text); break;
         case 'lotus': this.say('A spirit lotus. While its essence burns in you, every fight teaches half as much again.'); break;
@@ -466,6 +526,24 @@ export class Interface {
     return true;
   }
 
+  /** What the blood holds, the ink over the wounds, and the strokes of the one word. */
+  private blood() {
+    const f = this.w.fate;
+    const { blood } = f.birth ?? {};
+    const cold = blood === 'yin' ? f.cold / 100 : 0;
+    const el = this.$('.blood');
+    const written = f.sect === 'yong' ? STROKES.map((s) => (f.strokes.has(s) ? '●' : '○')).join('') : '';
+    const marks = [f.cloud || f.storm ? 'Envied' : '', blood === 'chime' ? '●'.repeat(f.notes).padEnd(CHIME.most, '○') : '', written, f.hand ? 'Borrowed hand' : '', f.free ? 'Free technique' : ''].filter(Boolean).join(' ');
+    el.hidden = blood !== 'yin' && !marks;
+    el.classList.toggle('great', cold * 100 >= YIN.great);
+    (el.firstElementChild as HTMLElement).hidden = blood !== 'yin';
+    (el.querySelector('.now') as HTMLElement).style.transform = `scaleX(${cold.toFixed(3)})`;
+    const text = el.lastElementChild!;
+    if (text.textContent !== marks) text.textContent = marks;
+    this.$('.cold').style.opacity = String(Math.max(0, cold - 0.45) * 1.7);
+    this.$('.hp').style.setProperty('--wet', String(Math.min(1, f.wet / this.w.realm.hp)));
+  }
+
   update(dt: number, camera: THREE.Camera, lock: Enemy | null, look = { yaw: 0, pitch: 0 }) {
     const { w } = this;
     const p = w.player;
@@ -474,6 +552,7 @@ export class Interface {
     set('.hp .lag', p.hp / w.realm.hp);
     set('.qi .now', p.qi / w.realm.qi);
     const full = p.intent >= INTENT.full;
+    this.blood();
     this.$('.intent').hidden = p.realm < INTENT.realm;
     this.$('.intent').classList.toggle('full', full);
     set('.intent .now', p.intent / INTENT.full);
@@ -509,11 +588,12 @@ export class Interface {
 
     // Boss and storm share the place at the top.
     const top = this.$('.top');
-    const boss = w.boss?.enemy ?? w.duel?.enemy ?? w.writing?.self;
-    top.hidden = !boss && !w.tribulation && !w.writing;
+    const boss = w.boss?.enemy ?? w.duel?.enemy ?? w.writing?.self ?? (w.bout?.kind === 'demon' ? w.bout.foes[0] : undefined);
+    const trial = w.bout && w.bout.kind !== 'demon' ? w.bout : null;
+    top.hidden = !boss && !w.tribulation && !w.writing && !w.fate.storm && !trial;
     if (boss) {
       top.className = 'top';
-      text('.top span', w.duel ? w.duel.master.name : w.writing ? 'What was given up' : w.region.arena?.name ?? '');
+      text('.top span', w.duel ? w.duel.master.name : w.writing ? 'What was given up' : w.bout ? DEMON.name : w.region.arena?.name ?? '');
       set('.top .now', boss.hp / boss.maxHp);
       set('.top .lag', boss.hp / boss.maxHp);
     } else if (w.writing) {
@@ -526,9 +606,19 @@ export class Interface {
       text('.top span', 'Endure the storm');
       set('.top .now', 1 - w.tribulation.t / w.tribulation.dur);
       set('.top .lag', 0);
+    } else if (w.fate.storm) {
+      top.className = 'top storm';
+      text('.top span', 'Heaven is jealous');
+      set('.top .now', w.fate.storm.left / w.fate.storm.of);
+      set('.top .lag', 0);
+    } else if (trial) {
+      top.className = 'top storm';
+      text('.top span', `${trial.count} of ${trial.rule.need}`);
+      set('.top .now', 1 - trial.t / trial.rule.seconds);
+      set('.top .lag', 0);
     }
 
-    const goal = w.boss || w.duel || w.tribulation || w.writing ? null : objective(w);
+    const goal = w.boss || w.duel || w.bout || w.tribulation || w.writing ? null : objective(w);
     text('.goal', goal?.text ?? '');
     const pin = this.$('.pin');
     const d = goal ? Math.hypot(goal.x - p.x, goal.z - p.z) : 0;
@@ -576,7 +666,7 @@ export class Interface {
     act.classList.toggle('on', !!at);
     this.$('.hud').classList.toggle('asking', !!at);
     if (at) {
-      const what = at.kind === 'write' ? 'Write the whole word' : at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'mercy' ? 'Spare them' : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
+      const what = at.kind === 'write' ? 'Write the whole word' : at.kind === 'shrine' && w.fate.cloud ? 'Call the storm down' : at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'mercy' ? (at.enemy.why === 'demon' ? 'That is me' : at.enemy.last ? (this.controls.touch ? 'Spare them. Guard takes the purse' : 'Spare them    C  Take the purse    Strike to kill') : 'Spare them') : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
       const label = this.controls.touch ? what : `E  ${what}`;
       if (act.textContent !== label) act.textContent = label;
     }

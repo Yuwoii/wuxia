@@ -3,6 +3,8 @@
 *Second draft, 2026-12-23, after two critics: one as a player, one on rules and balance. `CULTIVATION.md` says how the ladder works today. This page says what
 fills it. `FATE.md` owns birth, body, karma, sects and pills, `LORE.md` owns the story. Only their opening tiers appear here. ■ is built.*
 
+**What carries tiers 3 to 9**, chapter by chapter, is in [JOURNEY.md](JOURNEY.md).
+
 **The story ends at tier 10** (phish, 2026-12-23: "tier 10 it is then"). By then a player has met every main system and gets a real ending. Tiers 11 to 20 are a
 further climb for those who want it.
 
@@ -21,14 +23,14 @@ Times are for a person at 170 insight a minute, half of what a steady bot earns.
 | Tier | From | The new thing | Also opens | Story |
 |---|---|---|---|---|
 | 1 浸骨 | 0:00 | ■ Ladder and first vessel | | The valley |
-| 2 舂筋 | 0:11 | ■ Way of the Five Strokes, ■ first trial | | The valley |
-| 3 凝膚 | 0:25 | Birth: blood (FATE) | ■ first place on the circuit. ■ Splashed Ink, once a boss is beaten | Gorge |
-| 4 焙血 | 0:41 | ■ Way of the Ink Shadow | Kneeling and karma (FATE). ■ Guest Players | The lake |
-| 5 礬身 | 1:00 | Pills (FATE) | First sword. Body and root (FATE). ■ Falling Seals | Rematch in the valley: the paper |
-| 6 燃燈 | 1:20 | ■ Way of the Crescent | ■ Second place on the circuit. A sect (FATE). ■ Night Walk | |
-| 7 聚煙 | 1:43 | The hanging scroll 立軸 | Heaven's envy (FATE). ■ In One Breath | Rematch in the gorge: the soot |
-| 8 和膠 | 2:08 | ■ Way of the Guard | First heart demon (FATE). ■ Bare Outline | |
-| 9 萬杵 | 2:38 | Robes | Uninvited storms (FATE). ■ Walking Thunder | Rematch at the lake: the inkstone |
+| 2 舂筋 | 0:11 | ■ Way of the Five Strokes, ■ first trial | ■ Birth: blood, body and root (FATE) | The valley |
+| 3 凝膚 | 0:25 | ■ The first heart demon (FATE), after three deeds | ■ first place on the circuit. ■ Splashed Ink, once a boss is beaten | Gorge |
+| 4 焙血 | 0:41 | ■ Way of the Ink Shadow | ■ Guest Players | The lake |
+| 5 礬身 | 1:00 | Pills (FATE) | First sword. ■ Heaven envies everyone from here (FATE). ■ Falling Seals | Rematch in the valley: the paper |
+| 6 燃燈 | 1:20 | ■ Way of the Crescent | ■ Second place on the circuit. ■ Night Walk | |
+| 7 聚煙 | 1:43 | The hanging scroll 立軸 | ■ In One Breath | Rematch in the gorge: the soot |
+| 8 和膠 | 2:08 | ■ Way of the Guard | ■ Bare Outline | |
+| 9 萬杵 | 2:38 | Robes | ■ Walking Thunder | Rematch at the lake: the inkstone |
 | 10 墨丹 | 3:12 | **The ending**: 永 in eight strokes | Choose the great art. ■ No Edge | The brush |
 | 11 採石 | 3:50 | Way of the Ripple | Second body, thunder marks (FATE) | The climb |
 | 12 開池 | 4:30 | Two twists at once, a pair that the player names | Collectors (FATE) | |
@@ -40,6 +42,8 @@ Times are for a person at 170 insight a minute, half of what a steady bot earns.
 | 18 忘筆 | 10:55 | Marks on the ground fade halfway. Stance and sound still tell | Blood 4 (FATE) | |
 | 19 畫外 | 12:34 | The player paints the last fight: three twists, one boss, one place | Way of the great art | |
 | 20 落款 | 14:25 | Signing the scroll. Its gate waits for the ending of the story | | End after 16:20 |
+
+The last of a band kneels from the first day, and the doors of the four houses in the valley stand open to whoever finds them (■, FATE).
 
 Until the fourth region exists, tiers 14 to 20 are thin. That is known, and the ladder there is short for that reason: the last tier takes two hours, not six.
 

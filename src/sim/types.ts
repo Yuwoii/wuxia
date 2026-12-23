@@ -1,4 +1,6 @@
+import type { FateSave } from './fate';
 import type { EnemyKind, Region } from './level';
+import type { Path, SectId } from './sects';
 import type { Step } from './cultivation';
 import type { Vessels } from './meridians';
 import type { TwistId } from './twists';
@@ -205,6 +207,8 @@ export interface Enemy {
   last?: boolean;
   /** Why he begs, for whoever decides what comes of it. */
   why?: string;
+  /** 0 to 100, how cold: half its pace from 50, and frozen at 100. */
+  chill?: number;
   gone?: boolean;
 }
 
@@ -264,8 +268,8 @@ export type GameEvent =
   | { type: 'wall'; side: number } | { type: 'rise' } | { type: 'lifted'; enemy: number } | { type: 'air'; combo: number } | { type: 'tread'; enemy: number }
   | { type: 'finish'; enemy: number } | { type: 'finished'; enemy: number; x: number; y: number; z: number }
   | { type: 'art' } | { type: 'artWave'; n: number } | { type: 'artEnd' } | { type: 'intentFull' }
-  | { type: 'hurt'; damage: number }
-  | { type: 'block' } | { type: 'deflect'; x: number; y: number; z: number }
+  | { type: 'hurt'; damage: number; /** By lightning. */ sky?: boolean }
+  | { type: 'block' } | { type: 'deflect'; x: number; y: number; z: number; /** Whose blow it was. */ enemy?: number; sky?: boolean }
   | { type: 'jump'; second: boolean } | { type: 'land'; speed: number } | { type: 'plunge' }
   | { type: 'dodge' } | { type: 'splash'; x: number; z: number } | { type: 'sink' }
   | { type: 'cast'; technique: number } | { type: 'ripple'; x: number; y: number; z: number } | { type: 'inkburst'; x: number; y: number; z: number }
@@ -291,6 +295,10 @@ export type GameEvent =
   | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'stem'; stem: number } | { type: 'fling'; stem: number } | { type: 'yield'; enemy: number; text: string } | { type: 'waited'; enemy: number } | { type: 'spared'; enemy: number; by: Player; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
+  | { type: 'offer' } | { type: 'born'; blood: string } | { type: 'path'; path: Path } | { type: 'sect'; id: SectId; how: 'won' | 'bribed' | 'lost' | 'settled' | 'expelled' }
+  | { type: 'bout'; kind: 'trial' | 'rival' | 'demon' } | { type: 'demon'; how: 'owned' | 'struck' } | { type: 'envy'; what: 'cloud' | 'breaks' | 'called' | 'done' | 'clean' }
+  | { type: 'frost'; x: number; y: number; z: number; r: number; great: boolean } | { type: 'frozen'; x: number; y: number; z: number; /** 0 for the player. */ enemy: number }
+  | { type: 'chime'; x: number; y: number; z: number; notes: number } | { type: 'yong'; x: number; y: number; z: number }
   | { type: 'earned'; id: GearId } | { type: 'treasure'; id: TreasureId } | { type: 'write'; stroke: number } | { type: 'stroke'; n: number } | { type: 'oldSelf'; n: number; down: boolean } | { type: 'whole' } | { type: 'dinner' }
   | { type: 'died' } | { type: 'respawn' };
 
@@ -328,6 +336,8 @@ export interface Save {
   fresh?: boolean;
   /** The deepest level at which each region's boss was beaten. */
   deepest?: Partial<Record<Region['id'], number>>;
+  /** Birth, body, karma and house. Missing in saves from before there were any. */
+  fate?: Partial<FateSave>;
   /** The four treasures, and how far the end of the story has got. */
   treasures?: string[];
   earned?: string[];

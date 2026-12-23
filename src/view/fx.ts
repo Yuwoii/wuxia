@@ -337,6 +337,9 @@ class Bolt {
 }
 
 const SNOW = new THREE.Color('#c9d6ea');
+const FROST = new THREE.Color('#a4c3cd');
+const BRONZE = new THREE.Color('#b98a2f');
+const SEAL = new THREE.Color('#c9341f');
 
 /** Turns simulation events into ink. */
 export class Effects {
@@ -578,6 +581,28 @@ export class Effects {
           this.ring(e.x, e.y + 0.3, e.z, 5, 0.75, new THREE.Color('#4d7f8c'));
           this.mist(e.x, e.y, e.z, 16, PAPER, 1.8, 6);
           this.shake = Math.max(this.shake, 0.35);
+          break;
+        case 'frost':
+          this.ring(e.x, e.y + 0.3, e.z, e.r + 0.6, 0.55, FROST);
+          this.splat(e.x, e.y + 0.8, e.z, e.great ? 46 : 20, FROST, e.great ? 10 : 6, 0.7, 4);
+          this.mist(e.x, e.y + 0.3, e.z, e.great ? 22 : 10, PAPER, 1.6, e.r);
+          if (e.great) this.shake = Math.max(this.shake, 0.3);
+          break;
+        case 'frozen':
+          this.ring(e.x, e.y + 0.2, e.z, 1.8, 0.4, FROST);
+          this.splat(e.x, e.y + 1, e.z, 26, FROST, 4, 0.8, 6);
+          this.mist(e.x, e.y + 0.6, e.z, 8, PAPER, 1.4, 1.5);
+          break;
+        case 'chime':
+          for (let i = 0; i < e.notes; i++) this.ring(e.x, e.y + 0.35 + i * 0.25, e.z, 3 + i * 1.2, 0.4 + i * 0.09, i % 2 ? BRONZE : INK);
+          this.splat(e.x, e.y + 1.1, e.z, e.notes * 7, BRONZE, 8, 0.5, 5);
+          this.shake = Math.max(this.shake, 0.05 * e.notes);
+          break;
+        case 'yong':
+          this.ring(e.x, e.y + 0.3, e.z, 8, 0.7, INK);
+          this.ring(e.x, e.y + 0.5, e.z, 5.5, 0.85, SEAL);
+          this.splat(e.x, e.y + 1, e.z, 60, INK, 11, 0.8, 6);
+          this.shake = Math.max(this.shake, 0.4);
           break;
         case 'inkburst':
           this.ring(e.x, e.y + 0.4, e.z, 3.5, 0.45, INK);
