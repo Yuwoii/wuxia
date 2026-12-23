@@ -15,14 +15,14 @@ export interface Twist {
 }
 
 export const TWISTS: Twist[] = [
-  { id: 'splash', han: '潑墨', name: 'Splashed Ink', rule: 'Whoever falls splashes into two droplets', tier: 2, teach: 1 },
-  { id: 'guests', han: '客串', name: 'Guest Players', rule: 'Foes from other paintings have come to play', tier: 3, teach: 1.05 },
-  { id: 'seals', han: '落印', name: 'Falling Seals', rule: 'The ground burns twice where a foe falls', tier: 4, teach: 1.05 },
-  { id: 'night', han: '夜行', name: 'Night Walk', rule: 'Foes see little. One that has not seen you falls to a single stroke', tier: 5, teach: 1 },
-  { id: 'breath', han: '一氣呵成', name: 'In One Breath', rule: 'No herbs, and qi does not return. Every kill gives back both', tier: 6, teach: 1.2 },
-  { id: 'outline', han: '白描', name: 'Bare Outline', rule: 'Foes can be cut only while they strike or reel', tier: 7, teach: 1.25 },
-  { id: 'thunder', han: '天雷', name: 'Walking Thunder', rule: 'Lightning follows every fight, and strikes foes too', tier: 8, teach: 1.15 },
-  { id: 'edgeless', han: '無鋒', name: 'No Edge', rule: 'Blades hardly cut, but throw foes off balance. Finish them on their knees', tier: 9, teach: 1.2 },
+  { id: 'splash', han: '潑墨', name: 'Splitting Ink', rule: 'Every enemy you kill splits into two small ink droplets that attack you', tier: 2, teach: 1 },
+  { id: 'guests', han: '客串', name: 'Uninvited Guests', rule: 'Enemies from other regions take the place of the usual ones', tier: 3, teach: 1.05 },
+  { id: 'seals', han: '落印', name: 'Burning Ground', rule: 'The ground where an enemy dies bursts into flame twice. Step away from it', tier: 4, teach: 1.05 },
+  { id: 'night', han: '夜行', name: 'Night Raid', rule: 'Enemies see less than half as far. Strike one that has not noticed you for 4 times the damage', tier: 5, teach: 1 },
+  { id: 'breath', han: '一氣呵成', name: 'Single Breath', rule: 'You cannot eat herbs and your qi does not recover. Every kill restores health and qi', tier: 6, teach: 1.2 },
+  { id: 'outline', han: '白描', name: 'Phantom Bodies', rule: 'You can only hurt enemies while they attack or stagger', tier: 7, teach: 1.25 },
+  { id: 'thunder', han: '天雷', name: 'Heavenly Thunder', rule: 'Lightning strikes every 4 seconds during a fight. It hits enemies too', tier: 8, teach: 1.15 },
+  { id: 'edgeless', han: '無鋒', name: 'Blunt Blades', rule: 'Your cuts deal very little damage, but break balance twice as fast. Kill enemies while they kneel', tier: 9, teach: 1.2 },
 ];
 export const twistOf = (id: TwistId | null) => TWISTS.find((t) => t.id === id) ?? null;
 

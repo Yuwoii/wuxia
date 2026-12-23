@@ -51,20 +51,88 @@ Before using a name, search for it. If it belongs to one novel or game, take ano
 
 ## Skill descriptions
 
-Two parts, always in this order.
+phish, 2026-12-23: "be concise in skill descriptions and wording, use measureable things like 2x damage, use same words for similar things like dash (bold) 2 meters".
 
-1. **What you do**, one sentence, present tense, a picture anyone could film. This is where the wuxia lives: strong verbs, sleeves, blades, qi, dust.
-2. **What it does**, one or two sentences in plain words, with the number if the player can act on it: metres, seconds, how many enemies. Damage and percent belong in the details view.
+Say what happens, with the number, and stop. The wuxia lives in the **name** of the skill and in the animation.
+
+1. **At most 30 words,** in short sentences. Start with a verb.
+2. **Order:** what you do, how far or wide, damage, then what it does to the enemy, then exceptions ("Elites: ...").
+3. **Everything that can be measured has a number,** in digits: `7 m`, `2 s`, `2.6x damage`, `50%`, `3 enemies`. No "far", "briefly", "a third".
+4. **1x damage is one basic cut** (the first cut of the combo, 10 damage). 1x balance damage is what that cut takes from the enemy's balance (10). Use `%` to change a value ("50% damage", "2x radius"). In the martial arts data write `{d}` and `{b}`, and the exporter puts the real numbers in.
+5. **A fixed term, always, whenever one fits.** Capitalised in the data, **bold with its number** on screens: "**Dash 5 m** back". Never a synonym.
+6. No reasons, no comparisons, no flavour in the rule.
 
 | Bad | Good |
 |---|---|
-| He is poisoned by his own hurry. | Poisoned enemies take damage each time they attack. |
-| A palm on his chest, and no swing at all. He flies six metres, and whatever or whoever he meets is struck as hard as he was. | You set your palm on his chest and release your qi. He is thrown 6 metres, and anyone he hits takes the same damage. |
-| You play nothing. All sound stops for a breath. | You strike all seven strings at once. Every enemy within 10 metres is stunned for 2 seconds. |
+| A palm on his chest, and no swing at all. He flies six metres, and whatever he meets is struck as hard as he was. | Instant palm strike. **1.6x** damage, **4.4x** balance damage and **Knockback 6 m**. Enemies hit by the target take the same damage. |
+| Leap back five metres right after a cut lands and slash across the place you left. | After a cut lands, **Dash 5 m** back and slash the spot you left. **2.2x** damage. |
+| You change places with your puppet in a blink. | **Blink** up to 10 m to trade places with your puppet. |
 
-Always the same word for the same thing: enemy, strike, deflect, dodge, block, balance, qi, sword intent, stagger, kneel. A rule never contains an image.
+### Fixed terms
 
-A heading that sums up a style or a form says what you do in it: "Catch the enemy's weapon and turn it against him", instead of "Take the blow out of his hand".
+One word, one meaning, for people, beasts, bloodlines and items. The list is `tools/terms.ts` (for Unreal: `docs/data/arts/terms.csv`), and `bold()` there marks the terms. If you need a term that is missing, add it there with its meaning.
+
+<!-- terms -->
+| Term | Meaning |
+|---|---|
+| *You move* | |
+| **Dash** | Move fast along the ground. Walls stop you. |
+| **Blink** | Appear at another place at once. Nothing on the way matters. |
+| **Leap** | Move through the air and land. |
+| *Enemy moves* | |
+| **Knockback** | Pushed away by this distance, or 3 m if the skill names none. |
+| **Pull** | Dragged toward you or the named point by this distance, or all the way if the skill names none. |
+| **Launch** | Thrown into the air. Cannot act until it lands. |
+| *Enemy loses control* | |
+| **Stun** | Cannot move or act. |
+| **Root** | Cannot move, can still attack. |
+| **Tether** | Tied to you or to another enemy. Cannot go farther away than the bond is long. |
+| **Knockdown** | Falls and cannot act for 1.5 s. |
+| **Interrupt** | Its current attack is cancelled. |
+| **Delay** | Its attack lands later by this time. |
+| **Redirect** | Its attack goes where you send it and can hit other enemies. |
+| **Disarm** | Has no weapon and cannot use weapon attacks. |
+| **Taunt** | Has to attack you. |
+| **Fear** | Backs away and does not attack. Common enemies only. |
+| **Kneel** | Balance is empty. The enemy is helpless and takes 1.35x damage. |
+| *Lasting effect* | |
+| **Venom** | Stacks up to 9. Each stack deals 0.5x damage and 0.4x balance damage every time the enemy attacks. |
+| **Burn** | 0.4x damage per second for 6 s. Spreads to enemies who touch. |
+| **Bleed** | Stacks up to 4. Each stack deals 0.3x damage per metre the enemy moves. Each metre uses 1 stack. |
+| **Frost** | Stacks up to 9. A Counter Cut shatters all stacks for 1.4x damage and 0.8x balance damage each. |
+| **Charged** | The next lightning nearby jumps to this enemy for 1.2x damage and 0.8x balance damage. |
+| *Defence* | |
+| **Invincible** | Nothing can hurt you. |
+| **Unstoppable** | Hits still hurt, but cannot move or Interrupt you. |
+| *Input* | |
+| **Hold** | Keep the key pressed. The skill goes off when you let go. |
+| **Recast** | Press the same key again. |
+<!-- /terms -->
+
+| Do not write | Write |
+|---|---|
+| spring, rush, lunge, slide or glide a distance | Dash 5 m |
+| teleport, change places, vanish and appear | Blink |
+| throw back, fling away, hurl, push away | Knockback 6 m |
+| drag, draw in, reel in | Pull |
+| numb, dazed, paralysed, helpless | Stun 2 s |
+| tied, held, pinned, frozen to the spot | Root 2 s |
+| tied to each other, bound together | Tether |
+| trip, topple, sweep off the feet | Knockdown |
+| break off, stop or cancel its attack | Interrupt |
+| slow its attack down | Delay |
+| steer or turn its attack | Redirect |
+| provoke, lure, call | Taunt |
+| afraid, flees, gives ground | Fear |
+| Burning, set alight | Burn |
+| Bleeding, a count of blood | Bleed, 2 stacks |
+| layers, counts (of a lasting effect) | stacks |
+| cannot be hurt, protected | Invincible |
+
+**Other words that never change:** enemy (light enemy, common enemy, elite, boss), cut, attack (light, heavy), deflect, dodge, guard, block, combo, balance, balance damage, qi, Intent, radius, stack. "Elites" includes bosses, unless bosses are named too.
+
+**A style may own one or two words** and explains them in its rule: Force (Wudang), Bell Layer (Vajra Temple), Wave (Broken String Valley), Wound (Blood Demon Cult), Counter Cut (Cold Moon Palace).
+
 A condition is an instruction: "Defeat 3 archers without being hit".
 
 ## Descriptions of sects, items and beasts

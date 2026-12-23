@@ -4,19 +4,19 @@
  "han": "斷弦谷",
  "hand": "strings",
  "about": "A hidden valley of musicians who kill with sound. They play for no patron and take few disciples. Travellers who hear a zither in the fog there turn back.",
- "answer": "Sends sound waves ahead so that two meet in the attacker as the blow falls.",
- "rule": "Your cuts send out sound waves that travel as fast as you run. Two waves hitting an enemy together shake them and interrupt a light enemy's attack.",
- "price": "A single wave deals little damage and arrives late. Blocking with the zither lets half the damage through.",
- "loop": "Play a note from five steps away and dodge in beside it. Play again next to the enemy so both waves hit at once, strike with the zither and get out.",
+ "answer": "Send sound waves ahead so 2 hit the attacker at once.",
+ "rule": "Your cuts send out Waves that move as fast as you run. If 2 Waves hit an enemy at the same time, they deal balance damage and Interrupt light enemies.",
+ "price": "1 Wave alone deals little damage. Blocking lets 50% of the damage through.",
+ "loop": "Send a Wave from 8 m away and dodge in beside it. Play again next to the enemy so both Waves hit at once, strike with the zither and get out.",
  "door": {
   "tier": 12,
   "who": "Zither Ghost Liu Wuxian, a blind master",
   "where": "The Bell Cliff in the gorge, beside the Bell Shrine",
-  "trial": "Liu Wuxian walks slowly toward the bell. Make two notes hit him at the same moment, three times, before he reaches it."
+  "trial": "Hit Liu Wuxian with 2 Waves at the same time, 3 times, before he reaches the bell."
  },
  "cuts": [
-  "Cut 4, Rolling Waves: you advance four metres while sweeping all strings, and the wave catches up with the last one.",
-  "Cut 5, Zither Breaks the Gate: you swing the zither into the enemy, and a new wave starts from their chest."
+  "Cut 4, Rolling Waves: move 4 m forward. Its Wave catches up with the last one.",
+  "Cut 5, Zither Breaks the Gate: hit with the zither. A Wave starts from the target."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Dragon's Low Song",
    "han": "龍吟",
    "verb": "linger",
-   "does": "A deep note sends a broad wave twelve metres at half your running speed. Overtake it and strike the enemy as it arrives.",
-   "home": "A line on the ground shows where your next wave will catch it.",
+   "does": "Send out a wide, slow Wave, 12 m at 50% of your running speed. {d} damage. Overtake it and hit the enemy as it arrives.",
+   "home": "A line on the ground shows where your next Wave will meet it.",
    "when": "Use it before the enemy is near you.",
    "kind": "circle",
    "use": "tap",
@@ -40,11 +40,11 @@
    "turns": [
     {
      "title": "Rising Tide",
-     "does": "The wave carries light enemies five metres along."
+     "does": "Carries light enemies 5 m along."
     },
     {
      "title": "Double Wave",
-     "does": "A second wave follows a second later. Each has three fifths of the strength."
+     "does": "Sends 2 Waves, 1 s apart, each with 60% damage."
     }
    ],
    "clips": 1,
@@ -55,8 +55,8 @@
    "title": "String of Severed Souls",
    "han": "斷魂弦",
    "verb": "snap",
-   "does": "Whip a string across everyone within three and a half metres. It adds two counts of Bleeding and sends out no wave.",
-   "home": "Within a second after two waves met in an enemy, the string cuts through their guard.",
+   "does": "Whip a string at all enemies within 3.5 m. {d} damage and 2 stacks of Bleed. Sends no Wave.",
+   "home": "Goes through guard for 1 s after 2 Waves meet in an enemy.",
    "when": "Use it when the enemy is too close for your waves.",
    "kind": "strike",
    "use": "tap",
@@ -67,15 +67,15 @@
    "damage": 22,
    "poise": 16,
    "asks": "numbers include one metre of Bleeding",
-   "state": "Bleeding",
+   "state": "Bleed",
    "turns": [
     {
      "title": "Binding String",
-     "does": "The string ties one enemy to the ground for two seconds."
+     "does": "Hits 1 enemy. Root 2 s."
     },
     {
      "title": "Four Strings as One",
-     "does": "Four strings hit one enemy in front of you and add four counts of Bleeding."
+     "does": "Hits 1 enemy in front of you. 4 stacks of Bleed."
     }
    ],
    "clips": 2,
@@ -86,8 +86,8 @@
    "title": "Silence the Strings",
    "han": "止弦",
    "verb": "hush",
-   "does": "All your waves stop for up to three seconds while you move. Press again to release them.",
-   "home": "You can play new waves while the others stand still.",
+   "does": "Stop all your Waves for up to 3 s. Recast to release them.",
+   "home": "You can send new Waves while the others are stopped.",
    "when": "Use it when your waves would arrive too early.",
    "kind": "self",
    "use": "again",
@@ -102,11 +102,11 @@
    "turns": [
     {
      "title": "Returning Echo",
-     "does": "The waves run back to where they came from."
+     "does": "The Waves go back to where they came from."
     },
     {
      "title": "Deathly Silence",
-     "does": "Common enemies standing on a stopped wave cannot start an attack for half a second."
+     "does": "Common enemies on a stopped Wave cannot start an attack for 0.5 s."
     }
    ],
    "clips": 1,
@@ -117,8 +117,8 @@
    "title": "Soul Shaking Chime",
    "han": "攝魂磬",
    "verb": "answer",
-   "does": "Hang a stone chime on an enemy. Each hit they take sends out a wave. It breaks after six waves or ten seconds.",
-   "home": "Its first wave always meets the one that struck it, so the enemy is shaken twice.",
+   "does": "Hang a chime on an enemy within 6 m. Each hit it takes sends out a Wave. Lasts 6 Waves or 10 s. {d} damage in total.",
+   "home": "The first Wave always counts as 2 Waves meeting.",
    "when": "Use it on an enemy who will take many hits.",
    "kind": "mark",
    "use": "tap",
@@ -133,11 +133,11 @@
    "turns": [
     {
      "title": "Chime Pillar",
-     "does": "The chime stands on the ground and answers each wave that touches it, six in total."
+     "does": "The chime stands on the ground and answers each Wave that touches it, up to 6."
     },
     {
      "title": "Silent Chime",
-     "does": "It stores all six waves and releases them together when it breaks."
+     "does": "Stores all 6 Waves and releases them at once at the end."
     }
    ],
    "clips": 1,
@@ -148,8 +148,8 @@
    "title": "Wild Geese Descend",
    "han": "平沙落雁",
    "verb": "ride",
-   "does": "Ride your newest wave up to eight metres, low over the ground, and land with a kick.",
-   "home": "Your landing counts as a wave, so you and the note always hit together.",
+   "does": "Dash up to 8 m on your newest Wave and land with a kick. {d} damage and {b} balance damage.",
+   "home": "Your landing counts as a Wave.",
    "when": "Use it to catch up with a wave.",
    "kind": "strike",
    "use": "tap",
@@ -164,11 +164,11 @@
    "turns": [
     {
      "title": "Three Geese",
-     "does": "You touch down on up to three enemies, each for a third of the damage."
+     "does": "Hit up to 3 enemies for 33% damage each."
     },
     {
      "title": "Goose Returns North",
-     "does": "After landing you glide back to where you started."
+     "does": "Dash back to where you started."
     }
    ],
    "clips": 2,
@@ -179,8 +179,8 @@
    "title": "Demon Luring Melody",
    "han": "引魔曲",
    "verb": "bend",
-   "does": "Bend the note. Enemies hit by your newest wave are pulled three metres in the direction you choose. Great enemies only sway.",
-   "home": "Pull an enemy onto another of your waves and both count as hitting together.",
+   "does": "Enemies hit by your newest Wave move 3 m in the direction you choose. {b} balance damage. Does not move elites.",
+   "home": "If they touch another Wave, both count as meeting.",
    "when": "Use it to gather scattered enemies.",
    "kind": "circle",
    "use": "direction",
@@ -195,11 +195,11 @@
    "turns": [
     {
      "title": "Whirlpool Melody",
-     "does": "The wave pulls everyone toward the place where you played it."
+     "does": "Pull all of them to where you played the Wave."
     },
     {
      "title": "Soaring Melody",
-     "does": "The wave lifts light enemies into the air for a second."
+     "does": "Launch light enemies for 1 s."
     }
    ],
    "clips": 1,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "geese",
-  "does": "In the air you stay on the wave until it ends and can play while riding it."
+  "does": "Stay in the air on the Wave until it ends. You can attack from there."
  },
  "finishers": [
   {
    "id": "seven",
    "title": "Heavenly Demon Zither",
    "han": "天魔琴",
-   "does": "Seven giant strings stretch across the battlefield. You walk and pluck them one by one, and each throws everyone standing on it into the air. The seventh breaks.",
+   "does": "7 strings cross the battlefield. You pluck them one by one, and each applies Launch to everyone on it. {d} damage and {b} balance damage in total.",
    "time": 3.4,
    "damage": 204,
    "poise": 164,
@@ -227,7 +227,7 @@
    "id": "great",
    "title": "Song Without Sound",
    "han": "無聲之曲",
-   "does": "All sound stops. Then the last twelve waves that hit your target return from every side and strike together.",
+   "does": "The last 12 Waves that hit the target come back and hit it at once. {d} damage and {b} balance damage.",
    "time": 2.4,
    "damage": 236,
    "poise": 120,
@@ -239,34 +239,34 @@
  "footwork": {
   "title": "Step on the Note",
   "han": "踏音步",
-  "does": "Every dodge sends out a wave from the place you leave. Dodge into an enemy and play a note, and both waves hit together."
+  "does": "Each dodge sends out a Wave from where you started. Dodge into an enemy and attack to make 2 Waves meet."
  },
  "inner": {
   "title": "Listening to the Wind",
   "han": "聽風辨位",
-  "does": "An enemy about to strike you sends out a visible wave, even from behind. It reaches your feet as the blow lands."
+  "does": "Enemies about to hit you send out a visible Wave, even from behind. It reaches you when the attack lands."
  },
  "whole": {
   "title": "High Mountain, Flowing Water",
   "han": "高山流水",
-  "does": "Make two waves meet in enemies five times without taking a wound. For twelve seconds your waves turn around at their limit and come back."
+  "does": "Make 2 Waves meet 5 times without taking damage. For 12 s your Waves turn around at the end and come back."
  },
  "meetings": [
   {
    "with": "frost",
    "title": "Shattering Note",
-   "does": "A wave shatters the Frost on an enemy for 5 damage and 3 balance per layer, then jumps to the next frosted enemy."
+   "does": "A Wave shatters all Frost on an enemy for 0.5x damage and 0.3x balance damage per stack, then jumps to the next enemy with Frost."
   },
   {
-   "with": "Tied",
+   "with": "Tether",
    "title": "Singing Chain",
-   "does": "A wave that hits one of two tied enemies hits the other at once, no matter how far apart they are."
+   "does": "A Wave that hits 1 of 2 enemies joined by a Tether hits both, at any distance."
   }
  ],
- "one": "Bosses have long attacks, so you can send a slow wave, dodge in and play the second note up close. Finish with Song Without Sound.",
- "many": "Waves hit everyone. Pull the enemies together, run through them and let the second wave meet the first.",
- "weak": "Fast enemies who never stand still, archers beyond the range of your waves, and anyone who forces you to block.",
- "foe": "Sound waves come at you at running speed. One alone does little and can be deflected. Where two cross, no guard holds, so watch the ground and stand elsewhere. Deflect the blow after each silence three times and you may learn Silence the Strings.",
+ "one": "Bosses have long attacks. Send a slow Wave, dodge in and play the second up close. Finish with Song Without Sound.",
+ "many": "Waves hit everyone. Pull the enemies together, run through them and let the second Wave meet the first.",
+ "weak": "Fast enemies who never stand still, archers out of range, and anyone who forces you to block.",
+ "foe": "Waves come at you at running speed. You can deflect 1. Where 2 meet, no guard holds, so stand elsewhere. Deflect the attack after each silence 3 times to learn Silence the Strings.",
  "calls": [
   "Perceive",
   "Aim",

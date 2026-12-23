@@ -4,9 +4,9 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-23, 22:35 UTC, `main` at `018cb5a`, with pull request 51 (martial arts) counted in. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
+**Snapshot:** 2026-12-23, 23:00 UTC, `main` at `cf5e642`. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
 and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
-In Unreal the first valley stands (phish: "i like the valley, looks great"), and the swordsman runs and cuts in it. The fight is next. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
+In Unreal the first valley stands (phish: "i like the valley, looks great"), and the swordsman moves and fights a wooden training post in it (phish: "movement looks alr for the beginning so far"). Next come the bandits and the snake, each made by a thread of its own. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
 
 **Two minutes to get going**
 
@@ -27,6 +27,7 @@ In Unreal the first valley stands (phish: "i like the valley, looks great"), and
 | `FATE.md`, `data/fate/` | Birth, karma, storms, sects, the heart demon |
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
 | [BEASTS](BEASTS.md), [tables](data/beasts/README.md) | The beast path: five starters, a snake with 44 forms in nine small steps, marks, trails, what each costs, and the order of making |
+| [WRITING](WRITING.md) | How every name and text for the player is written. **Read it before you write one** |
 | [STATUS](STATUS.md), [PLAN](PLAN.md) | The browser game: how its code works, and the first design of its regions |
 | [Lessons from other cultivation games](https://claude.ai/artifact/7APAfqffqaQkV5TW1crUd1) | What players love and hate in this genre |
 
@@ -51,7 +52,8 @@ and what you become depends on how you fight, whom you spare and whose door you 
 | "addictive progress cycle but not quite actually" | Hard to put down because it is good. No paid chances, timers or daily chores, and no rank or item is ever lost |
 | "tons of customization options", "tons of content and map" | Builds, looks and places, each different and not recoloured |
 | Bloodlines and bodies: a default when the hero is made, changed only by a legacy you find and choose, one at a time, with traits that grow | `FATE.md` is being reworked for it, and so is where birth sits in the climb |
-| "cool names" for the tiers in the manner of manhua realms, "dont copy one to one" | The levelling thread proposes twenty, and phish picks |
+| "cool names" for the tiers in the manner of manhua realms, "dont copy one to one" | The levelling thread has shown a second list, and phish picks. Inside a level the three steps are called early, middle and late |
+| Names and texts "look very ai", they should be in "more wuxia style" | Names like those in wuxia novels, and texts that say plainly what happens: `WRITING.md`. Sects, beasts and the story are rewritten, skills are being redone |
 | "i dont mind the cost" | Good bought models and animations are allowed. Free downloads need no question any more ("dont ask again in future, u got freedon"). **Paid ones still need phish's yes** |
 | "i bring ideas, you make them reality by effort and many agents and heavy thinking and designing" | Treat an idea as a seed: analyse it, design around it, attack the design, then build |
 
@@ -112,12 +114,15 @@ flowchart TD
 The thread on phish's PC builds it, by the plan in the private repository. In short: build, test and picture work from the command line; then **the look**; then the swordsman; then **the fight**; then a snake that evolves once.
 **phish judges twice, after the look and after the fight, and nothing goes on before the first yes.** Everything in the proof may be thrown away.
 
-| Step | State on 2026-12-23, 21:41 UTC |
+| Step | State on 2026-12-23, 22:56 UTC |
 |---|---|
 | Build, test and picture from the command line | Works |
 | The look | **Passed.** phish: "i like the valley, looks great" |
-| The swordsman | Runs, brakes and does three cuts in a first clip, waiting for phish's word. His feet still slide a little, and guard has no pose. The rules match nine recorded runs of the browser game exactly |
-| The fight, the snake | Not begun |
+| The swordsman | **Good enough to go on.** phish: "movement looks alr for the beginning so far". All five sword forms, guard, dodge and jump are in, and his feet no longer slide |
+| The fight | A wooden training post strikes back: deflecting, sparks, the short freeze and being hurt work. A practice bout is being filmed for phish. **The verdict on the fight is still open** |
+| The bandits | Their fighting matches the browser game's recorded fights. The bandit thread makes the rest |
+| The snake | The snake thread makes its rules and two bodies, 6 m and 10 m long |
+| Speed | The packaged game has not been measured yet |
 
 What this page adds:
 
@@ -270,15 +275,17 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 
 | Track | Owner (thread) | Now | Needs Unreal? |
 |---|---|---|---|
-| **The Unreal project** | Build the first Unreal version | The compiler and an empty project, then the look | Yes. Nobody else starts an Unreal project there |
-| **Plan of the proof** | Add playing with friends | Plan written, in the private repository. Friends rest until stage 8 | No |
+| **The Unreal project** | Build the first Unreal version | The swordsman's side of the fight, better ground, speed. Puts the work of the next two rows into the game | Yes. Nobody else opens the project there |
+| **Snake for the proof** | Build the snake for Unreal | Rules in C++ with tests, and models, on its own branch of the private repository | No, the PC thread builds them in |
+| **Bandits for the proof** | Build the bandits for Unreal | The same for the bandits, one of them with a slow, heavy blow | No, the PC thread builds them in |
+| **Plan of the proof** | Rebuild the game in Unreal | Plan written, in the private repository. Friends rest until stage 8 | No |
 | **Rules handover** | Build wuxia cultivation game | Part 1 of the handover is done, enough for the proof. Then part 2, and 2.3 after the fight has phish's yes | No |
 | **Beasts** | Create a playable beast path | Design, tables and balance model are done: `BEASTS.md`. Next, answers for the proof, and tuning once somebody has played it | No |
 | **Climb** | Build a huge cultivation levelling system | Numbers are exported, the way to the ending is designed (`JOURNEY.md`). Next, its pace together with the martial arts | No |
 | **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Next, answers for the first build, and bots for crowds | No |
 | **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Next, bloodlines and bodies as found legacies, then what of it opens in the first valley | No |
 | **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
-| **Lore** | Make the world deeply Chinese | What a painted world means when it no longer looks painted. A check that bought models are Chinese and not Japanese | No |
+| **Lore** | Make the world deeply Chinese | What a painted world means when it no longer looks painted. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
 | **Sound** | Improve game sound and music | Tunes as files that Unreal can play in layers, and a list of sounds for the proof | No |
 
 **Free to take:** the asset list (2.6), saves (2.5), a budget sheet (2.8).
@@ -347,7 +354,7 @@ What this edition stands on, and what the next one waits for.
 | Anchor | State | Then |
 |---|---|---|
 | Engine and platform | Decided by phish: Unreal 5.9, PC first | |
-| The proof | The look has passed, the swordsman is being made | **Edition 3.** Sizes, order and the number of regions are guesses until then |
+| The proof | The look has passed, the swordsman moves well enough to go on, the fight is being made | **Edition 3.** Sizes, order and the number of regions are guesses until then |
 | Friends | Decided by phish: a must, towards the end, after solo is great. Works between bots in the browser | phish's word that solo is great |
 | Rules handover | Part 1, tables and 16 runs on `main`. Not tried in Unreal | Stage 2 |
 | Beasts | Wanted by phish. Fourth draft: a snake in small steps, stronger forms harder to get. Tables exported, nobody has played it | Whether winding is fun, in the proof. Then whether two pythons play differently, then sizes and order of stage 5 |
@@ -355,7 +362,7 @@ What this edition stands on, and what the next one waits for.
 | The way from tier 3 to 10 | Approved by phish, with more length: "return for now, rest sounds good" | The return test, and one chapter played |
 | Martial arts | Twelve designed, six promised, Wudang built first | How many styles, and their share in the pace |
 | Calendar, ladder, ending, swords and robes | Solid, for people. Hours were guesses for the browser game | The same for beasts |
-| phish's taste | "its very good" on the browser game, "music good so far", "i like the valley, looks great" on Unreal | The verdict on how the hero moves, then on the fight |
+| phish's taste | "its very good" on the browser game, "music good so far", "i like the valley, looks great" and "movement looks alr for the beginning so far" on Unreal | The verdict on the fight |
 
 ## A heavenly idea
 
@@ -393,3 +400,4 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | The snake evolves eight times in small steps instead of four, and stronger forms ask for more. Eight snakes come first, Assassin Viper last of them | phish: "steady evolution, not immediately python to dragon" |
 | 2026-12-23 | The climb grows to about 20 hours to the ending and 65 in all, filled by learning martial arts. One style is built completely before the others. Tiers 11 to 20 open with new regions | phish: "8-10 hours is to little", and the wish for many styles |
 | 2026-12-23 | The look has passed. Twelve martial arts are designed, and Wudang is built first. Large new designs wait for the fight | phish: "i like the valley, looks great". `ARTS.md` passed its critics |
+| 2026-12-23 | Snake and bandits for the proof are made by two cloud threads and put together on the PC. All names and texts follow `WRITING.md` | phish: "cant you handoff the snake etc to other threads or agents?", and that texts "look very ai" |

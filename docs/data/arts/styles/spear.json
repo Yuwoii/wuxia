@@ -4,19 +4,19 @@
  "han": "鐵槍鏢局",
  "hand": "long",
  "about": "Armed escorts who carry salt, silver and secrets along the roads. Their spear art grew out of the carrying pole, and bandits know their flag. A lost delivery is paid for with the escort's own hand.",
- "answer": "Levels the spear so the attacker runs onto the point.",
- "rule": "Hold Guard to level your spear, five metres long. Enemies who step onto the point are stopped. The faster they come, the more balance they lose.",
- "price": "You cannot guard during a thrust. Within two metres only the shaft hits, for half damage.",
- "loop": "Level the spear early and let one enemy run onto it. Thrust through them and whoever stands behind. If someone gets past the point, step back until they are in front of it again.",
+ "answer": "Let the enemy run onto your spear point.",
+ "rule": "Hold Guard to level your spear, 5 m long. It stops enemies who touch the point. Faster enemies take more balance damage.",
+ "price": "You cannot guard during a thrust. Within 2 m you deal 50% damage.",
+ "loop": "Level the spear early and let an enemy run onto it. Thrust through it and whoever stands behind. If someone gets past the point, step back.",
  "door": {
   "tier": 10,
   "who": "Iron Shoulder Lei Shan, chief escort",
   "where": "The fields east of the valley road",
-  "trial": "Lei Shan charges with two baskets of salt. Stop him three times on the point without striking, dodging or spilling the salt."
+  "trial": "Stop Lei Shan's charge on your point 3 times. Do not attack, dodge or spill his salt."
  },
  "cuts": [
-  "Cut 4, Clear the Road: the shaft rolls over the enemy's weapon and pushes them back to spear length. A great enemy stands firm and you slide back instead.",
-  "Cut 5, Lone Dragon Leaves the Sea: a one-handed thrust of seven metres. You cannot stop it once it starts."
+  "Cut 4, Clear the Road: Knockback to spear range. Against elites you slide back instead.",
+  "Cut 5, Lone Dragon Leaves the Sea: 7 m thrust. You cannot cancel it."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Dragon Piercing Thrust",
    "han": "穿龍槍",
    "verb": "thrust",
-   "does": "A straight thrust of seven metres through everyone in line. Enemies hit by the last metre take double balance damage.",
-   "home": "Out of Guard it has no windup, and the spear is level again afterward.",
+   "does": "7 m thrust through all enemies in a line. {d} damage. Enemies hit by the last metre take 2x balance damage.",
+   "home": "Instant when used from Guard, and you are back on Guard after it.",
    "when": "Use it when enemies stand in a line.",
    "kind": "line",
    "use": "tap",
@@ -40,11 +40,11 @@
    "turns": [
     {
      "title": "Phoenix Nods Three Times",
-     "does": "Three quick thrusts at one enemy."
+     "does": "3 quick thrusts at 1 enemy."
     },
     {
      "title": "Break the Ranks",
-     "does": "The thrust pushes the whole line back four metres."
+     "does": "Knockback 4 m to the whole line."
     }
    ],
    "clips": 1,
@@ -55,8 +55,8 @@
    "title": "Coiling Dragon Circle",
    "han": "盤龍圈",
    "verb": "circle",
-   "does": "Circle the enemy's weapon with your point and push the attack aside. Press again within a second to thrust.",
-   "home": "It also works on an enemy your point has just stopped.",
+   "does": "Push an enemy's attack aside so it misses. Recast within 1 s to thrust. {d} damage and {b} balance damage.",
+   "home": "Also works on an enemy your point has just stopped.",
    "when": "Use it when one enemy begins an attack.",
    "kind": "strike",
    "use": "again",
@@ -71,11 +71,11 @@
    "turns": [
     {
      "title": "Dragon Pins the Tiger",
-     "does": "You press the weapon to the ground and hold the enemy there for one more second."
+     "does": "Root the enemy for 1 s longer."
     },
     {
      "title": "Great Dragon Circle",
-     "does": "The circle grows to three metres and pushes aside arrows and up to two more weapons."
+     "does": "3 m radius. Also stops arrows and up to 2 more weapons."
     }
    ],
    "clips": 2,
@@ -86,8 +86,8 @@
    "title": "Returning Horse Spear",
    "han": "回馬槍",
    "verb": "flee",
-   "does": "Hold to turn and run, drawing the nearest enemy after you. Release to thrust back over your shoulder, driven deeper by their speed.",
-   "home": "Release with a light enemy less than two metres behind you and they drop to their knees.",
+   "does": "Hold to turn and run with the nearest enemy behind you. Release to thrust backward. {d} damage, more the faster the enemy follows.",
+   "home": "Light enemies less than 2 m behind you Kneel.",
    "when": "Use it when you are crowded and need space.",
    "kind": "strike",
    "use": "hold",
@@ -102,11 +102,11 @@
    "turns": [
     {
      "title": "False Retreat",
-     "does": "Everyone nearby follows you, and the thrust passes through all of them for two thirds of the damage."
+     "does": "All enemies nearby follow you. The thrust hits all of them for 67% damage."
     },
     {
      "title": "Second Return",
-     "does": "If it hits, you can run and thrust once more at no cost."
+     "does": "If it hits, use it once more for 0 qi."
     }
    ],
    "clips": 2,
@@ -117,8 +117,8 @@
    "title": "Lift the Mountain",
    "han": "挑山式",
    "verb": "heave",
-   "does": "Lift a light enemy on the spear and throw them six metres in the direction you choose. A great enemy loses balance.",
-   "home": "An enemy you have just stopped on the point flies twice as far.",
+   "does": "Throw a light enemy 6 m in the direction you choose. {d} damage. Elites take {b} balance damage instead.",
+   "home": "2x distance for an enemy your point has just stopped.",
    "when": "Use it when a light enemy is close to you.",
    "kind": "strike",
    "use": "direction",
@@ -133,11 +133,11 @@
    "turns": [
     {
      "title": "Two Mountains, One Pole",
-     "does": "You lift two light enemies who stand side by side."
+     "does": "Throws 2 light enemies who stand side by side."
     },
     {
      "title": "Rolling Boulder",
-     "does": "The enemy flies low and straight through everyone until a wall stops them."
+     "does": "The enemy flies low through all others until it hits a wall."
     }
    ],
    "clips": 1,
@@ -148,8 +148,8 @@
    "title": "Dragon Crosses the River",
    "han": "飛龍渡江",
    "verb": "vault",
-   "does": "Plant the spear and vault over the enemy, above any attack on the ground. Both feet hit their back.",
-   "home": "You land facing them with the spear already level.",
+   "does": "Leap over the enemy and kick it in the back. {d} damage and {b} balance damage. Ground attacks miss you.",
+   "home": "You land on Guard, facing its back.",
    "when": "Use it when the ground beneath you is about to be struck.",
    "kind": "strike",
    "use": "tap",
@@ -164,11 +164,11 @@
    "turns": [
     {
      "title": "River Splits",
-     "does": "Your landing throws light enemies back three metres."
+     "does": "Landing applies Knockback 3 m to light enemies."
     },
     {
      "title": "Crane on the Pole",
-     "does": "You stand on top of the spear for up to two seconds. Strike dives at your target."
+     "does": "Stand on top of the spear for up to 2 s. Strike dives at your target."
     }
    ],
    "clips": 3,
@@ -179,8 +179,8 @@
    "title": "Sweeping a Thousand Armies",
    "han": "橫掃千軍",
    "verb": "sweep",
-   "does": "Sweep the spear in a circle five metres wide. Light enemies fall, and the rest are pushed back to spear length.",
-   "home": "You finish on guard, facing the enemy who gets up first.",
+   "does": "Sweep all enemies within 5 m. {d} damage and {b} balance damage. Light enemies suffer Knockdown, others Knockback to spear range.",
+   "home": "You end on Guard, facing the first enemy to get up.",
    "when": "Use it when you are surrounded and they are inside your reach.",
    "kind": "circle",
    "use": "tap",
@@ -195,11 +195,11 @@
    "turns": [
     {
      "title": "War Banner",
-     "does": "You spin the spear overhead for 1.5 seconds while walking and knock down arrows."
+     "does": "Spin overhead for 1.5 s while walking and stop arrows."
     },
     {
      "title": "Half Moon Sweep",
-     "does": "You sweep only the front in half the time, without pushing enemies away."
+     "does": "In front of you only, but 2x as fast. No Knockback."
     }
    ],
    "clips": 2,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "level",
-  "does": "In the air you thrust steeply down and pin a light enemy to the ground."
+  "does": "Dive at a steep angle and Root a light enemy to the ground."
  },
  "finishers": [
   {
    "id": "pear",
    "title": "Pear Blossom Storm",
    "han": "梨花槍",
-   "does": "Your spear point draws a wall of blossoms that blocks everything for three seconds as you walk. Then the wall closes into one thrust, fifteen metres long.",
+   "does": "For 3 s your spear blocks everything in front while you walk. Then a 15 m thrust. {d} damage and {b} balance damage.",
    "time": 3.6,
    "damage": 206,
    "poise": 160,
@@ -227,7 +227,7 @@
    "id": "third",
    "title": "Overlord Lifts the Cauldron",
    "han": "霸王舉鼎",
-   "does": "Bend the spear under the largest enemy nearby, lift them off the ground and throw them over your shoulder onto everyone behind you. It works on bosses.",
+   "does": "Throw the largest enemy nearby, even a boss, onto everyone behind you. {d} damage and {b} balance damage.",
    "time": 2.8,
    "damage": 176,
    "poise": 228,
@@ -239,7 +239,7 @@
  "footwork": {
   "title": "Dragon Draws In",
   "han": "收龍步",
-  "does": "Dodge back and the spear point stays for half a second, stopping whoever follows. Dodge forward and your next cut deals full damage up close."
+  "does": "Dodge back: your point stays for 0.5 s and stops whoever follows. Dodge forward: your next cut deals full damage up close."
  },
  "inner": {
   "title": "Twin Dragon Force",
@@ -249,24 +249,24 @@
  "whole": {
   "title": "One Man Holds the Pass",
   "han": "一夫當關",
-  "does": "Stop three enemies on the point without a wound or a step back. For ten seconds light enemies dare not come within eight metres of your front, and every charge breaks."
+  "does": "Stop 3 enemies on your point without taking damage or stepping back. For 10 s light enemies stay 8 m away from your front and all charges fail."
  },
  "meetings": [
   {
-   "with": "Burning",
+   "with": "Burn",
    "title": "Burning Spear",
-   "does": "Dragon Piercing Thrust through a burning enemy sets fire to everyone behind them in the line."
+   "does": "Dragon Piercing Thrust through a burning enemy applies Burn to everyone behind it in the line."
   },
   {
-   "with": "Tied",
+   "with": "Tether",
    "title": "Two Bodies, One Chain",
-   "does": "Use Lift the Mountain on one of two tied enemies and the other is dragged through the air behind them. Both fall hard."
+   "does": "Throw 1 of 2 enemies joined by a Tether and the other flies after it. Both suffer Knockdown."
   }
  ],
- "one": "A charging boss loses balance on your point, and tapping Guard again deflects what still comes through.",
- "many": "Back away until they line up, stop the first and thrust through all of them. Sweep out anyone who gets past.",
- "weak": "Archers, two fast enemies from different sides, and anyone who gets inside your point.",
- "foe": "Lei Shan advances behind a level spear and lets you run onto it. When he turns and runs, do not follow. Deflect the thrust over his shoulder three times and you may learn Returning Horse Spear.",
+ "one": "A charging boss loses balance on your point. Tap Guard again to deflect what still comes through.",
+ "many": "Back away until they line up, stop the first and thrust through all. Sweep away anyone who gets past.",
+ "weak": "Archers, 2 fast enemies from different sides, and anyone closer than 2 m.",
+ "foe": "Lei Shan walks behind a level spear and lets you run onto it. When he turns and runs, do not follow. Deflect the thrust over his shoulder 3 times to learn Returning Horse Spear.",
  "calls": [
   "Aim",
   "Intent",
