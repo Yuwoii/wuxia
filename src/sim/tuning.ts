@@ -24,9 +24,9 @@ export const REALMS: Realm[] = [
   { name: 'Still Water', seal: '水', hp: 175, qi: 95, power: 1.75, walk: 5, run: 9.6, need: 300 },
   { name: 'Sword Heart', seal: '劍', hp: 225, qi: 125, power: 2.2, walk: 5, run: 10, need: Infinity },
   { name: 'Echo Step', seal: '影', hp: 270, qi: 145, power: 2.65, walk: 5, run: 10.4, need: Infinity },
-  { name: 'Open Hand', seal: '畫', hp: 320, qi: 170, power: 3.1, walk: 5, run: 10.8, need: Infinity },
-  { name: 'Wild Goose', seal: '雁', hp: 370, qi: 190, power: 3.6, walk: 5, run: 11, need: Infinity },
-  { name: 'First Line', seal: '稿', hp: 425, qi: 215, power: 4.1, walk: 5, run: 11.2, need: Infinity },
+  { name: 'Open Hand', seal: '撒', hp: 320, qi: 170, power: 3.1, walk: 5, run: 10.8, need: Infinity },
+  { name: 'Wild Goose', seal: '鴻', hp: 370, qi: 190, power: 3.6, walk: 5, run: 11, need: Infinity },
+  { name: 'First Line', seal: '一', hp: 425, qi: 215, power: 4.1, walk: 5, run: 11.2, need: Infinity },
 ];
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
@@ -256,5 +256,5 @@ export const TRIBULATION = {
 };
 
 export const BOSS_PHASES = [0.66, 0.33];
-export const ESSENCE = { lotus: 20 };
+export const ESSENCE = { lotus: 20, stone: 6 };
 export const DEATH_ESSENCE_LOSS = 0.15;

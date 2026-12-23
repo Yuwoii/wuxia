@@ -164,7 +164,8 @@ export type GameEvent =
   | { type: 'echo'; x: number; y: number; z: number; toX: number; toY: number; toZ: number } | { type: 'echoed' }
   | { type: 'paint'; bridge: Painted } | { type: 'faded'; bridge: Painted }
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
-  | { type: 'talk'; name: string; lines: string[] }
+  | { type: 'talk'; name: string; han: string; lines: string[] }
+  | { type: 'read'; id: string; first: boolean }
   | { type: 'notice'; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
@@ -185,4 +186,6 @@ export interface Save {
   beacons?: number[];
   /** Regions whose boss is beaten, besides the valley. */
   fallen?: Region['id'][];
+  /** Inscriptions that have been read. */
+  read?: string[];
 }

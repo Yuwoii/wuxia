@@ -1,5 +1,6 @@
 import { clamp, dist2, lerp, makeRng } from './math';
 import type { Building, Deck, Mesa, Path, Region } from './level';
+import { STONES, type Stone } from '../lore/stones';
 
 export const WORLD_SIZE = 560;
 export const CELLS = 224;
@@ -203,6 +204,14 @@ export class Land {
     this.terrain = new Terrain(region);
     this.solids = solidsOf(region);
     this.grove = new Grove(region, this.terrain, this.solids);
+    // Last, so that they neither move the bamboo nor stand on each other.
+    this.solids.push(...STONES[region.id].map((s) => mesaSolid({ x: s.x, z: s.z, r: 0.6, top: this.stoneBase(s) + 2.6 })));
+  }
+
+  /** What an inscription stands on: the ground, or the rock it was put on. */
+  stoneBase(s: Stone) {
+    const ground = this.terrain.height(s.x, s.z);
+    return this.region.mesas.reduce((y, m) => (dist2(s.x, s.z, m.x, m.z) < m.r ? Math.max(y, m.top) : y), Math.max(ground, ...(this.region.walls ?? []).filter((m) => dist2(s.x, s.z, m.x, m.z) < m.r).map((m) => m.top)));
   }
 
   static of(region: Region) {

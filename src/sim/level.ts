@@ -399,9 +399,9 @@ export const VALLEY: Region = {
   paths: PATHS, mesas: MESAS, stairs: STAIRS, decks: [], shrines: SHRINES, buildings: BUILDINGS, props: PROPS, spawns: SPAWNS,
   lotuses: LOTUSES, herbs: HERBS, npcs: NPCS, shape: valleyShape, forest,
   arena: {
-    ...PEAK, boss: 'abbot', helper: 'shade', from: { x: PEAK.x, z: PEAK.z - 8 }, narrow: 19, name: 'The Pale Abbot', opening: 'He rubs out what others have painted',
-    phases: [['He draws himself again', ''], ['The edges are going', 'Stay where there is still ground']],
-    won: ['成', 'The peak is painted', 'You finished it. The valley can see its summit again.'],
+    ...PEAK, boss: 'abbot', helper: 'shade', from: { x: PEAK.x, z: PEAK.z - 8 }, narrow: 19, name: 'The Pale Abbot', opening: '"Where nothing is painted, all is wonder. Come. Let me finish."',
+    phases: [['He draws himself again', '"Form is a habit. I have others."'], ['The edges are going', 'Stay where there is still ground']],
+    won: ['成', 'The peak is painted', 'He looks at the line you drew, and bows to it. The valley can see its summit again.'],
   },
   ferry: { x: -8, z: 203, to: 'farbank' },
 };

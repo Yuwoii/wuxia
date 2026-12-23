@@ -2,76 +2,78 @@ import { STICK } from './inkstone';
 import { PEAK, type Npc } from './level';
 import { ECHO, PAINT } from './tuning';
 import type { World } from './world';
+import { PEOPLE } from '../lore/names';
 
-/** What people say, by realm. */
+/** What people say, by realm. Who they are, and why they say it, is in docs/LORE.md. */
 const LINES: Record<string, string[][]> = {
   elder: [
-    ['The peak has been blank since before my grandmother was born. Now the blank is spreading.', 'Bandits hold the bamboo road, and beasts have come down from the hills. Fight, gather lotus, fill yourself with essence.', 'When you are full to the brim, sit at the Bamboo Shrine, north-west of here. The sky will object. Do not stand still.'],
-    ['You walk like something the wind forgot to carry off. Good.', 'Climb the Stairs, north of the bamboo. The Cliff Shrine waits on the last step.'],
-    ['I watched a heron cross the lake and wondered whether you were lighter. You are.', 'Run, and the water will hold you. Stop, and it will not. The Island Shrine is east.'],
-    ['So the old sword listens to you. Then you can go where the painter never did.', 'Fly to the blank peak. Whoever stands there is rubbing us out, one stroke at a time.'],
+    ['You are the porter who lifts other people\'s mountains. Put the pole down a moment, child. Do you see ours? It has no summit.', 'Somebody painted this world and stopped one stroke early. Now something up there has taken that as permission. It is rubbing out the rest.', 'There was a school once, the House of Yong. One word, eight strokes, and a realm of the sword for each. I am what is left of it, and my knees have retired.', 'So it is you. Fight what is on the bamboo road, gather lotus, and when your qi is full to the brim, sit at the Bamboo Shrine. Heaven will object. Do not stand still for it.'],
+    ['The second stroke. Lady Wei wrote that it should be like clouds drawn up for a thousand li. You walk like something the wind forgot to carry off. Good.', 'Climb the Stairs, north of the bamboo. The Cliff Shrine waits on the last step. My teacher took nine years to reach it. He was afraid of heights.'],
+    ['I watched a heron cross the lake and wondered which of you was lighter. The heron looked worried.', 'Laozi says the highest good is like water. He does not say it is patient. Run, and it will hold you. Stop, and it will not. The Island Shrine is east.'],
+    ['So the old sword listens to you. Four strokes of the eight. Then you can go where the painter never did.', 'The one on the peak was my friend. Abbot Suchen, of the Temple of the Left Blank. We drank tea every Double Ninth and argued over a single line of a book.', 'He won the argument, I think. That is the trouble with it. Go up, and lose it for him.'],
   ],
   ferryman: [
-    ['No crossings today. The far bank was there yesterday. This morning, just paper.', 'Tip for a porter: when a foe marks the ground, be somewhere else. Or raise your blade at the last moment and throw it back.'],
-    ['Those rooftops again? My wife says there is a lotus on the inn. I say mind the tiles.'],
-    ['Forty years I have rowed that lake, and you just run across it.'],
-    ['Is that a sword you are standing on? Well. That is me out of work.'],
+    ['No crossings today. The far bank was there yesterday. This morning, just paper. Forty years I row, and now the river has one side.', 'A tip, from one who carries to another: when a foe marks the ground, be somewhere else. Or raise your blade at the very last moment, and give it back.'],
+    ['Those rooftops again? My wife says there is a white lotus on the inn. I say mind the tiles. We are both right, it is how we stay married.'],
+    ['Forty years on that water, and you just run across it. Do you know what my knees would give for that?', 'I carved something on the stone by the lake, under the wise bit. Do not tell the Elder.'],
+    ['Is that a sword you are standing on? Well. That is me out of work.', 'If you ever want a boat, though. A sword has no roof, and it is always raining in the poems.'],
   ],
   healer: [
-    ['Green herbs close wounds. They grow back whenever you rest at a shrine.', 'White lotus is another matter. Each holds years of essence, and none grows twice.'],
-    ['Lotus likes lonely places. Rooftops. Ledges. Look up more often.'],
-    ['Your pulse is slow as a lake in winter. I would worry, in anyone else.'],
-    ['There are rocks in the sky east of the peak. Something white grows there.'],
+    ['Give me your wrist. Hm. A pulse like a cart on a bad road, and somebody has been skipping meals.', 'Green herbs close wounds. They grow back whenever you sit at a shrine. White lotus is another matter. Each holds years of essence, and none grows twice.'],
+    ['Lotus likes lonely places. Rooftops. Ledges. Look up more often. Good for the neck, too.'],
+    ['Your pulse is slow as a lake in winter. In anyone else I would send for the coffin maker.', 'My shop couplet says I would rather the medicine gathered dust. Since you took up the sword, there is not a speck on it.'],
+    ['There are rocks in the sky east of the peak. Something white grows there. I would go myself, but I have a sensible profession.'],
   ],
   cook: [
-    ['Noodles, two coppers! No? You have the look of someone about to do something foolish. Eat first.'],
-    ['Was that you on my roof? You owe me three tiles.'],
-    ['Wet footprints all the way up from the river, and no boat. I am not asking.'],
-    ['If you fly over the stall again, mind the broth.'],
+    ['Noodles, two coppers! No? You have the look of someone about to do something foolish. Then it is on the house. Nobody goes out into the rivers and lakes on an empty stomach.', 'One long noodle in the bowl, do not bite it through. Long noodle, long life. You will want it.'],
+    ['Was that you on my roof? You owe me three tiles.', 'My mother used to tell of people who ran over roofs. I thought it was to make me finish my soup.'],
+    ['Wet footprints all the way up from the river, and no boat. I am not asking. Ginger broth. Drink.'],
+    ['If you fly over the stall again, mind the steam. I had just skimmed it.', 'And bring the old abbot down for a bowl, if he can still eat. He liked it without chilli. That should have warned us.'],
   ],
   watchman: [
-    ['Past this gate, two in straw hats, and more beyond. They raise the blade before they swing. That is when you move.'],
-    ['Quiet on the road since you went up it. I slept a whole hour.'],
-    ['I used to count the pillars at night. There is one fewer than last week.'],
-    ['I saw a sword cross the moon with somebody on it. I wrote it down as weather.'],
+    ['Dry air, dry straw, mind your fires! Oh. It is you. I say it every night, I say it in my sleep now, my wife has moved to her sister.', 'Past this gate, two of the White Sleeves, straw hats, and more beyond. They raise the blade before they swing. That is when you move.'],
+    ['Quiet on the road since you went up it. I slept from the second watch to the fourth. Do not tell anyone. It is the only thing I am paid for.'],
+    ['I count the stone pillars at each watch. Five watches, five counts. At the third there was one fewer than at the second.'],
+    ['I saw a sword cross the moon with somebody on it. I have to write everything down, so I wrote it down as weather.'],
   ],
   porter: [
-    ['You left your carrying pole by the jetty. Are you not coming back to work?', 'I will hold your place. A month. Perhaps two.'],
-    ['Teach me the jump. Only the first half of it.'],
+    ['You left your pole by the jetty. Are you not coming back to work? The Brotherhood keeps your peg. Rule two, nobody drops a load. Rule five, I made it up, nobody drops a friend.', 'I will carry yours with mine. A month. Perhaps two. You owe me a very large dinner.'],
+    ['Teach me the jump. Only the first half of it.', 'The White Sleeves, did you look at their shoulders? They have the callus. They were porters, up the valley. Then there was no up the valley.'],
     ['I tried it. On the water. I am still drying.'],
     ['When you get up there, look down. I will be the one waving.'],
   ],
   weaver: [
-    ['I dyed this blue this morning. By noon one corner was white again. The dye is good. It is the world that is running.'],
-    ['Your hem is in rags. Bring it by when you are finished being chased.'],
-    ['White is spreading in the cloth. Slower on the days you win, I think.'],
-    ['Red ribbon, blue robe. If you must be the last thing painted, you will at least be seen.'],
+    ['I dyed this blue this morning. By noon one corner was white again. There is a saying, the blue comes out of the indigo and is bluer than the indigo. Nobody has a saying for this.', 'The dye is good. It is the world that is running.'],
+    ['Your hem is in rags. Left side over right, please, you are not dead yet. Bring it by when you are finished being chased.'],
+    ['White is spreading in the cloth. Slower on the days you win, I think. So I have stopped sleeping and started counting your wins.'],
+    ['Red ribbon, blue robe. I chose them so that you could be found. If you must be the last thing painted, you will at least be seen.'],
   ],
 };
 
+/** Once the abbot has fallen. */
 const AFTER: Record<string, string[]> = {
-  elder: ['Look at it. There is a summit. Someone finished it.', 'It was you, I think. Rest, and then see what lies beyond the frame.'],
-  ferryman: ['The far bank is back! There is a whole country over there. I will need a bigger boat.'],
-  healer: ['Every lotus in the valley opened at once. I wish you could have seen the village stop and stare.'],
+  elder: ['Look at it. There is a summit. Somebody finished it.', 'It was you, I think. The painter left one stroke for whoever came after. Seven hundred years, and we all stood about admiring the gap.', 'Suchen? I set out two cups on the Double Ninth, as always. We shall see. Rest now, and then go and look beyond the frame.'],
+  ferryman: ['The far bank is back! There is a whole country over there, with lamps in it. I will need a bigger boat.', 'Get in, get in. No fare. My father always said, it takes ten years of virtue to share a boat. I think you have about covered it.'],
+  healer: ['Every lotus in the valley opened at once. I wish you could have seen the village stop and stare.', 'Nobody has been ill since. It is very bad for trade. I have never been so happy.'],
   cook: ['Sit. Eat. No coppers today. Tomorrow, two coppers.'],
-  watchman: ['All the pillars are back. I counted twice, and there is one I do not know.'],
-  porter: ['I waved! Did you see? I waved the whole time.'],
-  weaver: ['The blue is holding. Look at it. It is holding.'],
+  watchman: ['All the pillars are back. I counted at all five watches, and there is one I do not know.', 'I have called it after you. It leans a little.'],
+  porter: ['I waved! Did you see? I waved the whole time.', 'The White Sleeves came down this morning, with their hats in their hands. They asked for poles. We had poles.'],
+  weaver: ['The blue is holding. Look at it. It is holding.', 'I am going to sleep now. For about three days. If anyone asks, I am dyeing.'],
 };
 
 export function talk(w: World, npc: Npc) {
   if (npc.id === 'elder') w.met = true;
   if (npc.after && w.fallen.has(w.region.id)) {
-    w.emit({ type: 'talk', name: npc.name, lines: npc.after });
+    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: npc.after });
     return;
   }
   if (npc.talks) {
     const n = w.talked.get(npc.id) ?? 0;
     w.talked.set(npc.id, n + 1);
-    w.emit({ type: 'talk', name: npc.name, lines: npc.talks[Math.min(n, npc.talks.length - 1)] });
+    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: npc.talks[Math.min(n, npc.talks.length - 1)] });
     return;
   }
-  w.emit({ type: 'talk', name: npc.name, lines: w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)] });
+  w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)] });
 }
 
 export interface Objective {

@@ -5,15 +5,19 @@ import { objective } from './sim/story';
 import { ECHO, ENEMIES, LINE, PAINT, REALMS, RIDE, TECHNIQUES } from './sim/tuning';
 import type { Enemy } from './sim/types';
 import type { World } from './sim/world';
+import { FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/names';
+import { ALL_STONES, type Stone } from './lore/stones';
+import { showJournal, showStone, yong } from './scroll';
+import './view/brush';
 import { heightOf } from './view/actors';
 
 const html = /* html */ `
 <div class="hud off">
   <div class="self"><div class="seal"><span></span></div>
-    <div class="bars"><div class="realm"><span class="name"></span><span class="herbs"></span></div>
+    <div class="bars"><div class="realm"><span><span class="name"></span> <span class="zh rh"></span></span><span class="herbs"></span></div>
       <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div></div></div>
   <div class="goal"></div><div class="pin"></div><div class="lamp" hidden></div>
-  <div class="top" hidden><span></span><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
+  <div class="top" hidden><span></span> <i class="zh"></i><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
   <div class="foes"></div>
   <div class="tip" role="status"></div>
   <div class="keys"></div>
@@ -31,7 +35,8 @@ const html = /* html */ `
 </div>
 <div class="words" role="status"></div>
 <div class="talk"></div>
-<div class="sheet title on"><div><h1>The Unpainted Peak</h1>
+<div class="stone"></div>
+<div class="sheet title on"><div class="brush zh" lang="zh-Hant" aria-hidden="true"><b>${TITLE.han}</b><i>${TITLE.scroll}</i></div><div><h1>The Unpainted Peak</h1>
   <p>The mountain is a painting, and its painter stopped before the summit. Climb it anyway.</p>
   <div class="choices"><button class="begin"></button><button class="second fresh">New game</button></div></div></div>
 <div class="sheet pause"><div class="panel"><h2>Paused</h2>
@@ -42,7 +47,8 @@ const html = /* html */ `
   <div class="list"><kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look</span><kbd>Left click</kbd><span>Strike</span><kbd>Right click</kbd><span>Guard, or C</span>
     <kbd>Shift</kbd><span>Dodge, or fly fast</span><kbd>Space</kbd><span>Jump, or fly up</span><kbd>Q</kbd><span>Eat a herb</span><kbd>E</kbd><span>Talk, meditate</span>
     <kbd>1 2 3</kbd><span>Techniques</span><kbd>Tab</kbd><span>Lock on</span><kbd>F</kbd><span>Fly, or ride the snow</span><kbd>R</kbd><span>Step to a lamp</span><kbd>G</kbd><span>Paint a bridge, or ink a sketch</span><kbd>Esc</kbd><span>Pause</span></div>
-  <div class="row"><button class="go resume">Continue</button></div></div></div>`;
+  <div class="row"><button class="go resume">Continue</button><button class="second open">Journal</button></div></div>
+  <div class="panel journal" hidden><h2>Journal <span class="zh">行卷</span></h2><div class="pages"></div><div class="row"><button class="go close">Back</button></div></div></div>`;
 
 export interface Settings {
   volume: number;
@@ -73,6 +79,9 @@ export class Interface {
   private readonly foes: { el: HTMLElement; bar: HTMLElement; poise: HTMLElement }[] = [];
   private lines: string[] = [];
   private speaker = '';
+  private speakerHan = '';
+  /** The inscription on the card, if one is open. */
+  private stone: Stone | null = null;
   private wordsLeft = 0;
   private readonly learned = new Set<string>();
   private lesson: Lesson | null = null;
@@ -120,6 +129,9 @@ export class Interface {
       }
     };
     this.$('.talk').onclick = () => this.advance();
+    this.$('.stone').onclick = () => this.advance();
+    this.$('.open').onclick = () => this.journal(true);
+    this.$('.close').onclick = () => this.journal(false);
     this.$('.menu').onclick = () => this.onPause();
     this.$('.resume').onclick = () => this.onResume();
     const s = this.settings;
@@ -163,7 +175,8 @@ export class Interface {
   }
 
   arrived() {
-    this.words('', this.w.region.name, this.w.region.motto, 5);
+    const { id, name, motto } = this.w.region;
+    this.words('', name, motto, 5.5, PLACES[id].han, PLACES[id].season);
   }
 
   device() {
@@ -172,34 +185,59 @@ export class Interface {
 
   paused(on: boolean) {
     this.$('.pause').classList.toggle('on', on);
+    this.journal(false);
     if (on) this.$('.resume').focus();
   }
 
+  /** Turns the pause menu over to the journal, or back. */
+  private journal(on: boolean) {
+    this.$('.journal').hidden = !on;
+    this.$('.panel').hidden = on;
+    if (on) showJournal(this.$('.pages'), this.w, (s) => this.read(s));
+    else this.read(null);
+  }
+
+  private read(s: Stone | null) {
+    this.stone = s;
+    const card = this.$('.stone');
+    card.classList.toggle('on', !!s);
+    if (s) showStone(card, s, this.controls.touch || this.$('.pause').classList.contains('on') ? 'Tap to close' : 'E to close');
+    card.scrollTop = 0;
+  }
+
+  /** Somebody is speaking, or something is being read. */
   get talking() {
-    return this.lines.length > 0;
+    return this.lines.length > 0 || !!this.stone;
   }
 
   advance() {
+    if (this.stone) {
+      this.read(null);
+      return;
+    }
     this.lines.shift();
     this.showLine();
   }
 
   private showLine() {
     const t = this.$('.talk');
-    t.classList.toggle('on', this.talking);
-    if (!this.talking) return;
+    t.classList.toggle('on', this.lines.length > 0);
+    if (!this.lines.length) return;
     t.innerHTML = '<b></b><span></span><small></small>';
-    t.children[0].textContent = this.speaker;
+    t.children[0].textContent = `${this.speaker} `;
+    const han = document.createElement('i');
+    han.className = 'zh';
+    han.textContent = this.speakerHan;
+    t.children[0].append(han);
     t.children[1].textContent = this.lines[0];
     t.children[2].textContent = this.controls.touch ? 'Tap to go on' : 'E to go on';
   }
 
-  words(big: string, title: string, text: string, seconds: number) {
+  /** Large words over the picture. `big` is a red seal, `han` the Chinese name of what `title` says, and `small` a line under it. */
+  words(big: string, title: string, text: string, seconds: number, han = '', small = '') {
     const el = this.$('.words');
-    el.innerHTML = '<big></big><b></b><em></em>';
-    el.children[0].textContent = big;
-    el.children[1].textContent = title;
-    el.children[2].textContent = text;
+    el.innerHTML = '<big></big><i class="zh"></i><u class="zh"></u><b></b><em></em>';
+    [big, han, small, title, text].forEach((t, i) => (el.children[i].textContent = t));
     el.classList.add('on');
     this.wordsLeft = seconds;
   }
@@ -215,7 +253,8 @@ export class Interface {
       this.did.add(e.type);
       switch (e.type) {
         case 'jump': if (e.second) this.did.add('second'); break;
-        case 'talk': this.speaker = e.name; this.lines = [...e.lines]; this.showLine(); break;
+        case 'talk': this.speaker = e.name; this.speakerHan = e.han; this.lines = [...e.lines]; this.showLine(); break;
+        case 'read': this.read(ALL_STONES.find((s) => s.id === e.id)!); break;
         case 'notice': this.say(e.text); break;
         case 'lotus': this.say(Number.isFinite(this.w.need) ? 'A spirit lotus. Its essence joins yours.' : 'A spirit lotus. You keep it for its scent.'); break;
         case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : 'Your essence is full', `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
@@ -224,10 +263,12 @@ export class Interface {
         case 'tribulationFailed': this.say('The storm breaks you. Sit again when you are ready.'); break;
         case 'breakthrough': {
           const gifts = ['', 'Leap to the rooftops, and cut from afar with Crescent', 'Run on water, and break a circle of foes with Ripple', 'Ride your sword into the sky, and call down Sword Rain', 'Step through the air to any lamp you can see', 'Paint a bridge of ink, and cross before it runs', 'Ride your sword downhill, and leap from it at full speed', 'See what the painter only sketched. Ink it, and stand on it'];
-          this.words(REALMS[e.realm].seal, REALMS[e.realm].name, gifts[e.realm], 6);
+          const lore = REALM_LORE[e.realm];
+          this.words(REALMS[e.realm].seal, REALMS[e.realm].name, gifts[e.realm], 7, '', `${lore.han}　永字第${'一二三四五六七八'[e.realm]}筆・${lore.stroke}`);
+          this.$('.words big').insertAdjacentHTML('afterend', yong(e.realm + 1));
           break;
         }
-        case 'bossStart': this.words('', arena.name, arena.opening, 4); break;
+        case 'bossStart': this.words('', arena.name, arena.opening, 5, FOES[arena.boss]); break;
         case 'bossPhase': this.words('', ...arena.phases[e.phase - 1], 3); break;
         case 'bossDown': this.words(...arena.won, 9); break;
         case 'beacon': {
@@ -236,7 +277,7 @@ export class Interface {
           this.words('', left ? 'A piece of sky comes back' : 'The whole sky is back', left ? 'Your sword will fly beneath it' : '', 4);
           break;
         }
-        case 'died': this.words('', 'The ink runs', '', 2.4); break;
+        case 'died': this.words('', 'The ink runs', '', 2.4, '墨散'); break;
         case 'noQi': {
           const q = this.$('.qi');
           q.classList.add('short');
@@ -267,6 +308,7 @@ export class Interface {
     };
     text('.seal span', w.realm.seal);
     text('.realm .name', w.realm.name);
+    text('.realm .rh', REALM_LORE[p.realm].han);
     text('.realm .herbs', `Herbs ${p.herbs}`);
     const seal = this.$('.seal');
     seal.style.setProperty('--fill', String(w.fullness));
@@ -279,11 +321,13 @@ export class Interface {
     if (boss) {
       top.className = 'top';
       text('.top span', w.region.arena?.name ?? '');
+      text('.top i.zh', FOES[boss.kind]);
       set('.top .now', boss.hp / boss.maxHp);
       set('.top .lag', boss.hp / boss.maxHp);
     } else if (w.tribulation) {
       top.className = 'top storm';
       text('.top span', 'Endure the storm');
+      text('.top i.zh', '渡劫');
       set('.top .now', 1 - w.tribulation.t / w.tribulation.dur);
       set('.top .lag', 0);
     }
@@ -326,7 +370,7 @@ export class Interface {
     act.classList.toggle('on', !!at);
     this.$('.hud').classList.toggle('asking', !!at);
     if (at) {
-      const what = at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : w.canBreakThrough && at.id === w.goalShrine ? 'Meditate and break through' : 'Meditate and rest';
+      const what = at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : w.canBreakThrough && at.id === w.goalShrine ? 'Meditate and break through' : 'Meditate and rest';
       const label = this.controls.touch ? what : `E  ${what}`;
       if (act.textContent !== label) act.textContent = label;
     }
@@ -356,7 +400,7 @@ export class Interface {
       this.$('.fly').hidden = !flies && !rides;
       this.$('.hea').classList.toggle('no', p.herbs === 0);
     } else {
-      const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < t.cost ? 'no' : ''}"><kbd>${i + 1}</kbd><br>${t.name}</div>`);
+      const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < t.cost ? 'no' : ''}"><kbd>${i + 1}</kbd><br><i class="zh">${TECHNIQUE_HAN[i]}</i>${t.name}</div>`);
       parts.unshift(`<div class="${p.herbs ? '' : 'no'}"><kbd>Q</kbd><br>Herb</div>`);
       if (flies || rides) parts.push(`<div><kbd>F</kbd><br>${sword}</div>`);
       if (lamp) parts.push('<div><kbd>R</kbd><br>Echo Step</div>');

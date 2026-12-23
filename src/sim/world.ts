@@ -6,6 +6,7 @@ import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, LINE, PAINT, R
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
 import { stepEnemy } from './enemies';
+import { ALL_STONES, STONES, type Stone } from '../lore/stones';
 import { talk } from './story';
 
 export const WATER = 0;
@@ -63,6 +64,8 @@ export class World {
   readonly litBeacons = new Set<number>();
   readonly takenLotuses = new Set<number>();
   readonly takenHerbs = new Set<number>();
+  /** Inscriptions that have been read, by id. */
+  readonly read = new Set<string>();
   /** Last dry footing, for climbing out of water. */
   safe = { x: 0, y: 0, z: 0 };
   /** When each enemy was last run into by a rider. */
@@ -90,6 +93,7 @@ export class World {
       for (const id of save.fallen ?? []) this.fallen.add(id);
       for (const id of save.lotuses) this.takenLotuses.add(id);
       for (const id of save.beacons ?? []) this.litBeacons.add(id);
+      for (const s of ALL_STONES) if (save.read?.includes(s.id)) this.read.add(s.id);
     }
     this.placeAtShrine();
   }
@@ -164,7 +168,7 @@ export class World {
     const p = this.player;
     return {
       version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
-      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen],
+      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read],
     };
   }
 
@@ -438,7 +442,7 @@ export class World {
   }
 
   /** Called by the player when interacting. Returns what the button would do. */
-  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | null {
+  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | null {
     const p = this.player;
     for (const s of this.region.shrines) {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
@@ -447,6 +451,7 @@ export class World {
     for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && Math.abs(p.y - this.beaconBase(beacon)) < 3) return { kind: 'beacon', beacon };
     const { ferry } = this.region;
     if (this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
+    for (const stone of STONES[this.region.id]) if (dist2(p.x, p.z, stone.x, stone.z) < 2.8 && Math.abs(p.y - this.land.stoneBase(stone)) < 2) return { kind: 'stone', stone };
     const { onward } = this.region;
     if (onward && this.fallen.has(this.region.id) && dist2(p.x, p.z, onward.x, onward.z) < 4.5) return { kind: 'ferry', to: onward.to };
     return null;
@@ -473,6 +478,13 @@ export class World {
     if (!near || this.tribulation) return;
     if (near.kind === 'npc') {
       talk(this, near.npc);
+      return;
+    }
+    if (near.kind === 'stone') {
+      const first = !this.read.has(near.stone.id);
+      this.read.add(near.stone.id);
+      this.emit({ type: 'read', id: near.stone.id, first });
+      if (first) this.gainEssence(ESSENCE.stone);
       return;
     }
     if (this.inCombat) {

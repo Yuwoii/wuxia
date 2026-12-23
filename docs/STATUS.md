@@ -1,5 +1,7 @@
 # Status
 
+Names, texts and everything Chinese: `docs/LORE.md`, with the data in `src/lore/`.
+
 Milestones 1 to 3 are playable from a new game to the end of the boss. Milestone 4 (feel) needs phish's
 hands on a real device: frame rate and combat feel cannot be judged on the cloud machine.
 
@@ -15,6 +17,12 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - The third region, the Inkstone, opens by an ice boat at the gorge landing (`Region.onward`) once the last lamplighter has
   fallen. Two realms, five kinds of enemies and a boss. Open it with
   `game.load({ realm: 5, region: 'inkstone', bossDown: true })`.
+
+## Things to read
+- `src/lore/stones.ts` places 26 inscriptions, `src/lore/signs.ts` says what hangs on each house (same order as the region's buildings), and
+  `src/view/signs.ts` draws both from one texture per region. `World.read` holds what was read, and the save keeps it.
+- `src/scroll.ts` draws the reading card and the journal in the pause menu.
+- The brush font is cut to the characters in use. After adding one, run `python3 tools/font.py`, as a test will ask.
 
 ## Regions
 - `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge, `src/sim/inkstone.ts` the Inkstone.
