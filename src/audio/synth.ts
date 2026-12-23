@@ -293,6 +293,25 @@ const BAKES: Record<string, Bake> = {
     ring(d, r, 1870 + v * 90, 0.16, 0.3);
     return d;
   },
+  /** Silk torn in one pull. The old poem hears it in four pipa strings struck together. */
+  silk: (r, v) => {
+    const d = blank(r, 0.7);
+    hiss(d, r, 0.6, 1, 1.1, slide(5200 - v * 900, 1500), swell(0.12, 1.4));
+    // Thread after thread lets go, too fast to count and slower at the end.
+    for (let at = 0; at < 0.5; at += 0.0035 + at * 0.022) hiss(d, r, 0.006, 2.2 * (1 - at * 1.6), 1.6, () => 2400 + Math.random() * 3600, decay(3), at);
+    return d;
+  },
+  /** A sword falling out of the sky: its whistle drops, and the point goes into the ground. */
+  plummet: (r, v) => {
+    const d = blank(r, 0.5);
+    const top = 3300 + v * 420;
+    hiss(d, r, 0.15, 1, 9, slide(top, top * 0.42), swell(0.85, 1.6));
+    hiss(d, r, 0.14, 1.2, 1.2, slide(2600, 1100), swell(0.88, 2));
+    thump(d, r, 260 - v * 22, 70, 0.03, 1.1, 0.2, 0.13);
+    hiss(d, r, 0.08, 1.8, 0.8, slide(2600, 700), decay(4), 0.13);
+    for (const [k, a, f] of [[1, 0.3, 0.32], [2.32, 0.24, 0.2], [3.9, 0.14, 0.12]]) ring(d, r, (1320 + v * 160) * k, a, f, 0.135);
+    return d;
+  },
   stone: (r, v) => {
     const d = blank(r, 0.35);
     for (const [k, a, f] of [[1, 0.8, 0.16], [1.83, 0.6, 0.12], [2.71, 0.5, 0.09], [4.4, 0.35, 0.06]]) ring(d, r, (430 + v * 45) * k, a, f);
@@ -653,7 +672,7 @@ export class Bus {
   readonly send: GainNode;
   readonly sources = new Set<AudioScheduledSourceNode>();
 
-  constructor(readonly ctx: BaseAudioContext, to: AudioNode, hall: AudioNode, wet: number) {
+  constructor(readonly ctx: BaseAudioContext, readonly to: AudioNode, hall: AudioNode, wet: number) {
     this.out = ctx.createGain();
     this.send = ctx.createGain();
     this.send.gain.value = wet;
