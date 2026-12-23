@@ -5,6 +5,8 @@ Names, texts and everything Chinese: `docs/LORE.md`, with the data in `src/lore/
 Milestones 1 to 3 are playable from a new game to the end of the boss. Milestone 4 (feel) needs phish's
 hands on a real device: frame rate and combat feel cannot be judged on the cloud machine.
 
+**Since 2026-12-23 the game is being rebuilt in Unreal Engine 5.9 for PC (phish).** This browser version stays playable and gets fixes only. The rules are handed over in [HANDOVER.md](HANDOVER.md), with numbers in `docs/data` (`npm run export`) and recorded runs in `docs/runs` (`npx tsx tools/handover.ts`).
+
 ## Works
 - The valley: four realms, three shrines and tribulations, gated terrain, saves in the browser.
 - Bandit, archer, wolf, guardian, wraith, shade, and the Pale Abbot in three phases.
