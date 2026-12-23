@@ -1,31 +1,32 @@
 {
  "id": "puppet",
- "title": "String Puppets",
- "han": "懸絲傀儡",
+ "title": "Thousand Threads Sect",
+ "han": "千絲門",
  "hand": "hidden",
- "answer": "The puppeteer stops moving, so the blow goes to the one who still does, and that one is made of wood.",
- "rule": "Stand still, and the puppet drops in behind your foe, repeats your last cuts and draws his blow. Move, and it folds onto your back.",
- "price": "Your own cuts hurt half. Three blows, or a heavy one, break the puppet until you land five cuts alone.",
- "loop": "Cut three times, and stop dead as he raises his weapon. The puppet drops in, knocks out the same three cuts, and he turns to it. Now his back is yours.",
+ "about": "Puppet masters of the Yan family, hated by orthodox and demonic sects alike. They fight through a wooden double on invisible threads. In a duel with them, you never know which body holds the master.",
+ "answer": "Stands still while the wooden puppet draws the blow.",
+ "rule": "Stand still and your puppet drops behind the enemy, repeats your last cuts and draws their attack. When you move, it folds onto your back.",
+ "price": "Your own cuts deal half damage. Three hits or one heavy attack break the puppet until you land five cuts alone.",
+ "loop": "Cut three times and stop as the enemy raises a weapon. The puppet drops in and repeats the cuts. When the enemy turns to it, attack from behind.",
  "door": {
   "tier": 17,
-  "who": "Old Yan of the Yan Troupe, who talks without a pause, and a silent partner. The one who talks is the puppet",
-  "where": "The river stage of Lantern Town at night, before benches kept empty for the dead",
-  "trial": "Let three blows that were meant for you fall on the wood, by standing still. Then bow to the right one of the two."
+  "who": "Ghost Hand Yan and a silent partner. One of the two is a puppet",
+  "where": "The river stage of Lantern Town at night",
+  "trial": "Stand still and let three attacks hit the puppet instead of you. Then bow to the real master."
  },
  "cuts": [
-  "Cut 4: you go low and wide with the knife while the other hand already gathers the strings.",
-  "Cut 5: both hands jerk down, and the puppet drops on him heels first. You strike in the same instant."
+  "Cut 4, Gathering the Threads: a low, wide knife cut.",
+  "Cut 5, Descending Puppet: you pull the threads and the puppet drops on the enemy heels first while you strike."
  ],
  "skills": [
   {
    "id": "change",
-   "title": "Change Places",
-   "han": "易位",
+   "title": "Shadow Swap",
+   "han": "移形換影",
    "verb": "swap",
-   "does": "The puppet drops in, and you change places with it, both straight through the foe between you. Nothing hurts you on the way.",
-   "home": "Pressed at the last moment, the blow lands on the wood and leaves no crack.",
-   "when": "You press this when a blow is falling and you want his back.",
+   "does": "Your puppet appears and you trade places with it, both cutting through the enemy between you. Nothing can hurt you on the way.",
+   "home": "At the last moment the attack hits the puppet without damaging it.",
+   "when": "Use it to escape an attack and reach the enemy's back.",
    "kind": "strike",
    "use": "tap",
    "qi": 12,
@@ -38,12 +39,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Behind the Curtain",
-     "does": "You arrive two metres further off and count as standing still at once."
+     "title": "Vanishing Act",
+     "does": "You arrive two metres farther away and count as standing still at once."
     },
     {
-     "title": "Mind the Door",
-     "does": "Every light foe on the way is thrown aside."
+     "title": "Crossing Blades",
+     "does": "Every light enemy on the way is thrown aside."
     }
    ],
    "clips": 1,
@@ -51,12 +52,12 @@
   },
   {
    "id": "fling",
-   "title": "Thrown Guest",
-   "han": "拋偶",
+   "title": "Flying Corpse Throw",
+   "han": "飛屍擲",
    "verb": "hurl",
-   "does": "Throw the puppet nine metres, head over heels, through everybody in the way. It stays a breath behind the last one it hits.",
-   "home": "It repeats your next cut the moment it lands, not half a beat late.",
-   "when": "You press this when an archer or a straggler stands too far away.",
+   "does": "Throw the puppet nine metres through everyone in the way. It stays for a second behind the last enemy it hits.",
+   "home": "It repeats your next cut the moment it lands.",
+   "when": "Use it on archers and stragglers.",
    "kind": "line",
    "use": "tap",
    "qi": 16,
@@ -69,12 +70,12 @@
    "state": "",
    "turns": [
     {
-     "title": "One More House",
-     "does": "It bounces from the last foe to another one nearby."
+     "title": "Leaping Corpse",
+     "does": "It bounces from the last enemy to another one nearby."
     },
     {
-     "title": "Stay There",
-     "does": "It keeps the spot where it lands for six seconds, and repeats your cuts from there."
+     "title": "Puppet Sentry",
+     "does": "It holds its place for six seconds and repeats your cuts from there."
     }
    ],
    "clips": 1,
@@ -82,12 +83,12 @@
   },
   {
    "id": "embrace",
-   "title": "Reunion",
-   "han": "故人相抱",
+   "title": "Dead Man's Embrace",
+   "han": "死人抱",
    "verb": "embrace",
-   "does": "The puppet holds your foe from behind: three seconds if light, half that if heavy. A boss's next light blow breaks off, never twice running.",
-   "home": "It goes on repeating your cuts meanwhile, with its forehead.",
-   "when": "You press this when one strong foe must keep still.",
+   "does": "The puppet grabs an enemy from behind, three seconds if light and half that if heavy. A boss's next light attack is interrupted, never twice running.",
+   "home": "It keeps repeating your cuts with its forehead while it holds on.",
+   "when": "Use it to hold one strong enemy.",
    "kind": "call",
    "use": "tap",
    "qi": 20,
@@ -100,12 +101,12 @@
    "state": "Tied",
    "turns": [
     {
-     "title": "Come and Meet Him",
-     "does": "It walks a light foe over to you, and he arrives with his back turned."
+     "title": "Dragged by Ghosts",
+     "does": "It brings a light enemy to you with their back turned."
     },
     {
-     "title": "Two Under One Arm",
-     "does": "It holds two light foes, half as long."
+     "title": "Two in the Grave",
+     "does": "It holds two light enemies for half as long."
     }
    ],
    "clips": 1,
@@ -113,12 +114,12 @@
   },
   {
    "id": "sleeves",
-   "title": "Long Sleeves",
-   "han": "水袖",
+   "title": "Thousand Blade Sleeves",
+   "han": "千刃袖",
    "verb": "whirl",
-   "does": "Hold to wind the puppet up as you walk. Let go, and it whirls with blades in its sleeves, four metres round.",
-   "home": "While it whirls nobody looks at you, even if you walk.",
-   "when": "You press this when they crowd round the puppet.",
+   "does": "Hold to wind the puppet up while you walk. Release and it spins with blades in its sleeves, four metres around.",
+   "home": "While it spins no enemy targets you, even if you walk.",
+   "when": "Use it when enemies crowd around the puppet.",
    "kind": "circle",
    "use": "hold",
    "qi": 24,
@@ -131,12 +132,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Wide Sleeves",
-     "does": "Arrows and other shots that meet the sleeves fly back."
+     "title": "Sleeves Catch the Rain",
+     "does": "Arrows that hit the sleeves fly back."
     },
     {
-     "title": "Spinning Top",
-     "does": "A narrow ring, but it wanders from foe to foe."
+     "title": "Wandering Blades",
+     "does": "A narrower spin that moves from enemy to enemy."
     }
    ],
    "clips": 1,
@@ -144,12 +145,12 @@
   },
   {
    "id": "apart",
-   "title": "Fall to Pieces",
-   "han": "散架",
+   "title": "Scattered Limbs",
+   "han": "分屍陣",
    "verb": "scatter",
-   "does": "Head, arms and legs fly out in three pieces, up to six metres. Press again to call them home, and they strike again on the way.",
-   "home": "Before you call them, each piece repeats your next cut where it lies.",
-   "when": "You press this when foes stand scattered, with gaps between them.",
+   "does": "The puppet bursts into three pieces that fly up to six metres. Press again to call them back, and they hit again on the way.",
+   "home": "Each piece repeats your next cut where it lies.",
+   "when": "Use it on scattered enemies.",
    "kind": "circle",
    "use": "again",
    "qi": 28,
@@ -162,12 +163,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Head First",
-     "does": "Only the head flies, at one foe. It takes half as much balance again."
+     "title": "Flying Head",
+     "does": "Only the head flies, at one enemy, for half again as much balance damage."
     },
     {
-     "title": "Where Is My Arm",
-     "does": "Pieces left lying catch the first foe who steps on each by the ankle. Tied."
+     "title": "Hands from the Grave",
+     "does": "The pieces stay on the ground and grab the first enemy who steps on each. Tied."
     }
    ],
    "clips": 2,
@@ -175,12 +176,12 @@
   },
   {
    "id": "living",
-   "title": "Living Puppet",
-   "han": "活傀儡",
+   "title": "Living Puppet Art",
+   "han": "活人傀儡術",
    "verb": "possess",
-   "does": "Strings on a kneeling foe: for six seconds he is your second puppet and repeats your cuts. A boss does so on himself, until he rises.",
-   "home": "Your wooden puppet repeats them too, and he does not wait for you to stand still.",
-   "when": "You press this when one kneels and his friends still stand.",
+   "does": "Attach threads to a kneeling enemy. For six seconds they repeat your cuts as a second puppet. A boss hurts itself until it stands up.",
+   "home": "Your wooden puppet repeats your cuts too, even while you move.",
+   "when": "Use it when one enemy kneels and the others still stand.",
    "kind": "mark",
    "use": "tap",
    "qi": 22,
@@ -193,12 +194,12 @@
    "state": "",
    "turns": [
     {
-     "title": "One More Bow",
-     "does": "When the time is over he takes a bow, and kneels again."
+     "title": "Forced to Kneel",
+     "does": "When the time ends, the enemy kneels again."
     },
     {
-     "title": "Two on One Hand",
-     "does": "A second kneeling foe joins him. Both dance for three seconds."
+     "title": "Two Living Puppets",
+     "does": "You control two kneeling enemies for three seconds."
     }
    ],
    "clips": 1,
@@ -207,14 +208,14 @@
  ],
  "air": {
   "skill": "change",
-  "does": "From a jump, the puppet is left hanging in your place, and you land behind him, already still."
+  "does": "In the air you leave the puppet in your place and land behind the enemy, standing still."
  },
  "finishers": [
   {
    "id": "hands",
-   "title": "The Hands Above",
-   "han": "天外有手",
-   "does": "Two vast hands of ink reach down out of the sky and take the foe by strings. He dances three steps of an opera and takes a bow, and the hands let go.",
+   "title": "Hands of the Puppet God",
+   "han": "傀神之手",
+   "does": "Two giant hands reach out of the sky, seize the enemy by threads and make them dance. Then they let go.",
    "time": 2.6,
    "damage": 180,
    "poise": 150,
@@ -224,9 +225,9 @@
   },
   {
    "id": "house",
-   "title": "Full House",
-   "han": "滿堂",
-   "does": "Twelve puppets drop from the sky and hang among your foes. For six seconds all repeat each cut of yours and draw every blow. With the last beat all twelve drop on them together.",
+   "title": "Hundred Ghosts Parade",
+   "han": "百鬼夜行",
+   "does": "Twelve puppets drop among your enemies. For six seconds they repeat every cut and draw every attack, then all twelve strike together.",
    "time": 1.2,
    "damage": 210,
    "poise": 130,
@@ -236,36 +237,36 @@
   }
  ],
  "footwork": {
-  "title": "The Stagehand",
-  "han": "檢場",
-  "does": "A dodge that does not go towards your foe does not count as moving. You cross the stage in plain sight, and he still watches the puppet."
+  "title": "Ghost Without Breath",
+  "han": "無息鬼步",
+  "does": "Dodging sideways or away does not count as moving, so the enemy keeps watching the puppet."
  },
  "inner": {
-  "title": "Nobody Watches the Still One",
-  "han": "靜",
-  "does": "Stand still for one second, and every archer who aims at you holds back one shot. Once in a fight for each of them."
+  "title": "Corpse Stillness Art",
+  "han": "屍息功",
+  "does": "Stand still for one second and every archer aiming at you holds back one shot, once per fight for each archer."
  },
  "whole": {
-  "title": "Who Pulls Whom",
-  "han": "誰牽誰",
-  "does": "Once between rests, a blow that would kill you finds wood. Your body falls apart into arms, legs and strings. Across the foe the puppet lowers its hands, and it was you all along."
+  "title": "Substitute Death",
+  "han": "替死",
+  "does": "Once between rests, a blow that would kill you hits a puppet instead. Your body falls to pieces, and you step out from where the puppet stood."
  },
  "meetings": [
   {
    "with": "tang",
-   "title": "One Dose, Two Sleeves",
-   "does": "What you dip, the puppet dips. The cuts it repeats lay the colour too, he strikes at the wood, and pays for it."
+   "title": "Poisoned Puppet",
+   "does": "When you use Yin Yang Poison Hand, the cuts your puppet repeats add the same Venom."
   },
   {
    "with": "thunder",
-   "title": "The Wooden Rod",
-   "does": "Pin the talisman on the puppet instead of on a foe. The bolt falls where it stands, on everyone gathered round it, and leaves the wood whole."
+   "title": "Thunder Puppet",
+   "does": "Put Lightning Seal on your puppet. The bolt hits everyone around it and leaves the puppet unharmed."
   }
  ],
- "one": "A boss can only face one of two: every blow he spends on the wood is time at his back, until the wood breaks and you must earn it again.",
- "many": "Stand still, and six bandits gather round the puppet: then Long Sleeves, and strings on the first one who kneels.",
- "weak": "Heavy blows, fire, and spear lines that pass through both of you. Alone, with broken wood, you hit like half a swordsman.",
- "foe": "Old Yan fights you and strikes at whatever moved last, while his partner sits motionless at the edge: stand still, and the blow goes past you. When you kneel, strings settle on your arms. Pull against them three times without striking, and you may take Living Puppet.",
+ "one": "A boss can face only one of you, so every attack on the puppet leaves its back open.",
+ "many": "Stand still until enemies gather around the puppet, then use Thousand Blade Sleeves and take the first one who kneels.",
+ "weak": "Heavy attacks, fire, and thrusts that hit both you and the puppet. Without the puppet you deal half damage.",
+ "foe": "Ghost Hand Yan strikes at whatever moved last while the partner sits still at the edge. Stand still and the attack goes past you. If you kneel, threads bind your arms. Pull against them three times without attacking and you may learn Living Puppet Art.",
  "calls": [
   "Intent",
   "Aim",

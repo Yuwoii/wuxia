@@ -5,7 +5,7 @@ Change a style there and export again. `tests/arts.test.ts` holds the limits. Sc
 
 | File | One row is |
 |---|---|
-| `styles.csv` | a style: door, rule, price, the two cuts of its own, what it does in the air, and the small build to make first. `GuessBoss`, `GuessBand`: time of the plain sword style ÷ its own, on paper. `GuessBand` is older than the last repairs |
+| `styles.csv` | a style: a short history (`About`), door, rule, price, the two cuts of its own, what it does in the air, and the small build to make first. `GuessBoss`, `GuessBand`: time of the plain sword style ÷ its own, on paper. `GuessBand` is older than the last repairs |
 | `skills.csv` | a skill for 1, 2, 3. `AtHome` works only in its own stance. `Press`: tap, hold, again or direction. `Hit`: seconds until it lands. `Damage` and `Poise` are sums on one foe, with `Asks` fulfilled. `TurnA`, `TurnB`: one is worn |
 | `finishers.csv` | a finisher for T. It spends a full bar of Intent (100) |
 | `habits.csv` | `footwork` (only in its stance), `inner` (one is worn, in any stance), `whole` |

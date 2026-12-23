@@ -1,193 +1,193 @@
 Name,Style,Order,Kind,Teaches,Title,Steps
-"yong_1","yong",1,"skill","yong_ripple","Ripple",1
+"yong_1","yong",1,"skill","yong_ripple","Rippling Water Sword",1
 "yong_2","yong",2,"skill","yong_rain","Sword Rain",1
-"yong_3","yong",3,"finisher","yong_thousand","A Thousand Tips, One Stroke",2
-"yong_4","yong",4,"turns","yong_crescent","Crescent: Returning Moon or Full Moon",1
-"yong_5","yong",5,"footwork","yong_footwork","The Hook",1
-"yong_6","yong",6,"skill","yong_dot","Dot the Wrist",1
-"yong_7","yong",7,"inner","yong_inner","Corrected in Red",1
-"yong_8","yong",8,"turns","yong_ripple","Ripple: Rain on Water or Two Rings",1
-"yong_9","yong",9,"whole","yong_whole","Still Wet",2
-"yong_10","yong",10,"skill","yong_rein","Rein In",1
-"yong_11","yong",11,"turns","yong_rain","Sword Rain: Waiting Rain or Standing Swords",1
-"yong_12","yong",12,"skill","yong_trace","Trace the Red",1
-"yong_13","yong",13,"finisher","yong_wild","Wild Script",2
-"yong_14","yong",14,"turns","yong_dot","Dot the Wrist: Through the Sleeve or Two Wrists",1
-"yong_15","yong",15,"turns","yong_rein","Rein In: Step Aside or Short Rein",1
-"yong_16","yong",16,"turns","yong_trace","Trace the Red: Grey Hand or From Behind",1
-"wudang_1","wudang",1,"skill","wudang_door","The Empty Door",1
+"yong_3","yong",3,"finisher","yong_thousand","Ten Thousand Swords Descend",2
+"yong_4","yong",4,"turns","yong_crescent","Waning Moon Slash: Returning Moon or Full Moon",1
+"yong_5","yong",5,"footwork","yong_footwork","Returning Swallow Step",1
+"yong_6","yong",6,"skill","yong_dot","Meridian Sealing Finger",1
+"yong_7","yong",7,"inner","yong_inner","Scar Reading Art",1
+"yong_8","yong",8,"turns","yong_ripple","Rippling Water Sword: Rain on Still Water or Double Ripple",1
+"yong_9","yong",9,"whole","yong_whole","Eight Strokes of Yong",2
+"yong_10","yong",10,"skill","yong_rein","Rein at the Cliff",1
+"yong_11","yong",11,"turns","yong_rain","Sword Rain: Hanging Swords or Sword Grave",1
+"yong_12","yong",12,"skill","yong_trace","Shadow Tracing Sword",1
+"yong_13","yong",13,"finisher","yong_wild","Wild Cursive Sword",2
+"yong_14","yong",14,"turns","yong_dot","Meridian Sealing Finger: Slip Behind or Linked Meridians",1
+"yong_15","yong",15,"turns","yong_rein","Rein at the Cliff: Circling Horse or Short Rein",1
+"yong_16","yong",16,"turns","yong_trace","Shadow Tracing Sword: Patient Shadow or Shadow at the Back",1
+"wudang_1","wudang",1,"skill","wudang_door","Opening the Gate",1
 "wudang_2","wudang",2,"skill","wudang_needle","Needle in Cotton",1
 "wudang_3","wudang",3,"finisher","wudang_intent","Sword Intent",2
-"wudang_4","wudang",4,"turns","wudang_release","Loose the Arrow: Through Him or Into the Ground",1
-"wudang_5","wudang",5,"footwork","wudang_footwork","A Feather Settles Nowhere",1
-"wudang_6","wudang",6,"skill","wudang_stick","Sticking Blade",1
-"wudang_7","wudang",7,"inner","wudang_inner","Breathing to the Heels",1
-"wudang_8","wudang",8,"turns","wudang_door","The Empty Door: Nobody Home or The Host Pours",1
-"wudang_9","wudang",9,"whole","wudang_whole","A Fly Cannot Land",2
-"wudang_10","wudang",10,"skill","wudang_silk","Drawing Silk",1
-"wudang_11","wudang",11,"turns","wudang_needle","Needle in Cotton: Threaded or Your Move",1
+"wudang_4","wudang",4,"turns","wudang_release","Taiji Push: Force Through the Mountain or Sinking Force",1
+"wudang_5","wudang",5,"footwork","wudang_footwork","Cloud Ladder Step",1
+"wudang_6","wudang",6,"skill","wudang_stick","Sticky Sword",1
+"wudang_7","wudang",7,"inner","wudang_inner","Turtle Breathing",1
+"wudang_8","wudang",8,"turns","wudang_door","Opening the Gate: Empty Fort or Exhausted Strike",1
+"wudang_9","wudang",9,"whole","wudang_whole","Taiji Domain",2
+"wudang_10","wudang",10,"skill","wudang_silk","Silk Reeling Thrust",1
+"wudang_11","wudang",11,"turns","wudang_needle","Needle in Cotton: Threaded Needle or Waiting Needle",1
 "wudang_12","wudang",12,"skill","wudang_cloud","Cloud Hands",1
-"wudang_13","wudang",13,"finisher","wudang_wheel","The Millstone Turns",2
-"wudang_14","wudang",14,"turns","wudang_stick","Sticking Blade: Listening Hand or Cling and Cut",1
-"wudang_15","wudang",15,"turns","wudang_silk","Drawing Silk: Two Cocoons or Slack",1
-"wudang_16","wudang",16,"turns","wudang_cloud","Cloud Hands: Drifting Cloud or Deep Cloud",1
-"drunken_1","drunken",1,"skill","drunken_cup","Guest's Cup",1
-"drunken_2","drunken",2,"skill","drunken_shoe","The Shoe",1
-"drunken_3","drunken",3,"finisher","drunken_donkey","The Paper Donkey",2
-"drunken_4","drunken",4,"turns","drunken_jade","Jade Mountain: Landslide or Feather Bed",1
-"drunken_5","drunken",5,"footwork","drunken_footwork","Old Friend",1
-"drunken_6","drunken",6,"skill","drunken_drum","Fish Drum",1
-"drunken_7","drunken",7,"inner","drunken_inner","The Drunk and the Cart",1
-"drunken_8","drunken",8,"turns","drunken_cup","Guest's Cup: Bottoms Up or Long Arm",1
-"drunken_9","drunken",9,"whole","drunken_whole","The Eight Fall Down",2
-"drunken_10","drunken",10,"skill","drunken_seat","Take a Seat",1
-"drunken_11","drunken",11,"turns","drunken_shoe","The Shoe: Wrong Foot or Flower Basket",1
-"drunken_12","drunken",12,"skill","drunken_loan","Borrowed Sword",1
-"drunken_13","drunken",13,"finisher","drunken_nap","Li Steps Out",2
-"drunken_14","drunken",14,"turns","drunken_drum","Fish Drum: Both Cheeks or Empty Belly",1
-"drunken_15","drunken",15,"turns","drunken_seat","Take a Seat: Court Is in Session or The Stool Too",1
-"drunken_16","drunken",16,"turns","drunken_loan","Borrowed Sword: Three More or Returned with Thanks",1
-"fire_1","fire",1,"skill","fire_rocket","Fire Arrow",1
-"fire_2","fire",2,"skill","fire_bellows","Bellows",1
-"fire_3","fire",3,"finisher","fire_tree","Fire Tree",2
-"fire_4","fire",4,"turns","fire_flower","Iron Flower: Cold Wall or High Shed",1
-"fire_5","fire",5,"footwork","fire_footwork","Jump the Fire",1
-"fire_6","fire",6,"skill","fire_trail","Powder Trail",1
-"fire_7","fire",7,"inner","fire_inner","Strike While It Is Hot",1
-"fire_8","fire",8,"turns","fire_rocket","Fire Arrow: Recoil or Second Stage",1
-"fire_9","fire",9,"whole","fire_whole","Last Night of the Year",2
-"fire_10","fire",10,"skill","fire_pot","Thunder Pot",1
-"fire_11","fire",11,"turns","fire_bellows","Bellows: Draw or Flying Ember",1
-"fire_12","fire",12,"skill","fire_rat","Ground Rat",1
-"fire_13","fire",13,"finisher","fire_kiln","Seal the Kiln",2
-"fire_14","fire",14,"turns","fire_trail","Powder Trail: Slow Match or Two Flames",1
-"fire_15","fire",15,"turns","fire_pot","Thunder Pot: Full Belly or Thin Shell",1
-"fire_16","fire",16,"turns","fire_rat","Ground Rat: Nest or Fetch",1
-"tang_1","tang",1,"skill","tang_dust","White Dust",1
-"tang_2","tang",2,"skill","tang_tomb","Tomb Crossbow",1
-"tang_3","tang",3,"finisher","tang_seven","Seven Steps",2
-"tang_4","tang",4,"turns","tang_plum","Plum Blossom Needles: Loose Hand or Buttoned Sleeve",1
+"wudang_13","wudang",13,"finisher","wudang_wheel","Yin Yang Millstone",2
+"wudang_14","wudang",14,"turns","wudang_stick","Sticky Sword: Listening Force or Cling and Cut",1
+"wudang_15","wudang",15,"turns","wudang_silk","Silk Reeling Thrust: Twin Silk or Silk Leash",1
+"wudang_16","wudang",16,"turns","wudang_cloud","Cloud Hands: Drifting Cloud or Gathering Clouds",1
+"drunken_1","drunken",1,"skill","drunken_cup","Drunken God's Toast",1
+"drunken_2","drunken",2,"skill","drunken_shoe","Lan Caihe's Flying Boot",1
+"drunken_3","drunken",3,"finisher","drunken_donkey","Zhang Guolao Rides Backward",2
+"drunken_4","drunken",4,"turns","drunken_jade","Jade Mountain Collapses: Landslide or Mountain Pin",1
+"drunken_5","drunken",5,"footwork","drunken_footwork","Drunken Shoulder Step",1
+"drunken_6","drunken",6,"skill","drunken_drum","Fish Drum Palms",1
+"drunken_7","drunken",7,"inner","drunken_inner","Drunkard's Bones",1
+"drunken_8","drunken",8,"turns","drunken_cup","Drunken God's Toast: Bottoms Up or Long Arm Toast",1
+"drunken_9","drunken",9,"whole","drunken_whole","Feast of the Eight Immortals",2
+"drunken_10","drunken",10,"skill","drunken_seat","Cao Guojiu Takes His Seat",1
+"drunken_11","drunken",11,"turns","drunken_shoe","Lan Caihe's Flying Boot: Skipping Boot or Homing Boot",1
+"drunken_12","drunken",12,"skill","drunken_loan","Lü Dongbin Borrows a Sword",1
+"drunken_13","drunken",13,"finisher","drunken_nap","Iron Crutch Leaves His Body",2
+"drunken_14","drunken",14,"turns","drunken_drum","Fish Drum Palms: Paired Drums or Thunder Belly",1
+"drunken_15","drunken",15,"turns","drunken_seat","Cao Guojiu Takes His Seat: Lord of the Banquet or Flying Stool",1
+"drunken_16","drunken",16,"turns","drunken_loan","Lü Dongbin Borrows a Sword: Three Drunken Cuts or Sword Returned",1
+"fire_1","fire",1,"skill","fire_rocket","Rocket Step Slash",1
+"fire_2","fire",2,"skill","fire_bellows","Fire Dragon's Breath",1
+"fire_3","fire",3,"finisher","fire_tree","Fire Tree, Silver Flowers",2
+"fire_4","fire",4,"turns","fire_flower","Molten Iron Shower: Wall Burst or Falling Embers",1
+"fire_5","fire",5,"footwork","fire_footwork","Flame Crossing Step",1
+"fire_6","fire",6,"skill","fire_trail","Fire Dragon Trail",1
+"fire_7","fire",7,"inner","fire_inner","Blazing Heart Art",1
+"fire_8","fire",8,"turns","fire_rocket","Rocket Step Slash: Backblast or Second Rocket",1
+"fire_9","fire",9,"whole","fire_whole","Heaven Burning Festival",2
+"fire_10","fire",10,"skill","fire_pot","Heaven Shaking Bomb",1
+"fire_11","fire",11,"turns","fire_bellows","Fire Dragon's Breath: Dragon Inhales or Fire Pearl",1
+"fire_12","fire",12,"skill","fire_rat","Fire Rat",1
+"fire_13","fire",13,"finisher","fire_kiln","Eight Trigrams Furnace",2
+"fire_14","fire",14,"turns","fire_trail","Fire Dragon Trail: Hidden Fuse or Twin Fire Dragons",1
+"fire_15","fire",15,"turns","fire_pot","Heaven Shaking Bomb: Chain Blast or Shrapnel Shell",1
+"fire_16","fire",16,"turns","fire_rat","Fire Rat: Rat Nest or Returning Rat",1
+"tang_1","tang",1,"skill","tang_dust","White Bone Powder",1
+"tang_2","tang",2,"skill","tang_tomb","Tomb Guardian Crossbow",1
+"tang_3","tang",3,"finisher","tang_seven","Seven Steps to the Grave",2
+"tang_4","tang",4,"turns","tang_plum","Plum Blossom Needles: Scattered Petals or Sleeve Pin",1
 "tang_5","tang",5,"footwork","tang_footwork","Swallow Through the Curtain",1
-"tang_6","tang",6,"skill","tang_dip","Dip",1
-"tang_7","tang",7,"inner","tang_inner","The Dregs",1
-"tang_8","tang",8,"turns","tang_dust","White Dust: Clinging Dust or Sealed Ball",1
-"tang_9","tang",9,"whole","tang_whole","The Contest of Herbs",2
-"tang_10","tang",10,"skill","tang_shadow","Shadow Sand",1
-"tang_11","tang",11,"turns","tang_tomb","Tomb Crossbow: Two Keys or The Patient One",1
-"tang_12","tang",12,"skill","tang_bow","The Polite Crossbow",1
-"tang_13","tang",13,"finisher","tang_drawers","A Hundred Drawers",2
-"tang_14","tang",14,"turns","tang_dip","Dip: One Drop or Taste It Yourself",1
-"tang_15","tang",15,"turns","tang_shadow","Shadow Sand: Long Evening or Shared Bowl",1
-"tang_16","tang",16,"turns","tang_bow","The Polite Crossbow: Deep Bow or He Bows Too",1
-"blood_1","blood",1,"skill","blood_collar","By the Collar",1
-"blood_2","blood",2,"skill","blood_feed","Feed the Edge",1
-"blood_3","blood",3,"finisher","blood_heartsflesh","The Heart's Flesh",2
-"blood_4","blood",4,"turns","blood_callin","Call It In: Old Acquaintance or Next, Please",1
-"blood_5","blood",5,"footwork","blood_footwork","Step on Credit",1
-"blood_6","blood",6,"skill","blood_vermilion","Spilled Vermilion",1
-"blood_7","blood",7,"inner","blood_inner","Tomorrow's Grain",1
-"blood_8","blood",8,"turns","blood_collar","By the Collar: Forehead to Forehead or A Living Shield",1
-"blood_9","blood",9,"whole","blood_whole","One Stroke Clears All",2
-"blood_10","blood",10,"skill","blood_anothername","In Another's Name",1
-"blood_11","blood",11,"turns","blood_feed","Feed the Edge: The Whole Table or Long Shadow",1
-"blood_12","blood",12,"skill","blood_grace","Days of Grace",1
-"blood_13","blood",13,"finisher","blood_everydebt","Every Debt Has Its Owner",2
-"blood_14","blood",14,"turns","blood_vermilion","Spilled Vermilion: Wet Floor or Long Brush",1
-"blood_15","blood",15,"turns","blood_anothername","In Another's Name: Joint Names or Old Bill",1
-"blood_16","blood",16,"turns","blood_grace","Days of Grace: Ask Again or Cash Down",1
-"iron_1","iron",1,"skill","iron_ram","The Log",1
-"iron_2","iron",2,"skill","iron_sink","A Thousand Pounds",1
-"iron_3","iron",3,"finisher","iron_rooster","The Wooden Rooster",2
-"iron_4","iron",4,"turns","iron_call","The Assembly Bell: Dinner Bell or Night Bell",1
-"iron_5","iron",5,"footwork","iron_footwork","Wading Step",1
-"iron_6","iron",6,"skill","iron_clamp","Under the Arm",1
-"iron_7","iron",7,"inner","iron_inner","Rooted",1
-"iron_8","iron",8,"turns","iron_ram","The Log: And Back or Knock First",1
-"iron_9","iron",9,"whole","iron_whole","Nobody's Hand on the Bell",2
-"iron_10","iron",10,"skill","iron_shout","Heng and Ha",1
-"iron_11","iron",11,"turns","iron_sink","A Thousand Pounds: Millstone or The Well",1
-"iron_12","iron",12,"skill","iron_cover","Cover Him",1
-"iron_13","iron",13,"finisher","iron_greatbell","The Bell Returns",2
-"iron_14","iron",14,"turns","iron_clamp","Under the Arm: Good Cover or Swing Him",1
-"iron_15","iron",15,"turns","iron_shout","Heng and Ha: Heng or Ha",1
-"iron_16","iron",16,"turns","iron_cover","Cover Him: Room for Two or A Friend Under the Bell",1
-"spear_1","spear",1,"skill","spear_horse","The Returning Horse",1
-"spear_2","spear",2,"skill","spear_broom","The Iron Broom",1
-"spear_3","spear",3,"finisher","spear_pear","Twenty Years of Pear Blossom",2
-"spear_4","spear",4,"turns","spear_level","The Level Point: The Phoenix Nods or Close the Ranks",1
-"spear_5","spear",5,"footwork","spear_footwork","Long Weapon, Short Hand",1
-"spear_6","spear",6,"skill","spear_circle","The Small Circle",1
-"spear_7","spear",7,"inner","spear_inner","A Pole Has Two Ends",1
-"spear_8","spear",8,"turns","spear_horse","The Returning Horse: A False Rout or Second Rein",1
-"spear_9","spear",9,"whole","spear_whole","One Man at the Pass",2
-"spear_10","spear",10,"skill","spear_load","Shoulder the Load",1
-"spear_11","spear",11,"turns","spear_broom","The Iron Broom: The King Waves the Flag or Half a Broom",1
-"spear_12","spear",12,"skill","spear_punt","Punt Over",1
-"spear_13","spear",13,"finisher","spear_third","The Third Load",2
-"spear_14","spear",14,"turns","spear_circle","The Small Circle: Inner Gate or Outer Gate",1
-"spear_15","spear",15,"turns","spear_load","Shoulder the Load: One in Each Basket or To Market",1
-"spear_16","spear",16,"turns","spear_punt","Punt Over: Mud Everywhere or Stay Up There",1
-"zither_1","zither",1,"skill","zither_geese","Geese on Sand",1
-"zither_2","zither",2,"skill","zither_still","Still the Strings",1
-"zither_3","zither",3,"finisher","zither_great","The Great Sound",2
-"zither_4","zither",4,"turns","zither_low","Long Low Note: Ground Swell or Two Slow Waves",1
-"zither_5","zither",5,"footwork","zither_footwork","The First Step Sounds",1
-"zither_6","zither",6,"skill","zither_silk","Torn Silk",1
-"zither_7","zither",7,"inner","zither_inner","You Breathed",1
-"zither_8","zither",8,"turns","zither_geese","Geese on Sand: Three Landings or One Goose Turns Back",1
+"tang_6","tang",6,"skill","tang_dip","Yin Yang Poison Hand",1
+"tang_7","tang",7,"inner","tang_inner","Hundred Poisons Body",1
+"tang_8","tang",8,"turns","tang_dust","White Bone Powder: Clinging Powder or Sealed Powder",1
+"tang_9","tang",9,"whole","tang_whole","Myriad Poison Garden",2
+"tang_10","tang",10,"skill","tang_shadow","Shadow Biting Sand",1
+"tang_11","tang",11,"turns","tang_tomb","Tomb Guardian Crossbow: Twin Crossbows or Coffin Nail",1
+"tang_12","tang",12,"skill","tang_bow","Bowing Crossbow",1
+"tang_13","tang",13,"finisher","tang_drawers","Rain of Ten Thousand Needles",2
+"tang_14","tang",14,"turns","tang_dip","Yin Yang Poison Hand: One Drop or Poison Body",1
+"tang_15","tang",15,"turns","tang_shadow","Shadow Biting Sand: Lingering Sand or Shared Poison",1
+"tang_16","tang",16,"turns","tang_bow","Bowing Crossbow: Deep Bow or Venom Burst",1
+"blood_1","blood",1,"skill","blood_collar","Demon Grasp",1
+"blood_2","blood",2,"skill","blood_feed","Blood Fed Blade",1
+"blood_3","blood",3,"finisher","blood_heartsflesh","Heart Blood Demon Blade",2
+"blood_4","blood",4,"turns","blood_callin","Blood Hunt: Old Grudge or Endless Hunt",1
+"blood_5","blood",5,"footwork","blood_footwork","Blood Shadow Step",1
+"blood_6","blood",6,"skill","blood_vermilion","Blood Blade Wave",1
+"blood_7","blood",7,"inner","blood_inner","Blood Burning Art",1
+"blood_8","blood",8,"turns","blood_collar","Demon Grasp: Skull Crusher or Flesh Shield",1
+"blood_9","blood",9,"whole","blood_whole","Asura Descends",2
+"blood_10","blood",10,"skill","blood_anothername","Wound Transfer Palm",1
+"blood_11","blood",11,"turns","blood_feed","Blood Fed Blade: Blood Whirlwind or Blood Moon Arc",1
+"blood_12","blood",12,"skill","blood_grace","Heart Demon Drum",1
+"blood_13","blood",13,"finisher","blood_everydebt","Blood Debt, Paid in Blood",2
+"blood_14","blood",14,"turns","blood_vermilion","Blood Blade Wave: Pool of Blood or Piercing Blood",1
+"blood_15","blood",15,"turns","blood_anothername","Wound Transfer Palm: Shared Suffering or Deep Transfer",1
+"blood_16","blood",16,"turns","blood_grace","Heart Demon Drum: Second Heartbeat or Burst the Vessels",1
+"iron_1","iron",1,"skill","iron_ram","Bell Ram Charge",1
+"iron_2","iron",2,"skill","iron_sink","Thousand Pound Drop",1
+"iron_3","iron",3,"finisher","iron_rooster","Immovable Vajra King",2
+"iron_4","iron",4,"turns","iron_call","Bell of Summoning: Alarm Bell or Evening Bell",1
+"iron_5","iron",5,"footwork","iron_footwork","Rooted Mountain Step",1
+"iron_6","iron",6,"skill","iron_clamp","Iron Arm Lock",1
+"iron_7","iron",7,"inner","iron_inner","Horse Stance Foundation",1
+"iron_8","iron",8,"turns","iron_ram","Bell Ram Charge: Returning Ram or Wall Breaker",1
+"iron_9","iron",9,"whole","iron_whole","Indestructible Golden Body",2
+"iron_10","iron",10,"skill","iron_shout","Lion's Roar",1
+"iron_11","iron",11,"turns","iron_sink","Thousand Pound Drop: Wheel of Dharma or Demon Sealing Well",1
+"iron_12","iron",12,"skill","iron_cover","Golden Bell Prison",1
+"iron_13","iron",13,"finisher","iron_greatbell","Great Bell of Nirvana",2
+"iron_14","iron",14,"turns","iron_clamp","Iron Arm Lock: Human Shield or Hurl the Demon",1
+"iron_15","iron",15,"turns","iron_shout","Lion's Roar: Devouring Breath or Demon Breaking Roar",1
+"iron_16","iron",16,"turns","iron_cover","Golden Bell Prison: Twin Prison or Guardian Bell",1
+"spear_1","spear",1,"skill","spear_horse","Returning Horse Spear",1
+"spear_2","spear",2,"skill","spear_broom","Sweeping a Thousand Armies",1
+"spear_3","spear",3,"finisher","spear_pear","Pear Blossom Storm",2
+"spear_4","spear",4,"turns","spear_level","Dragon Piercing Thrust: Phoenix Nods Three Times or Break the Ranks",1
+"spear_5","spear",5,"footwork","spear_footwork","Dragon Draws In",1
+"spear_6","spear",6,"skill","spear_circle","Coiling Dragon Circle",1
+"spear_7","spear",7,"inner","spear_inner","Twin Dragon Force",1
+"spear_8","spear",8,"turns","spear_horse","Returning Horse Spear: False Retreat or Second Return",1
+"spear_9","spear",9,"whole","spear_whole","One Man Holds the Pass",2
+"spear_10","spear",10,"skill","spear_load","Lift the Mountain",1
+"spear_11","spear",11,"turns","spear_broom","Sweeping a Thousand Armies: War Banner or Half Moon Sweep",1
+"spear_12","spear",12,"skill","spear_punt","Dragon Crosses the River",1
+"spear_13","spear",13,"finisher","spear_third","Overlord Lifts the Cauldron",2
+"spear_14","spear",14,"turns","spear_circle","Coiling Dragon Circle: Dragon Pins the Tiger or Great Dragon Circle",1
+"spear_15","spear",15,"turns","spear_load","Lift the Mountain: Two Mountains, One Pole or Rolling Boulder",1
+"spear_16","spear",16,"turns","spear_punt","Dragon Crosses the River: River Splits or Crane on the Pole",1
+"zither_1","zither",1,"skill","zither_geese","Wild Geese Descend",1
+"zither_2","zither",2,"skill","zither_still","Silence the Strings",1
+"zither_3","zither",3,"finisher","zither_great","Song Without Sound",2
+"zither_4","zither",4,"turns","zither_low","Dragon's Low Song: Rising Tide or Double Wave",1
+"zither_5","zither",5,"footwork","zither_footwork","Step on the Note",1
+"zither_6","zither",6,"skill","zither_silk","String of Severed Souls",1
+"zither_7","zither",7,"inner","zither_inner","Listening to the Wind",1
+"zither_8","zither",8,"turns","zither_geese","Wild Geese Descend: Three Geese or Goose Returns North",1
 "zither_9","zither",9,"whole","zither_whole","High Mountain, Flowing Water",2
-"zither_10","zither",10,"skill","zither_stone","The Stone Answers",1
-"zither_11","zither",11,"turns","zither_still","Still the Strings: Turned Back or A Held Breath",1
-"zither_12","zither",12,"skill","zither_slide","The Sliding Note",1
-"zither_13","zither",13,"finisher","zither_seven","Seven Strings Across the Field",2
-"zither_14","zither",14,"turns","zither_silk","Torn Silk: Wire Round the Wrist or Four Strings, One Sound",1
-"zither_15","zither",15,"turns","zither_stone","The Stone Answers: Set in the Ground or Hoarse Stone",1
-"zither_16","zither",16,"turns","zither_slide","The Sliding Note: Everyone to the Middle or Up the Scale",1
-"thunder_1","thunder",1,"skill","thunder_paper","Paste the Order",1
-"thunder_2","thunder",2,"skill","thunder_statute","By Statute",1
-"thunder_3","thunder",3,"finisher","thunder_sevenstars","Seven Stars, One Road",2
-"thunder_4","thunder",4,"turns","thunder_writ","Thunder Writ: Forwarding Address or In Triplicate",1
-"thunder_5","thunder",5,"footwork","thunder_footwork","Crooked Star",1
-"thunder_6","thunder",6,"skill","thunder_yustep","Pace of Yu",1
-"thunder_7","thunder",7,"inner","thunder_inner","Light Before Sound",1
-"thunder_8","thunder",8,"turns","thunder_paper","Paste the Order: Fair Copy or Under the Sole",1
-"thunder_9","thunder",9,"whole","thunder_whole","The Dipper on the Ground",2
+"zither_10","zither",10,"skill","zither_stone","Soul Shaking Chime",1
+"zither_11","zither",11,"turns","zither_still","Silence the Strings: Returning Echo or Deathly Silence",1
+"zither_12","zither",12,"skill","zither_slide","Demon Luring Melody",1
+"zither_13","zither",13,"finisher","zither_seven","Heavenly Demon Zither",2
+"zither_14","zither",14,"turns","zither_silk","String of Severed Souls: Binding String or Four Strings as One",1
+"zither_15","zither",15,"turns","zither_stone","Soul Shaking Chime: Chime Pillar or Silent Chime",1
+"zither_16","zither",16,"turns","zither_slide","Demon Luring Melody: Whirlpool Melody or Soaring Melody",1
+"thunder_1","thunder",1,"skill","thunder_paper","Lightning Seal",1
+"thunder_2","thunder",2,"skill","thunder_statute","Five Thunders, Obey!",1
+"thunder_3","thunder",3,"finisher","thunder_sevenstars","Seven Star Heavenly Tribulation",2
+"thunder_4","thunder",4,"turns","thunder_writ","Thunder Talisman: Soul Chasing Talisman or Triple Talisman",1
+"thunder_5","thunder",5,"footwork","thunder_footwork","Lightning Turn Step",1
+"thunder_6","thunder",6,"skill","thunder_yustep","Seven Star Steps",1
+"thunder_7","thunder",7,"inner","thunder_inner","Thunder Drawing Body",1
+"thunder_8","thunder",8,"turns","thunder_paper","Lightning Seal: Twin Seals or Buried Seal",1
+"thunder_9","thunder",9,"whole","thunder_whole","Lord of the Thunder Court",2
 "thunder_10","thunder",10,"skill","thunder_palm","Palm Thunder",1
-"thunder_11","thunder",11,"turns","thunder_statute","By Statute: Adjourned or Read Twice",1
-"thunder_12","thunder",12,"skill","thunder_pool","The Thunder Pool",1
-"thunder_13","thunder",13,"finisher","thunder_nineheavens","Read in the Ninth Heaven",2
-"thunder_14","thunder",14,"turns","thunder_yustep","Pace of Yu: The Handle or The Ladle",1
-"thunder_15","thunder",15,"turns","thunder_palm","Palm Thunder: Three Fingers or Closed Fist",1
-"thunder_16","thunder",16,"turns","thunder_pool","The Thunder Pool: The Near Bank or Falling Water",1
-"frost_1","frost",1,"skill","frost_thin","Thin Ice",1
-"frost_2","frost",2,"skill","frost_pane","Window Pane",1
-"frost_3","frost",3,"finisher","frost_fishing","Fishing Alone",2
-"frost_4","frost",4,"turns","frost_breath","One Breath: The Cut Goes Alone or Long Way",1
-"frost_5","frost",5,"footwork","frost_footwork","Half a Step",1
-"frost_6","frost",6,"skill","frost_line","Scored Line",1
-"frost_7","frost",7,"inner","frost_inner","Three Times the Ice",1
-"frost_8","frost",8,"turns","frost_thin","Thin Ice: New Ice or Old Ice",1
-"frost_9","frost",9,"whole","frost_whole","Solid Ice Comes",2
-"frost_10","frost",10,"skill","frost_eaves","Winter Eaves",1
-"frost_11","frost",11,"turns","frost_pane","Window Pane: Lattice or Thick Ice",1
-"frost_12","frost",12,"skill","frost_stuck","Stuck Fast",1
-"frost_13","frost",13,"finisher","frost_earth","Like Earth Falling",2
-"frost_14","frost",14,"turns","frost_line","Scored Line: Three Lines or Through the Ground",1
-"frost_15","frost",15,"turns","frost_eaves","Winter Eaves: One Long Eave or Long Winter",1
-"frost_16","frost",16,"turns","frost_stuck","Stuck Fast: Torn Loose or Hand in Hand",1
-"puppet_1","puppet",1,"skill","puppet_fling","Thrown Guest",1
-"puppet_2","puppet",2,"skill","puppet_sleeves","Long Sleeves",1
-"puppet_3","puppet",3,"finisher","puppet_house","Full House",2
-"puppet_4","puppet",4,"turns","puppet_change","Change Places: Behind the Curtain or Mind the Door",1
-"puppet_5","puppet",5,"footwork","puppet_footwork","The Stagehand",1
-"puppet_6","puppet",6,"skill","puppet_embrace","Reunion",1
-"puppet_7","puppet",7,"inner","puppet_inner","Nobody Watches the Still One",1
-"puppet_8","puppet",8,"turns","puppet_fling","Thrown Guest: One More House or Stay There",1
-"puppet_9","puppet",9,"whole","puppet_whole","Who Pulls Whom",2
-"puppet_10","puppet",10,"skill","puppet_apart","Fall to Pieces",1
-"puppet_11","puppet",11,"turns","puppet_sleeves","Long Sleeves: Wide Sleeves or Spinning Top",1
-"puppet_12","puppet",12,"skill","puppet_living","Living Puppet",1
-"puppet_13","puppet",13,"finisher","puppet_hands","The Hands Above",2
-"puppet_14","puppet",14,"turns","puppet_embrace","Reunion: Come and Meet Him or Two Under One Arm",1
-"puppet_15","puppet",15,"turns","puppet_apart","Fall to Pieces: Head First or Where Is My Arm",1
-"puppet_16","puppet",16,"turns","puppet_living","Living Puppet: One More Bow or Two on One Hand",1
+"thunder_11","thunder",11,"turns","thunder_statute","Five Thunders, Obey!: Hold the Storm or Second Decree",1
+"thunder_12","thunder",12,"skill","thunder_pool","Thunder Pool",1
+"thunder_13","thunder",13,"finisher","thunder_nineheavens","Sword from the Ninth Heaven",2
+"thunder_14","thunder",14,"turns","thunder_yustep","Seven Star Steps: Eighth Star or Closed Constellation",1
+"thunder_15","thunder",15,"turns","thunder_palm","Palm Thunder: Forked Lightning or Thunder Fist",1
+"thunder_16","thunder",16,"turns","thunder_pool","Thunder Pool: Forbidden Ground or Shrinking Pool",1
+"frost_1","frost",1,"skill","frost_thin","Frozen Lake",1
+"frost_2","frost",2,"skill","frost_pane","Black Ice Wall",1
+"frost_3","frost",3,"finisher","frost_fishing","Ice Dragon Breaks the Lake",2
+"frost_4","frost",4,"turns","frost_breath","Moonlight Draw: Moonlight Edge or Crescent Path",1
+"frost_5","frost",5,"footwork","frost_footwork","Snow Without Footprints",1
+"frost_6","frost",6,"skill","frost_line","Ice Vein Slash",1
+"frost_7","frost",7,"inner","frost_inner","Nine Winters Art",1
+"frost_8","frost",8,"turns","frost_thin","Frozen Lake: Breaking Ice or Ancient Ice",1
+"frost_9","frost",9,"whole","frost_whole","Black Ice Domain",2
+"frost_10","frost",10,"skill","frost_eaves","Icicle Execution",1
+"frost_11","frost",11,"turns","frost_pane","Black Ice Wall: Four Ice Walls or Frozen Blade",1
+"frost_12","frost",12,"skill","frost_stuck","Frost Soul Palm",1
+"frost_13","frost",13,"finisher","frost_earth","Three Steps Under the Moon",2
+"frost_14","frost",14,"turns","frost_line","Ice Vein Slash: Three Ice Veins or Fissure",1
+"frost_15","frost",15,"turns","frost_eaves","Icicle Execution: Four Blades, One Neck or Winter's Sword",1
+"frost_16","frost",16,"turns","frost_stuck","Frost Soul Palm: Tear the Ice or Ice Shackle",1
+"puppet_1","puppet",1,"skill","puppet_fling","Flying Corpse Throw",1
+"puppet_2","puppet",2,"skill","puppet_sleeves","Thousand Blade Sleeves",1
+"puppet_3","puppet",3,"finisher","puppet_house","Hundred Ghosts Parade",2
+"puppet_4","puppet",4,"turns","puppet_change","Shadow Swap: Vanishing Act or Crossing Blades",1
+"puppet_5","puppet",5,"footwork","puppet_footwork","Ghost Without Breath",1
+"puppet_6","puppet",6,"skill","puppet_embrace","Dead Man's Embrace",1
+"puppet_7","puppet",7,"inner","puppet_inner","Corpse Stillness Art",1
+"puppet_8","puppet",8,"turns","puppet_fling","Flying Corpse Throw: Leaping Corpse or Puppet Sentry",1
+"puppet_9","puppet",9,"whole","puppet_whole","Substitute Death",2
+"puppet_10","puppet",10,"skill","puppet_apart","Scattered Limbs",1
+"puppet_11","puppet",11,"turns","puppet_sleeves","Thousand Blade Sleeves: Sleeves Catch the Rain or Wandering Blades",1
+"puppet_12","puppet",12,"skill","puppet_living","Living Puppet Art",1
+"puppet_13","puppet",13,"finisher","puppet_hands","Hands of the Puppet God",2
+"puppet_14","puppet",14,"turns","puppet_embrace","Dead Man's Embrace: Dragged by Ghosts or Two in the Grave",1
+"puppet_15","puppet",15,"turns","puppet_apart","Scattered Limbs: Flying Head or Hands from the Grave",1
+"puppet_16","puppet",16,"turns","puppet_living","Living Puppet Art: Forced to Kneel or Two Living Puppets",1
