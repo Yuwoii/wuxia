@@ -24,7 +24,7 @@
    "title": "Jade Mountain Collapses",
    "han": "玉山傾倒",
    "verb": "topple",
-   "does": "Hold to sway back out of reach. Release to crash onto the enemy. Up to {d} damage and {b} balance damage, more the longer you Hold.",
+   "does": "Hold to sway back out of reach. Release to crash onto the enemy. The longer you Hold, the more damage.",
    "home": "You end on the ground and swings miss you for 1 s again.",
    "when": "Use it when the enemy stands still and you have a moment.",
    "kind": "strike",
@@ -48,7 +48,10 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "3.5 m range",
+   "per": "at full Hold, 0.8 s"
   },
   {
    "id": "cup",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "3 m range",
+   "per": ""
   },
   {
    "id": "shoe",
    "title": "Lan Caihe's Flying Boot",
    "han": "藍采和飛靴",
    "verb": "fling",
-   "does": "Kick your boot 16 m. {d} damage and Interrupt on archers. Stand under it when it bounces back to kick again for 0 qi, up to 2 times.",
+   "does": "Kick your boot. Interrupt on archers. Stand under it when it bounces back to kick again for 0 qi, up to 2 times.",
    "home": "From the ground you kick 2 boots.",
    "when": "Use it when an archer draws from far away.",
    "kind": "line",
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "16 m range",
+   "per": "per kick"
   },
   {
    "id": "drum",
    "title": "Fish Drum Palms",
    "han": "魚鼓掌",
    "verb": "drum",
-   "does": "2 slaps, each with Delay 0.3 s. Recast in rhythm for a heavy palm. {d} damage and {b} balance damage in total.",
+   "does": "2 slaps, each with Delay 0.3 s. Recast in rhythm for a heavy palm.",
    "home": "From the ground the heavy palm applies Knockdown.",
    "when": "Use it to delay an attack that comes too early.",
    "kind": "strike",
@@ -137,18 +146,21 @@
     },
     {
      "title": "Thunder Belly",
-     "does": "The heavy palm hits all enemies within 3.5 m."
+     "does": "The heavy palm becomes AoE: 3.5 m radius."
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "2.4 m range",
+   "per": "in 3 hits"
   },
   {
    "id": "seat",
    "title": "Cao Guojiu Takes His Seat",
    "han": "曹國舅就座",
    "verb": "sit",
-   "does": "Sit on an enemy to Root it. Hold to drink, up to 3 times. Each drink adds 3 m of radius to your next fall. Up to {b} balance damage.",
+   "does": "Sit on an enemy to Root it. Hold to drink, up to 3 times. Each drink adds 3 m of radius to your next fall.",
    "home": "Swings miss you while you sit. Dodge off and swings miss you for 1 s again.",
    "when": "Use it while the other enemies are still far away.",
    "kind": "strike",
@@ -172,14 +184,17 @@
     }
    ],
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "2.2 m range",
+   "per": "with 3 drinks"
   },
   {
    "id": "loan",
    "title": "Lü Dongbin Borrows a Sword",
    "han": "呂洞賓借劍",
    "verb": "borrow",
-   "does": "Take the enemy's weapon and slash once. {d} damage and Disarm 2 s. Elites: Delay the next attack.",
+   "does": "Take the enemy's weapon and slash once. Disarm 2 s. Elites: Delay the next attack.",
    "home": "From the ground you get up with the weapon in hand.",
    "when": "Use it on enemies with long weapons.",
    "kind": "strike",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "3.6 m range",
+   "per": ""
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "donkey",
    "title": "Zhang Guolao Rides Backward",
    "han": "張果老倒騎驢",
-   "does": "Ride a paper donkey through all enemies 3 times. {d} damage and {b} balance damage in total. The last hit applies Knockback.",
+   "does": "Ride a paper donkey through all enemies 3 times. The last hit applies Knockback.",
    "time": 3.6,
    "damage": 170,
    "poise": 150,
    "silhouette": "A rider sitting backwards on a bolting donkey, gourd raised",
    "clips": 2,
-   "work": "One donkey model from the porter's pack animals or a horse, three passes along lines, the unfolding as an effect. No riding system"
+   "work": "One donkey model from the porter's pack animals or a horse, three passes along lines, the unfolding as an effect. No riding system",
+   "target": "AoE",
+   "area": "everyone in your path",
+   "per": "in 3 passes"
   },
   {
    "id": "nap",
    "title": "Iron Crutch Leaves His Body",
    "han": "鐵拐李離魂",
-   "does": "You pass out and your soul fights for 6 s, Invincible. Attacks on your body hit other enemies. The final kick deals {d} damage and {b} balance damage.",
+   "does": "You pass out and your soul fights for 6 s, Invincible. Attacks on your body hit other enemies. Then you wake with a kick.",
    "time": 6,
    "damage": 50,
    "poise": 140,
    "silhouette": "A man snoring on his back, his shadow rising out of him",
    "clips": 1,
-   "work": "Pass out = fall back, wake = get up, both reused. The soul plays normal cuts in an ink material. Foes aim at the body (Aim). Damage is the waking kick only, without your own cuts"
+   "work": "Pass out = fall back, wake = get up, both reused. The soul plays normal cuts in an ink material. Foes aim at the body (Aim). Damage is the waking kick only, without your own cuts",
+   "target": "Single target",
+   "area": "the final kick",
+   "per": ""
   }
  ],
  "footwork": {

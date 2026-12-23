@@ -24,7 +24,7 @@
    "title": "Dragon's Low Song",
    "han": "龍吟",
    "verb": "linger",
-   "does": "Send out a wide, slow Wave, 12 m at 50% of your running speed. {d} damage. Overtake it and hit the enemy as it arrives.",
+   "does": "Send out a wide Wave at 50% of your running speed. Overtake it and hit the enemy as it arrives.",
    "home": "A line on the ground shows where your next Wave will meet it.",
    "when": "Use it before the enemy is near you.",
    "kind": "circle",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "12 m radius",
+   "per": ""
   },
   {
    "id": "silk",
    "title": "String of Severed Souls",
    "han": "斷魂弦",
    "verb": "snap",
-   "does": "Whip a string at all enemies within 3.5 m. {d} damage and 2 stacks of Bleed. Sends no Wave.",
+   "does": "Whip a string at all enemies around you. 2 stacks of Bleed. Sends no Wave.",
    "home": "Goes through guard for 1 s after 2 Waves meet in an enemy.",
    "when": "Use it when the enemy is too close for your waves.",
    "kind": "strike",
@@ -71,15 +74,18 @@
    "turns": [
     {
      "title": "Binding String",
-     "does": "Hits 1 enemy. Root 2 s."
+     "does": "Single target. Root 2 s."
     },
     {
      "title": "Four Strings as One",
-     "does": "Hits 1 enemy in front of you. 4 stacks of Bleed."
+     "does": "Single target in front of you. 4 stacks of Bleed."
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "3.5 m radius",
+   "per": "with 1 m of Bleed"
   },
   {
    "id": "still",
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "where 2 Waves meet",
+   "per": "when 2 Waves meet"
   },
   {
    "id": "stone",
    "title": "Soul Shaking Chime",
    "han": "攝魂磬",
    "verb": "answer",
-   "does": "Hang a chime on an enemy within 6 m. Each hit it takes sends out a Wave. Lasts 6 Waves or 10 s. {d} damage in total.",
+   "does": "Hang a chime on an enemy. Each hit it takes sends out a Wave. Lasts 6 Waves or 10 s.",
    "home": "The first Wave always counts as 2 Waves meeting.",
    "when": "Use it on an enemy who will take many hits.",
    "kind": "mark",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "6 m range",
+   "per": "over 6 Waves"
   },
   {
    "id": "geese",
    "title": "Wild Geese Descend",
    "han": "平沙落雁",
    "verb": "ride",
-   "does": "Dash up to 8 m on your newest Wave and land with a kick. {d} damage and {b} balance damage.",
+   "does": "Dash up to 8 m on your newest Wave and land with a kick. Without a Wave: 4 m.",
    "home": "Your landing counts as a Wave.",
    "when": "Use it to catch up with a wave.",
    "kind": "strike",
@@ -164,7 +176,7 @@
    "turns": [
     {
      "title": "Three Geese",
-     "does": "Hit up to 3 enemies for 33% damage each."
+     "does": "Multi-target: up to 3 enemies, 33% damage each."
     },
     {
      "title": "Goose Returns North",
@@ -172,14 +184,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "8 m range",
+   "per": ""
   },
   {
    "id": "slide",
    "title": "Demon Luring Melody",
    "han": "引魔曲",
    "verb": "bend",
-   "does": "Enemies hit by your newest Wave move 3 m in the direction you choose. {b} balance damage. Does not move elites.",
+   "does": "Enemies hit by your newest Wave move 3 m in the direction you choose. Does not move elites.",
    "home": "If they touch another Wave, both count as meeting.",
    "when": "Use it to gather scattered enemies.",
    "kind": "circle",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "everyone hit by the Wave",
+   "per": ""
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "seven",
    "title": "Heavenly Demon Zither",
    "han": "天魔琴",
-   "does": "7 strings cross the battlefield. You pluck them one by one, and each applies Launch to everyone on it. {d} damage and {b} balance damage in total.",
+   "does": "7 strings cross the battlefield. You pluck them one by one, and each applies Launch to everyone on it.",
    "time": 3.4,
    "damage": 204,
    "poise": 164,
    "silhouette": "Seven lines across the whole sky, men tossed up between them",
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "everyone on a string",
+   "per": "in 7 hits"
   },
   {
    "id": "great",
    "title": "Song Without Sound",
    "han": "無聲之曲",
-   "does": "The last 12 Waves that hit the target come back and hit it at once. {d} damage and {b} balance damage.",
+   "does": "The last 12 Waves that hit the target come back and hit it at once.",
    "time": 2.4,
    "damage": 236,
    "poise": 120,
    "silhouette": "Huge rings of dust closing in on one lone figure",
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "1 enemy",
+   "per": "with 12 Waves"
   }
  ],
  "footwork": {

@@ -24,7 +24,7 @@
    "title": "Blood Hunt",
    "han": "血影追魂",
    "verb": "collect",
-   "does": "Dash up to 12 m through all enemies to the last one who wounded you, or else the nearest. {d} damage. Costs 5% health.",
+   "does": "Dash through all enemies to the last one who wounded you, or else the nearest. Costs 5% health.",
    "home": "Light attacks from the front become Wounds during the Dash.",
    "when": "Use it on an enemy who hit you and backed away.",
    "kind": "strike",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "12 m line",
+   "per": ""
   },
   {
    "id": "collar",
    "title": "Demon Grasp",
    "han": "魔爪擒拿",
    "verb": "seize",
-   "does": "Grab an enemy and Root it for 2 s (elites 1 s). It hits you once, lightly, while you keep cutting. {b} balance damage.",
+   "does": "Grab an enemy and Root it for 2 s (elites 1 s). It hits you once, lightly, while you keep cutting.",
    "home": "Its hit becomes a Wound even between your cuts.",
    "when": "Use it on an enemy who keeps their distance.",
    "kind": "call",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "2.6 m range",
+   "per": "with your cuts"
   },
   {
    "id": "vermilion",
    "title": "Blood Blade Wave",
    "han": "血刃波",
    "verb": "spill",
-   "does": "Throw a 9 m wave of blood. {d} damage and 4 stacks of Bleed. Costs 4% health.",
+   "does": "Throw a wave of blood. 4 stacks of Bleed. Costs 4% health.",
    "home": "Enemies with Bleed make your blade longer like a Wound, up to 4 in total.",
    "when": "Use it on enemies in a line.",
    "kind": "line",
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "9 m wave",
+   "per": ""
   },
   {
    "id": "anothername",
    "title": "Wound Transfer Palm",
    "han": "移傷掌",
    "verb": "reassign",
-   "does": "Palm strike. {d} damage. Move Wounds worth up to 10% of your health to the enemy. They open when their 8 s end.",
+   "does": "Palm strike. Move Wounds worth up to 10% of your health to the enemy. They open when their 8 s end.",
    "home": "Moved Wounds deal 2x balance damage.",
    "when": "Use it when nobody will fall in time.",
    "kind": "mark",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "2.5 m range",
+   "per": ""
   },
   {
    "id": "feed",
    "title": "Blood Fed Blade",
    "han": "血祭刀",
    "verb": "feed",
-   "does": "Hold to charge, up to 5 times, for 2% health each. Release for a heavy cut with up to {d} damage and {b} balance damage.",
+   "does": "Hold to charge, up to 5 times, for 2% health each. Release for a heavy cut.",
    "home": "Light attacks from the front become Wounds while you Hold.",
    "when": "Use it when the enemy will stand still for a second.",
    "kind": "strike",
@@ -164,22 +176,25 @@
    "turns": [
     {
      "title": "Blood Whirlwind",
-     "does": "Hits all enemies around you for 67% damage."
+     "does": "Becomes AoE around you: 67% damage."
     },
     {
      "title": "Blood Moon Arc",
-     "does": "Sends a wave 8 m forward for 67% damage."
+     "does": "Becomes AoE: a wave flies 8 m forward for 67% damage."
     }
    ],
    "clips": 3,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "3.8 m range",
+   "per": "at 5 charges"
   },
   {
    "id": "grace",
    "title": "Heart Demon Drum",
    "han": "心魔鼓",
    "verb": "postpone",
-   "does": "All your Wounds open 6 s later, once per Wound. {b} balance damage to enemies within 3 m.",
+   "does": "All your Wounds open 6 s later, once per Wound. Enemies around you lose balance.",
    "home": "+1 m radius for each Wound, up to 4.",
    "when": "Use it when you need more time or more space.",
    "kind": "circle",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "3 m radius",
+   "per": ""
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "everydebt",
    "title": "Blood Debt, Paid in Blood",
    "han": "血債血償",
-   "does": "Hit each enemy who wounded you in this fight once, oldest Wound first. The last cut hits everyone else. {d} damage and {b} balance damage. Nobody can escape.",
+   "does": "Hit each enemy who wounded you in this fight once, oldest Wound first. The last cut hits everyone else. Nobody can escape.",
    "time": 2.4,
    "damage": 205,
    "poise": 170,
    "silhouette": "A walking man, his blade longer at each falling body",
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "all enemies nearby",
+   "per": ""
   },
   {
    "id": "heartsflesh",
    "title": "Heart Blood Demon Blade",
    "han": "心血魔刀",
-   "does": "One cut on one enemy. {d} damage and {b} balance damage. Costs 20% health, or 0 if the target dies. Elites only have to Kneel.",
+   "does": "One cut on one enemy. Costs 20% health, or 0 if the target dies. Elites only have to Kneel.",
    "time": 2.2,
    "damage": 310,
    "poise": 130,
    "silhouette": "A small figure pulls a blade taller than itself from its chest",
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "1 enemy",
+   "per": ""
   }
  ],
  "footwork": {

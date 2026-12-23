@@ -5,14 +5,16 @@
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { fill, TERMS } from './terms';
+import { TERMS } from './terms';
 
 export interface Turn { title: string; does: string }
-export interface Skill {
+/** Whom a blow hits (`target`), where (`area`), and when its damage is reached (`per`). Every enemy hit takes the full damage. */
+export interface Hits { target: 'Single target' | 'Multi-target' | 'AoE' | 'Single target + AoE' | 'Copy' | 'No damage'; area: string; per: string }
+export interface Skill extends Hits {
   id: string; title: string; han: string; verb: string; does: string; home: string; kind: string; use: string; qi: number; time: number; hit: number; reach: number;
   damage: number; poise: number; asks: string; state: string; when: string; turns: [Turn, Turn]; clips: number; work: string;
 }
-export interface Finisher { id: string; title: string; han: string; does: string; time: number; damage: number; poise: number; silhouette: string; clips: number; work: string }
+export interface Finisher extends Hits { id: string; title: string; han: string; does: string; time: number; damage: number; poise: number; silhouette: string; clips: number; work: string }
 export interface Style {
   id: string; title: string; han: string; hand: string; about: string; answer: string; rule: string; price: string; loop: string;
   door: { tier: number; who: string; where: string; trial: string };
@@ -26,10 +28,7 @@ export interface Style {
 export const ARTS_FOLDER = new URL('../docs/data/arts/', import.meta.url);
 const read = (file: string) => readFileSync(new URL(file, ARTS_FOLDER), 'utf8');
 
-/** Numbers in skill texts come from the data: {d} is the damage and {b} the balance damage, both counted in basic cuts. */
-const told = (s: Style): Style => ({ ...s, skills: s.skills.map((k) => ({ ...k, does: fill(k.does, k) })), finishers: s.finishers.map((f) => ({ ...f, does: fill(f.does, f) })) as Style['finishers'] });
-
-export const STYLES: Style[] = readdirSync(new URL('styles/', ARTS_FOLDER)).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(read(`styles/${f}`)) as Style).map(told)
+export const STYLES: Style[] = readdirSync(new URL('styles/', ARTS_FOLDER)).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(read(`styles/${f}`)) as Style)
   .sort((a, b) => a.door.tier - b.door.tier);
 
 /** States a blow can leave on a foe. The same list serves people and beasts. Numbers are for equals. */
@@ -88,10 +87,10 @@ export function artsTables(): Record<string, string> {
       SmallSkills: s.small.skills.map((k) => `${s.id}_${k}`).join(' '), SmallFinisher: `${s.id}_${s.small.finisher}`, GuessBoss: s.boss, GuessBand: s.band,
     }))),
     'skills.csv': csv(of((s) => s.skills.map((k) => ({
-      Name: `${s.id}_${k.id}`, Style: s.id, Han: k.han, Title: k.title, Verb: k.verb, Does: k.does, When: k.when, AtHome: k.home, Shape: k.kind, Press: k.use, Qi: k.qi, Time: k.time, Hit: k.hit, Reach: k.reach, Damage: k.damage, Poise: k.poise,
+      Name: `${s.id}_${k.id}`, Style: s.id, Han: k.han, Title: k.title, Verb: k.verb, Does: k.does, Target: k.target, Area: k.area, DamagePer: k.per, When: k.when, AtHome: k.home, Shape: k.kind, Press: k.use, Qi: k.qi, Time: k.time, Hit: k.hit, Reach: k.reach, Damage: k.damage, Poise: k.poise,
       Asks: k.asks, State: k.state, TurnA: k.turns[0].title, TurnADoes: k.turns[0].does, TurnB: k.turns[1].title, TurnBDoes: k.turns[1].does, Clips: k.clips, Work: k.work,
     })))),
-    'finishers.csv': csv(of((s) => s.finishers.map((f) => ({ Name: `${s.id}_${f.id}`, Style: s.id, Han: f.han, Title: f.title, Does: f.does, Time: f.time, Damage: f.damage, Poise: f.poise, Silhouette: f.silhouette, Clips: f.clips, Work: f.work })))),
+    'finishers.csv': csv(of((s) => s.finishers.map((f) => ({ Name: `${s.id}_${f.id}`, Style: s.id, Han: f.han, Title: f.title, Does: f.does, Target: f.target, Area: f.area, DamagePer: f.per, Time: f.time, Damage: f.damage, Poise: f.poise, Silhouette: f.silhouette, Clips: f.clips, Work: f.work })))),
     'habits.csv': csv(of((s) => (['footwork', 'inner', 'whole'] as const).map((kind) => ({ Name: `${s.id}_${kind}`, Style: s.id, Kind: kind, Han: s[kind].han, Title: s[kind].title, Does: s[kind].does })))),
     'meetings.csv': csv(of((s) => s.meetings.map((m, i) => ({ Name: `${s.id}_meeting${i + 1}`, Style: s.id, With: m.with, Title: m.title, Does: m.does })))),
     'lessons.csv': csv(of((s) => lessons(s).map((l, i) => ({ Name: `${s.id}_${i + 1}`, Style: s.id, Order: i + 1, Kind: l.kind, Teaches: l.id.startsWith(`${s.id}_`) ? l.id : `${s.id}_${l.id}`, Title: l.title, Steps: l.steps })))),

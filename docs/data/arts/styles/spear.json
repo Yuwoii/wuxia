@@ -24,7 +24,7 @@
    "title": "Dragon Piercing Thrust",
    "han": "穿龍槍",
    "verb": "thrust",
-   "does": "7 m thrust through all enemies in a line. {d} damage. Enemies hit by the last metre take 2x balance damage.",
+   "does": "Thrust through all enemies in a line. Closer than the last metre: 50% balance damage.",
    "home": "Instant when used from Guard, and you are back on Guard after it.",
    "when": "Use it when enemies stand in a line.",
    "kind": "line",
@@ -40,7 +40,7 @@
    "turns": [
     {
      "title": "Phoenix Nods Three Times",
-     "does": "3 quick thrusts at 1 enemy."
+     "does": "Single target: 3 quick thrusts."
     },
     {
      "title": "Break the Ranks",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "7 m line",
+   "per": "at the last metre"
   },
   {
    "id": "circle",
    "title": "Coiling Dragon Circle",
    "han": "盤龍圈",
    "verb": "circle",
-   "does": "Push an enemy's attack aside so it misses. Recast within 1 s to thrust. {d} damage and {b} balance damage.",
+   "does": "Push an enemy's attack aside so it misses. Recast within 1 s to thrust.",
    "home": "Also works on an enemy your point has just stopped.",
    "when": "Use it when one enemy begins an attack.",
    "kind": "strike",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "4.5 m range",
+   "per": ""
   },
   {
    "id": "horse",
    "title": "Returning Horse Spear",
    "han": "回馬槍",
    "verb": "flee",
-   "does": "Hold to turn and run with the nearest enemy behind you. Release to thrust backward. {d} damage, more the faster the enemy follows.",
+   "does": "Hold to turn and run with the nearest enemy behind you. Release to thrust backward. An enemy who stands still takes 50% damage.",
    "home": "Light enemies less than 2 m behind you Kneel.",
    "when": "Use it when you are crowded and need space.",
    "kind": "strike",
@@ -102,7 +108,7 @@
    "turns": [
     {
      "title": "False Retreat",
-     "does": "All enemies nearby follow you. The thrust hits all of them for 67% damage."
+     "does": "All enemies nearby follow you. The thrust becomes AoE: 67% damage."
     },
     {
      "title": "Second Return",
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "6 m range",
+   "per": "against an enemy who follows"
   },
   {
    "id": "load",
    "title": "Lift the Mountain",
    "han": "挑山式",
    "verb": "heave",
-   "does": "Throw a light enemy 6 m in the direction you choose. {d} damage. Elites take {b} balance damage instead.",
+   "does": "Throw a light enemy 6 m in the direction you choose. Elites are not thrown and only lose balance.",
    "home": "2x distance for an enemy your point has just stopped.",
    "when": "Use it when a light enemy is close to you.",
    "kind": "strike",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 1,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "3.5 m range",
+   "per": ""
   },
   {
    "id": "punt",
    "title": "Dragon Crosses the River",
    "han": "飛龍渡江",
    "verb": "vault",
-   "does": "Leap over the enemy and kick it in the back. {d} damage and {b} balance damage. Ground attacks miss you.",
+   "does": "Leap over the enemy and kick it in the back. Ground attacks miss you.",
    "home": "You land on Guard, facing its back.",
    "when": "Use it when the ground beneath you is about to be struck.",
    "kind": "strike",
@@ -172,14 +184,17 @@
     }
    ],
    "clips": 3,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "5 m range",
+   "per": ""
   },
   {
    "id": "broom",
    "title": "Sweeping a Thousand Armies",
    "han": "橫掃千軍",
    "verb": "sweep",
-   "does": "Sweep all enemies within 5 m. {d} damage and {b} balance damage. Light enemies suffer Knockdown, others Knockback to spear range.",
+   "does": "Sweep all enemies around you. Light enemies suffer Knockdown, others Knockback to spear range.",
    "home": "You end on Guard, facing the first enemy to get up.",
    "when": "Use it when you are surrounded and they are inside your reach.",
    "kind": "circle",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 2,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "5 m radius",
+   "per": ""
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "pear",
    "title": "Pear Blossom Storm",
    "han": "梨花槍",
-   "does": "For 3 s your spear blocks everything in front while you walk. Then a 15 m thrust. {d} damage and {b} balance damage.",
+   "does": "For 3 s your spear blocks everything in front while you walk. Then thrust through everyone.",
    "time": 3.6,
    "damage": 206,
    "poise": 160,
    "silhouette": "A man walking behind a disc of points, taller than himself",
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "15 m line",
+   "per": ""
   },
   {
    "id": "third",
    "title": "Overlord Lifts the Cauldron",
    "han": "霸王舉鼎",
-   "does": "Throw the largest enemy nearby, even a boss, onto everyone behind you. {d} damage and {b} balance damage.",
+   "does": "Throw the largest enemy nearby, even a boss, onto everyone behind you.",
    "time": 2.8,
    "damage": 176,
    "poise": 228,
    "silhouette": "A small man, a pole bent like a bow, a giant overhead",
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "Single target + AoE",
+   "area": "the largest enemy, then everyone it hits",
+   "per": ""
   }
  ],
  "footwork": {

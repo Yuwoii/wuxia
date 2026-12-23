@@ -24,7 +24,7 @@
    "title": "Moonlight Draw",
    "han": "月下拔劍",
    "verb": "draw",
-   "does": "Hold to aim, even while walking. Release to Dash up to 10 m and cut all enemies in a line. Full range after 1 s. {d} damage.",
+   "does": "Hold to aim, even while walking. Release to Dash up to 10 m and cut all enemies in a line. Full range after 1 s.",
    "home": "Frost builds 2x as fast if you Hold while standing still.",
    "when": "Use it before the fight starts or when 2 enemies stand in a line.",
    "kind": "strike",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "10 m line",
+   "per": "after a 1 s Hold"
   },
   {
    "id": "thin",
    "title": "Frozen Lake",
    "han": "冰湖",
    "verb": "freeze",
-   "does": "Freeze the ground within 5 m for 8 s. Enemies who run, leap or lunge suffer Knockdown. {b} balance damage.",
+   "does": "Freeze the ground for 8 s. Enemies who run, leap or lunge suffer Knockdown.",
    "home": "You slide on the ice and count as standing still.",
    "when": "Use it on charging enemies.",
    "kind": "field",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "5 m radius",
+   "per": "to enemies who fall"
   },
   {
    "id": "line",
    "title": "Ice Vein Slash",
    "han": "冰脈斬",
    "verb": "score",
-   "does": "Mark all enemies in a 14 m line. The next hit on each within 4 s deals its damage 2x. {d} damage in total.",
+   "does": "Mark all enemies in a line. The next hit on each within 4 s deals its damage 2x.",
    "home": "You still count as standing still. If Frost shatters on 1 marked enemy, it shatters on all, at reduced damage.",
    "when": "Use it just before a cut you are sure to land.",
    "kind": "mark",
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "14 m line",
+   "per": "with the doubled hit"
   },
   {
    "id": "eaves",
    "title": "Icicle Execution",
    "han": "冰錐懸頂",
    "verb": "hang",
-   "does": "Icicles grow over 4 enemies within 10 m for 10 s. A slam, landing or heavy attack drops them. Up to {d} damage, more the longer they grow.",
+   "does": "Icicles grow over the enemies for 10 s. A slam, landing or heavy attack drops them. The longer they grow, the more damage.",
    "home": "Each icicle adds 3 stacks of Frost.",
    "when": "Use it when a elite is about to leap or slam.",
    "kind": "call",
@@ -133,7 +142,7 @@
    "turns": [
     {
      "title": "Four Blades, One Neck",
-     "does": "All 4 fall on 1 enemy, one after another."
+     "does": "Single target: all 4 fall on 1 enemy, one after another."
     },
     {
      "title": "Winter's Sword",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Multi-target",
+   "area": "up to 4 enemies within 10 m",
+   "per": "fully grown, to each"
   },
   {
    "id": "pane",
    "title": "Black Ice Wall",
    "han": "玄冰壁",
    "verb": "raise",
-   "does": "Raise a 2 m wide wall that blocks 1 attack or arrow. Cut it to send shards 8 m forward. {d} damage and {b} balance damage.",
+   "does": "Raise a 2 m wide wall that blocks 1 attack or arrow. Cut it to send shards forward.",
    "home": "Behind the wall you count as standing still while walking.",
    "when": "Use it against arrows or an attack you cannot answer.",
    "kind": "self",
@@ -172,14 +184,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "8 m forward",
+   "per": "from the shards"
   },
   {
    "id": "stuck",
    "title": "Frost Soul Palm",
    "han": "霜魂掌",
    "verb": "grip",
-   "does": "Freeze an enemy to the ground: Root 2 s. Or freeze it to another enemy: Tether 2 s. {b} balance damage.",
+   "does": "Freeze an enemy to the ground: Root 2 s. Or freeze it to another enemy: Tether 2 s.",
    "home": "The target gains Frost even while you move.",
    "when": "Use it on an enemy who has just missed you.",
    "kind": "mark",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "2.6 m range",
+   "per": ""
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "earth",
    "title": "Three Steps Under the Moon",
    "han": "月下三步",
-   "does": "Walk 3 steps over 16 m. Everyone you pass takes {d} damage and {b} balance damage, and all Frost shatters.",
+   "does": "Walk 3 steps over 16 m. Everyone you pass is cut, and all Frost shatters.",
    "time": 2.4,
    "damage": 190,
    "poise": 150,
    "silhouette": "A calm walker, and behind him a row of figures toppling",
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "16 m path",
+   "per": ""
   },
   {
    "id": "fishing",
    "title": "Ice Dragon Breaks the Lake",
    "han": "冰龍破湖",
-   "does": "An ice dragon bursts through the target. {d} damage and {b} balance damage. Adds Frost to all enemies within 12 m.",
+   "does": "An ice dragon bursts through the target. Adds Frost to all enemies around it.",
    "time": 3.5,
    "damage": 200,
    "poise": 150,
    "silhouette": "One small swordsman under an enormous leaping dragon of ice",
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "1 enemy, Frost within 12 m",
+   "per": ""
   }
  ],
  "footwork": {

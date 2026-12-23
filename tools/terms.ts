@@ -2,9 +2,16 @@
  * The fixed words of skill texts, for every thread: docs/WRITING.md, "Fixed terms". One word has one meaning.
  * Texts are written plain with the term in capitals ("Dash 5 m"). `bold` marks the term with its number, for screens and tables.
  */
-export interface Term { term: string; kind: 'You move' | 'Enemy moves' | 'Enemy loses control' | 'Lasting effect' | 'Defence' | 'Input'; means: string }
+export interface Term { term: string; kind: 'Who it hits' | 'Numbers' | 'You move' | 'Enemy moves' | 'Enemy loses control' | 'Lasting effect' | 'Defence' | 'Input'; means: string }
 
 export const TERMS: Term[] = [
+  { term: 'Single target', kind: 'Who it hits', means: 'Hits 1 enemy' },
+  { term: 'Multi-target', kind: 'Who it hits', means: 'Hits several enemies, up to the number named. Each takes the full damage' },
+  { term: 'AoE', kind: 'Who it hits', means: 'Area of effect. Hits every enemy in the area, and each takes the full damage unless the skill says otherwise' },
+  { term: 'Damage', kind: 'Numbers', means: 'Taken from health. 1x is one basic cut' },
+  { term: 'Balance damage', kind: 'Numbers', means: "Taken from balance, the enemy's second bar. When it is empty, the enemy has to Kneel. 1x is one basic cut" },
+  { term: 'Qi', kind: 'Numbers', means: 'What skills on 1, 2 and 3 cost' },
+  { term: 'Intent', kind: 'Numbers', means: 'What finishers on T cost. A full bar is 100' },
   { term: 'Dash', kind: 'You move', means: 'Move fast along the ground. Walls stop you' },
   { term: 'Blink', kind: 'You move', means: 'Appear at another place at once. Nothing on the way matters' },
   { term: 'Leap', kind: 'You move', means: 'Move through the air and land' },
@@ -40,10 +47,15 @@ export const TERMS: Term[] = [
 /** 1x is one basic cut: the first cut of the combo, 10 damage and 10 balance damage. */
 export const BASIC_CUT = 10;
 export const times = (n: number) => `${n >= 100 ? Math.round(n / BASIC_CUT) : Math.round(n) / BASIC_CUT}x`;
-export const fill = (text: string, k: { damage: number; poise: number }) => text.replaceAll('{d}', times(k.damage)).replaceAll('{b}', times(k.poise));
 
-/** Puts the term and the number behind it in bold: "Dash 5 m back" becomes "**Dash 5 m** back". */
-export function bold(text: string): string {
-  const words = TERMS.map((t) => t.term).join('|');
-  return text.replace(new RegExp(`\\b(${words})\\b((?: up to)? \\d+(?:\\.\\d+)?(?: (?:m|s)\\b)?)?`, 'g'), '**$1$2**').replace(/\b(\d+(?:\.\d+)?x)(?= (?:balance )?damage)/g, '**$1**');
-}
+/** Words that belong to one style, explained in its rule. */
+const OWN = ['Force', 'Bell Layers?', 'Waves?', 'Wounds?', 'Counter Cuts?'];
+const N = '\\d+(?:\\.\\d+)?';
+export const IMPORTANT = new RegExp([
+  `\\b(?:${[...TERMS.filter((t) => t.kind !== 'Numbers').map((t) => t.term), ...OWN].join('|')})\\b(?:(?: up to)? ${N}(?: (?:m|s)\\b)?)?(?: damage\\b)?`,
+  `\\b(?:up to )?${N}(?:x|%)(?: (?:AoE |balance )?damage\\b)?`,
+  `\\b(?:up to )?${N} (?:m (?:radius|line|cone|range)|m|s|stacks?|enemies|qi|Intent|Force|Bell Layers?|Waves?|Wounds?)\\b`,
+].join('|'), 'g');
+
+/** Puts everything a player acts on in bold: fixed terms, and every number with its unit. "Dash 5 m back" becomes "**Dash 5 m** back". */
+export const bold = (text: string) => text.replace(IMPORTANT, '**$&**');
