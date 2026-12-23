@@ -254,6 +254,8 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.t += dt;
   p.wantJump -= dt;
   p.wantAttack -= dt;
+  p.stay -= dt;
+  if (p.stay > 0) p.wantAttack = 0;
   p.wantDodge -= dt;
   p.coyote -= dt;
   p.dodgeWait -= dt;

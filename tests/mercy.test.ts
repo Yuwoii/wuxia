@@ -101,3 +101,90 @@ describe('the people of the village', () => {
     expect(words(w)).toEqual(plain);
   });
 });
+
+describe('the last of a band', () => {
+  /** Two of the player's own strength, of whom one has already fallen. */
+  function band() {
+    const { w, p, e } = meet(0, 'bandit', 2);
+    const mate = w.spawn('bandit', p.x + 3, p.z - 2);
+    mate.rank = p.rank;
+    for (const o of [e, mate]) Object.assign(o, { alert: true, hp: 10_000, maxHp: 10_000 });
+    return { w, p, e, mate };
+  }
+  const fell = (o: ReturnType<typeof band>) => {
+    o.w.hitEnemy(o.mate, 1e6, 0, false);
+    o.w.events = [];
+  };
+
+  it('kneels at a third of his health, and only when he is the last', () => {
+    const o = band();
+    o.e.hp = 3000;
+    o.w.hitEnemy(o.e, 1, 0, false);
+    expect(o.e.state).not.toBe('yield');
+    fell(o);
+    o.w.hitEnemy(o.e, 1, 0, false);
+    expect(kneels(o.e)).toBe(true);
+    expect(o.e.last).toBe(true);
+  });
+
+  it('fights on when he came alone', () => {
+    const { w, e } = band();
+    w.enemies = [e];
+    e.hp = 3000;
+    w.hitEnemy(e, 1, 0, false);
+    expect(e.state).not.toBe('yield');
+  });
+
+  it('is left with one breath by a blow that would have killed him', () => {
+    const o = band();
+    fell(o);
+    o.w.hitEnemy(o.e, 1e6, 0, false);
+    expect(o.e.hp).toBe(1);
+    expect(o.w.events.find((x) => x.type === 'hit')).toMatchObject({ killed: false });
+    expect(kneels(o.e)).toBe(true);
+  });
+
+  it('is not cut down by a combo that was still running, but by a later blow', () => {
+    const o = band();
+    fell(o);
+    run(o.w, 0.05, { attack: true });
+    o.w.hitEnemy(o.e, 1e6, 0, false);
+    run(o.w, MERCY.stay - 0.1, { attack: true });
+    expect(kneels(o.e)).toBe(true);
+    const seen = run(o.w, 1, { attack: true });
+    expect(o.e.state).toBe('dead');
+    expect(seen.find((x) => x.type === 'hit' && x.killed)).toMatchObject({ by: o.p });
+  });
+
+  it('teaches the same when spared, cut down or let go', () => {
+    const gains = ['spare', 'strike', 'wait'].map((how) => {
+      const o = band();
+      fell(o);
+      o.w.hitEnemy(o.e, 1e6, 0, false);
+      const from = o.p.insight + o.p.rank * 1e6;
+      const seen = run(o.w, MERCY.stay + 0.1);
+      if (how === 'spare') seen.push(...run(o.w, TICK / 2, { interact: true }));
+      if (how === 'strike') o.w.hitEnemy(o.e, 1, 0, false);
+      if (how === 'wait') seen.push(...run(o.w, MERCY.patience));
+      if (how === 'spare') expect(seen.find((x) => x.type === 'spared')).toMatchObject({ by: o.p });
+      if (how === 'wait') expect(types(seen)).toContain('waited');
+      expect(kneels(o.e)).toBe(false);
+      return o.p.insight + o.p.rank * 1e6 - from;
+    });
+    expect(gains[0]).toBeGreaterThan(0);
+    expect(gains[1]).toBeCloseTo(gains[0]);
+    expect(gains[2]).toBeCloseTo(gains[0]);
+  });
+
+  it('leaves what happens after the wait to whoever asks for it', () => {
+    const o = band();
+    fell(o);
+    o.w.hitEnemy(o.e, 1e6, 0, false);
+    o.e.why = 'debt';
+    let asked = '';
+    o.w.onWaited = (e) => { asked = e.why ?? ''; return true; };
+    run(o.w, MERCY.patience + 0.2);
+    expect(asked).toBe('debt');
+    expect(kneels(o.e)).toBe(true);
+  });
+});
