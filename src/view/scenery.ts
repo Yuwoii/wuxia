@@ -723,7 +723,8 @@ export class Scenery {
         const x = m.x + Math.cos(a) * r;
         const z = m.z + Math.sin(a) * r;
         // Leave room to land, and to see the next lamp or rock.
-        if (region.piers?.includes(m) || region.lamps?.some((l) => dist2(x, z, l.x, l.z) < (l.way ? 9 : 5))) continue;
+        const { arena } = region;
+        if (arena && dist2(x, z, arena.x, arena.z) < arena.r + 2 || region.piers?.includes(m) || region.lamps?.some((l) => dist2(x, z, l.x, l.z) < (l.way ? 9 : 5))) continue;
         pines[i % 3].add(x, m.top, z, turn, s);
       }
     }

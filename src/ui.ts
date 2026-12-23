@@ -208,6 +208,7 @@ export class Interface {
   }
 
   handleEvents() {
+    const arena = this.w.region.arena!;
     for (const e of this.w.events) {
       this.did.add(e.type);
       switch (e.type) {
@@ -224,9 +225,9 @@ export class Interface {
           this.words(REALMS[e.realm].seal, REALMS[e.realm].name, gifts[e.realm], 6);
           break;
         }
-        case 'bossStart': this.words('', 'The Pale Abbot', 'He rubs out what others have painted', 4); break;
-        case 'bossPhase': this.words('', e.phase === 1 ? 'He draws himself again' : 'The edges are going', e.phase === 1 ? '' : 'Stay where there is still ground', 3); break;
-        case 'bossDown': this.words('成', 'The peak is painted', 'You finished it. The valley can see its summit again.', 9); break;
+        case 'bossStart': this.words('', arena.name, arena.opening, 4); break;
+        case 'bossPhase': this.words('', ...arena.phases[e.phase - 1], 3); break;
+        case 'bossDown': this.words(...arena.won, 9); break;
         case 'beacon': {
           const all = this.w.region.beacons ?? [];
           const left = all.length - this.w.litBeacons.size;
@@ -275,7 +276,7 @@ export class Interface {
     top.hidden = !boss && !w.tribulation;
     if (boss) {
       top.className = 'top';
-      text('.top span', 'The Pale Abbot');
+      text('.top span', w.region.arena?.name ?? '');
       set('.top .now', boss.hp / boss.maxHp);
       set('.top .lag', boss.hp / boss.maxHp);
     } else if (w.tribulation) {

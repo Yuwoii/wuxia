@@ -31,6 +31,8 @@ export interface Region {
   piers?: Mesa[];
   /** Solid but not drawn as rock, for buildings with a look of their own. */
   walls?: Mesa[];
+  /** Where the region's boss fights. */
+  arena?: Arena;
   /** How high a sword can climb. */
   ceiling?: number;
   /** Where the ferry waits. */
@@ -48,6 +50,27 @@ export interface Beacon {
   r: number;
   /** Set when it stands on a rock. */
   top?: number;
+}
+
+/** A round floor on top of a rock, and everything said while someone fights there. */
+export interface Arena {
+  x: number;
+  z: number;
+  r: number;
+  top: number;
+  boss: EnemyKind;
+  /** Comes to help in the second phase. */
+  helper: EnemyKind;
+  /** Where the boss waits. */
+  from: { x: number; z: number };
+  /** Radius that is left in the last phase. */
+  narrow: number;
+  /** Beacons that must burn before the boss shows. */
+  beacons?: number;
+  name: string;
+  opening: string;
+  phases: [title: string, text: string][];
+  won: [seal: string, title: string, text: string];
 }
 
 export interface Lamp {
@@ -359,5 +382,10 @@ export const VALLEY: Region = {
   id: 'valley', name: 'Ferry Village', motto: 'At the foot of an unfinished mountain', spawn: SPAWN, terrace: 4,
   paths: PATHS, mesas: MESAS, stairs: STAIRS, decks: [], shrines: SHRINES, buildings: BUILDINGS, props: PROPS, spawns: SPAWNS,
   lotuses: LOTUSES, herbs: HERBS, npcs: NPCS, shape: valleyShape, forest,
+  arena: {
+    ...PEAK, boss: 'abbot', helper: 'shade', from: { x: PEAK.x, z: PEAK.z - 8 }, narrow: 19, name: 'The Pale Abbot', opening: 'He rubs out what others have painted',
+    phases: [['He draws himself again', ''], ['The edges are going', 'Stay where there is still ground']],
+    won: ['成', 'The peak is painted', 'You finished it. The valley can see its summit again.'],
+  },
   ferry: { x: -8, z: 203, to: 'farbank' },
 };

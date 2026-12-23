@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { lerp, makeRng, noise } from '../sim/math';
-import { riverAt, TOWER } from '../sim/farbank';
+import { PAGODA, riverAt, TOWER } from '../sim/farbank';
 import type { Deck } from '../sim/level';
 import { deckHeight } from '../sim/terrain';
 import type { World } from '../sim/world';
@@ -180,7 +180,7 @@ export class Gorge {
     this.group.add(glow.points, this.pools(all));
 
     const t = new THREE.Mesh(tower(), wood);
-    t.position.set(TOWER.x, TOWER.top - 0.2, TOWER.z);
+    t.position.set(PAGODA.x, TOWER.top - 0.2, PAGODA.z);
     t.castShadow = t.receiveShadow = true;
     this.group.add(t);
 

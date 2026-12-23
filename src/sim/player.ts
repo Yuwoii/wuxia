@@ -222,7 +222,12 @@ export function stepPlayer(w: World, input: Input, dt: number) {
 
   if (p.state === 'fly') {
     if (!canFly(w) || input.fly) {
-      if (!input.fly && !w.hasSky(p.x, p.z)) w.emit({ type: 'notice', text: NO_SKY });
+      if (!input.fly && !w.hasSky(p.x, p.z)) {
+        // The sword stops dead at the edge of the paint, so speed cannot carry anyone past it.
+        p.vx *= 0.3;
+        p.vz *= 0.3;
+        w.emit({ type: 'notice', text: NO_SKY });
+      }
       enter(p, 'move');
       p.jumps = 1;
       w.emit({ type: 'fly', on: false });
