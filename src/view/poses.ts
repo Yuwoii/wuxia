@@ -598,6 +598,51 @@ export function run(out: Float32Array, phase: number, speed: number) {
   if (k < 1) for (let c = 0; c < COUNT; c++) out[c] = lerp(walked[c], out[c], k);
 }
 
+/** Length of the swift step's stride. */
+export const SKIM = 9.4;
+/**
+ * 草上飛, over the tips of the grass. The legs are held apart in the air and change places in a moment, on one touch
+ * of the ball of the foot, while the body lies on the wind and both arms trail.
+ */
+export function skim(out: Float32Array, phase: number, time: number) {
+  out.set(RELAX);
+  const a = phase * Math.PI * 2;
+  const held = (c: number) => Math.sign(c) * Math.pow(Math.abs(c), 0.6);
+  for (const [first, side, c, back] of [[at.rfx, -1, Math.cos(a), Math.sin(a) > 0], [at.lfx, 1, -Math.cos(a), Math.sin(a) < 0]] as const) {
+    // 1 with this foot ahead, -1 with it behind.
+    const s = held(c);
+    out[first] = side * 0.05;
+    out[first + 2] = s > 0 ? s * 0.56 - 0.05 : s * 0.74 - 0.05;
+    // The foot that goes back passes over the ground, and the one that comes forward passes above the knee.
+    out[first + 1] = back ? lerp(0, s > 0 ? 0.26 : 0.36, s * s) : lerp(0.4, s > 0 ? 0.26 : 0.36, s * s);
+    out[first + 3] = 0.05;
+    out[first + 4] = lerp(1.35, 0.55, s * 0.5 + 0.5);
+  }
+  const s = held(Math.cos(a));
+  const float = s * s;
+  out[at.up] = float * 0.07;
+  out[at.y] = -0.13 - float * 0.03;
+  out[at.z] = 0.1;
+  out[at.hipX] = 0.52;
+  out[at.hipY] = s * 0.2;
+  out[at.chestX] = 0.98 - float * 0.06;
+  out[at.chestY] = -s * 0.1;
+  out[at.headX] = 0.1;
+  const flutter = Math.sin(time * 9) * 0.015;
+  out[at.lx] = 0.36;
+  out[at.ly] = 1.12 + flutter;
+  out[at.lz] = -0.1;
+  out[at.cx] = 0.35;
+  out[at.cy] = -0.05;
+  out[at.cz] = -1;
+  out[at.rx] = -0.31;
+  out[at.ry] = 1.06 - flutter;
+  out[at.rz] = -0.1;
+  out[at.bx] = -0.2;
+  out[at.by] = 0.16 + flutter;
+  out[at.bz] = -1;
+}
+
 /** Reads a clip with smooth motion through its keys and without overshoot. */
 export function sample(out: Float32Array, clip: Clip, t: number) {
   const last = clip.length - 1;
@@ -769,4 +814,36 @@ CLIPS.halt = [
   [0.3, from({ at: [0, -0.22, -0.1], hip: [0, 0.45, 0], chest: [-0.02, 0.4, 0], head: [0.05, 0, 0], R: [-0.46, 1.02, 0.14], B: [-0.75, -0.3, 0.2], L: [0.34, 1.2, 0.36], C: [0.2, 0.4, 1], fL: [0.1, 0.36, 0.1], fR: [-0.12, -0.24, 0.8, 0.1] })],
   [0.62, from({ at: [0, -0.1, -0.02], hip: [0, 0.3, 0], chest: [0.05, 0.2, 0], R: [-0.42, 0.98, 0.1], B: [-0.8, 0.3, 0.1], L: [0.3, 1.0, 0.16], fL: [0.11, 0.18, 0.2], fR: [-0.11, -0.14, 0.5] })],
   [1, STAND.player],
+];
+
+/** On a bamboo stem with both hands: caught, and drawn back like an arrow on a string. */
+export const HANG = from({ at: [0, 0, 0], hip: [-0.1, 0.1, 0], chest: [-0.05, 0.05, 0], head: [-0.15, 0, 0], R: [-0.05, 1.88, 0.14], B: [-0.5, -0.9, -0.45], L: [0.04, 1.99, 0.12], C: [0, 1, 0.1], fL: [0.08, 0.2, 0.1, 0.6, 0.45], fR: [-0.08, -0.16, 0.1, 1.1, 0.1] });
+export const DRAWN = from({ pitch: 0.95, at: [0, 0, 0], hip: [0.05, 0.12, 0], chest: [-0.24, 0, 0], head: [-0.85, 0, 0], R: [-0.05, 1.9, 0.12], B: [-0.5, -0.9, -0.3], L: [0.04, 2.02, 0.1], C: [0, 1, 0.1], fL: [0.07, -0.12, 0.1, 1.3, 0.16], fR: [-0.06, -0.34, 0.1, 1.4, 0.36] });
+/** Where both hands are in those two. */
+export const GRIP = [1.95, 0.12] as const;
+/** Loosed: one long line from the fingertips to the toes. */
+export const FLUNG = from({ mid: 1, at: [0, 0, 0], hip: [0, 0.1, 0], chest: [-0.16, 0, 0], head: [-0.7, 0, 0], R: [-0.27, 0.92, -0.14], B: [-0.1, -1, -0.12], L: [0.09, 2.04, 0.06], C: [0, 1, 0], fL: [0.06, -0.06, 0.05, 1.3, 0.03], fR: [-0.05, -0.2, 0.05, 1.35, 0.14] });
+/** Knees up and both hands out for the next stem. */
+export const REACH = from({ mid: 1, pitch: 0.15, at: [0, 0, 0], chest: [0.2, 0, 0], head: [-0.2, 0, 0], R: [-0.16, 1.6, 0.42], B: [-0.7, -0.5, -0.5], L: [0.12, 1.76, 0.42], C: [0, 0.9, 0.5], fL: [0.08, 0.34, 0.1, 0.4, 0.5], fR: [-0.08, 0.04, 0.1, 1, 0.34] });
+
+const knees = (y: number): Spec => ({ at: [0, y, 0.02], fR: [-0.13, -0.36, 0.1, 1.35], fL: [0.13, -0.33, 0.1, 1.35] });
+/** Down on the knees, the weapon put on the ground, and both hands up to beg for mercy. The second is for the left hand. */
+const surrender = (left: boolean): Clip => {
+  const lay = (y: number, z: number, x = 0.32): Spec => left ? { L: [0.1, y, z], C: [1, 0, 0.14], R: [-0.32, 0.5, 0.36] } : { R: [-x, y, z], B: [1, 0, 0.14], L: [0.3, 0.5, 0.34] };
+  return [
+    [0, from({ at: [0, -0.12, -0.06], chest: [-0.12, 0.1, 0], R: [-0.38, 1.2, 0.3], B: [0.2, 0.9, 0.3], L: [0.38, 1.2, 0.3], C: [0, 0.9, 0.3] })],
+    [0.3, from({ ...knees(-0.5), chest: [0.45, 0, 0], head: [0.1, 0, 0], ...lay(0.5, 0.5) })],
+    [0.52, from({ ...knees(-0.56), hip: [0.3, 0, 0], chest: [1.12, 0, 0], head: [0.5, 0, 0], ...lay(0.18, 0.62) })],
+    [0.64, from({ ...knees(-0.56), hip: [0.3, 0, 0], chest: [1.1, 0, 0], head: [0.45, 0, 0], ...lay(0.2, 0.6) })],
+    [1, from({ ...knees(-0.55), chest: [0.34, 0, 0], head: [0.12, 0, 0], R: [-0.03, 0.74, 0.44], B: [0.9, 0.2, 0.3], L: [0.035, 0.75, 0.455], C: [-0.7, 0.7, 0.2] })],
+  ];
+};
+CLIPS.surrender = surrender(false);
+CLIPS.surrenderBow = surrender(true);
+/** Half a bow over fist and palm, already on the way up. */
+CLIPS.thanks = [
+  [0, CLIPS.surrender[4][1]],
+  [0.35, from({ chest: [0.3, 0, 0], head: [0.3, 0, 0], at: [0, -0.3, 0], fR: [-0.12, 0.16, 0.2], fL: [0.12, -0.34, 0.2, 1.1], R: [-0.02, 0.95, 0.44], L: [0.035, 0.96, 0.455] }, SALUTE)],
+  [0.62, from({ chest: [0.5, 0, 0], head: [0.75, 0, 0], at: [0, -0.06, -0.04], R: [-0.02, 1.1, 0.46], L: [0.035, 1.11, 0.475] }, SALUTE)],
+  [1, from({ chest: [0.2, 0, 0], head: [0.05, 0, 0], R: [-0.02, 1.16, 0.38], L: [0.035, 1.17, 0.395] }, SALUTE)],
 ];
