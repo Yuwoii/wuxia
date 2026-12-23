@@ -251,6 +251,41 @@ const BAKES: Record<string, Bake> = {
     hiss(d, r, 0.03, 1, 0.7, () => 2200, decay(4));
     return d;
   },
+  /** A temple bell as tall as a man. Its low hum is two tones that drift against each other, so it breathes as it dies. */
+  temple: (r) => {
+    const d = blank(r, 9);
+    for (const [k, a, f] of [[0.5, 0.7, 9], [0.5055, 0.55, 8.5], [1, 0.8, 6], [1.007, 0.4, 5.5], [1.21, 0.4, 4], [1.52, 0.2, 3], [2.03, 0.35, 2.4], [2.68, 0.2, 1.4], [3.35, 0.14, 0.9], [4.6, 0.08, 0.5]]) ring(d, r, 146.83 * k, a, f);
+    // A hanging log, not a hammer.
+    thump(d, r, 190, 88, 0.04, 0.6, 0.3);
+    hiss(d, r, 0.05, 0.7, 0.7, () => 700, decay(4));
+    return d;
+  },
+  /** A bell stone (qing): clear, and dry at once. */
+  qing: (r, m) => {
+    const d = blank(r, 1.1);
+    for (const [k, a, f] of [[1, 1, 0.95], [1.5, 0.42, 0.6], [2, 0.34, 0.42], [2.5, 0.2, 0.28], [3.02, 0.14, 0.2]]) ring(d, r, hz(m) * k, a, f);
+    hiss(d, r, 0.008, 1, 0.7, () => 3400, decay(3));
+    return d;
+  },
+  /** Bamboo struck: a tube with air in it. The night watch carries one, and in a wind the stems find each other. */
+  culm: (r, v) => {
+    const d = blank(r, 0.3);
+    const f = 385 + v * 74;
+    for (const [k, a, s] of [[1, 1, 0.13], [1.02, 0.4, 0.11], [2.74, 0.42, 0.05], [5.1, 0.2, 0.025]]) ring(d, r, f * k, a, s);
+    hiss(d, r, 0.09, 0.6, 5, () => f * 1.02, decay(5));
+    hiss(d, r, 0.008, 1, 0.7, () => 2900, decay(2));
+    return d;
+  },
+  /** Bamboo leaves in one breath of wind. They are thin and dry, and brush rather than flutter. */
+  rustle: (r, v) => {
+    const d = blank(r, 2.8);
+    hiss(d, r, 2.7, 0.7, 0.9, (k) => 4300 + v * 500 + 1700 * Math.sin(Math.PI * k), swell(0.42, 1.7));
+    for (let i = 0; i < 70; i++) {
+      const k = (Math.random() + Math.random()) / 2;
+      hiss(d, r, 0.02 + Math.random() * 0.04, 0.9 * Math.sin(Math.PI * k), 1.8, () => 3200 + Math.random() * 4200, decay(3), k * 2.6);
+    }
+    return d;
+  },
   chime: (r, m) => {
     const d = blank(r, 1.6);
     const f = hz(m);
@@ -641,7 +676,7 @@ function drop(d: Float32Array, rate: number, freq: number, at: number, amp: numb
 }
 
 /** Sounds with nothing high in them, made at half the rate for half the work. */
-const DARK = new Set(['gong', 'bell', 'drum', 'boom', 'thunder', 'rumble', 'heart', 'sink', 'growl', 'owl', 'plank', 'daluo', 'qin', 'muyu']);
+const DARK = new Set(['gong', 'bell', 'drum', 'boom', 'thunder', 'rumble', 'heart', 'sink', 'growl', 'owl', 'plank', 'daluo', 'qin', 'muyu', 'temple']);
 
 export type Voice = 'flute' | 'xiao' | 'fiddle' | 'suona';
 
