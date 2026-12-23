@@ -359,9 +359,9 @@ export const NPCS: Npc[] = [
   { id: 'porter', name: 'Young Tao, porter', x: -9.2, z: 199, yaw: 0.6 },
   { id: 'weaver', name: 'Weaver Shu', x: 23, z: 188.4, yaw: 2.4 },
   // The doors of three houses. The fourth is Elder Wen's.
-  { id: 'sleeve', name: 'Third Aunt Meng', x: -14, z: 126, yaw: 0.8 },
-  { id: 'borrower', name: 'Master Jie', x: 30, z: -20, yaw: 0.6 },
-  { id: 'beggar', name: 'Old Nine Bags', x: 8.4, z: 156.4, yaw: 0.9 },
+  { id: 'sleeve', name: 'White Viper Meng Sanniang', x: -14, z: 126, yaw: 0.8 },
+  { id: 'borrower', name: 'Old Devil Jie', x: 30, z: -20, yaw: 0.6 },
+  { id: 'beggar', name: 'Nine-Bag Elder', x: 8.4, z: 156.4, yaw: 0.9 },
 ];
 
 function valleyShape(x: number, z: number, path: number) {

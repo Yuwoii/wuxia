@@ -2,6 +2,8 @@
 
 phish on 2026-12-23: "a lot of wuxia stuff and lore and very chinese. VERY chinese."
 
+How to write names and texts: [WRITING.md](WRITING.md).
+
 This is what the world is, why it is that way, and how to add to it. The texts themselves live in `src/lore/`.
 
 ## The idea: the world is a painted scroll
@@ -28,20 +30,20 @@ a rock: *I leave one stroke, for whoever comes after.* Then they left.
 
 For seven hundred years the people inside argued over the gap. Then what was blank began to spread.
 
-1. **紙 Paper, the valley of 野渡.** Abbot Suchen of the Temple of the Left Blank meant to set the world free by finishing
+1. **紙 Paper, the valley of 野渡.** Abbot Suchen of the White Void Temple meant to set the world free by finishing
    what the painter began: taking everything away. He is not cruel. He is tidy. The porter reaches the peak and draws the
    missing stroke.
 2. **墨 Ink, 萬燈峽.** Ink is made from lamp soot. Ten thousand lamps burn so that the scroll never runs out of black.
    Song Wan keeps the last lamp and wrote to her father that she was tired. He corrected her handwriting. She put the lamp
    out. She is not evil either: nobody asked the wick.
-3. **硯 Inkstone, 硯池.** Mo Lin, best student of the Academy by the Pool, can copy anything and has never drawn a line of
+3. **硯 Inkstone, 硯池.** Mo Lin, best student of the Black Pool Academy, can copy anything and has never drawn a line of
    his own. He has traced every stroke in the scroll to keep it alive, and what is traced too often wears through.
 4. **筆 Brush.** The hero's own carrying pole. See [How it ends](#how-it-ends).
 
 Each boss is a virtue that lost its other half: emptiness without fullness, duty without rest, study without a self. Each
 is spared.
 
-**The hero** is a porter with no name, member of the Shoulder-Pole Brotherhood. Never say "chosen". Anybody could have done
+**The hero** is a porter with no name, member of the Carrying Pole Gang. Never say "chosen". Anybody could have done
 it. Nobody had put down what they were carrying.
 
 ## How it ends
@@ -189,11 +191,11 @@ For the beast path, whose rules belong to its own thread.
 | | Chinese | Who they are | How to know them |
 |---|---|---|---|
 | House of Yong | 永字門 | Sword school that taught from a copybook. Ruined. Elder Wen is the last | Ink stain on the right cuff, straight sword (劍) |
-| Shoulder-Pole Brotherhood | 扁擔會 | Porters. Four rules. Recognise each other by tea bowls laid out on a table, as the old secret societies did | One callused shoulder, straw sandals |
-| Temple of the Left Blank | 留白寺 | Monks who tended emptiness. Now the abbot and his shades | Undyed robes |
-| Lampkeepers' Guild | 掌燈行 | The Song family. Light, soot and ink | Long snuffing pole, soot on the brow |
-| Academy by the Pool | 臨池院 | Scholars who copied until the lake turned black (after Zhang Zhi, 臨池學書，池水盡黑) | Scholar's cap, inky nails |
-| White Sleeves | 白袖幫 | Porters and villagers whose homes were rubbed out. They rob because there is nowhere to go back to | White sleeves, straw hats |
+| Carrying Pole Gang | 扁擔幫 | Porters. Four rules. Recognise each other by tea bowls laid out on a table, as the old secret societies did | One callused shoulder, straw sandals |
+| White Void Temple | 留白寺 | Monks who tended emptiness. Now the abbot and his shades | Undyed robes |
+| Ten Thousand Lantern Guild | 萬燈行 | The Song family. Light, soot and ink | Long snuffing pole, soot on the brow |
+| Black Pool Academy | 墨池書院 | Scholars who copied until the lake turned black (after Zhang Zhi, 臨池學書，池水盡黑) | Scholar's cap, inky nails |
+| White Sleeve Gang | 白袖幫 | Porters and villagers whose homes were rubbed out. They rob because there is nowhere to go back to | White sleeves, straw hats |
 
 Manners: hands meet as fist and palm (抱拳), right fist in left palm. Elders are named by surname and age: 文老, 殷婆婆.
 A guest taps the table to thank for tea. Debts are repaid. Nobody strikes a person who is eating.
@@ -206,20 +208,20 @@ were **heard of** have one person and a reputation. Schools from **hearsay** sta
 | On the screen | Teacher | Place | Painted from |
 |---|---|---|---|
 | House of Yong 永字門 | Elder Wen 文老 | Ferry Village | seen |
-| Pole and Spear 扁擔會 | Lei Three-Loads 雷三擔 | the fields. The pole came first, somebody put iron on it | seen |
-| Fire Clan 祝家窯 | Zhu Half-Brick 祝半磚, kiln master. 祝 as in 祝融, god of fire | the kilns of the gorge | seen |
-| Winter Chart 消寒門 (frost) | Grandmother Yin 殷婆婆. Nine strokes to a character, so the frost counts to nine | the wayhouse | seen |
-| Drunken Fist 醉拳 | Du Nine-Tenths 杜九分, a clown who plays all Eight Immortals alone, because the white took the other seven of his troupe. Nine tenths of it is acting, and the gourd holds cold tea | the river stage of Lantern Town | heard |
-| Zither 聞鐘崖 | Liu No-String 柳無弦 | the Bell Cliff | heard |
-| Judge's Brush 臨池院 | Lu Writes-Nothing 陸不書. Strikes points, as if dotting a page | the pine by the crack | heard |
-| The Red Ledger 血帳, the demonic art | Master Huan 還先生, "pay back". He left Master Jie (借, "borrow") because he would borrow from nobody but himself | a pawnshop in Lantern Town | heard |
-| Wudang 武當 | Daoist Late Cloud 遲雲道人. He came down to buy salt, and there has been no clear day since | Ferry Village. His pale peak is only there on clear days. Its hall has a front and no back: nobody had told the painter | hearsay |
-| Tang Clan 唐門 | Eleventh Aunt Tang 唐十一姑. Medicine and poison stand on one shelf | a colour shop in Lantern Town, which supplies Sister Lan | hearsay |
-| Iron Body 負鐘寺, Temple of the Carried Bell | Brother Blunt 釋鈍. When the abbot took the bell down, he carried it off on his back | wherever he puts it down | hearsay |
-| Thunder Rites 雷法 | Shen Does-Not-Duck 申不避, struck eleven times. 申 is the old drawing of lightning | the highest bare rock | hearsay |
+| Wudang Sect 武當派 | Daoist Yunchi 雲遲. He came down to buy salt, and there has been no clear day since | Ferry Village. His pale peak is only there on clear days | hearsay |
+| Drunken Immortal Sect 醉仙門 | Drunken Immortal Du Jiu 杜九, who plays all Eight Immortals alone, because the white took the other seven of his troupe | the river stage of Lantern Town | heard |
+| Crimson Flame Hall 赤焰堂 | Fire Crow Zhu Yan 祝炎, kiln master. 祝 as in 祝融, god of fire | the kilns of the gorge | seen |
+| Tang Clan 唐門 | Thousand Hands Tang Shiyi 唐十一. She sells medicine and poison | a paint shop in Lantern Town, which supplies Sister Lan | hearsay |
+| Blood Demon Cult 血魔教 | Blood Hand Huan 還, "pay back". He left Old Devil Jie (借, "borrow") | a pawnshop in Lantern Town | heard |
+| Vajra Temple 金剛寺 | Iron Arhat Juehai 覺海. When the abbot took the bell down, he carried it off on his back | wherever he puts it down | hearsay |
+| Iron Spear Escort Agency 鐵槍鏢局 | Iron Shoulder Lei Shan 雷山, chief escort. The pole came first, somebody put iron on it | the fields | seen |
+| Broken String Valley 斷弦谷 | Zither Ghost Liu Wuxian 柳無弦 | the Bell Cliff | heard |
+| Five Thunder Sect 五雷門 | Thunder Daoist Shen 申, struck eleven times. 申 is the old drawing of lightning | the highest bare rock | hearsay |
+| Cold Moon Palace 寒月宮 | Frost Matriarch Yin 殷婆婆. Nine strokes to a character on her winter chart, so the frost counts to nine | the wayhouse | seen |
+| Thousand Threads Sect 千絲門 | Ghost Hand Yan 偃 and his partner, after 偃師, who showed King Mu a man he had built (《列子・湯問》) | the river stage of Lantern Town at night | heard |
+| Black Pool Academy 墨池書院 (no style yet) | Iron Brush Lu Bushu 陸不書. Strikes points, as if dotting a page | the pine by the crack | heard |
 
-String puppets 懸絲傀儡: the Yan Troupe 偃家班 on the same river stage, after 偃師, who showed King Mu a man he had built (《列子・湯問》).
-Sister Kuzhu and Swallow Nine belong to no school. They teach what fits every style: an inner art and a way of moving.
+Abbess Kuzhu has left the White Void Temple, and Night Swallow Yan Jiu never had a school. They teach what fits every style: an inner art and a way of moving.
 
 Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is not used. Thunder rites are a living religion: no real talisman or invocation is copied. Copying scripture in one's own blood was an act of devotion, so the Red Ledger never uses scripture.
 
@@ -231,9 +233,9 @@ Words in `src/lore/fate.ts`, rules in `FATE.md`.
   Whoever the white rubbed out leaves none, so legacies are rare. Blood never looks for the hero. It takes whoever stops.
 - **Envy** 天妒: heaven is jealous of talent (天妒英才). The mark over the player is 嫉.
 - **Karma** is kept like the ledgers of merit and demerit 功過格 that households wrote in the Ming.
-- **House of Borrowed Ink 借墨宗**: Master Jie 借先生 drains what is left of the fallen. Others call them scrapers.
-- **The grudge.** When the white came, the villagers up the valley ran to the House of Yong and were told to wait. Third Aunt Meng 孟三娘 of the White Sleeves still says that word when she drinks. Elder Wen said it.
-- **Beggar Sect 丐幫**: Old Nine Bags 九袋翁 offers nothing, says so, and it is true. Nine bags are the rank of an elder in the tales.
+- **Ink Devouring Sect 噬墨宗**: Old Devil Jie 借老魔 drains what is left of the fallen. Others call them scrapers.
+- **The grudge.** When the white came, the villagers up the valley ran to the House of Yong and were told to wait. White Viper Meng Sanniang 孟三娘 of the White Sleeve Gang has not forgiven them. Elder Wen said it.
+- **Beggar Sect 丐幫**: The Nine-Bag Elder 九袋長老 offers nothing, says so, and it is true. Nine bags are the rank of an elder in the tales.
 
 ## People
 
@@ -284,7 +286,7 @@ The second pass on combat has its names, seals, one line of lore each and the fi
 
 ## Hidden masters
 
-Five, with looks, places, lines, manuals (秘笈) and their twist, in `src/lore/masters.ts`: 雷三擔 (a pole in the fields), 苦竹師太 (a broom
+Five, with looks, places, lines, manuals (秘笈) and their twist, in `src/lore/masters.ts`: 雷山 (a pole in the fields), 苦竹師太 (a broom
 in the bamboo), 燕九娘 (on the handrail of the high bridge), 柳無弦 (a blind man with a stringless zither) and 陸不書 (a dry brush
 as long as a spear). They are found, never marked on the map, and they win gracefully.
 

@@ -1,31 +1,32 @@
 {
  "id": "zither",
- "title": "Zither of the Bell Cliff",
- "han": "聞鐘崖",
+ "title": "Broken String Valley",
+ "han": "斷弦谷",
  "hand": "strings",
- "answer": "The answer was played two steps ago: it is still on its way, and reaches him just as his arm comes down.",
- "rule": "Your cuts send out rings of sound that run as fast as you. Two that reach a foe together shake him, and a light foe's blow breaks off.",
- "price": "One ring alone hurts little, and it comes late. The zither is wood: a block lets half the blow through.",
- "loop": "Pluck at five steps, dodge in beside your own ring, past his sword, and pluck again at his chest so that both arrive as one. Swing the wood into him and get out before the next blow.",
+ "about": "A hidden valley of musicians who kill with sound. They play for no patron and take few disciples. Travellers who hear a zither in the fog there turn back.",
+ "answer": "Sends sound waves ahead so that two meet in the attacker as the blow falls.",
+ "rule": "Your cuts send out sound waves that travel as fast as you run. Two waves hitting an enemy together shake them and interrupt a light enemy's attack.",
+ "price": "A single wave deals little damage and arrives late. Blocking with the zither lets half the damage through.",
+ "loop": "Play a note from five steps away and dodge in beside it. Play again next to the enemy so both waves hit at once, strike with the zither and get out.",
  "door": {
   "tier": 12,
-  "who": "Liu No-String, blind, who took the strings off his own zither one by one. He lends you the one he has not finished with",
+  "who": "Zither Ghost Liu Wuxian, a blind master",
   "where": "The Bell Cliff in the gorge, beside the Bell Shrine",
-  "trial": "Liu walks towards you and never hurries. Let two of your notes reach him in the same moment, three times, before he reaches the bell."
+  "trial": "Liu Wuxian walks slowly toward the bell. Make two notes hit him at the same moment, three times, before he reaches it."
  },
  "cuts": [
-  "Cut 4, Rolling Water: you go four metres forward while the hand rolls across all strings, and its ring catches up with the one before it.",
-  "Cut 5, The Wood Itself: the end of the zither hits him like a door, and the boom of it is a ring that starts at his chest."
+  "Cut 4, Rolling Waves: you advance four metres while sweeping all strings, and the wave catches up with the last one.",
+  "Cut 5, Zither Breaks the Gate: you swing the zither into the enemy, and a new wave starts from their chest."
  ],
  "skills": [
   {
    "id": "low",
-   "title": "Long Low Note",
-   "han": "宮音",
+   "title": "Dragon's Low Song",
+   "han": "龍吟",
    "verb": "linger",
-   "does": "The thickest string. A broad ring rolls out twelve metres at half your pace. Overtake it, and strike him in the moment it arrives.",
-   "home": "While it rolls, a thin line on the ground shows where your next ring will catch it.",
-   "when": "You press this when nobody is near yet and you want them to be.",
+   "does": "A deep note sends a broad wave twelve metres at half your running speed. Overtake it and strike the enemy as it arrives.",
+   "home": "A line on the ground shows where your next wave will catch it.",
+   "when": "Use it before the enemy is near you.",
    "kind": "circle",
    "use": "tap",
    "qi": 16,
@@ -38,12 +39,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Ground Swell",
-     "does": "Light foes are carried along by it for five metres, and arrive with it."
+     "title": "Rising Tide",
+     "does": "The wave carries light enemies five metres along."
     },
     {
-     "title": "Two Slow Waves",
-     "does": "A second one follows a second later, each three fifths as strong."
+     "title": "Double Wave",
+     "does": "A second wave follows a second later. Each has three fifths of the strength."
     }
    ],
    "clips": 1,
@@ -51,12 +52,12 @@
   },
   {
    "id": "silk",
-   "title": "Torn Silk",
-   "han": "裂帛",
+   "title": "String of Severed Souls",
+   "han": "斷魂弦",
    "verb": "snap",
-   "does": "A string tears off and whips round before you, three and a half metres. Everyone it cuts takes two counts of Bleeding. It sends no ring.",
-   "home": "Within a second after two rings met in a foe, the wire goes through his guard.",
-   "when": "You press this when he is so close that no ring has room.",
+   "does": "Whip a string across everyone within three and a half metres. It adds two counts of Bleeding and sends out no wave.",
+   "home": "Within a second after two waves met in an enemy, the string cuts through their guard.",
+   "when": "Use it when the enemy is too close for your waves.",
    "kind": "strike",
    "use": "tap",
    "qi": 14,
@@ -69,12 +70,12 @@
    "state": "Bleeding",
    "turns": [
     {
-     "title": "Wire Round the Wrist",
-     "does": "The string stays on one foe and on the ground: Tied for two seconds."
+     "title": "Binding String",
+     "does": "The string ties one enemy to the ground for two seconds."
     },
     {
-     "title": "Four Strings, One Sound",
-     "does": "Four strings at once, straight ahead at one foe, and all four counts on him."
+     "title": "Four Strings as One",
+     "does": "Four strings hit one enemy in front of you and add four counts of Bleeding."
     }
    ],
    "clips": 2,
@@ -82,12 +83,12 @@
   },
   {
    "id": "still",
-   "title": "Still the Strings",
-   "han": "按弦",
+   "title": "Silence the Strings",
+   "han": "止弦",
    "verb": "hush",
-   "does": "Lay your palm flat: every ring of yours stands still, three seconds at most. Move. Press again, and all of them run on.",
-   "home": "Your cuts still sound while the others stand, so you may add rings to the silence.",
-   "when": "You press this when your rings would reach him a moment too early.",
+   "does": "All your waves stop for up to three seconds while you move. Press again to release them.",
+   "home": "You can play new waves while the others stand still.",
+   "when": "Use it when your waves would arrive too early.",
    "kind": "self",
    "use": "again",
    "qi": 12,
@@ -100,12 +101,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Turned Back",
-     "does": "When you lift the hand, the rings run back to where they came from."
+     "title": "Returning Echo",
+     "does": "The waves run back to where they came from."
     },
     {
-     "title": "A Held Breath",
-     "does": "Foes standing on a silent ring cannot begin a blow for half a second. Bosses can."
+     "title": "Deathly Silence",
+     "does": "Common enemies standing on a stopped wave cannot start an attack for half a second."
     }
    ],
    "clips": 1,
@@ -113,12 +114,12 @@
   },
   {
    "id": "stone",
-   "title": "The Stone Answers",
-   "han": "應聲",
+   "title": "Soul Shaking Chime",
+   "han": "攝魂磬",
    "verb": "answer",
-   "does": "Hang a chime stone on a foe. Every blow that lands on him sends out a ring. After six answers it cracks, or after ten seconds.",
-   "home": "Its first answer always meets the ring that called it, and he is shaken twice.",
-   "when": "You press this when one foe will be struck often, by anybody.",
+   "does": "Hang a stone chime on an enemy. Each hit they take sends out a wave. It breaks after six waves or ten seconds.",
+   "home": "Its first wave always meets the one that struck it, so the enemy is shaken twice.",
+   "when": "Use it on an enemy who will take many hits.",
    "kind": "mark",
    "use": "tap",
    "qi": 22,
@@ -131,12 +132,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Set in the Ground",
-     "does": "It stands where you drop it, and answers each ring that touches it, six in all."
+     "title": "Chime Pillar",
+     "does": "The chime stands on the ground and answers each wave that touches it, six in total."
     },
     {
-     "title": "Hoarse Stone",
-     "does": "It keeps its answers to itself, and gives all six as one when it cracks."
+     "title": "Silent Chime",
+     "does": "It stores all six waves and releases them together when it breaks."
     }
    ],
    "clips": 1,
@@ -144,12 +145,12 @@
   },
   {
    "id": "geese",
-   "title": "Geese on Sand",
+   "title": "Wild Geese Descend",
    "han": "平沙落雁",
    "verb": "ride",
-   "does": "Step onto your newest ring and let it carry you, eight metres at most, low over the ground. You land where it lands, heels first.",
-   "home": "The landing counts as a ring, so you and your note always arrive together.",
-   "when": "You press this when the ring is on its way and you are not.",
+   "does": "Ride your newest wave up to eight metres, low over the ground, and land with a kick.",
+   "home": "Your landing counts as a wave, so you and the note always hit together.",
+   "when": "Use it to catch up with a wave.",
    "kind": "strike",
    "use": "tap",
    "qi": 18,
@@ -162,12 +163,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Three Landings",
-     "does": "Touch down up to three times, on three foes, each with a third of the force."
+     "title": "Three Geese",
+     "does": "You touch down on up to three enemies, each for a third of the damage."
     },
     {
-     "title": "One Goose Turns Back",
-     "does": "After landing you are carried back to where you started, and nothing holds you there."
+     "title": "Goose Returns North",
+     "does": "After landing you glide back to where you started."
     }
    ],
    "clips": 2,
@@ -175,12 +176,12 @@
   },
   {
    "id": "slide",
-   "title": "The Sliding Note",
-   "han": "吟猱",
+   "title": "Demon Luring Melody",
+   "han": "引魔曲",
    "verb": "bend",
-   "does": "The left hand slides and the note bends. Whoever your newest ring reaches is pulled three metres the way you push. Great foes only lean.",
-   "home": "Pull a foe onto another ring of yours, and the two count as arriving together.",
-   "when": "You press this when they stand apart and you want them together.",
+   "does": "Bend the note. Enemies hit by your newest wave are pulled three metres in the direction you choose. Great enemies only sway.",
+   "home": "Pull an enemy onto another of your waves and both count as hitting together.",
+   "when": "Use it to gather scattered enemies.",
    "kind": "circle",
    "use": "direction",
    "qi": 20,
@@ -193,12 +194,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Everyone to the Middle",
-     "does": "No direction: all of them are drawn towards the place where the note was played."
+     "title": "Whirlpool Melody",
+     "does": "The wave pulls everyone toward the place where you played it."
     },
     {
-     "title": "Up the Scale",
-     "does": "Light foes are lifted off the ground instead, for one breath, as if by a lifting cut."
+     "title": "Soaring Melody",
+     "does": "The wave lifts light enemies into the air for a second."
     }
    ],
    "clips": 1,
@@ -207,14 +208,14 @@
  ],
  "air": {
   "skill": "geese",
-  "does": "From a jump you stay up on the ring until it ends, and may pluck while you ride."
+  "does": "In the air you stay on the wave until it ends and can play while riding it."
  },
  "finishers": [
   {
    "id": "seven",
-   "title": "Seven Strings Across the Field",
-   "han": "廣陵散",
-   "does": "Seven strings stretch from your hand across the whole field, through everyone. You walk and pluck them, one after another. Each throws whoever stands on it into the air. The seventh breaks.",
+   "title": "Heavenly Demon Zither",
+   "han": "天魔琴",
+   "does": "Seven giant strings stretch across the battlefield. You walk and pluck them one by one, and each throws everyone standing on it into the air. The seventh breaks.",
    "time": 3.4,
    "damage": 204,
    "poise": 164,
@@ -224,9 +225,9 @@
   },
   {
    "id": "great",
-   "title": "The Great Sound",
-   "han": "大音希聲",
-   "does": "You play nothing. All sound stops for a breath. Then the last twelve rings that touched this one foe come back from the field's edge and close on him.",
+   "title": "Song Without Sound",
+   "han": "無聲之曲",
+   "does": "All sound stops. Then the last twelve waves that hit your target return from every side and strike together.",
    "time": 2.4,
    "damage": 236,
    "poise": 120,
@@ -236,36 +237,36 @@
   }
  ],
  "footwork": {
-  "title": "The First Step Sounds",
-  "han": "步有聲",
-  "does": "Every dodge sends a ring from the place you leave. Dodge into a foe and pluck, and both arrive together. Dodge away, and there is only a ring."
+  "title": "Step on the Note",
+  "han": "踏音步",
+  "does": "Every dodge sends out a wave from the place you leave. Dodge into an enemy and play a note, and both waves hit together."
  },
  "inner": {
-  "title": "You Breathed",
-  "han": "聞息",
-  "does": "In any stance: whoever is about to strike you sends out a ring, even behind your back. It touches your feet in the moment the blow lands."
+  "title": "Listening to the Wind",
+  "han": "聽風辨位",
+  "does": "An enemy about to strike you sends out a visible wave, even from behind. It reaches your feet as the blow lands."
  },
  "whole": {
   "title": "High Mountain, Flowing Water",
   "han": "高山流水",
-  "does": "Five meetings of two rings without a wound, and the place has heard you. For twelve seconds your rings turn round at the edge and come home. Grass, water, lamps and bells swing with them."
+  "does": "Make two waves meet in enemies five times without taking a wound. For twelve seconds your waves turn around at their limit and come back."
  },
  "meetings": [
   {
    "with": "frost",
-   "title": "Brittle Things Ring",
-   "does": "A note that passes a frosted foe breaks his frost, 5 damage and 3 balance a layer, and runs on from him to the next frosted foe, once each."
+   "title": "Shattering Note",
+   "does": "A wave shatters the Frost on an enemy for 5 damage and 3 balance per layer, then jumps to the next frosted enemy."
   },
   {
    "with": "Tied",
-   "title": "The Cord Sings",
-   "does": "A cord carries sound. A ring that reaches one of two tied foes sounds in the other at once, however far away he stands."
+   "title": "Singing Chain",
+   "does": "A wave that hits one of two tied enemies hits the other at once, no matter how far apart they are."
   }
  ],
- "one": "A boss is large, stands still while he strikes and has long wind-ups: send the low note, dodge in under his blow and pluck, collect ten seconds of rings on him, then play nothing and let them all come home.",
- "many": "A ring touches everybody. Slide them together, run through the middle, and the second ring meets the first in all of them at once: six raised weapons, and none of them falls.",
- "weak": "Whoever never stands still and never comes straight: wolves, Swallow Nine. Archers at twenty metres, beyond every ring. And anyone who makes you block.",
- "foe": "Rings come at you no faster than you run. One alone stings and can be thrown back, but where two cross no guard holds, so read the ground and stand elsewhere. After each silence comes one blow: deflect it three times, and Still the Strings is yours.",
+ "one": "Bosses have long attacks, so you can send a slow wave, dodge in and play the second note up close. Finish with Song Without Sound.",
+ "many": "Waves hit everyone. Pull the enemies together, run through them and let the second wave meet the first.",
+ "weak": "Fast enemies who never stand still, archers beyond the range of your waves, and anyone who forces you to block.",
+ "foe": "Sound waves come at you at running speed. One alone does little and can be deflected. Where two cross, no guard holds, so watch the ground and stand elsewhere. Deflect the blow after each silence three times and you may learn Silence the Strings.",
  "calls": [
   "Perceive",
   "Aim",

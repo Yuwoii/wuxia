@@ -161,20 +161,20 @@ export const INKSTONE: Region = {
   buildings: BUILDINGS, props: PROPS, spawns: SPAWNS, lotuses: [],
   herbs: ([[14, 128], [-6, 98], [66, 100], [150, 60], [186, 24], [30, -164], [-60, -148]] as const).map(([x, z], i) => ({ id: 200 + i, x, z })),
   arena: {
-    x: STICK.x, z: STICK.z, r: 20, top: STICK.top, boss: 'copyist', helper: 'draft', from: { x: STICK.x + 2, z: STICK.z - 7 }, narrow: 13, name: 'The Copyist', opening: '"Third form, second line. You drop your wrist. Shall I show you?"',
-    phases: [['He has watched you longer than you thought', '"Yes. Like that. I have it now."'], ['There is nothing left to copy', 'He lifts the brush for a line of his own']],
-    won: ['始', 'The first line is drawn', 'It is crooked, and it is his. He laughs until he has to sit down. The wind has gone from the lake.'],
+    x: STICK.x, z: STICK.z, r: 20, top: STICK.top, boss: 'copyist', helper: 'draft', from: { x: STICK.x + 2, z: STICK.z - 7 }, narrow: 13, name: 'The Copyist', opening: '"I have copied every sword art under heaven. Now show me yours."',
+    phases: [['He has learned your moves', '"I have your sword art now. Try to beat yourself!"'], ['He has nothing left to copy', 'For the first time he paints a stroke of his own']],
+    won: ['始', 'The first line is drawn', 'Mo Lin looks at the first stroke that he has ever painted himself, and laughs until the tears run. The wind over the lake dies down.'],
   },
   wind: true, run: { ...CHUTE, long: 43 },
   ferry: { x: -6, z: 203, to: 'farbank' },
   npcs: [
     {
       id: 'wayhouse', look: 'tea', name: 'Grandmother Yin, wayhouse keeper', x: -31, z: 146.5, yaw: 1.4,
-      after: ['Listen. No wind. I had forgotten what the snow sounds like.', 'He came down for paper. Only one sheet, he said. He wants to take his time over it. I gave him the good kind.', 'And look at my chart. I inked the last stroke this morning. Go on, smell the air. Plum.'],
+      after: ['The wind has stopped. It has not been so quiet here since I was a girl.', 'Mo Lin came down this morning and asked for one sheet of paper. He wants to paint something of his own. I gave him the best I had.', 'And look at my chart! I have inked the last stroke. Spring is coming.'],
       talks: [
-        ['Shut the door behind you. The night gets in, and it does not wash out. Dumplings are on. It is the solstice. Eat them, or your ears will freeze off. That is medicine, not a story.', 'You want the lake? Everybody wants the lake. Nobody has ever wanted to look at it twice.'],
-        ['That is no mountain in the middle. It is what is left of the ink. It was taller when I was young.', 'See my chart, by the door? Nine words, nine strokes in each. One stroke a day from the solstice, and when it is full it is spring. I have one stroke left. I have had one stroke left for a long time.'],
-        ['There is still a light in the studio. The painter went away before I was drawn. So who is grinding ink up there?', 'There was a student. Mo Lin. Such a neat boy. He could copy anything, a crane, a tax bill, my signature. I asked him once to draw me what he liked. He held the brush until the ink dried on it.'],
+        ['Come in, quickly, and shut the door! Tonight is the winter solstice, so there are dumplings. Eat, or your ears will freeze off.', 'You want to go out on the lake? Many swordsmen have sat at this table and said that. None of them came back.'],
+        ['That black mountain in the lake is an ink stick, the last ink of the painter. It was much higher when I was young.', 'This is my winter chart. I ink one stroke every day from the solstice on, and with the last one spring comes. But that day never comes. It has been winter here for years.'],
+        ['A light still burns in the studio on the mountain. The painter left it seven hundred years ago.', 'That is Mo Lin. He was a student of the Black Pool Academy, and he could copy any picture and any sword art. I asked him once to paint something of his own. He held the brush all night, and the paper stayed empty.'],
       ],
     },
   ],

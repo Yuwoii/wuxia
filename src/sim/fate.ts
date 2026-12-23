@@ -335,7 +335,7 @@ export class Fate {
     const l = SECT_LORE[s.id];
     const stay: Option = { id: 'later', name: this.sect === s.id ? 'Stay' : 'Not today' };
     if (this.sect === s.id) {
-      this.put({ id: `house ${s.id}`, han: l.han, name: l.name, text: l.member, options: [stay, { id: 'leave', name: 'Leave the house', note: 'It costs nothing. The art stays here' }] });
+      this.put({ id: `house ${s.id}`, han: l.han, name: l.name, text: l.member, options: [stay, { id: 'leave', name: 'Leave the sect', note: 'It costs nothing, but you lose the sect\'s art' }] });
       return;
     }
     if (s.most !== undefined && this.karma > s.most) {
@@ -348,7 +348,7 @@ export class Fate {
       id: `house ${s.id}`, han: l.han, name: l.name, text: l.offer,
       options: [
         { id: 'trial', name: l.trial, note: l.trialNote + away, good: s.id === 'beggars' ? l.good : `${l.art}. ${l.good}`, bad: l.bad },
-        { id: 'bribe', name: l.bribe.replace('{n}', String(s.bribe)), note: (s.bribe ? `Somebody else was next. ${KARMA.bribe} karma, and you have ${this.silver} silver.` : 'Nobody was next.') + away, shut: poor ? `You have ${this.silver} silver` : undefined },
+        { id: 'bribe', name: l.bribe.replace('{n}', String(s.bribe)), note: (s.bribe ? `You take the place of an honest candidate and gain ${KARMA.bribe} karma. You have ${this.silver} silver.` : 'The Beggar Sect takes everyone.') + away, shut: poor ? `You have ${this.silver} silver` : undefined },
         stay,
       ],
     });

@@ -63,8 +63,8 @@ Nobody sends you. The four doors stand in the valley, and the fate page keeps a 
 | Sect | Trial | Bribe | Art | Price |
 |---|---|---|---|---|
 | Yong 永字門 | Throw back three blows of a stone guardian | 30 silver | **One Word**: eight kinds of blow are the eight strokes of 永. Four different ones in a row make the next technique free. All eight, and everyone near kneels | Kill two who kneel, and you are out |
-| White Sleeves 白袖幫 | Beat three of theirs in a minute | 20 | **Shift the Load** 換擔: a blow turned aside falls on the next foe | A tenth less insight |
-| Borrowed Ink 借墨宗 | Spill four ink wolves in fifty seconds | 40 | **Borrowed Hand** 借手: after a Last Stroke the next technique hits harder and costs nothing | Each loan is a karma. Karma grows half again as fast |
+| White Sleeve Gang 白袖幫 | Beat three of theirs in a minute | 20 | **Shift the Load** 換擔: a blow turned aside falls on the next foe | A tenth less insight |
+| Ink Devouring Sect 噬墨宗 | Spill four ink wolves in fifty seconds | 40 | **Borrowed Hand** 借手: after a Last Stroke the next technique hits harder and costs nothing | Each loan is a karma. Karma grows half again as fast |
 | Beggars 丐幫 | Take three blows, never strike | All you have | None | Everything a tenth worse, no silver, three herbs. A test forbids gains |
 
 **A bribe takes somebody's place.** Two who failed honestly come to a shrine and ask how you passed. Fight them, pay them, or own up and leave. Lose, and the house puts you out.

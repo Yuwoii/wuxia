@@ -18,14 +18,14 @@ export const PLACES: Record<Place, { han: string; season: string; treasure: stri
 
 /** One realm, one stroke of the character 永, in the order in which it is written. */
 export const REALM_LORE: { han: string; stroke: string; pinyin: string; says: string }[] = [
-  { han: '塵中境', stroke: '側', pinyin: 'cè', says: 'The dot. It leans, like a stone about to fall.' },
-  { han: '踏雲境', stroke: '勒', pinyin: 'lè', says: 'The level stroke. It is reined in, like a horse.' },
-  { han: '止水境', stroke: '努', pinyin: 'nǔ', says: 'The upright. It strains, like a drawn bow.' },
-  { han: '劍心境', stroke: '趯', pinyin: 'tì', says: 'The hook. It gathers itself, and leaps.' },
-  { han: '留影境', stroke: '策', pinyin: 'cè', says: 'The rising stroke. A flick of the whip.' },
-  { han: '撒手境', stroke: '掠', pinyin: 'lüè', says: 'The long sweep. It skims, and lets go.' },
-  { han: '飛鴻境', stroke: '啄', pinyin: 'zhuó', says: 'The short sweep. A bird pecks, and is gone.' },
-  { han: '一畫境', stroke: '磔', pinyin: 'zhé', says: 'The last press. The brush opens, and the word is whole.' },
+  { han: '塵中境', stroke: '側', pinyin: 'cè', says: 'The dot, leaning like a stone about to fall.' },
+  { han: '踏雲境', stroke: '勒', pinyin: 'lè', says: 'The level stroke, held back like a horse on the rein.' },
+  { han: '止水境', stroke: '努', pinyin: 'nǔ', says: 'The upright, straining like a drawn bow.' },
+  { han: '劍心境', stroke: '趯', pinyin: 'tì', says: 'The hook, which gathers its strength and leaps.' },
+  { han: '留影境', stroke: '策', pinyin: 'cè', says: 'The rising stroke, quick as the flick of a whip.' },
+  { han: '撒手境', stroke: '掠', pinyin: 'lüè', says: 'The long sweep, which skims past and lets go.' },
+  { han: '飛鴻境', stroke: '啄', pinyin: 'zhuó', says: 'The short sweep, like a bird pecking in flight.' },
+  { han: '一畫境', stroke: '磔', pinyin: 'zhé', says: 'The last press. The brush opens, and the word is complete.' },
 ];
 
 /** Sword forms, by the name the game's code gives them. */
@@ -51,7 +51,7 @@ export const FORMS = {
 export const TECHNIQUE_HAN = [FORMS.crescent.han, FORMS.ripple.han, FORMS.rain.han];
 
 export const PEOPLE: Record<string, string> = {
-  elder: '文老', ferryman: '老鮑', healer: '蘭姑', cook: '邱嬸', watchman: '阿榮', porter: '小陶', weaver: '舒織娘', sleeve: '孟三娘', borrower: '借先生', beggar: '九袋翁',
+  elder: '文老', ferryman: '老鮑', healer: '蘭姑', cook: '邱嬸', watchman: '阿榮', porter: '小陶', weaver: '舒織娘', sleeve: '孟三娘', borrower: '借老魔', beggar: '九袋長老',
   lamplighter: '宋掌燈', tea: '哈媽媽', bridgekeeper: '刀叔', wayhouse: '殷婆婆',
 };
 
@@ -59,7 +59,7 @@ export const FOES: Record<EnemyKind, string> = {
   bandit: '白袖客', archer: '白羽', wolf: '墨狼', guardian: '石敢當', wraith: '水鬼', shade: '素影', abbot: '素塵上人',
   snuffer: '滅燭人', moth: '紙蛾', husk: '空燈', lastlamp: '宋晚',
   draft: '白描', blot: '潑墨', droplet: '墨滴', sealer: '鈐印將', copyist: '莫臨',
-  leisandan: '雷三擔', kuzhu: '苦竹師太', yanjiu: '燕九娘', liuwuxian: '柳無弦', lubushu: '陸不書', demon: '心魔',
+  leisandan: '雷山', kuzhu: '苦竹師太', yanjiu: '燕九娘', liuwuxian: '柳無弦', lubushu: '陸不書', demon: '心魔',
 };
 
 export const SHRINES: Record<Place, string[]> = {
@@ -75,19 +75,19 @@ export const GATES = {
   village: { board: '始於足下', couplet: ['一肩挑日月', '兩腳踏江湖'], back: '野渡' },
   bamboo: { board: '永字門', couplet: ['墜石成一點', '陣雲起千山'], back: '心正筆正' },
   gorge: { board: '萬燈峽', couplet: ['有燈皆是岸', '無墨不成山'] },
-  studio: { board: '臨池院', couplet: ['池水千年黑', '梅花一夜開'] },
+  studio: { board: '墨池書院', couplet: ['池水千年黑', '梅花一夜開'] },
 };
 
 /** Moves of the second pass on combat. `cry` can flash over the picture, `says` is for the journal. */
 export const MOVES = {
-  five: { han: '連筆五式', seal: '連', name: 'Five Linked Strokes', says: 'Five cuts written without lifting the brush, the way a grass-script hand runs one word into the next.', cuts: ['落筆', '行筆', '轉鋒', '蝶戀花', '仙人指路'], cutNames: ['Set the Brush', 'Draw It Out', 'Turn the Tip', 'Butterfly Loves the Flower', 'The Immortal Points the Way'] },
-  shadow: { han: '墨影', seal: '墨', name: 'Ink Shadow', says: 'Leave so late that the blow finds only your outline, still wet.' },
-  rising: { han: '魚躍龍門', seal: '躍', name: 'Carp Leaps the Dragon Gate', says: 'The carp that clears the falls at Dragon Gate becomes a dragon. Those who do not are still very good at jumping.' },
-  last: { han: '絕筆', seal: '絕', name: 'Last Stroke', says: 'The name for the last thing a person ever writes. The House of Yong let nobody practise it on straw.' },
-  intent: { han: '劍意', seal: '意', name: 'Sword Intent', says: 'Lady Wei wrote that whoever puts intent first and the brush after it wins. She put it in a book about handwriting.' },
-  thousand: { han: '千鋒一筆', seal: '千', name: 'A Thousand Tips, One Stroke', says: 'A brush is a thousand hairs that agree. So is this, with swords.' },
-  dragonfly: { han: '蜻蜓點水', seal: '點', name: 'Dragonfly Touches the Water', says: 'The oldest lightness skill in the rivers and lakes. Touch, and be gone. It is rude to do it on heads.' },
-  eaves: { han: '飛簷走壁', seal: '簷', name: 'Flying Eaves, Walking Walls', says: 'What every storyteller says of every thief. It is mostly calves.' },
+  five: { han: '連筆五式', seal: '連', name: 'Five Linked Strokes', says: 'Five sword cuts in one unbroken motion, as a master of grass script writes five words without lifting the brush.', cuts: ['落筆', '行筆', '轉鋒', '蝶戀花', '仙人指路'], cutNames: ['Set the Brush', 'Draw It Out', 'Turn the Tip', 'Butterfly Loves the Flower', 'The Immortal Points the Way'] },
+  shadow: { han: '墨影', seal: '墨', name: 'Ink Shadow', says: 'Dodge at the last instant, and the enemy cuts only the ink shadow you leave behind.' },
+  rising: { han: '魚躍龍門', seal: '躍', name: 'Carp Leaps the Dragon Gate', says: 'A rising cut that throws the enemy into the air. It is named after the carp that leaps the Dragon Gate and turns into a dragon.' },
+  last: { han: '絕筆', seal: '絕', name: 'Last Stroke', says: 'The killing stroke of the House of Yong, for an enemy who has been brought to his knees. The school allowed no one to practise it on a living man.' },
+  intent: { han: '劍意', seal: '意', name: 'Sword Intent', says: 'The will of the sword, which gathers as you fight. Masters are said to win with it before the blade is drawn.' },
+  thousand: { han: '千鋒一筆', seal: '千', name: 'A Thousand Tips, One Stroke', says: 'The highest art of the House of Yong. Sword intent becomes a thousand blades, and all of them fall as one stroke.' },
+  dragonfly: { han: '蜻蜓點水', seal: '點', name: 'Dragonfly Touches the Water', says: 'A lightness skill as old as the martial world. You step on an enemy\'s head and leap again.' },
+  eaves: { han: '飛簷走壁', seal: '簷', name: 'Flying Eaves, Walking Walls', says: 'The lightness skill of thieves and night riders. You run along walls and over rooftops.' },
 } as const;
 
 /** For the finisher, written across the picture. */
