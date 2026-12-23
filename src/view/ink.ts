@@ -97,6 +97,8 @@ export interface InkOptions {
   strokes?: number;
   /** How uneven the wash is. */
   wash?: number;
+  /** Little upright touches of the brush on level ground, for grass seen from afar. */
+  dabs?: boolean;
   emissive?: THREE.ColorRepresentation;
 }
 
@@ -150,10 +152,17 @@ export function inkMaterial(o: InkOptions = {}) {
           float cun = smoothstep(0.55, 0.85, run) * gap * 0.9 + smoothstep(0.52, 0.8, run2) * 0.4;
           outgoingLight *= 1.0 - cun * ${strokes.toFixed(2)} * (1.0 - smoothstep(0.45, 0.8, flatness));
         }` : ''}
+        ${o.dabs ? `{
+          float near = distance(vWorld, cameraPosition);
+          float grassy = smoothstep(0.02, 0.1, diffuseColor.g - diffuseColor.r + 0.055) * smoothstep(0.75, 0.9, flatness);
+          float clump = smoothstep(0.42, 0.6, texture2D(uNoise, vWorld.xz * 0.028 + 0.2).g);
+          float dab = smoothstep(0.66, 0.84, texture2D(uNoise, vWorld.xz * vec2(0.42, 0.13)).b);
+          outgoingLight *= 1.0 - dab * clump * grassy * 0.42 * smoothstep(75.0, 25.0, near);
+        }` : ''}
         outgoingLight = mistOver(outgoingLight, vWorld, cameraPosition);
         #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => `ink${wind}|${strokes}|${wash}`;
+  m.customProgramCacheKey = () => `ink${wind}|${strokes}|${wash}|${o.dabs ?? false}`;
   return m;
 }
 

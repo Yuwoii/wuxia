@@ -1,5 +1,5 @@
 import { clamp, dist2, fbm, lerp, makeRng, smooth } from './math';
-import { ISLAND, LAKE, PATHS, SHRINES, SPAWNS, VILLAGE, type Building, type Mesa, BUILDINGS, MESAS } from './level';
+import { ISLAND, LAKE, PATHS, SHRINES, SPAWNS, VILLAGE, type Building, type Mesa, BUILDINGS, MESAS, PROPS } from './level';
 
 export const WORLD_SIZE = 560;
 export const CELLS = 224;
@@ -128,7 +128,11 @@ const buildingSolid = (b: Building): Solid => ({
   },
 });
 
-export const SOLIDS: Solid[] = [...MESAS.map(mesaSolid), ...BUILDINGS.map(buildingSolid)];
+/** Props stand on the village terrace, which is level. */
+const TERRACE = 4;
+const propSolids = PROPS.flatMap((p) => (p.r ? [mesaSolid({ x: p.x, z: p.z, r: p.r, top: TERRACE + (p.h ?? 1) })] : []));
+
+export const SOLIDS: Solid[] = [...MESAS.map(mesaSolid), ...BUILDINGS.map(buildingSolid), ...propSolids];
 
 export interface Bamboo {
   x: number;

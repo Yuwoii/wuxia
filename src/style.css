@@ -49,6 +49,7 @@ html, body { height: 100%; overflow: hidden; background: var(--paper); color: va
 .words big { display: block; font-size: clamp(70px, 20vmin, 170px); line-height: 1; color: var(--red); }
 .tip { position: absolute; left: 50%; bottom: calc(5% + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgb(239 231 214 / .88); padding: 8px 16px; border-radius: 4px 12px 5px 10px; font-size: 16px; opacity: 0; transition: opacity .35s; text-align: center; max-width: min(440px, 46vw); line-height: 1.35; }
 .tip.on { opacity: 1; }
+@media (max-width: 900px) { .hud:not(.touch *) .tip { bottom: calc(66px + env(safe-area-inset-bottom)); } }
 kbd { font: 600 13px/1 ui-sans-serif, system-ui, sans-serif; background: var(--ink); color: var(--paper); border-radius: 4px; padding: 3px 7px; margin: 0 2px; display: inline-block; }
 .talk { position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(620px, 92vw); background: var(--paper); border-radius: 5px 16px 6px 14px; padding: 16px 20px; font-size: 18px; line-height: 1.45; pointer-events: auto; cursor: pointer; display: none; z-index: 3; box-shadow: 0 3px 0 rgb(28 27 32 / .18); }
 .talk.on { display: block; }

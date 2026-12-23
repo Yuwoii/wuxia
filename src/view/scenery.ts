@@ -6,10 +6,39 @@ import {
 import { CELL, CELLS, pathDistance, SOLIDS, type Terrain, WORLD_SIZE } from '../sim/terrain';
 import type { World } from '../sim/world';
 import { GOLD, inkMaterial, MIST_GLSL, shared } from './ink';
+import { Life } from './life';
 import { boulder, box, column, join, limb, paint } from './shapes';
+import { villageProps } from './village';
 
 const HALF = WORLD_SIZE / 2;
 const CHUNK = 56;
+
+/** Cuts an indexed grid into tiles that share its vertices, so that tiles out of view cost nothing. */
+function tiles(g: THREE.BufferGeometry, material: THREE.Material, side: number) {
+  const group = new THREE.Group();
+  const p = g.attributes.position;
+  const ix = g.index!;
+  const cells = new Map<string, number[]>();
+  for (let i = 0; i < ix.count; i += 3) {
+    const a = ix.getX(i);
+    const key = `${Math.floor(p.getX(a) / side)},${Math.floor(p.getZ(a) / side)}`;
+    let list = cells.get(key);
+    if (!list) cells.set(key, (list = []));
+    list.push(a, ix.getX(i + 1), ix.getX(i + 2));
+  }
+  const v = new THREE.Vector3();
+  for (const list of cells.values()) {
+    const part = new THREE.BufferGeometry();
+    for (const name of Object.keys(g.attributes)) part.setAttribute(name, g.attributes[name]);
+    part.setIndex(list);
+    const bounds = new THREE.Box3();
+    for (const i of list) bounds.expandByPoint(v.fromBufferAttribute(p, i));
+    part.boundingBox = bounds;
+    part.boundingSphere = bounds.getBoundingSphere(new THREE.Sphere());
+    group.add(new THREE.Mesh(part, material));
+  }
+  return group;
+}
 
 function terrainMesh(t: Terrain) {
   const n = CELLS + 1;
@@ -48,9 +77,9 @@ function terrainMesh(t: Terrain) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.setIndex(index);
   g.computeVertexNormals();
-  const mesh = new THREE.Mesh(g, inkMaterial({ vertexColors: true, strokes: 0.5, wash: 0.36 }));
-  mesh.receiveShadow = true;
-  return mesh;
+  const group = tiles(g, inkMaterial({ vertexColors: true, strokes: 0.5, wash: 0.36, dabs: true }), 80);
+  for (const tile of group.children) tile.receiveShadow = true;
+  return group;
 }
 
 function water(t: Terrain) {
@@ -65,6 +94,14 @@ function water(t: Terrain) {
     depth[i] = Math.abs(x) > HALF || Math.abs(z) > HALF ? (z > 0 ? 8 : -5) : -t.height(x, z);
   }
   g.setAttribute('depth', new THREE.BufferAttribute(depth, 1));
+  // Most of the sheet lies under dry land and would never be seen.
+  const all = g.index!;
+  const wet: number[] = [];
+  for (let i = 0; i < all.count; i += 3) {
+    const t3 = [all.getX(i), all.getX(i + 1), all.getX(i + 2)];
+    if (t3.some((k) => depth[k] > -1.5)) wet.push(...t3);
+  }
+  g.setIndex(wet);
   const m = new THREE.ShaderMaterial({
     transparent: true, depthWrite: true, uniforms: { ...shared },
     vertexShader: /* glsl */ `
@@ -90,10 +127,9 @@ function water(t: Terrain) {
         gl_FragColor = vec4(mistOver(color, vWorld, cameraPosition), smoothstep(-0.05, 0.5, vDepth) * 0.94);
       }`,
   });
-  const mesh = new THREE.Mesh(g, m);
-  mesh.position.y = 0;
-  mesh.renderOrder = 1;
-  return mesh;
+  const group = tiles(g, m, 210);
+  for (const tile of group.children) tile.renderOrder = 1;
+  return group;
 }
 
 function sky() {
@@ -333,9 +369,17 @@ function plumGeometry(seed: number) {
     const q = p.clone().addScaledVector(dir, len);
     parts.push(paint(limb(p, q, r, r * 0.68, 5), '#3c3230'));
     if (depth <= 1) {
-      for (let i = 0; i < 4; i++) {
-        const b = new THREE.OctahedronGeometry(0.1 + rng() * 0.07, 0).translate(q.x + (rng() - 0.5) * 0.7, q.y + (rng() - 0.5) * 0.6, q.z + (rng() - 0.5) * 0.7);
-        parts.push(paint(b, rng() < 0.3 ? '#c4452f' : '#e3a096'));
+      // Blossom is dabbed on: small round touches that face every way and are lit as one cloud.
+      for (let i = 0; i < 12; i++) {
+        const r1 = 0.075 + rng() * 0.075;
+        const b = new THREE.CircleGeometry(r1, 5).rotateX(rng() * 3.1).rotateY(rng() * 6.28).toNonIndexed();
+        b.translate(q.x + (rng() - 0.5) * 0.95, q.y + (rng() - 0.4) * 0.6, q.z + (rng() - 0.5) * 0.95);
+        const up = new Float32Array(b.attributes.position.count * 3);
+        for (let k = 1; k < up.length; k += 3) up[k] = 1;
+        b.setAttribute('normal', new THREE.BufferAttribute(up, 3));
+        const deep = rng();
+        const k = 0.9 + rng() * 0.2;
+        parts.push(paint(b, deep < 0.16 ? '#c4452f' : deep < 0.5 ? '#e0988c' : '#efc3b8', () => k));
       }
     }
     if (!depth) return;
@@ -524,6 +568,7 @@ function waterfall(f: NonNullable<typeof FALL>) {
 
 export class Scenery {
   readonly group = new THREE.Group();
+  private readonly life: Life;
   private readonly chunks: Chunk[] = [];
   private readonly lotuses = new Map<number, THREE.Object3D>();
   private readonly herbs = new Map<number, THREE.Object3D>();
@@ -542,36 +587,27 @@ export class Scenery {
     this.addPickups(t);
     this.addPeak();
     if (FALL) this.group.add(waterfall(FALL));
+    this.life = new Life(w);
+    this.group.add(this.life.group);
   }
 
   private addColumns() {
     const rock = inkMaterial({ color: '#8f9391', vertexColors: true, strokes: 0.95, wash: 0.5 });
-    const cap = inkMaterial({ color: '#94a07f', wash: 0.4 });
     MESAS.forEach((m, i) => {
       const from = m.bottom !== undefined ? m.bottom - 4 : Math.min(-6, this.w.terrain.height(m.x, m.z) - 6);
       const c = column(i * 3.7 + 1, m.r, m.top - from, m.bottom !== undefined);
-      const wall = new THREE.Mesh(c.wall, rock);
+      const wall = new THREE.Mesh(m === PEAK ? c.wall : join([c.wall, paint(c.cap, '#c9d6b6')]), rock);
       wall.castShadow = wall.receiveShadow = true;
       wall.position.set(m.x, from, m.z);
       this.group.add(wall);
-      if (m !== PEAK) {
-        const top = new THREE.Mesh(c.cap, cap);
-        top.position.copy(wall.position);
-        top.receiveShadow = true;
-        this.group.add(top);
-      }
     });
   }
 
   private addVillage(t: Terrain) {
     const m = inkMaterial({ vertexColors: true, wash: 0.26 });
-    for (const b of BUILDINGS) {
-      const mesh = new THREE.Mesh(houseGeometry(b), m);
-      mesh.position.set(b.x, b.base, b.z);
-      mesh.rotation.y = b.yaw;
-      mesh.castShadow = mesh.receiveShadow = true;
-      this.group.add(mesh);
-    }
+    const houses = new THREE.Mesh(join(BUILDINGS.map((b) => houseGeometry(b).rotateY(b.yaw).translate(b.x, b.base, b.z))), m);
+    houses.castShadow = houses.receiveShadow = true;
+    this.group.add(houses);
     const gate = gateGeometry();
     for (const [x, z, yaw] of [[-13, 131, 0.35], [-88, 62, 0.1]]) {
       const mesh = new THREE.Mesh(gate, m);
@@ -580,6 +616,7 @@ export class Scenery {
       mesh.castShadow = true;
       this.group.add(mesh);
     }
+    this.group.add(villageProps(t));
     // The jetty and the idle ferry.
     const jetty: THREE.BufferGeometry[] = [];
     for (let i = 0; i < 14; i++) jetty.push(paint(box(2.6, 0.14, 0.82, 0, 0.7, i * 0.9), '#8a7558', () => 0.85 + (i % 3) * 0.1));
@@ -605,7 +642,8 @@ export class Scenery {
     const blade = inkMaterial({ vertexColors: true, wind: 14, side: THREE.DoubleSide });
     const tufts = new Scatter(tuftGeometry(), blade, 78);
     const pines = [21, 22, 23].map((s) => new Scatter(pineGeometry(s, full), wood, 330, true));
-    const plums = [31, 32].map((s) => new Scatter(plumGeometry(s), wood, 200, true));
+    const petal = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.2, side: THREE.DoubleSide });
+    const plums = [31, 32].map((s) => new Scatter(plumGeometry(s), petal, 200, true));
     const rocks = [1, 2].map((s) => new Scatter(boulder(full ? 2 : 1, s * 11), stone, 200, true));
     const bamboo = [41, 42, 43].map((s) => new Scatter(bambooGeometry(s, full), leaf, 190, full));
     const clear = (x: number, z: number, r: number) =>
@@ -651,6 +689,30 @@ export class Scenery {
     const plumAt: [number, number][] = [[-6, 176], [9, 160], [-22, 188], [26, 190], [-80, 40], [-98, 44], [-80, 58], [ISLAND.x - 9, ISLAND.z - 6], [ISLAND.x + 6, ISLAND.z + 10], [-36, 128]];
     plumAt.forEach(([x, z], i) => plums[i % 2].add(x, t.height(x, z), z, i * 1.9, 1 + (i % 3) * 0.18));
     plums[0].add(-31, 50.5, -121, 1, 1.1);
+    // Tall reeds in the shallows, and grass on the cliff tops.
+    const reeds = makeRng(12);
+    for (let i = 0; i < 9000 * detail; i++) {
+      const a = reeds() * 6.283;
+      const r = LAKE.r - 18 + reeds() * 26;
+      const x = LAKE.x + Math.cos(a) * r;
+      const z = LAKE.z + Math.sin(a) * r;
+      if (Math.abs(x) > 255 || fbm(x / 11 + 7, z / 11, 2) < 0.5) continue;
+      const y = t.height(x, z);
+      if (y < -0.7 || y > 0.9 || pathDistance(x, z) < 6) continue;
+      const s = 1 + reeds() * 0.5;
+      tint.set(reeds() < 0.6 ? '#8d9468' : '#c2ab72').multiplyScalar(0.85 + reeds() * 0.25);
+      tufts.add(x, y - 0.05, z, reeds() * 6.28, s, 2 + reeds() * 1.1, s, 0, tint);
+    }
+    for (const m of MESAS) {
+      if (m === PEAK) continue;
+      for (let i = 0; i < m.r * m.r * 0.5 * detail; i++) {
+        const a = reeds() * 6.283;
+        const r = Math.sqrt(reeds()) * m.r * 0.92;
+        const s = 0.5 + reeds() * 0.55;
+        tint.set(reeds() < 0.75 ? '#7d8c6c' : '#b5a873').multiplyScalar(0.85 + reeds() * 0.3);
+        tufts.add(m.x + Math.cos(a) * r, m.top - 0.04, m.z + Math.sin(a) * r, reeds() * 6.28, s, s, s, 0, tint);
+      }
+    }
     // Reeds of rock along the lake shore.
     for (let i = 0; i < 70; i++) {
       const a = rng() * 6.28;
@@ -766,6 +828,7 @@ export class Scenery {
 
   update(eye: THREE.Vector3, time: number, reach: number) {
     this.skyGroup.position.set(eye.x * 0.92, 0, eye.z * 0.92);
+    this.life.update(time);
     for (const c of this.chunks) c.mesh.visible = dist2(eye.x, eye.z, c.x, c.z) < c.far * reach + CHUNK * 0.7;
     for (const [id, o] of this.lotuses) {
       o.visible = !this.w.takenLotuses.has(id);

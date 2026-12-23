@@ -17,5 +17,6 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - `npm test` covers the rules, including a bot that must finish the game.
 - `npm run controls` drives the built game with real touch, key and mouse events.
 - `npm run playtest 3 steady` reports times and deaths. Use `novice`, `steady` or `master`, and `-v` for a trace.
+- `npx tsx tools/tour.ts spots [low]` photographs sixteen places along the way and says what each costs to draw.
 - `dist/index.html?test` exposes `window.game` with `load`, `play`, `skip` and `frame`. `tools/shots.ts` opens it in
   Chromium. Add `&low` for the phone settings.

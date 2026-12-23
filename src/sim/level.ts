@@ -89,6 +89,48 @@ export const BUILDINGS: Building[] = [
   house(28, 149, -0.35, 8, 6.5),
 ];
 
+export type PropKind = 'well' | 'stall' | 'crates' | 'barrels' | 'cart' | 'wood' | 'hay' | 'rack' | 'pots' | 'lantern' | 'garden' | 'fence' | 'washing' | 'nets';
+
+/** Village clutter. Only things with a radius stop anyone. */
+export interface Prop {
+  kind: PropKind;
+  x: number;
+  z: number;
+  yaw: number;
+  r?: number;
+  h?: number;
+}
+
+export const PROPS: Prop[] = [
+  { kind: 'well', x: 5, z: 158, yaw: 0.4, r: 1.05, h: 2.3 },
+  { kind: 'stall', x: 11, z: 172, yaw: -1.45, r: 1.35, h: 2.5 },
+  { kind: 'stall', x: 11.5, z: 164.5, yaw: -1.65, r: 1.35, h: 2.5 },
+  { kind: 'crates', x: 12.6, z: 168.3, yaw: 0.3, r: 0.8, h: 1.2 },
+  { kind: 'barrels', x: 10.8, z: 176.8, yaw: 1, r: 0.9, h: 1 },
+  { kind: 'barrels', x: -9.6, z: 176.6, yaw: 2, r: 0.9, h: 1 },
+  { kind: 'crates', x: -11.2, z: 197.5, yaw: 0.7, r: 0.8, h: 1.2 },
+  { kind: 'cart', x: -20.5, z: 164, yaw: 0.9, r: 1.25, h: 1.05 },
+  { kind: 'wood', x: -10, z: 153.4, yaw: 1.45, r: 0.95, h: 1.15 },
+  { kind: 'wood', x: 22.2, z: 145.2, yaw: 0.1, r: 0.95, h: 1.15 },
+  { kind: 'hay', x: -34, z: 160, yaw: 0, r: 1.3, h: 1.9 },
+  { kind: 'hay', x: -36.6, z: 162.2, yaw: 2, r: 1.05, h: 1.5 },
+  { kind: 'hay', x: 38, z: 163, yaw: 1, r: 1.3, h: 1.9 },
+  { kind: 'rack', x: 4.5, z: 199, yaw: 1.5 },
+  { kind: 'rack', x: 8, z: 198, yaw: 1.7 },
+  { kind: 'nets', x: -13.5, z: 201, yaw: 0.4 },
+  { kind: 'pots', x: -19.6, z: 175.6, yaw: 0, r: 0.6, h: 0.8 },
+  { kind: 'pots', x: 11.4, z: 154, yaw: 2, r: 0.6, h: 0.8 },
+  { kind: 'pots', x: 30, z: 172.8, yaw: 4, r: 0.6, h: 0.8 },
+  { kind: 'garden', x: -36, z: 171, yaw: 0.15 },
+  { kind: 'garden', x: 37, z: 153, yaw: -0.3 },
+  { kind: 'fence', x: -36, z: 167.6, yaw: 0.15 },
+  { kind: 'fence', x: -36.9, z: 174.4, yaw: 0.15 },
+  { kind: 'fence', x: 36, z: 149.6, yaw: -0.3 },
+  { kind: 'washing', x: 25, z: 186.5, yaw: 0.25 },
+  { kind: 'washing', x: -23.5, z: 146, yaw: 0.5 },
+  ...([[-4.5, 187], [4.5, 187], [-5, 168], [-6.5, 146], [-14, 140.5], [-6.2, 141.5]] as const).map(([x, z]): Prop => ({ kind: 'lantern', x, z, yaw: x < 0 ? 0 : Math.PI })),
+];
+
 function scatterPinnacles(): Mesa[] {
   const rng = makeRng(77);
   const out: Mesa[] = [];
@@ -180,7 +222,7 @@ export const HERBS: Pickup[] = ([
 ] as [number, number][]).map(([x, z], id) => ({ id, x, z }));
 
 export interface Npc {
-  id: 'elder' | 'ferryman' | 'healer';
+  id: 'elder' | 'ferryman' | 'healer' | 'cook' | 'watchman' | 'porter' | 'weaver';
   name: string;
   x: number;
   z: number;
@@ -191,4 +233,8 @@ export const NPCS: Npc[] = [
   { id: 'elder', name: 'Elder Wen', x: 3.5, z: 172, yaw: 0.2 },
   { id: 'ferryman', name: 'Old Bao, ferryman', x: -5, z: 197, yaw: 1.2 },
   { id: 'healer', name: 'Sister Lan, healer', x: -9, z: 163, yaw: 1.3 },
+  { id: 'cook', name: 'Aunt Qiu, noodle seller', x: 12.8, z: 172.2, yaw: -1.45 },
+  { id: 'watchman', name: 'Rong, night watchman', x: -7.4, z: 135.5, yaw: 0.35 },
+  { id: 'porter', name: 'Young Tao, porter', x: -9.2, z: 199, yaw: 0.6 },
+  { id: 'weaver', name: 'Weaver Shu', x: 23, z: 188.4, yaw: 2.4 },
 ];

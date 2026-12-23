@@ -21,12 +21,40 @@ const LINES: Record<Npc['id'], string[][]> = {
     ['Your pulse is slow as a lake in winter. I would worry, in anyone else.'],
     ['There are rocks in the sky east of the peak. Something white grows there.'],
   ],
+  cook: [
+    ['Noodles, two coppers! No? You have the look of someone about to do something foolish. Eat first.'],
+    ['Was that you on my roof? You owe me three tiles.'],
+    ['Wet footprints all the way up from the river, and no boat. I am not asking.'],
+    ['If you fly over the stall again, mind the broth.'],
+  ],
+  watchman: [
+    ['Past this gate, two in straw hats, and more beyond. They raise the blade before they swing. That is when you move.'],
+    ['Quiet on the road since you went up it. I slept a whole hour.'],
+    ['I used to count the pillars at night. There is one fewer than last week.'],
+    ['I saw a sword cross the moon with somebody on it. I wrote it down as weather.'],
+  ],
+  porter: [
+    ['You left your carrying pole by the jetty. Are you not coming back to work?', 'I will hold your place. A month. Perhaps two.'],
+    ['Teach me the jump. Only the first half of it.'],
+    ['I tried it. On the water. I am still drying.'],
+    ['When you get up there, look down. I will be the one waving.'],
+  ],
+  weaver: [
+    ['I dyed this blue this morning. By noon one corner was white again. The dye is good. It is the world that is running.'],
+    ['Your hem is in rags. Bring it by when you are finished being chased.'],
+    ['White is spreading in the cloth. Slower on the days you win, I think.'],
+    ['Red ribbon, blue robe. If you must be the last thing painted, you will at least be seen.'],
+  ],
 };
 
 const AFTER = {
   elder: ['Look at it. There is a summit. Someone finished it.', 'It was you, I think. Rest, and then see what lies beyond the frame.'],
   ferryman: ['The far bank is back! There is a whole country over there. I will need a bigger boat.'],
   healer: ['Every lotus in the valley opened at once. I wish you could have seen the village stop and stare.'],
+  cook: ['Sit. Eat. No coppers today. Tomorrow, two coppers.'],
+  watchman: ['All the pillars are back. I counted twice, and there is one I do not know.'],
+  porter: ['I waved! Did you see? I waved the whole time.'],
+  weaver: ['The blue is holding. Look at it. It is holding.'],
 };
 
 export function talk(w: World, npc: Npc) {

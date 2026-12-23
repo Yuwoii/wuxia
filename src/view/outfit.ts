@@ -532,4 +532,8 @@ export const OUTFITS: Record<string, Outfit> = {
   elder: { robe: '#6d6f6a', trim: '#e6dcc6', sash: '#3f4a55', skin: '#cda67f', hair: '#d9d6cc', hairStyle: 'knot', beard: '#e3e0d6', weapon: 'staff', skirt: 0.88, sleeve: 0.9 },
   ferryman: { robe: '#5f6b70', trim: '#8c8571', sash: '#8a7558', skin: '#b98d68', hair: '#6d6862', hat: 'straw', hairStyle: 'short', trousers: '#7d7564', skirt: 0.34, sleeve: 0.05 },
   healer: { robe: '#8fa88f', trim: '#efe7d6', sash: '#d9a07f', skin: '#dfbe9b', hair: '#1f1c20', hairStyle: 'long', ribbon: '#d9a07f', skirt: 0.9, sleeve: 0.8 },
+  cook: { robe: '#a0674c', trim: '#e6dcc6', sash: '#e6dcc6', skin: '#d3a77f', hair: '#2a2422', hairStyle: 'knot', skirt: 0.8, sleeve: 0.12, bulk: 1.1 },
+  watchman: { robe: '#4f565c', trim: '#a08a5e', sash: '#7c3227', skin: '#b98d68', hair: '#3a3634', hairStyle: 'knot', beard: '#4a4542', trousers: '#4a4a50', weapon: 'staff', skirt: 0.5, sleeve: 0.1, bulk: 1.08 },
+  porter: { robe: '#8c7f62', trim: '#5b5141', sash: '#5f6b70', skin: '#c4976f', hair: '#1f1c20', hairStyle: 'short', trousers: '#5d5a52', skirt: 0.3, sleeve: 0 },
+  weaver: { robe: '#5d7391', trim: '#efe7d6', sash: '#c98a6a', skin: '#dfbe9b', hair: '#4a4542', hairStyle: 'knot', ribbon: '#c98a6a', skirt: 0.9, sleeve: 0.45 },
 };
