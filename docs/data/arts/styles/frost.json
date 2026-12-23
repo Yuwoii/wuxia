@@ -1,31 +1,32 @@
 {
  "id": "frost",
- "title": "Winter Chart",
- "han": "消寒門",
+ "title": "Cold Moon Palace",
+ "han": "寒月宮",
  "hand": "sword",
- "answer": "It does nothing until the blow can no longer change its mind. Then one cut leaves later than the blow and arrives before it.",
- "rule": "Strike in the last moment before a blow, and yours lands first. Standing still whitens whoever faces you, and that cut breaks it all.",
- "price": "Walking whitens nobody. Only your first cut out of stillness is sharp. A wound melts all your frost.",
- "loop": "Stand, and let them come and whiten. Glide half a step, cut once in the last moment, and be still again before the pieces land. Now and then wait for the ninth layer.",
+ "about": "A palace in the far snow whose disciples train on thin ice and rarely speak. They draw their swords once. The palace is empty today, and its last matriarch keeps an inn.",
+ "answer": "Waits without moving and cuts first in the last instant.",
+ "rule": "Stand still to cover enemies facing you with Frost. Strike just before a blow lands and your cut hits first and shatters all their Frost.",
+ "price": "Enemies gain no Frost while you walk. Only your first cut after standing still has this power. A wound melts all the Frost you laid.",
+ "loop": "Stand still while enemies approach and gather Frost. Glide half a step, cut at the last moment and be still again. Now and then wait for the full nine layers.",
  "door": {
   "tier": 15,
-  "who": "Grandmother Yin, keeper of the wayhouse. She paints one stroke a day on her winter chart, nine to a character, and has never been early",
-  "where": "The wayhouse, and the new ice on the pool behind it",
-  "trial": "Stand on new ice while three guests of the wayhouse attack. Nine times, land your cut in the last moment before a blow. Each early cut cracks the ice."
+  "who": "Frost Matriarch Yin, who now keeps the wayhouse",
+  "where": "The frozen pool behind the wayhouse",
+  "trial": "Stand on thin ice while three swordsmen attack. Land nine cuts, each just before a blow. Every early cut cracks the ice."
  },
  "cuts": [
-  "Cut 4, Give Ground: a turn with the flat of the sword that slides you two metres back. You come out of it already still.",
-  "Cut 5, Late Wound: one long closing line. The foe goes on for half a second as if nothing had happened, and then the blow counts."
+  "Cut 4, Snow Drifts Back: a turning cut that slides you back two metres and leaves you standing still.",
+  "Cut 5, Delayed Wound: one long cut. The enemy moves on for half a second before the damage lands."
  ],
  "skills": [
   {
    "id": "breath",
-   "title": "One Breath",
-   "han": "一息",
+   "title": "Moonlight Draw",
+   "han": "月下拔劍",
    "verb": "draw",
-   "does": "Hold, even while walking, sword flat along your arm. Let go: one cut in a line, ten metres after a full second, and you with it.",
-   "home": "Hold it standing still, and frost settles twice as fast.",
-   "when": "You press this when nobody strikes yet and two stand in one line.",
+   "does": "Hold to ready your sword, even while walking. Release to cut in a line, up to ten metres after a full second.",
+   "home": "Hold it while standing still and Frost builds twice as fast.",
+   "when": "Use it before the fight starts or when two enemies stand in a line.",
    "kind": "strike",
    "use": "hold",
    "qi": 18,
@@ -38,12 +39,12 @@
    "state": "",
    "turns": [
     {
-     "title": "The Cut Goes Alone",
-     "does": "You stay where you are, and still. Only the cut goes, a white line along the ground."
+     "title": "Moonlight Edge",
+     "does": "You stay in place and only the sword qi flies forward."
     },
     {
-     "title": "Long Way",
-     "does": "Hold a second longer, and the line bends once, through a second foe."
+     "title": "Crescent Path",
+     "does": "Hold one second longer and the line bends once through a second enemy."
     }
    ],
    "clips": 2,
@@ -51,12 +52,12 @@
   },
   {
    "id": "thin",
-   "title": "Thin Ice",
-   "han": "薄冰",
+   "title": "Frozen Lake",
+   "han": "冰湖",
    "verb": "freeze",
-   "does": "The ground before you freezes, five metres round, for eight seconds. Whoever walks is safe. Whoever runs, leaps or lunges slides past you and falls.",
-   "home": "You glide on it without moving your feet, and that counts as standing still.",
-   "when": "You press this when they come running.",
+   "does": "Freeze the ground five metres wide for eight seconds. Enemies who run, leap or lunge on it slip and fall. Walking is safe.",
+   "home": "You glide on the ice, and that counts as standing still.",
+   "when": "Use it on charging enemies.",
    "kind": "field",
    "use": "tap",
    "qi": 22,
@@ -69,12 +70,12 @@
    "state": "Shaken",
    "turns": [
     {
-     "title": "New Ice",
-     "does": "It holds only so much: the third foe on it goes through, and is Tied for two seconds."
+     "title": "Breaking Ice",
+     "does": "The third enemy to step on it breaks through and is Tied for two seconds."
     },
     {
-     "title": "Old Ice",
-     "does": "Smaller, and lasts twenty seconds. Arrows and thrown things skid off it, back up at foes."
+     "title": "Ancient Ice",
+     "does": "Smaller ice that lasts twenty seconds. Arrows bounce off it toward the enemies."
     }
    ],
    "clips": 1,
@@ -82,12 +83,12 @@
   },
   {
    "id": "line",
-   "title": "Scored Line",
-   "han": "鑿冰",
+   "title": "Ice Vein Slash",
+   "han": "冰脈斬",
    "verb": "score",
-   "does": "A thin line, fourteen metres, through everyone on it. Within four seconds the next blow on a scored foe splits it and bites again.",
-   "home": "Does not end stillness. Frost broken on one scored foe breaks on all, more lightly on the others.",
-   "when": "You press this when your next cut is certain, just before it.",
+   "does": "Draw a thin line through everyone within fourteen metres. The next hit within four seconds splits it open and deals its damage again.",
+   "home": "Using it does not end your stillness. Shattering Frost on one marked enemy also shatters it on the others, for less damage.",
+   "when": "Use it just before a cut you are sure to land.",
    "kind": "mark",
    "use": "tap",
    "qi": 12,
@@ -100,12 +101,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Three Lines",
-     "does": "A foe can be scored three times. One blow opens all three."
+     "title": "Three Ice Veins",
+     "does": "You can mark an enemy three times, and one hit opens all three."
     },
     {
-     "title": "Through the Ground",
-     "does": "The line stays on the ground. A slam, theirs too, splits it and shakes whoever stands across."
+     "title": "Fissure",
+     "does": "The line stays on the ground. Any slam splits it and shakes whoever stands on it."
     }
    ],
    "clips": 1,
@@ -113,12 +114,12 @@
   },
   {
    "id": "eaves",
-   "title": "Winter Eaves",
-   "han": "冰掛",
+   "title": "Icicle Execution",
+   "han": "冰錐懸頂",
    "verb": "hang",
-   "does": "Icicles grow in the air over four foes, for ten seconds. Any landing, slam or heavy blow brings them down. The longer they grew, the harder.",
-   "home": "Every icicle that falls leaves three layers of frost.",
-   "when": "You press this when a great foe is about to leap or slam.",
+   "does": "Icicles grow above four enemies for ten seconds. A slam, a hard landing or a heavy attack drops them. Longer growth deals more damage.",
+   "home": "Each icicle adds three layers of Frost.",
+   "when": "Use it when a great enemy is about to leap or slam.",
    "kind": "call",
    "use": "tap",
    "qi": 26,
@@ -131,12 +132,12 @@
    "state": "Frost",
    "turns": [
     {
-     "title": "One Long Eave",
-     "does": "All four hang over one foe, and fall one after another."
+     "title": "Four Blades, One Neck",
+     "does": "All four icicles hang over one enemy and fall one after another."
     },
     {
-     "title": "Long Winter",
-     "does": "One icicle only, over the strongest foe. It falls when your own cut lands on him."
+     "title": "Winter's Sword",
+     "does": "One icicle hangs over the strongest enemy and falls when your cut hits them."
     }
    ],
    "clips": 1,
@@ -144,12 +145,12 @@
   },
   {
    "id": "pane",
-   "title": "Window Pane",
-   "han": "冰窗",
+   "title": "Black Ice Wall",
+   "han": "玄冰壁",
    "verb": "raise",
-   "does": "Raise a pane of ice, two metres wide. It stops one blow or arrow. Or cut it yourself, and it flies eight metres in pieces.",
-   "home": "Behind your pane you count as still, even while you walk.",
-   "when": "You press this when an arrow comes, or a blow you cannot answer.",
+   "does": "Raise a wall of ice two metres wide. It stops one attack or arrow. Cut it yourself to send the pieces eight metres forward.",
+   "home": "Behind the wall you count as standing still, even while walking.",
+   "when": "Use it against arrows or an attack you cannot answer.",
    "kind": "self",
    "use": "tap",
    "qi": 16,
@@ -162,12 +163,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Lattice",
-     "does": "Four narrow panes, one on each side of you, each for one blow and with fewer pieces."
+     "title": "Four Ice Walls",
+     "does": "Four narrow walls surround you. Each stops one attack and has fewer pieces."
     },
     {
-     "title": "Thick Ice",
-     "does": "No pieces fly. The weapon that struck it stays stuck in it for a second and a half."
+     "title": "Frozen Blade",
+     "does": "The wall does not break. The enemy's weapon sticks in it for a second and a half."
     }
    ],
    "clips": 1,
@@ -175,12 +176,12 @@
   },
   {
    "id": "stuck",
-   "title": "Stuck Fast",
-   "han": "黏鐵",
+   "title": "Frost Soul Palm",
+   "han": "霜魂掌",
    "verb": "grip",
-   "does": "Your wet palm on his weapon. Winter iron does not let go: he is frozen to the ground, or to another foe, for two seconds.",
-   "home": "Whoever is stuck gathers frost as if you stood still, even while you move.",
-   "when": "You press this when he has just missed and stands within arm's reach.",
+   "does": "Freeze the enemy to the ground, or to another enemy, for two seconds.",
+   "home": "The frozen enemy gains Frost even while you move.",
+   "when": "Use it on an enemy who has just missed you.",
    "kind": "mark",
    "use": "tap",
    "qi": 20,
@@ -193,12 +194,12 @@
    "state": "Tied",
    "turns": [
     {
-     "title": "Torn Loose",
-     "does": "Your next cut tears him free early, and he loses twice the balance."
+     "title": "Tear the Ice",
+     "does": "Your next cut breaks the ice early for double balance damage."
     },
     {
-     "title": "Hand in Hand",
-     "does": "He is frozen to you instead, comes along wherever you glide, and stands between you and the others."
+     "title": "Ice Shackle",
+     "does": "The enemy is frozen to you, slides along and stands between you and the others."
     }
    ],
    "clips": 2,
@@ -207,14 +208,14 @@
  ],
  "air": {
   "skill": "breath",
-  "does": "In the air you hang still for half a second. Let go, and the cut falls with you."
+  "does": "In the air you hang for half a second, then the cut falls with you."
  },
  "finishers": [
   {
    "id": "earth",
-   "title": "Like Earth Falling",
-   "han": "如土委地",
-   "does": "Three slow steps, sixteen metres. Nobody sees the sword move. Whoever you pass falls behind you at that step, like a wall of earth, one after another, and all frost breaks.",
+   "title": "Three Steps Under the Moon",
+   "han": "月下三步",
+   "does": "You take three slow steps over sixteen metres. Nobody sees you draw. Everyone you pass falls behind you, and all Frost shatters.",
    "time": 2.4,
    "damage": 190,
    "poise": 150,
@@ -224,48 +225,48 @@
   },
   {
    "id": "fishing",
-   "title": "Fishing Alone",
-   "han": "獨釣",
-   "does": "Sit down and cast one line. The ground cracks, and a carp of ice, big as a house, leaps through him and shatters. Its pieces whiten everyone within twelve metres.",
+   "title": "Ice Dragon Breaks the Lake",
+   "han": "冰龍破湖",
+   "does": "The ground cracks and a dragon of ice leaps through your target and shatters. The pieces cover everyone within twelve metres in Frost.",
    "time": 3.5,
    "damage": 200,
    "poise": 150,
-   "silhouette": "One small seated figure, a line, and an enormous leaping carp",
+   "silhouette": "One small swordsman under an enormous leaping dragon of ice",
    "clips": 2,
    "work": "clips"
   }
  ],
  "footwork": {
-  "title": "Half a Step",
-  "han": "寸步",
-  "does": "Dodge without a direction is one gliding half-step, a metre and a half, to the side the blow leaves open. You stay still, and an avoided blow lays one layer of frost. Dodge with a direction stays as it was."
+  "title": "Snow Without Footprints",
+  "han": "踏雪無痕",
+  "does": "Dodge without a direction to glide half a step out of the blow. You still count as standing still, and the attacker gains one layer of Frost."
  },
  "inner": {
-  "title": "Three Times the Ice",
-  "han": "三其凌",
-  "does": "Qi won beyond a full bar is not lost. It lies in the cellar, up to one skill's worth, two thirds melt on the way in, and it comes up by itself when a skill would fail. Works in every stance."
+  "title": "Nine Winters Art",
+  "han": "九寒訣",
+  "does": "Qi beyond your full bar is stored, up to the cost of one skill. A third of it is kept, and it is used when a skill would fail for lack of qi."
  },
  "whole": {
-  "title": "Solid Ice Comes",
-  "han": "堅冰至",
-  "does": "Stand still for three breaths, and for ten seconds the ground is black ice, fifteen metres round. Reflections in it strike half a second before their foes. A last-moment cut reaches everyone on it."
+  "title": "Black Ice Domain",
+  "han": "玄冰絕域",
+  "does": "Stand still for three seconds and black ice covers fifteen metres for ten seconds. Reflections show each attack half a second early, and a last-moment cut hits everyone on the ice."
  },
  "meetings": [
   {
    "with": "Burning",
-   "title": "Hot Iron, Cold Water",
-   "does": "A foe who has both loses both at once, with a crack like a split pot. He loses 6 balance for each layer of frost and each second of fire."
+   "title": "Fire Meets Ice",
+   "does": "An enemy with both Burning and Frost loses both at once, and 6 balance for each layer of frost and each second of fire."
   },
   {
    "with": "zither",
-   "title": "Brittle Things Ring",
-   "does": "A note that passes a frosted foe breaks his frost, 5 damage and 3 balance a layer, and runs on from him to the next frosted foe, once each."
+   "title": "Shattering Note",
+   "does": "A wave shatters the Frost on an enemy for 5 damage and 3 balance per layer, then jumps to the next frosted enemy."
   }
  ],
- "one": "A boss must strike, so each blow is an invitation: layers settle between two of them, and one last-moment cut returns them all and takes as much balance as a deflect.",
- "many": "Whoever runs falls on thin ice, whoever slams brings the icicles down, and Scored Line carries one good cut through everyone who has whitened.",
- "weak": "Whoever does not come: archers, foes who hold a raised sword and wait for you to flinch, falling rain that makes you move, and wounds from behind.",
- "foe": "Grandmother Yin stands and lets you whiten, and whoever swings first is cut first. Feint with a dodge, let her one cut come, and strike before she is still again. Stay unhurt until her Scored Line fades, three times, and you may take it.",
+ "one": "Frost builds between a boss's attacks, and one last-moment cut shatters it all and costs as much balance as a deflect.",
+ "many": "Runners slip on Frozen Lake, and Ice Vein Slash carries one good cut to everyone you marked.",
+ "weak": "Archers, enemies who hold their strike to make you flinch, falling attacks that force you to move, and attacks from behind.",
+ "foe": "Matriarch Yin stands still while Frost covers you, and whoever strikes first is cut first. Fake her out with a dodge, let her one cut pass and attack before she is still again. Survive her Ice Vein Slash unhurt three times and you may learn it.",
  "calls": [
   "Intent",
   "Interrupt",

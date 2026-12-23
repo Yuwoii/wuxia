@@ -13,7 +13,7 @@ export interface Skill {
 }
 export interface Finisher { id: string; title: string; han: string; does: string; time: number; damage: number; poise: number; silhouette: string; clips: number; work: string }
 export interface Style {
-  id: string; title: string; han: string; hand: string; answer: string; rule: string; price: string; loop: string;
+  id: string; title: string; han: string; hand: string; about: string; answer: string; rule: string; price: string; loop: string;
   door: { tier: number; who: string; where: string; trial: string };
   cuts: [string, string]; skills: Skill[]; finishers: [Finisher, Finisher];
   footwork: { title: string; han: string; does: string }; inner: { title: string; han: string; does: string }; whole: { title: string; han: string; does: string };
@@ -78,7 +78,7 @@ export function artsTables(): Record<string, string> {
   const of = <T>(f: (s: Style) => T[]) => STYLES.flatMap(f);
   return {
     'styles.csv': csv(STYLES.map((s) => ({
-      Name: s.id, Han: s.han, Title: s.title, Hand: s.hand, OpensAtTier: s.door.tier, Teacher: s.door.who, Where: s.door.where, Trial: s.door.trial, Answer: s.answer, Rule: s.rule, Price: s.price, Loop: s.loop,
+      Name: s.id, Han: s.han, Title: s.title, Hand: s.hand, OpensAtTier: s.door.tier, Teacher: s.door.who, Where: s.door.where, Trial: s.door.trial, About: s.about, Answer: s.answer, Rule: s.rule, Price: s.price, Loop: s.loop,
       Cut4: s.cuts[0], Cut5: s.cuts[1], AirSkill: `${s.id}_${s.air.skill}`, Air: s.air.does, One: s.one, Many: s.many, Weak: s.weak, AsAFoe: s.foe, Calls: s.calls.join(' | '), Steps: stepsOf(s), OwnClips: s.clips_own,
       SmallSkills: s.small.skills.map((k) => `${s.id}_${k}`).join(' '), SmallFinisher: `${s.id}_${s.small.finisher}`, GuessBoss: s.boss, GuessBand: s.band,
     }))),

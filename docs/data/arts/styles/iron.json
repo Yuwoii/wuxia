@@ -1,31 +1,32 @@
 {
  "id": "iron",
- "title": "Iron Bell",
- "han": "金鐘罩",
+ "title": "Vajra Temple",
+ "han": "金剛寺",
  "hand": "empty",
- "answer": "He does not move, and takes his hands away: the weapon breaks on him like a log on a bell, and everyone near is shaken by the sound.",
- "rule": "Stand still and iron climbs you in four bands. A blow breaks one, a heavy one all four, and rings through all near. A step drops the iron.",
- "price": "Guard hurries the iron but never deflects, and mutes the ring. Your cuts no longer carry you to the foe.",
- "loop": "Call them, plant your feet and trade cuts from the spot while the bands take their blows. When a heavy blow is raised, grip Guard to hurry the last bands up, and let go just before it lands, because a bell with a hand on it does not ring.",
+ "about": "Warrior monks who temper their bodies until blades break on their skin. Their enemies curse them as bald donkeys. When the temple's great bell was taken down, one monk lifted it onto his back, and he has carried it ever since.",
+ "answer": "Stands still and lets the weapon break on an iron body.",
+ "rule": "Stand still to build Golden Bell Shield in four layers. A light attack breaks one, a heavy attack all four, and the shock hits everyone near. Stepping drops the shield.",
+ "price": "Guarding builds layers faster but cannot deflect, and it cancels the shock. Your cuts no longer carry you to the enemy.",
+ "loop": "Call the enemies, stand firm and trade blows while the shield takes theirs. Guard to build the last layers before a heavy attack, then let go just before it lands.",
  "door": {
   "tier": 8,
-  "who": "Brother Blunt. When the abbot had the bell taken down for the sake of silence, Blunt carried it off on his back. The Temple of the Carried Bell is wherever he puts it down",
-  "where": "The empty bell frame on the terrace under the peak, where he comes back every night to stand in for the bell",
-  "trial": "Take Blunt's place for one hour of the night. Six swings of the log, the last a heavy one. All must ring. Step or guard, and it restarts."
+  "who": "Iron Arhat Juehai, who carries the temple bell on his back",
+  "where": "The empty bell tower on the terrace below the peak, at night",
+  "trial": "Take the place of the bell. Stand through six swings of the bell ram, the last a heavy one. Stepping or guarding starts it over."
  },
  "cuts": [
-  "Feet planted, the whole body turns once at the waist and both arms fly round like the cords of a rattle drum: everyone around is struck.",
-  "The fist stops an inch from his chest, and then goes in. It spends a band, and the blow comes out of his back at whoever stands within five metres behind."
+  "Cut 4, Arhat Sweeps the Hall: you turn at the waist and hit everyone around you.",
+  "Cut 5, One Inch Vajra Fist: a short punch that spends one shield layer and hits everyone within five metres behind the target."
  ],
  "skills": [
   {
    "id": "call",
-   "title": "The Assembly Bell",
-   "han": "鳴鐘集眾",
+   "title": "Bell of Summoning",
+   "han": "聚僧鐘",
    "verb": "call",
-   "does": "Strike your own chest. Light foes within fourteen metres come, and all may strike together. A great one answers with his quickest blow.",
-   "home": "It lifts one band, and none falls while they are on their way.",
-   "when": "You press this when they circle, wait, or shoot from far away.",
+   "does": "Strike your chest like a bell. Light enemies within fourteen metres come and attack together. A great enemy answers with their quickest attack.",
+   "home": "It adds one layer, and no layer fades while they come.",
+   "when": "Use it on enemies who circle or shoot from far away.",
    "kind": "call",
    "use": "tap",
    "qi": 10,
@@ -38,12 +39,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Dinner Bell",
-     "does": "They come running, and all their blows land in the same moment."
+     "title": "Alarm Bell",
+     "does": "They run to you and all attack at the same moment."
     },
     {
-     "title": "Night Bell",
-     "does": "They come half asleep: their blows start half a second later, and you strike first."
+     "title": "Evening Bell",
+     "does": "They come slowly, and their attacks start half a second late."
     }
    ],
    "clips": 1,
@@ -51,12 +52,12 @@
   },
   {
    "id": "ram",
-   "title": "The Log",
-   "han": "鯨杵",
+   "title": "Bell Ram Charge",
+   "han": "撞鐘勢",
    "verb": "ram",
-   "does": "Five metres, head first, like the log that strikes the bell. Light blows do not stop you, light foes are carried along.",
-   "home": "It counts as standing. All your bands come with you.",
-   "when": "You press this when you must be over there and keep your iron.",
+   "does": "Charge five metres head first. Light attacks do not stop you, and light enemies are carried along.",
+   "home": "It counts as standing still, so you keep your shield.",
+   "when": "Use it to change position without losing your shield.",
    "kind": "line",
    "use": "tap",
    "qi": 16,
@@ -69,12 +70,12 @@
    "state": "Shaken",
    "turns": [
     {
-     "title": "And Back",
-     "does": "The log swings back: you return to where you stood, through whoever closed in behind."
+     "title": "Returning Ram",
+     "does": "You swing back to where you started, through anyone who followed."
     },
     {
-     "title": "Knock First",
-     "does": "Whoever is carried into a wall or another foe is shaken twice."
+     "title": "Wall Breaker",
+     "does": "An enemy driven into a wall or another enemy takes double balance damage."
     }
    ],
    "clips": 2,
@@ -82,12 +83,12 @@
   },
   {
    "id": "clamp",
-   "title": "Under the Arm",
-   "han": "夾刃",
+   "title": "Iron Arm Lock",
+   "han": "鐵臂鎖",
    "verb": "clamp",
-   "does": "Leave a gap under your arm. The next blow is caught there, his weapon is held, and so is he. Then your forehead.",
-   "home": "A clamped blow breaks no band, and your free hand may go on striking.",
-   "when": "You press this when one light, quick blow is already on its way.",
+   "does": "Catch the next attack under your arm, hold the weapon and its owner, then headbutt.",
+   "home": "The caught attack breaks no layer, and your free hand can keep striking.",
+   "when": "Use it when one light attack is on its way.",
    "kind": "self",
    "use": "tap",
    "qi": 18,
@@ -100,12 +101,12 @@
    "state": "Tied",
    "turns": [
     {
-     "title": "Good Cover",
-     "does": "While you hold him, the next blow meant for you lands on him."
+     "title": "Human Shield",
+     "does": "While you hold the enemy, the next attack aimed at you hits them."
     },
     {
-     "title": "Swing Him",
-     "does": "Push a way: he is swung round by his own weapon into the others."
+     "title": "Hurl the Demon",
+     "does": "Choose a direction and swing the enemy into the others."
     }
    ],
    "clips": 2,
@@ -113,12 +114,12 @@
   },
   {
    "id": "sink",
-   "title": "A Thousand Pounds",
+   "title": "Thousand Pound Drop",
    "han": "千斤墜",
    "verb": "sink",
-   "does": "For seven seconds the ground sinks into a dish four metres wide. Light foes slide towards you, and nobody charges through it.",
-   "home": "While you stand in the dish, iron climbs at full speed even while you strike.",
-   "when": "You press this when you have chosen the place where you will stay.",
+   "does": "The ground sinks around you for seven seconds, four metres wide. Light enemies slide toward you and nobody can charge through.",
+   "home": "Inside it your shield builds at full speed even while you attack.",
+   "when": "Use it where you want to hold your ground.",
    "kind": "field",
    "use": "tap",
    "qi": 26,
@@ -131,12 +132,12 @@
    "state": "Shaken",
    "turns": [
     {
-     "title": "Millstone",
-     "does": "Each of your cuts drags everyone in the dish a step round you."
+     "title": "Wheel of Dharma",
+     "does": "Each of your cuts drags everyone inside around you."
     },
     {
-     "title": "The Well",
-     "does": "Half as wide and twice as deep: great foes cannot walk out either until they have struck you."
+     "title": "Demon Sealing Well",
+     "does": "Half as wide and twice as deep. Great enemies cannot leave until they have hit you."
     }
    ],
    "clips": 1,
@@ -144,12 +145,12 @@
   },
   {
    "id": "shout",
-   "title": "Heng and Ha",
-   "han": "哼哈",
+   "title": "Lion's Roar",
+   "han": "獅子吼",
    "verb": "shout",
-   "does": "Hold to breathe in, let go to shout: nine metres long, it stops missiles and shakes foes off their feet.",
-   "home": "Blows may break on you while you breathe in. Each lets the shout reach two metres further.",
-   "when": "You press this when they stand in a line before you, or arrows fly.",
+   "does": "Hold to breathe in and release to roar. The roar reaches nine metres, stops missiles and knocks enemies off balance.",
+   "home": "Attacks can break on your shield while you breathe in. Each adds two metres to the roar.",
+   "when": "Use it on enemies in front of you or against arrows.",
    "kind": "line",
    "use": "hold",
    "qi": 22,
@@ -162,12 +163,12 @@
    "state": "Shaken",
    "turns": [
     {
-     "title": "Heng",
-     "does": "The breath in draws foes three metres closer. The shout is shorter."
+     "title": "Devouring Breath",
+     "does": "Breathing in pulls enemies three metres closer. The roar is shorter."
     },
     {
-     "title": "Ha",
-     "does": "Let go within a moment of a blow being raised, and that blow is broken off."
+     "title": "Demon Breaking Roar",
+     "does": "Release just as an enemy raises a weapon to interrupt the attack."
     }
    ],
    "clips": 2,
@@ -175,12 +176,12 @@
   },
   {
    "id": "cover",
-   "title": "Cover Him",
-   "han": "扣鐘",
+   "title": "Golden Bell Prison",
+   "han": "金鐘鎮魔",
    "verb": "cover",
-   "does": "A bell falls over one foe. For three seconds he strikes nobody, and cuts shake him inside. A great foe only loses his next blow.",
-   "home": "Each blow that breaks on you rings the bell over him too.",
-   "when": "You press this when one of them is one too many.",
+   "does": "Drop a golden bell over one enemy. For three seconds they cannot attack and your cuts shake them. A great enemy loses one attack.",
+   "home": "Attacks that break on your shield also ring the bell over them.",
+   "when": "Use it to take one enemy out of the fight.",
    "kind": "mark",
    "use": "tap",
    "qi": 28,
@@ -193,12 +194,12 @@
    "state": "Tied",
    "turns": [
     {
-     "title": "Room for Two",
-     "does": "The bell takes a second foe with it, and in the dark each strikes the other."
+     "title": "Twin Prison",
+     "does": "The bell catches a second enemy, and the two hit each other inside."
     },
     {
-     "title": "A Friend Under the Bell",
-     "does": "Drop it over yourself or a friend. It bursts outward with the third blow it takes."
+     "title": "Guardian Bell",
+     "does": "Drop it over yourself or a friend. It takes three hits and then bursts outward."
     }
    ],
    "clips": 1,
@@ -207,14 +208,14 @@
  ],
  "air": {
   "skill": "shout",
-  "does": "From a jump you shout at the ground: it holds you up, and everyone below sits down."
+  "does": "In the air you roar at the ground. It holds you up and knocks down everyone below."
  },
  "finishers": [
   {
    "id": "greatbell",
-   "title": "The Bell Returns",
-   "han": "鐘歸",
-   "does": "The carried bell hangs over the whole field, big as a hall, and you are its clapper. Silence, one stroke. Everyone inside kneels. A boss loses most of his balance.",
+   "title": "Great Bell of Nirvana",
+   "han": "涅槃大鐘",
+   "does": "A bell as large as a hall covers the battlefield and rings once. Everyone inside kneels. A boss loses most of its balance.",
    "time": 3.4,
    "damage": 70,
    "poise": 360,
@@ -224,9 +225,9 @@
   },
   {
    "id": "rooster",
-   "title": "The Wooden Rooster",
-   "han": "木雞",
-   "does": "Eyes half closed, for four seconds. All must strike you. Each weapon breaks, each owner kneels, a boss staggers. Then you clear your throat, and the rest sit down.",
+   "title": "Immovable Vajra King",
+   "han": "不動金剛",
+   "does": "Stand still with half-closed eyes for four seconds. Everyone must attack you. Their weapons break, they kneel, and a boss staggers. Then the shock hits those who are left.",
    "time": 4,
    "damage": 0,
    "poise": 400,
@@ -236,36 +237,36 @@
   }
  ],
  "footwork": {
-  "title": "Wading Step",
-  "han": "趟泥步",
-  "does": "Dodge slides with both soles on the ground, two metres, safe only at its very start. It costs one band instead of all four."
+  "title": "Rooted Mountain Step",
+  "han": "沉山步",
+  "does": "Dodge is a two-metre slide, safe only at the start. It costs one layer of your shield instead of all four."
  },
  "inner": {
-  "title": "Rooted",
-  "han": "落地生根",
-  "does": "In any stance: stand still for one second, and the next wound cannot throw you or break off what you do. It hurts, and your cut lands all the same."
+  "title": "Horse Stance Foundation",
+  "han": "馬步樁",
+  "does": "Stand still for one second and the next wound cannot throw you or interrupt your attack. You still take the damage."
  },
  "whole": {
-  "title": "Nobody's Hand on the Bell",
-  "han": "鐘鳴",
-  "does": "Let four blows in a row break on you, without a step and without Guard. A great bell of bronze light stands round you until you step, and every cut tolls it ten metres far."
+  "title": "Indestructible Golden Body",
+  "han": "金剛不壞",
+  "does": "Let four attacks in a row break on you without stepping or guarding. A great golden bell surrounds you until you step, and each of your cuts sends out a shock ten metres wide."
  },
  "meetings": [
   {
    "with": "thunder",
-   "title": "The Struck Bell",
-   "does": "A bell is metal. A bolt called down on your own four bands does you no harm: it takes all four, and jumps to every foe the ring reaches as if they were all Charged."
+   "title": "Thunder Strikes the Bell",
+   "does": "Call lightning on your own full shield. It does not hurt you. It spends all four layers and jumps to every enemy the shock reaches."
   },
   {
    "with": "zither",
-   "title": "The Answering Chime",
-   "does": "Bell and string of one pitch answer each other. A blow that breaks on you while a note of yours is in the air plays that note again, from you."
+   "title": "Echoing Chime",
+   "does": "If an attack breaks on you while one of your zither notes is in the air, you send out that note again."
   }
  ],
- "one": "Between a boss's chains the bands grow back, each blow rings through his balance and wounds him, and every heavy blow is one question: is the iron up to your crown, and dare you let go of Guard?",
- "many": "The Assembly Bell lifts the courtesy that only two may strike at once: the blows break in the same moment, and each ring shakes everyone near.",
- "weak": "Whoever moves his feet for him: hooks, ropes and pulls. Venom, which no iron stops, whoever stays ten metres away and does not shoot, and fast chains that peel four bands in two seconds.",
- "foe": "Blunt stands, wears four bands you can see, and your cuts break on him and ring in your own balance; only your fifth cut and skills break a band, and only when he takes his one slow step for the heavy palm is he bare. He runs The Log at you head first: throw it back three times, and it is yours.",
+ "one": "Your shield builds between a boss's chains, and each attack that breaks on it costs the boss balance. Heavy attacks test whether you dare to let go of Guard.",
+ "many": "Bell of Summoning makes everyone attack at once, and each broken attack shakes the whole group.",
+ "weak": "Hooks and pulls that move your feet, poison, enemies who stay away, and fast chains that break four layers in two seconds.",
+ "foe": "Juehai stands behind four visible shield layers and your cuts bounce back on you. Only your fifth cut and your skills break a layer. He is open when he steps forward for his heavy palm. Deflect his charge three times and you may learn Bell Ram Charge.",
  "calls": [
   "Provoke",
   "Intent",
