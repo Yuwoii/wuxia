@@ -1,12 +1,11 @@
 import * as THREE from 'three';
 import type { EnemyKind } from '../../src/sim/level';
-import { ECHO, COMBO, ENEMIES, TECHNIQUES, TICK } from '../../src/sim/tuning';
+import { COMBO, ECHO, ENEMIES, TECHNIQUES, TICK } from '../../src/sim/tuning';
 import type { Enemy, Player } from '../../src/sim/types';
 import type { World } from '../../src/sim/world';
-import { PersonActor, PlayerActor, WolfActor } from '../../src/view/actors';
+import { actorFor, bodyOf, PlayerActor } from '../../src/view/actors';
 import { Figure, OUTFITS } from '../../src/view/figure';
-import { at, gait, STAND, stride } from '../../src/view/poses';
-import { FOES, Husk, Moth } from '../../src/view/gorgefolk';
+import { STAND } from '../../src/view/poses';
 import { InkPass, inkMaterial, PAPER, shared } from '../../src/view/ink';
 import { MOODS, setMood } from '../../src/view/mood';
 
@@ -124,36 +123,15 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
     run(steps);
     return { group: a.figure.group, tall: 1.8 };
   }
-  if (s.who === 'moth' || s.who === 'husk') {
-    const c = s.who === 'moth' ? new Moth() : new Husk();
-    c.group.position.y = 1.5;
-    // Flown past the camera, so that whatever hangs from it trails.
-    const long = 80 + steps;
-    for (let i = 0; i < long; i++) {
-      c.group.position.z = (i - long + 1) * TICK * speed;
-      c.update(TICK, i * TICK, Math.min(1, speed / 5));
-    }
-    return { group: c.group, tall: 2.4 };
-  }
   if (!(s.who in ENEMIES)) {
-    const foe = FOES[s.who];
-    const f = new Figure(s.who, foe?.outfit ?? OUTFITS[s.who], foe?.scale ?? 1);
-    f.target.set(foe ? (s.fight ? foe.ready : foe.stand) : STAND[s.who]);
-    if (speed) {
-      for (let i = 0; i < 60 + steps; i++) {
-        gait(f.target, ((i * TICK * speed) / f.scale / stride(speed / f.scale)) % 1, speed / f.scale, 'armed');
-        if (foe) for (let c = at.chestX; c < at.rfx; c++) f.target[c] = foe.ready[c];
-        f.group.position.z = (i - 59 - steps) * TICK * speed;
-        f.update(TICK, i * TICK, 'walk', 0.1, true);
-      }
-      return { group: f.group, tall: 1.8 * f.scale };
-    }
+    const f = new Figure(s.who, OUTFITS[s.who]);
+    f.target.set(STAND[s.who]);
     for (let i = 0; i < 60; i++) f.update(TICK, i * TICK, 'stand', 0.2, true);
-    return { group: f.group, tall: 1.8 * f.scale };
+    return { group: f.group, tall: 1.8 };
   }
   const kind = s.who as EnemyKind;
   const def = ENEMIES[kind];
-  const a = kind === 'wolf' ? new WolfActor() : new PersonActor(kind);
+  const a = actorFor(kind);
   const e = { id: 1, kind, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: speed, yaw: 0, state: 'idle', t: 0, alert: !!s.fight, dash: 0, windup: 0, attack: null, strafe: 1 } as Enemy;
   let clock = 0;
   const run = (n: number) => {
@@ -174,7 +152,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
     }
   } else Object.assign(e, { state: s.state ?? 'chase', t: 0 });
   run(steps);
-  return { group: a instanceof WolfActor ? a.wolf.group : a.figure.group, tall: def.height };
+  return { group: bodyOf(a).group, tall: def.height };
 }
 
 const camera = new THREE.PerspectiveCamera(24, 1, 0.3, 60);

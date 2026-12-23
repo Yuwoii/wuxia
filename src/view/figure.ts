@@ -57,6 +57,8 @@ export class Figure {
   /** 0..1, how far a bow is drawn. Negative hides the arrow. */
   draw = -1;
   private action = '';
+  /** Carries a long pole with something hanging from its end. */
+  readonly hangs: boolean;
   private readonly was = new THREE.Vector3();
   private readonly speed = new THREE.Vector3();
   private readonly offset = new Float32Array(COUNT);
@@ -67,6 +69,7 @@ export class Figure {
   private readonly skirt: { strand: Strand; angle: number; side: 'R' | 'L'; rest: THREE.Vector3[]; hang: THREE.Vector3[] }[] = [];
 
   constructor(key: string, private readonly outfit: Outfit, readonly scale = 1) {
+    this.hangs = ['lamp', 'coldlamp', 'snuffer'].includes(outfit.weapon ?? '');
     this.material = inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.14 });
     this.mesh = new THREE.SkinnedMesh(dress(key, outfit), this.material);
     const list = BONES.map((name) => {
@@ -210,6 +213,8 @@ export class Figure {
       yAxis.subVectors(joint, goal).normalize().addScaledVector(v1.set(0, 0.3, 0).applyQuaternion(chestQ), 1);
       // A tray stays level, whatever the arm does.
       if (this.outfit.weapon === 'tray') yAxis.set(0, 1, 0);
+      // What hangs from a pole hangs down, or to the front when the pole is upright.
+      else if (side < 0 && this.hangs) yAxis.set(0, 1, -0.6);
       yAxis.addScaledVector(zAxis, -yAxis.dot(zAxis));
       if (yAxis.lengthSq() < 1e-4) yAxis.set(1, 0, 0);
       yAxis.normalize();
