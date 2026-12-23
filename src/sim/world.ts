@@ -40,7 +40,8 @@ export class World {
   painted: Painted[] = [];
   /** The way through the air while stepping to a lamp. */
   echo: { x: number; y: number; z: number; to: Lamp; seconds: number } | null = null;
-  bossDown = false;
+  /** Regions whose boss is beaten. */
+  readonly fallen = new Set<Region['id']>();
   met = false;
   /** The last shrine rested at, or -1 for the village. */
   shrine = -1;
@@ -74,6 +75,7 @@ export class World {
       this.bossDown = save.bossDown;
       this.met = save.met;
       this.time = save.time;
+      for (const id of save.fallen ?? []) this.fallen.add(id);
       for (const id of save.lotuses) this.takenLotuses.add(id);
       for (const id of save.beacons ?? []) this.litBeacons.add(id);
     }
@@ -90,6 +92,16 @@ export class World {
 
   get grove() {
     return this.land.grove;
+  }
+
+  /** The valley's boss, whose end opens the ferry. */
+  get bossDown() {
+    return this.fallen.has('valley');
+  }
+
+  set bossDown(down: boolean) {
+    if (down) this.fallen.add('valley');
+    else this.fallen.delete('valley');
   }
 
   /** Leaves for another region and arrives at its landing. */
@@ -129,7 +141,7 @@ export class World {
     const p = this.player;
     return {
       version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
-      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons],
+      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen],
     };
   }
 
@@ -249,7 +261,8 @@ export class World {
 
   spawn(kind: EnemyKind, x: number, z: number, y = 200): Enemy {
     const ground = kind === 'wraith' ? Math.max(WATER, this.floor(x, z, y)) : this.floor(x, z, y);
-    const tier = kind === 'abbot' || kind === 'shade' ? 0 : x > 60 && z < 80 ? 2 : z < -5 ? 1 : 0;
+    // The gorge has numbers of its own, so nothing there needs a tier.
+    const tier = this.region.id !== 'valley' || kind === 'abbot' || kind === 'shade' ? 0 : x > 60 && z < 80 ? 2 : z < -5 ? 1 : 0;
     const maxHp = Math.round(ENEMIES[kind].hp * (1 + tier * TIER.hp));
     const e: Enemy = {
       id: this.id(), kind, tier, maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
@@ -448,7 +461,7 @@ export class World {
       if (this.tribulation) continue;
       if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, TICK);
     }
-    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5);
+    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5 || e.kind === 'lastlamp');
     this.stepStrikes();
     this.stepShots();
     if (this.tribulation) this.stepTribulation(this.tribulation);
@@ -568,7 +581,8 @@ export class World {
       const lead = this.rng() < 0.5 ? 0.6 : 0;
       bolt(p.x + p.vx * lead, p.z + p.vz * lead);
       if (tr.count % 4 === 0) {
-        const n = 5 + p.realm;
+        // With more than seven the ring would have no gaps.
+        const n = Math.min(7, 5 + p.realm);
         const turn = this.rng() * 6;
         for (let i = 0; i < n; i++) bolt(p.x + Math.sin(turn + (i / n) * 6.283) * 6, p.z + Math.cos(turn + (i / n) * 6.283) * 6, 1.25, 2.1);
       }
@@ -600,7 +614,7 @@ export class World {
     if (!a) return;
     if (!this.boss) {
       const here = dist2(p.x, p.z, a.x, a.z) < a.r - 4 && Math.abs(p.y - a.top) < 6 && this.litBeacons.size >= (a.beacons ?? 0);
-      if (here && !this.bossDown && p.state !== 'dead') {
+      if (here && !this.fallen.has(this.region.id) && p.state !== 'dead') {
         const enemy = this.spawn(a.boss, a.from.x, a.from.z, a.top + 2);
         enemy.alert = true;
         enemy.rest = 2.4;
@@ -647,7 +661,7 @@ export class World {
     }
     this.strikes = [];
     this.boss = null;
-    this.bossDown = true;
+    this.fallen.add(this.region.id);
     this.freeze = 0.35;
     this.emit({ type: 'bossDown' });
   }

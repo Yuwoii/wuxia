@@ -60,7 +60,7 @@ interface Lesson {
 }
 
 /** By the time anyone reaches the gorge, the rest is long learned. */
-const GORGE_LESSONS = ['strike', 'dodge', 'guard', 'heal', 'echo', 'paint'];
+const GORGE_LESSONS = ['heal', 'echo', 'paint'];
 
 const near = (w: World, r: number) => w.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, w.player.x, w.player.z) < r);
 
@@ -92,7 +92,7 @@ export class Interface {
     { id: 'water', when: (w) => w.player.realm >= 2 && !w.tribulation, done: (w) => w.player.onWater, keys: 'Keep running and the water holds you', touch: 'Keep running and the water holds you' },
     { id: 'fly', when: (w) => w.player.realm >= 3 && !w.tribulation && !w.boss, done: () => this.did.has('fly'), keys: '<kbd>F</kbd> to step onto your sword. Look where you want to go. <kbd>Space</kbd> rises and <kbd>C</kbd> sinks', touch: 'Tap <b>Fly</b>. Look where you want to go. Hold <b>Jump</b> to rise and <b>Guard</b> to sink' },
     { id: 'echo', when: (w) => w.player.realm >= ECHO.realm && !w.tribulation && this.lampInReach, done: () => this.did.has('echo'), keys: 'Look towards a lamp, and <kbd>R</kbd> to step through the air to it', touch: 'Look towards a lamp, and tap <b>Echo Step</b> to go to it through the air' },
-    { id: 'paint', when: (w) => w.player.realm >= PAINT.realm && !w.tribulation, done: () => this.did.has('paint'), keys: '<kbd>G</kbd> to paint a bridge where you look. It lasts a few seconds', touch: 'Tap <b>Paint</b> for a bridge where you look. It lasts a few seconds' },
+    { id: 'paint', when: (w) => w.player.realm >= PAINT.realm && !w.tribulation && !w.boss, done: () => this.did.has('paint'), keys: '<kbd>G</kbd> to paint a bridge where you look. It lasts a few seconds', touch: 'Tap <b>Paint</b> for a bridge where you look. It lasts a few seconds' },
   ];
   private lampInReach = false;
   private readonly did = new Set<string>();

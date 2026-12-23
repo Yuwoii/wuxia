@@ -117,7 +117,7 @@ function castTechnique(w: World) {
       const d = dist2(p.x, p.z, e.x, e.z);
       if (e.state === 'dead' || d > 7.5 || Math.abs(e.y - p.y) > 4) continue;
       w.hitEnemy(e, tech.damage, tech.poise, true);
-      const push = e.kind === 'abbot' || e.kind === 'guardian' ? 3 : 11;
+      const push = e.kind === 'abbot' || e.kind === 'lastlamp' || e.kind === 'guardian' ? 3 : 11;
       e.vx += ((e.x - p.x) / (d || 1)) * push;
       e.vz += ((e.z - p.z) / (d || 1)) * push;
     }

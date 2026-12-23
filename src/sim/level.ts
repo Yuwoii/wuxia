@@ -326,6 +326,8 @@ export interface Npc {
   id: string;
   look?: string;
   /** What they say, one talk after another. The valley's people speak by realm instead, in story.ts. */
+  /** Said once the region's boss is beaten. */
+  after?: string[];
   talks?: string[][];
   name: string;
   x: number;

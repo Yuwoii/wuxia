@@ -25,7 +25,7 @@ function begin(w: World, e: Enemy, a: Attack) {
   const strike = (x: number, z: number, over: Partial<Parameters<World['addStrike']>[0]> = {}) =>
     w.addStrike({
       shape: a.shape, x, y: e.y, z, yaw: e.yaw, size: a.size, spread: a.spread, warn: e.windup, damage: a.damage * (1 + e.tier * TIER.damage),
-      heavy: !!a.heavy, owner: e.id, kind: e.kind === 'abbot' ? 'brush' : 'blade', ...over,
+      heavy: !!a.heavy, owner: e.id, kind: e === w.boss?.enemy ? 'brush' : 'blade', ...over,
     });
   if (a.name === 'rain') {
     const n = 7 + (w.boss?.phase ?? 0) * 3;
@@ -41,13 +41,25 @@ function begin(w: World, e: Enemy, a: Attack) {
       const yaw = turn + (i / n) * Math.PI;
       strike(p.x - Math.sin(yaw) * 26, p.z - Math.cos(yaw) * 26, { yaw, size: 52, spread: 2.2, warn: e.windup + i * 0.22 });
     }
+  } else if (a.name === 'lamps') {
+    // Lamps drop along a spiral that winds out from her, so there is always a way between the arms.
+    const n = 12 + (w.boss?.phase ?? 0) * 4;
+    const turn = w.rng() * 6.283;
+    for (let i = 0; i < n; i++) {
+      const angle = turn + i * 0.85;
+      const r = 2.5 + i * 0.95;
+      strike(e.x + Math.sin(angle) * r, e.z + Math.cos(angle) * r, { size: 2.3, warn: e.windup + i * 0.1 });
+    }
+    strike(p.x, p.z, { size: 2.6 });
   } else if (!a.shot) strike(e.x, e.z);
 }
+
+const PLACED = ['rain', 'cross', 'lamps'];
 
 /** A strike still being aimed turns with its owner. */
 function follow(w: World, e: Enemy) {
   for (const s of w.strikes) {
-    if (s.owner !== e.id || s.kind === 'brush' && (e.attack?.name === 'rain' || e.attack?.name === 'cross')) continue;
+    if (s.owner !== e.id || PLACED.includes(e.attack?.name ?? '')) continue;
     s.x = e.x;
     s.y = e.y;
     s.z = e.z;
@@ -99,7 +111,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
   const def = ENEMIES[e.kind];
   const p = w.player;
   const d = dist2(e.x, e.z, p.x, p.z);
-  const reachable = Math.abs(p.y - e.y) < (e.kind === 'archer' || e.kind === 'wraith' ? 9 : 4.5) && p.state !== 'fly' && p.state !== 'dead';
+  const reachable = Math.abs(p.y - e.y) < (def.attacks.some((a) => a.shot) ? 9 : 4.5) && p.state !== 'fly' && p.state !== 'dead';
   e.t += dt;
   e.poise = Math.max(0, e.poise - dt * def.poise * 0.09);
   let wantX = 0;
@@ -170,9 +182,9 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
           const y = e.y + 1.3;
           const time = Math.max(0.1, d / a.shot);
           w.addShot({
-            kind: e.kind === 'wraith' ? 'orb' : 'arrow', x: e.x + Math.sin(e.yaw) * 0.7, y, z: e.z + Math.cos(e.yaw) * 0.7,
+            kind: e.kind === 'archer' ? 'arrow' : 'orb', x: e.x + Math.sin(e.yaw) * 0.7, y, z: e.z + Math.cos(e.yaw) * 0.7,
             vx: Math.sin(e.yaw) * a.shot, vy: (p.y + 1 - y) / time, vz: Math.cos(e.yaw) * a.shot,
-            friendly: false, damage: a.damage * (1 + e.tier * TIER.damage), poise: 20, radius: e.kind === 'wraith' ? 0.45 : 0.2, life: 1.6,
+            friendly: false, damage: a.damage * (1 + e.tier * TIER.damage), poise: 20, radius: e.kind === 'archer' ? 0.2 : 0.45, life: 1.6,
           });
         }
         if (a.dash) e.dash = (a.size * 0.75) / a.dash;
@@ -199,7 +211,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
       break;
     }
     case 'stagger':
-      if (e.t > (e.kind === 'abbot' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9)) {
+      if (e.t > (e.kind === 'abbot' || e.kind === 'lastlamp' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9)) {
         e.state = 'chase';
         e.t = 0;
         e.rest = 0.5;

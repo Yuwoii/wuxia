@@ -9,7 +9,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - Ink look, animated figures, music and sound, keyboard and mouse, touch, gamepad.
 
 - The second region, Lantern Gorge, exists as land, town, bridges, light and people. The ferry in the village goes there
-  once the abbot has fallen. It has five beacons, two shrines and two realms, but no enemies and no boss yet.
+  once the abbot has fallen. It has five beacons, three shrines, two realms, three enemies and a boss.
   Open it with `game.load({ realm: 3, region: 'farbank' })` on the test page.
 
 ## Regions
@@ -22,20 +22,23 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - The Bell Beacon needs Echo Step and the Tower Beacon needs Open Hand. A small `Beacon.r` over the terraces and
   `Region.ceiling` keep flight from passing over both. The tests check it, so rerun them after moving any rock or beacon.
 - `src/view/mood.ts` holds each region's light and colours, and `src/view/gorge.ts` what only the gorge has.
+- A boss fight is `Region.arena` plus its kind in `ENEMIES`. `World.fallen` holds the regions whose boss is beaten.
 - Regression check for the valley: `npm run playtest 1 steady` must still say 9.0m, 67 kills, 3 deaths,
   unless rules or balance were changed on purpose.
 
 ## Next
 1. Fix what the first real playtest turns up. Balance waits for that too: 12 of 12 bot runs finish, in 7 to 12
    minutes, which a person will not match.
-2. The gorge has its ferry, its beacons and the sky they paint. Its two realms are in. Next are enemies and boss (see PLAN),
-   once phish has said how fighting in the valley feels.
+2. The gorge has its ferry, its beacons and the sky they paint. Its realms, enemies and boss are in. Their numbers are first guesses, checked
+   only by bots.
 3. More to find in the valley: side paths and an optional duel.
 
 ## Checking a change
 - `npm test` covers the rules, including a bot that must finish the game.
 - `npm run controls` drives the built game with real touch, key and mouse events.
 - `npm run playtest 3 steady` reports times and deaths. Use `novice`, `steady` or `master`, and `-v` for a trace.
+- `npx tsx tools/gorge.ts 3 steady` plays the gorge from the landing to its boss. Steady and master bots win at the first
+  try in about 7 minutes, novices in 1 to 4 tries.
 - `npx tsx tools/tour.ts spots [low]` photographs sixteen places in the valley, and `gorge` thirteen in the gorge, and says what each costs to draw.
 - `dist/index.html?test` exposes `window.game` with `load`, `play`, `skip` and `frame`. `tools/shots.ts` opens it in
   Chromium. Add `&low` for the phone settings.

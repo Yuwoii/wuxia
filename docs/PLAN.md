@@ -98,7 +98,8 @@ on the south side, and the Unlit Tower, where the last region's boss is the lamp
 2. Land, river, town, terraces, bridges and light, with people but no enemies. 
 3. Beacons and sky that is painted back. Then the two realms.
    Done: lamps in `LAMPS`, painted bridges in `World.painted`, and tests that nobody gets up without them.
-4. Enemies, boss and balance, once combat in the first region has been judged by a person.
+4. Enemies and boss. Done with first-guess numbers: snuffer, moth, husk and the Last Lamplighter. phish left the choice of
+   enemies to Claude on 2026-12-23. Balance still waits for a person's hands.
 
 ## Risks
 

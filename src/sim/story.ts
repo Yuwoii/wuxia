@@ -60,6 +60,10 @@ const AFTER: Record<string, string[]> = {
 
 export function talk(w: World, npc: Npc) {
   if (npc.id === 'elder') w.met = true;
+  if (npc.after && w.fallen.has(w.region.id)) {
+    w.emit({ type: 'talk', name: npc.name, lines: npc.after });
+    return;
+  }
   if (npc.talks) {
     const n = w.talked.get(npc.id) ?? 0;
     w.talked.set(npc.id, n + 1);
@@ -83,7 +87,7 @@ export function objective(w: World): Objective | null {
     // The first dark beacon, in the order of the road, that this realm can get to, until the whole sky is back.
     const need = { 3: ECHO.realm, 4: PAINT.realm } as Record<number, number>;
     const dark = (w.region.beacons ?? []).filter((b) => !w.litBeacons.has(b.id) && w.player.realm >= (need[b.id] ?? 0)).sort((a, b) => a.id - b.id)[0];
-    return dark ? { text: dark.id === 3 ? 'Step from lamp to lamp, up to the Bell Beacon' : dark.id === 4 ? 'Paint your way up to the Tower Beacon' : `Light the ${dark.name} and paint back the sky`, x: dark.x, y: w.beaconBase(dark) + 3, z: dark.z } : null;
+    return dark ? { text: dark.id === 3 ? 'Step from lamp to lamp, up to the Bell Beacon' : dark.id === 4 ? 'Paint your way up to the Tower Beacon' : `Light the ${dark.name} and paint back the sky`, x: dark.x, y: w.beaconBase(dark) + 3, z: dark.z } : w.fallen.has('farbank') ? null : { text: 'Face the one who let the tower go dark', x: w.region.arena!.x, y: w.region.arena!.top, z: w.region.arena!.z };
   }
   if (w.bossDown) {
     const { ferry } = w.region;

@@ -27,7 +27,7 @@ const HALF = (SPAN * STEP) / 2;
 
 /** Plays the game through the same input a person has. */
 export class Bot {
-  private readonly rng;
+  protected readonly rng;
   private path: [number, number][] = [];
   private pathGoal = '';
   private judged = 0;
@@ -42,7 +42,7 @@ export class Bot {
   private readonly skipped = new Map<number, number>();
   task = '';
 
-  constructor(private readonly w: World, private readonly skill: Skill, seed = 5) {
+  constructor(protected readonly w: World, protected readonly skill: Skill, seed = 5) {
     this.rng = makeRng(seed);
   }
 
@@ -64,13 +64,13 @@ export class Bot {
     return this.gather(i);
   }
 
-  private nearestFoe(range: number): Enemy | null {
+  protected nearestFoe(range: number): Enemy | null {
     const p = this.w.player;
     let best: Enemy | null = null;
     let bestD = range;
     for (const e of this.w.enemies) {
       if (e.state === 'dead' || (!e.alert && !this.w.boss) || Math.abs(e.y - p.y) > 4) continue;
-      const d = dist2(e.x, e.z, p.x, p.z) + (e.kind === 'abbot' ? 4 : 0);
+      const d = dist2(e.x, e.z, p.x, p.z) + (e === this.w.boss?.enemy ? 4 : 0);
       if (d < bestD && !this.isWater(e.x, e.z)) {
         best = e;
         bestD = d;
@@ -80,16 +80,16 @@ export class Bot {
   }
 
   /** Height above the ground or the water. */
-  private above() {
+  protected above() {
     const p = this.w.player;
     return p.y - Math.max(0, this.w.terrain.height(p.x, p.z));
   }
 
-  private isWater(x: number, z: number) {
+  protected isWater(x: number, z: number) {
     return this.w.player.realm < 2 && this.w.terrain.height(x, z) < 0;
   }
 
-  private steer(i: Input, x: number, z: number, sprint: boolean) {
+  protected steer(i: Input, x: number, z: number, sprint: boolean) {
     const p = this.w.player;
     const yaw = yawTo(p.x, p.z, x, z);
     i.mx = Math.sin(yaw);
@@ -98,7 +98,7 @@ export class Bot {
     i.sprint = sprint;
   }
 
-  private dodgeAway(i: Input, left: number) {
+  protected dodgeAway(i: Input, left: number) {
     const { w } = this;
     const p = w.player;
     let best = -1;
@@ -109,8 +109,8 @@ export class Bot {
       const z = p.z + Math.cos(yaw) * 4.5;
       if (this.isWater(x, z) || w.blocked(x, z, p.y, 1.7) || w.floor(x, z, p.y) < p.y - 2) continue;
       let score = w.threat(x, p.y, z, 1.4) ? 0 : 10;
-      if (w.boss) score -= Math.max(0, dist2(x, z, PEAK.x, PEAK.z) - w.boss.floor + 5) * 3;
-      if (w.tribulation) score -= dist2(x, z, SHRINES[w.tribulation.shrine].x, SHRINES[w.tribulation.shrine].z) * 0.15;
+      if (w.boss) score -= Math.max(0, dist2(x, z, w.region.arena!.x, w.region.arena!.z) - w.boss.floor + 5) * 3;
+      if (w.tribulation) score -= dist2(x, z, w.region.shrines[w.tribulation.shrine].x, w.region.shrines[w.tribulation.shrine].z) * 0.15;
       score += this.rng();
       if (score > best) {
         best = score;
@@ -123,7 +123,7 @@ export class Bot {
     if (left < 0.25) i.dodge = true;
   }
 
-  private weather(i: Input): Input {
+  protected weather(i: Input): Input {
     this.task = 'tribulation';
     const { w } = this;
     const p = w.player;
@@ -135,13 +135,13 @@ export class Bot {
       }
       if (this.plan === 'dodge') this.dodgeAway(i, danger.warn - danger.t);
     } else {
-      const s = SHRINES[w.tribulation!.shrine];
+      const s = w.region.shrines[w.tribulation!.shrine];
       if (dist2(p.x, p.z, s.x, s.z) > 8) this.steer(i, s.x, s.z, false);
     }
     return i;
   }
 
-  private fight(i: Input, foe: Enemy): Input {
+  protected fight(i: Input, foe: Enemy): Input {
     const { w, skill } = this;
     const p = w.player;
     this.task = `fight ${foe.kind}`;
@@ -182,7 +182,7 @@ export class Bot {
       const ahead = yawTo(p.x, p.z, foe.x, foe.z);
       const raised = this.above() > 3;
       // An enemy on the next rock is reached by climbing, not by walking off this one.
-      if (raised && !w.boss && w.floor(p.x + Math.sin(ahead) * 2, p.z + Math.cos(ahead) * 2, p.y) < p.y - 2) return this.climb(i);
+      if (raised && w.region.id === 'valley' && !w.boss && w.floor(p.x + Math.sin(ahead) * 2, p.z + Math.cos(ahead) * 2, p.y) < p.y - 2) return this.climb(i);
       this.travel(i, foe.x, foe.z, d > 5);
     } else {
       this.steer(i, foe.x, foe.z, false);
@@ -283,7 +283,7 @@ export class Bot {
   /** Walks there along a searched path. False when there is no way. */
   private travel(i: Input, x: number, z: number, sprint: boolean): boolean {
     const p = this.w.player;
-    if (this.above() > 3 && p.grounded) {
+    if ((this.above() > 3 && p.grounded) || this.w.region.id !== 'valley') {
       this.steer(i, x, z, true);
       return true;
     }

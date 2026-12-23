@@ -1,5 +1,5 @@
 import { clamp, dist2, fbm, lerp, noise, smooth } from './math';
-import type { Building, Deck, Lamp, Mesa, Path, Prop, Region } from './level';
+import type { Building, Deck, Lamp, Mesa, Path, Prop, Region, Spawn } from './level';
 
 /** Lantern Gorge, on the far bank: evening, autumn, and a river running east between two cliffs. */
 
@@ -143,6 +143,43 @@ const PROPS: Prop[] = [
   }),
 ];
 
+const SPAWNS: Spawn[] = [
+  // The road from the landing.
+  { kind: 'husk', x: -164, z: riverAt(-164) - 29 },
+  { kind: 'moth', x: -138, z: riverAt(-138) - 27 },
+  { kind: 'moth', x: -134, z: riverAt(-134) - 32 },
+  { kind: 'snuffer', x: -116, z: riverAt(-116) - 29 },
+  // Beyond the town, and up the terraces.
+  { kind: 'snuffer', x: 98, z: -40 },
+  { kind: 'moth', x: 82, z: -24 },
+  { kind: 'moth', x: 90, z: -30 },
+  { kind: 'husk', x: 106, z: -56 },
+  { kind: 'snuffer', x: 90, z: -96 },
+  { kind: 'snuffer', x: 108, z: -94 },
+  // Along the heights.
+  { kind: 'husk', x: 64, z: -96 },
+  { kind: 'moth', x: 38, z: -108 },
+  { kind: 'moth', x: 30, z: -118 },
+  { kind: 'snuffer', x: -14, z: -120 },
+  { kind: 'husk', x: -36, z: -124 },
+  { kind: 'snuffer', x: -44, z: -116 },
+  // The south side.
+  { kind: 'moth', x: -58, z: 52 },
+  { kind: 'snuffer', x: -38, z: 80 },
+  { kind: 'husk', x: -30, z: 92 },
+  { kind: 'moth', x: 36, z: 84 },
+  { kind: 'moth', x: 44, z: 94 },
+  { kind: 'snuffer', x: 66, z: 60 },
+  { kind: 'husk', x: 92, z: 98 },
+  { kind: 'snuffer', x: 126, z: 86 },
+  { kind: 'moth', x: 132, z: 80 },
+  // Below the tower.
+  { kind: 'snuffer', x: 116, z: -116 },
+  { kind: 'husk', x: 138, z: -120 },
+  { kind: 'moth', x: 146, z: -132 },
+  { kind: 'moth', x: 152, z: -124 },
+];
+
 export const FARBANK: Region = {
   id: 'farbank', name: 'Lantern Gorge', motto: 'Where the lamps are lit before the dark', terrace: QUAY,
   spawn: { x: -204, z: riverAt(-204) - 27, yaw: Math.PI / 2 },
@@ -150,6 +187,8 @@ export const FARBANK: Region = {
   shrines: [
     { id: 0, name: 'Lantern Shrine', realm: 3, beacons: 3, seal: '燈', x: TOWN.x, z: TOWN.z - 10, level: QUAY },
     { id: 1, name: 'Bell Shrine', realm: 4, beacons: 4, seal: '鐘', x: 6, z: 104, level: SOUTH },
+    // Only to rest at, so that a lost fight does not cost the whole climb.
+    { id: 2, name: 'Tower Shrine', seal: '塔', x: 166, z: -165, level: TOWER.top, top: TOWER.top },
   ],
   beacons: [
     { id: 0, name: 'Quay Beacon', x: 24, z: riverAt(24) - 31, r: 78 },
@@ -160,17 +199,18 @@ export const FARBANK: Region = {
   ],
   lamps: LAMPS, piers: PIERS, walls: [{ ...PAGODA, top: TOWER.top + 46 }], ceiling: 110,
   arena: {
-    x: 180, z: -140, r: 20, top: TOWER.top, boss: 'abbot', helper: 'shade', from: { x: 184, z: -148 }, narrow: 13, beacons: 5, name: 'The Last Lamplighter', opening: 'Nine nights she has let the tower stay dark',
-    phases: [['She puts out the small lamps', 'Something stirs where they stood'], ['Only her lamp is left', 'Stay inside its light']],
+    x: 180, z: -140, r: 20, top: TOWER.top, boss: 'lastlamp', helper: 'moth', from: { x: 184, z: -148 }, narrow: 13, beacons: 5, name: 'The Last Lamplighter', opening: 'Nine nights she has let the tower stay dark',
+    phases: [['She puts out the small lamps', 'What rises from the wicks has wings'], ['Only her lamp is left', 'Stay inside its light']],
     won: ['燈', 'The tower is lit', 'She has set down her pole. The gorge will be there in the morning.'],
   },
   ferry: { x: -206, z: riverAt(-206) - 25, to: 'valley' },
-  buildings: BUILDINGS, props: PROPS, spawns: [],
+  buildings: BUILDINGS, props: PROPS, spawns: SPAWNS,
   lotuses: [],
   herbs: ([[-150, riverAt(-150) - 31], [-84, riverAt(-84) - 33], [78, -24], [100, -62], [40, -106], [-30, -116], [-52, 58], [20, 98], [-22, 118], [118, -124]] as const).map(([x, z], i) => ({ id: 100 + i, x, z })),
   npcs: [
     {
       id: 'lamplighter', name: 'Old Sung, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,
+      after: ['I saw it from here. Seven floors, all of them lit.', 'She came down this morning and asked for tea. We did not speak of it. We counted lamps.'],
       talks: [
         ['You came over the water. Nobody has come over the water since there was water.', 'Stay in the light after the bell. What the lamps do not touch is not always there in the morning.'],
         ['Ten thousand lamps. I light the first, and my daughter lights the last, up in the tower.', 'She has not lit it for nine nights.'],

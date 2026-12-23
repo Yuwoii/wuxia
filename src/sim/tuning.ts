@@ -166,13 +166,13 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     ],
   },
   lastlamp: {
-    name: 'The Last Lamplighter', hp: 9000, speed: 5.2, radius: 0.8, height: 2.9, essence: 0, poise: 420, sight: 80, keep: 3.8, rest: [0.45, 1],
+    name: 'The Last Lamplighter', hp: 7600, speed: 5.2, radius: 0.8, height: 2.9, essence: 0, poise: 420, sight: 80, keep: 3.8, rest: [0.45, 1],
     attacks: [
-      atk({ name: 'sweep', size: 5.4, spread: 2.8, windup: 0.62, recover: 0.6, damage: 36, max: 5, weight: 2 }),
-      atk({ name: 'lance', shape: 'line', size: 12, spread: 1.8, windup: 0.75, recover: 0.6, damage: 42, min: 4, max: 12, dash: 22, weight: 2 }),
-      atk({ name: 'wheel', shape: 'circle', size: 5.6, windup: 0.8, recover: 1, damage: 38, max: 5.6 }),
-      atk({ name: 'toll', shape: 'circle', size: 7.5, windup: 1.05, recover: 0.9, damage: 50, max: 7.5, heavy: true }),
-      atk({ name: 'lamps', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 34, min: 5, max: 60 }),
+      atk({ name: 'sweep', size: 5.4, spread: 2.8, windup: 0.62, recover: 0.7, damage: 25, max: 5, weight: 2 }),
+      atk({ name: 'lance', shape: 'line', size: 12, spread: 1.8, windup: 0.75, recover: 0.75, damage: 29, min: 4, max: 12, dash: 22, weight: 2 }),
+      atk({ name: 'wheel', shape: 'circle', size: 5.6, windup: 0.8, recover: 1.1, damage: 27, max: 5.6 }),
+      atk({ name: 'toll', shape: 'circle', size: 7.5, windup: 1.05, recover: 1, damage: 37, max: 7.5, heavy: true }),
+      atk({ name: 'lamps', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 23, min: 5, max: 60 }),
     ],
   },
   abbot: {
@@ -194,7 +194,7 @@ export const TRIBULATION = {
   radius: 15,
   seconds: [16, 20, 24, 24, 24],
   /** Seconds between strikes at the start and at the end. */
-  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.82, 0.46], [0.82, 0.46]] as [number, number][],
+  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.86, 0.5], [0.86, 0.5]] as [number, number][],
   damageShare: 0.24,
   strikeRadius: 2.7,
   warn: 0.95,

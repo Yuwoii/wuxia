@@ -142,6 +142,11 @@ export class Gorge {
   private readonly o = new THREE.Object3D();
   private readonly fires: { id: number; lit: THREE.Object3D; glow: number }[] = [];
   private last = 0;
+  private readonly lights = new Glows(56, 3.2, [1, 0.6, 0.22]);
+  private readonly windows = new THREE.Group();
+  /** The dark that closes in on whoever fights at the tower. */
+  private readonly night = { ...shared, uFloor: { value: 99 }, uThere: { value: 0 } };
+  private readonly dark = new THREE.Mesh();
 
   /** `lamps` are the places where a lamp already hangs, on posts and houses. */
   constructor(private readonly w: World, lamps: THREE.Vector3[], detail: number) {
@@ -185,6 +190,8 @@ export class Gorge {
     this.group.add(t);
 
     this.addBeacons(wood);
+    this.group.add(this.dark, this.lights.points);
+    this.lightTower();
     this.addPerches(wood);
     const rng = makeRng(71);
     const count = Math.round(lerp(46, 90, detail));
@@ -232,6 +239,49 @@ export class Gorge {
       this.group.add(all);
       this.fires.push({ id: b.id, lit, glow: litBeacons.has(b.id) ? 1 : 0 });
     }
+  }
+
+  /** Every window of the tower, for when somebody has lit it again. */
+  private lightTower() {
+    const parts: THREE.BufferGeometry[] = [];
+    let y = 1;
+    let n = 0;
+    for (let i = 0; i < 7; i++) {
+      const r = 6.6 - i * 0.62;
+      const h = 4.4 - i * 0.22;
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2;
+        parts.push(paint(box(r * 0.28, h * 0.46, 0.1, 0, y + h * 0.48, r * 0.9 + 0.06).rotateY(a), '#ffa84e', (_x, py) => 2.4 - ((py - y) / h) * 0.9));
+        this.lights.set(n++, PAGODA.x + Math.sin(a) * (r + 0.4), TOWER.top - 0.2 + y + h * 0.48, PAGODA.z + Math.cos(a) * (r + 0.4));
+      }
+      y += h + 1.15;
+    }
+    this.windows.add(new THREE.Mesh(join(parts), inkMaterial({ vertexColors: true, wash: 0.05 })));
+    this.windows.position.set(PAGODA.x, TOWER.top - 0.2, PAGODA.z);
+    this.group.add(this.windows);
+
+    const { arena } = this.w.region;
+    if (!arena) return;
+    this.dark.geometry = new THREE.CircleGeometry(arena.r + 2, 64).rotateX(-Math.PI / 2);
+    this.dark.material = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, uniforms: this.night,
+      vertexShader: `varying vec2 vAt; void main() { vAt = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: /* glsl */ `
+        varying vec2 vAt; uniform sampler2D uNoise; uniform float uTime, uFloor, uThere;
+        void main() {
+          float r = length(vAt);
+          float n = texture2D(uNoise, vAt * 0.05 + uTime * 0.006).r - 0.5;
+          float edge = r + n * 2.6 - uFloor;
+          float night = smoothstep(0.0, 1.2, edge) * 0.93;
+          float rim = smoothstep(1.3, 0.0, abs(edge + 0.3));
+          vec3 color = mix(vec3(0.012, 0.011, 0.018), vec3(1.0, 0.42, 0.1), rim * 0.8);
+          float a = max(night, rim * 0.7) * uThere * smoothstep(${(arena.r + 2).toFixed(1)}, ${(arena.r + 0.5).toFixed(1)}, r);
+          if (a < 0.01) discard;
+          gl_FragColor = vec4(color, a);
+        }`,
+    });
+    this.dark.position.set(arena.x, arena.top + 0.05, arena.z);
+    this.dark.renderOrder = 2;
   }
 
   /** Lamps on crooked posts at the edge of a rock, large enough to be seen from the next one. */
@@ -286,6 +336,11 @@ export class Gorge {
     const dt = Math.min(0.1, Math.max(0, time - this.last));
     this.last = time;
     const p = this.w.player;
+    const { boss } = this.w;
+    this.night.uThere.value += ((boss ? 1 : 0) - this.night.uThere.value) * Math.min(1, dt * 2);
+    if (boss) this.night.uFloor.value = boss.floor;
+    this.dark.visible = this.night.uThere.value > 0.02;
+    this.windows.visible = this.lights.points.visible = this.w.fallen.has('farbank');
     for (const f of this.fires) {
       f.glow += ((this.w.litBeacons.has(f.id) ? 1 : 0) - f.glow) * Math.min(1, dt * 1.6);
       f.lit.visible = f.glow > 0.02;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Bot, SKILLS } from '../src/sim/bot';
+import { GorgeBot } from '../src/sim/gorgebot';
 import { BUILDINGS, HERBS, LOTUSES, MESAS, PEAK, SHRINES, SPAWNS, STAIRS } from '../src/sim/level';
 import { REALMS, TICK } from '../src/sim/tuning';
 import { idleInput, type Input, type Save } from '../src/sim/types';
@@ -110,6 +111,7 @@ describe('the far bank', () => {
     for (const [x, z] of path.slice(1)) {
       for (let t = 0; t < 40 && Math.hypot(x - p.x, z - p.z) > 1.5; t += TICK) {
         const d = Math.hypot(x - p.x, z - p.z);
+        only(w);
         w.step({ ...idleInput(), mx: (x - p.x) / d, mz: (z - p.z) / d, sprint: true });
       }
     }
@@ -129,7 +131,7 @@ describe('the far bank', () => {
 
   it('keeps people, lamps and shrines on dry ground', () => {
     const w = start({ region: 'farbank' });
-    for (const s of [...w.region.npcs, ...w.region.props, ...w.region.shrines, ...w.region.herbs]) expect(w.terrain.height(s.x, s.z), `${'kind' in s ? s.kind : s.id} at ${s.x}`).toBeGreaterThan(0.4);
+    for (const s of [...w.region.npcs, ...w.region.props, ...w.region.shrines, ...w.region.herbs]) expect(w.floor(s.x, s.z, 90), `${'kind' in s ? s.kind : s.id} at ${s.x}`).toBeGreaterThan(0.4);
   });
 
   it('lets a sword fly only under a lit beacon', () => {
@@ -174,7 +176,13 @@ describe('the far bank', () => {
 });
 
 describe('the two powers of the gorge', () => {
-  const gorge = (realm: number, beacons: number[] = []) => start({ region: 'farbank', realm, beacons, bossDown: true });
+  /** Without enemies, to test the way alone. */
+  const gorge = (realm: number, beacons: number[] = []) => {
+    const w = start({ region: 'farbank', realm, beacons, bossDown: true, fallen: ['valley', 'farbank'] });
+    w.region.spawns.forEach(() => w.enemies.pop());
+    w.spawn = () => ({}) as World['enemies'][number];
+    return w;
+  };
   const look = (w: World, to: { x: number; y: number; z: number }) => {
     const p = w.player;
     return { yaw: Math.atan2(to.x - p.x, to.z - p.z), pitch: Math.atan2(to.y - p.y - 1.4, Math.hypot(to.x - p.x, to.z - p.z)) };
@@ -406,6 +414,79 @@ describe('the two powers of the gorge', () => {
     }
     light(tower);
     expect(w.litBeacons.size).toBe(5);
+  }, 60000);
+});
+
+describe('who waits in the gorge', () => {
+  const alone = (kind: 'snuffer' | 'moth' | 'husk') => {
+    const w = start({ region: 'farbank', realm: 4 });
+    put(w, 40, -112, 60);
+    const e = w.spawn(kind, 34, -112, 60);
+    only(w, e);
+    e.alert = true;
+    return { w, e };
+  };
+
+  it('has each of them hurt whoever stands still, and die to a sword', () => {
+    for (const kind of ['snuffer', 'moth', 'husk'] as const) {
+      const { w, e } = alone(kind);
+      let hurt = false;
+      const names = new Set<string>();
+      for (let t = 0; t < 40; t += TICK) {
+        w.player.hp = w.realm.hp;
+        w.step(idleInput());
+        for (const x of w.events) {
+          if (x.type === 'hurt') hurt = true;
+          if (x.type === 'windup') names.add(x.name);
+        }
+      }
+      expect(hurt, kind).toBe(true);
+      for (let t = 0; t < 30 && e.hp > 0; t += TICK) {
+        w.player.hp = w.realm.hp;
+        const d = Math.hypot(e.x - w.player.x, e.z - w.player.z) || 1;
+        w.step({ ...idleInput(), mx: (e.x - w.player.x) / d, mz: (e.z - w.player.z) / d, sprint: d > 3, attack: d < 3 });
+        for (const x of w.events) if (x.type === 'windup') names.add(x.name);
+      }
+      expect(names.size, `${kind} uses ${[...names]}`).toBeGreaterThan(0);
+      expect(e.hp, kind).toBeLessThanOrEqual(0);
+    }
+  });
+
+  it('stands them on dry ground, away from the town, the shrines and the landing', () => {
+    const w = start({ region: 'farbank', realm: 3 });
+    expect(w.enemies.length).toBeGreaterThan(20);
+    for (const e of w.enemies) {
+      expect(w.terrain.height(e.x, e.z), `${e.kind} at ${e.x}`).toBeGreaterThan(0.5);
+      expect(w.floor(e.x, e.z, 300) - w.terrain.height(e.x, e.z), `${e.kind} at ${e.x}, ${e.z}`).toBeLessThan(0.1);
+      for (const s of [...w.region.shrines, w.region.spawn, ...w.region.npcs]) expect(Math.hypot(e.x - s.x, e.z - s.z), `${e.kind} at ${e.x}`).toBeGreaterThan(22);
+    }
+  });
+
+  it('wakes the Last Lamplighter when every beacon burns, and only then', () => {
+    for (const beacons of [[0, 1, 2, 3], [0, 1, 2, 3, 4]]) {
+      const w = start({ region: 'farbank', realm: 5, bossDown: true, beacons });
+      const a = w.region.arena!;
+      put(w, a.x, a.z + 6, a.top + 1);
+      w.step(idleInput());
+      expect(w.boss?.enemy.kind).toBe(beacons.length === 5 ? 'lastlamp' : undefined);
+      if (!w.boss) continue;
+      w.boss.enemy.hp = 1;
+      w.hitEnemy(w.boss.enemy, 50, 0, false);
+      const end = w.events.some((e) => e.type === 'bossDown');
+      expect(end).toBe(true);
+      expect(w.fallen.has('farbank')).toBe(true);
+      run(w, 5, () => ({}));
+      expect(w.boss).toBe(null);
+      expect(w.enemies.some((e) => e.kind === 'lastlamp')).toBe(true);
+      expect(new World(1, w.toSave()).fallen.has('farbank')).toBe(true);
+    }
+  });
+
+  it('can be beaten by a bot, from the landing to the end', () => {
+    const w = start({ region: 'farbank', realm: 3, bossDown: true });
+    const bot = new GorgeBot(w, SKILLS.steady, 31);
+    while (!w.fallen.has('farbank') && w.time < 2400) w.step(bot.think());
+    expect(w.fallen.has('farbank')).toBe(true);
   }, 60000);
 });
 

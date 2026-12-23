@@ -176,4 +176,6 @@ export interface Save {
   /** Missing in saves from before there was a second region. */
   region?: Region['id'];
   beacons?: number[];
+  /** Regions whose boss is beaten, besides the valley. */
+  fallen?: Region['id'][];
 }
