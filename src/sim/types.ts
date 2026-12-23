@@ -53,7 +53,8 @@ export interface Player {
   hp: number;
   qi: number;
   realm: number;
-  essence: number;
+  /** Seconds of fighting for which essence makes foes teach more. */
+  glow: number;
   /** Place on the ladder, 0 to 599, and what has been gathered towards the next. */
   rank: number;
   insight: number;
@@ -239,7 +240,8 @@ export type GameEvent =
 export interface Save {
   version: 1;
   realm: number;
-  essence: number;
+  /** From before realms went by rank. Not read any more. */
+  essence?: number;
   herbs: number;
   shrine: number;
   lotuses: number[];

@@ -372,10 +372,10 @@ export class Sound {
         case 'heal': this.pluck([10, 12, 13, 15], t, 0.07, 0.1, 'chime'); this.pluck([5, 8], t, 0.07, 0.24); break;
         case 'herb': this.pluck([8, 10], t, 0.07, 0.24); this.one('grass', 3, HERE, 0.3); break;
         case 'lotus': this.pluck([5, 8, 10, 12, 13], t, 0.075, 0.32); this.pluck([15, 18, 20], t + 0.3, 0.1, 0.09, 'chime'); break;
-        case 'essence': {
-          const quick = t - (this.last.get('essence') ?? -9) < 4;
+        case 'insight': {
+          const quick = t - (this.last.get('insight') ?? -9) < 4;
           this.ladder = quick ? Math.min(this.ladder + 1, 8) : 0;
-          if (this.free('essence', 0.05)) this.pluck([10 + this.ladder], t + 0.18, 0, 0.075, 'chime');
+          if (this.free('insight', 0.05)) this.pluck([10 + this.ladder], t + 0.18, 0, 0.075, 'chime');
           break;
         }
         case 'full':

@@ -34,7 +34,7 @@ for (const [name, skill] of Object.entries(SKILLS)) {
       if (verbose && w.time > nextLog) {
         nextLog += 20;
         const p = w.player;
-        console.log(`  ${w.time.toFixed(0)}s ${bot.task} [${p.state}] at ${p.x.toFixed(0)},${p.y.toFixed(0)},${p.z.toFixed(0)} hp ${p.hp.toFixed(0)} ess ${p.essence} realm ${p.realm} herbs ${p.herbs}`);
+        console.log(`  ${w.time.toFixed(0)}s ${bot.task} [${p.state}] at ${p.x.toFixed(0)},${p.y.toFixed(0)},${p.z.toFixed(0)} hp ${p.hp.toFixed(0)} rank ${p.rank} realm ${p.realm} herbs ${p.herbs}`);
       }
     }
     const end = w.bossDown ? `won at ${(w.time / 60).toFixed(1)}m (last boss try ${(w.time - bossStart).toFixed(0)}s)` : `STOPPED while: ${bot.task}`;
