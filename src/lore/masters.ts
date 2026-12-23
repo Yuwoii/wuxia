@@ -33,7 +33,7 @@ export const MASTERS: Master[] = [
   },
   {
     id: 'kuzhu', name: 'Sister Kuzhu', han: '苦竹師太', school: 'Temple of the Left Blank', schoolHan: '留白寺', region: 'valley',
-    place: 'the bamboo forest, near (-116, 40), sweeping a path that leads nowhere', arms: 'a bamboo broom',
+    place: 'the bamboo forest, near (-96, 44), sweeping a path that leads nowhere', arms: 'a bamboo broom',
     manual: 'Sweeping Leaves', manualHan: '掃葉譜', twist: 'Returning Tip: a deflected blow also throws back everyone behind the one who struck',
     look: 'small, straight, grey robe with a patched sleeve, shaved head, seventy',
     greeting: ['Every day I sweep the path, and every day it is covered again. People take that for a complaint.', 'I left the temple when the abbot swept away the path as well. Raise your sword. I will only be sweeping.'],

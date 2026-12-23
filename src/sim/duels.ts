@@ -11,7 +11,7 @@ export type ManualId = 'leisandan' | 'kuzhu' | 'yanjiu' | 'liuwuxian' | 'lubushu
 
 /** Where they are found, and which way they look. */
 const PLACES: Record<ManualId, [x: number, z: number, yaw: number]> = {
-  leisandan: [52, 98, -1.6], kuzhu: [-116, 40, 1.4], yanjiu: [-92, 34, 1.9], liuwuxian: [16, 98, 2.8], lubushu: [106, -177, -0.8],
+  leisandan: [52, 98, -1.6], kuzhu: [-96, 44, 1.4], yanjiu: [-92, 34, 1.9], liuwuxian: [16, 98, 2.8], lubushu: [106, -177, -0.8],
 };
 
 export interface Duel {
