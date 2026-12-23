@@ -1,3 +1,4 @@
+import type { Region } from '../sim/level';
 import { Bus, type Synth, type Tone } from './synth';
 
 /**
@@ -5,9 +6,11 @@ import { Bus, type Synth, type Tone } from './synth';
  * in fights, bowed and heavy for the boss, and whole only once the painting is finished.
  * Lantern Gorge belongs to another scroll and has its own, "Ten Thousand Lamps". It leans on G where the
  * Mountain leans on D, so the same strings sound like evening. Lute and fiddle carry it.
+ * The Inkstone's is "The First Line". Its verses all stop on A, as if waiting, and its boss fights to the other two
+ * regions' tunes. Only when he draws a stroke of his own is the line that answers them heard, and it comes home to F.
  */
 
-export type Place = 'village' | 'forest' | 'stairs' | 'lake' | 'sky' | 'peak' | 'town' | 'river' | 'terraces' | 'heights' | 'tower' | 'lamplit';
+export type Place = 'village' | 'forest' | 'stairs' | 'lake' | 'sky' | 'peak' | 'town' | 'river' | 'terraces' | 'heights' | 'tower' | 'lamplit' | 'wayhouse' | 'shore' | 'slope' | 'studio' | 'stick' | 'glide';
 export type Mood = 'still' | 'calm' | 'fight' | 'storm' | 'boss';
 
 export interface Scene {
@@ -21,8 +24,8 @@ export interface Scene {
   storm: number;
   /** This region's boss is beaten, and its painting is finished. */
   whole: boolean;
-  /** In Lantern Gorge, whose fights have a tune of their own. */
-  gorge: boolean;
+  /** Each region fights to a tune of its own. */
+  region: Region['id'];
 }
 
 // D minor pentatonic, as a guzheng is often tuned. Step 0 is D3 and step 5 is D4.
@@ -80,6 +83,16 @@ const TUNES: Record<string, Part> = {
   // At the Unlit Tower: the lamps that did not catch are notes that do not come.
   T1: P('GGGG', 7, 3, 9, 1, REST, 6, 8, 1, REST, 13, 7, 2, REST, 6),
   T2: P('GGGG', 10, 3, REST, 8, 9, 1, REST, 20),
+  // The Inkstone: verses that stop before they are finished.
+  K1: P('AFCA', 8, 4, 10, 1, 9, 3, 8, 2, 6, 2, 9, 4, 9, 2, 7, 2, 6, 1, 7, 3, 8, 6, REST, 2),
+  K2: P('DCFA', 10, 3, 12, 1, 10, 4, 9, 2, 10, 1, 9, 1, 7, 4, 6, 2, 8, 2, 9, 2, 11, 2, 8, 6, REST, 2),
+  K3: P('AADA', 8, 6, 13, 2, 12, 8, 10, 4, 9, 4, 8, 6, REST, 2),
+  // The First Line, which answers them.
+  O1: P('FCDF', 6, 1, 7, 1, 8, 1, 9, 1, 11, 4, 9, 2, 8, 1, 7, 1, 9, 4, 10, 3, 8, 1, 10, 2, 12, 2, 11, 6, REST, 2),
+  O2: P('GFCF', 12, 3, 10, 1, 12, 2, 13, 2, 11, 2, 10, 2, 8, 4, 9, 1, 10, 1, 9, 1, 7, 1, 9, 4, 6, 6, REST, 2),
+  // On the ink stick: somebody starts to copy a line, and stops.
+  Y1: P('AAAA', 6, 1, 7, 1, 8, 1, 9, 1, REST, 12, 8, 2, REST, 14),
+  Y2: P('AAAA', 8, 3, REST, 13, 10, 1, 9, 3, REST, 12),
 };
 
 type Under = 'none' | 'sparse' | 'broken' | 'roll' | 'drone' | 'lamps' | 'row';
@@ -176,13 +189,55 @@ const PLACES: Record<Place, Song> = {
       [v('H1', 'flute', 'roll'), v('N2', 'duet', 'roll'), v('N3', 'both', 'roll')],
     ],
   },
+  wayhouse: {
+    beat: 0.42, bar: 8, hush: [10, 18],
+    songs: [
+      [v('K1', 'zheng', 'broken'), v('K2', 'flute', 'broken'), v('K1', 'both', 'broken')],
+      [v('K2', 'lute', 'sparse'), v('K1', 'fiddle', 'broken')],
+    ],
+  },
+  shore: {
+    beat: 0.5, bar: 8, hush: [12, 24],
+    songs: [
+      [v('K1', 'flute', 'lamps'), v('K3', 'fiddle', 'lamps')],
+      [v('K3', 'zheng', 'lamps', 1), v('K1', 'fiddle', 'drone')],
+    ],
+  },
+  slope: {
+    beat: 0.45, bar: 8, hush: [12, 22],
+    songs: [
+      [v('K3', 'flute', 'drone'), v('K2', 'flute', 'sparse')],
+      [v('K3', 'fiddle', 'drone'), v('K1', 'both', 'sparse')],
+    ],
+  },
+  studio: {
+    beat: 0.46, bar: 8, hush: [10, 20],
+    songs: [
+      [v('K2', 'zheng', 'sparse'), v('K1', 'zheng', 'broken')],
+      [v('K1', 'lute', 'none'), v('K2', 'duet', 'sparse')],
+    ],
+  },
+  stick: { beat: 0.5, bar: 8, hush: [6, 11], songs: [[v('Y1', 'zheng', 'drone')], [v('Y2', 'flute', 'none')]] },
+  // On the sword, downhill.
+  glide: {
+    beat: 0.27, bar: 8, hush: [3, 6],
+    songs: [
+      [v('K3', 'flute', 'roll'), v('K2', 'both', 'roll'), v('K1', 'flute', 'roll')],
+      [v('K1', 'both', 'roll'), v('K3', 'fiddle', 'roll'), v('K2', 'flute', 'roll')],
+    ],
+  },
   tower: { beat: 0.5, bar: 8, hush: [7, 12], songs: [[v('T1', 'lute', 'drone')], [v('T2', 'fiddle', 'none')]] },
   peak: { beat: 0.5, bar: 8, hush: [6, 10], songs: [[v('X1', 'zheng', 'drone')], [v('X2', 'flute', 'none')]] },
 };
 
 /** Each region's tune from end to end, for when its boss is beaten. */
-const WHOLE: Verse[] = [v('M1', 'zheng', 'broken'), v('M2', 'both', 'broken'), v('M3', 'flute', 'roll'), v('M4', 'both', 'roll'), v('M3', 'both', 'roll'), v('M4', 'zheng', 'sparse')];
+const MOUNTAIN: Verse[] = [v('M1', 'zheng', 'broken'), v('M2', 'both', 'broken'), v('M3', 'flute', 'roll'), v('M4', 'both', 'roll'), v('M3', 'both', 'roll'), v('M4', 'zheng', 'sparse')];
 const ALL_LAMPS: Verse[] = [v('N1', 'lute', 'row'), v('N2', 'duet', 'row'), v('N3', 'both', 'broken'), v('N1', 'duet', 'roll'), v('N3', 'fiddle', 'roll'), v('N1', 'lute', 'lamps')];
+const FIRST_LINE: Verse[] = [v('O1', 'flute', 'none'), v('K1', 'zheng', 'broken'), v('O2', 'both', 'broken'), v('K2', 'duet', 'row'), v('O1', 'both', 'roll'), v('O2', 'zheng', 'sparse')];
+/** `like` is the place whose pace it takes. */
+const WHOLE: Record<Region['id'], { song: Verse[]; like: Place }> = {
+  valley: { song: MOUNTAIN, like: 'village' }, farbank: { song: ALL_LAMPS, like: 'town' }, inkstone: { song: FIRST_LINE, like: 'wayhouse' },
+};
 
 /** Drum patterns in sixteenths. Capitals are accents. */
 interface Beat {
@@ -190,7 +245,7 @@ interface Beat {
   tom: string;
   block: string;
 }
-const BEATS: Record<'low' | 'mid' | 'high' | 'fill' | 'heavy' | 'skip' | 'race', Beat> = {
+const BEATS: Record<'low' | 'mid' | 'high' | 'fill' | 'heavy' | 'skip' | 'race' | 'trudge' | 'gale', Beat> = {
   low: { drum: 'X.......x.......', tom: '......x.....x.x.', block: '....x.......x...' },
   mid: { drum: 'X.....x.x..x....', tom: '...x....X.....xx', block: '....x..x....x...' },
   high: { drum: 'X..x..X.x..x..x.', tom: '..x.x..xX.x.xxxx', block: 'x...x.x.x...x.xx' },
@@ -198,6 +253,9 @@ const BEATS: Record<'low' | 'mid' | 'high' | 'fill' | 'heavy' | 'skip' | 'race',
   // The gorge counts three, three, two.
   skip: { drum: 'X.....x.....x...', tom: '...x....X..x..x.', block: 'x..x..x.x..x..x.' },
   race: { drum: 'X..x..X.x..x..X.', tom: '..xx.xx.X.xx.xxx', block: 'x..x..x.x..x..x.' },
+  // The Inkstone: four, three, three, two, four.
+  trudge: { drum: 'X...x..X..x.x...', tom: '..x...x..x....xx', block: '....x..x..x.x...' },
+  gale: { drum: 'X..xX..X..x.X.x.', tom: 'x.x..xx.xx.x.xxx', block: '..x.x..x..x.x.x.' },
   fill: { drum: 'X...x...X.X.X.X.', tom: 'x.xxX.xxX.xxXxXX', block: 'x...x...x...x...' },
 };
 
@@ -215,6 +273,25 @@ const LAMP_RIFFS: Part[] = [
   P('GGCFGDCG', 7, 3, 9, 1, 10, 2, 9, 2, REST, 8, 9, 2, 10, 1, 9, 1, 7, 4, 8, 3, 6, 1, 8, 4, 7, 3, 9, 1, 10, 2, 12, 2, REST, 4, 10, 2, 8, 2, 9, 2, 7, 1, 6, 1, 4, 4, 7, 6, REST, 2),
   P('GFCGFCDG', 10, 3, 12, 1, 10, 4, 11, 2, 10, 1, 9, 1, 8, 4, REST, 4, 9, 2, 7, 2, 7, 6, REST, 2, 8, 1, 8, 1, 9, 2, 11, 4, 9, 2, 10, 1, 9, 1, 7, 4, 8, 2, 10, 2, 12, 1, 10, 1, 8, 2, 7, 6, REST, 2),
 ];
+
+/** And for the Inkstone. */
+const INK_RIFFS: Part[] = [
+  P('AFCADGCA', 8, 1, 8, 1, 10, 2, 9, 1, 8, 1, 6, 2, REST, 8, 9, 2, 7, 1, 9, 1, 10, 2, 9, 2, 8, 6, REST, 2, 10, 3, 12, 1, 13, 2, 12, 2, 10, 4, REST, 4, 9, 2, 10, 1, 9, 1, 7, 2, 6, 2, 8, 6, REST, 2),
+  P('AADFCGDA', 13, 3, 12, 1, 10, 4, REST, 4, 8, 2, 9, 2, 10, 1, 10, 1, 12, 2, 10, 4, 9, 2, 8, 2, 6, 4, REST, 4, 7, 2, 9, 2, 10, 3, 9, 1, 7, 4, 8, 2, 10, 2, 9, 1, 7, 1, 6, 2, 8, 6, REST, 2),
+];
+
+interface FightStyle {
+  riffs: Part[];
+  mid: keyof typeof BEATS;
+  high: keyof typeof BEATS;
+  /** Lead when it is hot, and in turns when it is not. */
+  leads: [hot: Verse['lead'], first: Verse['lead'], second: Verse['lead']];
+}
+const FIGHTS: Record<Region['id'], FightStyle> = {
+  valley: { riffs: RIFFS, mid: 'mid', high: 'high', leads: ['both', 'zheng', 'flute'] },
+  farbank: { riffs: LAMP_RIFFS, mid: 'skip', high: 'race', leads: ['duet', 'lute', 'fiddle'] },
+  inkstone: { riffs: INK_RIFFS, mid: 'trudge', high: 'gale', leads: ['both', 'fiddle', 'zheng'] },
+};
 
 interface Stage {
   beat: number;
@@ -234,6 +311,13 @@ const LAMPLIGHTER: Stage[] = [
   { beat: 0.121, beats: ['skip', 'skip', 'race', 'skip'], tunes: ['N1', 'N2', 'N3', 'N2'], lead: 'both', up: 0 },
   { beat: 0.108, beats: ['race', 'skip', 'race', 'race'], tunes: ['N2', 'N3', 'N2', 'N1'], lead: 'fiddle', up: 1 },
 ];
+/** The Copyist: the abbot's tune, then the lamplighter's, and at last one that nobody has played before. */
+const COPYIST: Stage[] = [
+  { beat: 0.135, beats: ['heavy', 'mid', 'heavy', 'mid'], tunes: ['M1', 'M2', 'M3', 'M4'], lead: 'zheng', up: 0 },
+  { beat: 0.12, beats: ['skip', 'race', 'skip', 'race'], tunes: ['N1', 'N2', 'N3', 'N1'], lead: 'duet', up: 0 },
+  { beat: 0.112, beats: ['trudge', 'gale', 'trudge', 'gale'], tunes: ['O1', 'O2', 'O1', 'O2'], lead: 'both', up: 0 },
+];
+const STAGES: Record<Region['id'], Stage[]> = { valley: BOSS, farbank: LAMPLIGHTER, inkstone: COPYIST };
 
 export class Score {
   private bus: Bus | null = null;
@@ -289,12 +373,15 @@ export class Score {
     return this.proclaim(bus, 'N1', 1.1, whole ? 32 : Math.min(lit, 4) * 8, whole);
   }
 
-  /** The tower is lit. The beacons only ever gave the tune's first line; this is its last, and it comes home. */
-  crown(bus: Bus, after: number) {
-    const { tune, chords } = TUNES.N3;
+  /**
+   * The end of a region, played by everybody. In the gorge the beacons only ever gave the tune's first line, and this is
+   * its last. On the Inkstone it is the line that the other verses were waiting for.
+   */
+  crown(bus: Bus, after: number, name: 'N3' | 'O2') {
+    const { tune, chords } = TUNES[name];
     const beat = 0.29;
     const at = this.synth.ctx.currentTime + after;
-    const seconds = this.proclaim(bus, 'N3', after, 32, true, 1.5);
+    const seconds = this.proclaim(bus, name, after, 32, true, 1.5);
     // Everybody plays: the flute above the fiddle, and strings rolling underneath.
     let pos = 0;
     const high: Tone[] = [];
@@ -362,7 +449,7 @@ export class Score {
       this.phase = s.phase;
       this.open(0.2);
       this.next = now + 1.6;
-    } else if (mood === 'calm' && (s.place === 'sky' || s.place === 'lamplit') && this.place !== s.place && this.verse >= this.song.length && !this.finale) {
+    } else if (mood === 'calm' && (s.place === 'sky' || s.place === 'lamplit' || s.place === 'glide') && this.place !== s.place && this.verse >= this.song.length && !this.finale) {
       // Taking off in a silence starts the music at once.
       this.next = Math.min(this.next, now + 0.3);
     }
@@ -397,7 +484,7 @@ export class Score {
     this.next = free;
     this.phase = s.phase;
     if (mood === 'fight') {
-      this.riff = Math.floor(Math.random() * RIFFS.length);
+      this.riff = Math.floor(Math.random() * FIGHTS[s.region].riffs.length);
       // A pickup into the first bar.
       const b = 0.119;
       ['tom', 'tom', 'drum'].forEach((d, i) => this.synth.shot(this.bus!, d, 0, { at: free + i * b, gain: 0.3 + i * 0.12, wet: 0.1 }));
@@ -423,7 +510,7 @@ export class Score {
     if (this.verse >= this.song.length) {
       this.place = s.place;
       this.verse = 0;
-      const whole = s.gorge ? ALL_LAMPS : WHOLE;
+      const whole = WHOLE[s.region].song;
       if (this.finale) {
         this.song = whole;
         this.finale = false;
@@ -434,9 +521,9 @@ export class Score {
         this.turn[s.place] = n + 1;
         this.song = list[n % list.length];
       }
-      this.open(s.place === 'peak' || s.place === 'tower' ? 0.7 : s.place === 'village' || s.place === 'town' ? 0.26 : 0.42);
+      this.open(['peak', 'tower', 'stick'].includes(s.place) ? 0.7 : ['village', 'town', 'wayhouse'].includes(s.place) ? 0.26 : 0.42);
     }
-    const p = this.song === WHOLE ? PLACES.village : this.song === ALL_LAMPS ? PLACES.town : PLACES[this.place];
+    const p = PLACES[Object.values(WHOLE).find((o) => o.song === this.song)?.like ?? this.place];
     const verse = this.song[this.verse++];
     const part = TUNES[verse.tune];
     const at = this.next;
@@ -602,10 +689,10 @@ export class Score {
     const step = 0.119;
     const at = this.next;
     const n = this.bar % 8;
-    const riffs = s.gorge ? LAMP_RIFFS : RIFFS;
+    const { riffs, mid, high, leads } = FIGHTS[s.region];
     const riff = riffs[this.riff % riffs.length];
     const hot = s.heat > 0.6;
-    this.drums(n === 7 ? BEATS.fill : hot ? BEATS[s.gorge ? 'race' : 'high'] : s.heat > 0.3 || this.bar >= 8 ? BEATS[s.gorge ? 'skip' : 'mid'] : BEATS.low, at, step, 0.9);
+    this.drums(n === 7 ? BEATS.fill : hot ? BEATS[high] : s.heat > 0.3 || this.bar >= 8 ? BEATS[mid] : BEATS.low, at, step, 0.9);
     this.lutes(riff.chords[n], hot ? 1 + (n % 2) : n % 2, at, step, 0.42);
     if (n === 0) {
       if (this.bar) this.synth.shot(this.bus!, 'cymbal', 0, { at, gain: 0.16, pan: 0.3, wet: 0.2 });
@@ -613,7 +700,7 @@ export class Score {
       // Rest from the tune every third time round, so that it does not wear out.
       const round = Math.floor(this.bar / 8);
       if (round % 3 !== 2) {
-        const lead = s.gorge ? (hot ? 'duet' : round % 2 ? 'fiddle' : 'lute') : hot ? 'both' : round % 2 ? 'flute' : 'zheng';
+        const lead = leads[hot ? 0 : 1 + (round % 2)];
         const verse: Verse = { tune: '', lead, under: 'none' };
         this.lead(verse, riff.tune, at, step * 2, 0.95);
       }
@@ -643,7 +730,7 @@ export class Score {
   }
 
   private boss(s: Scene) {
-    const b = (s.gorge ? LAMPLIGHTER : BOSS)[Math.min(2, s.phase)];
+    const b = STAGES[s.region][Math.min(2, s.phase)];
     const at = this.next;
     const n = this.bar % 16;
     const verse = Math.floor(n / 4);
@@ -652,12 +739,21 @@ export class Score {
     this.bar++;
     this.next = at + 16 * b.beat;
     // In the last phase the music is rubbed out too: a bar with one note left in it.
-    if (s.gorge && s.phase === 2 && n % 8 === 7) {
+    const last = s.phase === 2 && s.region;
+    if (last === 'inkstone' && this.bar <= 4) {
+      // His own line, drawn once by one flute over a single drum, before everybody joins.
+      this.synth.shot(bus, 'drum', 0, { at, gain: 0.5 + 0.1 * n, wet: 0.3 });
+      if (n === 3) for (let k = 8; k < 16; k += 2) this.synth.shot(bus, 'tom', 0, { at: at + k * b.beat, gain: 0.14 + 0.03 * k, wet: 0.15 });
+      if (n % 2 === 0) this.synth.drone(bus, at, b.beat * 34, note(CHORDS[part.chords[n]][0] - 5), 0.1, 700);
+      if (n === 0) this.lead({ tune: '', lead: 'flute', under: 'none' }, part.tune, at, b.beat * 2, 2);
+      return;
+    }
+    if (last === 'farbank' && n % 8 === 7) {
       // Here twice as often, and the note is glass, because her blows ring the bell.
       this.synth.shot(bus, 'chime', note(n === 15 ? 12 : 15), { at, gain: 0.2, wet: 0.6 });
       return;
     }
-    if (s.phase === 2 && n === 15) {
+    if (last === 'valley' && n === 15) {
       this.synth.shot(bus, 'bell', 0, { at, gain: 0.3, rate: 2, wet: 0.5 });
       return;
     }
@@ -667,9 +763,11 @@ export class Score {
     else if (n % 4 === 0) this.synth.shot(bus, 'bright', 0, { at, gain: 0.15, glide: 2, pan: 0.3, wet: 0.2 });
     if (n % 2 === 0) this.synth.drone(bus, at, b.beat * 34, note(CHORDS[part.chords[n % 4]][0] - 5), s.phase === 0 ? 0.1 : 0.06, 900);
     if (n % 4 === 0) {
-      const holed = s.phase === 2 && (n === 12 || (s.gorge && n === 4));
+      const holed = (last === 'valley' && n === 12) || (last === 'farbank' && n % 8 === 4);
       const tune = holed ? part.tune.filter((_, i, all) => all.slice(0, i).reduce((x, [, l]) => x + l, 0) < 24) : part.tune;
       this.lead({ tune: '', lead: b.lead, under: 'none', up: b.up }, tune, at, b.beat * 2, 1.15);
+      // While he copies, a second voice follows the first, half a bar behind.
+      if (s.region === 'inkstone' && !last) this.lead({ tune: '', lead: s.phase ? 'flute' : 'fiddle', under: 'none' }, tune, at + 8 * b.beat, b.beat * 2, 0.7);
     }
   }
 }
