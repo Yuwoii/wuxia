@@ -1,4 +1,4 @@
-# Roadmap
+# Jiansheng: Path to Eternity. Roadmap
 
 > **This is a guide, not the law.** phish on 2026-12-23: "make sure that its just a guide and not the ultimate source of truth in case
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
@@ -7,6 +7,8 @@
 **Snapshot:** 2026-12-23, 23:15 UTC, `main` at `f038a98`. **The browser game is on hold,** and Unreal is the only game being worked on. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
 and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
 In Unreal the first valley stands (phish: "i like the valley, looks great"), and the swordsman moves and fights a wooden training post in it (phish: "movement looks alr for the beginning so far"). Next come the bandits and the snake, each made by a thread of its own. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
+
+**The working title** is *Jiansheng: Path to Eternity* (phish, 2026-12-23, 23:18 UTC: "working title for now"). *The Unpainted Peak* is the browser game, which keeps its name.
 
 **Two minutes to get going**
 
@@ -403,3 +405,4 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | The look has passed. Twelve martial arts are designed, and Wudang is built first. Large new designs wait for the fight | phish: "i like the valley, looks great". `ARTS.md` passed its critics |
 | 2026-12-23 | Snake and bandits for the proof are made by two cloud threads and put together on the PC. All names and texts follow `WRITING.md` | phish: "cant you handoff the snake etc to other threads or agents?", and that texts "look very ai" |
 | 2026-12-23 | The browser game is on hold: no fixes, no tests, no new versions. Unreal is the only game being worked on | phish: "put the browser game competely on hold and out of focus for now" |
+| 2026-12-23 | The working title is *Jiansheng: Path to Eternity* | phish: "jiansheng: path to eternity working title for now" |
