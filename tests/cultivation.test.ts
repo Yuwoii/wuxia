@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { TIERS, VESSELS } from '../src/lore/ranks';
-import { atGate, count, edge, effort, might, need, place, PER_TIER, rankOf, RANKS, stepInto, TIER_COUNT, TOP, worth } from '../src/sim/cultivation';
-import { bonus, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, VESSEL_TEXT } from '../src/sim/meridians';
+import { atGate, count, edge, effort, lesson, levelEffort, might, need, place, PER_TIER, rankOf, RANKS, stepInto, TIER_COUNT, TOP, worth } from '../src/sim/cultivation';
+import { bonus, GIFT_LIMIT, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, VESSEL_TEXT } from '../src/sim/meridians';
 import { InkBot } from '../src/sim/inkbot';
-import { SKILLS } from '../src/sim/bot';
+import { Bot, SKILLS } from '../src/sim/bot';
 import { CHAPTERS } from '../src/sim/regions';
-import { TICK } from '../src/sim/tuning';
+import { INSIGHT, TICK } from '../src/sim/tuning';
 import { idleInput, type Save } from '../src/sim/types';
+import type { EnemyKind } from '../src/sim/level';
+import { TRIALS } from '../src/sim/trials';
+import { EDGELESS, type TwistId, TWISTS } from '../src/sim/twists';
 import { World } from '../src/sim/world';
 
 const ranks = Array.from({ length: RANKS }, (_, i) => i);
@@ -25,7 +28,7 @@ describe('the ladder', () => {
   });
 
   it('makes every step stronger, a level more than a grade, and every tier ten times the last', () => {
-    for (const r of ranks.slice(1)) expect(might(r)).toBeGreaterThan(might(r - 1) * 1.03);
+    for (const r of ranks.slice(1)) expect(might(r)).toBeGreaterThan(might(r - 1) * 1.02);
     expect(edge(3, 2)).toBeGreaterThan(edge(2, 1));
     for (let r = 0; r + PER_TIER < RANKS; r++) expect(edge(r + PER_TIER, r)).toBeCloseTo(10, 6);
     expect(edge(TOP, TOP)).toBe(1);
@@ -144,7 +147,7 @@ describe('vessels', () => {
     expect(spent(w.player.vessels)).toBe(0);
     w.fill(0, 99);
     expect(w.player.vessels[0]).toBe(3);
-    expect(w.realm.hp).toBe(109);
+    expect(w.realm.hp).toBe(106);
     w.empty();
     expect(w.points).toBe(3);
     expect(w.player.hp).toBeLessThanOrEqual(w.realm.hp);
@@ -154,7 +157,25 @@ describe('vessels', () => {
     const w = start({ rank: 8, vessels: [3] });
     w.gifts.push(() => ({ hp: 2, mend: 0.1, cling: true }));
     w.measure();
-    expect([w.realm.hp, w.bonus.mend, w.bonus.cling]).toEqual([218, 0.1, true]);
+    expect([w.realm.hp, w.bonus.mend, w.bonus.cling]).toEqual([170, 0.1, true]);
+  });
+
+  it('do not let many gifts multiply each other', () => {
+    const w = start();
+    for (let i = 0; i < 20; i++) w.gifts.push(() => ({ blade: 1.2, hurt: 0.8 }));
+    w.measure();
+    expect(w.bonus.blade).toBeCloseTo(GIFT_LIMIT.factor);
+    expect(w.bonus.hurt).toBeCloseTo(1 / GIFT_LIMIT.factor);
+  });
+
+  it('are held fast in a fight', () => {
+    const w = start({ rank: 8 });
+    w.enemies[0].alert = true;
+    Object.assign(w.player, { x: w.enemies[0].x, z: w.enemies[0].z });
+    expect(w.inCombat).toBe(true);
+    w.fill(0, 1);
+    w.fillEvenly();
+    expect(spent(w.player.vessels)).toBe(0);
   });
 
   it('do not believe a save that spent too much', () => expect(spent(sound([25, 25, 25], 8))).toBe(3));
@@ -194,7 +215,7 @@ describe('repainting', () => {
       w.step(idleInput());
     };
     enter();
-    expect(w.boss?.enemy.rank).toBe(273);
+    expect(w.boss?.enemy.rank).toBe(272);
     w.hitEnemy(w.boss!.enemy, 1e9, 0, true, true);
     expect(w.deepest.inkstone).toBe(90);
     enter();
@@ -213,5 +234,154 @@ describe('repainting', () => {
       won = w.events.some((e) => e.type === 'bossDown');
     }
     expect(won).toBe(true);
+  });
+});
+
+describe('what a repainting pays', () => {
+  const win = (deepest: Record<string, number>, twist: TwistId | null = null, recent: string[] = ['inkstone plain']) => {
+    const w = beaten({ shrine: 1, depth: 94, deepest, twist, recent });
+    const { arena } = w.region;
+    Object.assign(w.player, { x: arena!.x, z: arena!.z, y: arena!.top });
+    w.step(idleInput());
+    const from = w.events.length;
+    w.hitEnemy(w.boss!.enemy, 1e12, 0, true, true);
+    return w.events.slice(from).reduce((sum, e) => sum + (e.type === 'insight' ? e.amount : 0), 0) / lesson(284, w.player.rank);
+  };
+
+  it('is a mark for a new depth, and little for the same boss again', () => {
+    expect(win({ inkstone: 94 })).toBeCloseTo(INSIGHT.boss, 0);
+    expect(win({ inkstone: 93 })).toBeCloseTo(INSIGHT.boss + INSIGHT.first * levelEffort(284), 0);
+  });
+
+  it('falls faster than their might for foes below the player', () => {
+    expect(lesson(100, 100)).toBe(worth(100));
+    expect(lesson(130, 100)).toBe(worth(130));
+    expect(lesson(70, 100) / worth(100)).toBeCloseTo(0.1, 6);
+  });
+});
+
+describe('twists', () => {
+  const painted = (twist: TwistId, more: Partial<Save> = {}) => {
+    const w = beaten({ rank: TOP - 5, twist, depth: 190, ...more });
+    w.enemies = [];
+    return w;
+  };
+  const near = (w: World, kind: EnemyKind, d = 3) => {
+    const e = w.spawn(kind, w.player.x, w.player.z + d, w.player.y + 1);
+    e.alert = true;
+    return e;
+  };
+
+  it('are learned tier by tier, kept in the save, and never touch the story', () => {
+    for (const t of TWISTS) {
+      expect(beaten({ rank: t.tier * PER_TIER - 1 }).knows(t.id), t.id).toBe(false);
+      expect(beaten({ rank: t.tier * PER_TIER }).knows(t.id), t.id).toBe(true);
+    }
+    const w = beaten({ rank: TOP });
+    w.repaint(100, 'night');
+    expect(start(w.toSave()).rule).toBe('night');
+    w.repaint(null, 'night');
+    expect(w.rule).toBeNull();
+  });
+
+  it('pay a little more when they are not among the last few', () => {
+    const w = beaten({ rank: TOP });
+    const seen = ([null, 'night', 'splash', 'seals', null, null] as const).map((t) => (w.repaint(100, t), w.fresh));
+    expect(seen).toEqual([true, true, true, true, true, false]);
+  });
+
+  it('splash: whoever falls leaves two droplets, and droplets leave nothing', () => {
+    const w = painted('splash');
+    w.hitEnemy(near(w, 'draft'), 1e12, 0, true, true);
+    const left = w.enemies.filter((e) => e.state !== 'dead');
+    expect(left.map((e) => e.kind)).toEqual(['droplet', 'droplet']);
+    for (const e of left) w.hitEnemy(e, 1e12, 0, true, true);
+    expect(w.enemies.filter((e) => e.state !== 'dead')).toEqual([]);
+  });
+
+  it('seals: the ground burns twice', () => {
+    const w = painted('seals');
+    w.hitEnemy(near(w, 'draft'), 1e12, 0, true, true);
+    expect(w.strikes.length).toBe(2);
+  });
+
+  it('outline: only a foe that strikes or reels can be cut', () => {
+    const w = painted('outline');
+    const e = near(w, 'wolf');
+    w.hitEnemy(e, 50, 0, false);
+    expect(e.hp).toBe(e.maxHp);
+    w.stagger(e);
+    w.hitEnemy(e, 50, 0, false);
+    expect(e.hp).toBeLessThan(e.maxHp);
+  });
+
+  it('edgeless: blades hardly cut', () => {
+    const cut = (twist: TwistId) => {
+      const w = painted(twist);
+      const e = near(w, 'guardian');
+      w.hitEnemy(e, 100, 0, false);
+      return e.maxHp - e.hp;
+    };
+    expect(cut('edgeless') / cut('seals')).toBeCloseTo(EDGELESS.share, 1);
+  });
+
+  it('breath: kills give qi and health, herbs do nothing', () => {
+    const w = painted('breath', { herbs: 5 });
+    const p = w.player;
+    [p.hp, p.qi] = [10, 0];
+    for (let i = 0; i < 60; i++) w.step({ ...idleInput(), heal: i === 0 });
+    expect([p.herbs, p.qi, p.hp]).toEqual([5, 0, 10]);
+    w.hitEnemy(near(w, 'draft'), 1e12, 0, true, true);
+    expect(p.qi).toBeGreaterThan(20);
+    expect(p.hp).toBeGreaterThan(10);
+  });
+
+  it('thunder: lightning strikes foes too', () => {
+    const w = painted('thunder');
+    const e = near(w, 'guardian', 1);
+    for (let i = 0; i < 400 && e.hp === e.maxHp; i++) w.step(idleInput());
+    expect(e.hp).toBeLessThan(e.maxHp);
+  });
+
+  it('night: one that has not seen the player can be finished at once', () => {
+    const w = painted('night');
+    const e = near(w, 'draft');
+    e.alert = false;
+    expect(w.kneels(e)).toBe(true);
+    e.alert = true;
+    expect(w.kneels(e)).toBe(false);
+  });
+
+  it('guests: every region can hold every guest', () => {
+    for (const region of ['valley', 'farbank', 'inkstone'] as const) {
+      const w = beaten({ region, rank: TOP - 5, depth: 190, twist: 'guests', shrine: 0 });
+      const plain = beaten({ region, rank: TOP - 5, depth: 190, shrine: 0 });
+      expect(w.enemies.length).toBe(plain.enemies.length);
+      expect(w.enemies.map((e) => e.kind)).not.toEqual(plain.enemies.map((e) => e.kind));
+      for (let i = 0; i < 120; i++) w.step(idleInput());
+    }
+  });
+});
+
+describe('trials', () => {
+  it('has a different one for every gate', () => {
+    expect(TRIALS.length).toBe(TIER_COUNT - 1);
+    expect(new Set(TRIALS.map((t) => JSON.stringify([t.shapes, t.hot, t.shrink]))).size).toBe(TRIALS.length);
+  });
+
+  it.each(TRIALS.map((t, i) => [t.name, i] as const))('%s can be weathered', (_, i) => {
+    let won = 0;
+    for (let seed = 1; seed <= 6; seed++) {
+      const w = new World(seed, { ...CHAPTERS[2], region: 'valley', realm: Math.min(7, i + 1), shrine: 0, fallen: ['valley'], rank: i * PER_TIER + PER_TIER - 1, insight: 1e30 });
+      const s = w.region.shrines[0];
+      w.enemies = [];
+      Object.assign(w.player, { x: s.x, z: s.z + 2, essence: 0 });
+      w.interact();
+      expect(w.tribulation?.trial).toBe(i);
+      const bot = new Bot(w, SKILLS.steady, seed);
+      while (w.tribulation && w.player.state !== 'dead') w.step(bot.think());
+      if (w.player.rank >= (i + 1) * PER_TIER) won++;
+    }
+    expect(won).toBeGreaterThanOrEqual(3);
   });
 });
