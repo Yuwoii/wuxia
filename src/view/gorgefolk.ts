@@ -37,7 +37,7 @@ export class Moth {
   readonly group = new THREE.Group();
   readonly material = inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.16 });
   private readonly bones: Record<string, THREE.Bone>;
-  private readonly mesh: THREE.SkinnedMesh;
+  readonly mesh: THREE.SkinnedMesh;
   private beat = 0;
   private high = 1.45;
   private held = 0;
@@ -190,7 +190,7 @@ export class Husk {
   readonly group = new THREE.Group();
   readonly material = inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.2 });
   private readonly bones: Record<string, THREE.Bone>;
-  private readonly mesh: THREE.SkinnedMesh;
+  readonly mesh: THREE.SkinnedMesh;
   /** 0..1, how much of the old light is back. */
   glow = 0;
   private high = 1.4;

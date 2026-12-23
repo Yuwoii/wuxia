@@ -5,7 +5,7 @@ import type { Enemy, Player } from '../sim/types';
 import { solid, type World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
-import { Blot } from './inkfolk';
+import { Blot, charcoalMaterial } from './inkfolk';
 import { inkMaterial } from './ink';
 import { MASTER_ENDS, MASTER_MOVES, MASTER_SCALE, YIELD } from './masters';
 import { box, join, paint } from './shapes';
@@ -378,8 +378,8 @@ export class PersonActor {
   private phase = Math.random() * 6;
   private flash = 0;
 
-  constructor(readonly kind: Enemy['kind']) {
-    this.figure = new Figure(kind, OUTFITS[kind], SCALE[kind] ?? MASTER_SCALE[kind] ?? 1);
+  constructor(readonly kind: Enemy['kind'], outline = false) {
+    this.figure = new Figure(kind, outline ? { ...OUTFITS[kind], sketch: true } : OUTFITS[kind], SCALE[kind] ?? MASTER_SCALE[kind] ?? 1);
   }
 
   hit() {
@@ -460,7 +460,7 @@ export class PersonActor {
     if (e.state === 'dead' && !ends) f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
     this.flash = Math.max(0, this.flash - dt * 7);
     f.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
-    if (e.kind === 'draft') {
+    if (e.outline) {
       // Filled in for as long as he can be cut.
       f.solid.value = damp(f.solid.value, solid(e) ? 1 : 0, 22, dt);
       f.mesh.castShadow = f.solid.value > 0.5;
@@ -542,15 +542,34 @@ export class CreatureActor {
 }
 
 type EnemyActor = PersonActor | WolfActor | CreatureActor;
-export const actorFor = (kind: Enemy['kind']): EnemyActor =>
-  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' || kind === 'blot' || kind === 'droplet' ? new CreatureActor(kind) : new PersonActor(kind);
+export const actorFor = (kind: Enemy['kind'], outline = false): EnemyActor =>
+  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' || kind === 'blot' || kind === 'droplet' ? new CreatureActor(kind) : new PersonActor(kind, outline);
 export const bodyOf = (a: EnemyActor) => (a instanceof WolfActor ? a.wolf : a instanceof CreatureActor ? a.body : a.figure);
+
+/** Beasts and blots under the outline rule: the same body, drawn in charcoal until it can be cut. */
+class Sketch {
+  private readonly full = { value: 0 };
+  private readonly line = charcoalMaterial(this.full);
+  constructor(private readonly body: { mesh: THREE.SkinnedMesh; material: THREE.Material }) {
+    body.mesh.material = this.line;
+  }
+  update(e: Enemy, dt: number) {
+    this.full.value = damp(this.full.value, solid(e) ? 1 : 0, 22, dt);
+    const there = this.full.value > 0.97;
+    this.body.mesh.material = there ? this.body.material : this.line;
+    this.body.mesh.castShadow = this.full.value > 0.5;
+  }
+  dispose() {
+    this.line.dispose();
+  }
+}
 
 /** Every living thing on screen, kept in step with the simulation. */
 export class Actors {
   readonly group = new THREE.Group();
   readonly player = new PlayerActor();
   private readonly enemies = new Map<number, EnemyActor>();
+  private readonly sketches = new Map<number, Sketch>();
   private readonly people: { figure: Figure; id: string; yaw: number; met: number }[] = [];
 
   constructor(private readonly w: World) {
@@ -583,13 +602,15 @@ export class Actors {
       seen.add(e.id);
       let a = this.enemies.get(e.id);
       if (!a) {
-        a = actorFor(e.kind);
+        a = actorFor(e.kind, e.outline);
+        if (e.outline && !(a instanceof PersonActor)) this.sketches.set(e.id, new Sketch(bodyOf(a)));
         this.enemies.set(e.id, a);
         this.group.add(bodyOf(a).group);
       }
       if (a instanceof PersonActor) a.figure.distant = d > 45;
       // They slow down with the world, and the hero does not.
       a.update(e, dt * this.w.pace, time);
+      this.sketches.get(e.id)?.update(e, dt);
     }
     for (const [id, a] of this.enemies) {
       if (seen.has(id)) continue;
@@ -597,6 +618,8 @@ export class Actors {
       this.group.remove(g.group);
       (a instanceof PersonActor ? a : g).dispose();
       this.enemies.delete(id);
+      this.sketches.get(id)?.dispose();
+      this.sketches.delete(id);
     }
     for (const n of this.people) {
       const g = n.figure.group;

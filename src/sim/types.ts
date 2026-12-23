@@ -1,6 +1,7 @@
 import type { EnemyKind, Region } from './level';
 import type { Step } from './cultivation';
 import type { Vessels } from './meridians';
+import type { TwistId } from './twists';
 import type { Attack, StrikeShape } from './tuning';
 
 export interface Input {
@@ -131,6 +132,12 @@ export interface Enemy {
   rest: number;
   strafe: number;
   alert: boolean;
+  /** Only lines, except around the moment it strikes and while it reels. */
+  outline: boolean;
+  /** How much its health was brought up to the player's realm. */
+  tough: number;
+  /** How much its blows were brought up to the player's realm. */
+  brawn: number;
   /** Seconds of forward dash left. */
   dash: number;
   /** Where a leap starts and ends. */
@@ -207,7 +214,7 @@ export type GameEvent =
   | { type: 'tribulation'; gate: boolean } | { type: 'tribulationFailed' }
   | { type: 'breakthrough'; realm: number }
   | { type: 'insight'; amount: number } | { type: 'rankUp'; rank: number; step: Step } | { type: 'gate' }
-  | { type: 'repaint'; depth: number | null } | { type: 'deeper'; depth: number }
+  | { type: 'repaint'; depth: number | null; twist: TwistId | null; fresh: boolean } | { type: 'deeper'; depth: number }
   | { type: 'fly'; on: boolean } | { type: 'ride'; on: boolean } | { type: 'launch'; speed: number }
   | { type: 'echo'; x: number; y: number; z: number; toX: number; toY: number; toZ: number } | { type: 'echoed' }
   | { type: 'paint'; bridge: Painted } | { type: 'faded'; bridge: Painted }
@@ -244,6 +251,10 @@ export interface Save {
   vessels?: Vessels;
   /** Levels deep that beaten regions are painted, or null for as they were. */
   depth?: number | null;
+  twist?: TwistId | null;
+  /** The last few paintings, as region and twist. */
+  recent?: string[];
+  fresh?: boolean;
   /** The deepest level at which each region's boss was beaten. */
   deepest?: Partial<Record<Region['id'], number>>;
 }

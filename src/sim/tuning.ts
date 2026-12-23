@@ -329,6 +329,8 @@ export const TRIBULATION = {
   seconds: [16, 20, 24, 24, 24, 24, 24],
   /** The shorter storm before a new tier of the ladder. */
   gate: 13,
+  /** Seconds that a bolt thrown back takes off it. */
+  deflected: 1.2,
   /** Seconds between strikes at the start and at the end. */
   gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.86, 0.5], [0.86, 0.5], [0.92, 0.55], [0.92, 0.55]] as [number, number][],
   damageShare: 0.24,
@@ -345,11 +347,11 @@ export const DEATH_ESSENCE_LOSS = 0.15;
  * `floor` is the rank of a player who comes there from an old save, and `realm` the same for each realm.
  */
 export const RANKING = {
-  span: { valley: [0, 45], farbank: [48, 78], inkstone: [78, 105] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
-  floor: { valley: 0, farbank: 48, inkstone: 78 } as Record<'valley' | 'farbank' | 'inkstone', number>,
-  realm: [0, 8, 18, 32, 56, 66, 88, 98],
+  span: { valley: [0, 24], farbank: [27, 48], inkstone: [48, 66] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
+  floor: { valley: 0, farbank: 27, inkstone: 48 } as Record<'valley' | 'farbank' | 'inkstone', number>,
+  realm: [0, 5, 11, 20, 33, 40, 54, 60],
   /** How many levels above the player a region may be painted. */
   reach: 10,
 };
 /** Insight, in worth of a foe of the same rank. Common foes give as much as their essence. */
-export const INSIGHT = { boss: 300, first: 2, shade: 8, lotus: 60, stone: 40, beacon: 60, realm: 150 };
+export const INSIGHT = { boss: 60, story: 300, first: 0.12, shade: 8, lotus: 60, stone: 40, beacon: 60, realm: 150 };

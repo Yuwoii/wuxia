@@ -1,3 +1,5 @@
+import { TRIALS } from './sim/trials';
+import { twistOf } from './sim/twists';
 import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
@@ -346,7 +348,7 @@ export class Interface {
         case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : 'Your essence is full', `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
         case 'rest': this.say('You rest. The mountain stirs again behind you.'); break;
         case 'tribulation':
-          if (e.gate) this.words('破', `The gate of ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'The storm tests what you have become. Keep moving.', 3, '', WORDS.storm);
+          if (e.gate) this.words('破', TRIALS[this.w.tribulation!.trial].name, TRIALS[this.w.tribulation!.trial].hint, 4, '', TRIALS[this.w.tribulation!.trial].han);
           else this.words('劫', 'Tribulation', 'The sky objects. Keep moving.', 3);
           break;
         case 'hit': this.number(e.x, e.y, e.z, e.shown, e.heavy || e.killed); break;
@@ -358,8 +360,8 @@ export class Interface {
           } else this.climb(e.rank, e.step === 'level');
           break;
         case 'gate': this.words('', `You stand before ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'Sit at any shrine to break through. Nothing you gather is lost', 4, WORDS.storm); break;
-        case 'repaint': this.words('', e.depth === null ? 'As it was' : `Repainted at ${TIERS[place(e.depth * 3).tier].name} ${place(e.depth * 3).level + 1}`, e.depth === null ? '' : 'Its foes are stronger, and teach more', 4, WORDS.repaint); break;
-        case 'deeper': this.say('The deepest you have won here. It counts double.'); break;
+        case 'repaint': this.words('', e.depth === null ? 'As it was' : `Repainted at ${TIERS[place(e.depth * 3).tier].name} ${place(e.depth * 3).level + 1}`, e.depth === null ? '' : twistOf(e.twist) ? `${twistOf(e.twist)!.name}. ${twistOf(e.twist)!.rule}.` : 'Its foes are stronger, and teach more', e.twist ? 6 : 4, twistOf(e.twist)?.han ?? WORDS.repaint); break;
+        case 'deeper': this.say('The deepest you have won here. The mark is worth an eighth of a level.'); break;
         case 'tribulationFailed': this.say('The storm breaks you. Sit again when you are ready.'); break;
         case 'breakthrough': {
           const gifts = ['', 'Leap to the rooftops, and cut from afar with Crescent', 'Run on water, and break a circle of foes with Ripple', 'Ride your sword into the sky, and call down Sword Rain', 'Step through the air to any lamp you can see', 'Paint a bridge of ink, and cross before it runs', 'Ride your sword downhill, and leap from it at full speed', 'See what the painter only sketched. Ink it, and stand on it'];

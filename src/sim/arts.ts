@@ -1,6 +1,7 @@
 import { angleDelta, clamp, lerp, dist2, yawTo } from './math';
 import { aimTarget, cut, enter } from './player';
 import { AIR, ART, ENEMIES, FINISH, FLASH, INTENT, JUMP, MANUAL, REEL, RISE, SHADOW, TICK, TREAD } from './tuning';
+import { NIGHT } from './twists';
 import type { Enemy, Input, PlayerState } from './types';
 import type { World } from './world';
 
@@ -77,13 +78,17 @@ export function startArt(w: World, input: Input, ready: boolean, yaw: number): b
     }
   }
   if (p.wantAttack > 0 && ready && p.grounded) {
-    const e = w.enemies.find((o) => o.state === 'stagger' && (REEL[o.kind] || p.finishWait <= 0) && Math.abs(angleDelta(yaw, yawTo(p.x, p.z, o.x, o.z))) < 1.7
+    const e = w.enemies.find((o) => w.kneels(o) && (REEL[o.kind] || p.finishWait <= 0 || w.rule === 'edgeless' || w.unseen(o)) && Math.abs(angleDelta(yaw, yawTo(p.x, p.z, o.x, o.z))) < 1.7
       && dist2(p.x, p.z, o.x, o.z) < FINISH.reach + (w.manuals.has('lubushu') ? MANUAL.grave.reach : 0) + ENEMIES[o.kind].radius && Math.abs(o.y - p.y) < 1.5);
     const way = e && past(w, e);
     if (way) {
       p.finishWait = FINISH.wait;
       begin(w, 'finish', e, way);
       // It stays down for the whole of it.
+      if (w.unseen(e)) {
+        e.state = 'stagger';
+        w.sneaking = true;
+      }
       e.t = Math.min(e.t, 0.1);
       w.emit({ type: 'finish', enemy: e.id });
       return true;
@@ -198,7 +203,9 @@ export function stepArt(w: World): boolean {
             w.emit({ type: 'finished', enemy: e.id, x: e.x, y: e.y + ENEMIES[e.kind].height * 0.6, z: e.z });
             w.gainIntent(INTENT.finish);
           }
-          w.hitEnemy(e, at.damage * (flash ? w.bonus.flash : w.bonus.blade), flash ? FLASH.poise : 0, true);
+          const sneak = !flash && w.sneaking ? NIGHT.damage : 1;
+          w.sneaking = false;
+          w.hitEnemy(e, at.damage * sneak * (flash ? w.bonus.flash : w.bonus.blade), flash ? FLASH.poise : 0, true);
           // Whoever lives through it gets up again.
           if (!flash && e.state === 'stagger') {
             e.state = 'chase';

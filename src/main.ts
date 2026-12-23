@@ -15,7 +15,7 @@ import { Actors } from './view/actors';
 import { ChaseCamera } from './view/camera';
 import { Effects } from './view/fx';
 import { InkPass, keepMask, shared } from './view/ink';
-import { MOODS, setMood, type Mood } from './view/mood';
+import { MOODS, nightOf, setMood, type Mood } from './view/mood';
 import { Scenery } from './view/scenery';
 import { Signs } from './view/signs';
 
@@ -52,7 +52,7 @@ class Stage {
   readonly sun = new THREE.DirectionalLight();
   readonly sky = new THREE.HemisphereLight();
   readonly region;
-  private readonly mood: Mood;
+  private mood!: Mood;
   private readonly calm = new THREE.Color();
   private readonly from = new THREE.Vector3();
   private readonly before = new THREE.Vector3();
@@ -61,14 +61,7 @@ class Stage {
 
   constructor(readonly w: World) {
     this.region = w.region;
-    const m = (this.mood = MOODS[w.region.id]);
-    setMood(m, shared.uMist.value);
-    this.sun.color.set(m.sunLight);
-    this.from.set(...m.sunFrom);
-    this.calm.set(m.skyLight);
-    pass.uniforms.uMargin.value.setRGB(...m.margin);
-    this.sky.groundColor.set(m.groundLight);
-    this.sky.intensity = m.skyPower;
+    this.light();
     this.scenery = new Scenery(w, fine ? 1 : 0.4);
     this.signs = new Signs(w);
     this.actors = new Actors(w);
@@ -84,6 +77,19 @@ class Stage {
     this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.signs.group, this.actors.group, this.effects.group);
     if (fine) keepMask(this.scene);
     this.cut();
+  }
+
+  /** Sets the hour of the picture, which a repainting may change. */
+  light() {
+    const day = MOODS[this.region.id];
+    const m = (this.mood = this.w.rule === 'night' ? nightOf(day) : day);
+    setMood(m, shared.uMist.value);
+    this.sun.color.set(m.sunLight);
+    this.from.set(...m.sunFrom);
+    this.calm.set(m.skyLight);
+    pass.uniforms.uMargin.value.setRGB(...m.margin);
+    this.sky.groundColor.set(m.groundLight);
+    this.sky.intensity = m.skyPower;
   }
 
   /** Moves the camera at once, after a jump in place. */
@@ -222,6 +228,7 @@ ui.onRepaint = () => {
   // The new picture soaks through a blank sheet.
   sheet = 1;
   sheetGoal = 0;
+  stage.light();
   stage.cut();
   ui.handleEvents();
   sound.play(stage.w.events, stage.w);

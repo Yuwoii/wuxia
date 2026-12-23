@@ -3,6 +3,7 @@ import { FOES } from './lore/names';
 import { atGate, count, edge, LEVELS, need, place, PER_TIER, shown, spell, TOP } from './sim/cultivation';
 import { KNOTS, spent, VESSEL_MAX, VESSEL_TEXT } from './sim/meridians';
 import { REALMS } from './sim/tuning';
+import { FRESH, TWISTS, type TwistId, twistOf } from './sim/twists';
 import type { World } from './sim/world';
 
 /** The cultivation screen in the pause menu: where the player stands on the ladder, the vessels, and how deep the region is painted. */
@@ -23,7 +24,7 @@ const levelName = (depth: number) => {
 };
 
 /** The depth that the player is choosing, by region, until the region is repainted. */
-let choice: { region: string; depth: number } | null = null;
+let choice: { region: string; depth: number; twist: TwistId | null } | null = null;
 
 export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
   const again = () => {
@@ -54,7 +55,7 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     const t = VESSEL_TEXT[i];
     if (!open) return `<div class="vessel shut"><div>${zh(v.han)} ${v.name}<small>Opens with ${REALMS[i].name}</small></div></div>`;
     const knots = [t.ten, t.full].map((text, k) => `<li class="${n >= KNOTS[k] ? 'on' : ''}">At ${KNOTS[k]}: ${text}</li>`).join('');
-    const no = !w.points || n >= VESSEL_MAX ? 'disabled' : '';
+    const no = w.inCombat || !w.points || n >= VESSEL_MAX ? 'disabled' : '';
     return `<div class="vessel"><div>${zh(v.han)} ${v.name} <em>${n} of ${VESSEL_MAX}</em><small>${t.each} a point</small><div class="flow"><i style="transform:scaleX(${n / VESSEL_MAX})"></i></div><ul>${knots}</ul></div>
       <span><button data-key="one${i}" data-fill="${i}" data-n="1" ${no} aria-label="One point into ${v.name}">+1</button><button data-key="five${i}" data-fill="${i}" data-n="5" ${no} aria-label="Five points into ${v.name}">+5</button></span></div>`;
   }).join('');
@@ -71,8 +72,8 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     <p>${TREASURES[treasure].says} This tier is ${INKS[tier % 5].name} ink ${zh(INKS[tier % 5].han)}. Every tier is ten times the might of the one below.</p>
     <div class="tiers">${chips}</div>
     <h3>Eight vessels ${zh(WORDS.vessels)}</h3>
-    <p>Every level gives a point. <strong>${w.points} to spend.</strong> Taking them back is free.</p>
-    <div class="row small"><button class="second" data-key="even" data-even ${w.points ? '' : 'disabled'}>Spread evenly</button><button class="second" data-key="empty" data-empty ${spent(p.vessels) ? '' : 'disabled'}>Take all back</button></div>
+    <p>Every level gives a point. <strong>${w.points} to spend.</strong> ${w.inCombat ? 'They are held fast while enemies are near.' : 'Taking them back is free.'}</p>
+    <div class="row small"><button class="second" data-key="even" data-even ${w.points && !w.inCombat ? '' : 'disabled'}>Spread evenly</button><button class="second" data-key="empty" data-empty ${spent(p.vessels) && !w.inCombat ? '' : 'disabled'}>Take all back</button></div>
     <div class="vessels">${rows}</div>
     <h3>Depth of the painting ${zh(WORDS.depth)}</h3><div class="depth"></div>`;
 
@@ -99,21 +100,32 @@ function depths(root: HTMLElement, w: World, again: () => void, repainted: () =>
   }
   const own = Math.floor(w.player.rank / 3);
   const most = w.deepestAllowed;
-  if (choice?.region !== id) choice = { region: id, depth: w.deep ?? own };
+  if (choice?.region !== id) choice = { region: id, depth: w.deep ?? own, twist: w.twist };
   const c = choice;
   c.depth = Math.max(0, Math.min(most, c.depth));
   const apart = edge(c.depth * 3 + 1, w.player.rank);
   const feel = apart > 6 ? 'far beyond you' : apart > 2.2 ? 'much stronger than you' : apart > 1.15 ? 'stronger than you' : apart > 0.8 ? 'your equals' : apart > 0.25 ? 'weaker than you' : 'no match for you';
+  const master = arena && edge(c.depth * 3 + 2, w.player.rank);
+  const twist = twistOf(c.twist);
+  const waiting = TWISTS.find((t) => !w.knows(t.id));
+  const fresh = (t: TwistId | null) => !w.recent.includes(`${id} ${t ?? 'plain'}`);
+  const rules = [null, ...TWISTS.filter((t) => w.knows(t.id))].map((t) => `<button data-key="twist${t?.id ?? ''}" data-twist="${t?.id ?? ''}" aria-pressed="${c.twist === (t?.id ?? null)}">${zh(t?.han ?? WORDS.repaint)}<small>${t?.name ?? 'Plain'}</small>${fresh(t?.id ?? null) ? '<i>fresh</i>' : ''}</button>`).join('');
   const best = w.deepest[id];
   const busy = w.inCombat;
-  root.innerHTML = `<p>${name} is ${w.deep === null ? 'as the story left it' : `painted at ${levelName(w.deep)}`}. ${best === undefined ? `Beat ${arena?.name ?? 'the boss'} ${arena ? zh(FOES[arena.boss]) : ''} in a repainting for a lasting mark.` : `Deepest win: ${levelName(best)}.`}</p>
+  root.innerHTML = `<p>${name} is ${w.deep === null ? 'as the story left it' : `painted at ${levelName(w.deep)}${w.rule ? `, ${twistOf(w.rule)!.name}` : ''}`}. ${best === undefined ? `Beat ${arena?.name ?? 'the boss'} ${arena ? zh(FOES[arena.boss]) : ''} in a repainting for a lasting mark.` : `Deepest win: ${levelName(best)}.`}</p>
     <div class="dial"><button data-key="down10" data-by="-10" aria-label="A tier shallower">−10</button><button data-key="down1" data-by="-1" aria-label="A level shallower">−1</button>
-      <div><strong>${levelName(c.depth)}</strong><small>Foes here would be ${feel}</small></div>
+      <div><strong>${levelName(c.depth)}</strong><small>Foes here would be ${feel}${master ? `, the last of them ${master >= 1 ? `${master.toFixed(master < 10 ? 1 : 0)} times your might` : `${Math.max(1, Math.round(master * 100))}% of your might`}` : ''}</small></div>
       <button data-key="up1" data-by="1" ${c.depth >= most ? 'disabled' : ''} aria-label="A level deeper">+1</button><button data-key="up10" data-by="10" ${c.depth >= most ? 'disabled' : ''} aria-label="A tier deeper">+10</button></div>
+    <div class="rules">${rules}</div>
+    <p>${twist ? `${twist.rule}. ${twist.teach > 1 ? `Foes teach ${Math.round((twist.teach - 1) * 100)}% more.` : ''}` : 'Stronger foes, and no other change.'} <small>A fresh painting teaches ${Math.round((FRESH.bonus - 1) * 100)}% more: one that is not among your last ${FRESH.kept}.${waiting ? ` Next way to paint: ${waiting.name}, with ${TIERS[waiting.tier].name}.` : ''}</small></p>
     <div class="row small"><button class="go" data-key="paint" data-paint ${busy ? 'disabled' : ''}>Repaint ${name}</button><button class="second" data-key="match" data-match>Match my level</button>${w.deep === null ? '' : `<button class="second" data-key="calm" data-calm ${busy ? 'disabled' : ''}>As the story left it</button>`}</div>
     <p><small>${busy ? 'Not while enemies are near.' : 'You wake at the last shrine you rested at.'}</small></p>`;
   root.querySelectorAll<HTMLElement>('[data-by]').forEach((b) => (b.onclick = () => {
     c.depth += Number(b.dataset.by);
+    again();
+  }));
+  root.querySelectorAll<HTMLElement>('[data-twist]').forEach((b) => (b.onclick = () => {
+    c.twist = (b.dataset.twist || null) as TwistId | null;
     again();
   }));
   root.querySelector<HTMLElement>('[data-match]')!.onclick = () => {
@@ -121,7 +133,7 @@ function depths(root: HTMLElement, w: World, again: () => void, repainted: () =>
     again();
   };
   const paint = (depth: number | null) => () => {
-    if (w.repaint(depth)) repainted();
+    if (w.repaint(depth, c.twist)) repainted();
     else again();
   };
   root.querySelector<HTMLElement>('[data-paint]')!.onclick = paint(c.depth);
