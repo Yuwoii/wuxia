@@ -199,9 +199,9 @@ export const FARBANK: Region = {
   ],
   lamps: LAMPS, piers: PIERS, walls: [{ ...PAGODA, top: TOWER.top + 46 }], ceiling: 110,
   arena: {
-    x: 180, z: -140, r: 20, top: TOWER.top, boss: 'lastlamp', helper: 'moth', from: { x: 184, z: -148 }, narrow: 13, beacons: 5, name: 'The Last Lamplighter', opening: '"Everyone asks for the light. Nobody has ever asked the wick."',
-    phases: [['She puts out the small lamps', 'What rises from the wicks has wings'], ['Only her lamp is left', 'Stay inside its light']],
-    won: ['燈', 'The tower is lit', 'She has set down her pole. The gorge will be there in the morning.'],
+    x: 180, z: -140, r: 20, top: TOWER.top, boss: 'lastlamp', helper: 'moth', from: { x: 184, z: -148 }, narrow: 13, beacons: 5, name: 'The Last Lamplighter', opening: '"Ten thousand people sleep under my lamp. I have not slept for nine nights. Let it go dark!"',
+    phases: [['She puts out the small lamps', 'Paper moths rise from the wicks'], ['Only her lamp still burns', 'Stay inside its light']],
+    won: ['燈', 'The tower is lit', 'Song Wan lays down her pole and weeps. The gorge is safe.'],
   },
   ferry: { x: -206, z: riverAt(-206) - 25, to: 'valley' },
   onward: { x: -184, z: riverAt(-184) - 25, to: 'inkstone' },
@@ -211,26 +211,26 @@ export const FARBANK: Region = {
   npcs: [
     {
       id: 'lamplighter', name: 'Old Song, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,
-      after: ['I saw it from here. Seven floors, all of them lit.', 'She came down this morning and asked for tea. I said, I am glad you are here. It took me the whole pot to say it. Then we counted lamps.', 'There is an ice boat at the landing. The river should not have ice on it this month. Whoever sent it writes a hand like yours.'],
+      after: ['I saw it from here! All seven floors of the tower are lit!', 'Wan came home this morning. I asked her to forgive me, and we drank tea until noon.', 'There is a boat of ice at the landing. The river never freezes in this month, so somebody must have sent it for you. Be careful, young hero.'],
       talks: [
-        ['You came over the water. Nobody has come over the water since there was water. Have you eaten? You have not eaten.', 'You find us on the Double Ninth. We drink chrysanthemum wine, we climb the heights, we count heads. This year we counted twice.', 'Stay in the light after the bell. What the lamps do not touch is not always there in the morning.'],
-        ['Ten thousand lamps. I am the head of the Lampkeepers, so I light the first. The youngest lights the last, up in the tower. That is my daughter. Song Wan.', 'She has not lit it for nine nights. She wrote to me. It said, Father, I am tired. I corrected her brushwork and sent it back.', 'I would give the tower and the gorge with it to have that letter again.'],
-        ['Look up. That is not cloud. That is bare paper, and a flying sword finds nothing there to hold. Light the beacons, and the sky comes back in pieces.', 'You know where ink comes from? Lamps. We brush the soot from the bowls and pound it with glue, ten thousand strokes of the pestle. Every mountain you ever stood on was somebody\'s evening.'],
+        ['You came across the river? Nobody has come from the other side for months! You must be a master of lightness skill.', 'Today is the Double Ninth. We drink chrysanthemum wine and climb the heights with our families. This year many families are smaller.', 'Stay near the lamps after dark. Whatever stands outside their light may be gone in the morning.'],
+        ['I am the master of the Ten Thousand Lantern Guild. Each evening I light the first lamp, and my daughter Wan lights the last one, up in the tower.', 'The tower has been dark for nine nights. She wrote to me that she was tired. I scolded her for her handwriting and sent the letter back.', 'I was a bad father. Young hero, please bring my daughter home.'],
+        ['Look up. The sky there is bare paper, and no flying sword can cross it. Light the beacons, and the sky will come back.', 'The ink of this world is made from the soot of our lamps. If the lamps go out, nobody can paint back what the white has taken.'],
       ],
     },
     {
       id: 'tea', name: 'Mother Ha, tea seller', x: -56, z: riverAt(-56) - 36.4, yaw: 0,
       talks: [
-        ['Sit, sit. Chestnut or barley? Barley, for you. You look as if you have been struck by lightning.', 'Three times? Then two cups. And I tap the table for you, since your fingers are still shaking. That is how a guest says thank you here.'],
-        ['There were four bridges when I was a girl. I remember walking on the fourth, with a boy who had a kite. Nobody else does. Not the bridge, not the boy.', 'So I float a lamp for him. I write on it, the one with the kite. It always burns longest.'],
-        ['You have seen the snuffers? Black coats, quiet shoes. They were lampkeepers. They only wanted one night of sleep. Do not hate them. Do hit them.'],
+        ['Sit down, sit down! You look as if you have been struck by lightning. Drink this barley tea.', 'Three times? By real lightning? Then you are a cultivator! Have another cup, it is on the house.'],
+        ['There were four bridges here when I was a girl. I walked on the fourth one with a boy who had a kite. Nobody else remembers it now.', 'Every year I float a lamp for him. I do not know his name any more, so I write "the boy with the kite" on it.'],
+        ['Have you met the men in black who put out our lamps? They were lampkeepers once. The white has driven them mad. If you must fight them, do not kill them.'],
       ],
     },
     {
       id: 'bridgekeeper', name: 'Uncle Dao, bridge keeper', x: 45, z: riverAt(45) - 30, yaw: -1.2,
       talks: [
-        ['The terraces are the only way up on foot. The bridges start at the top.', 'Hold the rope. It is older than the town, and in a worse temper. And step in the middle. The sides are for ghosts, it is only polite.'],
-        ['I oil the planks and count them. One hundred and six. Tell me if you count fewer.', 'My surname is Dao. It means knife. In the rivers and lakes they called me Uncle Knife, and I was good at it. Now I am good at rope. Rope is harder.'],
+        ['The terraces are the only way up on foot. The bridges begin at the top.', 'Hold on to the rope, and walk in the middle. The wind has thrown better fighters than you into the gorge.'],
+        ['This bridge has a hundred and six planks. I check every one of them each morning. If you find one missing, tell me at once.', 'They called me Uncle Knife when I was young, and I killed men for silver. Then I met a monk on this bridge. I have looked after it for twenty years now.'],
       ],
     },
   ],

@@ -255,7 +255,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
   },
   // Hidden masters. Health is for the first realm: a duel gives them as much more as the player is stronger.
   leisandan: {
-    name: 'Lei Three-Loads', hp: 1850, speed: 4.6, radius: 0.55, height: 1.85, essence: 0, poise: 290, sight: 60, keep: 2.8, rest: [0.6, 1.2],
+    name: 'Iron Shoulder Lei Shan', hp: 1850, speed: 4.6, radius: 0.55, height: 1.85, essence: 0, poise: 290, sight: 60, keep: 2.8, rest: [0.6, 1.2],
     attacks: [
       atk({ name: 'sweep', size: 4.4, spread: 3, windup: 0.7, recover: 0.7, damage: 19, max: 4.2, weight: 2 }),
       atk({ name: 'load', shape: 'line', size: 7, spread: 1.6, windup: 0.85, recover: 0.8, damage: 23, min: 2.5, max: 7.5, dash: 15, weight: 2 }),
@@ -263,7 +263,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     ],
   },
   kuzhu: {
-    name: 'Sister Kuzhu', hp: 1700, speed: 5, radius: 0.45, height: 1.6, essence: 0, poise: 240, sight: 60, keep: 2.8, rest: [0.6, 1.2],
+    name: 'Abbess Kuzhu', hp: 1700, speed: 5, radius: 0.45, height: 1.6, essence: 0, poise: 240, sight: 60, keep: 2.8, rest: [0.6, 1.2],
     attacks: [
       atk({ name: 'brush', size: 3.8, spread: 2.4, windup: 0.5, recover: 0.12, damage: 17, max: 3.8, weight: 3, next: 'brush2' }),
       atk({ name: 'brush2', size: 4.2, spread: 2.6, windup: 0.4, recover: 0.75, damage: 19, max: 0, weight: 0, dash: 7 }),
@@ -272,7 +272,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     ],
   },
   yanjiu: {
-    name: 'Swallow Nine', hp: 1600, speed: 6.6, radius: 0.45, height: 1.7, essence: 0, poise: 200, sight: 60, keep: 2.6, rest: [0.35, 0.9],
+    name: 'Night Swallow Yan Jiu', hp: 1600, speed: 6.6, radius: 0.45, height: 1.7, essence: 0, poise: 200, sight: 60, keep: 2.6, rest: [0.35, 0.9],
     attacks: [
       atk({ name: 'slash', size: 3, spread: 2, windup: 0.45, recover: 0.1, damage: 15, max: 3.2, weight: 3, dash: 6, next: 'slash2' }),
       atk({ name: 'slash2', size: 3.2, spread: 2.2, windup: 0.32, recover: 0.7, damage: 15, max: 0, weight: 0, dash: 6 }),
@@ -281,7 +281,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     ],
   },
   liuwuxian: {
-    name: 'Liu No-String', hp: 1550, speed: 4, radius: 0.45, height: 1.8, essence: 0, poise: 220, sight: 60, keep: 5, rest: [0.7, 1.5],
+    name: 'Zither Ghost Liu Wuxian', hp: 1550, speed: 4, radius: 0.45, height: 1.8, essence: 0, poise: 220, sight: 60, keep: 5, rest: [0.7, 1.5],
     attacks: [
       atk({ name: 'note', size: 3.6, spread: 2, windup: 0.5, recover: 0.6, damage: 19, max: 3.6, weight: 2 }),
       atk({ name: 'draw', shape: 'line', size: 12, spread: 1.8, windup: 1.1, recover: 1, damage: 36, min: 3, max: 13, dash: 40, weight: 3 }),
@@ -289,7 +289,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     ],
   },
   lubushu: {
-    name: 'Lu Writes-Nothing', hp: 1800, speed: 4.8, radius: 0.45, height: 1.8, essence: 0, poise: 290, sight: 60, keep: 3.4, rest: [0.5, 1.1],
+    name: 'Iron Brush Lu Bushu', hp: 1800, speed: 4.8, radius: 0.45, height: 1.8, essence: 0, poise: 290, sight: 60, keep: 3.4, rest: [0.5, 1.1],
     attacks: [
       atk({ name: 'heng', shape: 'line', size: 15, spread: 2.2, windup: 0.85, recover: 0.8, damage: 23, min: 3.5, max: 16, weight: 2 }),
       atk({ name: 'pie', size: 4.8, spread: 2.2, windup: 0.65, recover: 0.12, damage: 17, max: 4.8, weight: 3, next: 'na' }),

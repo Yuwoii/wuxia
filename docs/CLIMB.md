@@ -102,7 +102,7 @@ favourite never dies. Deeds count from the first minute; the choice of a sword o
 | ■ 短褐 Porter's Jacket | A blow does not stop a herb | the start |
 | ■ 長袖 Flowing Sleeve Robe | A dodge cuts short what follows a technique | all three techniques in one fight |
 | ■ 素衣 Plain White Robe | Blocking is paid in sword intent before qi | beat a boss without herbs |
-| Grey Monk's Robe | A dodge through burning ground puts it out | beat Sister Kuzhu with three thrown-back blows |
+| Grey Monk's Robe | A dodge through burning ground puts it out | beat Abbess Kuzhu with three thrown-back blows |
 | Rope Runner's Robe | After a wall or a head, the next plunge is twice as wide | in the gorge, cross it by rope and wall alone |
 | Paper Robe | Hold Jump to glide | reach a marked stone from the terrace of the lake |
 
