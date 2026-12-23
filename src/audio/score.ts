@@ -19,8 +19,10 @@ export interface Scene {
   phase: number;
   /** How far through a tribulation, 0..1. */
   storm: number;
-  /** The painting is finished. */
+  /** This region's boss is beaten, and its painting is finished. */
   whole: boolean;
+  /** In Lantern Gorge, whose fights have a tune of their own. */
+  gorge: boolean;
 }
 
 // D minor pentatonic, as a guzheng is often tuned. Step 0 is D3 and step 5 is D4.
@@ -178,7 +180,9 @@ const PLACES: Record<Place, Song> = {
   peak: { beat: 0.5, bar: 8, hush: [6, 10], songs: [[v('X1', 'zheng', 'drone')], [v('X2', 'flute', 'none')]] },
 };
 
+/** Each region's tune from end to end, for when its boss is beaten. */
 const WHOLE: Verse[] = [v('M1', 'zheng', 'broken'), v('M2', 'both', 'broken'), v('M3', 'flute', 'roll'), v('M4', 'both', 'roll'), v('M3', 'both', 'roll'), v('M4', 'zheng', 'sparse')];
+const ALL_LAMPS: Verse[] = [v('N1', 'lute', 'row'), v('N2', 'duet', 'row'), v('N3', 'both', 'broken'), v('N1', 'duet', 'roll'), v('N3', 'fiddle', 'roll'), v('N1', 'lute', 'lamps')];
 
 /** Drum patterns in sixteenths. Capitals are accents. */
 interface Beat {
@@ -186,11 +190,14 @@ interface Beat {
   tom: string;
   block: string;
 }
-const BEATS: Record<'low' | 'mid' | 'high' | 'fill' | 'heavy', Beat> = {
+const BEATS: Record<'low' | 'mid' | 'high' | 'fill' | 'heavy' | 'skip' | 'race', Beat> = {
   low: { drum: 'X.......x.......', tom: '......x.....x.x.', block: '....x.......x...' },
   mid: { drum: 'X.....x.x..x....', tom: '...x....X.....xx', block: '....x..x....x...' },
   high: { drum: 'X..x..X.x..x..x.', tom: '..x.x..xX.x.xxxx', block: 'x...x.x.x...x.xx' },
   heavy: { drum: 'X.......X..x....', tom: '......xx......x.', block: '............x...' },
+  // The gorge counts three, three, two.
+  skip: { drum: 'X.....x.....x...', tom: '...x....X..x..x.', block: 'x..x..x.x..x..x.' },
+  race: { drum: 'X..x..X.x..x..X.', tom: '..xx.xx.X.xx.xxx', block: 'x..x..x.x..x..x.' },
   fill: { drum: 'X...x...X.X.X.X.', tom: 'x.xxX.xxX.xxXxXX', block: 'x...x...x...x...' },
 };
 
@@ -203,10 +210,29 @@ const RIFFS: Part[] = [
   P('DFGDDFAD', 7, 3, 8, 1, 10, 4, 9, 2, 8, 1, 7, 1, 8, 4, REST, 4, 7, 2, 6, 2, 5, 6, REST, 2, 10, 1, 10, 1, 11, 2, 13, 4, 11, 2, 10, 1, 9, 1, 11, 4, 8, 2, 10, 2, 9, 2, 8, 2, 10, 6, REST, 2),
 ];
 
-const BOSS: { beat: number; beats: (keyof typeof BEATS)[]; tunes: string[]; lead: Verse['lead']; up: number }[] = [
+/** The same for the gorge: scraps of Ten Thousand Lamps. */
+const LAMP_RIFFS: Part[] = [
+  P('GGCFGDCG', 7, 3, 9, 1, 10, 2, 9, 2, REST, 8, 9, 2, 10, 1, 9, 1, 7, 4, 8, 3, 6, 1, 8, 4, 7, 3, 9, 1, 10, 2, 12, 2, REST, 4, 10, 2, 8, 2, 9, 2, 7, 1, 6, 1, 4, 4, 7, 6, REST, 2),
+  P('GFCGFCDG', 10, 3, 12, 1, 10, 4, 11, 2, 10, 1, 9, 1, 8, 4, REST, 4, 9, 2, 7, 2, 7, 6, REST, 2, 8, 1, 8, 1, 9, 2, 11, 4, 9, 2, 10, 1, 9, 1, 7, 4, 8, 2, 10, 2, 12, 1, 10, 1, 8, 2, 7, 6, REST, 2),
+];
+
+interface Stage {
+  beat: number;
+  beats: (keyof typeof BEATS)[];
+  tunes: string[];
+  lead: Verse['lead'];
+  up: number;
+}
+const BOSS: Stage[] = [
   { beat: 0.146, beats: ['heavy', 'heavy', 'heavy', 'mid'], tunes: ['M1', 'M2', 'M1', 'M4'], lead: 'fiddle', up: 0 },
   { beat: 0.117, beats: ['mid', 'mid', 'high', 'mid'], tunes: ['M3', 'M4', 'M2', 'M1'], lead: 'both', up: 0 },
   { beat: 0.104, beats: ['high', 'mid', 'high', 'high'], tunes: ['M2', 'M3', 'M2', 'M4'], lead: 'fiddle', up: 1 },
+];
+/** The Last Lamplighter: slow and wide while the lamps burn, then the tune itself, then the tune with holes in it. */
+const LAMPLIGHTER: Stage[] = [
+  { beat: 0.15, beats: ['heavy', 'skip', 'heavy', 'skip'], tunes: ['H1', 'N1', 'H2', 'N1'], lead: 'duet', up: 0 },
+  { beat: 0.121, beats: ['skip', 'skip', 'race', 'skip'], tunes: ['N1', 'N2', 'N3', 'N2'], lead: 'both', up: 0 },
+  { beat: 0.108, beats: ['race', 'skip', 'race', 'race'], tunes: ['N2', 'N3', 'N2', 'N1'], lead: 'fiddle', up: 1 },
 ];
 
 export class Score {
@@ -259,25 +285,52 @@ export class Score {
    * The notes go to the given bus, over the music that this silences. Returns how long it takes.
    */
   kindle(bus: Bus, lit: number, all: number) {
-    const beat = 0.29;
-    const at = this.synth.ctx.currentTime + 1.1;
-    const { tune } = TUNES.N1;
     const whole = lit >= all;
-    const end = whole ? 32 : Math.min(lit, 4) * 8;
+    return this.proclaim(bus, 'N1', 1.1, whole ? 32 : Math.min(lit, 4) * 8, whole);
+  }
+
+  /** The tower is lit. The beacons only ever gave the tune's first line; this is its last, and it comes home. */
+  crown(bus: Bus, after: number) {
+    const { tune, chords } = TUNES.N3;
+    const beat = 0.29;
+    const at = this.synth.ctx.currentTime + after;
+    const seconds = this.proclaim(bus, 'N3', after, 32, true, 1.5);
+    // Everybody plays: the flute above the fiddle, and strings rolling underneath.
+    let pos = 0;
+    const high: Tone[] = [];
+    for (const [step, len] of tune) {
+      if (step !== REST) high.push({ at: pos * beat, dur: len * beat, midi: note(step + 5) });
+      pos += len;
+    }
+    this.synth.line(bus, 'flute', at, high, 0.1, 0.18);
+    [...chords].forEach((name, i) => {
+      const [a, b, c] = CHORDS[name];
+      this.synth.drone(bus, at + i * 8 * beat, 8.8 * beat, note(a - 5), 0.09, 800);
+      [a, b, c, a + 5, c, b, a, b].forEach((n, k) => this.synth.shot(bus, 'zheng', note(n), { at: at + (i * 8 + k) * beat, gain: k ? 0.2 : 0.42, pan: (n - 5) * 0.05, wet: 0.25 }));
+    });
+    for (const [i, bar] of [0, 1, 2, 3, 3.5].entries()) this.synth.shot(bus, 'drum', 0, { at: at + bar * 8 * beat, gain: 0.42 + i * 0.06, wet: 0.25 });
+    this.synth.shot(bus, 'cymbal', 0, { at: at + 28 * beat, gain: 0.3, wet: 0.4 });
+    return seconds;
+  }
+
+  /** Plays the first `end` eighths of a tune on glass and strings, `after` seconds from now, over a silence. */
+  private proclaim(bus: Bus, name: string, after: number, end: number, sung: boolean, loud = 1) {
+    const beat = 0.29;
+    const at = this.synth.ctx.currentTime + after;
     const notes: Tone[] = [];
     let pos = 0;
-    for (const [step, len] of tune) {
+    for (const [step, len] of TUNES[name].tune) {
       if (pos >= end) break;
       if (step !== REST) {
         const t = at + pos * beat;
-        this.synth.shot(bus, 'chime', note(step + 5), { at: t, gain: 0.1, wet: 0.35 });
-        this.synth.shot(bus, 'zheng', note(step), { at: t, gain: 0.34, wet: 0.3 });
+        this.synth.shot(bus, 'chime', note(step + 5), { at: t, gain: 0.1 * loud, wet: 0.35 });
+        this.synth.shot(bus, 'zheng', note(step), { at: t, gain: 0.34 * loud, wet: 0.3 });
         notes.push({ at: pos * beat, dur: len * beat, midi: note(step) });
       }
       pos += len;
     }
-    if (whole) this.synth.line(bus, 'fiddle', at, notes, 0.12, -0.15);
-    const seconds = 1.1 + end * beat;
+    if (sung) this.synth.line(bus, 'fiddle', at, notes, 0.12 * loud, -0.15);
+    const seconds = after + end * beat;
     this.hold(seconds + 3);
     return seconds;
   }
@@ -370,10 +423,11 @@ export class Score {
     if (this.verse >= this.song.length) {
       this.place = s.place;
       this.verse = 0;
+      const whole = s.gorge ? ALL_LAMPS : WHOLE;
       if (this.finale) {
-        this.song = WHOLE;
+        this.song = whole;
         this.finale = false;
-      } else if (s.whole && Math.random() < 0.5) this.song = WHOLE;
+      } else if (s.whole && Math.random() < 0.5) this.song = whole;
       else {
         const list = PLACES[s.place].songs;
         const n = this.turn[s.place] ?? 0;
@@ -382,7 +436,7 @@ export class Score {
       }
       this.open(s.place === 'peak' || s.place === 'tower' ? 0.7 : s.place === 'village' || s.place === 'town' ? 0.26 : 0.42);
     }
-    const p = this.song === WHOLE ? PLACES.village : PLACES[this.place];
+    const p = this.song === WHOLE ? PLACES.village : this.song === ALL_LAMPS ? PLACES.town : PLACES[this.place];
     const verse = this.song[this.verse++];
     const part = TUNES[verse.tune];
     const at = this.next;
@@ -548,9 +602,10 @@ export class Score {
     const step = 0.119;
     const at = this.next;
     const n = this.bar % 8;
-    const riff = RIFFS[this.riff % RIFFS.length];
+    const riffs = s.gorge ? LAMP_RIFFS : RIFFS;
+    const riff = riffs[this.riff % riffs.length];
     const hot = s.heat > 0.6;
-    this.drums(n === 7 ? BEATS.fill : hot ? BEATS.high : s.heat > 0.3 || this.bar >= 8 ? BEATS.mid : BEATS.low, at, step, 0.9);
+    this.drums(n === 7 ? BEATS.fill : hot ? BEATS[s.gorge ? 'race' : 'high'] : s.heat > 0.3 || this.bar >= 8 ? BEATS[s.gorge ? 'skip' : 'mid'] : BEATS.low, at, step, 0.9);
     this.lutes(riff.chords[n], hot ? 1 + (n % 2) : n % 2, at, step, 0.42);
     if (n === 0) {
       if (this.bar) this.synth.shot(this.bus!, 'cymbal', 0, { at, gain: 0.16, pan: 0.3, wet: 0.2 });
@@ -558,7 +613,8 @@ export class Score {
       // Rest from the tune every third time round, so that it does not wear out.
       const round = Math.floor(this.bar / 8);
       if (round % 3 !== 2) {
-        const verse: Verse = { tune: '', lead: hot ? 'both' : round % 2 ? 'flute' : 'zheng', under: 'none' };
+        const lead = s.gorge ? (hot ? 'duet' : round % 2 ? 'fiddle' : 'lute') : hot ? 'both' : round % 2 ? 'flute' : 'zheng';
+        const verse: Verse = { tune: '', lead, under: 'none' };
         this.lead(verse, riff.tune, at, step * 2, 0.95);
       }
     }
@@ -587,7 +643,7 @@ export class Score {
   }
 
   private boss(s: Scene) {
-    const b = BOSS[Math.min(2, s.phase)];
+    const b = (s.gorge ? LAMPLIGHTER : BOSS)[Math.min(2, s.phase)];
     const at = this.next;
     const n = this.bar % 16;
     const verse = Math.floor(n / 4);
@@ -596,6 +652,11 @@ export class Score {
     this.bar++;
     this.next = at + 16 * b.beat;
     // In the last phase the music is rubbed out too: a bar with one note left in it.
+    if (s.gorge && s.phase === 2 && n % 8 === 7) {
+      // Here twice as often, and the note is glass, because her blows ring the bell.
+      this.synth.shot(bus, 'chime', note(n === 15 ? 12 : 15), { at, gain: 0.2, wet: 0.6 });
+      return;
+    }
     if (s.phase === 2 && n === 15) {
       this.synth.shot(bus, 'bell', 0, { at, gain: 0.3, rate: 2, wet: 0.5 });
       return;
@@ -606,7 +667,8 @@ export class Score {
     else if (n % 4 === 0) this.synth.shot(bus, 'bright', 0, { at, gain: 0.15, glide: 2, pan: 0.3, wet: 0.2 });
     if (n % 2 === 0) this.synth.drone(bus, at, b.beat * 34, note(CHORDS[part.chords[n % 4]][0] - 5), s.phase === 0 ? 0.1 : 0.06, 900);
     if (n % 4 === 0) {
-      const tune = s.phase === 2 && n === 12 ? part.tune.filter((_, i, all) => all.slice(0, i).reduce((x, [, l]) => x + l, 0) < 24) : part.tune;
+      const holed = s.phase === 2 && (n === 12 || (s.gorge && n === 4));
+      const tune = holed ? part.tune.filter((_, i, all) => all.slice(0, i).reduce((x, [, l]) => x + l, 0) < 24) : part.tune;
       this.lead({ tune: '', lead: b.lead, under: 'none', up: b.up }, tune, at, b.beat * 2, 1.15);
     }
   }

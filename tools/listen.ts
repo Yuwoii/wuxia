@@ -46,15 +46,29 @@ const SHEET: string[] = [
   `{type:'stagger',enemy:1}`, `{type:'rest',shrine:0}`, `{type:'tribulation'}`, `{type:'tribulationFailed'}`, `{type:'breakthrough',realm:1}`,
   `{type:'fly',on:true}`, `{type:'fly',on:false}`, `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossDown'}`, `{type:'talk',name:'',lines:[]}`, `{type:'notice',text:''}`, `{type:'died'}`, `{type:'respawn'}`, `{type:'travel',region:'farbank'}`,
 ];
-const sheet = `(w, t, first) => {
-  const list = [${SHEET.join(',')}];
+/** The same for the gorge. `by` says whose attack it is. */
+const windup = (by: string, name: string, wait: number, heavy = false) => `{type:'windup',enemy:1,name:'${name}',by:'${by}',wait:${wait},heavy:${heavy}}`;
+const blow = (by: string, shape: string, size: number, heavy = false) => `{type:'strike',by:'${by}',strike:{shape:'${shape}',kind:'blade',owner:1,size:${size},heavy:${heavy}}}`;
+const GORGE_SHEET: string[] = [
+  ...['snuffer', 'moth', 'husk'].map((by) => `{type:'alert',enemy:1,by:'${by}'}`),
+  windup('snuffer', 'hook', 0.85), blow('snuffer', 'line', 6), windup('snuffer', 'douse', 1.1, true), blow('snuffer', 'circle', 4.4, true),
+  windup('moth', 'dive', 0.65), blow('moth', 'line', 8), windup('moth', 'dust', 0.8), blow('moth', 'circle', 3.6),
+  windup('husk', 'gaze', 0.95), `{type:'shoot',kind:'orb',by:'husk'}`, windup('husk', 'flare', 1, true), blow('husk', 'circle', 4.2, true),
+  ...['snuffer', 'moth', 'husk'].map((by) => `{type:'hit',by:'${by}',enemy:1,heavy:false,killed:true,x:0,y:0,z:0,damage:10}`),
+  windup('lastlamp', 'sweep', 0.62), blow('lastlamp', 'arc', 5.4), windup('lastlamp', 'lance', 0.75), blow('lastlamp', 'line', 12), windup('lastlamp', 'wheel', 0.8), blow('lastlamp', 'circle', 5.6),
+  windup('lastlamp', 'toll', 1.05, true), blow('lastlamp', 'circle', 7.5, true), windup('lastlamp', 'lamps', 0.9), blow('lastlamp', 'circle', 2.3),
+  `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossPhase',phase:2}`,
+];
+const sheet = (list: string[]) => `(w, t, first) => {
+  const list = [${list.join(',')}];
   const p = w.player;
   if (first) { w.enemies.splice(1); window.sheetNext = 0; }
   const foe = w.enemies[0];
   foe.id = 1; foe.x = p.x + 2; foe.z = p.z; foe.y = p.y;
   if (t < window.sheetNext * 2.5 + 0.3 || window.sheetNext >= list.length) return [];
   const e = list[window.sheetNext++];
-  if (e.type === 'strike') Object.assign(e.strike, { x: p.x + 1, y: p.y, z: p.z, size: 3 });
+  if (e.by) Object.assign(foe, { kind: e.by, windup: e.wait, attack: { name: e.name, heavy: e.heavy } });
+  if (e.type === 'strike') e.strike = { size: 3, ...e.strike, x: p.x + 1, y: p.y, z: p.z };
   if (e.type === 'hit') { e.x = p.x + 2; e.z = p.z; }
   return [e];
 }` as unknown as Scene['each'];
@@ -64,8 +78,14 @@ const boss = (phase: number) => `(w) => {
   if (!w.boss) { w.enemies = []; const enemy = w.spawn('abbot', 28, -158, 120); enemy.alert = true; w.boss = { enemy, phase: ${phase}, floor: 31 }; }
 }` as unknown as Scene['each'];
 
+const lamplighter = (phase: number) => `(w) => {
+  const p = w.player; p.x = 180; p.z = -136; p.y = 67;
+  if (!w.boss) { w.enemies = []; const enemy = w.spawn('lastlamp', 184, -148, 70); enemy.alert = true; w.boss = { enemy, phase: ${phase}, floor: 13 }; }
+}` as unknown as Scene['each'];
+
 const SCENES: Scene[] = [
-  { name: 'events', seconds: SHEET.length * 2.5 + 3, dry: true, each: sheet },
+  { name: 'events', seconds: SHEET.length * 2.5 + 3, dry: true, each: sheet(SHEET) },
+  { name: 'gorge-events', seconds: GORGE_SHEET.length * 2.5 + 3, dry: true, region: 'farbank', each: sheet(GORGE_SHEET) },
   { name: 'village', seconds: 90, each: still(0, 170) },
   { name: 'forest', seconds: 90, each: still(-90, 58) },
   { name: 'stairs', seconds: 90, realm: 1, each: still(-63, -85) },
@@ -88,6 +108,36 @@ const SCENES: Scene[] = [
   { name: 'gorge-terraces', seconds: 60, region: 'farbank', each: still(104, -52) },
   { name: 'gorge-bell', seconds: 60, region: 'farbank', each: still(6, 96) },
   { name: 'gorge-tower', seconds: 60, region: 'farbank', each: still(180, -138) },
+  {
+    name: 'gorge-fight', seconds: 60, region: 'farbank',
+    // As in the valley: calm, a fight from 8 to 45 seconds, and calm.
+    each: ((w, t, first) => {
+      const p = w.player;
+      if (first) { w.enemies.splice(3); p.x = 98; p.z = -52; p.y = w.floor(98, -52, 60); }
+      for (const e of w.enemies) { e.x = p.x + 5; e.z = p.z + 3; e.alert = t > 8 && t < 45; }
+    }) as Scene['each'],
+  },
+  { name: 'gorge-boss1', seconds: 50, realm: 5, region: 'farbank', each: lamplighter(0) },
+  { name: 'gorge-boss2', seconds: 50, realm: 5, region: 'farbank', each: lamplighter(1) },
+  { name: 'gorge-boss3', seconds: 50, realm: 5, region: 'farbank', each: lamplighter(2) },
+  {
+    name: 'gorge-play-boss', seconds: 150, realm: 5, region: 'farbank', bot: 'steady',
+    // The whole fight, from the first gong to the lit tower. She is weakened, so that it fits.
+    each: ((w, _t, first) => {
+      const p = w.player;
+      if (first) {
+        for (const b of w.region.beacons!) w.litBeacons.add(b.id);
+        w.enemies = [];
+        p.x = 178; p.z = -134; p.y = w.floor(178, -134, 80);
+      }
+      if (w.boss) {
+        const { enemy } = w.boss;
+        if (enemy.maxHp > 4000) enemy.hp = enemy.maxHp = 4000;
+        p.hp = Math.max(p.hp, 60);
+      }
+      return w.events;
+    }) as Scene['each'],
+  },
   {
     name: 'gorge-bridge', seconds: 50, region: 'farbank',
     // Walks over the long bridge, stops in the middle, and runs on.
@@ -168,7 +218,8 @@ await server.listen();
 const base = `http://localhost:${(server.httpServer!.address() as { port: number }).port}`;
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 mkdirSync(folder, { recursive: true });
-if ('events'.includes(only)) writeFileSync(`${folder}/events.txt`, SHEET.map((s, i) => `${(i * 2.5 + 0.3).toFixed(1)} ${s.replace(/type:|[{}']/g, '')}`).join('\n'));
+for (const [name, list] of [['events', SHEET], ['gorge-events', GORGE_SHEET]] as const)
+  if (name.includes(only)) writeFileSync(`${folder}/${name}.txt`, list.map((s, i) => `${(i * 2.5 + 0.3).toFixed(1)} ${s.replace(/type:|[{}']/g, '')}`).join('\n'));
 
 async function render(s: Scene) {
   const page = await browser.newPage();
@@ -197,6 +248,7 @@ async function record(s: Scene, each: Scene['each'] | null, rate: number) {
   const { Sound } = await load('/src/audio.ts');
   const { World } = await load('/src/sim/world.ts');
   const { Bot, SKILLS } = await load('/src/sim/bot.ts');
+  const { GorgeBot } = await load('/src/sim/gorgebot.ts');
   // The same dice on every run, so that two versions can be compared.
   let seed = 7;
   Math.random = () => {
@@ -207,7 +259,7 @@ async function record(s: Scene, each: Scene['each'] | null, rate: number) {
   Object.defineProperty(ctx, 'state', { get: () => 'running' });
   Object.assign(window, { AudioContext: function () { return ctx; } });
   const w: World = new World(3, { version: 1, realm: s.realm ?? 0, essence: 0, herbs: 5, shrine: s.shrine ?? -1, lotuses: [], bossDown: false, met: true, time: 0, region: s.region });
-  const bot = s.bot ? new Bot(w, SKILLS[s.bot]) : null;
+  const bot = s.bot ? new (s.region === 'farbank' ? GorgeBot : Bot)(w, SKILLS[s.bot]) : null;
   const sound: Sound = new Sound();
   sound.start();
   let ticks = 0;
@@ -218,6 +270,7 @@ async function record(s: Scene, each: Scene['each'] | null, rate: number) {
     if (bot) w.step(bot.think());
     const events = each?.(w, ctx.currentTime, !ticks) ?? (bot ? w.events : []);
     for (const e of events) heard[e.type] = (heard[e.type] ?? 0) + 1;
+    for (const e of events) if (/^boss/.test(e.type)) heard[`${e.type} at ${ctx.currentTime.toFixed(0)}s`] = 1;
     const t0 = performance.now();
     sound.play(events, w);
     if (!s.dry) sound.update(w, w.player.yaw);

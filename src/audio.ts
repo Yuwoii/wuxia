@@ -25,6 +25,9 @@ const LAMP_TUNE = [7, 9, 10, 9, 8, 7, 9, 8, 6, 8, 9, 7];
 
 const KINDS_WITH_BLADES: EnemyKind[] = ['bandit', 'shade'];
 
+/** How much each enemy near the player drives the fight's music. */
+const HEAT: Partial<Record<EnemyKind, number>> = { guardian: 0.65, wolf: 0.2, snuffer: 0.38, moth: 0.2 };
+
 export class Sound {
   private ctx: AudioContext | null = null;
   private master!: GainNode;
@@ -62,6 +65,7 @@ export class Sound {
   private ladder = 0;
   private lampNote = 0;
   private nextDrip = 0;
+  private nextWing = 0;
   volume = 0.8;
 
   /** Browsers allow sound only after a tap or key. */
@@ -203,13 +207,18 @@ export class Sound {
         case 'hit': {
           if (!this.free('hit', 0.03)) break;
           const at = this.hear(w, e.x, e.z);
-          const stone = find(e.enemy)?.kind === 'guardian';
+          const struck = find(e.enemy)?.kind;
+          const stone = struck === 'guardian';
           if (stone) this.one('stone', 2, at, e.heavy ? 0.8 : 0.65);
           if (e.heavy) {
             this.one('gash', 2, at, stone ? 0.6 : 0.95);
             this.dip(0.7, 0.12);
           } else this.one('cut', 3, at, stone ? 0.4 : 0.8);
-          if (e.killed) this.one('burst', 1, at, 0.6, { at: t + 0.04, wet: 0.2 });
+          if (struck === 'moth') this.one('flutter', 2, at, 0.35, { rate: 1.2 });
+          else if (struck === 'husk') this.one('lamp', 2, at, 0.5, { rate: 1.3 });
+          if (e.killed) this.one('burst', 1, at, struck === 'moth' ? 0.4 : 0.6, { at: t + 0.04, wet: 0.2, rate: struck === 'moth' ? 1.4 : 1 });
+          // The light inside goes out.
+          if (e.killed && (struck === 'husk' || struck === 'moth')) this.one('snuff', 1, at, 0.4, { at: t + 0.12, wet: 0.2 });
           break;
         }
         case 'hurt':
@@ -264,6 +273,7 @@ export class Sound {
         case 'windup': { const foe = find(e.enemy); if (foe) this.windup(foe, w, t); break; }
         case 'shoot':
           if (e.kind === 'arrow') { if (this.free('arrow', 0.04)) this.one('bow', 1, this.from(w, 'archer'), 0.7); }
+          else if (e.kind === 'orb' && w.region.id === 'farbank') this.spark(w, t);
           else if (e.kind === 'orb') { const at = this.from(w, 'wraith'); this.one('splash', 3, at, 0.35, { rate: 0.8 }); synth.tone(fx, t, 0.4, 320, 760, 0.1 * at.gain, 'sine', 0.02, at.pan); }
           else if (e.kind === 'sword') { if (this.free('sword', 0.045)) synth.shot(fx, 'chime', midi(13 + Math.floor(Math.random() * 6)), { gain: 0.1, pan: Math.random() - 0.5, wet: 0.2, rate: 1 }); }
           break;
@@ -290,6 +300,11 @@ export class Sound {
         case 'bossStart':
           this.score.hold(2.2);
           synth.shot(fx, 'gong', 0, { gain: 0.9, wet: 0.3 });
+          if (w.region.id === 'farbank') {
+            this.darken(t + 0.3, 5);
+            synth.line(fx, 'fiddle', t + 0.5, [{ at: 0, dur: 0.5, midi: 74 }, { at: 0.5, dur: 1.1, midi: 67 }], 0.12);
+            break;
+          }
           this.one('boom', 1, HERE, 0.5);
           synth.line(fx, 'fiddle', t + 0.5, [{ at: 0, dur: 0.5, midi: 69 }, { at: 0.5, dur: 1.1, midi: 62 }], 0.12);
           break;
@@ -297,10 +312,17 @@ export class Sound {
           synth.shot(fx, 'gong', 0, { gain: 0.85, rate: 1.1, wet: 0.3 });
           synth.shot(fx, 'bright', 0, { gain: 0.3, glide: 4, wet: 0.3 });
           this.dip(0.3, 1.2);
+          if (w.region.id === 'farbank') {
+            this.darken(t + 0.15, e.phase === 1 ? 7 : 4);
+            // Wings rise from the wicks. Later the dark closes in, and is heard coming.
+            if (e.phase === 1) for (const pan of [-0.5, 0.5]) synth.shot(fx, 'flutter', pan > 0 ? 1 : 0, { at: t + 0.9 + pan * 0.2, gain: 0.45, pan, rate: 0.85, wet: 0.2 });
+            else synth.swell(fx, t + 0.4, 4.2, 900, 170, 0.8, 0.4);
+          }
           break;
         case 'breakthrough': this.triumph(t, e.realm, w.region.id); break;
         case 'bossDown':
-          this.triumph(t, 3, 'valley');
+          if (w.region.id === 'farbank') this.towerLit(t);
+          else this.triumph(t, 3, 'valley');
           this.score.finish();
           break;
         case 'fly':
@@ -362,7 +384,12 @@ export class Sound {
     if (e.kind === 'wolf') this.one('growl', 1, at, 0.6, { rate: 0.85 });
     else if (e.kind === 'guardian') this.one('stone', 2, at, 0.6, { rate: 0.6, wet: 0.3 });
     else if (e.kind === 'wraith') this.synth.tone(this.fx, t, 0.9, 494, 370, 0.12 * at.gain, 'sine', 0.2, at.pan);
-    else if (e.kind !== 'abbot') for (const [i, r] of [1, 1, 1.33].entries()) this.one('block', 1, at, 0.4, { at: t + i * 0.08, rate: r });
+    else if (e.kind === 'moth') this.one('flutter', 2, at, 0.6);
+    else if (e.kind === 'husk') this.one('hollow', 1, at, 0.6, { wet: 0.3 });
+    else if (e.kind === 'snuffer') {
+      this.one('iron', 1, at, 0.35, { rate: 0.8 });
+      this.one('snuff', 1, at, 0.5, { at: t + 0.12 });
+    } else if (e.kind !== 'abbot' && e.kind !== 'lastlamp') for (const [i, r] of [1, 1, 1.33].entries()) this.one('block', 1, at, 0.4, { at: t + i * 0.08, rate: r });
   }
 
   /** The warning before each blow. It grows and ends just as the blow lands, so it can be dodged by ear. */
@@ -383,7 +410,16 @@ export class Sound {
     else if (e.kind === 'archer') synth.tone(fx, t, windup, 160, 330, 0.12 * loud, 'sawtooth', windup * 0.5, at.pan);
     else if (e.kind === 'wraith') synth.tone(fx, t, windup, 880, 1318, 0.14 * loud, 'sine', windup * 0.6, at.pan);
     else if (e.kind === 'guardian') this.one('stone', 2, at, 0.5, { rate: 0.55 });
-    else this.one('block', 1, at, 0.35, { rate: 0.7 });
+    else if (e.kind === 'moth') this.one('flutter', 2, at, 0.7, { rate: 1.15 });
+    else if (e.kind === 'husk') {
+      // Two notes a hair apart, brighter and brighter, like a lamp turned up too far.
+      synth.tone(fx, t, windup, 440, 698, 0.12 * loud, 'triangle', windup * 0.6, at.pan);
+      synth.tone(fx, t, windup, 446, 716, 0.1 * loud, 'triangle', windup * 0.6, at.pan);
+    } else if (e.kind === 'snuffer') synth.shot(fx, 'iron', 0, { gain: 0.34 * loud, rate: 1.1, pan: at.pan, wet: 0.1 });
+    else if (e.kind === 'lastlamp') {
+      if (e.attack?.name === 'lamps') this.pluck([20, 18, 17, 15, 14, 12], t, windup / 6, 0.13, 'chime');
+      else synth.shot(fx, 'iron', 0, { gain: 0.4 * loud, rate: e.attack?.name === 'lance' ? 0.95 : 0.7, pan: at.pan, wet: 0.2 });
+    } else this.one('block', 1, at, 0.35, { rate: 0.7 });
     synth.swell(fx, t, windup, e.kind === 'guardian' ? 300 : 700, e.kind === 'guardian' ? 1300 : 3400, 2.2, 0.95 * loud, at.pan);
   }
 
@@ -402,6 +438,7 @@ export class Sound {
       return;
     }
     const kind = w.enemies.find((e) => e.id === s.owner)?.kind;
+    if (kind && this.lampStrike(kind, s, at)) return;
     const many = !this.free('strike', 0.05);
     const level = many ? 0.4 : 1;
     if (s.shape === 'circle') {
@@ -410,6 +447,74 @@ export class Sound {
     } else if (kind === 'wolf') this.one('swish', 3, at, 0.5 * level, { rate: 0.75 });
     // Archers and wraiths are heard when they let go.
     else if (kind !== 'archer' && kind !== 'wraith') this.one('sweep', 2, at, (kind === 'bandit' ? 0.4 : 0.55) * level, { rate: kind === 'guardian' ? 0.65 : kind === 'abbot' ? 0.8 : 1.1 });
+  }
+
+  /** Blows of the gorge's enemies. False for any other. */
+  private lampStrike(kind: EnemyKind, s: Strike, at: Spot): boolean {
+    if (kind === 'lastlamp' && s.size < 3) {
+      // Her falling lamps land ten to the second, so only the first of them comes down hard.
+      this.one('fall', 3, at, this.free('lamps', 1.2) ? 0.7 : 0.42, { wet: 0.12 });
+    } else if (kind === 'moth') {
+      this.one('flutter', 2, at, 0.6, { rate: 0.9 });
+      if (s.shape === 'circle') this.one('burst', 1, at, 0.45, { rate: 1.5 });
+      else this.one('swish', 3, at, 0.45, { rate: 0.85 });
+    } else if (kind === 'husk') {
+      this.one('boom', 1, at, 0.8, { rate: 1.05, wet: 0.15 });
+      this.one('fall', 3, at, 0.5, { rate: 0.7 });
+    } else if (kind === 'snuffer' || kind === 'lastlamp') {
+      const big = kind === 'lastlamp';
+      if (s.shape !== 'circle') this.one('sweep', 2, at, 0.55, { rate: big ? 0.8 : 0.95 });
+      else this.one('boom', 1, at, s.heavy ? 0.9 : 0.5, { rate: s.heavy ? 0.9 : 1.25, wet: 0.15 });
+      if (s.heavy && big) this.one('bell', 1, at, 0.6, { rate: 0.75, wet: 0.35 });
+      else if (s.heavy) this.one('snuff', 1, at, 0.6, { rate: 0.8, wet: 0.2 });
+      else if (s.shape === 'circle') this.one('sweep', 1, at, 0.4, { rate: 0.75 });
+    } else return false;
+    return true;
+  }
+
+  /** A husk lantern lets its light go. */
+  private spark(w: World, t: number) {
+    const at = this.from(w, 'husk');
+    this.one('fall', 3, at, 0.55, { rate: 1.4 });
+    this.synth.tone(this.fx, t, 0.4, 880, 330, 0.15 * at.gain, 'triangle', 0.02, at.pan);
+  }
+
+  /** Lamps going out one after another, each a step lower. */
+  private darken(at: number, lamps: number) {
+    for (let i = 0; i < lamps; i++) {
+      const o = { at: at + i * 0.13, pan: i % 2 ? 0.4 : -0.4, wet: 0.35 };
+      this.synth.shot(this.fx, 'chime', midi(20 - i), { ...o, gain: 0.09 });
+      this.synth.shot(this.fx, 'snuff', 0, { ...o, at: o.at + 0.05, gain: 0.16, rate: 1.2 - i * 0.05 });
+    }
+  }
+
+  /** The Last Lamplighter sets down her pole, and seven floors catch, from the lowest to the top. */
+  private towerLit(t: number) {
+    const { synth, fx } = this;
+    synth.shot(fx, 'gong', 0, { gain: 0.6, rate: 1.12, wet: 0.4 });
+    synth.shot(fx, 'bell', 0, { gain: 0.5, wet: 0.5 });
+    synth.shot(fx, 'iron', 0, { at: t + 0.5, gain: 0.25, rate: 0.7, wet: 0.3 });
+    for (const [i, step] of [7, 9, 10, 12, 14, 15, 17].entries()) {
+      const at = t + 0.9 + i * 0.2;
+      const pan = i % 2 ? 0.25 : -0.25;
+      synth.shot(fx, 'chime', midi(step + 5), { at, gain: 0.13, pan, wet: 0.4 });
+      synth.shot(fx, 'zheng', midi(step), { at, gain: 0.24, wet: 0.3 });
+      synth.shot(fx, 'ember', i % 2, { at, gain: 0.22, pan, wet: 0.1 });
+    }
+    synth.swell(fx, t + 0.8, 1.7, 220, 1900, 0.8, 0.4);
+    this.score.crown(fx, 2.7);
+  }
+
+  /** Paper wings close by, and the hiss of standing where her light does not reach. */
+  private nearDark(w: World, now: number) {
+    const p = w.player;
+    if (now > this.nextWing) {
+      this.nextWing = now + 0.42 + Math.random() * 0.25;
+      const moth = w.enemies.find((e) => e.kind === 'moth' && e.alert && e.state === 'chase' && dist2(e.x, e.z, p.x, p.z) < 14);
+      if (moth) this.one('flutter', 2, this.hear(w, moth.x, moth.z), 0.13, { rate: 0.95 });
+    }
+    const { arena } = w.region;
+    if (w.boss && arena && p.state !== 'dead' && dist2(p.x, p.z, arena.x, arena.z) > w.boss.floor && this.free('dark', 0.45)) this.one('snuff', 1, HERE, 0.4, { rate: 0.8 });
   }
 
   private triumph(t: number, realm: number, region: Region['id']) {
@@ -573,7 +678,7 @@ export class Sound {
       return;
     }
     const { synth } = this;
-    for (const [name, n] of [['plank', 3], ['lamp', 2], ['creak', 2], ['cricket', 3], ['frog', 2], ['owl', 1], ['ember', 2]] as [string, number][]) synth.want(name, ...Array.from({ length: n }, (_, i) => i));
+    for (const [name, n] of [['plank', 3], ['lamp', 2], ['creak', 2], ['cricket', 3], ['frog', 2], ['owl', 1], ['ember', 2], ['iron', 1], ['flutter', 2], ['snuff', 1], ['hollow', 1], ['fall', 3]] as [string, number][]) synth.want(name, ...Array.from({ length: n }, (_, i) => i));
     synth.want('lute', ...[5, 6, 7, 8, 9, 10, 11, 12].map(midi));
     synth.want('chime', ...[9, 19, 21, 22].map(midi));
     this.nextBell = now + 16 + Math.random() * 10;
@@ -605,6 +710,7 @@ export class Sound {
 
     this.weatherNow(w, now);
     this.dripping(w, now);
+    if (w.region.id === 'farbank') this.nearDark(w, now);
 
     const share = p.hp / REALMS[p.realm].hp;
     if (share < 0.3 && p.state !== 'dead' && now > this.nextBeat) {
@@ -722,8 +828,8 @@ export class Sound {
       this.nextBird = now + lerp(3.4, 0.7, wild) + Math.random() * 2.2;
       const place = { pan: Math.random() * 1.6 - 0.8, wet: 0.12 };
       const dice = Math.random();
-      if (!quiet || dist2(p.x, p.z, TOWER.x, TOWER.z) < 50) {
-        // Nothing sings near the tower.
+      if (!quiet || (dist2(p.x, p.z, TOWER.x, TOWER.z) < 50 && !w.fallen.has('farbank'))) {
+        // Nothing sings near the tower until it is lit.
       } else if (dice < paddy * 0.45) synth.shot(nature, 'frog', Math.floor(Math.random() * 2), { ...place, gain: 0.05 + Math.random() * 0.04, rate: 0.85 + Math.random() * 0.3 });
       else if (dice > 0.95 && this.free('owl', 25)) synth.shot(nature, 'owl', 0, { ...place, gain: 0.09, wet: 0.4 });
       else synth.shot(nature, 'cricket', Math.floor(Math.random() * 3), { ...place, gain: (0.012 + Math.random() * 0.02) * (0.4 + 0.6 * wild) });
@@ -746,7 +852,7 @@ export class Sound {
     let heat = 0;
     for (const e of w.enemies) {
       if (!e.alert || e.state === 'dead' || dist2(e.x, e.z, p.x, p.z) > 26) continue;
-      heat += e.kind === 'guardian' ? 0.65 : e.kind === 'wolf' ? 0.2 : 0.28;
+      heat += HEAT[e.kind] ?? 0.28;
     }
     if (p.hp < REALMS[p.realm].hp * 0.3) heat += 0.3;
     return {
@@ -755,7 +861,8 @@ export class Sound {
       heat: Math.min(1, heat),
       phase: w.boss?.phase ?? 0,
       storm: w.tribulation ? w.tribulation.t / w.tribulation.dur : 0,
-      whole: w.bossDown && w.region.id === 'valley',
+      whole: w.fallen.has(w.region.id),
+      gorge: w.region.id === 'farbank',
     };
   }
 
@@ -763,7 +870,7 @@ export class Sound {
     const p = w.player;
     if (w.region.id === 'farbank') {
       if (p.state === 'fly') return 'lamplit';
-      if (dist2(p.x, p.z, TOWER.x, TOWER.z) < 48) return 'tower';
+      if (dist2(p.x, p.z, TOWER.x, TOWER.z) < 48 && !w.fallen.has('farbank')) return 'tower';
       if (dist2(p.x, p.z, TOWN.x, TOWN.z) < 72 && p.y < w.region.terrace + 12 && p.z < riverAt(p.x)) return 'town';
       if (p.x > 48 && p.x < 176 && p.y > w.region.terrace + 2 && p.y < 29 && p.z < riverAt(p.x)) return 'terraces';
       return p.y > 20 ? 'heights' : 'river';

@@ -444,6 +444,47 @@ const BAKES: Record<string, Bake> = {
     for (let i = 0; i < 5; i++) hiss(d, r, 0.008, 1.2, 1.5, () => 2600 + Math.random() * 2200, decay(3), Math.random() * 0.6);
     return d;
   },
+  /** Paper wings. */
+  flutter: (r, v) => {
+    const d = blank(r, 0.5);
+    for (let i = 0; i < 11; i++) {
+      const k = i / 11;
+      hiss(d, r, 0.034, (0.4 + 0.6 * Math.sin(Math.PI * k)) * (i % 2 ? 0.65 : 1), 1.3, slide(2700 + v * 500, 1200), swell(0.25, 1.4), 0.005 + i * (0.044 - 0.012 * k));
+    }
+    return d;
+  },
+  /** A wick pinched out between wet fingers. */
+  snuff: (r) => {
+    const d = blank(r, 0.55);
+    hiss(d, r, 0.5, 1.3, 1.4, slide(6200, 1700), decay(5));
+    for (let i = 0; i < 9; i++) hiss(d, r, 0.01, 1.1, 2, () => 3000 + Math.random() * 3000, decay(3), 0.01 + 0.4 * Math.random() ** 2);
+    thump(d, r, 240, 110, 0.03, 0.4, 0.1);
+    return d;
+  },
+  /** The hook on a lamplighter's pole. */
+  iron: (r) => {
+    const d = blank(r, 0.6);
+    for (const [k, a, f] of [[1, 0.8, 0.5], [1.42, 0.55, 0.36], [2.27, 0.5, 0.26], [3.71, 0.35, 0.14]]) ring(d, r, 830 * k, a, f);
+    hiss(d, r, 0.015, 1.4, 0.7, () => 4200, decay(3));
+    return d;
+  },
+  /** Breath across the mouth of something empty. */
+  hollow: (r) => {
+    const d = blank(r, 0.9);
+    hiss(d, r, 0.86, 1, 16, (k) => 330 * (1 - 0.16 * k), swell(0.3, 1.3));
+    hiss(d, r, 0.8, 0.6, 20, (k) => 830 * (1 - 0.16 * k), swell(0.35, 1.5), 0.03);
+    hiss(d, r, 0.86, 0.3, 0.8, () => 1500, swell(0.3, 1.3));
+    return d;
+  },
+  /** A paper lamp falls and goes up in flame. */
+  fall: (r, v) => {
+    const d = blank(r, 0.5);
+    thump(d, r, 260 - v * 25, 82, 0.03, 0.9, 0.18);
+    hiss(d, r, 0.05, 1.7, 0.8, slide(3600, 1400), decay(3));
+    hiss(d, r, 0.42, 1.3, 0.9, slide(700 + v * 120, 1900), swell(0.18, 1.8), 0.03);
+    for (let i = 0; i < 6; i++) ring(d, r, 2300 + Math.random() * 2600, 0.14, 0.05, 0.01 + Math.random() * 0.14);
+    return d;
+  },
   bird: (r, v) => {
     const d = blank(r, 1.5);
     const songs = [
