@@ -206,19 +206,19 @@ were **heard of** have one person and a reputation. Schools from **hearsay** sta
 | On the screen | Teacher | Place | Painted from |
 |---|---|---|---|
 | House of Yong 永字門 | Elder Wen 文老 | Ferry Village | seen |
-| Pole and Spear 扁擔會 | Lei Three-Loads 雷三擔 | the fields. The pole came first, somebody put iron on it | seen |
-| Fire Clan 祝家窯 | Zhu Half-Brick 祝半磚, kiln master. 祝 as in 祝融, god of fire | the kilns of the gorge | seen |
-| Winter Chart 消寒門 (frost) | Grandmother Yin 殷婆婆. Nine strokes to a character, so the frost counts to nine | the wayhouse | seen |
-| Drunken Fist 醉拳 | Du Nine-Tenths 杜九分, a clown who plays all Eight Immortals alone, because the white took the other seven of his troupe. Nine tenths of it is acting, and the gourd holds cold tea | the river stage of Lantern Town | heard |
-| Zither 聞鐘崖 | Liu No-String 柳無弦 | the Bell Cliff | heard |
-| Judge's Brush 臨池院 | Lu Writes-Nothing 陸不書. Strikes points, as if dotting a page | the pine by the crack | heard |
-| The Red Ledger 血帳, the demonic art | Master Huan 還先生, "pay back". He left Master Jie (借, "borrow") because he would borrow from nobody but himself | a pawnshop in Lantern Town | heard |
-| Wudang 武當 | Daoist Late Cloud 遲雲道人. He came down to buy salt, and there has been no clear day since | Ferry Village. His pale peak is only there on clear days. Its hall has a front and no back: nobody had told the painter | hearsay |
-| Tang Clan 唐門 | Eleventh Aunt Tang 唐十一姑. Medicine and poison stand on one shelf | a colour shop in Lantern Town, which supplies Sister Lan | hearsay |
-| Iron Body 負鐘寺, Temple of the Carried Bell | Brother Blunt 釋鈍. When the abbot took the bell down, he carried it off on his back | wherever he puts it down | hearsay |
-| Thunder Rites 雷法 | Shen Does-Not-Duck 申不避, struck eleven times. 申 is the old drawing of lightning | the highest bare rock | hearsay |
+| Wudang Sect 武當派 | Daoist Yunchi 雲遲. He came down to buy salt, and there has been no clear day since | Ferry Village. His pale peak is only there on clear days | hearsay |
+| Drunken Immortal Sect 醉仙門 | Drunken Immortal Du Jiu 杜九, who plays all Eight Immortals alone, because the white took the other seven of his troupe | the river stage of Lantern Town | heard |
+| Crimson Flame Hall 赤焰堂 | Fire Crow Zhu Yan 祝炎, kiln master. 祝 as in 祝融, god of fire | the kilns of the gorge | seen |
+| Tang Clan 唐門 | Thousand Hands Tang Shiyi 唐十一. She sells medicine and poison | a paint shop in Lantern Town, which supplies Sister Lan | hearsay |
+| Blood Demon Cult 血魔教 | Blood Hand Huan 還, "pay back". He left Old Devil Jie (借, "borrow") | a pawnshop in Lantern Town | heard |
+| Vajra Temple 金剛寺 | Iron Arhat Juehai 覺海. When the abbot took the bell down, he carried it off on his back | wherever he puts it down | hearsay |
+| Iron Spear Escort Agency 鐵槍鏢局 | Iron Shoulder Lei Shan 雷山, chief escort. The pole came first, somebody put iron on it | the fields | seen |
+| Broken String Valley 斷弦谷 | Zither Ghost Liu Wuxian 柳無弦 | the Bell Cliff | heard |
+| Five Thunder Sect 五雷門 | Thunder Daoist Shen 申, struck eleven times. 申 is the old drawing of lightning | the highest bare rock | hearsay |
+| Cold Moon Palace 寒月宮 | Frost Matriarch Yin 殷婆婆. Nine strokes to a character on her winter chart, so the frost counts to nine | the wayhouse | seen |
+| Thousand Threads Sect 千絲門 | Ghost Hand Yan 偃 and his partner, after 偃師, who showed King Mu a man he had built (《列子・湯問》) | the river stage of Lantern Town at night | heard |
+| Black Pool Academy 墨池書院 (no style yet) | Iron Brush Lu Bushu 陸不書. Strikes points, as if dotting a page | the pine by the crack | heard |
 
-String puppets 懸絲傀儡: the Yan Troupe 偃家班 on the same river stage, after 偃師, who showed King Mu a man he had built (《列子・湯問》).
 Sister Kuzhu and Swallow Nine belong to no school. They teach what fits every style: an inner art and a way of moving.
 
 Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is not used. Thunder rites are a living religion: no real talisman or invocation is copied. Copying scripture in one's own blood was an act of devotion, so the Red Ledger never uses scripture.

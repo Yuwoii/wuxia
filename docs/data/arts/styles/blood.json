@@ -1,31 +1,32 @@
 {
  "id": "blood",
- "title": "The Red Ledger",
- "han": "血帳",
+ "title": "Blood Demon Cult",
+ "han": "血魔教",
  "hand": "blade",
- "answer": "The demon cuts straight through the blow and feels nothing. He has eight seconds to bring down whoever struck, or the wound arrives after all.",
- "rule": "Swing into his blow and feel nothing. Each unpaid wound lengthens your blade, and four frighten common foes. Bring him down within eight seconds, or they strike you.",
- "price": "Heavy blows always hurt at once. A clean deflect strikes out only the oldest wound. Herbs strike out none.",
- "loop": "Let two or three blows fall into your swings, and the blade grows long and red. Call in whoever struck, bring him down before the drum ends, and it never happened.",
+ "about": "A demonic cult that burns its own blood for power. The orthodox sects joined forces to destroy it, and survivors still teach in back rooms. Disciples feel no pain in battle. Most of them die young.",
+ "answer": "Attacks through the blow and feels nothing, then must kill the attacker before the wound opens.",
+ "rule": "Attack into a light blow to delay the wound for eight seconds. Each delayed wound lengthens your blade. Defeat the attacker in time and the wound never opens.",
+ "price": "Heavy attacks always hurt at once. A clean deflect removes only your oldest delayed wound. Herbs remove none.",
+ "loop": "Attack through two or three light blows to lengthen your blade. Use Blood Hunt on whoever hit you and defeat them before the eight seconds end.",
  "door": {
   "tier": 7,
-  "who": "Master Huan. His name means 'pay back', and he waits for one customer who redeems a pledge. His lesson is written down as one debt of 8 karma, once",
-  "where": "Behind the high counter of a pawnshop on the stairs of Lantern Town",
-  "trial": "Huan strikes at you three times across the counter. Swing into each blow and feel nothing. Then make him sit down before the drum ends."
+  "who": "Blood Hand Huan, a survivor of the cult. Learning from him adds 8 karma once",
+  "where": "The back room of a pawnshop in Lantern Town",
+  "trial": "Huan strikes at you three times. Attack through every blow, then knock him down before the first wound opens."
  },
  "cuts": [
-  "Cut 4: a slow rising backhand with the chest wide open. The blade is on its way for 0.4 s, the easiest moment to swing into a blow.",
-  "Cut 5: a cleave from the shoulder that turns to whoever gave you the oldest wound. With four unpaid wounds it reaches two metres further."
+  "Cut 4, Open Chest Slash: a slow rising cut. For 0.4 s you can attack through a blow.",
+  "Cut 5, Blood Debt Cleaver: a heavy cleave aimed at whoever gave you the oldest wound. With four delayed wounds it reaches two metres farther."
  ],
  "skills": [
   {
    "id": "callin",
-   "title": "Call It In",
-   "han": "討債",
+   "title": "Blood Hunt",
+   "han": "血影追魂",
    "verb": "collect",
-   "does": "You shoot through everyone between and cut whoever wounded you last. If nobody has, the nearest foe ahead. Costs 5% of your health.",
-   "home": "Light blows from the front are written during the whole rush.",
-   "when": "You press this when the man who cut you thinks he got away.",
+   "does": "Dash through everyone in the way and cut the last enemy who wounded you, or else the nearest one. Costs 5% health.",
+   "home": "During the dash light attacks from the front become delayed wounds.",
+   "when": "Use it on an enemy who hit you and backed away.",
    "kind": "strike",
    "use": "tap",
    "qi": 8,
@@ -38,12 +39,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Old Acquaintance",
-     "does": "Every further wound he gave you adds one more light cut, two at most."
+     "title": "Old Grudge",
+     "does": "You add one light cut for every other wound they gave you, up to two."
     },
     {
-     "title": "Next, Please",
-     "does": "If he dies of it, you rush on to the next who wounded you, once, at no price."
+     "title": "Endless Hunt",
+     "does": "If the target dies, you dash to the next enemy who wounded you. Once, at no cost."
     }
    ],
    "clips": 2,
@@ -51,12 +52,12 @@
   },
   {
    "id": "collar",
-   "title": "By the Collar",
-   "han": "揪領",
+   "title": "Demon Grasp",
+   "han": "魔爪擒拿",
    "verb": "seize",
-   "does": "Seize his collar for two seconds. Neither can leave. He strikes once, lightly, while you cut. A great foe is held for one second.",
-   "home": "His blow is written even between your swings.",
-   "when": "You press this when he keeps his distance and you want his blow now.",
+   "does": "Grab an enemy for two seconds. They hit you once, lightly, while you keep cutting. A great enemy is held for one second.",
+   "home": "Their hit becomes a delayed wound even between your cuts.",
+   "when": "Use it on an enemy who keeps their distance.",
    "kind": "call",
    "use": "tap",
    "qi": 6,
@@ -69,12 +70,12 @@
    "state": "Tied",
    "turns": [
     {
-     "title": "Forehead to Forehead",
-     "does": "When you let go, he loses 30 more balance if his blow found nothing but your swing."
+     "title": "Skull Crusher",
+     "does": "If their hit was delayed, they lose 30 more balance when you let go."
     },
     {
-     "title": "A Living Shield",
-     "does": "Whoever stands behind him must strike him first. It lasts one second longer on light foes."
+     "title": "Flesh Shield",
+     "does": "Enemies behind the target must hit them first. Light enemies are held one second longer."
     }
    ],
    "clips": 1,
@@ -82,12 +83,12 @@
   },
   {
    "id": "vermilion",
-   "title": "Spilled Vermilion",
-   "han": "潑朱",
+   "title": "Blood Blade Wave",
+   "han": "血刃波",
    "verb": "spill",
-   "does": "You draw the edge over your palm and throw a line of red. Whoever it touches bleeds, four counts. Costs 4% of your health.",
-   "home": "A bleeding foe lengthens your blade as an unpaid wound does, four in all.",
-   "when": "You press this when several stand in line, or one will have to walk far.",
+   "does": "Cut your palm and throw a wave of blood. Everyone hit gets four counts of Bleeding. Costs 4% health.",
+   "home": "A bleeding enemy lengthens your blade like a delayed wound, four in total.",
+   "when": "Use it on enemies in a line.",
    "kind": "line",
    "use": "tap",
    "qi": 10,
@@ -100,12 +101,12 @@
    "state": "Bleeding",
    "turns": [
     {
-     "title": "Wet Floor",
-     "does": "The line stays for five seconds and bleeds whoever walks over it, once each."
+     "title": "Pool of Blood",
+     "does": "The blood stays on the ground for five seconds and makes anyone who crosses it bleed once."
     },
     {
-     "title": "Long Brush",
-     "does": "Half as wide, twice as far, and it passes through shields."
+     "title": "Piercing Blood",
+     "does": "Half as wide, twice as long, and it passes through shields."
     }
    ],
    "clips": 1,
@@ -113,12 +114,12 @@
   },
   {
    "id": "anothername",
-   "title": "In Another's Name",
-   "han": "嫁禍",
+   "title": "Wound Transfer Palm",
+   "han": "移傷掌",
    "verb": "reassign",
-   "does": "A palm on his chest. Unpaid wounds worth up to 10% of your health are his now, and strike him when the drum ends.",
-   "home": "They take twice as much of his balance.",
-   "when": "You press this when the drum is loud and nobody will fall in time.",
+   "does": "Strike the enemy's chest and give them your delayed wounds, up to 10% of your health. The wounds open on them when the time ends.",
+   "home": "The wounds also deal double balance damage.",
+   "when": "Use it when nobody will fall in time.",
    "kind": "mark",
    "use": "tap",
    "qi": 24,
@@ -131,12 +132,12 @@
    "state": "",
    "turns": [
     {
-     "title": "Joint Names",
-     "does": "The wounds are shared with the two foes nearest to him, a third each."
+     "title": "Shared Suffering",
+     "does": "The wounds are split between the target and the two nearest enemies."
     },
     {
-     "title": "Old Bill",
-     "does": "On a kneeling foe it moves up to 16% instead of 10%."
+     "title": "Deep Transfer",
+     "does": "Against a kneeling enemy you can transfer up to 16%."
     }
    ],
    "clips": 1,
@@ -144,12 +145,12 @@
   },
   {
    "id": "feed",
-   "title": "Feed the Edge",
-   "han": "餵刀",
+   "title": "Blood Fed Blade",
+   "han": "血祭刀",
    "verb": "feed",
-   "does": "Hold: the blade drinks 2% of your health at a time, five times at most, and grows heavier. Let go for one falling cleave.",
-   "home": "While you hold, light blows from the front are written.",
-   "when": "You press this when he will stand still for a full second.",
+   "does": "Hold to feed your blade 2% health at a time, up to five times. Release for a heavy cleave.",
+   "home": "While you hold, light attacks from the front become delayed wounds.",
+   "when": "Use it when the enemy will stand still for a second.",
    "kind": "strike",
    "use": "hold",
    "qi": 10,
@@ -162,12 +163,12 @@
    "state": "",
    "turns": [
     {
-     "title": "The Whole Table",
-     "does": "The cleave goes all the way round, a third lighter."
+     "title": "Blood Whirlwind",
+     "does": "The cleave hits all around you for a third less damage."
     },
     {
-     "title": "Long Shadow",
-     "does": "The cleave runs on as a red edge, eight metres straight ahead, a third lighter."
+     "title": "Blood Moon Arc",
+     "does": "The cleave sends a red wave eight metres forward for a third less damage."
     }
    ],
    "clips": 3,
@@ -175,12 +176,12 @@
   },
   {
    "id": "grace",
-   "title": "Days of Grace",
-   "han": "寬限",
+   "title": "Heart Demon Drum",
+   "han": "心魔鼓",
    "verb": "postpone",
-   "does": "You strike the drum yourself. Your unpaid wounds wait six seconds longer, once for each drum. The beat rolls out and shakes everyone near.",
-   "home": "Each unpaid wound adds a metre to the circle, four at most.",
-   "when": "You press this when you need six more seconds, or a little room.",
+   "does": "Your heartbeat shakes everyone near you, and your delayed wounds wait six seconds longer. Each wound can be delayed again once.",
+   "home": "Each delayed wound widens the circle by a metre, up to four.",
+   "when": "Use it when you need more time or more space.",
    "kind": "circle",
    "use": "tap",
    "qi": 18,
@@ -193,12 +194,12 @@
    "state": "Shaken",
    "turns": [
     {
-     "title": "Ask Again",
-     "does": "You may postpone twice for each drum, but the second beat shakes nobody."
+     "title": "Second Heartbeat",
+     "does": "You can use it twice on the same wounds, but the second beat shakes nobody."
     },
     {
-     "title": "Cash Down",
-     "does": "Your wounds strike you now instead, and the circle hits half again as hard."
+     "title": "Burst the Vessels",
+     "does": "All delayed wounds open now, and the circle hits half again as hard."
     }
    ],
    "clips": 1,
@@ -207,14 +208,14 @@
  ],
  "air": {
   "skill": "callin",
-  "does": "From a jump you come down on him from above, and your second jump is ready again."
+  "does": "In the air you dive on the target from above and can jump once more."
  },
  "finishers": [
   {
    "id": "everydebt",
-   "title": "Every Debt Has Its Owner",
-   "han": "冤有頭，債有主",
-   "does": "You walk, and nobody can leave. One stride and one cut for each foe who wounded you in this fight, oldest first, the blade longer each time. The last cut sweeps the rest.",
+   "title": "Blood Debt, Paid in Blood",
+   "han": "血債血償",
+   "does": "You walk, and nobody can escape. You cut down every enemy who wounded you in this fight, one step and one cut each, oldest wound first. The last cut sweeps everyone else.",
    "time": 2.4,
    "damage": 205,
    "poise": 170,
@@ -224,9 +225,9 @@
   },
   {
    "id": "heartsflesh",
-   "title": "The Heart's Flesh",
-   "han": "心頭肉",
-   "does": "You draw a longer blade of red ink from your chest: one cut, one foe. It costs 20% of your health, or nothing if he falls. A great foe need only kneel.",
+   "title": "Heart Blood Demon Blade",
+   "han": "心血魔刀",
+   "does": "Draw a giant blade from your heart and strike one enemy. It costs 20% health, or nothing if they fall. A great enemy only has to kneel.",
    "time": 2.2,
    "damage": 310,
    "poise": 130,
@@ -236,36 +237,36 @@
   }
  ],
  "footwork": {
-  "title": "Step on Credit",
-  "han": "賒步",
-  "does": "A second dodge needs no pause after the first. It costs 4% of your health and never slows time."
+  "title": "Blood Shadow Step",
+  "han": "血影步",
+  "does": "You can dodge a second time without a pause. It costs 4% health and never slows time."
  },
  "inner": {
-  "title": "Tomorrow's Grain",
-  "han": "寅支卯糧",
-  "does": "Hold T to loose a finisher from 70 Intent on. Every missing point costs 1% of your health, never the last 5%."
+  "title": "Blood Burning Art",
+  "han": "燃血大法",
+  "does": "Hold T to use a finisher from 70 Intent. Each missing point costs 1% health, but never your last 5%."
  },
  "whole": {
-  "title": "One Stroke Clears All",
-  "han": "一筆勾銷",
-  "does": "Once a fight, a fifth wound puts out all colour but red. For eight seconds every light blow is written. Bring down all who struck, and one stroke clears everything."
+  "title": "Asura Descends",
+  "han": "修羅降世",
+  "does": "Once per fight your fifth delayed wound turns the world red. For eight seconds every light hit becomes a delayed wound. Defeat everyone who hit you and all wounds vanish."
  },
  "meetings": [
   {
    "with": "tang",
-   "title": "A Shared Cup",
-   "does": "Hold a poisoned foe by the collar: the blow you force from him makes his venom bite twice."
+   "title": "Poisoned Embrace",
+   "does": "Use Demon Grasp on a poisoned enemy. The attack you force from them triggers their Venom twice."
   },
   {
    "with": "thunder",
-   "title": "Red Wire",
-   "does": "A bolt on a bleeding foe runs down the red trail and strikes every other bleeding foe within eight metres, a third as hard."
+   "title": "Blood Lightning",
+   "does": "Lightning that hits a bleeding enemy jumps to every other bleeding enemy within eight metres for a third of the damage."
   }
  ],
- "one": "Trade his light blows, never the heavy ones, strike the oldest wound out with each deflect, and use Days of Grace to reach the moment when he kneels.",
- "many": "Whoever wounds you is the next to fall: call him in, drop him, and his wound is gone, while the longer blade reaches the rest and the fourth wound frightens them.",
- "weak": "Distance and patience: archers, blows from behind, heavy blows, lightning, and a foe who wounds you once and then only waits for the drum.",
- "foe": "Your cuts do not seem to hurt him, his blade grows longer, and a drum begins: deflect one of his blows before it ends, or what you did is forgiven. Do it and everything lands on him at once. Slip his palm three times and you may take In Another's Name.",
+ "one": "Trade only with light attacks, deflect to remove the oldest wound and use Heart Demon Drum to reach the moment the boss kneels.",
+ "many": "Each enemy who wounds you is your next target, and defeating them removes the wound. Your longer blade hits the rest.",
+ "weak": "Archers, attacks from behind, heavy blows, lightning, and enemies who wound you once and then stay away.",
+ "foe": "Huan does not react to your cuts, and his blade grows longer. Deflect one of his attacks before eight seconds pass and every wound opens at once. Avoid his palm three times and you may learn Wound Transfer Palm.",
  "calls": [
   "Intent",
   "Provoke",

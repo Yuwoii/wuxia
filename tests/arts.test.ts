@@ -31,9 +31,19 @@ describe('the martial arts', () => {
   it('can be read once and understood', () => {
     for (const s of STYLES) expect(words(s.rule), `${s.id}: ${s.rule}`).toBeLessThanOrEqual(30);
     for (const k of skills) {
-      expect(words(k.title), k.title).toBeLessThanOrEqual(3);
+      expect(words(k.title), k.title).toBeLessThanOrEqual(5);
       expect(words(k.does), k.title).toBeLessThanOrEqual(26);
     }
+  });
+
+  // phish, 2026-12-23: the first texts read like a machine's. docs/WRITING.md has the rules, this catches the commonest slips.
+  it('says plainly what things do', () => {
+    const look = (v: unknown, key: string): void => {
+      if (['han', 'sources', 'silhouette', 'id', 'asks', 'work'].includes(key)) return;
+      if (typeof v === 'string') expect(v).not.toMatch(/\bfoes?\b|—|\bnot (just|only|merely)\b|\bis only a\b/i);
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) look(x, k);
+    };
+    for (const s of STYLES) look(s, '');
   });
 
   it('shows no Chinese characters on a screen', () => {
