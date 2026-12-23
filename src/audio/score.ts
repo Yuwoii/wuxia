@@ -1,5 +1,5 @@
 import type { Region } from '../sim/level';
-import { Bus, type Synth, type Tone } from './synth';
+import { Bus, type Synth, type Tone, type Voice } from './synth';
 
 /**
  * The written music. In the valley one tune, "The Mountain", runs through the game: quiet in the village, chopped up
@@ -95,10 +95,11 @@ const TUNES: Record<string, Part> = {
   Y2: P('AAAA', 8, 3, REST, 13, 10, 1, 9, 3, REST, 12),
 };
 
-type Under = 'none' | 'sparse' | 'broken' | 'roll' | 'drone' | 'lamps' | 'row';
+type Under = 'reeds' | 'none' | 'sparse' | 'broken' | 'roll' | 'drone' | 'lamps' | 'row';
 interface Verse {
   tune: string;
-  lead: 'zheng' | 'flute' | 'both' | 'fiddle' | 'lute' | 'duet';
+  /** `band` is everybody, each with flowers of their own on the same tune. */
+  lead: 'zheng' | 'flute' | 'both' | 'fiddle' | 'lute' | 'duet' | 'xiao' | 'qin' | 'suona' | 'band';
   under: Under;
   /** Moves the lead by whole octaves. */
   up?: number;
@@ -118,15 +119,15 @@ const PLACES: Record<Place, Song> = {
   village: {
     beat: 0.4, bar: 8, hush: [9, 18],
     songs: [
-      [v('M1', 'zheng', 'broken'), v('M2', 'zheng', 'broken'), v('M3', 'flute', 'broken'), v('M4', 'both', 'broken')],
-      [v('M3', 'zheng', 'sparse'), v('M4', 'flute', 'broken')],
+      [v('M1', 'zheng', 'broken'), v('M2', 'zheng', 'broken'), v('M3', 'flute', 'reeds'), v('M4', 'band', 'broken')],
+      [v('M3', 'lute', 'sparse'), v('M4', 'flute', 'reeds')],
       [v('M1', 'flute', 'sparse'), v('M4', 'zheng', 'broken')],
     ],
   },
   forest: {
     beat: 0.46, bar: 6, hush: [12, 24],
     songs: [
-      [v('B1', 'flute', 'sparse'), v('B2', 'flute', 'broken'), v('B3', 'flute', 'broken')],
+      [v('B1', 'xiao', 'sparse'), v('B2', 'flute', 'broken'), v('B3', 'flute', 'broken')],
       [v('B1', 'zheng', 'none'), v('B3', 'zheng', 'sparse')],
       [v('B2', 'zheng', 'broken'), v('B1', 'flute', 'broken'), v('B3', 'both', 'broken')],
     ],
@@ -134,8 +135,8 @@ const PLACES: Record<Place, Song> = {
   stairs: {
     beat: 0.45, bar: 8, hush: [12, 22],
     songs: [
-      [v('S1', 'flute', 'drone'), v('S2', 'flute', 'sparse')],
-      [v('M1', 'zheng', 'drone'), v('S2', 'both', 'broken')],
+      [v('S1', 'xiao', 'drone'), v('S2', 'xiao', 'sparse')],
+      [v('M1', 'qin', 'none'), v('S2', 'both', 'broken')],
     ],
   },
   lake: {
@@ -155,15 +156,15 @@ const PLACES: Record<Place, Song> = {
   town: {
     beat: 0.37, bar: 8, hush: [9, 17],
     songs: [
-      [v('N1', 'lute', 'row'), v('N2', 'lute', 'row'), v('N3', 'fiddle', 'row'), v('N1', 'duet', 'lamps')],
+      [v('N1', 'lute', 'row'), v('N2', 'lute', 'row'), v('N3', 'fiddle', 'reeds'), v('N1', 'band', 'row')],
       [v('N3', 'lute', 'lamps'), v('N2', 'fiddle', 'row')],
-      [v('N1', 'fiddle', 'lamps'), v('N3', 'lute', 'row'), v('N2', 'duet', 'row')],
+      [v('N1', 'fiddle', 'lamps'), v('N3', 'lute', 'row'), v('N2', 'band', 'reeds')],
     ],
   },
   river: {
     beat: 0.42, bar: 8, hush: [12, 22],
     songs: [
-      [v('R1', 'flute', 'row'), v('R2', 'flute', 'row')],
+      [v('R1', 'xiao', 'row'), v('R2', 'xiao', 'row')],
       [v('R1', 'fiddle', 'lamps'), v('R2', 'lute', 'lamps')],
     ],
   },
@@ -178,7 +179,7 @@ const PLACES: Record<Place, Song> = {
     beat: 0.46, bar: 8, hush: [12, 22],
     songs: [
       [v('H1', 'fiddle', 'drone'), v('H2', 'flute', 'lamps')],
-      [v('H1', 'flute', 'drone'), v('R2', 'duet', 'drone')],
+      [v('H1', 'xiao', 'drone'), v('R2', 'duet', 'drone')],
     ],
   },
   // Flying again, under sky that the beacons brought back.
@@ -199,25 +200,25 @@ const PLACES: Record<Place, Song> = {
   shore: {
     beat: 0.5, bar: 8, hush: [12, 24],
     songs: [
-      [v('K1', 'flute', 'lamps'), v('K3', 'fiddle', 'lamps')],
+      [v('K1', 'xiao', 'lamps'), v('K3', 'fiddle', 'lamps')],
       [v('K3', 'zheng', 'lamps', 1), v('K1', 'fiddle', 'drone')],
     ],
   },
   slope: {
     beat: 0.45, bar: 8, hush: [12, 22],
     songs: [
-      [v('K3', 'flute', 'drone'), v('K2', 'flute', 'sparse')],
+      [v('K3', 'xiao', 'drone'), v('K2', 'xiao', 'sparse')],
       [v('K3', 'fiddle', 'drone'), v('K1', 'both', 'sparse')],
     ],
   },
   studio: {
     beat: 0.46, bar: 8, hush: [10, 20],
     songs: [
-      [v('K2', 'zheng', 'sparse'), v('K1', 'zheng', 'broken')],
-      [v('K1', 'lute', 'none'), v('K2', 'duet', 'sparse')],
+      [v('K2', 'qin', 'none'), v('K1', 'qin', 'none')],
+      [v('K1', 'xiao', 'none'), v('K2', 'duet', 'sparse')],
     ],
   },
-  stick: { beat: 0.5, bar: 8, hush: [6, 11], songs: [[v('Y1', 'zheng', 'drone')], [v('Y2', 'flute', 'none')]] },
+  stick: { beat: 0.5, bar: 8, hush: [6, 11], songs: [[v('Y1', 'qin', 'drone')], [v('Y2', 'flute', 'none')]] },
   // On the sword, downhill.
   glide: {
     beat: 0.27, bar: 8, hush: [3, 6],
@@ -226,14 +227,14 @@ const PLACES: Record<Place, Song> = {
       [v('K1', 'both', 'roll'), v('K3', 'fiddle', 'roll'), v('K2', 'flute', 'roll')],
     ],
   },
-  tower: { beat: 0.5, bar: 8, hush: [7, 12], songs: [[v('T1', 'lute', 'drone')], [v('T2', 'fiddle', 'none')]] },
-  peak: { beat: 0.5, bar: 8, hush: [6, 10], songs: [[v('X1', 'zheng', 'drone')], [v('X2', 'flute', 'none')]] },
+  tower: { beat: 0.5, bar: 8, hush: [7, 12], songs: [[v('T1', 'qin', 'drone')], [v('T2', 'fiddle', 'none')]] },
+  peak: { beat: 0.5, bar: 8, hush: [6, 10], songs: [[v('X1', 'qin', 'drone')], [v('X2', 'xiao', 'none')]] },
 };
 
 /** Each region's tune from end to end, for when its boss is beaten. */
-const MOUNTAIN: Verse[] = [v('M1', 'zheng', 'broken'), v('M2', 'both', 'broken'), v('M3', 'flute', 'roll'), v('M4', 'both', 'roll'), v('M3', 'both', 'roll'), v('M4', 'zheng', 'sparse')];
-const ALL_LAMPS: Verse[] = [v('N1', 'lute', 'row'), v('N2', 'duet', 'row'), v('N3', 'both', 'broken'), v('N1', 'duet', 'roll'), v('N3', 'fiddle', 'roll'), v('N1', 'lute', 'lamps')];
-const FIRST_LINE: Verse[] = [v('O1', 'flute', 'none'), v('K1', 'zheng', 'broken'), v('O2', 'both', 'broken'), v('K2', 'duet', 'row'), v('O1', 'both', 'roll'), v('O2', 'zheng', 'sparse')];
+const MOUNTAIN: Verse[] = [v('M1', 'zheng', 'broken'), v('M2', 'both', 'broken'), v('M3', 'flute', 'reeds'), v('M4', 'band', 'broken'), v('M3', 'band', 'reeds'), v('M4', 'zheng', 'sparse')];
+const ALL_LAMPS: Verse[] = [v('N1', 'lute', 'row'), v('N2', 'duet', 'row'), v('N3', 'both', 'reeds'), v('N1', 'band', 'row'), v('N3', 'band', 'reeds'), v('N1', 'lute', 'lamps')];
+const FIRST_LINE: Verse[] = [v('O1', 'xiao', 'none'), v('K1', 'qin', 'sparse'), v('O2', 'both', 'broken'), v('K2', 'duet', 'reeds'), v('O1', 'band', 'broken'), v('O2', 'zheng', 'sparse')];
 /** `like` is the place whose pace it takes. */
 const WHOLE: Record<Region['id'], { song: Verse[]; like: Place }> = {
   valley: { song: MOUNTAIN, like: 'village' }, farbank: { song: ALL_LAMPS, like: 'town' }, inkstone: { song: FIRST_LINE, like: 'wayhouse' },
@@ -257,6 +258,21 @@ const BEATS: Record<'low' | 'mid' | 'high' | 'fill' | 'heavy' | 'skip' | 'race' 
   trudge: { drum: 'X...x..X..x.x...', tom: '..x...x..x....xx', block: '....x..x..x.x...' },
   gale: { drum: 'X..xX..X..x.X.x.', tom: 'x.x..xx.xx.x.xxx', block: '..x.x..x..x.x.x.' },
   fill: { drum: 'X...x...X.X.X.X.', tom: 'x.xxX.xxX.xxXxXX', block: 'x...x...x...x...' },
+};
+
+/**
+ * Strokes of the opera's percussion, as its players write them: c is cang (all the metal at once), q is cai (cymbals),
+ * t is tai (small gong), d is da (the leader's drum). One letter to a step, and a dot waits.
+ */
+const OPERA = {
+  /** Four Blows: an actor strides in, turns, and freezes on the last one. */
+  four: '..dtc...c.qtctqtc...',
+  /** Sudden Wind: danger, war. */
+  wind: 'cqcqcqcq',
+  /** Rushing Head: feet and blades, turn by turn. */
+  rush: 'c.q.t.q.c.q.tqtq',
+  /** And stop. */
+  close: 'dtc.q.t.c...',
 };
 
 // Lute figures for one bar of sixteenths, as places in the chord.
@@ -288,8 +304,8 @@ interface FightStyle {
   leads: [hot: Verse['lead'], first: Verse['lead'], second: Verse['lead']];
 }
 const FIGHTS: Record<Region['id'], FightStyle> = {
-  valley: { riffs: RIFFS, mid: 'mid', high: 'high', leads: ['both', 'zheng', 'flute'] },
-  farbank: { riffs: LAMP_RIFFS, mid: 'skip', high: 'race', leads: ['duet', 'lute', 'fiddle'] },
+  valley: { riffs: RIFFS, mid: 'mid', high: 'high', leads: ['suona', 'zheng', 'flute'] },
+  farbank: { riffs: LAMP_RIFFS, mid: 'skip', high: 'race', leads: ['suona', 'lute', 'fiddle'] },
   inkstone: { riffs: INK_RIFFS, mid: 'trudge', high: 'gale', leads: ['both', 'fiddle', 'zheng'] },
 };
 
@@ -303,7 +319,7 @@ interface Stage {
 const BOSS: Stage[] = [
   { beat: 0.146, beats: ['heavy', 'heavy', 'heavy', 'mid'], tunes: ['M1', 'M2', 'M1', 'M4'], lead: 'fiddle', up: 0 },
   { beat: 0.117, beats: ['mid', 'mid', 'high', 'mid'], tunes: ['M3', 'M4', 'M2', 'M1'], lead: 'both', up: 0 },
-  { beat: 0.104, beats: ['high', 'mid', 'high', 'high'], tunes: ['M2', 'M3', 'M2', 'M4'], lead: 'fiddle', up: 1 },
+  { beat: 0.104, beats: ['high', 'mid', 'high', 'high'], tunes: ['M2', 'M3', 'M2', 'M4'], lead: 'suona', up: 0 },
 ];
 /** The Last Lamplighter: slow and wide while the lamps burn, then the tune itself, then the tune with holes in it. */
 const LAMPLIGHTER: Stage[] = [
@@ -315,7 +331,7 @@ const LAMPLIGHTER: Stage[] = [
 const COPYIST: Stage[] = [
   { beat: 0.135, beats: ['heavy', 'mid', 'heavy', 'mid'], tunes: ['M1', 'M2', 'M3', 'M4'], lead: 'zheng', up: 0 },
   { beat: 0.12, beats: ['skip', 'race', 'skip', 'race'], tunes: ['N1', 'N2', 'N3', 'N1'], lead: 'duet', up: 0 },
-  { beat: 0.112, beats: ['trudge', 'gale', 'trudge', 'gale'], tunes: ['O1', 'O2', 'O1', 'O2'], lead: 'both', up: 0 },
+  { beat: 0.112, beats: ['trudge', 'gale', 'trudge', 'gale'], tunes: ['O1', 'O2', 'O1', 'O2'], lead: 'suona', up: 0 },
 ];
 const STAGES: Record<Region['id'], Stage[]> = { valley: BOSS, farbank: LAMPLIGHTER, inkstone: COPYIST };
 
@@ -342,8 +358,16 @@ export class Score {
     synth.want('tom');
     synth.want('block');
     synth.want('lute', ...[-5, -4, -3, -2, -1, -6, 0, 1, 2, 3].map(note));
+    for (const name of ['daluo', 'xiaoluo', 'naobo', 'twist']) synth.want(name);
+    synth.want('pipa', ...[7, 8, 9, 10, 6, 5, 11, 12, 13].map(note));
+    synth.want('qin', ...[0, 3, 5, 6, 7, 8, 9, 10].map(note));
     synth.want('gong');
     synth.want('cymbal');
+    // The slower music's notes can wait until fights are ready.
+    synth.want('float', ...[5, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(note));
+    synth.want('qin', ...[1, 2, 4, 11, 12, -5, -2].map(note));
+    synth.want('zhong', ...[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13].map(note));
+    synth.want('muyu');
     synth.want('bright');
     synth.want('bell');
   }
@@ -427,6 +451,23 @@ export class Score {
     this.finale = true;
   }
 
+  /** Plays opera percussion. Returns how long it takes. */
+  opera(bus: Bus, name: keyof typeof OPERA, at: number, step: number, loud = 1): number {
+    const strokes = [...OPERA[name]];
+    const hit = (what: string, t: number, gain: number, pan: number, rate = 1) =>
+      this.synth.shot(bus, what, 0, { at: t + Math.random() * 0.006, gain: gain * loud * (0.92 + Math.random() * 0.16), rate, pan, wet: 0.14 });
+    strokes.forEach((c, i) => {
+      const t = at + i * step;
+      if (c === 'c') {
+        hit('daluo', t, 0.42, 0.1);
+        hit('naobo', t, 0.2, -0.2);
+      } else if (c === 'q') hit('naobo', t, 0.17, -0.2);
+      else if (c === 't') hit('xiaoluo', t, 0.17, 0.3);
+      else if (c === 'd') hit('tom', t, 0.3, -0.05, 1.9);
+    });
+    return strokes.length * step;
+  }
+
   private close(seconds: number) {
     this.bus?.close(seconds);
     this.bus = null;
@@ -472,11 +513,12 @@ export class Score {
       this.song = [];
       this.verse = 0;
       if (before === 'fight') {
-        // One low strum says that it is over.
+        // The opera's full stop, and one low strum.
         this.open(0.35);
-        [-5, 0, 3, 5].forEach((n, i) => this.pluck(n, now + 0.25 + i * 0.09, 0.42 - i * 0.05));
-        this.synth.shot(this.bus!, 'drum', 0, { at: now + 0.25, gain: 0.4 });
-        this.next = now + 7 + Math.random() * 5;
+        this.opera(this.bus!, 'close', now + 0.05, 0.115, 0.6);
+        [-5, 0, 3, 5].forEach((n, i) => this.pluck(n, now + 1.4 + i * 0.09, 0.42 - i * 0.05));
+        this.synth.shot(this.bus!, 'drum', 0, { at: now + 1.4, gain: 0.4 });
+        this.next = now + 8 + Math.random() * 5;
       } else this.next = free + (this.finale ? 0 : 1.5);
       return;
     }
@@ -487,7 +529,7 @@ export class Score {
       this.riff = Math.floor(Math.random() * FIGHTS[s.region].riffs.length);
       // A pickup into the first bar.
       const b = 0.119;
-      ['tom', 'tom', 'drum'].forEach((d, i) => this.synth.shot(this.bus!, d, 0, { at: free + i * b, gain: 0.3 + i * 0.12, wet: 0.1 }));
+      this.opera(this.bus!, 'wind', free, b / 2, 0.75);
       this.next = free + 4 * b;
     }
   }
@@ -499,9 +541,9 @@ export class Score {
     else this.boss(s);
   }
 
-  private pluck(step: number, at: number, gain: number, more: { bend?: number; pan?: number } = {}) {
+  private pluck(step: number, at: number, gain: number, more: { bend?: number; glide?: number; pan?: number } = {}) {
     // Low strings lie to the left of the player, as on the real thing.
-    this.synth.shot(this.bus!, 'zheng', note(step), { at: at + Math.random() * 0.012, gain: gain * (0.9 + Math.random() * 0.2), pan: more.pan ?? Math.max(-0.45, Math.min(0.45, (step - 5) * 0.05)), bend: more.bend });
+    this.synth.shot(this.bus!, 'zheng', note(step), { at: at + Math.random() * 0.012, gain: gain * (0.9 + Math.random() * 0.2), pan: more.pan ?? Math.max(-0.45, Math.min(0.45, (step - 5) * 0.05)), bend: more.bend, glide: more.glide });
   }
 
   // --- Calm ---
@@ -526,7 +568,8 @@ export class Score {
     const p = PLACES[Object.values(WHOLE).find((o) => o.song === this.song)?.like ?? this.place];
     const verse = this.song[this.verse++];
     const part = TUNES[verse.tune];
-    const at = this.next;
+    const first = this.verse === 1 && this.song.length > 1 && this.place !== 'glide' && this.place !== 'sky' && this.place !== 'lamplit';
+    const at = this.next + (first && Math.random() < 0.6 ? this.prelude(this.next, part.tune[0][0], verse.lead === 'qin' || verse.lead === 'xiao') : 0);
     // Written in eights except the forest, so each part says how long its bars are.
     const bar = part.tune.reduce((n, [, len]) => n + len, 0) / 4;
     const { beat } = p;
@@ -542,8 +585,75 @@ export class Score {
     }
   }
 
+  /**
+   * Free time before the beat begins, as the old pieces open: a low string, one note struck slowly and then
+   * faster until it blurs, and a sweep into the tune. The qin floats up on harmonics instead.
+   */
+  private prelude(at: number, step: number, qin: boolean): number {
+    const low = step >= 10 ? step - 10 : step - 5;
+    if (qin) {
+      this.silk(low, at, 0.5);
+      [low + 5, low + 7, low + 8, low + 10, low + 8, low + 10].forEach((n, i) => this.synth.shot(this.bus!, 'float', note(n), { at: at + 1.1 + i * 0.42 + (i > 3 ? 0.3 : 0), gain: 0.2 - i * 0.012, pan: (i - 3) * 0.08, wet: 0.35 }));
+      return 4.6;
+    }
+    this.pluck(low, at, 0.46);
+    let t = at + 0.9;
+    for (let i = 0; i < 13; i++) {
+      this.pluck(step, t, 0.2 + 0.18 * Math.sin((Math.PI * i) / 13));
+      t += 0.075 + 0.4 * 0.74 ** i;
+    }
+    this.sweep(step - 6, step - 1, t + 0.15, 0.2);
+    return t - at + 0.55;
+  }
+
+  /** A nail drawn over the strings. */
+  private sweep(from: number, to: number, at: number, gain: number) {
+    const way = Math.sign(to - from);
+    for (let i = 0; i <= Math.abs(to - from); i++) this.pluck(from + i * way, at + i * 0.042, gain * (0.7 + (0.5 * i) / Math.abs(to - from)));
+  }
+
+  /** A note on the qin, often slid into from the string below, and shaken as it dies. */
+  private silk(step: number, at: number, gain: number, slide = false) {
+    this.synth.shot(this.bus!, 'qin', note(step), { at, gain, pan: -0.05, wet: 0.2, glide: slide ? note(step) - note(step - 1) : undefined, bend: slide ? undefined : Math.random() < 0.5 ? 0.35 : undefined });
+  }
+
+  /** Adds flowers: every player fills the long notes of the same tune with turns of their own. */
+  private flowers(tune: Phrase): Phrase {
+    const out: Phrase = [];
+    tune.forEach(([step, len], i) => {
+      const next = tune[i + 1]?.[0] ?? REST;
+      const r = Math.random();
+      if (step === REST || len < 2 || r < 0.3) out.push([step, len]);
+      else if (len === 2) out.push([step, 1], [next === REST || next === step ? step + 1 : step + Math.sign(next - step), 0.5], [step, 0.5]);
+      else out.push([step, len - 2], [step + 1, 0.5], [step, 0.5], [step - 1, 0.5], [step, 0.5]);
+    });
+    return out;
+  }
+
   private lead(verse: Verse, tune: Phrase, at: number, beat: number, loud = 1) {
     const up = (verse.up ?? 0) * 5;
+    if (verse.lead === 'qin') {
+      let t = at;
+      for (const [i, [step, len]] of tune.entries()) {
+        if (step !== REST) this.silk(step + up - (Math.max(...tune.map(([n]) => n)) > 10 ? 5 : 0), t, (len >= 3 ? 0.62 : 0.5) * loud, i > 0 && len >= 2 && Math.random() < 0.4);
+        // Every phrase ends on a touched string.
+        if (step !== REST && len >= 6) this.synth.shot(this.bus!, 'float', note(step + 5), { at: t + 2.5 * beat, gain: 0.16 * loud, wet: 0.35 });
+        t += len * beat;
+      }
+      return;
+    }
+    if (verse.lead === 'xiao' || verse.lead === 'suona') {
+      this.sing(verse.lead, verse.lead === 'suona' ? this.flowers(tune) : tune, at, beat, up, (verse.lead === 'xiao' ? 0.12 : 0.075) * loud);
+      if (verse.lead === 'suona') this.picked(tune, at, beat, up, 0.36 * loud);
+      return;
+    }
+    if (verse.lead === 'band') {
+      this.strings(tune, at, beat, up, 0.3 * loud);
+      this.picked(this.flowers(tune), at, beat, up, 0.26 * loud);
+      this.sing('flute', this.flowers(tune), at, beat, up + (Math.max(...tune.map(([n]) => n)) + up <= 12 ? 5 : 0), 0.036 * loud);
+      this.sing('fiddle', this.flowers(tune), at, beat, up, 0.08 * loud);
+      return;
+    }
     const flute = verse.lead === 'flute' || verse.lead === 'both';
     if (verse.lead === 'zheng' || verse.lead === 'both') this.strings(tune, at, beat, up, (flute ? 0.34 : 0.5) * loud);
     if (verse.lead === 'lute' || verse.lead === 'duet') this.picked(tune, at, beat, up, (verse.lead === 'duet' ? 0.42 : 0.58) * loud);
@@ -572,17 +682,21 @@ export class Score {
           if (strong && r > 0.72) {
             this.pluck(n - 1, t - 0.075, gain * 0.5);
           }
-          this.pluck(n, t, gain * (strong ? 1 : 0.8), { bend: len >= 3 && r > 0.45 ? 0.45 : undefined });
+          // Pressed up from the string below, or shaken by the left hand.
+          const slid = i > 0 && len >= 2 && r < 0.3;
+          this.pluck(n, t, gain * (strong ? 1 : 0.8), { glide: slid ? note(n) - note(n - 1) : undefined, bend: !slid && len >= 3 && r > 0.45 ? 0.45 : undefined });
         }
         if (strong && Math.random() < 0.5) this.pluck(n - 5, t + 0.01, gain * 0.55);
       }
+      // The hand sweeps the strings while the tune takes its breath.
+      else if (len === 2 && Math.random() < 0.45) this.sweep(7, 1, t + 0.1, gain * 0.36);
       t += len * beat;
     }
   }
 
   /** The tune on the lute. Its notes are short, so long ones are kept alive with a rolling hand. */
   private picked(tune: Phrase, at: number, beat: number, up: number, gain: number) {
-    const play = (step: number, t: number, g: number) => this.synth.shot(this.bus!, 'lute', note(step), { at: t + Math.random() * 0.008, gain: g, pan: -0.18 });
+    const play = (step: number, t: number, g: number) => this.synth.shot(this.bus!, 'pipa', note(step), { at: t + Math.random() * 0.008, gain: g, pan: -0.18, wet: 0.05 });
     let t = at;
     for (const [step, len] of tune) {
       if (step !== REST) {
@@ -591,7 +705,8 @@ export class Score {
         if (len === 2 && Math.random() < 0.2) play(n + 1, t - 0.07, gain * 0.45);
         play(n, t, gain);
         if (len >= 3) {
-          const every = 0.085;
+          // The wheel: five fingers, one after another, without end.
+          const every = 0.064;
           const count = Math.floor((seconds * 0.86) / every);
           for (let k = 2; k < count; k++) play(n, t + k * every, gain * (0.3 + 0.34 * Math.sin((Math.PI * k) / count)));
         }
@@ -600,11 +715,11 @@ export class Score {
     }
   }
 
-  private sing(kind: 'flute' | 'fiddle', tune: Phrase, at: number, beat: number, up: number, gain: number) {
+  private sing(kind: Voice, tune: Phrase, at: number, beat: number, up: number, gain: number) {
     let t = 0;
     let breath: Tone[] = [];
     const flush = () => {
-      if (breath.length) this.synth.line(this.bus!, kind, at, breath, gain, kind === 'flute' ? 0.18 : -0.15);
+      if (breath.length) this.synth.line(this.bus!, kind, at, breath, gain, { flute: 0.18, xiao: 0.1, fiddle: -0.15, suona: 0.05 }[kind]);
       breath = [];
     };
     for (const [step, len] of tune) {
@@ -613,7 +728,13 @@ export class Score {
       else {
         const m = note(step + up);
         // A quick turn from the note above now and then, as a flute player would.
-        if (kind === 'flute' && len >= 3 && breath.length && Math.random() < 0.35) {
+        if (kind === 'flute' && len >= 4 && Math.random() < 0.4) {
+          // A finger trill that runs down into a plain long note.
+          const top = note(step + up + 1);
+          let k = 0;
+          for (; k < 8; k++) breath.push({ at: t + k * 0.062, dur: 0.062, midi: k % 2 ? top : m });
+          breath.push({ at: t + k * 0.062, dur: dur - k * 0.062, midi: m });
+        } else if (kind === 'flute' && len >= 3 && breath.length && Math.random() < 0.35) {
           breath.push({ at: t, dur: 0.07, midi: note(step + up + 1) }, { at: t + 0.07, dur: dur - 0.07, midi: m });
         } else breath.push({ at: t, dur, midi: m });
         if (t > 0 && breath.length > 5 && len >= 4) flush();
@@ -628,7 +749,11 @@ export class Score {
       const [a, b, c] = CHORDS[name];
       const t = at + i * bar * beat;
       const play = (step: number, pos: number, gain: number) => this.pluck(step, t + pos * beat, gain);
-      if (kind === 'drone') {
+      if (kind === 'reeds') {
+        this.synth.reeds(this.bus!, t, bar * beat * 1.02, [note(a + 5), note(b + 5), note(c + 5)], 0.045);
+        play(a - 5 < -5 ? a : a - 5, 0, 0.32);
+        play(b, bar / 2, 0.16);
+      } else if (kind === 'drone') {
         if (i % 2 === 0) this.synth.drone(this.bus!, t, bar * beat * 2.1, note(a - 5), 0.05);
         if (i === 0) play(a - 5, 0, 0.3);
       } else if (kind === 'sparse') {
@@ -695,7 +820,7 @@ export class Score {
     this.drums(n === 7 ? BEATS.fill : hot ? BEATS[high] : s.heat > 0.3 || this.bar >= 8 ? BEATS[mid] : BEATS.low, at, step, 0.9);
     this.lutes(riff.chords[n], hot ? 1 + (n % 2) : n % 2, at, step, 0.42);
     if (n === 0) {
-      if (this.bar) this.synth.shot(this.bus!, 'cymbal', 0, { at, gain: 0.16, pan: 0.3, wet: 0.2 });
+      this.synth.shot(this.bus!, 'daluo', 0, { at, gain: 0.26, pan: 0.1, wet: 0.2 });
       this.pluck(-5, at, 0.5);
       // Rest from the tune every third time round, so that it does not wear out.
       const round = Math.floor(this.bar / 8);
@@ -705,6 +830,9 @@ export class Score {
         this.lead(verse, riff.tune, at, step * 2, 0.95);
       }
     }
+    if (hot && n % 4 === 1) this.opera(this.bus!, 'rush', at, step, 0.42);
+    if (hot && n % 4 === 3) this.synth.shot(this.bus!, 'twist', 0, { at: at + 8 * step, gain: 0.2, pan: -0.3, wet: 0.1 });
+    if (n === 7) this.opera(this.bus!, 'wind', at + 8 * step, step, 0.5);
     if (n === 7) this.riff += Math.floor(this.bar / 8) % 2;
     this.bar++;
     this.next = at + 16 * step;
@@ -759,6 +887,8 @@ export class Score {
     }
     this.drums(n % 8 === 7 ? BEATS.fill : BEATS[b.beats[n % 4]], at, b.beat, 1, 0.14);
     this.lutes(part.chords[n % 4], s.phase === 0 ? 0 : 1 + (n % 2), at, b.beat, s.phase === 0 ? 0.4 : 0.46);
+    if (n % 8 === 7) this.opera(bus, 'wind', at + 8 * b.beat, b.beat, 0.6);
+    else if (s.phase > 0 && n % 4 === 1) this.opera(bus, 'rush', at, b.beat, 0.4);
     if (n % 8 === 0) this.synth.shot(bus, 'gong', 0, { at, gain: 0.32, wet: 0.2 });
     else if (n % 4 === 0) this.synth.shot(bus, 'bright', 0, { at, gain: 0.15, glide: 2, pan: 0.3, wet: 0.2 });
     if (n % 2 === 0) this.synth.drone(bus, at, b.beat * 34, note(CHORDS[part.chords[n % 4]][0] - 5), s.phase === 0 ? 0.1 : 0.06, 900);
