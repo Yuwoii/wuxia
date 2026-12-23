@@ -83,13 +83,20 @@ export const levelEffort = (rank: number) => {
 export const need = (rank: number) => (rank >= TOP ? Infinity : Math.max(1, Math.round(effort(rank) * worth(rank))));
 
 const UNITS: [number, string][] = [[1e20, '垓'], [1e16, '京'], [1e12, '兆'], [1e8, '億'], [1e4, '萬']];
-const LATIN: [number, string][] = [[1e18, 'quintillion'], [1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']];
+const LATIN: [number, string][] = [[1e21, 'sextillion'], [1e18, 'quintillion'], [1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']];
 const digits = (n: number) => (n >= 100 ? String(Math.floor(n)) : n >= 10 ? (Math.floor(n * 10) / 10).toString() : (Math.floor(n * 100) / 100).toString());
 
 /** 34200 is 3.42萬. Each unit is ten thousand of the one before. */
 export function count(n: number) {
   n *= 1 + 1e-9;
   for (const [size, name] of UNITS) if (n >= size) return digits(n / size) + name;
+  return String(Math.round(n));
+}
+const SHORT: [number, string][] = [[1e21, 'Sx'], [1e18, 'Qi'], [1e15, 'Qa'], [1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e4, 'K']];
+/** The same for the screens, which keep to English: 34200 is 34.2K. */
+export function brief(n: number) {
+  n *= 1 + 1e-9;
+  for (const [size, name] of SHORT) if (n >= size) return digits(n / (name === 'K' ? 1e3 : size)) + name;
   return String(Math.round(n));
 }
 /** The same in English words. */

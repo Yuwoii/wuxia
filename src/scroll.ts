@@ -1,9 +1,8 @@
 import { YONG } from './lore/yong';
-import { FORMS, MOVES, REALM_LORE, TECHNIQUE_HAN } from './lore/names';
+import { FORMS, MOVES, REALM_LORE } from './lore/names';
 import { ALL_STONES, STONES, type Stone } from './lore/stones';
 import { MASTERS } from './lore/masters';
 import type { ManualId } from './sim/duels';
-import { PLACES } from './lore/names';
 import { REGIONS } from './sim/regions';
 import { ECHO, INTENT, LINE, PAINT, REALMS, RIDE, RISE, TECHNIQUES, TREAD, WALL } from './sim/tuning';
 import type { World } from './sim/world';
@@ -36,11 +35,11 @@ export function showStone(card: HTMLElement, s: Stone, hint: string) {
 }
 
 /** Every form of the sword known so far, with the realm that brings it. */
-function forms(realm: number): { han: string; name: string }[] {
+function forms(realm: number): { name: string }[] {
   const first = [MOVES.five, FORMS.swift, FORMS.stem, FORMS.dodge, MOVES.shadow, FORMS.guard, FORMS.deflect, MOVES.last];
-  const later: [number, { han: string; name: string }][] = [
+  const later: [number, { name: string }][] = [
     [1, FORMS.plunge], [RISE.realm, MOVES.rising], [TREAD.realm, MOVES.dragonfly], [WALL.realm, MOVES.eaves], [INTENT.realm, MOVES.thousand],
-    ...TECHNIQUES.map((t, i): [number, { han: string; name: string }] => [i + 1, { han: TECHNIQUE_HAN[i], name: t.name }]),
+    ...TECHNIQUES.map((t, i): [number, { name: string }] => [i + 1, { name: t.name }]),
     [3, FORMS.fly], [ECHO.realm, FORMS.echo], [PAINT.realm, FORMS.paint], [RIDE.realm, FORMS.ride], [LINE.realm, FORMS.line],
   ];
   return [...first, ...later.filter(([r]) => realm >= r).map(([, f]) => f)];
@@ -52,19 +51,11 @@ export function showJournal(root: HTMLElement, w: World, open: (s: Stone) => voi
   const art = el('section', 'art');
   art.innerHTML = yong(realm + 1);
   const words = el('div', '');
-  const title = el('h3', '', `${REALMS[realm].name} `);
-  const han = el('span', 'zh', lore.han);
-  han.lang = 'zh-Hant';
-  title.append(han);
-  words.append(title, el('p', '', `Stroke ${realm + 1} of 8: ${lore.stroke} ${lore.pinyin}. ${lore.says}`));
+  words.append(el('h3', '', REALMS[realm].name), el('p', '', `Stroke ${realm + 1} of 8, ${lore.pinyin}. ${lore.says}`));
   art.append(words);
 
   const list = el('div', 'forms');
-  for (const f of forms(realm)) {
-    const row = el('div', '');
-    row.append(el('span', 'zh', f.han), el('span', '', f.name));
-    list.append(row);
-  }
+  for (const f of forms(realm)) list.append(el('span', '', f.name));
 
   // Manuals that were won, and what people say of the masters who still hold theirs.
   const books = el('div', 'books');
@@ -72,7 +63,7 @@ export function showJournal(root: HTMLElement, w: World, open: (s: Stone) => voi
     const mine = w.manuals.has(m.id as ManualId);
     if (!mine && m.region !== w.region.id) continue;
     const row = el('div', mine ? 'mine' : '');
-    row.append(el('span', 'zh', mine ? m.manualHan : '？'), el('span', '', mine ? `${m.manual}, from ${m.name}. ${m.twist}.` : `They say a master of the sword is at ${m.place.replace(/,? near \([^)]*\)/, '')}.`));
+    row.append(el('span', '', mine ? `${m.manual}, from ${m.name}. ${m.twist}.` : `They say a master of the sword is at ${m.place.replace(/,? near \([^)]*\)/, '')}.`));
     books.append(row);
   }
 
@@ -81,7 +72,7 @@ export function showJournal(root: HTMLElement, w: World, open: (s: Stone) => voi
   if (w.fallen.size >= 3) for (const g of GIFTS) {
     const mine = w.player.treasures.includes(g.id);
     const row = el('div', mine ? 'mine' : '');
-    row.append(el('span', 'zh', mine ? g.han : '？'), el('span', '', mine ? `${g.name}, from ${g.from}. ${TREASURE_TEXT[g.id]}.` : `${g.from}: ${g.after}.`));
+    row.append(el('span', '', mine ? `${g.name}, from ${g.from}. ${TREASURE_TEXT[g.id]}.` : `${g.from}: ${g.after}.`));
     gifts.append(row);
   }
 
@@ -90,11 +81,11 @@ export function showJournal(root: HTMLElement, w: World, open: (s: Stone) => voi
     const read = stones.filter((s) => w.read.has(s.id));
     if (!read.length && id !== w.region.id) continue;
     const head = el('h3', '', `${REGIONS[id].name} `);
-    head.append(el('span', 'zh', PLACES[id].han), el('i', '', ` ${read.length} of ${stones.length}`));
+    head.append(el('i', '', ` ${read.length} of ${stones.length}`));
     const row = el('div', 'stones');
     for (const s of read) {
       const b = document.createElement('button');
-      b.append(el('span', 'zh', s.head), el('span', '', s.title));
+      b.textContent = s.title;
       b.onclick = () => open(s);
       row.append(b);
     }

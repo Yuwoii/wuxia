@@ -110,7 +110,7 @@ Rules for whoever builds or adds to this:
 | Wild Goose | 飛鴻境 | 鴻 | 啄 zhuó, short sweep | 應似飛鴻踏雪泥 (Su Shi). 啄 is a bird's peck |
 | First Line | 一畫境 | 一 | 磔 zhé, press | Shitao's one stroke: 法於何立，立於一畫 |
 
-A breakthrough is a 渡劫, a crossing through heaven's lightning. The seal is what the shrine and the interface show.
+A breakthrough is a 渡劫, a crossing through heaven's lightning. The seal is what the shrine shows.
 
 ## The twenty tiers
 
@@ -222,6 +222,26 @@ long two-handed grips.
 **Colours.** Ink, paper, vermilion, indigo, gamboge, malachite. Gold only on boards and seals.
 **Sound.** Guqin, guzheng, xiao and dizi, erhu, pipa, temple block, bell stone. The pentatonic scale with 角 and 羽 modes. Watchman's
 clapper and gong at night. No shakuhachi, koto or taiko phrasing.
+
+## Where Chinese characters appear
+
+phish on 2026-12-23: "remove too much chinese characters, in landscape is alr and during certain interactions etc but its a bit pestering for now,keepinmind".
+This holds for every version of the game, the Unreal one too. **The world is written in Chinese. The screens are written in English.**
+
+| Yes | No |
+|---|---|
+| The landscape: signs, boards, couplets, gates, stones, seals on shrines, flags | Bars, buttons, tips, menus, lists and their headings |
+| Reading an inscription: the characters large, the English beside them | Names of people, foes, moves, tiers, vessels, swords and places on a screen |
+| The title picture | Numbers. 15B, never 150億 |
+| A moment that comes once in the story: a realm gained (the strokes of 永 so far), a region's boss beaten for the first time (one seal), 永 at the end, the signature | Anything that comes back: finishers, ranks, storms, rematches, duels, arrivals |
+| | Dialogue. People speak English, with no Chinese phrase in front of it |
+
+- One moment shows **one** thing in Chinese, never a name, a seal and a line together.
+- Nobody may need to read a character in order to play.
+- The Chinese names in `src/lore/` stay. They are where the English comes from, and the world writes with them.
+- The game stays very Chinese by what it shows and says: roofs, robes, music, manners, stories, and English names that carry the thought.
+
+`tests/lore.test.ts` fails when a character gets into the code of a screen.
 
 ## Writing Chinese
 
