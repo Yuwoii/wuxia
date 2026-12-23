@@ -26,7 +26,7 @@ export const at = Object.fromEntries(CHANNELS.map((c, i) => [c, i])) as Record<C
 
 type Three = [number, number, number];
 /** How poses are written down. Anything left out stays as in the pose it builds on. */
-interface Spec {
+export interface Spec {
   up?: number; pitch?: number; turn?: number; roll?: number; mid?: number;
   /** Shift of the hips. */
   at?: Three;
@@ -62,7 +62,7 @@ export const RELAX = pack({
   at: [0, -0.015, 0], chest: [0.02, 0, 0], R: [-0.27, 0.85, 0.06], B: [-0.12, -0.7, 0.6], L: [0.27, 0.85, 0.05], C: [0, 0, 1],
   fR: [-0.11, 0.03, 0.2], fL: [0.11, -0.03, 0.25], grip: -0.16,
 });
-export const from = (s: Spec, base = RELAX) => pack(s, base);
+export const from = (s: Spec, base: Float32Array = RELAX) => pack(s, base);
 
 /** At rest. The hero carries the sword reversed, the blade upright behind the arm, as sword forms begin and end. */
 export const STAND: Record<string, Float32Array> = {
@@ -86,7 +86,7 @@ export const STAND: Record<string, Float32Array> = {
   healer: from({ R: [-0.06, 1.05, 0.23], B: [1, 0, 0.3], L: [0.07, 1.06, 0.25], C: [-1, 0, 0.3], fR: [-0.07, 0.02, 0.15], fL: [0.07, -0.02, 0.15] }),
 };
 
-const sideOn: Spec = { at: [0, -0.13, 0], fR: [-0.08, 0.27, 0.05], fL: [0.13, -0.3, 0.95] };
+export const sideOn: Spec = { at: [0, -0.13, 0], fR: [-0.08, 0.27, 0.05], fL: [0.13, -0.3, 0.95] };
 /** Facing a foe. */
 export const READY: Record<string, Float32Array> = {
   player: from({ ...sideOn, hip: [0, 0.5, 0], chest: [0.04, 0.42, 0], R: [-0.16, 1.12, 0.46], B: [0.12, 0.3, 1], L: [0.4, 1.38, -0.22], C: [0.3, 0.6, 1] }),
@@ -107,9 +107,9 @@ export const READY: Record<string, Float32Array> = {
 export type Clip = [number, Float32Array][];
 
 // Feet for the sword forms: the right foot leads, the left foot leads, and a low lunge.
-const bowR: Spec = { at: [0, -0.2, 0.06], fR: [-0.09, 0.4, 0.05], fL: [0.13, -0.36, 0.85, 0.25] };
-const bowL: Spec = { at: [0, -0.2, 0.06], fL: [0.09, 0.4, 0.05], fR: [-0.13, -0.36, 0.85, 0.3] };
-const lunge: Spec = { at: [0, -0.36, 0.12], fR: [-0.08, 0.58, 0.05], fL: [0.12, -0.56, 0.9, 0.35] };
+export const bowR: Spec = { at: [0, -0.2, 0.06], fR: [-0.09, 0.4, 0.05], fL: [0.13, -0.36, 0.85, 0.25] };
+export const bowL: Spec = { at: [0, -0.2, 0.06], fL: [0.09, 0.4, 0.05], fR: [-0.13, -0.36, 0.85, 0.3] };
+export const lunge: Spec = { at: [0, -0.36, 0.12], fR: [-0.08, 0.58, 0.05], fL: [0.12, -0.56, 0.9, 0.35] };
 
 export const CLIPS: Record<string, Clip> = {
   // From over the right shoulder down across the body.
