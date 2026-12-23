@@ -139,7 +139,7 @@ const TIGER = grow('tiger', [
 
 const SPIDER = grow('spider', [
   [['happyspider', '蟢子', 'Joy Spider', '', 'skin', 'You begin in this form', 'A small black spider on eight long thin legs',
-    'Dodge: Dash 6 m and leave a thread. Each enemy it touches gets 1 Coil, up to 5. Keep Strike pressed to Squeeze: up to 5.4x damage and 4.6x balance damage', 'Joyful Omen: Your first thread in a fight adds 2 Coil', '2.4 m reach. Heavy attacks cut all threads, fire in 1 s', 'When this spider settles on a sleeve, a dear guest is on the way. Village women count it a good omen and never brush it off.']],
+    'Dodge: Dash 6 m and leave a thread. Enemies it touches get 1 Coil, up to 5. Keep Strike pressed to Squeeze: up to 5.4x damage and 4.6x balance damage', 'Joyful Omen: Your first thread in a fight adds 2 Coil', '2.4 m reach. Heavy attacks cut all threads, fire in 1 s', 'When this spider settles on a sleeve, a dear guest is on the way. Village women count it a good omen and never brush it off.']],
   [
     ['weaver', '網公', 'Great Net Spider', 'happyspider', 'skin', 'Climb onto 1 of the fishing nets by the ferry', 'A round-backed spider with its legs in four even pairs',
       'Cross 2 threads to tie a knot. An enemy on a knot gets 2 Coil. Keep 8 threads. Squeeze: up to 6x damage, 4.6x balance damage', 'Eight Spoke Web: You can keep 2 more threads', 'Your dodge is Dash 5 m instead of 6 m', 'The people of Qi gave this spider the name Duke of Nets. Its web hangs across whole paths, and hunters who find one at dusk take another road.'],
@@ -187,7 +187,7 @@ const BIRD = grow('bird', [
     ['swallow', '玄鳥', 'Black Swallow', 'sparrow', 'skin', 'Fly under the high gorge bridge, then hit 1 enemy without touching anything', 'A slim black swallow with a forked tail',
       'Fly past an enemy to cut it: 1x damage plus 0.25x per 1 m/s above 8 m/s, up to 3.2x damage and 2.4x balance damage', 'Forked Tail Turn: Dodging in the air costs no height', 'You cannot hover. You walk at 2 m/s', 'Heaven sent the Black Swallow down, and a woman who swallowed its egg bore the ancestor of the kings of Shang. Since then nobody drives a swallow from under his roof.'],
     ['dove', '喚雨鳩', 'Rain Calling Dove', 'sparrow', 'skin', 'Sing from the roof of the Wild Ferry inn', 'A full-breasted dove with a small head',
-      'Keep Strike pressed to call twice: first mark enemies within 7 m, then Interrupt attacks landing within 0.25 s for 2.6x balance damage. Dive: up to 3.6x damage, 3x balance damage', 'Second Call: Your call can Interrupt attacks landing within 0.25 s', 'Your call turns all enemies within 7 m toward you', 'Farmers listen for it before they sow. It drives its mate from the nest when rain is coming, and calls her home when the sky clears.'],
+      'Keep Strike pressed to call twice: mark enemies within 7 m, then Interrupt attacks landing within 0.25 s for 2.6x balance damage. Dive: up to 3.6x damage, 3x balance damage', 'Second Call: Your call can Interrupt attacks landing within 0.25 s', 'Your call turns all enemies within 7 m toward you', 'Farmers listen for it before they sow. It drives its mate from the nest when rain is coming, and calls her home when the sky clears.'],
   ],
   [
     ['owl', '鴟鵂', 'Ghost Owl', 'harrier swallow', 'skin', 'Defeat 5 enemies who have not seen you', 'A great round head on wide wings, with no neck to be seen',

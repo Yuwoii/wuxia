@@ -106,6 +106,8 @@ What each one does, with two twists for each, is in [`trail_skills.csv`](data/be
 
 **Numbers.** 1x is one basic cut, 10 damage. A skill deals about 2.2 times its qi, damage and half the balance damage added, and less if it does something else as well. All of them are starting values from paper: nobody has played one.
 
+**Numbers.** 1x is one basic cut, 10 damage. A skill deals about 2.2 times its qi, damage and half the balance damage added, and less if it does something else as well. All of them are starting values from paper: nobody has played one.
+
 **Limits** ([`rules.json`](data/beasts/rules.json)): skills can stop, turn or fool a boss once in ten seconds, and after that they only hurt. Saves count into the one save of ten seconds. Only the largest discount counts, and nothing costs less than half. Heavy blows go through every settle.
 
 **Is that enough between tiers 5 and 10?** In some 14 hours come 25 steps, 3 evolutions, 2 growths, 5 gifts of the chapters and human form: about one new thing in 23 minutes, with a mark at every level in between. People get a step at every level, so a beast has fewer and leans on marks and forms for the rest. If that feels thin when played, let every level give a step and add trails.
@@ -300,7 +302,7 @@ A few wing-beats, given back by any perch. Enemies who are looked down on for to
 |---|---|---|---|---|
 | II | **Iron Claw Harrier** | Tile Sparrow | Defeat 1 archer with a dive from above | Dive on a light enemy to lift it with you. Let go to drop it: 3.7x damage, 3.4x balance damage. Enemies under it take 35% |
 | II | **Black Swallow** | Tile Sparrow | Fly under the high gorge bridge, then hit 1 enemy without touching anything | Fly past an enemy to cut it: 1x damage plus 0.25x per 1 m/s above 8 m/s, up to 3.2x damage and 2.4x balance damage |
-| II | **Rain Calling Dove** | Tile Sparrow | Sing from the roof of the Wild Ferry inn | Keep Strike pressed to call twice: first mark enemies within 7 m, then Interrupt attacks landing within 0.25 s for 2.6x balance damage. Dive: up to 3.6x damage, 3x balance damage |
+| II | **Rain Calling Dove** | Tile Sparrow | Sing from the roof of the Wild Ferry inn | Keep Strike pressed to call twice: mark enemies within 7 m, then Interrupt attacks landing within 0.25 s for 2.6x balance damage. Dive: up to 3.6x damage, 3x balance damage |
 | III | **Ghost Owl** | Iron Claw Harrier, Black Swallow | Defeat 5 enemies who have not seen you | Call to reveal all enemies within 9 m. An enemy who turns his head cannot guard against your dive. Dive: up to 5.2x damage, 3x balance damage |
 | III | **Sparrow Clam** | Black Swallow, Rain Calling Dove | Fall from the high bridge into the gorge's river and sink | Rise on a bubble, then press Guard to dive in your shell: 4.2x damage, 3x balance damage. Invincible until qi runs out. Opening deals 3x damage within 2 m |
 | III | **Star Bridge Magpie** | Rain Calling Dove, Black Swallow, Iron Claw Harrier | Cross the gorge on the backs of your ink birds | Hold Jump for 0.5 s in the air to build a nest, up to 2. Each nest is a perch. Dive: up to 5.2x damage, 3x balance damage |
