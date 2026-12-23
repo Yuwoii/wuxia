@@ -24,6 +24,8 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   `tuning.ts` say, so balance a foe at equal rank. Might never touches speed, jumps or anything else that a gate depends on.
 - `World.realm` is the realm with the vessels added. Use it, not `REALMS[...]`, for health and qi.
 - `npx tsx tools/pacing.ts steady` says how fast the ladder is climbed.
+- The storm at each gate comes from `src/sim/trials.ts`, and the rules a repainting can change from `src/sim/twists.ts`. `World.rule` is the one in force.
+- `INSIGHT` in `tuning.ts` holds the prices. Measure before raising one: a boss that pays well turns the whole climb into one fight.
 
 ## Things to read
 - `src/lore/stones.ts` places 26 inscriptions, `src/lore/signs.ts` says what hangs on each house (same order as the region's buildings), and

@@ -32,10 +32,10 @@ Foes, bosses, inscriptions, lotuses, beacons and realms give insight, measured i
 foes one tier up teach three times as much. Below the player's own rank it falls with the whole of might, so foes one tier down teach a tenth. Steps grow
 dearer within a tier and are cheap again after a breakthrough, so each new tier starts with a rush.
 
-A boss that has been beaten at its depth pays about two common foes. The first win at a new depth adds a quarter of a level.
+A boss that has been beaten at its depth pays about two common foes. The first win at a new depth adds an eighth of a level, once in each region.
 The first version paid bosses so well that repeating one of them reached the top in one to two hours. `tests/cultivation.test.ts` now holds the prices.
 
-`tools/pacing.ts steady 340` gives this. A steady bot that clears a region of equals earns about 340 insight a minute (240 to 390), and 80 to 180 by repeating
+`tools/pacing.ts steady 340` gives this. A steady bot that clears a region of equals earns about 340 insight a minute (200 to 530, by region), and 80 to 180 by repeating
 one boss. A person walks more and dies more, so twice these times is a fair guess, to be corrected by phish's play:
 
 | Tier | A step takes | Reached after |

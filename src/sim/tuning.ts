@@ -354,4 +354,4 @@ export const RANKING = {
   reach: 10,
 };
 /** Insight, in worth of a foe of the same rank. Common foes give as much as their essence. */
-export const INSIGHT = { boss: 60, story: 300, first: 0.25, shade: 8, lotus: 60, stone: 40, beacon: 60, realm: 150 };
+export const INSIGHT = { boss: 60, story: 300, first: 0.12, shade: 8, lotus: 60, stone: 40, beacon: 60, realm: 150 };

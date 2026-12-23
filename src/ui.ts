@@ -361,7 +361,7 @@ export class Interface {
           break;
         case 'gate': this.words('', `You stand before ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'Sit at any shrine to break through. Nothing you gather is lost', 4, WORDS.storm); break;
         case 'repaint': this.words('', e.depth === null ? 'As it was' : `Repainted at ${TIERS[place(e.depth * 3).tier].name} ${place(e.depth * 3).level + 1}`, e.depth === null ? '' : twistOf(e.twist) ? `${twistOf(e.twist)!.name}. ${twistOf(e.twist)!.rule}.` : 'Its foes are stronger, and teach more', e.twist ? 6 : 4, twistOf(e.twist)?.han ?? WORDS.repaint); break;
-        case 'deeper': this.say('The deepest you have won here. A fifth of a level, and more, for the mark.'); break;
+        case 'deeper': this.say('The deepest you have won here. The mark is worth an eighth of a level.'); break;
         case 'tribulationFailed': this.say('The storm breaks you. Sit again when you are ready.'); break;
         case 'breakthrough': {
           const gifts = ['', 'Leap to the rooftops, and cut from afar with Crescent', 'Run on water, and break a circle of foes with Ripple', 'Ride your sword into the sky, and call down Sword Rain', 'Step through the air to any lamp you can see', 'Paint a bridge of ink, and cross before it runs', 'Ride your sword downhill, and leap from it at full speed', 'See what the painter only sketched. Ink it, and stand on it'];
