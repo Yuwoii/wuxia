@@ -4,7 +4,7 @@ phish on 2026-12-23: "a lot of wuxia stuff and lore and very chinese. VERY chine
 
 This is what the world is, why it is that way, and how to add to it. The texts themselves live in `src/lore/`.
 
-## The idea: the world is a hanging scroll
+## The idea: the world is a painted scroll
 
 Everything Chinese in the game grows from one root: the world is a painted handscroll, 《萬里無款圖》,
 *Ten Thousand Li, Unsigned*. So its laws are the laws of ink. That gives us our own cultivation world, and not
@@ -13,8 +13,8 @@ a copy of anybody's.
 - **Swordsmanship is calligraphy.** The oldest text on brushwork, 《筆陣圖》 (ascribed to Lady Wei, 4th century), already
   calls the page a battlefield. The House of Yong took it at its word.
 - **Cultivation is one character.** 永, "forever", contains the eight strokes that every other character is made of
-  (永字八法). The game has eight realms. Each realm gives one stroke, in the order of writing. The hero finishes the game
-  when the word is finished.
+  (永字八法). The game has eight realms. Each realm teaches one stroke, in the order of writing. The story ends
+  when the hero writes the whole word.
 - **The enemy is a half-read idea.** Leaving paper blank (留白) is the glory of Chinese painting. "Where nothing is painted,
   all is wonder" is the second half of a line. The abbot forgot the first half: "Empty and full give birth to each other."
 - **Every area is a treasure of the study** (文房四寶): paper, ink, inkstone, brush.
@@ -36,14 +36,65 @@ For seven hundred years the people inside argued over the gap. Then what was bla
    out. She is not evil either: nobody asked the wick.
 3. **硯 Inkstone, 硯池.** Mo Lin, best student of the Academy by the Pool, can copy anything and has never drawn a line of
    his own. He has traced every stroke in the scroll to keep it alive, and what is traced too often wears through.
-4. **筆 Brush** (an idea, not decided). Where the painter went, and who holds the brush now. The painter's last note
-   says: *I leave this corner, and wait for you to set down your name.*
+4. **筆 Brush.** The hero's own carrying pole. See [How it ends](#how-it-ends).
 
 Each boss is a virtue that lost its other half: emptiness without fullness, duty without rest, study without a self. Each
 is spared.
 
 **The hero** is a porter with no name, member of the Shoulder-Pole Brotherhood. Never say "chosen". Anybody could have done
 it. Nobody had put down what they were carrying.
+
+## How it ends
+
+phish on 2026-12-23, asked whether the story should end around tier 10 or at tier 20: "tier 10 it is then". The rest of this section is
+Claude's reading of that. The words are in `src/lore/ending.ts`. **None of it is built yet.**
+
+The painter left two notes, and they are the two halves of the game.
+
+| | The note | Asks for | Tiers |
+|---|---|---|---|
+| **The story** | 留一筆，待後來者. *I leave one stroke, for whoever comes after* | the work | 1 to 10, paper and ink |
+| **The climb** | 留此一角，待君落名. *I leave this corner, and wait for you to set down your name* | the one who did it | 11 to 20, inkstone and brush |
+
+**1. Saved, but thin.** After Mo Lin the wind is gone and nothing is being rubbed out, but all three regions have been painted back only once,
+and one coat of ink is pale. A painter builds depth by layers (積墨). That is why the hero returns to the regions and repaints them (重繪): it is the
+fourth act of the story and not a chore beside it. The spared bosses are there because they live there. They fight as practice, and are glad to lose.
+
+**2. Four treasures, from four people.** Each is due at the tier whose name fits it, and three of them come after a rematch in a region
+painted at least that deep.
+
+| Tier | Treasure | From | Why then |
+|---|---|---|---|
+| 5 礬身 | 素紙, a blank sheet | Suchen, who kept it blank for forty years | Sized paper holds ink |
+| 7 聚煙 | 燈煙, nine nights of soot | Song Wan, who has slept | Soot is being gathered |
+| 9 萬杵 | 舊硯, a worn inkstone | Mo Lin, who no longer needs it for copying | Ink is made to be ground |
+| 10 墨丹 | 扁擔, the carrying pole, now a brush | Young Tao, who said he would look after it | The hero is ink. What was put down is picked up again |
+
+**3. Nine Turns.** The storm into the tenth tier is 九轉, the old alchemists' word for an elixir refined nine times. It makes the hero's own
+ink. It is the last test of the ladder in the story, and it can be passed before or after the gifts.
+
+**4. The whole word.** The ending opens with tier 10, the three bosses beaten, and the four treasures. On the first peak, where one stroke was missing, the hero writes
+永 from the first stroke to the last. Each stroke is drawn with the power of its realm, and the storm answers each. In between, the old selves of the three
+bosses come back in bare outline (白描), to ask whether it was meant. The real ones step in. No new villain: what comes back is what was given up.
+
+**5. Dinner.** The card says 畫成, the picture is finished. Then everyone eats at Aunt Qiu's, and the small debts of the story are paid: the three
+tiles, Tao's very large dinner, the third cup on Elder Wen's table, chilli for the abbot. The last card is the empty corner. Nobody mentions it.
+
+**6. The climb.** Nothing needs saving any more, and that is the point. Paper and ink are what a picture is made of. Inkstone and brush, the mind and the
+spirit, are who makes it. Up to tier 19, 畫外, the climb is open to everyone, story or no story, so the ladder is never blocked. Only the gate into tier 20 waits
+for the ending.
+
+**7. 落款.** The hero signs. The player writes a name of their own, in any script, and from then on it stands with a red seal in the corner of the title
+picture and under the painter's last note. Who the painter was is never said. The scroll is not unsigned any more, and that is all.
+
+Rules for whoever builds or adds to this:
+
+- **A small version comes first.** With tier 10 reached and the three bosses fallen: the card 畫成, the dinner lines, the last card. The gifts, the eight strokes and the signing can follow
+  one at a time. Without the gifts, leave out the pole.
+- **A fourth region** belongs to the climb: the painter's empty studio, past the corner of the scroll. The story must never need it.
+  A new region before tier 10 is welcome too, and has a slot: nobody gives the glue yet (膠, tier 8 和膠). It would be a place about what holds people together.
+- **落款 is kept for the end of the climb.** Except in the list of tiers, no move, cry or sign uses the word before that.
+- Deeds may change who sits at the table and what they say. They never take away the dinner or the signature.
 
 ## Realms
 
@@ -76,7 +127,8 @@ A cultivator is made the way the four treasures are made, step by step:
 
 - Within each treasure the aura darkens through five inks: 清 淡 重 濃 焦.
 - Levels are counted in 層, never 重, which is one of the inks. Grades are 初期, 中期, 後期.
-- 落款 is last because the scroll is unsigned. The name is the player's own. Nobody says who the painter was.
+- 落款 is last because the scroll is unsigned. It ends the climb and not the story, which ends at 墨丹, and its gate waits until the
+  story is over. See [How it ends](#how-it-ends).
 - Each realm opens one of the eight extraordinary vessels (奇經八脈): 任 督 衝 帶 陰維 陽維 陰蹻 陽蹻.
 - To paint a beaten region anew is 重繪, and how deep it is painted is 墨深.
 

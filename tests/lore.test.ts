@@ -2,7 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BRUSH } from '../src/lore/brush';
+import { GIFTS, OLD_SELVES, STROKES } from '../src/lore/ending';
 import { FOES, GATES, PEOPLE, REALM_LORE } from '../src/lore/names';
+import { TIERS } from '../src/lore/ranks';
 import { FLAGS, HOUSES } from '../src/lore/signs';
 import { ALL_STONES, STONES } from '../src/lore/stones';
 import type { Region } from '../src/sim/level';
@@ -39,6 +41,18 @@ describe('Chinese in the game', () => {
     const pairs = [...Object.values(HOUSES).flat().map((h) => h.couplet), ...Object.values(GATES).map((g) => ('couplet' in g ? g.couplet : undefined))];
     for (const p of pairs) if (p) expect(p[0].length, p.join(' / ')).toBe(p[1].length);
     for (const id of ids) expect(HOUSES[id].length, id).toBe(REGIONS[id].buildings.length);
+  });
+});
+
+describe('the ending', () => {
+  it('has a line for every stroke and an old self for every boss', () => {
+    expect(STROKES.length).toBe(REALM_LORE.length);
+    expect(OLD_SELVES.map((o) => o.boss)).toEqual(ids.map((id) => REGIONS[id].arena!.boss));
+  });
+  it('gives its treasures in order, the last with the Ink Core', () => {
+    const tiers = GIFTS.map((g) => g.tier);
+    expect(tiers).toEqual([...tiers].sort((a, b) => a - b));
+    expect(tiers.map((t) => TIERS[t - 1].han)).toEqual(['礬身', '聚煙', '萬杵', '墨丹']);
   });
 });
 
