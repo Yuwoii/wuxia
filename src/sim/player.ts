@@ -53,8 +53,7 @@ function sweepLeaves(w: World, by: Enemy) {
     const d = dist2(by.x, by.z, e.x, e.z);
     if (e === by || e.state === 'dead' || d > MANUAL.leaves.reach || Math.abs(e.y - by.y) > 3 || Math.abs(angleDelta(yaw, yawTo(p.x, p.z, e.x, e.z))) > 1.1) continue;
     w.hitEnemy(e, MANUAL.leaves.damage, MANUAL.leaves.poise, true);
-    e.vx += Math.sin(yaw) * MANUAL.leaves.push;
-    e.vz += Math.cos(yaw) * MANUAL.leaves.push;
+    w.push(e, Math.sin(yaw) * MANUAL.leaves.push, Math.cos(yaw) * MANUAL.leaves.push);
   }
 }
 
@@ -78,8 +77,8 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       if (lightning) w.gainEssence(1);
       if (lightning && w.tribulation?.gate) w.tribulation.t += TRIBULATION.deflected;
       if (by && by.state !== 'dead') {
-        by.poise += 55;
-        if (by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
+        w.party?.dare(w, by, w.party.id);
+        w.jolt(by, 55);
         if (w.bonus.riposte) w.hitEnemy(by, w.bonus.riposte, 0, false);
         if (w.manuals.has('kuzhu')) sweepLeaves(w, by);
       }
@@ -154,8 +153,7 @@ function castTechnique(w: World) {
       if (e.state === 'dead' || d > 7.5 || Math.abs(e.y - p.y) > 4) continue;
       w.hitEnemy(e, tech.damage * w.bonus.art, tech.poise, true);
       const push = REEL[e.kind] ? 3 : 11;
-      e.vx += ((e.x - p.x) / (d || 1)) * push;
-      e.vz += ((e.z - p.z) / (d || 1)) * push;
+      w.push(e, ((e.x - p.x) / (d || 1)) * push, ((e.z - p.z) / (d || 1)) * push);
     }
   } else {
     const targets = w.enemies.filter((e) => e.state !== 'dead' && dist2(p.x, p.z, e.x, e.z) < 20 && Math.abs(e.y - p.y) < 12);

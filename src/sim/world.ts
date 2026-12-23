@@ -1,10 +1,10 @@
 import { begging, spare } from './mercy';
 import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
-import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
+import { type Arena, type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
 import { Land } from './terrain';
 import { isMaster, mastersOf, stepDuel, winDuel, type Duel, type ManualId, type MasterNpc } from './duels';
-import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
+import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, type Realm, RISE, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { atGate, edge, might, need as insightNeed, PER_TIER, place, RANKS, lesson, levelEffort, stepInto, TOP } from './cultivation';
 import { stepTrial, trialRadius, TRIALS } from './trials';
@@ -15,6 +15,7 @@ import { castShadow } from './arts';
 import { stepEnemy } from './enemies';
 import { ALL_STONES, STONES, type Stone } from '../lore/stones';
 import { talk } from './story';
+import { type Friend, type Party, PARTY } from './party';
 
 export const WATER = 0;
 const WAKE_DISTANCE = 85;
@@ -120,6 +121,8 @@ export class World {
   private toppling = false;
   /** Everything besides the vessels that makes the player stronger, such as birth or a pill, adds itself here. */
   readonly gifts: (() => Partial<Bonus>)[] = [];
+  /** Friends in the same painting, or null alone. */
+  party: Party | null = null;
   private stats!: { realm: Realm; bonus: Bonus };
 
   constructor(seed = 1, save?: Save) {
@@ -186,6 +189,10 @@ export class World {
   /** Leaves for another region and arrives at its landing. */
   travel(id: Region['id']) {
     this.climbed = false;
+    if (this.party) {
+      this.enemies = [];
+      if (!this.guest) this.party.tell({ k: 'travel', to: id });
+    }
     this.land = Land.of(REGIONS[id]);
     this.shrine = -1;
     this.player.yaw = this.region.spawn.yaw;
@@ -196,6 +203,11 @@ export class World {
   /** How fast time runs for everyone but the player. */
   get pace() {
     const { state } = this.player;
+    if (this.party) {
+      // Foes slow down for everybody, and a stroke that slows only its victim holds up nobody else.
+      const own = this.slow > 0 ? SHADOW.pace : state === 'art' && !this.tribulation ? 0.5 : 1;
+      return this.guest ? Math.min(own, this.party.pace) : own;
+    }
     return this.tribulation ? 1 : state === 'finish' ? FINISH.pace : state === 'art' ? ART.pace : this.slow > 0 ? SHADOW.pace : 1;
   }
 
@@ -269,6 +281,55 @@ export class World {
     this.measure();
     this.player.hp = Math.min(this.player.hp, this.realm.hp);
     this.player.qi = Math.min(this.player.qi, this.realm.qi);
+  }
+
+  /** In a friend's painting, whose foes are only copies here. */
+  get guest() {
+    return this.party?.role === 'guest';
+  }
+
+  /** Ids made here never meet those of a friend. */
+  apart(n: number) {
+    this.nextId += n * 1e6;
+  }
+
+  /** Whom a foe is after. */
+  heroFor(e: Enemy): Player | null {
+    return this.party ? this.party.target(this, e) : this.player;
+  }
+
+  /** How much it takes to bring a foe to its knees. */
+  private firm(e: Enemy) {
+    return ENEMIES[e.kind].poise * (this.party && e === this.boss?.enemy ? this.party.swell(true) : 1);
+  }
+
+  /** Shakes a foe without cutting it. */
+  jolt(e: Enemy, poise: number) {
+    if (this.guest) {
+      this.party!.tell({ k: 'jolt', e: e.id, p: poise });
+      return;
+    }
+    e.poise += poise;
+    if (e.poise >= this.firm(e) && e.state !== 'lifted') this.stagger(e);
+  }
+
+  push(e: Enemy, x: number, z: number) {
+    if (this.guest) this.party!.tell({ k: 'push', e: e.id, x: Math.round(x * 100) / 100, z: Math.round(z * 100) / 100 });
+    e.vx += x;
+    e.vz += z;
+  }
+
+  /** Throws a foe into the air. */
+  lift(e: Enemy) {
+    if (this.guest) {
+      this.party!.tell({ k: 'lift', e: e.id });
+      return;
+    }
+    this.stagger(e);
+    e.state = 'lifted';
+    e.vy = RISE.lift;
+    e.vx = e.vz = 0;
+    this.emit({ type: 'lifted', enemy: e.id });
   }
 
   techniqueCost(technique: number) {
@@ -562,7 +623,7 @@ export class World {
     const tier = this.region.id !== 'valley' || kind === 'abbot' || kind === 'shade' ? 0 : x > 60 && z < 80 ? 2 : z < -5 ? 1 : 0;
     // Whoever had to be brought up to the player's realm holds longer, and teaches as much more.
     const tough = deep ? Math.max(1, now.power / native.power) : 1;
-    const maxHp = Math.round(ENEMIES[kind].hp * (1 + tier * TIER.hp) * tough);
+    const maxHp = Math.round(ENEMIES[kind].hp * (1 + tier * TIER.hp) * tough * (this.party && !isMaster(kind) ? this.party.swell(kind === this.region.arena?.boss) : 1));
     const e: Enemy = {
       id: this.id(), kind, tier, rank: this.rankAt(kind, x, z), outline: kind === 'draft' || (this.rule === 'outline' && !plain), tough, brawn: deep ? Math.max(1, now.hp / native.hp) : 1, maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
       state: 'idle', t: 0, hp: maxHp, poise: 0, attack: null, windup: 0, rest: 1, strafe: this.rng() < 0.5 ? 1 : -1, alert: false, dash: 0,
@@ -616,10 +677,13 @@ export class World {
     p.hp = this.realm.hp;
     p.qi = this.realm.qi;
     this.takenHerbs.clear();
-    this.enemies = [];
-    this.strikes = [];
+    // The host's foes do not rest because a guest does.
+    if (this.guest) return;
+    const { party } = this;
+    this.enemies = party ? this.enemies.filter((e) => e.state !== 'dead' && !party.alone(e.x, e.z)) : [];
+    this.strikes = this.strikes.filter((s) => this.enemies.some((e) => e.id === s.owner));
     this.shots = [];
-    for (const s of this.region.spawns) this.spawn(this.rule === 'guests' ? (GUESTS[s.kind] ?? s.kind) : s.kind, s.x, s.z);
+    for (const s of this.region.spawns) if (!party || party.alone(s.x, s.z)) this.spawn(this.rule === 'guests' ? (GUESTS[s.kind] ?? s.kind) : s.kind, s.x, s.z);
   }
 
   gainEssence(amount: number) {
@@ -642,36 +706,67 @@ export class World {
     }
     const def = ENEMIES[e.kind];
     const down = e.state === 'stagger' || e.state === 'lifted';
-    const dealt = Math.max(1, Math.round(damage * this.realm.power * edge(this.player.rank, e.rank) * (down ? 1.35 * this.bonus.kneeling : this.rule === 'edgeless' && !sure ? EDGELESS.share : 1) * (0.92 + this.rng() * 0.16)));
+    const dealt = Math.max(1, Math.round(damage * this.power * edge(this.party?.height?.rank ?? this.player.rank, e.rank) * (down ? 1.35 * this.bonus.kneeling : this.rule === 'edgeless' && !sure ? EDGELESS.share : 1) * (0.92 + this.rng() * 0.16)));
+    this.gainIntent(INTENT.hit);
+    const shaken = poise * this.bonus.poise * (this.rule === 'edgeless' ? EDGELESS.poise : 1);
+    if (this.guest) {
+      // Shown at once, and carried out by the host.
+      this.party!.tell({ k: 'wound', e: e.id, d: dealt, p: Math.round(shaken * 10) / 10, h: heavy });
+      e.hp = Math.max(1, e.hp - dealt);
+      this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, shown: dealt * might(e.rank), heavy, enemy: e.id, killed: false });
+      this.freeze = Math.max(this.freeze, heavy ? 0.075 : 0.035);
+      return;
+    }
+    this.wound(e, dealt, shaken, heavy);
+  }
+
+  /** What a blow does to a foe, whoever of the friends struck it. */
+  wound(e: Enemy, dealt: number, poise: number, heavy: boolean, by = this.party?.id ?? 0) {
+    const def = ENEMIES[e.kind];
     // Whoever has thrown down the sword does not stand a cut.
     if (e.state === 'yield') e.hp = Math.min(e.hp, dealt);
     e.hp -= dealt;
     e.alert = true;
-    e.poise += poise * this.bonus.poise * (this.rule === 'edgeless' ? EDGELESS.poise : 1);
+    e.poise += poise;
     if (e.state === 'lifted') e.vy = Math.max(e.vy, AIR.lift);
-    this.gainIntent(INTENT.hit);
+    const own = by === (this.party?.id ?? 0);
     const killed = e.hp <= 0;
+    this.party?.remember(e, by, dealt);
     if (killed && e === this.duel?.enemy) winDuel(this);
     this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, shown: dealt * might(e.rank), heavy, enemy: e.id, killed });
-    this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
+    if (own) this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
+    if (!killed) this.party?.tell({ k: 'struck', e: e.id, d: dealt, n: dealt * might(e.rank), h: heavy, by });
     if (killed) {
       e.state = 'dead';
       e.t = 0;
       e.attack = null;
       this.dropStrikes(e.id);
-      this.gainEssence(def.essence);
       const boss = e === this.boss?.enemy;
-      if (this.bonus.mend && this.player.state !== 'dead') this.player.hp = Math.min(this.realm.hp, this.player.hp + this.realm.hp * this.bonus.mend);
+      this.party?.tell({ k: 'fell', e: e.id, boss });
+      this.reward(e, boss);
+      this.afterFall(e, boss);
+      if (e === this.boss?.enemy) this.winBoss();
+      if (e.kind === 'blot') this.split(e);
+    } else if (e.poise >= this.firm(e) && e.state !== 'lifted') {
+      this.stagger(e);
+    }
+  }
+
+  /** What a fallen foe leaves to each of those who fought it. */
+  reward(e: Enemy, boss: boolean) {
+    const def = ENEMIES[e.kind];
+    this.gainEssence(def.essence);
+    if (this.bonus.mend && this.player.state !== 'dead') this.player.hp = Math.min(this.realm.hp, this.player.hp + this.realm.hp * this.bonus.mend);
       // A boss is a mark reached, not a field to harvest: the first win at a new depth pays by what a level there takes.
       const mark = this.deep !== null && this.deep > (this.deepest[this.region.id] ?? -1) ? INSIGHT.first * levelEffort(e.rank) : 0;
       if (boss) this.gainInsight(this.deep === null ? INSIGHT.story : (INSIGHT.boss + mark) * this.teaches, e.rank);
       else this.gainInsight((def.essence || INSIGHT.shade) * this.teaches * e.tough ** 0.75, e.rank);
-      this.afterFall(e, boss);
-      if (e === this.boss?.enemy) this.winBoss();
-      if (e.kind === 'blot') this.split(e);
-    } else if (e.poise >= def.poise && e.state !== 'lifted') {
-      this.stagger(e);
-    }
+  }
+
+  /** The strength of the realm that the hero fights with: the host's, in a friend's painting. */
+  private get power() {
+    const h = this.party?.height;
+    return h ? REALMS[h.realm].power : this.realm.power;
   }
 
   /** What the rule of this painting does with one who fell. */
@@ -715,6 +810,7 @@ export class World {
   }
 
   dropStrikes(owner: number) {
+    if (this.party && !this.guest && this.strikes.some((s) => s.owner === owner)) this.party.tell({ k: 'drop', e: owner });
     this.strikes = this.strikes.filter((s) => s.owner !== owner);
   }
 
@@ -726,8 +822,10 @@ export class World {
   }
 
   /** Called by the player when interacting. Returns what the button would do. */
-  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'mercy'; enemy: Enemy } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | null {
+  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'mercy'; enemy: Enemy } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | { kind: 'friend'; friend: Friend } | null {
     const p = this.player;
+    const friend = this.party?.fallen(this);
+    if (friend) return { kind: 'friend', friend };
     for (const s of this.region.shrines) {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
     }
@@ -762,6 +860,15 @@ export class World {
   interact() {
     const near = this.nearby();
     if (!near || this.tribulation) return;
+    if (near.kind === 'friend') {
+      if (this.player.hp > this.realm.hp * PARTY.cost) this.party!.raising = { id: near.friend.id, left: PARTY.raise };
+      else this.emit({ type: 'notice', text: 'You have no breath to spare.' });
+      return;
+    }
+    if (this.guest && (near.kind === 'ferry' || near.kind === 'beacon' || (near.kind === 'npc' && isMaster(near.npc.id)))) {
+      this.emit({ type: 'notice', text: 'This is for the one whose painting it is.' });
+      return;
+    }
     if (near.kind === 'npc') {
       talk(this, near.npc);
       return;
@@ -792,6 +899,7 @@ export class World {
     if (near.kind === 'beacon') {
       const { id, x, z } = near.beacon;
       this.litBeacons.add(id);
+      this.party?.tell({ k: 'beacon', id });
       this.emit({ type: 'beacon', id, x, y: this.beaconBase(near.beacon) + 4, z });
       this.gainInsight(INSIGHT.beacon);
       if (this.canBreakThrough) this.emit({ type: 'full' });
@@ -818,17 +926,26 @@ export class World {
 
   step(input: Input) {
     this.events = [];
+    this.party?.before(this);
+    this.advance(input);
+    this.party?.after(this);
+  }
+
+  private advance(input: Input) {
     bufferInput(this.player, input);
-    if (this.freeze > 0) {
+    // Among friends a hit holds up only the one who struck.
+    const held = this.freeze > 0;
+    if (held) {
       this.freeze -= TICK;
       for (const k of PRESSES) this.late[k] ||= input[k];
       this.late.technique ||= input.technique;
-      return;
+      if (!this.party) return;
+    } else {
+      // What was pressed while a hit held the world still counts now.
+      for (const k of PRESSES) input[k] ||= !!this.late[k];
+      input.technique ||= this.late.technique ?? 0;
+      this.late = {};
     }
-    // What was pressed while a hit held the world still counts now.
-    for (const k of PRESSES) input[k] ||= !!this.late[k];
-    input.technique ||= this.late.technique ?? 0;
-    this.late = {};
     this.time += TICK;
     if (this.crossing) {
       this.crossing.left -= TICK;
@@ -841,10 +958,16 @@ export class World {
     }
     this.look = input.yaw;
     this.slow -= TICK;
-    stepPlayer(this, input, TICK);
+    if (!held) stepPlayer(this, input, TICK);
     const pace = TICK * this.pace;
     for (const b of [...this.painted]) if ((b.t += TICK) > (b.life ?? PAINT.life)) this.fade(b);
     for (const e of this.enemies) {
+      if (this.party) {
+        if (this.guest) this.party.drift(this, e, pace);
+        else if (e.state === 'dead') e.t += TICK;
+        else if (this.party.nearest(this, e.x, e.z) < WAKE_DISTANCE) stepEnemy(this, e, pace);
+        continue;
+      }
       if (e.state === 'dead') {
         e.t += TICK;
         continue;
@@ -861,10 +984,20 @@ export class World {
     this.stepBoss();
     stepDuel(this, TICK);
     this.pickUp();
-    if (this.player.state === 'dead' && this.player.t > 2.6) this.respawn();
+    if (this.player.state === 'dead' && this.player.t > (this.party?.breath(this) ?? 2.6)) this.wake();
   }
 
-  private respawn() {
+  /** A friend's breath: up again on the spot, with this share of health. */
+  stand(share: number) {
+    const p = this.player;
+    p.state = 'move';
+    p.t = 0;
+    p.hp = this.realm.hp * share;
+    p.safeTime = 1.5;
+  }
+
+  /** After a death, at the last shrine. */
+  wake() {
     const p = this.player;
     if (Number.isFinite(this.need) && p.essence < this.need) p.essence = Math.floor(p.essence * (1 - DEATH_ESSENCE_LOSS));
     p.herbs = Math.max(p.herbs, 4);
@@ -923,7 +1056,7 @@ export class World {
       s.y += s.vy * dt;
       s.z += s.vz * dt;
       if (s.friendly) {
-        for (const e of this.enemies) {
+        for (const e of s.ghost ? [] : this.enemies) {
           if (e.state === 'dead' || s.hit.includes(e.id)) continue;
           const def = ENEMIES[e.kind];
           if (dist2(e.x, e.z, s.x, s.z) < s.radius + def.radius && s.y > e.y - 0.8 && s.y < e.y + def.height + 0.8) {
@@ -1032,6 +1165,10 @@ export class World {
     const p = this.player;
     const { arena: a } = this.region;
     if (!a) return;
+    if (this.guest) {
+      if (this.boss) this.keepInArena(a, this.boss);
+      return;
+    }
     if (!this.boss) {
       const here = dist2(p.x, p.z, a.x, a.z) < a.r - 4 && Math.abs(p.y - a.top) < 6 && this.litBeacons.size >= (a.beacons ?? 0);
       if (here && (!this.fallen.has(this.region.id) || (this.deep !== null && this.rematch)) && p.state !== 'dead') {
@@ -1041,6 +1178,7 @@ export class World {
         enemy.yaw = 0;
         this.boss = { enemy, phase: 0, floor: a.r };
         this.climbed = true;
+        this.party?.tell({ k: 'boss' });
         this.emit({ type: 'bossStart' });
       }
       return;
@@ -1059,6 +1197,25 @@ export class World {
     }
     const target = b.phase === 2 ? a.narrow : a.r;
     if (b.floor > target) b.floor = Math.max(target, b.floor - TICK * 1.6);
+    this.keepInArena(a, b);
+  }
+
+  /** Brings a guest to the boss that the host has met. */
+  toArena() {
+    const p = this.player;
+    const { arena: a } = this.region;
+    if (!a) return;
+    if (p.state === 'dead') this.stand(0.4);
+    if (dist2(p.x, p.z, a.x, a.z) < a.r - 4 && Math.abs(p.y - a.top) < 6) return;
+    [p.x, p.y, p.z] = [a.x + 2.5, a.top, a.z + a.r - 5];
+    p.vx = p.vy = p.vz = 0;
+    p.state = 'move';
+    p.t = 0;
+    p.safeTime = 2;
+  }
+
+  private keepInArena(a: Arena, b: Boss) {
+    const p = this.player;
     const d = dist2(p.x, p.z, a.x, a.z);
     if (p.state !== 'dead') {
       if (d > a.r - 1) {
@@ -1073,7 +1230,8 @@ export class World {
     }
   }
 
-  private winBoss() {
+  winBoss() {
+    if (!this.guest) this.party?.tell({ k: 'won' });
     for (const e of this.enemies) {
       if (this.inArena(e) && e.state !== 'dead') {
         e.state = 'dead';

@@ -1,7 +1,7 @@
 import { giveUp, outgrown, stepYield } from './mercy';
 import { angleDelta, damp, dampAngle, dist2, yawTo } from './math';
 import { ENEMIES, GRAVITY, REEL, TIER, type Attack } from './tuning';
-import type { Enemy } from './types';
+import type { Enemy, Player } from './types';
 import { NIGHT } from './twists';
 import { WATER, type World } from './world';
 
@@ -18,8 +18,7 @@ function choose(w: World, e: Enemy, d: number): Attack | null {
 /** A master stops playing once half beaten. */
 const earnest = (w: World, e: Enemy) => e === w.duel?.enemy && e.hp < e.maxHp / 2;
 
-function begin(w: World, e: Enemy, a: Attack) {
-  const p = w.player;
+function begin(w: World, e: Enemy, a: Attack, p: Player) {
   const hurry = e === w.boss?.enemy ? [1, 0.88, 0.76][w.boss?.phase ?? 0] : earnest(w, e) ? 0.85 : 1;
   e.state = 'windup';
   e.t = 0;
@@ -70,7 +69,7 @@ function begin(w: World, e: Enemy, a: Attack) {
 const PLACED = ['rain', 'cross', 'lamps', 'leap'];
 
 /** A strike still being aimed turns with its owner. */
-function follow(w: World, e: Enemy) {
+export function follow(w: World, e: Enemy) {
   for (const s of w.strikes) {
     if (s.owner !== e.id || PLACED.includes(e.attack?.name ?? '')) continue;
     s.x = e.x;
@@ -122,7 +121,8 @@ function walk(w: World, e: Enemy, dt: number) {
 
 export function stepEnemy(w: World, e: Enemy, dt: number) {
   const def = ENEMIES[e.kind];
-  const p = w.player;
+  const p = w.heroFor(e);
+  if (!p) return;
   const d = dist2(e.x, e.z, p.x, p.z);
   const reachable = Math.abs(p.y - e.y) < (def.attacks.some((a) => a.shot) ? 9 : 4.5) && p.state !== 'fly' && p.state !== 'dead';
   e.t += dt;
@@ -183,7 +183,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
       if (e.rest <= 0 && reachable) {
         const busy = w.enemies.filter((o) => o !== e && o.state === 'windup' && !o.attack?.shot).length;
         const a = choose(w, e, d);
-        if (a && (a.shot || busy < MAX_ATTACKERS)) begin(w, e, a);
+        if (a && (a.shot || busy < MAX_ATTACKERS + (w.party ? w.party.present - 1 : 0))) begin(w, e, a, p);
       }
       break;
     }
@@ -232,7 +232,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         grip = 60;
       }
       const next = e.t >= a.recover && def.attacks.find((o) => o.name === a.next);
-      if (next) begin(w, e, next);
+      if (next) begin(w, e, next, p);
       else if (e.t >= a.recover) {
         const hurry = e === w.boss?.enemy ? 1 - (w.boss?.phase ?? 0) * 0.25 : earnest(w, e) ? 0.6 : 1;
         e.state = 'chase';

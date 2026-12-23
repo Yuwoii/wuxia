@@ -17,7 +17,7 @@ export function castShadow(w: World, by?: Enemy) {
   const e = by && by.state !== 'dead' ? by : aimTarget(w, 14, p.yaw);
   // 聽風譜: whoever only listens has longer.
   const away = e && Math.abs(angleDelta(w.look, yawTo(p.x, p.z, e.x, e.z))) > MANUAL.wind.away;
-  w.slow = SHADOW.slow * (away && w.manuals.has('liuwuxian') ? MANUAL.wind.share : 1);
+  if (w.party?.maySlow() ?? true) w.slow = SHADOW.slow * (away && w.manuals.has('liuwuxian') ? MANUAL.wind.share : 1);
   p.flash = SHADOW.open;
   p.shadowWait = SHADOW.wait * w.bonus.shadowWait;
   p.mark = e?.id ?? 0;
@@ -90,6 +90,7 @@ export function startArt(w: World, input: Input, ready: boolean, yaw: number): b
         w.sneaking = true;
       }
       e.t = Math.min(e.t, 0.1);
+      if (w.guest) w.party!.tell({ k: 'hold', e: e.id });
       w.emit({ type: 'finish', enemy: e.id });
       return true;
     }
@@ -113,9 +114,8 @@ export function startArt(w: World, input: Input, ready: boolean, yaw: number): b
         p.yaw = yawTo(p.x, p.z, next.x, next.z);
       }
       p.glide = next ? next.id : 0;
-      e.poise += TREAD.poise;
       e.alert = true;
-      if (e.poise >= ENEMIES[e.kind].poise && e.state !== 'lifted') w.stagger(e);
+      w.jolt(e, TREAD.poise);
       w.emit({ type: 'tread', enemy: e.id });
       return true;
     }
@@ -149,11 +149,7 @@ export function startRise(w: World) {
 
 function lift(w: World, e: Enemy) {
   if (e.state === 'dead' || ENEMIES[e.kind].poise > RISE.most || REEL[e.kind]) return;
-  w.stagger(e);
-  e.state = 'lifted';
-  e.vy = RISE.lift;
-  e.vx = e.vz = 0;
-  w.emit({ type: 'lifted', enemy: e.id });
+  w.lift(e);
 }
 
 /** The parts of these moves that go on by themselves. True when the body has already been moved. */
@@ -211,6 +207,7 @@ export function stepArt(w: World): boolean {
             e.state = 'chase';
             e.t = 0;
             e.rest = 1.2;
+            if (w.guest) w.party!.tell({ k: 'release', e: e.id });
           }
         }
       }

@@ -201,9 +201,14 @@ export class Interface {
     return this.root.querySelector<HTMLElement>(s)!;
   }
 
-  private begin(fresh: boolean, from?: Save) {
+  /** Rolls the title away. */
+  open() {
     this.$('.title').classList.remove('on');
     this.$('.hud').classList.remove('off');
+  }
+
+  private begin(fresh: boolean, from?: Save) {
+    this.open();
     this.onBegin(fresh, from);
   }
 
@@ -518,7 +523,7 @@ export class Interface {
     act.classList.toggle('on', !!at);
     this.$('.hud').classList.toggle('asking', !!at);
     if (at) {
-      const what = at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'mercy' ? 'Spare them' : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
+      const what = at.kind === 'friend' ? `Raise ${at.friend.name}` : at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'mercy' ? 'Spare them' : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
       const label = this.controls.touch ? what : `E  ${what}`;
       if (act.textContent !== label) act.textContent = label;
     }

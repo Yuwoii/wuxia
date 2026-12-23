@@ -152,6 +152,8 @@ export interface Enemy {
   /** Has given up and is on the way out, and then is out of the picture. */
   leaving?: boolean;
   gone?: boolean;
+  /** Which way the host's foe faces, for the copy of it in a guest's world. */
+  face?: number;
 }
 
 /** A coming hit, drawn on the ground until it lands. */
@@ -181,6 +183,8 @@ export interface Shot {
   radius: number;
   life: number;
   hit: number[];
+  /** Thrown by a friend, whose own machine says whom it hits. */
+  ghost?: boolean;
 }
 
 /** A bridge of ink, straight from a to b. It can be stood on and never stops anyone. */

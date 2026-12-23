@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { angleDelta, clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
-import { AIR, ART, COMBO, DODGE, ENEMIES, FINISH, FLASH, HEAL, REEL, RISE, TECHNIQUES } from '../sim/tuning';
+import { AIR, ART, COMBO, DODGE, ENEMIES, FINISH, FLASH, HEAL, REALMS, REEL, RISE, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import { solid, type World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
@@ -63,7 +63,7 @@ const swing = new THREE.Vector3();
 const held = new THREE.Quaternion();
 
 export class PlayerActor {
-  readonly figure = new Figure('player', OUTFITS.player);
+  readonly figure: Figure;
   private readonly sword: THREE.Mesh;
   private readonly tassel: Tassel;
   private phase = 0;
@@ -90,7 +90,8 @@ export class PlayerActor {
   private stroke = 9;
   private lastBridge = -1;
 
-  constructor() {
+  constructor(key = 'player', outfit = OUTFITS.player) {
+    this.figure = new Figure(key, outfit);
     this.sword = new THREE.Mesh(swordGeometry(), inkMaterial({ vertexColors: true, wash: 0.05, emissive: '#1a1c20' }));
     this.sword.castShadow = true;
     this.sword.position.y = -0.035;
@@ -104,7 +105,7 @@ export class PlayerActor {
     this.sword.localToWorld(base.set(0, 0, 0.35));
   }
 
-  update(p: Player, w: World, dt: number, time: number, x: number, y: number, z: number) {
+  update(p: Player, w: Pick<World, 'echo' | 'painted' | 'inCombat' | 'realm'>, dt: number, time: number, x: number, y: number, z: number) {
     const f = this.figure;
     const o = f.target;
     const speed = Math.hypot(p.vx, p.vz);
@@ -265,7 +266,7 @@ export class PlayerActor {
   }
 
   /** Painting a bridge is a stroke of the arms and chest, while the legs go on with what they do. */
-  private brush(p: Player, w: World, dt: number, speed: number) {
+  private brush(p: Player, w: Pick<World, 'painted'>, dt: number, speed: number) {
     const bridge = w.painted[w.painted.length - 1];
     this.stroke += dt;
     if (bridge && bridge.id !== this.lastBridge) {
@@ -544,6 +545,14 @@ export class CreatureActor {
   }
 }
 
+/** The robes of friends, so that nobody mistakes another's back for their own. */
+const FRIENDS = [
+  { robe: '#7a3b34', sash: '#d9b25a', ribbon: '#d9b25a', collar: '#2f3a4d' },
+  { robe: '#4d6b58', sash: '#efe7d6', ribbon: '#efe7d6', collar: '#8c5a2f' },
+  { robe: '#c9bda3', trim: '#39455a', sash: '#39455a', ribbon: '#39455a', collar: '#5f86a0' },
+];
+const FULL = { ...REALMS[0], hp: 1 };
+
 type EnemyActor = PersonActor | WolfActor | CreatureActor;
 export const actorFor = (kind: Enemy['kind'], outline = false): EnemyActor =>
   kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' || kind === 'blot' || kind === 'droplet' ? new CreatureActor(kind) : new PersonActor(kind, outline);
@@ -571,6 +580,7 @@ class Sketch {
 export class Actors {
   readonly group = new THREE.Group();
   readonly player = new PlayerActor();
+  private readonly friends = new Map<number, PlayerActor>();
   private readonly enemies = new Map<number, EnemyActor>();
   private readonly sketches = new Map<number, Sketch>();
   private readonly people: { figure: Figure; id: string; name: string; yaw: number; met: number }[] = [];
@@ -598,6 +608,21 @@ export class Actors {
   update(dt: number, time: number, x: number, y: number, z: number) {
     const p = this.w.player;
     this.player.update(p, this.w, dt, time, x, y, z);
+    for (const f of this.w.party?.friends.values() ?? []) {
+      let a = this.friends.get(f.id);
+      if (!a) {
+        const n = this.friends.size;
+        this.friends.set(f.id, (a = new PlayerActor(`friend${n}`, { ...OUTFITS.player, ...FRIENDS[n % FRIENDS.length] })));
+        this.group.add(a.figure.group);
+      }
+      const h = f.hero;
+      const far = Math.hypot(h.x - p.x, h.z - p.z);
+      a.figure.group.visible = far < 160 && f.silence < 60;
+      if (!a.figure.group.visible) continue;
+      a.figure.distant = far > 45;
+      const inCombat = this.w.enemies.some((e) => e.alert && e.state !== 'dead' && Math.hypot(e.x - h.x, e.z - h.z) < 22);
+      a.update(h, { echo: null, painted: [], inCombat, realm: FULL }, dt, time, h.x, h.y, h.z);
+    }
     const seen = new Set<number>();
     for (const e of this.w.enemies) {
       const d = Math.hypot(e.x - p.x, e.z - p.z);
