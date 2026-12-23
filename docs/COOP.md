@@ -1,7 +1,7 @@
 # Playing with friends
 
 phish, 2026-12-23: "playing with friends is a must". Read as 2 to 4 friends in one painting, exploring and fighting together, on phone and PC.
-**State: a rough test on a branch. Nothing of it shows in the public game, and it waits for phish's choice of engine and hosting.**
+**Decided on 2026-12-23: the game moves to Unreal, PC first (`UNREAL.md`). This browser test stays on its branch as a reference. Its rules of play and the eight rules for new systems carry over.**
 
 ## How it works
 
@@ -59,19 +59,6 @@ Bots, valley from start to boss, `npx tsx tools/coop.ts [heroes] [delay ms] [los
 - When the last of a band begs and nobody answers, only the host learns from him.
 - `src/view/bows.ts` bends the stem only for one's own hero.
 
-## Engine and connection
+## Engine
 
-Full comparison with sources: project files, `coop/engines.md` and `coop/connections.md`.
-
-| | Browser | Roblox | Unity |
-|---|---|---|---|
-| Work from here | 1 | 2 to 2.5 | 2.5 to 3.5 |
-| Ink look | stays | lost, no custom shaders | can be rebuilt |
-| Friends join by | a link | Roblox app, account, age check | app, or a heavy page |
-| For 4 friends | about $0 | $0 | $0, plus $99 a year for an iPhone app |
-| We must build | joining, saves across devices | nearly everything visible | everything visible, better lag hiding |
-
-The effort numbers are estimates relative to each other. Claude's suggestion: stay in the browser. Reopen Roblox if fights feel bad between real phones, or if all friends are already there.
-
-The public claude.ai page cannot connect strangers' devices, so friends need a page elsewhere. The free first step is GitHub Pages with a direct line between browsers
-(about 1 in 8 pairs cannot connect that way, and friends' devices see each other's internet address). Later a small relay, about 2 cents per evening for four beyond a free allowance.
+phish chose Unreal for PC first. See `UNREAL.md`. The comparisons that led there are in the project files: `coop/engines.md`, `coop/connections.md` and `coop/unity-or-unreal.md`.
