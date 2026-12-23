@@ -1,3 +1,4 @@
+import type { ManualId } from '../sim/duels';
 import type { Region } from '../sim/level';
 import { Bus, type Synth, type Tone, type Voice } from './synth';
 
@@ -8,10 +9,12 @@ import { Bus, type Synth, type Tone, type Voice } from './synth';
  * Mountain leans on D, so the same strings sound like evening. Lute and fiddle carry it.
  * The Inkstone's is "The First Line". Its verses all stop on A, as if waiting, and its boss fights to the other two
  * regions' tunes. Only when he draws a stroke of his own is the line that answers them heard, and it comes home to F.
+ * Duels with hidden masters have "Guest and Host". The master asks two bars on an instrument of their own, and the
+ * zither, which is the player, answers. Once the master is in earnest nobody waits for an answer any more.
  */
 
 export type Place = 'village' | 'forest' | 'stairs' | 'lake' | 'sky' | 'peak' | 'town' | 'river' | 'terraces' | 'heights' | 'tower' | 'lamplit' | 'wayhouse' | 'shore' | 'slope' | 'studio' | 'stick' | 'glide';
-export type Mood = 'still' | 'calm' | 'fight' | 'storm' | 'boss';
+export type Mood = 'still' | 'calm' | 'fight' | 'storm' | 'boss' | 'duel';
 
 export interface Scene {
   mood: Mood;
@@ -20,6 +23,8 @@ export interface Scene {
   heat: number;
   /** Boss phase 0..2. */
   phase: number;
+  /** The master in a duel. The phase is 1 once they are in earnest. */
+  master?: ManualId;
   /** How far through a tribulation, 0..1. */
   storm: number;
   /** This region's boss is beaten, and its painting is finished. */
@@ -94,6 +99,12 @@ const TUNES: Record<string, Part> = {
   Y1: P('AAAA', 6, 1, 7, 1, 8, 1, 9, 1, REST, 12, 8, 2, REST, 14),
   Y2: P('AAAA', 8, 3, REST, 13, 10, 1, 9, 3, REST, 12),
 };
+
+/** Guest and Host: in each, two bars of question and two of answer. */
+const GUEST: Part[] = [
+  P('DGAD', 10, 1, 10, 1, 12, 2, 13, 2, 12, 2, 10, 3, 9, 1, 8, 4, 7, 1, 8, 1, 10, 2, 9, 2, 8, 2, 7, 2, 6, 2, 5, 4),
+  P('FCAD', 13, 3, 12, 1, 13, 2, 15, 2, 12, 2, 10, 1, 12, 1, 11, 4, 10, 2, 12, 1, 10, 1, 9, 2, 8, 2, 7, 1, 8, 1, 9, 2, 10, 4),
+];
 
 type Under = 'reeds' | 'none' | 'sparse' | 'broken' | 'roll' | 'drone' | 'lamps' | 'row';
 interface Verse {
@@ -333,6 +344,25 @@ const COPYIST: Stage[] = [
   { beat: 0.12, beats: ['skip', 'race', 'skip', 'race'], tunes: ['N1', 'N2', 'N3', 'N1'], lead: 'duet', up: 0 },
   { beat: 0.112, beats: ['trudge', 'gale', 'trudge', 'gale'], tunes: ['O1', 'O2', 'O1', 'O2'], lead: 'suona', up: 0 },
 ];
+/** Each master's instrument and pace. `calm` and `hard` are the drums before and after they are in earnest; without any, only a wooden fish counts. */
+interface Style {
+  beat: number;
+  lead: Verse['lead'];
+  up: number;
+  calm: keyof typeof BEATS | null;
+  hard: keyof typeof BEATS;
+}
+const MASTER_STYLES: Record<ManualId, Style> = {
+  // A porter's shawm, and a load on every first beat.
+  leisandan: { beat: 0.138, lead: 'suona', up: 0, calm: 'heavy', hard: 'mid' },
+  // The temple: breath and wood.
+  kuzhu: { beat: 0.146, lead: 'xiao', up: 0, calm: null, hard: 'low' },
+  yanjiu: { beat: 0.116, lead: 'lute', up: 0, calm: 'skip', hard: 'race' },
+  // His strings are gone, so what is heard is the qin he remembers.
+  liuwuxian: { beat: 0.154, lead: 'qin', up: 0, calm: null, hard: 'heavy' },
+  lubushu: { beat: 0.132, lead: 'fiddle', up: 0, calm: 'heavy', hard: 'trudge' },
+};
+
 const STAGES: Record<Region['id'], Stage[]> = { valley: BOSS, farbank: LAMPLIGHTER, inkstone: COPYIST };
 
 export class Score {
@@ -446,6 +476,44 @@ export class Score {
     return seconds;
   }
 
+  /** A book changes hands: the question of a duel, asked by the master alone, and then the answer with everybody in it. */
+  handOver(bus: Bus, master: ManualId, whole: boolean) {
+    const { synth } = this;
+    const now = synth.ctx.currentTime + 0.1;
+    const beat = 0.22;
+    const tone = (step: number, at: number, gain: number) => {
+      synth.shot(bus, 'zheng', note(step), { at, gain, wet: 0.3 });
+      synth.shot(bus, 'chime', note(step + 5), { at, gain: gain * 0.28, wet: 0.4 });
+    };
+    if (!whole) {
+      [7, 8, 10].forEach((s, i) => tone(s, now + i * beat, 0.3));
+      this.hold(3);
+      return;
+    }
+    const { tune } = GUEST[1];
+    let pos = 0;
+    const turn = tune.findIndex(([, len]) => (pos += len) > 16);
+    const answer: Tone[] = [];
+    pos = 0;
+    for (const [step, len] of tune.slice(turn)) {
+      // The last note is held.
+      answer.push({ at: pos * beat, dur: (pos >= 12 ? 9 : len) * beat, midi: note(step) });
+      tone(step, now + 0.9 + pos * beat, 0.4);
+      pos += len;
+    }
+    const at = now + 0.9;
+    const lead = { leisandan: 'suona', kuzhu: 'xiao', yanjiu: 'flute', liuwuxian: 'xiao', lubushu: 'fiddle' }[master] as Voice;
+    synth.line(bus, lead, at, answer, lead === 'suona' ? 0.09 : 0.14, 0.15);
+    synth.shot(bus, 'zhong', note(2), { at: now, gain: 0.36, wet: 0.45 });
+    synth.reeds(bus, at + 12 * beat, 9 * beat, [note(5), note(8), note(10)], 0.09);
+    for (const [i, k] of [0, 8, 12].entries()) {
+      synth.shot(bus, 'drum', 0, { at: at + k * beat, gain: 0.3 + i * 0.08, wet: 0.25 });
+      synth.shot(bus, 'zhong', note([3, 1, 0][i] + 5), { at: at + k * beat, gain: 0.26, wet: 0.45 });
+    }
+    synth.shot(bus, 'qing', note(15), { at: at + 14 * beat, gain: 0.14, wet: 0.5 });
+    this.hold(0.9 + 23 * beat + 3);
+  }
+
   /** The next calm song is the whole tune. */
   finish() {
     this.finale = true;
@@ -481,7 +549,7 @@ export class Score {
 
   update(s: Scene) {
     const now = this.synth.ctx.currentTime;
-    const rough = s.mood === 'fight' || s.mood === 'boss' || s.mood === 'storm';
+    const rough = s.mood === 'fight' || s.mood === 'boss' || s.mood === 'storm' || s.mood === 'duel';
     if (rough) this.danger = now;
     let mood = s.mood;
     if (mood === 'calm' && this.mood === 'fight' && now - this.danger < 2.2) mood = 'fight';
@@ -538,6 +606,7 @@ export class Score {
     if (mood === 'calm') this.calm(s);
     else if (mood === 'fight') this.fight(s);
     else if (mood === 'storm') this.storm(s);
+    else if (mood === 'duel') this.duel(s);
     else this.boss(s);
   }
 
@@ -855,6 +924,50 @@ export class Score {
     for (let k = 0; k < 8; k++) this.pluck(climb + (k % 2 ? 5 : 0), at + k * step, 0.08 + 0.14 * s.storm * (k / 8));
     this.bar++;
     this.next = at + 8 * step;
+  }
+
+  private duel(s: Scene) {
+    const style = MASTER_STYLES[s.master ?? 'leisandan'];
+    const hard = s.phase > 0;
+    const step = style.beat * (hard ? 0.88 : 1);
+    const at = this.next;
+    const n = this.bar % 10;
+    const bus = this.bus!;
+    this.bar++;
+    this.next = at + 16 * step;
+    const beats = hard ? style.hard : style.calm;
+    const eighth = step * 2;
+    if (n >= 8 && !hard) {
+      // They circle. Nobody plays, and only the clapper and a few strokes of the opera say that it is not over.
+      for (const k of n === 9 ? [0, 4, 8, 10, 12, 13, 14, 15] : [0, 8]) this.synth.shot(bus, 'block', 0, { at: at + k * step, gain: 0.1 + 0.004 * k, pan: -0.3, wet: 0.2 });
+      if (n === 8) this.synth.drone(bus, at, step * 33, note(-5), 0.1, 600);
+      if (n === 8) this.opera(bus, 'close', at, step, 0.35);
+      return;
+    }
+    const part = GUEST[n >= 8 ? 0 : Math.floor(n / 4)];
+    if (beats) this.drums(n === 7 ? BEATS.fill : BEATS[beats], at, step, hard ? 0.95 : 0.8, 0.12);
+    else {
+      for (const k of [0, 4, 8, 12]) this.synth.shot(bus, 'muyu', 0, { at: at + k * step, gain: k ? 0.13 : 0.22, wet: 0.2 });
+      if (n % 2 === 0) this.synth.shot(bus, 'drum', 0, { at, gain: 0.35, rate: 0.85, wet: 0.25 });
+    }
+    if (beats || hard) this.lutes(part.chords[n % 4], hard ? 1 + (n % 2) : 0, at, step, hard ? 0.42 : 0.32);
+    if (hard && n % 4 === 3) this.synth.shot(bus, 'twist', 0, { at: at + 8 * step, gain: 0.2, pan: -0.3, wet: 0.1 });
+    if (hard && n % 4 === 1) this.opera(bus, 'rush', at, step, 0.36);
+    if (n % 4 !== 0) return;
+    this.synth.shot(bus, hard || n ? 'bright' : 'gong', 0, { at, gain: n ? 0.16 : 0.24, wet: 0.25, pan: 0.2 });
+    this.synth.drone(bus, at, step * 66, note(CHORDS[part.chords[0]][0] - 5), 0.07, 700);
+    const host: Verse = { tune: '', lead: style.lead, under: 'none', up: style.up };
+    const guest: Verse = { tune: '', lead: 'zheng', under: 'none' };
+    if (hard) {
+      this.lead(host, part.tune, at, eighth, 1.1);
+      // One bar behind, and closing.
+      this.lead(guest, part.tune, at + 8 * step, eighth, 0.6);
+      return;
+    }
+    let pos = 0;
+    const turn = part.tune.findIndex(([, len]) => (pos += len) > 16);
+    this.lead(host, part.tune.slice(0, turn), at, eighth, 1.25);
+    this.lead(guest, part.tune.slice(turn), at + 32 * step, eighth, 1.05);
   }
 
   private boss(s: Scene) {
