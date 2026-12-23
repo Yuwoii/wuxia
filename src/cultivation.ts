@@ -6,6 +6,7 @@ import { REALMS } from './sim/tuning';
 import { FRESH, TWISTS, type TwistId, twistOf } from './sim/twists';
 import { WAYS, wayOpen } from './sim/ways';
 import type { World } from './sim/world';
+import { GEAR, type GearId, ROBES, robesOpen, SWORDS, swordsOpen } from './sim/gear';
 
 /** The cultivation screen in the pause menu: where the player stands on the ladder, the vessels, and how deep the region is painted. */
 
@@ -59,6 +60,15 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
       ${chosen ? `<p>${chosen.rule}.</p>` : `<ul>${way.options.map((o) => `<li><b>${o.name}.</b> ${o.rule}.</li>`).join('')}</ul>`}</div>`;
   }).join('');
 
+  const pieces = (list: { id: GearId; han: string; name: string; trait: string; deed: string }[], mine: GearId) => {
+    const now = list.find((g) => g.id === mine)!;
+    const waiting = list.filter((g) => !p.earned.includes(g.id));
+    return `<div class="rules">${list.map((g) => `<button data-key="gear${g.id}" data-gear="${g.id}" aria-pressed="${g.id === mine}" ${w.inCombat || !p.earned.includes(g.id) ? 'disabled' : ''}>${zh(g.han)}<small>${g.name}</small></button>`).join('')}</div><p>${now.trait}.</p>${waiting.length ? `<ul>${waiting.map((g) => `<li><b>${g.name}</b>: ${g.deed}. ${g.trait}.</li>`).join('')}</ul>` : ''}`;
+  };
+  const gear = [
+    [swordsOpen, 'Sword', '劍', SWORDS, p.sword, GEAR.swords] as const, [robesOpen, 'Robe', '衣', ROBES, p.robe, GEAR.robes] as const,
+  ].map(([open, name, han, list, mine, from]) => (open(p.rank) ? `<div class="way"><div>${zh(han)} ${name}</div>${pieces([...list], mine)}</div>` : `<div class="way shut">${zh(han)} ${name}<small>A choice opens with ${TIERS[from].name}</small></div>`)).join('');
+
   const rows = VESSELS.map((v, i) => {
     const open = i < w.openVessels;
     const n = p.vessels[i];
@@ -85,6 +95,9 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     <h3>Ways ${zh('道')}</h3>
     <p>One of three for each move. ${w.waysWaiting ? `<strong>${w.waysWaiting === 1 ? 'One waits' : `${w.waysWaiting} wait`} for your choice.</strong> ` : ''}Change them whenever no enemy is near.</p>
     <div class="ways">${ways}</div>
+    <h3>Sword and robe ${zh('行裝')}</h3>
+    <p>Each is earned once, by a deed. They grow with you, so none of them grows old.</p>
+    <div class="ways">${gear}</div>
     <h3>Eight vessels ${zh(WORDS.vessels)}</h3>
     <p>Every level gives a point. <strong>${w.points} to spend.</strong> ${w.inCombat ? 'They are held fast while enemies are near.' : 'Taking them back is free.'}</p>
     <p>Circuit ${zh('周天')}: ${places ? `${p.circuit.length} of ${places} ${places === 1 ? 'place' : 'places'} taken. A full vessel shows its greatest gift only there.` : 'full vessels show their greatest gift there.'}${nextPlace === undefined ? '' : ` ${places ? 'Another' : 'The first'} place opens with ${TIERS[nextPlace].name}.`}</p>
@@ -99,6 +112,10 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
   root.querySelectorAll<HTMLElement>('[data-way]').forEach((b) => (b.onclick = () => {
     const [i, n] = [Number(b.dataset.way), Number(b.dataset.n)];
     w.chooseWay(i, p.ways[i] === n ? -1 : n);
+    again();
+  }));
+  root.querySelectorAll<HTMLElement>('[data-gear]').forEach((b) => (b.onclick = () => {
+    w.equip(b.dataset.gear as GearId);
     again();
   }));
   root.querySelectorAll<HTMLElement>('[data-link]').forEach((b) => (b.onclick = () => {

@@ -16,6 +16,7 @@ import { castShadow } from './arts';
 import { stepEnemy } from './enemies';
 import { ALL_STONES, STONES, type Stone } from '../lore/stones';
 import { talk } from './story';
+import { count as countDeed, gearGifts, type GearId, noTally, ROBES, robesOpen, soundEarned, soundRobe, soundSword, SWORDS, swordsOpen } from './gear';
 import { beginWriting, canWrite, GATE_OF_THE_NAME, stepWriting, soundTreasures, treasureOf, treasureGifts, type TreasureId, type Writing } from './ending';
 
 export const WATER = 0;
@@ -139,7 +140,7 @@ export class World {
     this.land = Land.of(REGIONS[save?.region ?? 'valley']);
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
-      hp: 0, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: noVessels(), circuit: [], ways: WAYS.map(() => -1), treasures: [], charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, ease: 0, stay: 0, leapFor: 0, leapX: 0, leapY: 0, leapZ: 0, vault: 0, over: false, weave: 0, next: 0, carry: 0, swift: 0, stem: -1, hold: 0, bendX: 0, bendZ: 0, flung: false, bough: -1, sprinting: false,
+      hp: 0, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: noVessels(), circuit: [], ways: WAYS.map(() => -1), treasures: [], earned: soundEarned(null), sword: 'pole', robe: 'jacket', tally: noTally(), charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, ease: 0, stay: 0, leapFor: 0, leapX: 0, leapY: 0, leapZ: 0, vault: 0, over: false, weave: 0, next: 0, carry: 0, swift: 0, stem: -1, hold: 0, bendX: 0, bendZ: 0, flung: false, bough: -1, sprinting: false,
       wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
@@ -157,6 +158,9 @@ export class World {
       p.circuit = soundCircuit(save.circuit, p.vessels, p.rank);
       p.ways = soundWays(save.ways, p.rank);
       p.treasures = soundTreasures(save.treasures);
+      p.earned = soundEarned(save.earned);
+      p.sword = soundSword(save.sword, p.earned);
+      p.robe = soundRobe(save.robe, p.earned);
       this.written = clamp(Math.floor(save.written ?? 0) || 0, 0, 8);
       this.faced = clamp(Math.floor(save.faced ?? 0) || 0, 0, 3);
       this.finished = save.finished === true;
@@ -256,7 +260,7 @@ export class World {
 
   /** Works out again what realm, vessels and gifts give. Call it after a gift has changed. */
   measure() {
-    const b = combine(bonus(this.player.vessels, this.player.circuit), treasureGifts(this.player), ...this.gifts.map((g) => g()));
+    const b = combine(bonus(this.player.vessels, this.player.circuit), treasureGifts(this.player), gearGifts(this.player), ...this.gifts.map((g) => g()));
     const r = REALMS[this.player.realm];
     this.stats = { bonus: b, realm: { ...r, hp: Math.round(r.hp * b.hp), qi: Math.round(r.qi * b.qi) } };
   }
@@ -452,7 +456,7 @@ export class World {
       version: 1, realm: p.realm, herbs: p.herbs, shrine: this.shrine,
       lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read], manuals: [...this.manuals],
       rank: p.rank, insight: p.insight, vessels: [...p.vessels], circuit: [...p.circuit], ways: [...p.ways], depth: this.depth, twist: this.twist, recent: [...this.recent], fresh: this.fresh, deepest: { ...this.deepest },
-      treasures: [...p.treasures], written: this.written, faced: this.faced, finished: this.finished, dined: this.dined,
+      treasures: [...p.treasures], earned: [...p.earned], sword: p.sword, robe: p.robe, written: this.written, faced: this.faced, finished: this.finished, dined: this.dined,
     };
   }
 
@@ -947,6 +951,7 @@ export class World {
     this.stepBoss();
     stepDuel(this, TICK);
     this.pickUp();
+    this.countDeeds();
     if (this.player.state === 'dead' && this.player.t > 2.6) this.respawn();
   }
 
@@ -1156,6 +1161,7 @@ export class World {
       if (tr.gate) {
         p.insight -= insightNeed(p.rank);
         p.rank++;
+        this.measure();
         this.emit({ type: 'rankUp', rank: p.rank, step: 'tier' });
         this.climb();
       } else {
@@ -1248,6 +1254,27 @@ export class World {
     this.freeze = 0.35;
     this.emit({ type: 'bossDown' });
     if (deep !== null) this.receive(treasureOf(this.region.id, deep));
+  }
+
+  /** Takes up a sword or puts on a robe that was earned. */
+  equip(id: GearId) {
+    const p = this.player;
+    if (this.inCombat || !p.earned.includes(id)) return;
+    if (SWORDS.some((s) => s.id === id)) {
+      if (swordsOpen(p.rank)) p.sword = id as typeof p.sword;
+    } else if (ROBES.some((r) => r.id === id) && robesOpen(p.rank)) p.robe = id as typeof p.robe;
+    this.measure();
+  }
+
+  /** Counts what this step brought towards the deeds that earn swords and robes. */
+  private countDeeds() {
+    const p = this.player;
+    if (p.grounded) p.tally.high = 0;
+    if (!this.inCombat) p.tally.arts = 0;
+    for (const e of [...this.events]) {
+      const foe = e.type === 'stagger' ? this.enemies.find((o) => o.id === e.enemy) : undefined;
+      for (const id of countDeed(p, e, foe ? { kind: foe.kind, boss: foe === this.boss?.enemy } : null)) this.emit({ type: 'earned', id });
+    }
   }
 
   /** One of the four treasures changes hands. Each player gets their own. */
