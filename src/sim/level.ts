@@ -23,8 +23,21 @@ export interface Region {
   npcs: Npc[];
   /** Height of the bare ground. `path` is the distance to the nearest path. */
   shape(x: number, z: number, path: number): number;
+  /** Set where the sky is still blank paper. Each one lit paints the sky around it, and swords fly only there. */
+  beacons?: Beacon[];
+  /** Where the ferry waits. */
+  ferry: { x: number; z: number; to: Region['id'] };
   /** 0..1, how deep in the bamboo a place is. */
   forest(x: number, z: number): number;
+}
+
+export interface Beacon {
+  id: number;
+  name: string;
+  x: number;
+  z: number;
+  /** How far its sky reaches. */
+  r: number;
 }
 
 /** A bridge or a platform: a level rectangle that can be walked over and under. */
@@ -326,4 +339,5 @@ export const VALLEY: Region = {
   id: 'valley', name: 'Ferry Village', motto: 'At the foot of an unfinished mountain', spawn: SPAWN, terrace: 4,
   paths: PATHS, mesas: MESAS, stairs: STAIRS, decks: [], shrines: SHRINES, buildings: BUILDINGS, props: PROPS, spawns: SPAWNS,
   lotuses: LOTUSES, herbs: HERBS, npcs: NPCS, shape: valleyShape, forest,
+  ferry: { x: -8, z: 203, to: 'farbank' },
 };

@@ -153,6 +153,10 @@ export class Interface {
     this.did.clear();
   }
 
+  arrived() {
+    this.words('', this.w.region.name, this.w.region.motto, 5);
+  }
+
   device() {
     this.root.classList.toggle('touch', this.controls.touch);
   }
@@ -216,6 +220,12 @@ export class Interface {
         case 'bossStart': this.words('', 'The Pale Abbot', 'He rubs out what others have painted', 4); break;
         case 'bossPhase': this.words('', e.phase === 1 ? 'He draws himself again' : 'The edges are going', e.phase === 1 ? '' : 'Stay where there is still ground', 3); break;
         case 'bossDown': this.words('成', 'The peak is painted', 'You finished it. The valley can see its summit again.', 9); break;
+        case 'beacon': {
+          const all = this.w.region.beacons ?? [];
+          const left = all.length - this.w.litBeacons.size;
+          this.words('', left ? 'A piece of sky comes back' : 'The whole sky is back', left ? 'Your sword will fly beneath it' : '', 4);
+          break;
+        }
         case 'died': this.words('', 'The ink runs', '', 2.4); break;
         case 'noQi': {
           const q = this.$('.qi');
@@ -301,11 +311,12 @@ export class Interface {
     for (; n < this.foes.length; n++) this.foes[n].el.hidden = true;
 
     // What the action button would do.
-    const at = p.grounded && !w.tribulation && !this.talking && p.state !== 'meditate' ? w.nearby() : null;
+    const at = p.grounded && !w.crossing && !w.tribulation && !this.talking && p.state !== 'meditate' ? w.nearby() : null;
     const act = this.$('.act');
     act.classList.toggle('on', !!at);
+    this.$('.hud').classList.toggle('asking', !!at);
     if (at) {
-      const what = at.kind === 'npc' ? `Talk to ${at.npc.name}` : w.canBreakThrough && at.id === w.goalShrine ? 'Meditate and break through' : 'Meditate and rest';
+      const what = at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : w.canBreakThrough && at.id === w.goalShrine ? 'Meditate and break through' : 'Meditate and rest';
       const label = this.controls.touch ? what : `E  ${what}`;
       if (act.textContent !== label) act.textContent = label;
     }
@@ -316,12 +327,12 @@ export class Interface {
         b.hidden = p.realm <= i;
         b.classList.toggle('no', p.qi < TECHNIQUES[i].cost);
       }
-      this.$('.fly').hidden = p.realm < 3 || !!w.boss;
+      this.$('.fly').hidden = p.realm < 3 || !!w.boss || !w.hasSky(p.x, p.z);
       this.$('.hea').classList.toggle('no', p.herbs === 0);
     } else {
       const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < t.cost ? 'no' : ''}"><kbd>${i + 1}</kbd><br>${t.name}</div>`);
       parts.unshift(`<div class="${p.herbs ? '' : 'no'}"><kbd>Q</kbd><br>Herb</div>`);
-      if (p.realm >= 3 && !w.boss) parts.push('<div><kbd>F</kbd><br>Fly</div>');
+      if (p.realm >= 3 && !w.boss && w.hasSky(p.x, p.z)) parts.push('<div><kbd>F</kbd><br>Fly</div>');
       const joined = parts.join('');
       const keys = this.$('.keys');
       if (keys.dataset.now !== joined) {

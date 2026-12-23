@@ -143,7 +143,8 @@ export type GameEvent =
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; lines: string[] }
   | { type: 'notice'; text: string }
-  | { type: 'travel'; region: Region['id'] }
+  | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
+  | { type: 'beacon'; id: number; x: number; y: number; z: number }
   | { type: 'died' } | { type: 'respawn' };
 
 export interface Save {
@@ -158,4 +159,5 @@ export interface Save {
   time: number;
   /** Missing in saves from before there was a second region. */
   region?: Region['id'];
+  beacons?: number[];
 }

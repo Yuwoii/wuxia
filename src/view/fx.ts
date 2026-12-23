@@ -450,6 +450,11 @@ export class Effects {
           for (let i = 0; i < 4; i++) this.ring(p.x, p.y + i * 0.5, p.z, 5 + i * 4, 1.1 + i * 0.25, i % 2 ? GOLD : INK);
           for (let i = 0; i < 70; i++) this.drops.add({ x: p.x + spread(1), y: p.y + rand() * 2, z: p.z + spread(1), vx: spread(5), vy: 2 + rand() * 7, vz: spread(5), size: 0.22, life: 1.8, color: rand() < 0.5 ? GOLD : VERMILION, drag: 1.2 });
           break;
+        case 'beacon':
+          this.flash = 0.6;
+          for (let i = 0; i < 5; i++) this.ring(e.x, e.y - 3.8 + i * 0.4, e.z, 6 + i * 7, 1 + i * 0.3, i % 2 ? INK : GOLD);
+          for (let i = 0; i < 80; i++) this.drops.add({ x: e.x + spread(1), y: e.y, z: e.z + spread(1), vx: spread(4), vy: 5 + rand() * 12, vz: spread(4), size: 0.2, life: 2.4, color: rand() < 0.7 ? GOLD : VERMILION, drag: 0.9 });
+          break;
         case 'bossPhase': this.shake = 0.9; this.flash = 0.5; break;
         case 'bossDown':
           this.flash = 1;

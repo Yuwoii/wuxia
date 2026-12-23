@@ -1,4 +1,5 @@
 import { PEAK, type Npc } from './level';
+import { dist2 } from './math';
 import type { World } from './world';
 
 /** What people say, by realm. */
@@ -76,7 +77,12 @@ export interface Objective {
 }
 
 export function objective(w: World): Objective | null {
-  if (w.bossDown || w.region.id !== 'valley') return null;
+  if (w.region.id === 'farbank') {
+    // The nearest dark beacon, until the whole sky is back.
+    const dark = (w.region.beacons ?? []).filter((b) => !w.litBeacons.has(b.id)).sort((a, b) => dist2(a.x, a.z, w.player.x, w.player.z) - dist2(b.x, b.z, w.player.x, w.player.z))[0];
+    return dark ? { text: `Light the ${dark.name} and paint back the sky`, x: dark.x, y: w.terrain.height(dark.x, dark.z) + 3, z: dark.z } : null;
+  }
+  if (w.bossDown) return null;
   if (!w.met && w.player.realm === 0) return { text: 'Speak with Elder Wen in the village', x: 3.5, y: 4, z: 172 };
   const goal = w.region.shrines[w.goalShrine];
   if (!goal) return { text: 'Fly to the unpainted peak', x: PEAK.x, y: PEAK.top, z: PEAK.z };

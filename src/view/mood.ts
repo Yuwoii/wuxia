@@ -55,7 +55,11 @@ export const MOODS: Record<Region['id'], Mood> = {
 
 const vec = () => ({ value: new THREE.Vector3() });
 /** What the sky and the water take from the mood. */
-export const moodUniforms = { uSkyTop: vec(), uCloud: vec(), uSunInk: vec(), uSunAt: vec(), uSunSize: { value: 0.064 }, uShallow: vec(), uDeep: vec() };
+export const moodUniforms = {
+  uSkyTop: vec(), uCloud: vec(), uSunInk: vec(), uSunAt: vec(), uSunSize: { value: 0.064 }, uShallow: vec(), uDeep: vec(),
+  /** 0..1, how much of the sky is painted. The rest is bare paper. */
+  uPainted: { value: 1 },
+};
 
 export function setMood(m: Mood, mist: THREE.Color) {
   mist.set(m.mist);

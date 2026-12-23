@@ -1,6 +1,6 @@
 import { clamp, dist2, makeRng, type Rng } from './math';
-import { PEAK, type EnemyKind, type Npc, type Region } from './level';
-import { REGIONS } from './regions';
+import { PEAK, type Beacon, type EnemyKind, type Npc, type Region } from './level';
+import { FERRY_RUNS, REGIONS } from './regions';
 import { Land } from './terrain';
 import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ENEMIES, ESSENCE, REALMS, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Player, Save, Shot, Strike } from './types';
@@ -43,6 +43,10 @@ export class World {
   time = 0;
   /** Seconds the whole world holds still after a solid hit. */
   freeze = 0;
+  /** Seconds until the ferry lands on the other side. */
+  crossing: { to: Region['id']; left: number } | null = null;
+  ferryRuns = FERRY_RUNS;
+  readonly litBeacons = new Set<number>();
   readonly takenLotuses = new Set<number>();
   readonly takenHerbs = new Set<number>();
   /** Last dry footing, for climbing out of water. */
@@ -68,6 +72,7 @@ export class World {
       this.met = save.met;
       this.time = save.time;
       for (const id of save.lotuses) this.takenLotuses.add(id);
+      for (const id of save.beacons ?? []) this.litBeacons.add(id);
     }
     this.placeAtShrine();
   }
@@ -121,7 +126,7 @@ export class World {
     const p = this.player;
     return {
       version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
-      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id,
+      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons],
     };
   }
 
@@ -245,13 +250,22 @@ export class World {
     this.strikes = this.strikes.filter((s) => s.owner !== owner);
   }
 
+  /** Is there sky over this place for a sword to hold on to? */
+  hasSky(x: number, z: number) {
+    const { beacons } = this.region;
+    return !beacons || beacons.some((b) => this.litBeacons.has(b.id) && dist2(x, z, b.x, b.z) < b.r);
+  }
+
   /** Called by the player when interacting. Returns what the button would do. */
-  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | null {
+  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | null {
     const p = this.player;
     for (const s of this.region.shrines) {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
     }
     for (const npc of this.region.npcs) if (dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
+    for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && p.y < this.terrain.height(beacon.x, beacon.z) + 3) return { kind: 'beacon', beacon };
+    const { ferry } = this.region;
+    if (this.ferryRuns && this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
     return null;
   }
 
@@ -273,6 +287,17 @@ export class World {
     }
     if (this.inCombat) {
       this.emit({ type: 'notice', text: 'You cannot settle your mind while enemies are near.' });
+      return;
+    }
+    if (near.kind === 'ferry') {
+      this.crossing = { to: near.to, left: 2.2 };
+      this.emit({ type: 'depart', to: near.to });
+      return;
+    }
+    if (near.kind === 'beacon') {
+      const { id, x, z } = near.beacon;
+      this.litBeacons.add(id);
+      this.emit({ type: 'beacon', id, x, y: this.terrain.height(x, z) + 4, z });
       return;
     }
     const p = this.player;
@@ -299,6 +324,15 @@ export class World {
       return;
     }
     this.time += TICK;
+    if (this.crossing) {
+      this.crossing.left -= TICK;
+      if (this.crossing.left <= 0) {
+        const { to } = this.crossing;
+        this.crossing = null;
+        this.travel(to);
+      }
+      return;
+    }
     stepPlayer(this, input, TICK);
     for (const e of this.enemies) {
       if (e.state === 'dead') {

@@ -184,7 +184,8 @@ function move(w: World, dt: number) {
   }
 }
 
-const canFly = (w: World) => w.player.realm >= 3 && !w.boss && !w.tribulation;
+const NO_SKY = 'Here the sky is bare paper. Your sword finds nothing to hold.';
+const canFly = (w: World) => w.player.realm >= 3 && !w.boss && !w.tribulation && w.hasSky(w.player.x, w.player.z);
 
 export function stepPlayer(w: World, input: Input, dt: number) {
   const p = w.player;
@@ -204,6 +205,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
 
   if (p.state === 'fly') {
     if (!canFly(w) || input.fly) {
+      if (!input.fly && !w.hasSky(p.x, p.z)) w.emit({ type: 'notice', text: NO_SKY });
       enter(p, 'move');
       p.jumps = 1;
       w.emit({ type: 'fly', on: false });
@@ -227,6 +229,8 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     p.grounded = false;
     w.emit({ type: 'fly', on: true });
     return;
+  } else if (input.fly && p.realm >= 3 && !w.hasSky(p.x, p.z)) {
+    w.emit({ type: 'notice', text: NO_SKY });
   } else if (p.wantJump > 0 && (free || canCancel || p.state === 'meditate') && (p.coyote > 0 || (p.realm >= 1 && p.jumps < 2))) {
     const second = p.coyote <= 0;
     p.vy = second ? JUMP.second : p.realm >= 1 ? JUMP.leap : JUMP.mortal;

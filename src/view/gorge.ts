@@ -106,13 +106,14 @@ class Glows {
     this.at = new THREE.BufferAttribute(new Float32Array(count * 3), 3);
     g.setAttribute('position', this.at);
     this.points = new THREE.Points(g, new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...shared, uTall: { value: 500 } },
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...shared },
       vertexShader: /* glsl */ `
         uniform float uTime; varying float vFade;
         void main() {
-          vec4 at = viewMatrix * vec4(position, 1.0);
+          vec4 world = modelMatrix * vec4(position, 1.0);
+          vec4 at = viewMatrix * world;
           float d = -at.z;
-          vFade = exp(-d * 0.0075) * (0.86 + 0.14 * sin(uTime * 3.1 + position.x * 2.3 + position.z * 1.7));
+          vFade = exp(-d * 0.0075) * (0.86 + 0.14 * sin(uTime * 3.1 + world.x * 2.3 + world.z * 1.7));
           gl_Position = projectionMatrix * at;
           gl_PointSize = clamp(${size.toFixed(1)} * projectionMatrix[1][1] * 260.0 / d, 2.0, 420.0);
         }`,
@@ -139,6 +140,7 @@ export class Gorge {
   private readonly afloat: THREE.InstancedMesh;
   private readonly shine: Glows;
   private readonly o = new THREE.Object3D();
+  private readonly fires: { id: number; lit: THREE.Object3D; glow: number }[] = [];
   private last = 0;
 
   /** `lamps` are the places where a lamp already hangs, on posts and houses. */
@@ -182,6 +184,7 @@ export class Gorge {
     t.castShadow = t.receiveShadow = true;
     this.group.add(t);
 
+    this.addBeacons(wood);
     const rng = makeRng(71);
     const count = Math.round(lerp(46, 90, detail));
     for (let i = 0; i < count; i++) this.boats.push({ x: -250 + rng() * 500, side: (rng() - 0.5) * 26, pace: 0.55 + rng() * 0.45 });
@@ -193,6 +196,41 @@ export class Gorge {
     this.afloat.frustumCulled = false;
     this.shine = new Glows(count, 1.7, [1, 0.56, 0.2]);
     this.group.add(this.afloat, this.shine.points);
+  }
+
+  /** Great stone lamps. Each one lit sends up a column of light and brings back a piece of sky. */
+  private addBeacons(wood: THREE.Material) {
+    const { region, terrain, litBeacons } = this.w;
+    const stone: THREE.BufferGeometry[] = [
+      paint(new THREE.CylinderGeometry(1.5, 1.8, 0.5, 8).translate(0, 0.2, 0), '#8a847a'),
+      paint(new THREE.CylinderGeometry(0.42, 0.62, 2.3, 8).translate(0, 1.55, 0), '#9a9388'),
+      paint(new THREE.CylinderGeometry(1.15, 0.5, 0.5, 8).translate(0, 2.9, 0), '#8a847a'),
+      paint(new THREE.CylinderGeometry(0.12, 1.65, 0.85, 8).translate(0, 4.75, 0), '#4d5157'),
+      paint(new THREE.SphereGeometry(0.22, 7, 5).translate(0, 5.25, 0), '#8a6a35'),
+    ];
+    for (let i = 0; i < 4; i++) stone.push(paint(box(0.18, 1.3, 0.18, 0.75, 3.75, 0).rotateY((i / 4) * 6.283 + 0.785), '#7c3227'));
+    const body = join(stone);
+    const flame = paint(new THREE.SphereGeometry(0.55, 9, 7).scale(1, 1.15, 1).translate(0, 3.7, 0), '#ffa84e', (_x, y) => 3 - (y - 3.1) * 0.9);
+    const fire = inkMaterial({ vertexColors: true, wash: 0.05 });
+    const beam = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { ...shared },
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec2 vUv; uniform sampler2D uNoise; uniform float uTime; void main() { float n = texture2D(uNoise, vec2(vUv.x * 2.0, vUv.y * 0.9 - uTime * 0.05)).g; gl_FragColor = vec4(vec3(1.0, 0.6, 0.25) * smoothstep(0.35, 0.8, n) * pow(1.0 - vUv.y, 1.4) * 0.3, 1.0); }`,
+    });
+    for (const b of region.beacons ?? []) {
+      const y = terrain.height(b.x, b.z);
+      const mesh = new THREE.Mesh(body, wood);
+      mesh.castShadow = mesh.receiveShadow = true;
+      const lit = new THREE.Group();
+      const halo = new Glows(1, 7, [1, 0.5, 0.16]);
+      halo.set(0, 0, 3.7, 0);
+      lit.add(new THREE.Mesh(flame, fire), new THREE.Mesh(new THREE.CylinderGeometry(3.4, 0.7, 90, 16, 1, true).translate(0, 49, 0), beam), halo.points);
+      const all = new THREE.Group();
+      all.position.set(b.x, y, b.z);
+      all.add(mesh, lit);
+      this.group.add(all);
+      this.fires.push({ id: b.id, lit, glow: litBeacons.has(b.id) ? 1 : 0 });
+    }
   }
 
   /** Lamplight on the ground, laid over it as warm washes. */
@@ -226,6 +264,11 @@ export class Gorge {
     const dt = Math.min(0.1, Math.max(0, time - this.last));
     this.last = time;
     const p = this.w.player;
+    for (const f of this.fires) {
+      f.glow += ((this.w.litBeacons.has(f.id) ? 1 : 0) - f.glow) * Math.min(1, dt * 1.6);
+      f.lit.visible = f.glow > 0.02;
+      f.lit.scale.set(1, f.glow, 1);
+    }
     for (const [i, b] of this.boats.entries()) {
       b.x += b.pace * dt;
       if (b.x > 256) b.x = -256;

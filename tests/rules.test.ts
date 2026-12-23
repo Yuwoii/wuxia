@@ -132,6 +132,37 @@ describe('the far bank', () => {
     for (const s of [...w.region.npcs, ...w.region.props, ...w.region.shrines]) expect(w.terrain.height(s.x, s.z), `${'kind' in s ? s.kind : s.id} at ${s.x}`).toBeGreaterThan(0.4);
   });
 
+  it('lets a sword fly only under a lit beacon', () => {
+    const w = start({ region: 'farbank', realm: 3 });
+    const [b] = w.region.beacons!;
+    put(w, b.x, b.z + 2.6, w.terrain.height(b.x, b.z + 2.6) + 0.2);
+    w.step({ ...idleInput(), fly: true });
+    expect(w.player.state).not.toBe('fly');
+    w.step({ ...idleInput(), interact: true });
+    expect(w.litBeacons.has(b.id)).toBe(true);
+    run(w, 0.3, () => ({}));
+    w.step({ ...idleInput(), fly: true });
+    expect(w.player.state).toBe('fly');
+    run(w, 12, () => ({ mx: -1, sprint: true, yaw: -Math.PI / 2, pitch: 0 }));
+    expect(w.player.state).not.toBe('fly');
+    expect(new World(1, w.toSave()).litBeacons.has(b.id)).toBe(true);
+  });
+
+  it('is reached by a ferry that runs once the peak is painted', () => {
+    const w = start({ realm: 3, bossDown: true });
+    const { ferry } = w.region;
+    put(w, ferry.x, ferry.z);
+    expect(w.nearby()?.kind).not.toBe('ferry');
+    w.ferryRuns = true;
+    w.step({ ...idleInput(), interact: true });
+    run(w, 3, () => ({}));
+    expect(w.region.id).toBe('farbank');
+    put(w, w.region.ferry.x, w.region.ferry.z);
+    w.step({ ...idleInput(), interact: true });
+    run(w, 3, () => ({}));
+    expect(w.region.id).toBe('valley');
+  });
+
   it('is remembered in a save, and older saves open in the valley', () => {
     const w = start({ realm: 3 });
     expect(w.region.id).toBe('valley');

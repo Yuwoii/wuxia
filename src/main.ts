@@ -178,7 +178,7 @@ ui.onBegin = (fresh) => {
   controls.release();
   controls.enabled = true;
   controls.capture();
-  if (!stage.w.met) ui.words('', 'Ferry Village', 'At the foot of an unfinished mountain', 4.5);
+  if (!stage.w.met) ui.words('', stage.w.region.name, stage.w.region.motto, 4.5);
 };
 const pause = () => {
   if (mode !== 'play') return;
@@ -204,6 +204,19 @@ controls.onLock = () => stage.view.toggleLock();
 addEventListener('resize', resize);
 addEventListener('pagehide', () => mode !== 'title' && mark());
 document.addEventListener('visibilitychange', () => document.hidden && pause());
+
+/** Draws another region behind the blank sheet, and then lets it soak through. */
+function arrive() {
+  const { w } = stage;
+  stage.dispose();
+  stage = new Stage(w);
+  ui.setWorld(w);
+  ui.arrived();
+  resize();
+  sheet = 1;
+  sheetGoal = 0;
+  mark();
+}
 
 function tick() {
   const { w, view, effects } = stage;
@@ -231,6 +244,11 @@ function tick() {
     if (e.type === 'respawn') {
       stage.cut();
       sheetGoal = 0;
+    }
+    if (e.type === 'depart') sheetGoal = 1;
+    if (e.type === 'travel') {
+      arrive();
+      return;
     }
     if (e.type === 'hurt') navigator.vibrate?.(40);
   }

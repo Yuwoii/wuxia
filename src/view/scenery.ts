@@ -145,7 +145,7 @@ function sky() {
       side: THREE.BackSide, depthWrite: false, uniforms: { ...shared, ...moodUniforms },
       vertexShader: `varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: /* glsl */ `
-        varying vec3 vDir; uniform sampler2D uNoise; uniform float uTime, uStorm, uSunSize; uniform vec3 uMist, uSkyTop, uCloud, uSunInk, uSunAt;
+        varying vec3 vDir; uniform sampler2D uNoise; uniform float uTime, uStorm, uSunSize, uPainted; uniform vec3 uMist, uSkyTop, uCloud, uSunInk, uSunAt;
         void main() {
           vec3 d = normalize(vDir);
           float h = clamp(d.y, 0.0, 1.0);
@@ -160,6 +160,12 @@ function sky() {
           float disc = smoothstep(uSunSize + 0.002, uSunSize - 0.003, sun + (c2 - 0.5) * 0.006);
           color = mix(color, uSunInk, disc * (0.62 + c2 * 0.35) * (1.0 - cloud * 0.5));
           color += uSunInk * vec3(0.226, 0.667, 0.286) * exp(-sun * 6.0);
+          // Sky nobody has painted is paper with a torn, inky rim.
+          float soak = c1 * 0.7 + texture2D(uNoise, d.xz * 0.9 + 0.3).r * 0.3 + h * 0.12;
+          float bare = smoothstep(0.0, 0.05, soak - (0.16 + uPainted * 0.86)) * smoothstep(0.03, 0.16, h);
+          float torn = bare * (1.0 - bare) * 4.0;
+          color = mix(color, vec3(0.80, 0.74, 0.62) * (0.92 + c2 * 0.12), bare);
+          color = mix(color, vec3(0.1, 0.08, 0.1), torn * 0.5);
           vec3 dark = mix(vec3(0.16, 0.165, 0.19), vec3(0.035, 0.036, 0.05), cloud);
           color = mix(color, mix(uMist * vec3(0.42, 0.44, 0.5), dark, smoothstep(0.0, 0.25, h)), uStorm);
           gl_FragColor = vec4(color, 1.0);
@@ -586,6 +592,7 @@ export class Scenery {
     const t = w.terrain;
     const valley = w.region.id === 'valley';
     this.mood = MOODS[w.region.id];
+    moodUniforms.uPainted.value = w.region.beacons ? w.litBeacons.size / w.region.beacons.length : 1;
     // The river leaves the picture to the south of the valley, and at both ends of the gorge.
     this.skyGroup.add(sky(), ridges(valley ? (a) => 1 - 0.72 * smooth(0.45, 0.9, Math.cos(a)) : (a) => 1 - 0.8 * smooth(0.9, 0.99, Math.abs(Math.sin(a)))));
     this.group.add(this.skyGroup, terrainMesh(w.land, this.mood), water(w.land));
@@ -857,6 +864,9 @@ export class Scenery {
   update(eye: THREE.Vector3, time: number, reach: number) {
     this.skyGroup.position.set(eye.x * 0.92, 0, eye.z * 0.92);
     this.life.update(time);
+    const { beacons } = this.w.region;
+    const painted = beacons ? this.w.litBeacons.size / beacons.length : 1;
+    moodUniforms.uPainted.value += (painted - moodUniforms.uPainted.value) * 0.012;
     for (const c of this.chunks) c.mesh.visible = dist2(eye.x, eye.z, c.x, c.z) < c.far * reach + CHUNK * 0.7;
     for (const [id, o] of this.lotuses) {
       o.visible = !this.w.takenLotuses.has(id);

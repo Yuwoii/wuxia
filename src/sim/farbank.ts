@@ -124,6 +124,14 @@ export const FARBANK: Region = {
     { id: 0, name: 'Lantern Shrine', seal: '燈', x: TOWN.x, z: TOWN.z - 10, level: QUAY },
     { id: 1, name: 'Bell Shrine', seal: '鐘', x: 6, z: 104, level: SOUTH },
   ],
+  beacons: [
+    { id: 0, name: 'Quay Beacon', x: 24, z: riverAt(24) - 31, r: 78 },
+    { id: 1, name: 'Terrace Beacon', x: 98, z: -80, r: 80 },
+    { id: 2, name: 'Height Beacon', x: -56, z: -126, r: 84 },
+    { id: 3, name: 'Bell Beacon', x: -8, z: 88, r: 86 },
+    { id: 4, name: 'Tower Beacon', x: 146, z: -122, r: 84 },
+  ],
+  ferry: { x: -206, z: riverAt(-206) - 25, to: 'valley' },
   buildings: BUILDINGS, props: PROPS, spawns: [],
   lotuses: [], herbs: [],
   npcs: [

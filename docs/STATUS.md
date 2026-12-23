@@ -14,7 +14,8 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 ## Regions
 - `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge.
 - `World.land` has the ground, the solids and the bamboo of the current region. `World.travel(id)` changes it.
-  The view then needs a new `Stage`, which `main.ts` does not do yet.
+  `main.ts` answers the `travel` event with a new `Stage`.
+- `FERRY_RUNS` in `src/sim/regions.ts` keeps players out of the gorge until phish has seen the design.
 - `src/view/mood.ts` holds each region's light and colours, and `src/view/gorge.ts` what only the gorge has.
 - Regression check for the valley: `npm run playtest 1 steady` must still say 9.0m, 67 kills, 3 deaths,
   unless rules or balance were changed on purpose.
@@ -22,7 +23,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 ## Next
 1. Fix what the first real playtest turns up. Balance waits for that too: 12 of 12 bot runs finish, in 7 to 12
    minutes, which a person will not match.
-2. The gorge: the ferry there and back, beacons and the sky they paint, then its realms, enemies and boss (see PLAN).
+2. The gorge has its ferry, its beacons and the sky they paint. Next are its two realms, then enemies and boss (see PLAN).
 3. `src/audio.ts` still takes every place for the valley.
 4. More to find in the valley: side paths and an optional duel.
 
