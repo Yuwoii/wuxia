@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
+import { angleDelta, clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
 import { AIR, ART, COMBO, DODGE, ENEMIES, FINISH, FLASH, HEAL, REEL, RISE, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import { solid, type World } from '../sim/world';
@@ -14,6 +14,8 @@ import { Wolf } from './wolf';
 const stroke = new Float32Array(P.COUNT);
 /** Seconds to put the sword up after a fight. */
 const FLOWER = 0.95;
+/** Seconds to pull up from a run. */
+const HALT = 0.55;
 /** When the sword leaves the hand in the great art. */
 const THROWN = 0.96;
 
@@ -69,6 +71,12 @@ export class PlayerActor {
   private whirls = false;
   private fought = false;
   private flower = 9;
+  private halt = 9;
+  private ran = 0;
+  /** Speed a moment ago. */
+  private pace = 0;
+  /** 0..1, pushing off. */
+  private brace = 0;
   yaw = Math.PI;
   private lean = 0;
   private held: 'hand' | 'board' | 'float' | 'sky' = 'hand';
@@ -128,6 +136,14 @@ export class PlayerActor {
     let aside = 0;
     let ahead = 0;
     const { side } = p;
+    const slower = speed < this.pace - dt * 8;
+    if (this.ran > 0.3 && slower && speed < 4 && !w.inCombat) {
+      this.halt = this.ran = 0;
+    }
+    this.halt += dt;
+    // Pulling up from a run, until he moves off again.
+    const stopping = this.halt < HALT && (slower || speed < 0.6);
+
     switch (p.state) {
       case 'attack':
         play(`cut${p.combo}`, COMBO[p.combo].time, 0.075);
@@ -147,13 +163,13 @@ export class PlayerActor {
       case 'wall': {
         // The same run, with the wall for a floor.
         const pace = Math.max(6, Math.hypot(speed, p.vy));
-        this.phase = (this.phase + (dt * pace) / P.stride(pace)) % 1;
-        P.gait(o, this.phase, pace, 'armed');
+        this.phase = (this.phase + (dt * pace) / P.bound(pace)) % 1;
+        P.run(o, this.phase, pace);
         if (side) {
           o[P.at.roll] = side * 1.05;
           o[P.at.headZ] = -side * 0.5;
           o[P.at.up] = 0.3;
-          aside = side * 0.4;
+          aside = side * 0.5;
         } else {
           o[P.at.pitch] = -1.25;
           o[P.at.up] = 0.2;
@@ -192,9 +208,19 @@ export class PlayerActor {
             o[P.at.turn] = smooth(-0.1, 1.1, flip) * Math.PI * 2;
             action = 'whirl';
           }
+        } else if (stopping) {
+          P.sample(o, P.CLIPS.halt, this.halt / HALT);
+          action = 'halt';
+          blend = 0.1;
         } else if (speed > 0.6) {
-          this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
-          P.gait(o, this.phase, speed, 'armed');
+          this.phase = (this.phase + (dt * speed) / P.bound(speed)) % 1;
+          P.run(o, this.phase, speed);
+          // Into a start or a new way with the whole body, low and leaning.
+          const push = clamp((speed - this.pace) / Math.max(dt, 0.001) / 40, 0, 1);
+          this.brace = damp(this.brace, Math.max(push, smooth(1.2, 2.6, Math.abs(angleDelta(this.yaw, p.yaw)))), 14, dt);
+          o[P.at.y] -= this.brace * 0.09;
+          o[P.at.z] += this.brace * 0.05;
+          o[P.at.chestX] += this.brace * 0.24;
           action = 'run';
           blend = 0.13;
         } else {
@@ -213,9 +239,12 @@ export class PlayerActor {
         }
     }
     if (w.inCombat) this.fought = true;
+    // How long he has been at a run, which decides whether he has to pull up.
+    this.ran = p.state === 'move' && p.grounded && speed > 0.6 ? (speed > 4 ? this.ran + dt : this.ran) : 0;
+    this.pace = speed;
     this.brush(p, w, dt, speed);
     const fast = clamp((speed - 4.2) / 3.6, 0, 1);
-    this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.035 * fast : p.state === 'fly' ? -turning * 0.12 : p.state === 'ride' ? -turning * 0.2 : 0) - this.lean) * Math.min(1, dt * 8);
+    this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.055 * fast : p.state === 'fly' ? -turning * 0.12 : p.state === 'ride' ? -turning * 0.2 : 0) - this.lean) * Math.min(1, dt * 8);
     o[P.at.roll] += this.lean;
 
     const riding = p.state === 'ride';
@@ -227,6 +256,7 @@ export class PlayerActor {
     this.slope = damp(this.slope, riding && speed > 3 ? clamp(-Math.atan2(p.vy, speed), -0.6, 0.6) * 0.8 : 0, 9, dt);
     f.group.rotation.set(this.slope, this.yaw, 0, 'YXZ');
     this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : action === 'art' && p.t > THROWN ? 'sky' : 'hand', dt, time);
+    f.tuck = damp(f.tuck, action === 'run' ? smooth(2.2, 4.4, speed) : 0, 12, dt);
     f.update(dt, time, action, blend, plant);
     this.tassel.update(dt, this.held === 'hand' || this.held === 'float');
     f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'echo' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);

@@ -58,7 +58,7 @@ const SHEETS: Record<string, [columns: number, shots: Shot[], size?: number]> = 
     ...[1.2, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'paint', view, zoom: 0.75 }, [0.05, 0.12, 0.18, 0.26, 0.36, 0.55])),
     ...times({ who: 'player', state: 'paint', speed: 8, view: 1.2, zoom: 0.75 }, [0.05, 0.12, 0.18, 0.26, 0.36, 0.55]),
   ]],
-  run: [8, [4.6, 8].flatMap((speed) => times({ who: 'player', speed, view: 1.4 }, [0.5, 0.56, 0.62, 0.68, 0.74, 0.8, 0.86, 0.92])).concat(times({ who: 'player', speed: 8, view: Math.PI - 0.3 }, [0.5, 0.56, 0.62, 0.68, 0.74, 0.8, 0.86, 0.92]))],
+  run: [8, [5, 10].flatMap((speed) => [1.4, Math.PI - 0.3].flatMap((view) => times({ who: 'player', speed, view, zoom: 1.15 }, [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85])))],
   foes: [6, ([['bandit', 'slash'], ['bandit', 'lunge'], ['archer', 'shoot'], ['guardian', 'sweep'], ['guardian', 'slam'], ['wraith', 'spit'], ['wraith', 'swirl'], ['shade', 'slash'], ['abbot', 'sweep'], ['abbot', 'thrust'], ['abbot', 'slam'], ['abbot', 'cross']] as const)
     .flatMap(([who, what]) => [...times({ who, state: 'windup', what, zoom: 0.7 }, [0.25, 0.55]), ...times({ who, state: 'recover', what, zoom: 0.7 }, [0.02, 0.07, 0.15, 0.35])]), 240],
   wolf: [6, [
