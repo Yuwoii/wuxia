@@ -24,8 +24,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 1. Fix what the first real playtest turns up. Balance waits for that too: 12 of 12 bot runs finish, in 7 to 12
    minutes, which a person will not match.
 2. The gorge has its ferry, its beacons and the sky they paint. Next are its two realms, then enemies and boss (see PLAN).
-3. `src/audio.ts` still takes every place for the valley.
-4. More to find in the valley: side paths and an optional duel.
+3. More to find in the valley: side paths and an optional duel.
 
 ## Checking a change
 - `npm test` covers the rules, including a bot that must finish the game.

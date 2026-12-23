@@ -19,6 +19,7 @@ interface Scene {
   /** Realm to start in. */
   realm?: number;
   shrine?: number;
+  region?: 'valley' | 'farbank';
   /** Seconds of play to skip before recording. */
   skip?: number;
   /** Plays the game when set. Otherwise the world stands still and only `each` changes it. */
@@ -43,7 +44,7 @@ const SHEET: string[] = [
   `{type:'alert',enemy:1}`, `{type:'windup',enemy:1,name:'slash'}`, `{type:'windup',enemy:1,name:'slam'}`, `{type:'shoot',kind:'arrow'}`, `{type:'shoot',kind:'orb'}`,
   `{type:'strike',strike:{shape:'arc',kind:'blade',owner:1}}`, `{type:'strike',strike:{shape:'circle',kind:'blade',owner:1,heavy:true}}`, `{type:'strike',strike:{shape:'circle',kind:'lightning',owner:0}}`,
   `{type:'stagger',enemy:1}`, `{type:'rest',shrine:0}`, `{type:'tribulation'}`, `{type:'tribulationFailed'}`, `{type:'breakthrough',realm:1}`,
-  `{type:'fly',on:true}`, `{type:'fly',on:false}`, `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossDown'}`, `{type:'talk',name:'',lines:[]}`, `{type:'notice',text:''}`, `{type:'died'}`, `{type:'respawn'}`,
+  `{type:'fly',on:true}`, `{type:'fly',on:false}`, `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossDown'}`, `{type:'talk',name:'',lines:[]}`, `{type:'notice',text:''}`, `{type:'died'}`, `{type:'respawn'}`, `{type:'travel',region:'farbank'}`,
 ];
 const sheet = `(w, t, first) => {
   const list = [${SHEET.join(',')}];
@@ -82,6 +83,32 @@ const SCENES: Scene[] = [
   { name: 'boss1', seconds: 50, realm: 3, each: boss(0) },
   { name: 'boss2', seconds: 50, realm: 3, each: boss(1) },
   { name: 'boss3', seconds: 50, realm: 3, each: boss(2) },
+  { name: 'gorge-town', seconds: 90, region: 'farbank', each: still(-30, -58) },
+  { name: 'gorge-landing', seconds: 60, region: 'farbank', each: still(-200, -36) },
+  { name: 'gorge-terraces', seconds: 60, region: 'farbank', each: still(104, -52) },
+  { name: 'gorge-bell', seconds: 60, region: 'farbank', each: still(6, 96) },
+  { name: 'gorge-tower', seconds: 60, region: 'farbank', each: still(180, -138) },
+  {
+    name: 'gorge-bridge', seconds: 50, region: 'farbank',
+    // Walks over the long bridge, stops in the middle, and runs on.
+    each: ((w, t) => {
+      const p = w.player;
+      const speed = t < 14 ? 4.6 : t < 22 ? 0 : 8;
+      p.z = -114 + (t < 14 ? t * 4.6 : t < 22 ? 64.4 : 64.4 + (t - 22) * 8);
+      p.x = -64; p.y = w.floor(-64, p.z, 60); p.vx = 0; p.vz = speed; p.yaw = 0; p.grounded = true; p.state = 'move';
+      if (p.z > 60) p.vz = 0;
+    }) as Scene['each'],
+  },
+  {
+    name: 'gorge-travel', seconds: 45, realm: 3,
+    // Ten seconds of the village, the crossing, and the landing.
+    each: ((w, t) => {
+      if (t < 10 || w.region.id === 'farbank') return [];
+      w.events = [];
+      w.travel('farbank');
+      return w.events;
+    }) as Scene['each'],
+  },
   { name: 'play-start', seconds: 120, bot: 'steady' },
   { name: 'play-stairs', seconds: 90, realm: 1, shrine: 0, bot: 'steady' },
   { name: 'play-boss', seconds: 120, realm: 3, shrine: 2, bot: 'steady' },
@@ -130,7 +157,7 @@ async function record(s: Scene, each: Scene['each'] | null, rate: number) {
   const ctx = new OfflineAudioContext(2, rate * s.seconds, rate);
   Object.defineProperty(ctx, 'state', { get: () => 'running' });
   Object.assign(window, { AudioContext: function () { return ctx; } });
-  const w: World = new World(3, { version: 1, realm: s.realm ?? 0, essence: 0, herbs: 5, shrine: s.shrine ?? -1, lotuses: [], bossDown: false, met: true, time: 0 });
+  const w: World = new World(3, { version: 1, realm: s.realm ?? 0, essence: 0, herbs: 5, shrine: s.shrine ?? -1, lotuses: [], bossDown: false, met: true, time: 0, region: s.region });
   const bot = s.bot ? new Bot(w, SKILLS[s.bot]) : null;
   const sound: Sound = new Sound();
   sound.start();
