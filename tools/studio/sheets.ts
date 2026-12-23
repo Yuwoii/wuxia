@@ -29,6 +29,7 @@ const SHEETS: Record<string, [columns: number, shots: Shot[], size?: number]> = 
   spin: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 2, view, zoom: 0.75 }, [0.04, 0.09, 0.14, 0.19, 0.24, 0.32, 0.45, 0.62]))],
   twist: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 3, view, zoom: 0.7 }, [0.05, 0.11, 0.17, 0.23, 0.29, 0.36, 0.45, 0.6]))],
   point: [8, [1.2, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 4, view, zoom: 0.7 }, [0.05, 0.13, 0.25, 0.31, 0.36, 0.45, 0.6, 0.8]))],
+  folk: [6, ['bandit', 'archer', 'elder', 'ferryman', 'healer', 'cook', 'weaver', 'porter', 'lastlamp', 'watchman', 'tea', 'player'].flatMap((who): Shot[] => [{ who, t: 0.5, zoom: 1.1 }, { who, t: 0.5, zoom: 1.1, view: 2.7 }]), 320],
   secrets: [8, [
     ...times({ who: 'player', state: 'flash', view: 1.3 }, [0.03, 0.07, 0.11, 0.15, 0.18, 0.22, 0.28, 0.33]),
     ...times({ who: 'player', state: 'finish', view: 0.9 }, [0.15, 0.4, 0.5, 0.56, 0.7, 0.93, 1.02, 1.24]),
