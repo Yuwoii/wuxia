@@ -7,7 +7,7 @@ import { DINNER, FINISHED, GIFTS, LAST, OLD_SELVES, STROKES } from '../src/lore/
 import { FOES, REALM_LORE } from '../src/lore/names';
 import { GRADES, LEVEL_HAN, TIERS, TREASURES, VESSELS } from '../src/lore/ranks';
 import { SPINES } from '../src/lore/yong';
-import { count, edge, effort, LADDER, lesson, levelEffort, need, place, RANKS, shown, stepInto, worth } from '../src/sim/cultivation';
+import { edge, effort, LADDER, lesson, levelEffort, need, place, RANKS, shown, spell, stepInto, worth } from '../src/sim/cultivation';
 import { ENDING, GATE_OF_THE_NAME, strokeLength, TREASURE_TEXT, treasureGifts } from '../src/sim/ending';
 import { GEAR, ROBES, SWORDS } from '../src/sim/gear';
 import { type Bonus, bonus, CIRCUIT, combine, GIFT_LIMIT, KNOTS, noVessels, pointsAt, VESSEL_MAX, VESSEL_TEXT } from '../src/sim/meridians';
@@ -47,7 +47,7 @@ function checks() {
     lesson: pairs.map(([foe, own]) => ({ foe, own, is: lesson(foe, own) })),
     need: [0, 29, 30, 299, 569, 598].map((rank) => ({ rank, is: need(rank) })),
     levelEffort: [0, 299, 598].map((rank) => ({ rank, is: levelEffort(rank) })),
-    count: [100, 9999, 10000, 34200, 1e8, 2.5e13, 1e20].map((n) => ({ n, is: count(n) })),
+    spelled: [100, 9999, 10000, 34200, 1e8, 2.5e13, 1e20].map((n) => ({ n, is: spell(n) })),
     points: [0, 2, 3, 599].map((rank) => ({ rank, is: pointsAt(rank) })),
     bonus: [{ vessels: full, circuit: [] as number[] }, { vessels: full, circuit: [1, 5] }].map((v) => ({ ...v, is: bonus(v.vessels, v.circuit) })),
     gifts: [[{ hp: 1.2 }, { hp: 1.3 }], [{ hp: 1.5 }, { hp: 1.5 }], [{ blade: 0.5 }, { blade: 0.6 }], [{ insight: 3 }], [{ deflect: 0.04 }, { deflect: 0.03 }]].map((gifts) => ({ gifts, changes: changes(combine(plain, ...gifts)) })),
