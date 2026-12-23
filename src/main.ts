@@ -18,6 +18,7 @@ import { InkPass, keepMask, shared } from './view/ink';
 import { MOODS, nightOf, setMood, type Mood } from './view/mood';
 import { Scenery } from './view/scenery';
 import { Signs } from './view/signs';
+import { Word } from './view/word';
 
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 const root = document.getElementById('ui')!;
@@ -48,6 +49,7 @@ class Stage {
   readonly signs: Signs;
   readonly actors: Actors;
   readonly effects: Effects;
+  private readonly word: Word | null;
   readonly view: ChaseCamera;
   readonly sun = new THREE.DirectionalLight();
   readonly sky = new THREE.HemisphereLight();
@@ -67,6 +69,8 @@ class Stage {
     this.actors = new Actors(w);
     this.effects = new Effects(w, () => this.actors.player.figure.mesh);
     this.view = new ChaseCamera(w);
+    this.word = this.region.id === 'valley' ? new Word(w) : null;
+    if (this.word) this.scene.add(this.word.group);
     const size = fine ? 2048 : 1024;
     const reach = fine ? 42 : 28;
     this.sun.castShadow = true;
@@ -82,7 +86,7 @@ class Stage {
   /** Sets the hour of the picture, which a repainting may change. */
   light() {
     const day = MOODS[this.region.id];
-    const m = (this.mood = this.w.rule === 'night' ? nightOf(day) : day);
+    const m = (this.mood = this.w.rule === 'night' || (this.w.finished && !this.w.dined && this.region.id === 'valley') ? nightOf(day) : day);
     setMood(m, shared.uMist.value);
     this.sun.color.set(m.sunLight);
     this.from.set(...m.sunFrom);
@@ -124,9 +128,10 @@ class Stage {
     this.view.update(dt, x, y, z, this.effects.shake, time, controls.touch);
     this.actors.update(dt, time, x, y, z);
     this.effects.update(dt);
+    this.word?.update(dt);
     const eye = this.view.camera.position;
     this.scenery.update(eye, time, fine ? 1 : 0.72, effort());
-    this.storm = damp(this.storm, this.w.tribulation ? 1 : 0, 1.2, dt);
+    this.storm = damp(this.storm, this.w.tribulation ? 1 : this.w.writing ? 0.55 : 0, 1.2, dt);
     shared.uTime.value = time;
     shared.uStorm.value = this.storm;
     shared.uPlayer.value.set(x, y, z);
@@ -234,6 +239,14 @@ ui.onRepaint = () => {
   sound.play(stage.w.events, stage.w);
   mark();
 };
+/** The hour of the picture changes under a blank sheet. */
+const turn = () => {
+  sheet = 1;
+  sheetGoal = 0;
+  stage.light();
+  mark();
+};
+ui.onFed = turn;
 ui.onResume = () => {
   mode = 'play';
   controls.enabled = true;
@@ -283,7 +296,8 @@ function tick() {
   sound.play(w.events, w);
   for (const e of w.events) {
     if (e.type === 'duel') view.lock = stage.w.duel?.enemy ?? null;
-    if (e.type === 'duelWon') mark();
+    if (e.type === 'duelWon' || e.type === 'treasure' || e.type === 'stroke') mark();
+    if (e.type === 'whole') turn();
     if (e.type === 'rest' || e.type === 'breakthrough' || (e.type === 'rankUp' && e.step !== 'grade') || e.type === 'lotus' || e.type === 'bossDown') mark();
     if (e.type === 'died') sheetGoal = 1;
     if (e.type === 'respawn') {
@@ -378,7 +392,7 @@ if (query.has('test')) {
         const foe = w.boss?.enemy ?? w.enemies.find((e) => e.state === 'windup');
         stage.cut();
         if (foe) view.yaw = Math.atan2(foe.x - w.player.x, foe.z - w.player.z) + 0.35;
-        stage.storm = w.tribulation ? 1 : 0;
+        stage.storm = w.tribulation ? 1 : w.writing ? 0.55 : 0;
         ui.update(6, view.camera, null, view);
         ui.update(6, view.camera, null, view);
       },

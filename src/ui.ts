@@ -12,6 +12,8 @@ import type { Enemy, Save } from './sim/types';
 import type { World } from './sim/world';
 import { MASTERS } from './lore/masters';
 import { CRIES, FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/names';
+import { DINNER, FINISHED, GIFTS, LAST, OLD_SELVES, STROKES } from './lore/ending';
+import { strokeLength, TREASURE_TEXT } from './sim/ending';
 import { ALL_STONES, type Stone } from './lore/stones';
 import { rankHan, rankName, showLadder } from './cultivation';
 import { TIERS, WORDS } from './lore/ranks';
@@ -95,11 +97,16 @@ export class Interface {
   onSettings = () => {};
   /** The region was repainted from the cultivation screen. */
   onRepaint = () => {};
+  /** The dinner after the story is over, and it is day again. */
+  onFed = () => {};
   private readonly root: HTMLElement;
   private readonly foes: { el: HTMLElement; bar: HTMLElement; poise: HTMLElement }[] = [];
   private lines: string[] = [];
   private speaker = '';
   private speakerHan = '';
+  /** Who says each of the lines, where it is more than one, and what comes after the last. */
+  private cast: { who: string; han: string }[] = [];
+  private after: (() => void) | null = null;
   /** The inscription on the card, if one is open. */
   private stone: Stone | null = null;
   private wordsLeft = 0;
@@ -305,13 +312,19 @@ export class Interface {
       return;
     }
     this.lines.shift();
+    this.cast.shift();
     this.showLine();
+    if (this.lines.length) return;
+    const { after } = this;
+    this.after = null;
+    after?.();
   }
 
   private showLine() {
     const t = this.$('.talk');
     t.classList.toggle('on', this.lines.length > 0);
     if (!this.lines.length) return;
+    if (this.cast.length) [this.speaker, this.speakerHan] = [this.cast[0].who, this.cast[0].han];
     t.innerHTML = '<b></b><span></span><small></small>';
     t.children[0].textContent = `${this.speaker} `;
     const han = document.createElement('i');
@@ -331,6 +344,15 @@ export class Interface {
     this.wordsLeft = seconds;
   }
 
+  private speak(name: string, han: string, lines: string[], after: (() => void) | null = null) {
+    this.speaker = name;
+    this.speakerHan = han;
+    this.lines = [...lines];
+    this.cast = [];
+    this.after = after;
+    this.showLine();
+  }
+
   say(text: string) {
     this.notice = text;
     this.noticeLeft = 3.5;
@@ -343,7 +365,32 @@ export class Interface {
       this.did.add(e.type);
       switch (e.type) {
         case 'jump': if (e.second) this.did.add('second'); break;
-        case 'talk': this.speaker = e.name; this.speakerHan = e.han; this.lines = [...e.lines]; this.showLine(); break;
+        case 'talk': this.speak(e.name, e.han, e.lines); break;
+        case 'treasure': {
+          const g = GIFTS.find((o) => o.id === e.id)!;
+          this.speak(g.from, g.fromHan, g.lines, () => this.words('', g.name, `${TREASURE_TEXT[g.id]}, for good`, 6, g.han));
+          break;
+        }
+        case 'write': this.words('', e.stroke ? 'The brush again' : 'The whole word', 'Run each stroke from the red mark to its end, and stay out of the lightning', 5, '永'); break;
+        case 'stroke': if (e.n < 7) this.words('', STROKES[e.n], '', 3.4); break;
+        case 'oldSelf': {
+          const self = OLD_SELVES[e.n];
+          if (e.down) this.words('', self.helper, '', 5);
+          else this.words('', self.line, 'It is only outline. Cut when it strikes, or when it kneels', 4.5, FOES[self.boss]);
+          break;
+        }
+        case 'whole':
+          this.words(FINISHED.seal, FINISHED.title, FINISHED.text, 9, FINISHED.han);
+          this.$('.words big').insertAdjacentHTML('afterend', yong(8));
+          break;
+        case 'dinner':
+          this.speak('', '', DINNER.map((d) => d.line), () => {
+            this.words('', LAST.title, LAST.text, 11, LAST.han);
+            this.onFed();
+          });
+          this.cast = DINNER.map(({ who, han }) => ({ who, han }));
+          this.showLine();
+          break;
         case 'read': this.read(ALL_STONES.find((s) => s.id === e.id)!); break;
         case 'notice': this.say(e.text); break;
         case 'yield': if (e.text) this.say(e.text); break;
@@ -456,7 +503,7 @@ export class Interface {
     this.$('.rank').classList.toggle('glow', p.glow > 0);
     const tier = TIERS[place(Math.min(TOP, to)).tier];
     const next = realm ? `${REALMS[p.realm + 1]?.name ?? ''} ${REALM_LORE[p.realm + 1]?.han ?? ''}` : `${tier.name} ${tier.han}`;
-    text('.rank em', p.glow > 0 ? `Essence 精氣: fights teach ×${GLOW.share}` : share < 1 ? `Next: ${next}` : `Ready for ${next}`);
+    text('.rank em', p.glow > 0 ? `Essence 精氣: fights teach ×${GLOW.share}` : w.sealed ? 'The last gate waits for the finished picture' : share < 1 ? `Next: ${next}` : `Ready for ${next}`);
     this.$('.rank').classList.toggle('gate', w.gateReady || w.canBreakThrough);
     this.$('.rank b').hidden = !(w.points || w.waysWaiting);
     text('.rank b', w.waysWaiting ? '道' : String(w.points));
@@ -469,14 +516,20 @@ export class Interface {
 
     // Boss and storm share the place at the top.
     const top = this.$('.top');
-    const boss = w.boss?.enemy ?? w.duel?.enemy;
-    top.hidden = !boss && !w.tribulation;
+    const boss = w.boss?.enemy ?? w.duel?.enemy ?? w.writing?.self;
+    top.hidden = !boss && !w.tribulation && !w.writing;
     if (boss) {
       top.className = 'top';
-      text('.top span', w.duel ? w.duel.master.name : w.region.arena?.name ?? '');
+      text('.top span', w.duel ? w.duel.master.name : w.writing ? 'What was given up' : w.region.arena?.name ?? '');
       text('.top i.zh', FOES[boss.kind]);
       set('.top .now', boss.hp / boss.maxHp);
       set('.top .lag', boss.hp / boss.maxHp);
+    } else if (w.writing) {
+      top.className = 'top storm';
+      text('.top span', `Stroke ${w.writing.stroke + 1} of 8`);
+      text('.top i.zh', '永');
+      set('.top .now', (w.writing.stroke + w.writing.along / strokeLength(w.writing.stroke)) / 8);
+      set('.top .lag', 0);
     } else if (w.tribulation) {
       top.className = 'top storm';
       text('.top span', 'Endure the storm');
@@ -485,7 +538,7 @@ export class Interface {
       set('.top .lag', 0);
     }
 
-    const goal = w.boss || w.duel || w.tribulation ? null : objective(w);
+    const goal = w.boss || w.duel || w.tribulation || w.writing ? null : objective(w);
     text('.goal', goal?.text ?? '');
     const pin = this.$('.pin');
     const d = goal ? Math.hypot(goal.x - p.x, goal.z - p.z) : 0;
@@ -527,7 +580,7 @@ export class Interface {
     act.classList.toggle('on', !!at);
     this.$('.hud').classList.toggle('asking', !!at);
     if (at) {
-      const what = at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'mercy' ? 'Spare them' : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
+      const what = at.kind === 'write' ? 'Write the whole word' : at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'mercy' ? 'Spare them' : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
       const label = this.controls.touch ? what : `E  ${what}`;
       if (act.textContent !== label) act.textContent = label;
     }

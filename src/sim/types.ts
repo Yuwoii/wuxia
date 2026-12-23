@@ -2,6 +2,7 @@ import type { EnemyKind, Region } from './level';
 import type { Step } from './cultivation';
 import type { Vessels } from './meridians';
 import type { TwistId } from './twists';
+import type { TreasureId } from './ending';
 import type { Attack, StrikeShape } from './tuning';
 
 export interface Input {
@@ -64,6 +65,8 @@ export interface Player {
   /** Vessels whose great knot works, and the option chosen for each of the WAYS, or -1. */
   circuit: number[];
   ways: number[];
+  /** What the three who were spared gave, and the friend. */
+  treasures: TreasureId[];
   /** Seconds that the fifth stroke has been held back. */
   charge: number;
   /** The cut that a dodge has kept, and for how long. */
@@ -257,6 +260,7 @@ export type GameEvent =
   | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
+  | { type: 'treasure'; id: TreasureId } | { type: 'write'; stroke: number } | { type: 'stroke'; n: number } | { type: 'oldSelf'; n: number; down: boolean } | { type: 'whole' } | { type: 'dinner' }
   | { type: 'died' } | { type: 'respawn' };
 
 export interface Save {
@@ -293,4 +297,10 @@ export interface Save {
   fresh?: boolean;
   /** The deepest level at which each region's boss was beaten. */
   deepest?: Partial<Record<Region['id'], number>>;
+  /** The four treasures, and how far the end of the story has got. */
+  treasures?: string[];
+  written?: number;
+  faced?: number;
+  finished?: boolean;
+  dined?: boolean;
 }

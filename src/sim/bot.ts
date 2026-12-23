@@ -1,3 +1,4 @@
+import { penAt, type Writing } from './ending';
 import { dist2, makeRng, yawTo } from './math';
 import { HERBS, LOTUSES, PEAK, SHRINES, STAIRS } from './level';
 import { ENEMIES, TECHNIQUES } from './tuning';
@@ -52,6 +53,7 @@ export class Bot {
     const p = w.player;
     if (p.state === 'dead' || w.freeze > 0) return i;
     if (w.tribulation) return this.weather(i);
+    if (w.writing) return this.write(i, w.writing);
     const foe = this.nearestFoe(w.boss ? 80 : 15);
     if (foe && p.state !== 'fly' && (p.grounded || this.above() < 3)) return this.fight(i, foe);
     if (p.hp < w.realm.hp * 0.55 && p.herbs > 0) {
@@ -123,6 +125,18 @@ export class Bot {
     if (left < 0.25) i.dodge = true;
   }
 
+  /** Runs the strokes on the peak, and answers whoever comes back in between. */
+  private write(i: Input, writing: Writing): Input {
+    const p = this.w.player;
+    if (writing.self && writing.self.state !== 'dead') return this.fight(i, writing.self);
+    this.weather(i);
+    this.task = 'write';
+    if (p.hp < this.w.realm.hp * 0.45 && p.herbs > 0) i.heal = true;
+    const pen = penAt(writing.stroke, writing.along + 1.2);
+    if (!i.mx && !i.mz && writing.pause <= 0) this.steer(i, pen.x, pen.z, false);
+    return i;
+  }
+
   protected weather(i: Input): Input {
     this.task = 'tribulation';
     const { w } = this;
@@ -134,8 +148,8 @@ export class Bot {
         this.plan = this.rng() < 0.55 + this.skill.notice * 0.45 ? 'dodge' : 'none';
       }
       if (this.plan === 'dodge') this.dodgeAway(i, danger.warn - danger.t);
-    } else {
-      const s = w.region.shrines[w.tribulation!.shrine];
+    } else if (w.tribulation) {
+      const s = w.region.shrines[w.tribulation.shrine];
       if (dist2(p.x, p.z, s.x, s.z) > 8) this.steer(i, s.x, s.z, false);
     }
     return i;
