@@ -1,11 +1,13 @@
 import { Bus, type Synth, type Tone } from './synth';
 
 /**
- * The written music. One tune, "The Mountain", runs through the game: quiet in the village, chopped up
+ * The written music. In the valley one tune, "The Mountain", runs through the game: quiet in the village, chopped up
  * in fights, bowed and heavy for the boss, and whole only once the painting is finished.
+ * Lantern Gorge belongs to another scroll and has its own, "Ten Thousand Lamps". It leans on G where the
+ * Mountain leans on D, so the same strings sound like evening. Lute and fiddle carry it.
  */
 
-export type Place = 'village' | 'forest' | 'stairs' | 'lake' | 'sky' | 'peak';
+export type Place = 'village' | 'forest' | 'stairs' | 'lake' | 'sky' | 'peak' | 'town' | 'river' | 'terraces' | 'heights' | 'tower';
 export type Mood = 'still' | 'calm' | 'fight' | 'storm' | 'boss';
 
 export interface Scene {
@@ -63,12 +65,25 @@ const TUNES: Record<string, Part> = {
   // The blank peak: the tune, with most of it rubbed out.
   X1: P('DDDD', 7, 3, 8, 1, REST, 12, 7, 2, REST, 14),
   X2: P('DDDD', 10, 3, REST, 13, 8, 4, REST, 12),
+  // Ten Thousand Lamps: three lines, always home to G.
+  N1: P('GCFG', 7, 3, 9, 1, 10, 4, 9, 2, 8, 1, 7, 1, 9, 4, 8, 2, 6, 2, 8, 3, 9, 1, 7, 6, REST, 2),
+  N2: P('GDCG', 10, 3, 12, 1, 10, 2, 9, 2, 8, 3, 9, 1, 10, 4, 9, 1, 8, 1, 7, 2, 6, 2, 9, 2, 7, 6, REST, 2),
+  N3: P('FCDG', 11, 3, 10, 1, 9, 2, 8, 2, 9, 3, 10, 1, 9, 4, 8, 2, 7, 1, 6, 1, 5, 4, 6, 1, 8, 1, 7, 4, REST, 2),
+  // On the river: the same tune at half the pace.
+  R1: P('GGCC', 7, 6, 9, 2, 10, 8, 9, 4, 8, 2, 7, 2, 9, 6, REST, 2),
+  R2: P('FFGG', 8, 4, 6, 4, 8, 6, 9, 2, 7, 8, REST, 8),
+  // On the bridges: wide steps over a drop.
+  H1: P('GGFD', 7, 4, 10, 4, 12, 6, 10, 2, 9, 4, 8, 4, 10, 6, REST, 2),
+  H2: P('CDFG', 12, 4, 14, 4, 13, 3, 12, 1, 10, 4, 9, 2, 10, 2, 8, 4, 7, 6, REST, 2),
+  // At the Unlit Tower: the lamps that did not catch are notes that do not come.
+  T1: P('GGGG', 7, 3, 9, 1, REST, 6, 8, 1, REST, 13, 7, 2, REST, 6),
+  T2: P('GGGG', 10, 3, REST, 8, 9, 1, REST, 20),
 };
 
-type Under = 'none' | 'sparse' | 'broken' | 'roll' | 'drone';
+type Under = 'none' | 'sparse' | 'broken' | 'roll' | 'drone' | 'lamps' | 'row';
 interface Verse {
   tune: string;
-  lead: 'zheng' | 'flute' | 'both' | 'fiddle';
+  lead: 'zheng' | 'flute' | 'both' | 'fiddle' | 'lute' | 'duet';
   under: Under;
   /** Moves the lead by whole octaves. */
   up?: number;
@@ -122,6 +137,36 @@ const PLACES: Record<Place, Song> = {
       [v('S1', 'flute', 'roll'), v('S2', 'both', 'roll'), v('M2', 'flute', 'roll')],
     ],
   },
+  town: {
+    beat: 0.37, bar: 8, hush: [9, 17],
+    songs: [
+      [v('N1', 'lute', 'row'), v('N2', 'lute', 'row'), v('N3', 'fiddle', 'row'), v('N1', 'duet', 'lamps')],
+      [v('N3', 'lute', 'lamps'), v('N2', 'fiddle', 'row')],
+      [v('N1', 'fiddle', 'lamps'), v('N3', 'lute', 'row'), v('N2', 'duet', 'row')],
+    ],
+  },
+  river: {
+    beat: 0.42, bar: 8, hush: [12, 22],
+    songs: [
+      [v('R1', 'flute', 'row'), v('R2', 'flute', 'row')],
+      [v('R1', 'fiddle', 'lamps'), v('R2', 'lute', 'lamps')],
+    ],
+  },
+  terraces: {
+    beat: 0.4, bar: 8, hush: [12, 24],
+    songs: [
+      [v('N3', 'flute', 'sparse'), v('N1', 'flute', 'row')],
+      [v('N2', 'lute', 'sparse'), v('R2', 'fiddle', 'sparse')],
+    ],
+  },
+  heights: {
+    beat: 0.46, bar: 8, hush: [12, 22],
+    songs: [
+      [v('H1', 'fiddle', 'drone'), v('H2', 'flute', 'lamps')],
+      [v('H1', 'flute', 'drone'), v('R2', 'duet', 'drone')],
+    ],
+  },
+  tower: { beat: 0.5, bar: 8, hush: [7, 12], songs: [[v('T1', 'lute', 'drone')], [v('T2', 'fiddle', 'none')]] },
   peak: { beat: 0.5, bar: 8, hush: [6, 10], songs: [[v('X1', 'zheng', 'drone')], [v('X2', 'flute', 'none')]] },
 };
 
@@ -191,6 +236,14 @@ export class Score {
     this.close(0.5);
     this.next = now + seconds;
     this.mood = 'still';
+  }
+
+  /** Drops what was playing, for a journey to another region. Its first song comes after `seconds`. */
+  depart(seconds: number) {
+    this.hold(seconds);
+    this.song = [];
+    this.verse = 0;
+    this.finale = false;
   }
 
   /** The next calm song is the whole tune. */
@@ -291,7 +344,7 @@ export class Score {
         this.turn[s.place] = n + 1;
         this.song = list[n % list.length];
       }
-      this.open(s.place === 'peak' ? 0.7 : s.place === 'village' ? 0.26 : 0.42);
+      this.open(s.place === 'peak' || s.place === 'tower' ? 0.7 : s.place === 'village' || s.place === 'town' ? 0.26 : 0.42);
     }
     const p = this.song === WHOLE ? PLACES.village : PLACES[this.place];
     const verse = this.song[this.verse++];
@@ -306,8 +359,9 @@ export class Score {
     if (this.verse >= this.song.length) {
       this.next += p.hush[0] + Math.random() * (p.hush[1] - p.hush[0]);
       // The last string rings on under the wind.
-      this.pluck(-5, at + bar * 4 * beat, 0.3);
-      this.pluck(0, at + bar * 4 * beat + 0.12, 0.2);
+      const home = CHORDS[part.chords[3]][0];
+      this.pluck(home > 0 ? home - 5 : -5, at + bar * 4 * beat, 0.3);
+      this.pluck(home > 0 ? home : 0, at + bar * 4 * beat + 0.12, 0.2);
     }
   }
 
@@ -315,7 +369,8 @@ export class Score {
     const up = (verse.up ?? 0) * 5;
     const flute = verse.lead === 'flute' || verse.lead === 'both';
     if (verse.lead === 'zheng' || verse.lead === 'both') this.strings(tune, at, beat, up, (flute ? 0.34 : 0.5) * loud);
-    if (verse.lead === 'zheng') return;
+    if (verse.lead === 'lute' || verse.lead === 'duet') this.picked(tune, at, beat, up, (verse.lead === 'duet' ? 0.42 : 0.58) * loud);
+    if (verse.lead === 'zheng' || verse.lead === 'lute') return;
     // With the zither the flute doubles an octave above, unless that would be shrill.
     const lift = verse.lead === 'both' && Math.max(...tune.map(([n]) => n)) + up <= 12 ? 5 : 0;
     this.sing(flute ? 'flute' : 'fiddle', tune, at, beat, up + lift, (!flute ? 0.13 : lift ? 0.06 : 0.085) * loud);
@@ -343,6 +398,26 @@ export class Score {
           this.pluck(n, t, gain * (strong ? 1 : 0.8), { bend: len >= 3 && r > 0.45 ? 0.45 : undefined });
         }
         if (strong && Math.random() < 0.5) this.pluck(n - 5, t + 0.01, gain * 0.55);
+      }
+      t += len * beat;
+    }
+  }
+
+  /** The tune on the lute. Its notes are short, so long ones are kept alive with a rolling hand. */
+  private picked(tune: Phrase, at: number, beat: number, up: number, gain: number) {
+    const play = (step: number, t: number, g: number) => this.synth.shot(this.bus!, 'lute', note(step), { at: t + Math.random() * 0.008, gain: g, pan: -0.18 });
+    let t = at;
+    for (const [step, len] of tune) {
+      if (step !== REST) {
+        const n = step + up;
+        const seconds = len * beat;
+        if (len === 2 && Math.random() < 0.2) play(n + 1, t - 0.07, gain * 0.45);
+        play(n, t, gain);
+        if (len >= 3) {
+          const every = 0.085;
+          const count = Math.floor((seconds * 0.86) / every);
+          for (let k = 2; k < count; k++) play(n, t + k * every, gain * (0.3 + 0.34 * Math.sin((Math.PI * k) / count)));
+        }
       }
       t += len * beat;
     }
@@ -386,6 +461,22 @@ export class Score {
         const low = a - 5 < -5 ? a : a - 5;
         const notes = bar === 6 ? [low, b, c, b, c, b] : i % 2 ? [low, a, b, c, b, REST, a, b] : [low, a, b, REST, c, b, a, REST];
         notes.forEach((n, k) => n !== REST && play(n, k, k === 0 ? 0.34 : 0.15 + (k === bar / 2 ? 0.05 : 0)));
+      } else if (kind === 'row') {
+        // An oar's pull and glide.
+        const low = a - 5 < -5 ? a : a - 5;
+        play(low, 0, 0.36);
+        play(b, 2, 0.13);
+        play(c, 3, 0.16);
+        play(a, 4, 0.24);
+        play(i % 2 ? c : b, 6, 0.13);
+      } else if (kind === 'lamps') {
+        // One after another, small and high, as if somebody were lighting them.
+        play(a - 5 < -5 ? a : a - 5, 0, 0.32);
+        for (const pos of [1, 3, 4, 6, 7]) {
+          if (Math.random() < 0.45) continue;
+          const tone = [a, b, c][Math.floor(Math.random() * 3)] + 10;
+          this.synth.shot(this.bus!, 'chime', note(tone), { at: t + (pos + Math.random() * 0.15) * beat, gain: 0.05 + Math.random() * 0.03, pan: Math.random() * 1.2 - 0.6, wet: 0.2 });
+        }
       } else if (kind === 'roll') {
         const low = a - 5 < -5 ? a : a - 5;
         [low, a, b, c, a + 5, c, b, a].forEach((n, k) => play(n, k, k === 0 ? 0.32 : 0.13 + 0.05 * Math.sin((k / 7) * Math.PI)));

@@ -322,6 +322,26 @@ const BAKES: Record<string, Bake> = {
     ring(d, r, 310, 0.35, 0.07);
     return d;
   },
+  /** A plank with a gorge under it. */
+  plank: (r, v) => {
+    const d = step(r, 125 + v * 9, 700, 0.5, 0.07, 1);
+    ring(d, r, 196 + v * 17, 0.6, 0.1);
+    ring(d, r, 437 + v * 31, 0.4, 0.06);
+    ring(d, r, 905, 0.18, 0.03);
+    return d;
+  },
+  /** Rope and wood under load: a string of tiny slips that speed up and slow down. */
+  creak: (r, v) => {
+    const d = blank(r, 0.7);
+    let at = 0.02;
+    while (at < 0.56) {
+      const k = at / 0.56;
+      ring(d, r, (330 + v * 70) * (1 + 0.25 * Math.sin(k * 3)), 0.5 * Math.sin(Math.PI * k), 0.03, at);
+      ring(d, r, 1240 + v * 160, 0.2 * Math.sin(Math.PI * k), 0.012, at);
+      at += 0.011 + 0.014 * Math.abs(k - 0.45) + Math.random() * 0.003;
+    }
+    return d;
+  },
   cloth: (r, v) => {
     const d = blank(r, 0.3);
     hiss(d, r, 0.28, 1, 1.1, (k) => (v ? 1400 : 900) * (1 + 1.4 * k), swell(0.3, 1.7));
@@ -351,6 +371,47 @@ const BAKES: Record<string, Bake> = {
   },
 
   // Nature
+  cricket: (r, v) => {
+    const d = blank(r, 1.4);
+    const f = 3900 + v * 420;
+    for (let c = 0; c < 3 + (v % 2); c++) {
+      for (let i = 0; i < 4; i++) {
+        const from = Math.floor((0.02 + c * 0.3 + i * 0.034) * r);
+        const n = Math.floor(0.024 * r);
+        for (let j = 0; j < n; j++) d[from + j] += Math.sin((Math.PI * 2 * f * j) / r) * Math.sin((Math.PI * j) / n) * (0.6 + i * 0.13);
+      }
+    }
+    return d;
+  },
+  frog: (r, v) => {
+    const d = blank(r, 0.5);
+    for (let i = 0; i < 9 + v * 3; i++) {
+      ring(d, r, 520 + v * 130 + i * 6, 0.7, 0.035, 0.01 + i * 0.03);
+      ring(d, r, 1450 + v * 190, 0.35, 0.02, 0.01 + i * 0.03);
+    }
+    return d;
+  },
+  owl: (r) => {
+    const d = blank(r, 1.7);
+    for (const [at, len, f] of [[0, 0.22, 392], [0.42, 0.75, 370]]) {
+      let phase = 0;
+      const from = Math.floor(at * r);
+      const n = Math.floor(len * r);
+      for (let i = 0; i < n; i++) {
+        const k = i / n;
+        phase += (Math.PI * 2 * f * (1 + 0.05 * Math.sin(Math.PI * k))) / r;
+        d[from + i] = (Math.sin(phase) + 0.15 * Math.sin(phase * 2)) * Math.sin(Math.PI * k) ** 0.8;
+      }
+    }
+    return d;
+  },
+  /** A paper lamp stirring in the wind, with the small ticks of its wick. */
+  lamp: (r, v) => {
+    const d = blank(r, 0.7);
+    for (let i = 0; i < 4; i++) hiss(d, r, 0.07 + Math.random() * 0.05, 0.6, 1.4, () => 900 + v * 250, swell(0.3, 1.5), 0.02 + i * 0.09 + Math.random() * 0.03);
+    for (let i = 0; i < 5; i++) hiss(d, r, 0.008, 1.2, 1.5, () => 2600 + Math.random() * 2200, decay(3), Math.random() * 0.6);
+    return d;
+  },
   bird: (r, v) => {
     const d = blank(r, 1.5);
     const songs = [
@@ -386,7 +447,7 @@ function drop(d: Float32Array, rate: number, freq: number, at: number, amp: numb
 }
 
 /** Sounds with nothing high in them, made at half the rate for half the work. */
-const DARK = new Set(['gong', 'bell', 'drum', 'boom', 'thunder', 'rumble', 'heart', 'sink', 'growl']);
+const DARK = new Set(['gong', 'bell', 'drum', 'boom', 'thunder', 'rumble', 'heart', 'sink', 'growl', 'owl', 'plank']);
 
 export interface ShotOptions {
   at?: number;

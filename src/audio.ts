@@ -1,10 +1,13 @@
 import { type Place, type Scene, midi, Score } from './audio/score';
 import { Bus, filter, Synth, type ShotOptions } from './audio/synth';
-import { LAKE, PEAK, VILLAGE, type EnemyKind } from './sim/level';
+import { riverAt, TOWER, TOWN } from './sim/farbank';
+import { LAKE, PEAK, VILLAGE, type Deck, type EnemyKind, type Region } from './sim/level';
 import { clamp, dist2, lerp, smooth } from './sim/math';
+import { deckHeight } from './sim/terrain';
 import { COMBO, REALMS } from './sim/tuning';
 import type { Enemy, GameEvent, Strike } from './sim/types';
 import { WATER, type World } from './sim/world';
+import { stride } from './view/poses';
 import { FALL } from './view/scenery';
 
 /** Turns what happens in the game into sound. Instruments are in audio/synth, the music in audio/score. */
@@ -32,8 +35,11 @@ export class Sound {
   private leaves!: GainNode;
   private water!: GainNode;
   private rush!: GainNode;
-  private fall!: GainNode;
-  private fallSide!: StereoPannerNode;
+  /** Water that runs in one place: the waterfall, or the river in the gorge. */
+  private stream!: GainNode;
+  private streamTone!: BiquadFilterNode;
+  private streamSide!: StereoPannerNode;
+  private region: Region['id'] | null = null;
   /** When each kind of sound last played. */
   private readonly last = new Map<string, number>();
   private yaw: number | undefined;
@@ -42,6 +48,9 @@ export class Sound {
   private nextBird = 4;
   private nextRumble = 0;
   private nextBeat = 0;
+  private nextLamp = 0;
+  private nextBell = 0;
+  private nextCreak = 0;
   /** Quick pickups climb a scale. */
   private ladder = 0;
   volume = 0.8;
@@ -99,9 +108,9 @@ export class Sound {
     [this.leaves] = this.weather('bandpass', 4200, 0.6);
     [this.water] = this.weather('lowpass', 620, 0.4);
     [this.rush] = this.weather('bandpass', 1300, 0.5);
-    this.fallSide = ctx.createStereoPanner();
-    this.fallSide.connect(this.nature.out);
-    [this.fall] = this.weather('bandpass', 800, 0.35, this.fallSide);
+    this.streamSide = ctx.createStereoPanner();
+    this.streamSide.connect(this.nature.out);
+    [this.stream, this.streamTone] = this.weather('bandpass', 800, 0.35, this.streamSide);
     this.nextBird = ctx.currentTime + 2;
   }
 
@@ -293,6 +302,10 @@ export class Sound {
           break;
         case 'respawn': synth.shot(fx, 'bell', 0, { gain: 0.32, wet: 0.5 }); break;
         case 'talk': this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.2); break;
+        case 'travel':
+          this.last.set('travel', t);
+          this.voyage(t);
+          break;
         case 'notice': this.one('block', 1, HERE, 0.2, { rate: 0.75 }); break;
       }
     }
@@ -399,8 +412,53 @@ export class Sound {
     if (p.onWater) return;
     const ground = w.terrain.height(p.x, p.z);
     const raised = p.y > ground + 0.5;
+    if (w.region.id === 'farbank') {
+      const deck = this.deckUnder(w);
+      if (deck) this.one('plank', 3, HERE, gain * 1.5, { wet: deck.kind === 'rope' ? 0.16 : 0.05 });
+      else if (raised) this.one(w.region.buildings.some((b) => dist2(p.x, p.z, b.x, b.z) < b.w) ? 'wood' : 'rock', 3, HERE, gain, { wet: 0.06 });
+      // Dry leaves lie wherever nobody walks.
+      else this.one(w.land.pathDistance(p.x, p.z) > 5 && dist2(p.x, p.z, TOWN.x, TOWN.z) > 40 ? 'grass' : 'earth', 3, HERE, gain, { wet: 0.06 });
+      return;
+    }
     const kind = raised ? (dist2(p.x, p.z, VILLAGE.x, VILLAGE.z) < 60 ? 'wood' : 'rock') : p.y > PEAK.top - 6 ? 'rock' : w.forest(p.x, p.z) > 0.2 ? 'grass' : 'earth';
     this.one(kind, 3, HERE, gain, { wet: 0.03 });
+  }
+
+  /** The bridge or quay that the player stands on. */
+  private deckUnder(w: World): Deck | undefined {
+    const p = w.player;
+    return w.region.decks.find((d) => {
+      const s = Math.sin(d.yaw);
+      const c = Math.cos(d.yaw);
+      const along = (p.x - d.x) * s + (p.z - d.z) * c;
+      return Math.abs((p.x - d.x) * c - (p.z - d.z) * s) < d.w / 2 + 0.2 && Math.abs(along) < d.d / 2 && Math.abs(p.y - deckHeight(d, along)) < 0.7;
+    });
+  }
+
+  /** Crossing to another region: the ferry bell, an oar or two, and quiet until the first song. */
+  private voyage(t: number) {
+    const { synth, fx } = this;
+    this.score.depart(6);
+    synth.shot(fx, 'bell', 0, { at: t, gain: 0.4, wet: 0.5 });
+    for (const [i, at] of [0.5, 2.1, 3.7].entries()) {
+      const side = i % 2 ? 0.4 : -0.4;
+      synth.shot(fx, 'creak', i % 2, { at: t + at, gain: 0.16 - i * 0.03, pan: side, wet: 0.1 });
+      synth.shot(fx, 'splash', i, { at: t + at + 0.45, gain: 0.26 - i * 0.05, rate: 0.6, pan: side, wet: 0.15 });
+      synth.swell(fx, t + at + 0.4, 0.9, 420, 900, 0.7, 0.16 - i * 0.03, side * 0.5);
+    }
+  }
+
+  /** Sets the next chance sounds of a region, and asks for what only it needs. */
+  private enter(id: Region['id'], now: number) {
+    if (this.region && this.region !== id && now - (this.last.get('travel') ?? -99) > 6) this.score.depart(3);
+    this.region = id;
+    if (id !== 'farbank') return;
+    const { synth } = this;
+    for (const [name, n] of [['plank', 3], ['lamp', 2], ['creak', 2], ['cricket', 3], ['frog', 2], ['owl', 1]] as [string, number][]) synth.want(name, ...Array.from({ length: n }, (_, i) => i));
+    synth.want('lute', ...[5, 6, 7, 8, 9, 10, 11, 12].map(midi));
+    synth.want('chime', ...[9, 19, 21, 22].map(midi));
+    this.nextBell = now + 16 + Math.random() * 10;
+    this.nextLamp = now + 2;
   }
 
   /** `yaw` is where the camera looks. Without it, everything is heard from straight ahead. */
@@ -411,14 +469,15 @@ export class Sound {
     const dt = clamp(now - this.before, 0, 0.1);
     this.before = now;
     this.yaw = yaw;
+    if (w.region.id !== this.region) this.enter(w.region.id, now);
     this.synth.prepare(3);
 
     const p = w.player;
     const flat = Math.hypot(p.vx, p.vz);
     if (p.state === 'move' && p.grounded && flat > 0.6) {
-      // The same stride as the walk that is drawn, which has two steps to a turn.
+      // The same stride as the walk that is drawn, which has two steps in it.
       const pace = clamp((flat - 4.2) / 3.6, 0, 1);
-      this.stride += (dt * flat) / lerp(0.62, 1.12, pace) / Math.PI;
+      this.stride += (2 * dt * flat) / stride(flat);
       if (this.stride >= 1) {
         this.stride %= 1;
         this.footstep(w, lerp(0.13, 0.22, pace));
@@ -440,25 +499,32 @@ export class Sound {
     const speed = Math.hypot(p.vx, p.vy, p.vz);
     // Slow gusts, from waves that never line up.
     const gust = 0.5 + 0.28 * Math.sin(now * 0.31) + 0.22 * Math.sin(now * 0.83 + 1.3);
+    const gorge = w.region.id === 'farbank';
     const high = smooth(5, 110, p.y);
     const wood = w.forest(p.x, p.z);
     const storm = w.tribulation ? 1 : 0;
-    const shore = p.y < 25 ? 1 - smooth(LAKE.r - 14, LAKE.r + 26, dist2(p.x, p.z, LAKE.x, LAKE.z)) : 0;
+    const shore = gorge ? smooth(34, 20, Math.abs(p.z - riverAt(p.x))) * smooth(14, 4, p.y) * 0.7 : p.y < 25 ? 1 - smooth(LAKE.r - 14, LAKE.r + 26, dist2(p.x, p.z, LAKE.x, LAKE.z)) : 0;
     const set = (g: AudioParam, v: number, slow = 0.5) => g.setTargetAtTime(v, now, slow);
     set(this.wind.gain, 0.03 + 0.05 * gust + 0.09 * high * (0.5 + gust) + storm * 0.14);
     set(this.windTone.frequency, 260 + 240 * gust + 160 * high + storm * 120);
-    set(this.leaves.gain, wood * (0.012 + 0.05 * gust * gust) * (1 + storm));
+    set(this.leaves.gain, gorge ? 0.004 + 0.016 * gust * gust * smooth(3, 25, p.y) : wood * (0.012 + 0.05 * gust * gust) * (1 + storm));
     set(this.water.gain, shore * (0.07 + 0.06 * Math.sin(now * 1.9) * Math.sin(now * 0.7)));
-    if (FALL) {
+    if (gorge) this.river(w, now);
+    else if (FALL) {
       const at = this.hear(w, FALL.x, FALL.z);
-      set(this.fall.gain, 0.3 * at.gain * (p.y < FALL.top + 30 ? 1 : 0.3));
-      set(this.fallSide.pan, at.pan, 0.1);
+      set(this.streamTone.frequency, 800);
+      set(this.stream.gain, 0.3 * at.gain * (p.y < FALL.top + 30 ? 1 : 0.3));
+      set(this.streamSide.pan, at.pan, 0.1);
     }
     set(this.rush.gain, p.state === 'fly' ? 0.03 + speed * 0.0045 : p.grounded ? 0 : Math.max(0, speed - 12) * 0.004, 0.2);
 
     if (storm && now > this.nextRumble) {
       this.synth.shot(this.nature, 'rumble', 0, { gain: 0.5, rate: 0.8 + Math.random() * 0.4, pan: Math.random() - 0.5 });
       this.nextRumble = now + 3 + Math.random() * 3;
+    }
+    if (gorge) {
+      this.evening(w, now, gust);
+      return;
     }
     if (now > this.nextBird) {
       this.nextBird = now + 1.5 + Math.random() * 7;
@@ -468,6 +534,74 @@ export class Sound {
         const pan = Math.random() * 1.6 - 0.8;
         const times = Math.random() < 0.4 ? 2 : 1;
         for (let i = 0; i < times; i++) this.synth.shot(this.nature, 'bird', kind, { at: now + i * 1.8, gain: 0.03 + Math.random() * 0.05, rate: 0.9 + Math.random() * 0.2, pan, wet: 0.2 });
+      }
+    }
+  }
+
+  private river(w: World, now: number) {
+    const p = w.player;
+    const z = riverAt(p.x);
+    const across = Math.max(0, Math.abs(p.z - z) - 14);
+    // From a bridge the walls hand the sound up, so height takes less from it than distance does.
+    const far = Math.hypot(across, p.y * 0.55);
+    const at = this.hear(w, p.x, z);
+    // It runs faster between the pillars in the east.
+    const rough = smooth(20, 110, p.x);
+    this.stream.gain.setTargetAtTime((0.13 + 0.1 * rough) / (1 + (far / 24) ** 2) + 0.008, now, 0.4);
+    // Distance takes the sparkle off it.
+    this.streamTone.frequency.setTargetAtTime(lerp(620 + 260 * rough, 300, smooth(5, 60, far)), now, 0.4);
+    this.streamSide.pan.setTargetAtTime(at.pan * smooth(0, 14, across), now, 0.1);
+  }
+
+  /** The gorge at dusk: lamps, crickets, frogs in the paddies, planks that complain, and the bell. */
+  private evening(w: World, now: number, gust: number) {
+    const p = w.player;
+    const { synth, nature } = this;
+    const quiet = !w.inCombat;
+
+    if (now > this.nextLamp) {
+      this.nextLamp = now + lerp(2.6, 0.9, gust) + Math.random() * 1.6;
+      const near = w.region.props.filter((q) => q.kind === 'lantern' && dist2(q.x, q.z, p.x, p.z) < 16 && p.y < w.region.terrace + 10);
+      const post = near[Math.floor(Math.random() * near.length)];
+      if (post) {
+        const at = this.hear(w, post.x, post.z);
+        synth.shot(nature, 'lamp', Math.floor(Math.random() * 2), { gain: 0.15 * at.gain, pan: at.pan, rate: 0.9 + Math.random() * 0.2 });
+        // Here and there someone has hung glass under the paper.
+        if (gust > 0.55 && Math.random() < 0.5) {
+          const top = 19 + Math.floor(Math.random() * 3);
+          for (let i = 0; i < 2; i++) synth.shot(nature, 'chime', midi(top + (i ? 1 : 0)), { at: now + i * (0.09 + Math.random() * 0.12), gain: 0.03 * at.gain, pan: at.pan, wet: 0.15 });
+        }
+      }
+    }
+
+    const deck = this.deckUnder(w);
+    if (deck?.kind === 'rope' && now > this.nextCreak) {
+      const moving = Math.hypot(p.vx, p.vz) > 0.6;
+      this.nextCreak = now + (moving ? 0.8 : 2.2) + Math.random() * 1.6;
+      synth.shot(nature, 'creak', Math.floor(Math.random() * 2), { gain: (moving ? 0.11 : 0.07) * (0.7 + 0.6 * gust), rate: 0.75 + Math.random() * 0.45, pan: Math.random() - 0.5, wet: 0.2 });
+    }
+
+    if (now > this.nextBird) {
+      const paddy = smooth(44, 60, p.x) * smooth(180, 160, p.x) * (p.z < riverAt(p.x) - 24 ? 1 : 0);
+      const wild = Math.max(paddy, smooth(12, 28, p.y));
+      this.nextBird = now + lerp(3.4, 0.7, wild) + Math.random() * 2.2;
+      const place = { pan: Math.random() * 1.6 - 0.8, wet: 0.12 };
+      const dice = Math.random();
+      if (!quiet || dist2(p.x, p.z, TOWER.x, TOWER.z) < 50) {
+        // Nothing sings near the tower.
+      } else if (dice < paddy * 0.45) synth.shot(nature, 'frog', Math.floor(Math.random() * 2), { ...place, gain: 0.05 + Math.random() * 0.04, rate: 0.85 + Math.random() * 0.3 });
+      else if (dice > 0.95 && this.free('owl', 25)) synth.shot(nature, 'owl', 0, { ...place, gain: 0.09, wet: 0.4 });
+      else synth.shot(nature, 'cricket', Math.floor(Math.random() * 3), { ...place, gain: (0.012 + Math.random() * 0.02) * (0.4 + 0.6 * wild) });
+    }
+
+    if (now > this.nextBell && quiet) {
+      // The great bell across the water. It is meant to be heard from everywhere.
+      this.nextBell = now + 70 + Math.random() * 35;
+      const shrine = w.region.shrines.find((s) => s.name === 'Bell Shrine');
+      if (shrine) {
+        const at = this.hear(w, shrine.x, shrine.z);
+        const far = dist2(shrine.x, shrine.z, p.x, p.z);
+        synth.shot(nature, 'bell', 0, { gain: 0.5 / (1 + (far / 110) ** 2) + 0.05, rate: 0.5, pan: at.pan * 0.6, wet: 0.35 + 0.5 * smooth(20, 160, far) });
       }
     }
   }
@@ -486,12 +620,18 @@ export class Sound {
       heat: Math.min(1, heat),
       phase: w.boss?.phase ?? 0,
       storm: w.tribulation ? w.tribulation.t / w.tribulation.dur : 0,
-      whole: w.bossDown,
+      whole: w.bossDown && w.region.id === 'valley',
     };
   }
 
   private place(w: World): Place {
     const p = w.player;
+    if (w.region.id === 'farbank') {
+      if (dist2(p.x, p.z, TOWER.x, TOWER.z) < 48) return 'tower';
+      if (dist2(p.x, p.z, TOWN.x, TOWN.z) < 72 && p.y < w.region.terrace + 12 && p.z < riverAt(p.x)) return 'town';
+      if (p.x > 48 && p.x < 176 && p.y > w.region.terrace + 2 && p.y < 29 && p.z < riverAt(p.x)) return 'terraces';
+      return p.y > 20 ? 'heights' : 'river';
+    }
     if (dist2(p.x, p.z, PEAK.x, PEAK.z) < PEAK.r + 12 && p.y > PEAK.top - 15) return w.bossDown ? 'sky' : 'peak';
     if (p.state === 'fly') return 'sky';
     if (dist2(p.x, p.z, LAKE.x, LAKE.z) < LAKE.r + 12 && p.y < WATER + 25) return 'lake';
