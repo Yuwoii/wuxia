@@ -30,10 +30,10 @@ export function charcoalMaterial(solid: THREE.IUniform<number>) {
   return reworked({ vertexColors: true, side: THREE.DoubleSide, wash: 0.2 }, 'charcoal', '', 'uniform float uSolid;', /* glsl */ `
     float crumb = texture2D(uNoise, vBind.xy * 1.7 + vBind.z).b;
     float rim = 1.0 - abs(dot(n, look));
-    float outline = smoothstep(0.6, 0.74, rim + (crumb - 0.5) * 0.35);
+    float outline = smoothstep(0.5, 0.62, rim + (crumb - 0.5) * 0.4);
     // Quick slanting strokes, more of them low down.
-    float slant = sin((vBind.x * 0.8 + vBind.y + vBind.z * 0.6) * 95.0 + texture2D(uNoise, vBind.xy * 0.7).r * 7.0);
-    float hatch = smoothstep(0.82, 0.95, slant) * step(0.5, texture2D(uNoise, vBind.xy * 0.9 + 0.3).a + 0.12 - vBind.y * 0.08);
+    float slant = sin((vBind.x * 0.8 + vBind.y + vBind.z * 0.6) * 120.0 + texture2D(uNoise, vBind.xy * 0.7).r * 5.0);
+    float hatch = smoothstep(0.86, 0.96, slant) * step(0.12, dot(n, vec3(0.6, -0.35, 0.3)) + (texture2D(uNoise, vBind.xy * 0.9 + 0.3).a - 0.5) * 0.5);
     float line = max(outline, hatch);
     float filled = step(texture2D(uNoise, vBind.xy * 0.8 + vBind.z * 0.4).g, uSolid * 1.5 - 0.25);
     if (line < 0.5 && filled < 0.5) discard;
@@ -44,7 +44,7 @@ const wetMaterial = () =>
   reworked({ vertexColors: true, side: THREE.DoubleSide, wash: 0.05 }, 'wet', /* glsl */ `
     transformed += objectNormal * (sin(uTime * 3.1 + position.y * 7.0 + position.x * 5.0) + sin(uTime * 4.7 + position.z * 8.0 - position.y * 4.0)) * 0.014;`, '', /* glsl */ `
     // The moon on it, in one hard spot and along one side.
-    outgoingLight += vec3(0.5, 0.62, 0.85) * smoothstep(0.93, 0.955, dot(n, normalize(vec3(-0.45, 0.75, -0.1) + look * 0.8)));
+    outgoingLight += vec3(0.5, 0.62, 0.85) * smoothstep(0.955, 0.975, dot(n, normalize(vec3(-0.45, 0.75, -0.1) + look * 0.8))) * smoothstep(0.3, 0.5, vBind.y);
     outgoingLight += vec3(0.05, 0.085, 0.17) * smoothstep(0.45, 0.9, 1.0 - abs(dot(n, look)));`, {});
 
 const BONES = ['foot', 'low', 'mid', 'high', 'head', 'armR0', 'armR1', 'armL0', 'armL1'] as const;
@@ -71,11 +71,11 @@ function pour() {
   // A puddle that runs up into a neck and a heavy head.
   const outline = table([[0, 0.005, 0.86], [0.07, 0.045, 0.76], [0.17, 0.14, 0.5], [0.34, 0.45, 0.38], [0.52, 0.82, 0.35], [0.66, 1.06, 0.37], [0.8, 1.32, 0.35], [0.92, 1.53, 0.22], [1, 1.6, 0.001]]);
   t.sheet({
-    rows: 26, cols: 26, closed: true, color: ink, tie: (_v, _u, p) => column(p[1]),
+    rows: 26, cols: 40, closed: true, color: ink, tie: (_v, _u, p) => column(p[1]),
     point: (v, u) => {
       const [y, r] = outline(v);
       const a = -u * 6.283;
-      const spill = 1 + smooth(0.2, 0, v) * (Math.sin(a * 5 + 1) * 0.16 + Math.sin(a * 9) * 0.09);
+      const spill = 1 + smooth(0.2, 0, v) * (Math.sin(a * 5 + 1) * 0.13 + Math.sin(a * 8) * 0.07);
       const sag = 1 + Math.sin(a * 3 + v * 9) * 0.045;
       return [Math.sin(a) * r * spill * sag, y, Math.cos(a) * r * spill * sag];
     },

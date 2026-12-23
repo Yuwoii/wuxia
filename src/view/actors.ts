@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
-import { COMBO, DODGE, ENEMIES, HEAL, TECHNIQUES } from '../sim/tuning';
+import { COMBO, DODGE, ENEMIES, HEAL, REEL, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
-import type { World } from '../sim/world';
+import { solid, type World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
 import { Blot } from './inkfolk';
 import { inkMaterial } from './ink';
+import { box, join, paint } from './shapes';
 import * as P from './poses';
 import { Wolf } from './wolf';
 
@@ -190,12 +191,22 @@ const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1
 const OWN: Partial<Record<Enemy['kind'], Record<string, [string, string]>>> = {
   lastlamp: { sweep: MOVES.reap }, copyist: { rain: ['rainCopy', 'rainBlow'] },
 };
-/** How long each kind reels, and how those end who do not fall down. */
-const REEL: Partial<Record<Enemy['kind'], number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8 };
+/** How those end who do not fall down. */
 const ENDS: Partial<Record<Enemy['kind'], string>> = { lastlamp: 'kneel', copyist: 'sit' };
+
+/** A low desk with one sheet on it, and one line on the sheet. */
+function deskGeometry() {
+  const [y, z, wood] = [0.44, 0.66, '#4a2f28'];
+  const parts = [paint(box(1.05, 0.035, 0.42, 0, y - 0.018, z), wood)];
+  for (const s of [-1, 1]) parts.push(paint(box(0.05, y - 0.03, 0.36, s * 0.44, (y - 0.03) / 2, z), wood), paint(box(0.04, 0.045, 0.42, s * 0.52, y, z), wood));
+  parts.push(paint(box(0.56, 0.006, 0.3, 0.02, y + 0.004, z), '#f1efe8'), paint(box(0.36, 0.006, 0.034, 0.02, y + 0.008, z), '#101116'));
+  parts.push(paint(box(0.12, 0.03, 0.17, -0.4, y + 0.015, z), '#23252c'));
+  return join(parts);
+}
 
 export class PersonActor {
   readonly figure: Figure;
+  private desk: THREE.Mesh | null = null;
   private phase = Math.random() * 6;
   private flash = 0;
 
@@ -228,8 +239,11 @@ export class PersonActor {
       const k = e.t / e.windup;
       play(moves[0], k, 0.16);
       if (attack === 'shoot') f.draw = smooth(0.28, 0.7, k);
-    } else if (e.state === 'recover') play(moves[1], e.t / e.attack!.recover, 0.05);
-    else if (e.state === 'stagger') {
+    } else if (e.state === 'recover') {
+      // A cut that runs on into the next keeps its own pace.
+      const { recover } = e.attack!;
+      play(moves[1], e.t / (attack.startsWith('cut') ? Math.max(recover, 0.45) : recover), 0.05);
+    } else if (e.state === 'stagger') {
       play('reel', e.t / (REEL[e.kind] ?? 0.9), 0.06);
       if (f.hangs) [o[P.at.bx], o[P.at.by], o[P.at.bz]] = [-0.35, 0.9, 0.3];
     } else if (e.state === 'dead') {
@@ -275,11 +289,21 @@ export class PersonActor {
     f.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
     if (e.kind === 'draft') {
       // Filled in for as long as he can be cut.
-      const real = e.state === 'windup' ? smooth(0.2, 0.5, e.t / e.windup) : e.state === 'recover' ? smooth(0.95, 0.7, e.t / e.attack!.recover) : e.state === 'stagger' ? 1 : 0;
-      f.solid.value = damp(f.solid.value, real, 14, dt);
+      f.solid.value = damp(f.solid.value, solid(e) ? 1 : 0, 22, dt);
       f.mesh.castShadow = f.solid.value > 0.5;
     }
+    if (e.kind === 'copyist' && e.state === 'dead') {
+      if (!this.desk) f.group.add((this.desk = new THREE.Mesh(deskGeometry(), inkMaterial({ vertexColors: true, wash: 0.2 }))));
+      this.desk.castShadow = true;
+      this.desk.scale.setScalar(Math.max(0.001, smooth(0.9, 1.7, e.t)));
+    }
     f.update(dt, time, action, blend, plant);
+  }
+
+  dispose() {
+    this.desk?.geometry.dispose();
+    (this.desk?.material as THREE.Material | undefined)?.dispose();
+    this.figure.dispose();
   }
 }
 
@@ -378,7 +402,7 @@ export class Actors {
       if (seen.has(id)) continue;
       const g = bodyOf(a);
       this.group.remove(g.group);
-      g.dispose();
+      (a instanceof PersonActor ? a : g).dispose();
       this.enemies.delete(id);
     }
     for (const n of this.people) {

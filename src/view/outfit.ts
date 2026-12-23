@@ -43,6 +43,8 @@ export interface Outfit {
   bulk?: number;
   /** Ink that has soaked up from the hem and the cuffs. */
   stain?: string;
+  /** How far up the stain has climbed, 0 to 1. */
+  soak?: number;
   /** The hem hangs in rags. */
   torn?: boolean;
   beads?: string;
@@ -206,7 +208,7 @@ function person(o: Outfit) {
   const mixed = new THREE.Color();
   const border = 1 - 0.045 / long;
   skirt(0, long, (v, u) => {
-    if (o.stain) return mixed.copy(robe).lerp(stain, smooth(0.45, 1, v + Math.sin(u * 31) * 0.09 + Math.sin(u * 83) * 0.05));
+    if (o.stain) return mixed.copy(robe).lerp(stain, smooth(0.45 - (o.soak ?? 0) * 0.25, 1 - (o.soak ?? 0) * 0.35, v + Math.sin(u * 31) * 0.09 + Math.sin(u * 83) * 0.05));
     return v > border - 0.03 || u < 0.01 || u > 0.97 ? trim : robe;
   });
 
@@ -428,7 +430,7 @@ function person(o: Outfit) {
     const dyed = new THREE.Color();
     t.sheet({
       rows: 14, cols: 12, closed: true,
-      color: (v) => (o.stain ? dyed.copy(robe).lerp(stain, smooth(0.75, 1, v) * 0.9) : v > 0.93 ? trim : robe),
+      color: (v) => (o.stain ? dyed.copy(robe).lerp(stain, smooth(0.75 - (o.soak ?? 0) * 0.3, 1 - (o.soak ?? 0) * 0.28, v) * 0.9) : v > 0.93 ? trim : robe),
       point: (v, u) => {
         const p = path(v, u);
         // The extra width hangs under the forearm.
@@ -686,7 +688,7 @@ export const OUTFITS: Record<string, Outfit> = {
   draft: { robe: '#a9b1c0', trim: '#33363f', sash: '#a33328', skin: '#d3d6da', hair: '#22242a', inner: '#e4e8ee', hairStyle: 'knot', ribbon: '#a33328', weapon: 'sword', skirt: 0.62, sleeve: 0.4, trousers: '#5b606b', sketch: true },
   sealer: { robe: '#4d525f', trim: '#dfe7f1', sash: '', skin: '', hair: '', stone: true, weapon: 'seal' },
   // He has traced every stroke and drawn none, and the ink has climbed up his sleeves.
-  copyist: { robe: '#d5dbe3', trim: '#4a5468', sash: '#3a4256', skin: '#e2d9cd', hair: '#1b1b21', inner: '#f2f3f4', hat: 'scholar', hairStyle: 'long', beard: '#25252c', weapon: 'longbrush', skirt: 0.92, sleeve: 0.95, stain: '#12131a', trousers: '#4a5468' },
+  copyist: { robe: '#d5dbe3', trim: '#4a5468', sash: '#3a4256', skin: '#e2d9cd', hair: '#1b1b21', inner: '#f2f3f4', hat: 'scholar', hairStyle: 'long', beard: '#25252c', weapon: 'longbrush', skirt: 0.92, sleeve: 0.95, stain: '#12131a', soak: 1, trousers: '#4a5468' },
   porter: { robe: '#8c7f62', trim: '#5b5141', sash: '#5f6b70', skin: '#c4976f', hair: '#1f1c20', hairStyle: 'short', trousers: '#5d5a52', skirt: 0.3, sleeve: 0 },
   weaver: { robe: '#5d7391', trim: '#efe7d6', sash: '#c98a6a', skin: '#dfbe9b', hair: '#4a4542', hairStyle: 'knot', ribbon: '#c98a6a', skirt: 0.9, sleeve: 0.45 },
 };
