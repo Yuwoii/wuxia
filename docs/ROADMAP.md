@@ -4,9 +4,9 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-23, 20:05 UTC. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
+**Snapshot:** 2026-12-23, 20:25 UTC, `main` at `ff50bc4`. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
 and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
-`main` at `d60d200`. Nothing runs in Unreal yet; the engine is downloading. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
+Nothing runs in Unreal yet as far as this page knows. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
 
 **Two minutes to get going**
 
@@ -21,6 +21,7 @@ and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
 | `UNREAL.md`, on branch `claude/project-thread-drrsfb` | The plan of the proof: steps, budgets, models. **It wins over stage 1 here** |
 | [HANDOVER](HANDOVER.md), [data](data/README.md) | How hero and foes behave, all numbers as tables, and recorded runs to check a rebuild against |
 | [CLIMB](CLIMB.md), [CULTIVATION](CULTIVATION.md) | What each of the 20 tiers brings, and how ranks, gates and vessels work |
+| [JOURNEY](JOURNEY.md) | The way from tier 3 to the ending: eight chapters, things to do, an order of making. |
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
 | `FATE.md`, `data/fate/` | Birth, karma, storms, sects, the heart demon |
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
@@ -85,15 +86,16 @@ flowchart TD
   P2 --> V{"phish likes the fight?"}
   P2 --> N["1c The proof: the snake"]
   N --> G
-  V -->|yes| G["2 Ground: storage, rules, saves, tests"]
+  V -->|yes| G["2 Ground, and three small tests"]
   V -->|no| X["Change what failed, or choose again"]
   G --> F["3 The first valley, whole"]
   F --> C["4 The climb and who you are"]
   F --> B["5 Beasts: more forms, more starters"]
-  F --> R["6 Lantern Gorge and the Inkstone"]
-  C --> E{{"7 The story ends, at tier 10, for people and for beasts"}}
-  B --> E
-  R --> E
+  F --> R["6 Gorge, Inkstone, and a small ending: a whole game"]
+  R --> M["7 The middle chapters"]
+  C --> M
+  B --> M
+  M --> E{{"The full ending, at tier 10, for people and for beasts"}}
   E --> S{"Is solo great? phish decides"}
   S -->|yes| T["8 Friends"]
   S -->|"not yet"| C
@@ -111,8 +113,7 @@ What this page adds:
 - **The camera is part of the fight.** Follow, keep the foe in view, let bamboo fade instead of hiding the hero. An optional lock on one foe is worth trying, on gamepad and mouse.
 - **Start from the handover's numbers, then trust the eye.** Timing, reach, speed and freeze may change when the feel asks for it. Write each change down. Leave damage, health and ranks alone.
 - **The rules say when a blow lands,** and the animation is fitted to that moment. In Unreal most tutorials do the opposite and let the animation decide.
-- **To settle in the swordsman's step:** `HANDOVER.md` lets the rules move the body in fixed steps, and `UNREAL.md` wants Unreal's own character movement. We suggest both: the rules give the wanted speed and direction, and
-  Unreal's movement carries the body and handles ground and walls.
+- **Unreal's movement carries the body, and our rules give it the velocity** (`HANDOVER.md`, "Who moves the body"). Nobody has tried it yet.
 
 **What the proof must tell us besides,** written down by whoever builds it:
 
@@ -127,7 +128,7 @@ What this page adds:
 |---|---|
 | The look | Better light and bought models first. After two tries, ask phish whether a painted look would please more |
 | The fight feels stiff | Animations made for sword fighting, bought or captured, before any more code |
-| Slow all the time | Upscaling, simpler shadows, fewer plants, in this order. Measure in a packaged game and not in the editor |
+| Slow all the time | Upscaling, simpler shadows, fewer plants, in this order. Baked light only as the last way out: every later visit to a place at another hour would have to pay for its own light. Measure in a packaged game and not in the editor |
 | Single jerks | Usually shaders or files being prepared, and fewer plants will not help. Look at Unreal's shader precaching and its profiler first |
 | Claude cannot work well in the editor | More in code and data, less in the editor. If that is not enough, bring phish the choice of Unity again |
 | The snake is no fun | Ask the beast thread for another body, for example a fox or a tiger, which are nearer to ready-made animations |
@@ -150,17 +151,27 @@ Small jobs that get dearer with every week.
 **What the rules own and what Unreal owns** (a suggestion, for 2.3): the rules own states and timings, deflect, dodge, damage, balance, qi, rank and what a foe decides to do. Unreal owns movement, collision, ground, camera and the way a foe finds its path.
 Unreal tells the rules who stands where, and the rules answer with events. Do not port `move`, `terrain.ts` or `wall.ts`, only their numbers.
 
+**Three small tests, right after phish's yes to the fight,** on the proof's own scene. They run beside the jobs above and decide what stages 3 and 7 may count on.
+
+| Test | Question | If not |
+|---|---|---|
+| **The return:** the same place at another hour, one path closed, one open, one new foe | Does it feel like a new place? **The whole middle of the game rests on this** | Drop whole chapters together with their price, and put the work into a second new region |
+| **One load,** carried through the same scene | Is carrying fun? | Loads go. The beam of the first chapter stays |
+| **Grey boxes:** a moving floor, a cord between two bodies, a beam that sweeps | Can we make the three hard things? | The chapter that needs one is redesigned |
+
 *Done when* another thread can change a number or a rule in the cloud, and it turns up in the game on phish's PC with nothing broken.
 
 ### Stage 3. The first valley, whole
 
 The valley from the gate to the Pale Abbot, as a swordsman or a snake. Tiers 1 and 2, as in `CLIMB.md`.
 
+- **First draw every later visit on one map:** closed gates, second paths, the high-water line. The ground does not change afterwards, and a route that was forgotten is dear.
 - All moves of the hero, each with animations worth filming. Sprint, wall running, water running, bamboo sling, flight.
 - The snake's own way past each of the same obstacles, and its forms up to the second step.
 - A strong first ten minutes that teach by playing, not by text.
 - Six or so foes that differ in habit, one hidden master, the abbot, and the last of a band who kneels.
 - The village with a few people who react to a sword and to a snake.
+- Then the first chapter of the middle, *Two Names on a Door* (`JOURNEY.md`). Whoever carries the beam knows whether chapters work.
 
 *Bot:* finishes it as either. *Person:* phish plays it to the abbot in one sitting and wants to go on. **Then stop and listen** before anything grows wider.
 
@@ -180,16 +191,22 @@ Bring over **one at a time, and only once it changes a fight.** The Beggar Sect 
 
 *Bot:* a beast and a swordsman of equal rank beat the same foe in similar time. *Person:* two snakes raised in different ways look and fight differently at tier 5.
 
-**Stage 6. Lantern Gorge and the Inkstone.** Built new and not copied: the idea, the powers, the boss and the names stay, and the land may grow. One after the other, each open to people and beasts from the start.
+**Stage 6. A whole game, small.** In this order: *The Sweepers* and the first duel by appointment in the valley, then Lantern Gorge, then the Inkstone, then a small ending. Four steps, and each is as big as it sounds.
+The regions are built new and not copied: idea, powers, boss and names stay, and the land may grow. Tiers without a chapter get a low price for now. After this there is a game from start to end, and a game with an end can be shown to somebody.
 *Person:* names one thing that only this region does.
 
-**The gap nobody has filled:** in the browser game all three regions together cover fewer than 60 of the 600 ranks, so the story is over in tier 2, or tier 3 with some detours. The way from there to tier 10 rests on repainted regions, rematches, sects and forms.
-Plan it before stage 6 begins, with an honest guess of how many hours one finished region really gives.
+### Stage 7. The middle, and the full ending
 
-### Stage 7. The ending
+In the browser game all three regions together cover fewer than 60 of the 600 ranks. [JOURNEY.md](JOURNEY.md) fills the way from there to tier 10, after three critics: **eight chapters, each with a new verb, a choice that stays and a move the hero keeps**,
+and things to do in between that a person picks freely. phish has not judged it.
 
-Tier 10. The three rematches, the treasures, the word 永, dinner at Aunt Qiu's: written, and built in the browser game. It assumes a swordsman, so **beasts need an ending of their own**. A small version comes first, as soon as
-tier 10 can be reached, because a game with an end can be shown to a friend.
+- **Order:** *His Own Line*, *A Dark Night*, *High Water*, then the new region Round Hills with *The House That Holds*, then *Ten Thousand Blows*, *Nine Seals* and the contested road.
+- **Size, as guesses:** one new region and three single scenes, no new bodies that are not human, about 120 animations besides the hero's own 120. About 6.5 hours from tier 3 to the ending, plus the first walks.
+- **Content sets the price.** If a chapter falls away, its tier gets cheaper. Nobody is asked to fill a gap by repeating.
+- **If hands run short,** `JOURNEY.md` says what to cut first and what to hold on to. The ending only needs *The Sweepers*, *A Dark Night* and *His Own Line*.
+- **The full ending:** treasures, the word 永, dinner at Aunt Qiu's, as in the browser game. It assumes a swordsman, so **beasts need an ending of their own**.
+
+*Bot:* crosses every chapter as a swordsman and as a snake. *Person:* can tell a friend what happened in a chapter without naming a rank.
 
 ### Stage 8. Friends
 
@@ -199,7 +216,7 @@ The design is in `COOP.md`, and a test with bots worked in the browser game.
 
 ### Stage 9. The further climb
 
-Tiers 11 to 20: new regions, twists on old ones, the last forms, the signature. `CLIMB.md` holds the calendar and `LORE.md` leaves room for two regions, one about glue (膠) and the painter's empty studio (筆).
+Tiers 11 to 20: new regions, twists on old ones, the last forms, the signature. `CLIMB.md` holds the calendar, and `LORE.md` leaves room for the painter's empty studio (筆).
 Ask players "what do you want to do next?" Any answer but "the next level" passes.
 
 **Why this order**
@@ -207,9 +224,10 @@ Ask players "what do you want to do next?" Any answer but "the next level" passe
 - **Proof before ground,** because ground for the wrong engine is lost work.
 - **Friends late,** because phish wants solo to be great first. It costs more than building them in from the start, and the habits below keep that price down.
 - **One whole valley before three half ones.** It shows what a region costs, and only then can we say how many there will be.
+- **A small ending before the middle.** Rushed last stretches are what this genre is blamed for, and every chapter can then be added to a game that already works.
 - **The snake from the start, the other beasts late.** One beast shapes the rules. Five would shape the bill.
 
-**If time is short:** stages 1 to 3, the climb up to birth and the first sect, the snake to tier 5, and a small ending in the valley.
+**If time is short:** stages 1 to 3, *The Sweepers*, the climb up to birth and the first sect, the snake to tier 5, and a small ending in the valley.
 
 ## Friends, later and cheaply
 
@@ -237,8 +255,8 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | **Plan of the proof** | Add playing with friends | Plan written: `UNREAL.md`. Friends rest until stage 8 | No |
 | **Rules handover** | Build wuxia cultivation game | Part 1 of the handover is done, enough for the proof. Then part 2, and 2.3 after the fight has phish's yes | No |
 | **Beasts** | Create a playable beast path | The snake and its first evolution for the proof, then the full design as data | No |
-| **Climb** | Build a huge cultivation levelling system | Numbers are exported. Next, the way from tier 3 to 10, for people and beasts | No |
-| **Who you are** | Add sects, bloodlines and karma | Finish the rules and tests on its branch. Leave the pictures | No |
+| **Climb** | Build a huge cultivation levelling system | Numbers are exported, and the way from tier 3 to 10 is designed (`JOURNEY.md`). Next, the snake's side of it with the beast thread, and the return test as a drawing | No |
+| **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are in pull request 39. Next, what of it opens in the first valley | No |
 | **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
 | **Lore** | Make the world deeply Chinese | What a painted world means when it no longer looks painted. A check that bought models are Chinese and not Japanese | No |
 | **Sound** | Improve game sound and music | Tunes as files that Unreal can play in layers, and a list of sounds for the proof | No |
@@ -295,6 +313,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | A new engine version has teething troubles | Crashes that others report too | Save often, and take the first small fix release between stages |
 | The look turns generic, Japanese or mixed | Curved swords, torii, armour from three countries | The lore thread checks each model before it is bought |
 | It looks good and plays worse than the browser game | phish goes back to the link | Play both side by side after the fight of the proof and at the end of stage 3 |
+| The middle feels like repeating | The return test bores phish | Fewer chapters at a lower price, and a second new region |
 | Two paths, one half as good | Beasts get what is left over | Every region and foe is tested as both |
 | Friends turn out dear in stage 8 | A rule that looks up "the player", a pause outside the one switch | The seven habits, checked at the end of each stage |
 | Bigger numbers, same fight | A tier that brings only might | Every tier gets a move, a habit, a form, a rule or a place |
@@ -310,7 +329,8 @@ What this edition stands on, and what the next one waits for.
 | Friends | Decided by phish: a must, towards the end, after solo is great. Works between bots in the browser | phish's word that solo is great |
 | Rules handover | Part 1, tables and 16 runs on `main`. Not tried in Unreal | Stage 2 |
 | Beasts | Wanted by phish. Design under way, no critics yet | Sizes and order of stage 5 |
-| Birth, karma, sects | Third draft after three critics, rules on a branch | Stage 4 |
+| Birth, karma, sects | Third draft after three critics, in pull request 39 | Stage 4 |
+| The way from tier 3 to 10 | Second draft after three critics, `JOURNEY.md`. Not judged by phish | The return test |
 | Calendar, ladder, ending, swords and robes | Solid, for people. Hours were guesses for the browser game | The same for beasts |
 | phish's taste | "its very good" on the browser game, "music good so far" | The verdict on the proof |
 
@@ -344,3 +364,4 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | The climb now follows `CLIMB.md`. The ending becomes a stage of its own and starts small. Regions may start at any time | The calendar passed its critics, and the ending is written |
 | 2026-12-23 | Together 1 shrinks from M to L down to M. Engine and hosting stay open | A rough test between bots works, pull request 32 |
 | 2026-12-23 | **Edition 2.** The game is rebuilt in Unreal for the PC, a proof first. Beasts become a second path. The browser game becomes the description of the rules. Friends move behind the ending | phish: "now in unreal for pc first", "multiplayer towards the end of roadmap after solo is great" |
+| 2026-12-23 | The way from tier 3 to 10 is filled by eight chapters. A small ending comes before them. Three tests follow the proof | `JOURNEY.md` passed its critics |
