@@ -483,6 +483,16 @@ export class Sound {
           synth.shot(fx, 'gong', 0, { gain: 0.8, wet: 0.3 });
           this.one('thunder', 2, HERE, 0.45, { at: t + 0.5 });
           break;
+        case 'write': synth.shot(fx, 'gong', 0, { gain: 0.7, wet: 0.35 }); break;
+        // One note more of the scale for every stroke that stands.
+        case 'stroke':
+          synth.shot(fx, 'brush', 0, { gain: 0.6, rate: 0.7, wet: 0.35 });
+          synth.shot(fx, 'zhong', midi(e.n), { at: t + 0.1, gain: 0.5, wet: 0.45 });
+          this.pluck([e.n, e.n + 2, e.n + 5], t + 0.12, 0.09, 0.2);
+          break;
+        case 'oldSelf': synth.shot(fx, e.down ? 'bell' : 'gong', 0, { gain: 0.55, rate: e.down ? 1 : 0.8, wet: 0.4 }); break;
+        case 'whole': this.triumph(t, 7, w.region.id); break;
+        case 'treasure': this.pluck([0, 3, 5, 8, 10], t, 0.12, 0.26); break;
         case 'tribulationFailed': synth.shot(fx, 'gong', 0, { gain: 0.4, rate: 0.7, wet: 0.3 }); break;
         case 'bossStart':
           // Four Blows, as when a general walks on in the opera. The last one falls as the boss begins to move.
@@ -1595,12 +1605,12 @@ export class Sound {
     }
     if (p.hp < w.realm.hp * 0.3) heat += 0.3;
     return {
-      mood: p.state === 'dead' ? 'still' : w.duel ? (w.duel.won < 0 ? 'duel' : 'still') : w.boss ? 'boss' : w.tribulation ? 'storm' : w.inCombat ? 'fight' : 'calm',
+      mood: p.state === 'dead' ? 'still' : w.duel ? (w.duel.won < 0 ? 'duel' : 'still') : w.boss || w.writing?.self ? 'boss' : w.tribulation || w.writing ? 'storm' : w.inCombat ? 'fight' : 'calm',
       place: this.place(w),
       heat: Math.min(1, heat),
       phase: w.duel ? Number(w.duel.enemy.hp < w.duel.enemy.maxHp / 2) : w.boss?.phase ?? 0,
       master: w.duel?.master.id as ManualId | undefined,
-      storm: w.tribulation ? w.tribulation.t / w.tribulation.dur : 0,
+      storm: w.tribulation ? w.tribulation.t / w.tribulation.dur : w.writing ? w.writing.stroke / 8 : 0,
       whole: w.fallen.has(w.region.id),
       region: w.region.id,
     };

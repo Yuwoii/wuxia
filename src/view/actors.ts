@@ -641,7 +641,7 @@ export class Actors {
   readonly player = new PlayerActor();
   private readonly enemies = new Map<number, EnemyActor>();
   private readonly sketches = new Map<number, Sketch>();
-  private readonly people: { figure: Figure; id: string; name: string; yaw: number; met: number }[] = [];
+  private readonly people: { figure: Figure; id: string; name: string; yaw: number; met: number; guest?: boolean }[] = [];
 
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
@@ -651,6 +651,18 @@ export class Actors {
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
       this.people.push({ figure, id: n.look ?? n.id, name: n.id, yaw: n.yaw, met: 9 });
+    }
+  }
+
+  /** Once the picture is finished, those who were spared sit by the noodle stall like anybody else. */
+  private seatGuests() {
+    for (const [id, x, z] of [['abbot', 9.4, 169.6], ['lastlamp', 8.4, 172.4], ['copyist', 9.6, 175.2]] as const) {
+      const figure = new Figure(id, { ...OUTFITS[id], weapon: undefined }, 1);
+      const yaw = Math.atan2(12.8 - x, 172.2 - z);
+      figure.group.position.set(x, this.w.floor(x, z, 99), z);
+      figure.group.rotation.y = yaw;
+      this.group.add(figure.group);
+      this.people.push({ figure, id, name: id, yaw, met: 9, guest: true });
     }
   }
 
@@ -666,6 +678,7 @@ export class Actors {
   update(dt: number, time: number, x: number, y: number, z: number) {
     const p = this.w.player;
     this.player.update(p, this.w, dt, time, x, y, z);
+    if (this.w.finished && this.w.region.id === 'valley' && !this.people.some((n) => n.guest)) this.seatGuests();
     const seen = new Set<number>();
     for (const e of this.w.enemies) {
       const d = Math.hypot(e.x - p.x, e.z - p.z);
@@ -698,7 +711,7 @@ export class Actors {
       // Whoever crosses swords is drawn as the one who fights.
       g.visible = d < 90 && n.id !== this.w.duel?.master.id;
       if (!g.visible) continue;
-      const want = d < 6 || (d < 13 && amazed(this.w, n.name)) ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
+      const want = d < 6 || (d < 13 && !n.guest && amazed(this.w, n.name)) ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
       g.rotation.y = dampAngle(g.rotation.y, want, 3, dt);
       n.figure.distant = d > 45;
       const o = n.figure.target;
@@ -709,7 +722,7 @@ export class Actors {
       // Whoever has a hand free greets a guest, once each visit.
       n.met = d > 9 ? -1 : n.met < 0 ? (d < 4.5 ? 0 : -1) : n.met + dt;
       // Someone who has come up a tier is seen from farther off, and is bowed to for longer.
-      const awe = d < 13 && !OUTFITS[n.id].weapon && amazed(this.w, n.name);
+      const awe = d < 13 && !n.guest && !OUTFITS[n.id].weapon && amazed(this.w, n.name);
       const greets = awe || (n.met >= 0.35 && n.met < 1.7 && !OUTFITS[n.id].weapon);
       if (greets) o.set(P.SALUTE);
       if (awe) {

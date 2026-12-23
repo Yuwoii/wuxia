@@ -375,7 +375,7 @@ describe('trials', () => {
   it.each(TRIALS.map((t, i) => [t.name, i] as const))('%s can be weathered', (_, i) => {
     let won = 0;
     for (let seed = 1; seed <= 6; seed++) {
-      const w = new World(seed, { ...CHAPTERS[2], region: 'valley', realm: Math.min(7, i + 1), shrine: 0, fallen: ['valley'], rank: i * PER_TIER + PER_TIER - 1, insight: 1e30 });
+      const w = new World(seed, { ...CHAPTERS[2], region: 'valley', realm: Math.min(7, i + 1), shrine: 0, fallen: ['valley'], rank: i * PER_TIER + PER_TIER - 1, insight: 1e30, finished: true });
       const s = w.region.shrines[0];
       w.enemies = [];
       Object.assign(w.player, { x: s.x, z: s.z + 2, essence: 0 });

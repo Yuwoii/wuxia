@@ -41,7 +41,7 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
   const treasure = Math.floor(tier / 5);
   const next = p.rank < TOP;
   const gate = atGate(p.rank);
-  const what = !next ? 'There is nothing above this.' : w.gateReady ? `Sit at any shrine to break into ${TIERS[tier + 1].name}. What you gather until then is kept.` : `Next: ${rankName(p.rank + 1)}, ${gate ? `${edge(p.rank + 1, p.rank).toFixed(0)} times your might` : `+${((edge(p.rank + 1, p.rank) - 1) * 100).toFixed(1)}% might`}`;
+  const what = !next ? 'There is nothing above this.' : w.sealed ? 'The last gate asks for a name. It opens once the picture is finished.' : w.gateReady ? `Sit at any shrine to break into ${TIERS[tier + 1].name}. What you gather until then is kept.` : `Next: ${rankName(p.rank + 1)}, ${gate ? `${edge(p.rank + 1, p.rank).toFixed(0)} times your might` : `+${((edge(p.rank + 1, p.rank) - 1) * 100).toFixed(1)}% might`}`;
 
   const chips = TREASURES.map((t, row) => `<div class="treasure"><b title="${t.name}">${zh(t.han)}</b>${TIERS.slice(row * 5, row * 5 + 5).map((x, i) => {
     const n = row * 5 + i;

@@ -136,7 +136,8 @@ No paid chances, no waiting timers, no daily chores, no loss on death, no secret
 ## Order of building
 
 1. ■ Four ways, circuit, guards against abuse.
-2. Rematches with a treasure, and the ending at tier 10 (texts by the lore thread).
+2. ~~Rematches with a treasure, and the ending at tier 10~~ Built: `src/sim/ending.ts`. The hero runs the eight strokes of 永 over the peak under lightning, and three old selves come
+   back in outline in between. Bots need 2:30 to 3:00 (`tools/ending.ts`). The treasures give 5 to 10% each. Signing at tier 20 is still to come.
 3. First five swords, three robes, looks.
 4. The hanging scroll.
 5. Two twists at once, three bosses in a row, the later ways.
