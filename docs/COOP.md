@@ -1,7 +1,11 @@
 # Playing with friends
 
 phish, 2026-12-23: "playing with friends is a must". Read as 2 to 4 friends in one painting, exploring and fighting together, on phone and PC.
-**Decided on 2026-12-23: the game moves to Unreal, PC first (`UNREAL.md`). This browser test stays on its branch as a reference. Its rules of play and the eight rules for new systems carry over.**
+**Decided on 2026-12-23: the game moves to Unreal, PC first (`UNREAL.md`). This browser test stays on its branch as a reference. Its rules of play carry over.**
+
+phish, 2026-12-23: "multiplayer towards the end of roadmap after solo is great." So this page waits until then.
+For that day in Unreal: the one who opens the world hosts it as a "listen server", foes and damage belong to the host, and each PC decides for its own hero whether a blow lands.
+Test with two windows and Unreal's own delay and loss first, then two homes. Epic Online Services can find the host and relay the line; check its price and login rules on Epic's page then.
 
 ## How it works
 

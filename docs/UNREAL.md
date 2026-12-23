@@ -3,8 +3,10 @@
 phish, 2026-12-23: "now in unreal for pc first", with Unreal Engine 5.9. The look to aim for is Where Winds Meet, "ink isnt a must", and still "VERY chinese".
 This is a **small proof, to be judged by phish before anything else moves**. The gaming PC thread builds it. The browser game stays playable and is the source of the rules.
 
-In it: one valley scene, a human with a sword, a snake with one evolution, one kind of foe, and later a friend who joins over the internet.
-Not in it: menus, saves, ranks, sects, other regions, a phone version.
+In it: one valley scene, a human with a sword, a snake with one evolution, one kind of foe.
+Not in it: friends, menus, saves, ranks, sects, other regions, a phone version.
+
+phish, 2026-12-23: "multiplayer towards the end of roadmap after solo is great." So the proof is solo.
 
 ## Order, and what counts as passed
 
@@ -15,8 +17,7 @@ Not in it: menus, saves, ranks, sects, other regions, a phone version.
 | 2 | **The human.** Run, sprint, jump, dodge, guard and deflect, the five cuts, the Last Stroke | Deflect and dodge answer on the frame after the key. No sliding feet in a slow-motion film |
 | 3 | **The fight.** Three bandits with slash and lunge | phish plays five minutes. A simple bot wins some and loses some, and every blow can be seen coming |
 | 4 | **The snake.** Moves, fights and evolves once, by the beast thread's design | Its body follows the ground and its own path. phish would play it for longer than a minute |
-| 5 | **A friend.** One hosts, one joins | Two windows at 100 ms delay and 3% loss finish a fight. Then two homes do |
-| 6 | **Hand over.** A folder phish can start with a double click and send to a friend | It starts on a PC without Unreal |
+| 5 | **Hand over.** A folder phish can start with a double click | It starts without the editor |
 
 **Speed, from step 1 on:** on phish's RTX 4060 (8 GB) at 1080p on high settings, 60 pictures a second on average, and the slowest one in a hundred under 25 ms. Measure in a packaged build, not in the editor.
 If the budget breaks, give up moving shadows and fine reflections first. Phantom Blade Zero uses baked light for the same reason.
@@ -27,8 +28,7 @@ phish is asked twice: after step 1 (the look) and after step 3 (the fight).
 
 - **Rules in C++, numbers in data.** Blueprints only for wiring up looks. They are not plain text, so nobody can check changes in them. Export numbers from `src/sim/tuning.ts` to one JSON or CSV file that the game loads. 1 m is 100 Unreal units.
 - **Keep the rules apart from the engine** (hit, deflect, balance, might, insight), so that tests run without a window.
-- **Two players from step 2 on.** After every step, run it in two windows. Adding a second player later is what costs the most.
-- **No Gameplay Ability System in the proof.** Our rules exist and are small. Decide after step 5, when there is something to compare.
+- **No Gameplay Ability System in the proof.** Our rules exist and are small. Decide after the proof, when there is something to compare.
 - **Experimental parts** (Epic's editor link, bamboo from Megaplants) only where the game still builds without them.
 - Read Epic's page on Visual Studio for 5.9 before installing. Tables found so far end at 5.7.
 
@@ -49,14 +49,19 @@ These were tuned for another camera and other animations, so change them when a 
 The beast thread decides moves, attacks, evolution and its condition. Advice for the body: do not depend on bought movement. Let the head lead and each part of the body follow the path the head took, held to the ground.
 It works for every length and thickness, so evolutions need new meshes and new attacks, but no new crawling. Only strikes, coiling and rearing need animation of their own.
 
-## Playing with a friend
+## Friends come later
 
-- **The one who opens the world hosts**, and Unreal sends the state to the others (a "listen server"). Unreal's own character movement already hides the delay of one's own steps.
-- **Foes, damage and evolution belong to the host. Whether a blow hits you is decided on your own PC**, and the host accepts it. That is safe among friends, and it kept fights fair in our browser test at 100 to 300 ms.
-- Your own cuts and hits are shown at once, and the host confirms the damage. `docs/COOP.md` has the eight rules for new systems.
-- **Test in three steps:** two windows on one PC with delay and loss switched on in Unreal; two PCs in one home by address; two homes.
-- **For two homes:** Epic Online Services, which finds the host and relays the line if a direct one fails. Expect friends to need a free Epic account, since joining without one is not supported in the usual plugin as of 5.7.
-  phish has to register the game with Epic for this, so ask before step 5. That it is free comes from forums and vendors: check Epic's own page first.
+Multiplayer follows once the solo game is great. No network code, no two-window tests and no online service until then.
+These habits cost nothing now and save a rewrite later:
+
+- Rules are handed the hero they are about. No code fetches "the player" from the world.
+- A foe chooses whom it goes for, even while there is only one to choose.
+- A blow carries its damage, balance and effects as plain data.
+- Health, balance and deeds sit on the hero or the foe, never in a menu or an animation.
+- Nothing needs the whole world to stop, except the pause menu.
+- Use Unreal's own character movement, which can hide delay later.
+
+What we know for that day (hosting by a player, Epic Online Services, what each PC decides) is in `docs/COOP.md` and in the project files under `coop/`.
 
 ## Models and animations
 
