@@ -1,39 +1,39 @@
 /** What those say who throw down the sword, and what is said to someone who has come up a whole tier. */
 
 export const PLEAS = [
-  'Spare me, hero! I only hold the rope.',
-  'Stay your hand, great knight! I have a mother of eighty.',
-  'I had eyes, and did not know Mount Tai when I saw it!',
-  'I yield! Take the hat. It is a good hat.',
+  'Spare me, great hero! I was only following orders!',
+  'Stay your hand! I have an eighty-year-old mother at home!',
+  'I had eyes but failed to see Mount Tai! Please forgive me!',
+  'I yield! I yield! Take my purse, only let me live!',
 ];
 
 /** Said on getting up again. */
 export const THANKS = [
-  'You let me live. One day I shall repay it.',
-  'The green hills do not change, the green waters flow on. We shall meet again.',
-  'My thanks, young knight! I am going home to carry loads.',
+  'Thank you for sparing my life. I will repay this debt one day.',
+  'The green hills do not change, the green waters flow on. We will meet again.',
+  'Thank you, young hero! I am done with banditry. I will go home and carry loads.',
 ];
 
 /** For each of the four treasures of the ladder. `{tier}` is the name of the new tier. */
 export const HAILS: string[][] = [
   [
-    '{tier}, is it? You stand like someone who has been rained on for a year and decided to like it. I am glad for you.',
-    'Let me look at you. {tier}! You left here as wet as pulp, and now one could write on you.',
-    'You came up the road and the dogs lay down. That is {tier}, or I have never seen it.',
+    'You have reached {tier}! You were a porter only a few days ago. What did you eat?',
+    'Your steps have grown so light that I did not hear you coming. So this is {tier}.',
+    'The dogs did not dare to bark at you. You must have broken through to {tier}.',
   ],
   [
-    'There is a warmth around you, like a lamp behind a screen. {tier}. And mind the curtains.',
-    'I bowed before I knew that I was going to. {tier}! My back has better manners than I have.',
-    'They were saying {tier} at the well this morning. By noon it was all the way to the ferry.',
+    'What strong qi! I could feel it from across the street. Congratulations on reaching {tier}!',
+    '{tier}! The whole village is talking about it. They say that lightning struck the mountain all night.',
+    'My uncle served a master of {tier} once. He never dared to look him in the eye.',
   ],
   [
-    'Senior. No, let me say it, I have practised. {tier}! And you still come by on foot.',
-    'My cup rang when you came round the corner. Nobody had touched it. {tier}, then.',
-    '{tier}. My grandfather told me of one, and he had it from his grandfather. Sit, please. Or stand. Whatever such people do.',
+    'Senior! Please accept my bow. I never thought that I would meet a master of {tier} in my lifetime.',
+    'My teacup shook when you came around the corner. Is this the pressure of {tier}?',
+    '{tier}! There are sect leaders who have never come so far. And you still stop here to talk to us.',
   ],
   [
-    'For a moment I could see the hills through you. {tier}. Do not go all the way out of the picture without saying goodbye.',
-    '{tier}. I do not know the bow for that. I have done all of them, one after the other, to be safe.',
-    'The children say that the wind stops to let you pass. {tier}! Will you still want dumplings?',
+    'I can hardly stand up in front of you. So this is {tier}. I thought that it was only a legend.',
+    '{tier}! My grandfather told stories about such people. He said that they could split a mountain with one word.',
+    'The clouds parted when you came down the road. Revered master of {tier}, will you still eat dumplings with us?',
   ],
 ];

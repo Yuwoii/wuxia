@@ -357,7 +357,7 @@ describe('the Beggar Sect', () => {
     expect(f.path).toBeNull();
     for (const e of ['cast', 'finished'] as const) happen(w, e === 'cast' ? { type: 'cast', technique: 1 } : { type: 'finished', enemy: 0, x: 0, y: 0, z: 0 });
     expect([f.free, f.hand, f.loaded, f.strokes.size]).toEqual([false, false, 1, 0]);
-    expect(SECT_LORE.beggars.good).toBe('Nothing at all');
+    expect(SECT_LORE.beggars.good).toBe('No bonus');
     expect((['yong', 'sleeves', 'borrowed'] as SectId[]).every((id) => SECTS[id].path)).toBe(true);
     expect(SECTS.beggars.path).toBeUndefined();
   });

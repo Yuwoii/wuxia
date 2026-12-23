@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 
 root = pathlib.Path(__file__).parent.parent
 out = root / 'src/lore/brush.ts'
-text = ''.join(p.read_text('utf8') for p in sorted((root / 'src').rglob('*.ts')) if p != out)
+text = ''.join(p.read_text('utf8') for p in sorted((root / 'src').rglob('*.ts')) if p != out and 'beasts' not in p.parts)  # The beasts are only data for Unreal.
 wanted = set(re.findall('[\u3400-\u9fff\u3001\u3002\u30fb]', text))
 
 
