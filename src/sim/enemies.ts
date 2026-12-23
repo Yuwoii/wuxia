@@ -24,7 +24,7 @@ function begin(w: World, e: Enemy, a: Attack) {
   w.emit({ type: 'windup', enemy: e.id, name: a.name });
   const strike = (x: number, z: number, over: Partial<Parameters<World['addStrike']>[0]> = {}) =>
     w.addStrike({
-      shape: a.shape, x, y: e.y, z, yaw: e.yaw, size: a.size, spread: a.spread, warn: e.windup, damage: a.damage * (1 + e.tier * TIER.damage),
+      shape: a.shape, x, y: e.y, z, yaw: e.yaw, size: a.size, spread: a.spread, warn: e.windup, damage: w.force(e, a.damage * (1 + e.tier * TIER.damage)),
       heavy: !!a.heavy, owner: e.id, kind: e === w.boss?.enemy ? 'brush' : 'blade', ...over,
     });
   if (a.name === 'rain') {
@@ -201,12 +201,12 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
           for (const off of copied && (w.boss?.phase ?? 0) > 0 ? [-0.42, 0, 0.42] : [0]) w.addShot({
             kind: e.kind === 'archer' ? 'arrow' : copied ? 'crescent' : 'orb', x: e.x + Math.sin(e.yaw) * 0.7, y, z: e.z + Math.cos(e.yaw) * 0.7,
             vx: Math.sin(e.yaw + off) * a.shot, vy: (p.y + 1 - y) / time, vz: Math.cos(e.yaw + off) * a.shot,
-            friendly: false, damage: a.damage * (1 + e.tier * TIER.damage), poise: 20, radius: e.kind === 'archer' ? 0.2 : copied ? 0.9 : 0.45, life: 1.6,
+            friendly: false, damage: w.force(e, a.damage * (1 + e.tier * TIER.damage)), poise: 20, radius: e.kind === 'archer' ? 0.2 : copied ? 0.9 : 0.45, life: 1.6,
           });
         }
         // A seal's mark stays hot, and burns twice more.
         if (a.name === 'stamp') for (const warn of [1.1, 2.2]) {
-          w.addStrike({ shape: 'circle', x: e.x, y: e.y, z: e.z, yaw: e.yaw, size: a.size, spread: 0, warn, damage: a.damage * 0.5, heavy: false, owner: -2, kind: 'blade' });
+          w.addStrike({ shape: 'circle', x: e.x, y: e.y, z: e.z, yaw: e.yaw, size: a.size, spread: 0, warn, damage: w.force(e, a.damage * 0.5), heavy: false, owner: -2, kind: 'blade' });
         }
         if (a.dash) e.dash = (a.size * 0.75) / a.dash;
         e.state = 'recover';
