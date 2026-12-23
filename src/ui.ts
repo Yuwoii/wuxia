@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
 import { objective } from './sim/story';
-import { ECHO, ENEMIES, INTENT, LINE, PAINT, REALMS, REEL, RIDE, RISE, TECHNIQUES } from './sim/tuning';
+import { ECHO, ENEMIES, INTENT, LINE, PAINT, REALMS, REEL, RIDE, RISE, TECHNIQUES, WALL } from './sim/tuning';
 import { CHAPTERS } from './sim/regions';
 import type { Enemy, Save } from './sim/types';
 import type { World } from './sim/world';
@@ -103,6 +103,7 @@ export class Interface {
     { id: 'art', when: (w) => w.player.intent >= INTENT.full && near(w, 20), done: () => this.did.has('art'), keys: 'Your sword intent is full. <kbd>T</kbd> lets it all loose', touch: 'Your sword intent is full. Tap <b>劍意</b> to let it all loose' },
     { id: 'heal', when: (w) => w.player.hp < w.realm.hp * 0.55 && w.player.herbs > 0, done: () => this.did.has('heal'), keys: '<kbd>Q</kbd> to eat a herb', touch: 'Tap <b>Herb</b> to heal' },
     { id: 'leap', when: (w) => w.player.realm >= 1 && !w.tribulation, done: () => this.did.has('second'), keys: '<kbd>Space</kbd> to leap, and again in the air. Hold it to go higher', touch: '<b>Jump</b>, and again in the air. Hold it to go higher' },
+    { id: 'wall', when: (w) => w.player.realm >= WALL.realm && w.player.sprinting && this.did.has('second') && !w.inCombat && !w.tribulation, done: () => this.did.has('wall'), keys: 'Run and leap at a wall to run along it, or straight up. <kbd>Space</kbd> kicks away', touch: 'Run and leap at a wall to run along it, or straight up. <b>Jump</b> kicks away' },
     { id: 'crescent', when: (w) => w.player.realm >= 1 && near(w, 18), done: () => this.did.has('cast'), keys: '<kbd>1</kbd> for Crescent, a cut that flies. It costs qi, and every hit gives some back', touch: '<b>Crescent</b> is a cut that flies. It costs qi, and every hit gives some back' },
     { id: 'rise', when: (w) => w.player.realm >= RISE.realm && near(w, 7), done: () => this.did.has('lifted'), keys: 'Hold <kbd>Left click</kbd> to throw an enemy up and rise after it. Strike again in the air', touch: 'Hold <b>Strike</b> to throw an enemy up and rise after it. Strike again in the air' },
     { id: 'plunge', when: (w) => w.player.realm >= 1 && !w.player.grounded && near(w, 16), done: () => this.did.has('plunge'), keys: '<kbd>Left click</kbd> in the air to plunge', touch: '<b>Strike</b> in the air to plunge' },

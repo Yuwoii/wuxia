@@ -135,7 +135,7 @@ export class PlayerActor {
     // How the hero stands off from a wall underfoot.
     let aside = 0;
     let ahead = 0;
-    const { side = 0 } = p as { side?: number };
+    const { side } = p;
     const slower = speed < this.pace - dt * 8;
     if (this.ran > 0.3 && slower && speed < 4 && !w.inCombat) {
       this.halt = this.ran = 0;
@@ -144,7 +144,7 @@ export class PlayerActor {
     // Pulling up from a run, until he moves off again.
     const stopping = this.halt < HALT && (slower || speed < 0.6);
 
-    switch (p.state as Player['state'] | 'wall') {
+    switch (p.state) {
       case 'attack':
         play(`cut${p.combo}`, COMBO[p.combo].time, 0.075);
         // Cuts in the air have nothing to stand on: one knee up, the other leg trailing.
@@ -163,13 +163,13 @@ export class PlayerActor {
       case 'wall': {
         // The same run, with the wall for a floor.
         const pace = Math.max(6, Math.hypot(speed, p.vy));
-        this.phase = (this.phase + (dt * pace) / P.stride(pace)) % 1;
-        P.gait(o, this.phase, pace, 'armed');
+        this.phase = (this.phase + (dt * pace) / P.bound(pace)) % 1;
+        P.run(o, this.phase, pace);
         if (side) {
           o[P.at.roll] = side * 1.05;
           o[P.at.headZ] = -side * 0.5;
           o[P.at.up] = 0.3;
-          aside = side * 0.4;
+          aside = side * 0.5;
         } else {
           o[P.at.pitch] = -1.25;
           o[P.at.up] = 0.2;

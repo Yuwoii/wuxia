@@ -89,7 +89,7 @@ export class World {
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
       hp: 0, qi: 0, realm: 0, essence: 0, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
-      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
+      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
       this.player.realm = clamp(save.realm, 0, REALMS.length - 1);

@@ -21,6 +21,10 @@ export class ChaseCamera {
   private idle = 0;
   /** How far the view tips down because the ground climbs behind it. */
   private tip = 0;
+  /** Leans with a run along a wall. */
+  private lean = 0;
+  /** Stands off from a wall that the player runs along, since it would fill the picture. */
+  private readonly off = new THREE.Vector2();
 
   constructor(private readonly w: World) {}
 
@@ -96,11 +100,13 @@ export class ChaseCamera {
     const dx = -Math.sin(yaw) * cp;
     const dy = -Math.sin(pitch);
     const dz = -Math.cos(yaw) * cp;
+    const wall = p.state === 'wall' && p.side ? 2.1 : 0;
+    this.off.set(damp(this.off.x, p.wallX * wall, wall ? 7 : 3, dt), damp(this.off.y, p.wallZ * wall, wall ? 7 : 3, dt));
     let free = wanted;
     for (let s = 0.5; s <= wanted; s += 0.3) {
-      const cx = this.focus.x + dx * s;
+      const cx = this.focus.x + this.off.x + dx * s;
       const cy = this.focus.y + dy * s;
-      const cz = this.focus.z + dz * s;
+      const cz = this.focus.z + this.off.y + dz * s;
       if (cy < Math.max(0.25, this.w.terrain.height(cx, cz) + 0.3) || this.w.blocked(cx, cz, cy - 0.7, 0.9)) {
         free = Math.max(0.9, s - 0.35);
         break;
@@ -109,14 +115,16 @@ export class ChaseCamera {
     // Pull in at once, ease back out.
     this.room = free < this.room ? damp(this.room, free, 26, dt) : damp(this.room, free, 4, dt);
     const c = this.camera;
-    c.position.set(this.focus.x + dx * this.room, this.focus.y + dy * this.room, this.focus.z + dz * this.room);
+    c.position.set(this.focus.x + this.off.x + dx * this.room, this.focus.y + dy * this.room, this.focus.z + this.off.y + dz * this.room);
     c.position.y = Math.max(c.position.y, this.w.terrain.height(c.position.x, c.position.z) + 0.25);
     // Over the right shoulder, a little.
     const s = shake * shake * 0.34;
     c.position.x += Math.sin(time * 71) * s;
     c.position.y += Math.sin(time * 83 + 1) * s;
-    c.lookAt(this.focus.x - dx * 4, this.focus.y - dy * 4 + 0.15, this.focus.z - dz * 4);
-    c.rotateZ(Math.sin(time * 59) * s * 0.1);
+    c.lookAt(this.focus.x + this.off.x * 0.5 - dx * 4, this.focus.y - dy * 4 + 0.15, this.focus.z + this.off.y * 0.5 - dz * 4);
+    const along = p.state === 'wall' && p.side ? p.side * Math.cos(angleDelta(this.yaw, p.yaw)) * 0.11 : 0;
+    this.lean = damp(this.lean, along, 5, dt);
+    c.rotateZ(Math.sin(time * 59) * s * 0.1 + this.lean);
     this.kick = damp(this.kick, this.w.pace < 1 && !finish && !art ? -7 : fly ? clamp((speed - 12) / 22, 0, 1) * 15 : p.sprinting ? 5 : 0, 4, dt);
     const base = c.aspect < 1 ? 72 : 58;
     if (Math.abs(c.fov - base - this.kick) > 0.05) {
