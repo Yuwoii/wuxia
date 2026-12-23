@@ -162,7 +162,6 @@ export class Interface {
   /** The meaning of the cloud has been told once. */
   private clouded = false;
   private born = false;
-  private born = false;
 
   constructor(root: HTMLElement, private readonly controls: Controls, private readonly settings: Settings, private w: World, private canContinue: boolean) {
     this.root = root;

@@ -2,6 +2,7 @@ Name,Group,Value,Note
 "Fate.birth","Fate",2,"Tier from which a birth is offered"
 "Fate.settled","Fate",6,"Tier from which a birth is for good"
 "Fate.envied","Fate",5,"Tier from which heaven looks at a body that is not flawless"
+"Fate.grace","Fate",2,"Tiers in which a birth that came later than that can still be changed"
 "Fate.purity.mortal","Fate",40,"Purity at birth"
 "Fate.purity.jade","Fate",70,"Purity at birth"
 "Fate.purity.flawless","Fate",100,"Purity at birth"
