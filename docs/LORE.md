@@ -209,19 +209,19 @@ were **heard of** have one person and a reputation. Schools from **hearsay** sta
 | Pole and Spear 扁擔會 | Lei Three-Loads 雷三擔 | the fields. The pole came first, somebody put iron on it | seen |
 | Fire Clan 祝家窯 | Zhu Half-Brick 祝半磚, kiln master. 祝 as in 祝融, god of fire | the kilns of the gorge | seen |
 | Winter Chart 消寒門 (frost) | Grandmother Yin 殷婆婆. Nine strokes to a character, so the frost counts to nine | the wayhouse | seen |
-| Drunken Fist 醉拳 | Du Nine-Tenths 杜九分, "the last tenth is where the fist is". 杜 as in 杜康, who made the first wine | under a table at Aunt Qiu's | heard |
+| Drunken Fist 醉拳 | Du Nine-Tenths 杜九分, a clown who plays all Eight Immortals alone, because the white took the other seven of his troupe. Nine tenths of it is acting, and the gourd holds cold tea | the river stage of Lantern Town | heard |
 | Zither 聞鐘崖 | Liu No-String 柳無弦 | the Bell Cliff | heard |
 | Judge's Brush 臨池院 | Lu Writes-Nothing 陸不書. Strikes points, as if dotting a page | the pine by the crack | heard |
-| Demon Art 血書 | Master Huan 還先生, "pay back". He left Master Jie (借, "borrow") because he would borrow from nobody but himself | wherever Borrowed Ink has been | heard |
-| Wudang 武當 | Daoist Late Cloud 遲雲道人 | a pale peak, there on clear days. The hall has a front and no back: nobody had told the painter | hearsay |
-| Tang Clan 唐門 | Eleventh Aunt Tang 唐十一姑. Medicine and poison stand on one shelf | behind Sister Lan's supplier | hearsay |
-| Iron Body 負鐘寺, Temple of the Carried Bell | Brother Blunt 釋鈍 | under the bell | hearsay |
+| The Red Ledger 血帳, the demonic art | Master Huan 還先生, "pay back". He left Master Jie (借, "borrow") because he would borrow from nobody but himself | a pawnshop in Lantern Town | heard |
+| Wudang 武當 | Daoist Late Cloud 遲雲道人. He came down to buy salt, and there has been no clear day since | the valley. His pale peak is only there on clear days. Its hall has a front and no back: nobody had told the painter | hearsay |
+| Tang Clan 唐門 | Eleventh Aunt Tang 唐十一姑. Medicine and poison stand on one shelf | a colour shop in Lantern Town, which supplies Sister Lan | hearsay |
+| Iron Body 負鐘寺, Temple of the Carried Bell | Brother Blunt 釋鈍. When the abbot took the bell down, he carried it off on his back | wherever he puts it down | hearsay |
 | Thunder Rites 雷法 | Shen Does-Not-Duck 申不避, struck eleven times. 申 is the old drawing of lightning | the highest bare rock | hearsay |
 
-String puppets 懸絲傀儡, if there is room: the Yan Troupe 偃家班, after 偃師, who showed King Mu a man he had built (《列子・湯問》).
+String puppets 懸絲傀儡: the Yan Troupe 偃家班 on the same river stage, after 偃師, who showed King Mu a man he had built (《列子・湯問》).
 Sister Kuzhu and Swallow Nine belong to no school. They teach what fits every style: an inner art and a way of moving.
 
-Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is not used. Thunder rites are a living religion: no real talisman or invocation is copied. Copying scripture in one's own blood was an act of devotion, so the Demon Art never uses scripture.
+Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is not used. Thunder rites are a living religion: no real talisman or invocation is copied. Copying scripture in one's own blood was an act of devotion, so the Red Ledger never uses scripture.
 
 ## Birth, ways and doors
 Words in `src/lore/fate.ts`, rules in `FATE.md`.
