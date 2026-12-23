@@ -212,18 +212,18 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     ],
   },
   copyist: {
-    name: 'The Copyist', hp: 10000, speed: 5.6, radius: 0.8, height: 2.9, essence: 0, poise: 480, sight: 80, keep: 3.6, rest: [0.5, 1.05],
+    name: 'The Copyist', hp: 7600, speed: 5.6, radius: 0.8, height: 2.9, essence: 0, poise: 480, sight: 80, keep: 3.6, rest: [0.5, 1.05],
     attacks: [
       // The player's own three cuts, one after another.
-      atk({ name: 'cut', size: 4.8, spread: 2.2, windup: 0.6, recover: 0.12, damage: 27, max: 4.8, weight: 3, dash: 9, next: 'cut1' }),
-      atk({ name: 'cut1', size: 4.8, spread: 2.4, windup: 0.42, recover: 0.12, damage: 27, max: 0, weight: 0, dash: 9, next: 'cut2' }),
-      atk({ name: 'cut2', size: 5.8, spread: 2.9, windup: 0.6, recover: 0.95, damage: 38, max: 0, weight: 0, dash: 12 }),
-      atk({ name: 'crescent', shape: 'line', size: 24, spread: 1.6, windup: 0.75, recover: 0.6, damage: 31, min: 5, max: 40, shot: 25, weight: 2 }),
-      atk({ name: 'ripple', shape: 'circle', size: 7.5, windup: 1, recover: 1, damage: 45, max: 7, heavy: true }),
-      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 29, min: 5, max: 60 }),
-      atk({ name: 'echo', shape: 'line', size: 17, spread: 2.4, windup: 0.8, recover: 0.8, damage: 38, min: 6, max: 18, dash: 46, weight: 3, phase: 1 }),
+      atk({ name: 'cut', size: 4.8, spread: 2.2, windup: 0.6, recover: 0.12, damage: 23, max: 4.8, weight: 3, dash: 9, next: 'cut1' }),
+      atk({ name: 'cut1', size: 4.8, spread: 2.4, windup: 0.42, recover: 0.12, damage: 23, max: 0, weight: 0, dash: 9, next: 'cut2' }),
+      atk({ name: 'cut2', size: 5.8, spread: 2.9, windup: 0.6, recover: 0.95, damage: 32, max: 0, weight: 0, dash: 12 }),
+      atk({ name: 'crescent', shape: 'line', size: 24, spread: 1.6, windup: 0.75, recover: 0.6, damage: 26, min: 5, max: 40, shot: 25, weight: 2 }),
+      atk({ name: 'ripple', shape: 'circle', size: 7.5, windup: 1, recover: 1, damage: 38, max: 7, heavy: true }),
+      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 25, min: 5, max: 60 }),
+      atk({ name: 'echo', shape: 'line', size: 17, spread: 2.4, windup: 0.8, recover: 0.8, damage: 32, min: 6, max: 18, dash: 46, weight: 3, phase: 1 }),
       // The only one that is his.
-      atk({ name: 'stroke', shape: 'line', size: 44, spread: 5, windup: 1.35, recover: 1.5, damage: 62, max: 60, weight: 3, heavy: true, phase: 2 }),
+      atk({ name: 'stroke', shape: 'line', size: 44, spread: 5, windup: 1.35, recover: 1.5, damage: 52, max: 60, weight: 3, heavy: true, phase: 2 }),
     ],
   },
   abbot: {
@@ -249,7 +249,7 @@ export const TRIBULATION = {
   radius: 15,
   seconds: [16, 20, 24, 24, 24, 24, 24],
   /** Seconds between strikes at the start and at the end. */
-  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.86, 0.5], [0.86, 0.5], [0.86, 0.5], [0.86, 0.5]] as [number, number][],
+  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.86, 0.5], [0.86, 0.5], [0.92, 0.55], [0.92, 0.55]] as [number, number][],
   damageShare: 0.24,
   strikeRadius: 2.7,
   warn: 0.95,

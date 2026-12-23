@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Bot, SKILLS } from '../src/sim/bot';
 import { GorgeBot } from '../src/sim/gorgebot';
+import { InkBot } from '../src/sim/inkbot';
 import { BUILDINGS, HERBS, LOTUSES, MESAS, PEAK, SHRINES, SPAWNS, STAIRS } from '../src/sim/level';
+import { objective } from '../src/sim/story';
 import { REALMS, TICK } from '../src/sim/tuning';
 import { idleInput, type Input, type Save } from '../src/sim/types';
 import { World } from '../src/sim/world';
@@ -276,6 +278,52 @@ describe('the Inkstone', () => {
     }
     expect(p.y).toBeCloseTo(84, 0);
   });
+});
+
+describe('the end of the Inkstone', () => {
+  it('is reached by an ice boat that waits in the gorge once the tower is lit', () => {
+    const w = start({ region: 'farbank', realm: 5, bossDown: true, beacons: [0, 1, 2, 3, 4] });
+    const { onward } = w.region;
+    put(w, onward!.x, onward!.z);
+    expect(w.nearby()?.kind).not.toBe('ferry');
+    w.fallen.add('farbank');
+    expect(objective(w)?.text).toContain('Inkstone');
+    w.step({ ...idleInput(), interact: true });
+    run(w, 3, () => ({}));
+    expect(w.region.id).toBe('inkstone');
+    expect(w.canBreakThrough).toBe(false);
+    put(w, w.region.ferry.x, w.region.ferry.z);
+    w.step({ ...idleInput(), interact: true });
+    run(w, 3, () => ({}));
+    expect(w.region.id).toBe('farbank');
+    // The way home stays where it was.
+    put(w, w.region.ferry.x, w.region.ferry.z);
+    expect(w.nearby()).toEqual({ kind: 'ferry', to: 'valley' });
+  });
+
+  it('keeps the inked way up after a lost fight', () => {
+    const w = start({ region: 'inkstone', realm: 7, shrine: 1 });
+    const p = w.player;
+    w.placeAtShrine();
+    expect(w.painted.length).toBe(0);
+    [p.x, p.y, p.z] = [0, 84, -10];
+    run(w, 0.1, () => ({}));
+    expect(w.boss).toBeTruthy();
+    w.placeAtShrine();
+    run(w, 60, () => ({}));
+    for (const s of w.region.sketch!) expect(w.floor((s.ax + s.bx) / 2, (s.az + s.bz) / 2, 90)).toBeCloseTo((s.ay + s.by) / 2, 0);
+    w.travel('valley');
+    expect(w.painted.length).toBe(0);
+  });
+
+  it('can be beaten by bots, from the landing to the end', () => {
+    for (const skill of [SKILLS.steady, SKILLS.novice]) {
+      const w = start({ region: 'inkstone', realm: 5, bossDown: true });
+      const bot = new InkBot(w, skill, 31);
+      while (!w.fallen.has('inkstone') && w.time < 1500) w.step(bot.think());
+      expect(w.fallen.has('inkstone')).toBe(true);
+    }
+  }, 60000);
 });
 
 describe('the two powers of the gorge', () => {

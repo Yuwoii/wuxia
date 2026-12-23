@@ -14,6 +14,9 @@ const SHOULDER = 72;
 /** Compass bearings from the lake of the two cracks that part the terrace from the rest. */
 const CRACKS = [0.84, -0.92];
 
+/** Starts beside the shrine and points back up the hill. */
+const CHUTE = { x: 187, z: -88, dx: 0.669, dz: 0.743 };
+
 const PATHS: Path[] = [
   [[0, 203], [-10, 176], [-22, 148], [20, 118], [74, 92], [132, 74], [178, 44], [196, 2], [192, -44], [190, -72]],
   [[-22, 148], [-20, 112], [-4, 84]],
@@ -44,6 +47,14 @@ function shape(x: number, z: number, path: number) {
   h = lerp(h, 3 + (SHOULDER - 3) * slope + (rough * 5 + fine) * calm, facing(bearing, 1.72, 0.66, 0.42));
   // North: a sheer wall with the terrace on top.
   h = lerp(h, STUDIO.level + (rough * 5 + fine) * calm * smooth(20, 60, dist2(x, z, STUDIO.x, STUDIO.z)), facing(bearing, 0, 0.72, 0.2) * smooth(WELL.r + 5, WELL.r + 17, d));
+  // A chute from the shoulder down to the crack, to leap it from.
+  const [ox, oz] = [x - CHUTE.x, z - CHUTE.z];
+  const down = -ox * CHUTE.dx - oz * CHUTE.dz;
+  const aside = Math.abs(ox * CHUTE.dz - oz * CHUTE.dx);
+  if (down > 0 && down < 70) h = Math.min(h, lerp(SHOULDER - 26 * smooth(-6, 40, down), h, smooth(9, 21, aside)));
+  // And a hollow on the other side to come down in.
+  else if (down > 0) h = lerp(STUDIO.level - 6, h, Math.max(smooth(12, 30, aside), smooth(92, 118, down)));
+
   // The cracks run from the lake to the mountains.
   let split = 99;
   for (const at of CRACKS) {

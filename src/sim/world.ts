@@ -46,6 +46,8 @@ export class World {
   boss: Boss | null = null;
   /** Bridges of ink that have not run yet. */
   painted: Painted[] = [];
+  /** The sketched way has led up to the boss once, and its ink stays from the next try on. */
+  private climbed = false;
   /** The way through the air while stepping to a lamp. */
   echo: { x: number; y: number; z: number; to: Lamp; seconds: number } | null = null;
   /** Regions whose boss is beaten. */
@@ -116,6 +118,7 @@ export class World {
 
   /** Leaves for another region and arrives at its landing. */
   travel(id: Region['id']) {
+    this.climbed = false;
     this.land = Land.of(REGIONS[id]);
     this.shrine = -1;
     this.player.yaw = this.region.spawn.yaw;
@@ -230,7 +233,7 @@ export class World {
     let best: { line: number; back: boolean } | null = null;
     let score = Infinity;
     (this.region.sketch ?? []).forEach((s, line) => {
-      if (this.painted.some((b) => b.line === line && b.t < LINE.life - 4)) return;
+      if (this.painted.some((b) => b.line === line && b.t < (b.life ?? 0) - 4)) return;
       for (const back of [false, true]) {
         const [x, y, z, tx, tz] = back ? [s.bx, s.by, s.bz, s.ax, s.az] : [s.ax, s.ay, s.az, s.bx, s.bz];
         const d = dist2(p.x, p.z, x, z);
@@ -349,6 +352,7 @@ export class World {
     p.grounded = true;
     p.safeTime = 1;
     this.painted = [];
+    if (this.climbed) (this.region.sketch ?? []).forEach((s, line) => this.painted.push({ ...s, id: this.id(), length: dist2(s.ax, s.az, s.bx, s.bz), t: 1, life: Infinity, line }));
     this.echo = null;
     this.safe = { x: p.x, y: p.y, z: p.z };
     this.tribulation = null;
@@ -443,6 +447,8 @@ export class World {
     for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && Math.abs(p.y - this.beaconBase(beacon)) < 3) return { kind: 'beacon', beacon };
     const { ferry } = this.region;
     if (this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
+    const { onward } = this.region;
+    if (onward && this.fallen.has(this.region.id) && dist2(p.x, p.z, onward.x, onward.z) < 4.5) return { kind: 'ferry', to: onward.to };
     return null;
   }
 
@@ -687,6 +693,7 @@ export class World {
         enemy.rest = 2.4;
         enemy.yaw = 0;
         this.boss = { enemy, phase: 0, floor: a.r };
+        this.climbed = true;
         this.emit({ type: 'bossStart' });
       }
       return;

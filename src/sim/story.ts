@@ -81,6 +81,12 @@ export interface Objective {
   y: number;
 }
 
+/** To the boat that goes on to the next region, until its boss is beaten too. */
+function onward(w: World): Objective | null {
+  const boat = w.region.onward;
+  return boat && !w.fallen.has(boat.to) ? { text: 'Take the ice boat to the Inkstone', x: boat.x, y: w.terrain.height(boat.x, boat.z), z: boat.z } : null;
+}
+
 export function objective(w: World): Objective | null {
   if (w.region.id === 'farbank') {
     const shrine = w.region.shrines[w.goalShrine];
@@ -88,7 +94,7 @@ export function objective(w: World): Objective | null {
     // The first dark beacon, in the order of the road, that this realm can get to, until the whole sky is back.
     const need = { 3: ECHO.realm, 4: PAINT.realm } as Record<number, number>;
     const dark = (w.region.beacons ?? []).filter((b) => !w.litBeacons.has(b.id) && w.player.realm >= (need[b.id] ?? 0)).sort((a, b) => a.id - b.id)[0];
-    return dark ? { text: dark.id === 3 ? 'Step from lamp to lamp, up to the Bell Beacon' : dark.id === 4 ? 'Paint your way up to the Tower Beacon' : `Light the ${dark.name} and paint back the sky`, x: dark.x, y: w.beaconBase(dark) + 3, z: dark.z } : w.fallen.has('farbank') ? null : { text: 'Face the one who let the tower go dark', x: w.region.arena!.x, y: w.region.arena!.top, z: w.region.arena!.z };
+    return dark ? { text: dark.id === 3 ? 'Step from lamp to lamp, up to the Bell Beacon' : dark.id === 4 ? 'Paint your way up to the Tower Beacon' : `Light the ${dark.name} and paint back the sky`, x: dark.x, y: w.beaconBase(dark) + 3, z: dark.z } : w.fallen.has('farbank') ? onward(w) : { text: 'Face the one who let the tower go dark', x: w.region.arena!.x, y: w.region.arena!.top, z: w.region.arena!.z };
   }
   if (w.region.id === 'inkstone') {
     const shrine = w.region.shrines[w.goalShrine];
