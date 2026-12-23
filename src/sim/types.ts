@@ -12,6 +12,8 @@ export interface Input {
   yaw: number;
   pitch: number;
   sprint: boolean;
+  /** Faster than the usual run, for as long as it is held. */
+  swift?: boolean;
   guard: boolean;
   /** Rise while flying. */
   jumpHeld: boolean;
@@ -94,6 +96,8 @@ export interface Player {
   next: number;
   carry: number;
   sprinting: boolean;
+  /** 0..1, how far a run has gathered into the swift step. */
+  swift: number;
   /** Seconds left in which an early press still counts. */
   wantJump: number;
   wantAttack: number;
@@ -250,7 +254,7 @@ export type GameEvent =
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; han: string; lines: string[] }
   | { type: 'read'; id: string; first: boolean }
-  | { type: 'notice'; text: string } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
+  | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
   | { type: 'died' } | { type: 'respawn' };

@@ -29,6 +29,8 @@ export const REALMS: Realm[] = [
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
 export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
+/** 神行, the swift step: `more` over the usual run, after `gather` seconds. From it a strike opens with the long third form. */
+export const SWIFT = { more: 0.5, gather: 0.55, lose: 0.3, ready: 0.8, form: 2 };
 /** Blows are thrown back only by a guard that had been down for `rest` seconds, so that tapping it does nothing. A blow thrown back frees it at once.
  *  `most`: the longest that the moment for it may become. `weave`: how long a guard raised out of a cut keeps the sword from the next one.
  *  `carry`: how long after a deflection the forms go on. */

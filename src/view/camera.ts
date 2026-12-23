@@ -84,7 +84,7 @@ export class ChaseCamera {
     }
     const fly = p.state === 'fly' || p.state === 'ride';
     const boss = this.w.boss ? 1.6 : 0;
-    this.distance = damp(this.distance, (fly ? 8.5 : 5.4) + boss + (this.lock ? 0.9 : 0) + clamp(speed - 8, 0, 20) * 0.07, 3, dt);
+    this.distance = damp(this.distance, (fly ? 8.5 : 5.4) + boss + (this.lock ? 0.9 : 0) + clamp(speed - 8, 0, 20) * 0.07 - p.swift * 0.5, 3, dt);
     const lift = 1.55;
     this.focus.x = damp(this.focus.x, x, 22, dt);
     this.focus.z = damp(this.focus.z, z, 22, dt);
@@ -132,7 +132,7 @@ export class ChaseCamera {
     const along = p.state === 'wall' && p.side ? p.side * Math.cos(angleDelta(this.yaw, p.yaw)) * 0.11 : 0;
     this.lean = damp(this.lean, along, 5, dt);
     c.rotateZ(Math.sin(time * 59) * s * 0.1 + this.lean);
-    this.kick = damp(this.kick, this.w.pace < 1 && !finish && !art ? -7 : fly ? clamp((speed - 12) / 22, 0, 1) * 15 : p.sprinting ? 5 : 0, 4, dt);
+    this.kick = damp(this.kick, this.w.pace < 1 && !finish && !art ? -7 : fly ? clamp((speed - 12) / 22, 0, 1) * 15 : p.sprinting ? 5 + p.swift * 9 : 0, 4, dt);
     const base = c.aspect < 1 ? 72 : 58;
     if (Math.abs(c.fov - base - this.kick) > 0.05) {
       c.fov = base + this.kick;

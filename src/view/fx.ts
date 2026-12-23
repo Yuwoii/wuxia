@@ -727,6 +727,15 @@ export class Effects {
     }
     if (p.state === 'plunge') this.drops.add({ x: p.x + spread(0.3), y: p.y + 1.5, z: p.z + spread(0.3), size: 0.5, life: 0.35, alpha: 0.7 });
     if (p.sprinting && p.grounded && !p.onWater && rand() < dt * 9) this.mist(p.x, p.y, p.z, 1, PAPER, 0.7, 0.5);
+    if (p.swift > 0.5 && p.sprinting) {
+      // The wind it makes: long dry strokes that stay behind, and dust from under the feet.
+      if (rand() < dt * 26 * p.swift) {
+        const [a, r] = [rand() * 6.283, 0.7 + rand() * 1.3];
+        const [sx, sz] = [Math.cos(p.yaw), -Math.sin(p.yaw)];
+        this.drops.add({ x: p.x + sx * Math.cos(a) * r + p.vx * 0.12, y: p.y + 1.1 + Math.sin(a) * r * 0.8, z: p.z + sz * Math.cos(a) * r + p.vz * 0.12, vx: -p.vx * 0.55, vz: -p.vz * 0.55, size: 0.36, life: 0.42, alpha: 0.6, drag: 1 });
+      }
+      if (p.grounded && rand() < dt * 14) this.mist(p.x, p.y + 0.1, p.z, 1, PAPER, 0.8, 0.7);
+    }
     this.painted.update();
     this.great.update(dt);
     if (p.state === 'rise' || p.state === 'air') this.drops.add({ x: p.x + spread(0.4), y: p.y + 0.5 + rand(), z: p.z + spread(0.4), size: 0.35, life: 0.4, alpha: 0.6 });

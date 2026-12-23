@@ -301,3 +301,4 @@ h1 { font-size: clamp(38px, 8.6vmin, 88px); font-weight: 400; line-height: 1.02;
 .books div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; color: var(--ink-soft); }
 .books .mine { color: var(--ink); }
 .books .zh { font-size: 20px; color: var(--red); }
+.stick.far { outline: 3px solid var(--red); outline-offset: 5px; }
