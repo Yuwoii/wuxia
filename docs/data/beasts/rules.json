@@ -1,0 +1,25 @@
+{
+ "aim": 0.15,
+ "aimForEven": 0.075,
+ "coat": {
+  "size": 50,
+  "closes": 20,
+  "sunk": {
+   "hp": 0.005,
+   "blow": 0.0028,
+   "most": 150
+  },
+  "each": {
+   "fang": 0.011,
+   "hide": 0.01,
+   "shadow": 0.012,
+   "breath": 0.014,
+   "roam": 0.02
+  },
+  "everyGradeFrom": 11
+ },
+ "sameForEverybody": {
+  "damage": 14,
+  "poise": 8
+ }
+}

@@ -16,6 +16,7 @@ import * as tuning from '../src/sim/tuning';
 import * as twists from '../src/sim/twists';
 import type { Player } from '../src/sim/types';
 import { WAY, WAYS } from '../src/sim/ways';
+import { beastTables } from './beastdata';
 
 type Cell = string | number | boolean | undefined;
 type Row = { Name: string } & Record<string, Cell>;
@@ -87,11 +88,12 @@ export function tables(): Record<string, string> {
       tuning: Object.fromEntries(Object.entries(tuning).filter(([k, v]) => typeof v !== 'function' && !['ENEMIES', 'REALMS', 'REEL'].includes(k)).sort(([a], [b]) => (a < b ? -1 : 1))),
     }),
     'checks.json': json(checks()),
+    ...beastTables(csv, json),
   };
 }
 
 export const FOLDER = new URL('../docs/data/', import.meta.url);
 if (process.argv[1]?.endsWith('export.ts')) {
-  mkdirSync(FOLDER, { recursive: true });
+  mkdirSync(new URL('beasts/', FOLDER), { recursive: true });
   for (const [name, text] of Object.entries(tables())) writeFileSync(new URL(name, FOLDER), text);
 }

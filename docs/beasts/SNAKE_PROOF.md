@@ -1,0 +1,104 @@
+# The snake for the Unreal proof
+
+*Step 4 of the proof: one snake, one evolution. For the thread on phish's PC. First guesses worked out on paper: nobody has played them. Metres, seconds, damage at equal rank.
+The same numbers as tables: `docs/data/beast_moves.csv` and `beast_forms.csv`. The full beast design follows in `docs/BEASTS.md`; nothing here waits for it.*
+
+**What phish should feel.** You are a small snake that wins by getting round things. A held button winds you round a bandit. He struggles, and you have to answer him or be thrown off. Do that well a few times, and you
+shed your skin and come out as a python. **Now his struggle makes you tighter.** What used to throw you off feeds you.
+
+**Build it in this order,** and stop as soon as something is not fun: 1. body and crawling, 2. slip and bite, 3. wind, squeeze and struggle on one bandit, 4. three bandits, 5. shedding.
+
+## 1. The body
+
+| | Hatchling | Python |
+|---|---|---|
+| Length, thickest point | 6, 0.28 across | 7.5, 0.5 across |
+| Look | Slim, head a little too big, dull olive with a pale belly | Heavy, blunt head, dark bronze net pattern, wet shine |
+| Health | 100 | 100 |
+| Walk, run, sprint | 4.6, 8, 12 | the same |
+| Slip (dodge) | 0.42 s at 14.5 m/s, safe for 0.3, wait 0.28 | 10 m/s, so 4.2 m far. That is its price |
+
+- **The stick steers the head, at once.** The tightest circle is 0.7 m. The body follows the exact path that the head took. Nobody ever steers the tail.
+- **One capsule at the head** (radius 0.35) in Unreal's own character movement. The body has no collision with the ground and never pushes the player about.
+- **The spine:** one straight chain of about 48 bones, the same skeleton for both forms. Keep the head's path as points every 5 cm, long enough for the body, and lay the bones along it at equal distances. Trace down to the ground at every fourth bone and smooth between them.
+  Add a sideways wave that runs from neck to tail: about 0.18 m wide at walking pace, narrower when sprinting, none when still. Not a physics chain.
+- **Winding uses the same code.** The head runs along a helix round the foe, and the body follows it. No animation is needed for it.
+- In a fight a loose tail draws in to about 3 m behind the head.
+- **Where it can be hurt:** the head and the first 1.5 m take the full blow, the rest 40%. One blow counts once.
+
+**Camera.** It hangs on a smoothed point 1.2 m above the ground at the neck, 6.4 m back. Never on the head bone, which sways. While winding **it does not circle**: it holds the line from the snake to the foe, and the head passes in front and behind.
+Grass between camera and snake fades.
+
+## 2. Attacks
+
+| Input | Move | Numbers |
+|---|---|---|
+| Strike, tap | Bite, bite, tail sweep | 8, 8, 18 damage and 8, 8, 16 balance. Reach 3.2, 3.2, 4.2 (the sweep goes almost all the way round). 0.40, 0.40, 0.54 s; lands at 0.12, 0.12, 0.24 |
+| Strike, held 0.24 s | **Wind** round the foe that the stick points at, at most 3.5 m away | First loop 0.45 s, a further one 0.6 s while the button stays down. Two loops at most |
+| Guard | **Pile up**: a tight low coil with the head in the middle. Blocks all round, cannot move | The same block and deflect as the swordsman |
+| Dodge | Slip | Above |
+| Jump | Jump, 8.4 m/s. The front third flies and the rest is pulled after | |
+
+**While wound round a foe:**
+
+| Input | What happens |
+|---|---|
+| Strike, tap | **Squeeze.** 14 damage, 24 balance, 0.35 s. Uses up one loop. At the last loop you let go and stand 2 m away |
+| Guard | Swing round behind him, 0.4 s, so that he stands between you and the others |
+| Jump | **Throw him** 5 m where the stick points: 12 damage and 30 balance to him and to whoever he hits |
+| Dodge | Let go, 6 m away |
+
+**His struggle, the heart of it.** A wound bandit does not use his normal attacks. Every 1.4 s he strains against you: his arms push out and the coils shiver for 0.5 s, and then he breaks **one loop**.
+Lose the last loop and you lie stunned beside him for 0.6 s.
+
+- **Squeeze during the shiver** and it fails: he loses 10 more balance, and that squeeze uses up no loop.
+- One loop slows him to 0.7 of his pace, two hold him where he stands. After 5 s he gets free in any case.
+- **His friends still hit you,** and at least half the time one of them will. That is why Guard and Jump matter.
+
+A bandit has 42 health and 22 balance, so one squeeze brings him to his knees. **On a kneeling foe, Strike is the finisher:** two quick loops from the feet up, a pause, one jerk. As for the swordsman, 95 damage, and on common foes at most once in 8 s.
+
+## 3. The evolution: Hatchling to Python
+
+**Condition:** *squeeze a foe while it struggles, five times.* One line of text and a count, shown from the start (`3 / 5`). It is a skill, not a chore, and it teaches the move that the python is built on. It keeps counting over deaths.
+(In the full game the same deed also needs level marks and the gate into tier 2. The proof has neither.)
+
+**When it is full,** and no foe is near, a prompt appears: hold Interact. About 4 seconds, camera low and slowly closing in:
+
+1. The snake rubs its nose along the nearest stone or bamboo, and its colour goes milky.
+2. The skin splits at the lips. **The python crawls out of its own mouth, forwards, along its own path.** The old skin stays lying there exactly as the snake lay, pale and half see-through, and it remains in the scene.
+3. The python lifts its head and tastes the air. One deep drum. The words: **Python**, and under it *"What fights you, holds you."*
+
+The Chinese name, 蟒, may stand once as a large brushed character at this moment and nowhere else.
+
+**What changes in play:**
+
+- **The struggle tightens.** When a wound foe strains, you *gain* a loop, three at most, and he loses 15 balance. You no longer need to answer. Three loops: the squeeze does 34 damage and 60 balance and shakes foes within 3 m (20 balance).
+- So the best play turns round: before, squeeze quickly. Now, wait and let him ruin himself, while you keep his friends off with Guard.
+- **The price:** the slip is a third shorter, and the thicker body is easier to hit from the side.
+
+## 4. What the body needs
+
+| Piece | How |
+|---|---|
+| Two meshes on one skeleton | Own work in Blender: a tube with scales, head with a jaw that opens, tongue, eyes. The python has its own mesh and skin |
+| Shed skin | The hatchling's mesh, frozen in its last pose, with a thin see-through material. Reveal by a mask that runs along the body |
+| Crawling, winding, swimming | From the path. **No clips** |
+| Clips for the front third (about 12 bones), laid over the path | Rear up and sway · bite left · bite right · hurt · stunned · taste the air · open jaws for the shedding. **Seven** |
+| Clips for the whole body | Tail sweep · pile up · squeeze · finisher · death. **Five**, and the squeeze may be only a pulse of thickness and spacing |
+| The bandit | Bound and swaying · straining · thrown · squeezed on his knees. **Four** |
+| Sound | Scales on leaves and on stone, a dry creak of tightening, a hiss, the drum |
+
+**Two things that usually go wrong.** A coil that cuts into the body: take the radius of the helix from the foe's capsule plus half the thickness of the snake, and let loops climb by one thickness each.
+And a body that slides sideways in curves: bones must keep to the head's old path, with the wave added on top, never the other way round.
+
+## 5. When is it good?
+
+1. Ten seconds in an empty scene, once round a bamboo and through its own curve, are pleasant without any foe.
+2. In a slow film no part of the body floats, sinks in or slides sideways.
+3. Somebody who has not read this understands after two bandits that the shiver wants an answer.
+4. After the change, the same three bandits are fought differently without being told.
+5. A bot with plain habits beats one bandit nearly always and three bandits about as often as the swordsman's bot does.
+
+**If it is too hard:** let the shiver last 0.7 s first. **If it is too strong:** let him break free after 4 s instead of 5. **If the winding makes people dizzy:** cut each loop to 0.35 s and keep the camera still.
+
+**Leave out for now:** venom, climbing, jumping on roofs, swimming, other forms, ranks and marks.

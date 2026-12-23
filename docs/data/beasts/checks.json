@@ -1,0 +1,172 @@
+{
+ "mark": [
+  {
+   "tally": {
+    "fang": 12,
+    "shadow": 3,
+    "hide": 1
+   },
+   "pinned": null,
+   "is": {
+    "mark": "fang"
+   }
+  },
+  {
+   "tally": {
+    "fang": 12,
+    "shadow": 3,
+    "hide": 1
+   },
+   "pinned": "shadow",
+   "is": {
+    "mark": "fang",
+    "dot": "shadow"
+   }
+  },
+  {
+   "tally": {
+    "fang": 12,
+    "shadow": 3,
+    "hide": 1
+   },
+   "pinned": "hide",
+   "is": {
+    "mark": "fang"
+   }
+  },
+  {
+   "tally": {
+    "fang": 5,
+    "roam": 5
+   },
+   "pinned": "even",
+   "held": {
+    "fang": 4,
+    "roam": 1
+   },
+   "is": {
+    "mark": "fang",
+    "dot": "roam"
+   }
+  },
+  {
+   "tally": {},
+   "pinned": "roam",
+   "is": {
+    "mark": "breath"
+   }
+  }
+ ],
+ "coat": [
+  {
+   "marks": "f10",
+   "is": {
+    "hp": 1,
+    "strike": 1.1099999999999999,
+    "art": 1,
+    "hurt": 1,
+    "afterDodge": 1,
+    "breath": 1,
+    "closed": []
+   }
+  },
+  {
+   "marks": "f50",
+   "is": {
+    "hp": 1,
+    "strike": 1.5499999999999998,
+    "art": 1,
+    "hurt": 1,
+    "afterDodge": 1,
+    "breath": 1,
+    "closed": [
+     "fang"
+    ]
+   }
+  },
+  {
+   "marks": "h150f25s25",
+   "is": {
+    "hp": 1.75,
+    "strike": 1.8104999999999998,
+    "art": 1.42,
+    "hurt": 1,
+    "afterDodge": 1.3,
+    "breath": 1,
+    "closed": [
+     "fang",
+     "shadow"
+    ]
+   }
+  },
+  {
+   "marks": "f20h20s10",
+   "is": {
+    "hp": 1,
+    "strike": 1.22,
+    "art": 1,
+    "hurt": 0.8,
+    "afterDodge": 1.12,
+    "breath": 1,
+    "closed": [
+     "fang",
+     "hide"
+    ]
+   }
+  },
+  {
+   "marks": "r200",
+   "is": {
+    "hp": 1.75,
+    "strike": 1.42,
+    "art": 1.42,
+    "hurt": 1,
+    "afterDodge": 1,
+    "breath": 2,
+    "closed": [
+     "roam"
+    ]
+   }
+  }
+ ],
+ "open": [
+  {
+   "form": "hatchling",
+   "marks": "f10",
+   "is": [
+    "viper",
+    "grass"
+   ]
+  },
+  {
+   "form": "hatchling",
+   "marks": "r10",
+   "is": [
+    "grass"
+   ]
+  },
+  {
+   "form": "viper",
+   "marks": "f10h12b8",
+   "is": [
+    "yongzhou",
+    "hooktail"
+   ]
+  },
+  {
+   "form": "flood",
+   "marks": "f150",
+   "is": [
+    "dragon"
+   ]
+  },
+  {
+   "form": "cub",
+   "marks": "f2s8",
+   "is": [
+    "climber",
+    "bigbug"
+   ]
+  }
+ ]
+}

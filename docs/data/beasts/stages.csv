@@ -1,0 +1,6 @@
+Name,Stage,OpensAtTier,LastMarks,OfOneKind,OfEveryKind
+"Stage1",1,1,0,0,0
+"Stage2",2,2,10,3,1
+"Stage3",3,5,30,8,2
+"Stage4",4,10,50,13,4
+"Stage5",5,15,50,13,4
