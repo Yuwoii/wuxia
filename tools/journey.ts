@@ -1,54 +1,44 @@
 /**
- * Does the way from tier 3 to tier 10 hold enough? Plays the chapters of docs/data/journey.csv against the price of the ladder.
- * Minutes and lessons in that file are guesses until a chapter exists. `npx tsx tools/journey.ts`, with a number for a person's lessons a minute,
- * walking and dying included.
+ * Is there enough that is new for a climb of this length? Adds up the first times in docs/data/journey.csv (places and chapters) and docs/data/pace.csv
+ * (everything else a typical player does in a tier) against the minutes each tier is meant to take. All minutes are guesses until people have played.
+ * `npx tsx tools/journey.ts`
  */
 import { readFileSync } from 'node:fs';
-import { effort, place, RANKS } from '../src/sim/cultivation';
 
-const [head, ...lines] = readFileSync(new URL('../docs/data/journey.csv', import.meta.url), 'utf8').trim().split('\n');
 const cells = (line: string) => [...line.matchAll(/(?:^|,)(?:"([^"]*)"|([^,]*))/g)].map((m) => m[1] ?? m[2]);
-const names = cells(head);
-const chapters = lines.map((line) => Object.fromEntries(cells(line).map((x, i) => [names[i], x])));
+function read(file: string) {
+  const [head, ...lines] = readFileSync(new URL(`../docs/data/${file}`, import.meta.url), 'utf8').trim().split('\n').map(cells);
+  return lines.map((line) => Object.fromEntries(line.map((x, i) => [head[i], x])));
+}
+/** Minutes for one of each, done for the first time. A style: find its door, pass its trial, first lessons in three skills, earn the finisher. */
+const EACH = { Styles: 56, Pockets: 8, Duels: 5, Storms: 4, Loads: 5, Road: 6, Scroll: 50, Fate: 10 };
+/** Lessons that plain fighting teaches a person in a minute. */
+const PACE = 110;
 
-const PACE = Number(process.argv[2]) || 110;
-/** Insight that waits at a gate is worth about half in the tier behind it, because worth jumps there. */
-const KEPT = 0.5;
-const today = (tier: number) => Array.from({ length: RANKS }, (_, r) => r).filter((r) => place(r).tier === tier - 1).reduce((sum, r) => sum + effort(r), 0);
-/** docs/JOURNEY.md, "Prices". Joins today's tier 2, and ends where today's tier 20 ends. */
-const proposed = (tier: number) => (tier <= 2 ? today(tier) : 3040 + 60 * (tier - 9) + 143 * Math.max(0, tier - 9) ** 2);
-
-function climb(label: string, price: (tier: number) => number, when: 'Tier' | 'OpensAt', list = chapters) {
-  const have = new Set<string>();
-  const done = new Set<string>();
-  let all = 0, free = 0, story = 0, spare = 0, longest = 0;
-  const row: string[] = [];
-  for (let tier = 3; tier <= 9; tier++) {
-    let paid = spare;
-    for (let found = true; found; ) {
-      found = false;
-      for (const c of list) {
-        if (done.has(c.Name) || Number(c[when]) > tier || (c.Needs && !c.Needs.split(';').every((x) => have.has(x)))) continue;
-        done.add(c.Name); have.add(c.Gives); found = true;
-        // A climax pays one level, a tenth of the tier.
-        paid += Number(c.Lessons) + price(tier) / 10;
-        story += Number(c.Minutes);
-      }
-    }
-    const missing = Math.max(0, price(tier) - paid);
-    spare = Math.max(0, paid - price(tier)) * KEPT;
-    all += price(tier); free += missing; longest = Math.max(longest, missing);
-    row.push(missing.toFixed(0).padStart(5));
-  }
-  const missed = list.filter((c) => !done.has(c.Name)).map((c) => c.Name);
-  console.log(`${label.padEnd(38)} ${row.join('')}   ${(100 * (1 - free / all)).toFixed(0)}% from chapters, ${((story + free / PACE) / 60).toFixed(1)} h${missed.length ? `, never open: ${missed}` : ''}`);
+const places = read('journey.csv');
+// The ending has no row of its own in the table of chapters: Nine Turns, the word, dinner.
+const story = new Map([[10, 40]]);
+for (const p of places) {
+  // The valley is walked over the first two tiers.
+  const minutes = Number(p.Minutes);
+  const parts: [number, number][] = p.Name === 'valley' ? [[1, 15], [2, minutes - 15]] : [[Number(p.Tier), minutes]];
+  for (const [tier, m] of parts) story.set(tier, (story.get(tier) ?? 0) + m);
 }
 
-console.log(`Lessons left for free choice in tiers 3 to 9, at ${PACE} a minute\n`);
-climb('today\'s prices, one chapter a tier', today, 'Tier');
-climb('proposed, one chapter a tier', proposed, 'Tier');
-climb('proposed, each as soon as it opens', proposed, 'OpensAt');
-climb('proposed, only what must be built', proposed, 'Tier', chapters.filter((c) => c.Build === 'must'));
-const sum = (f: (t: number) => number, a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => f(a + i)).reduce((x, y) => x + y, 0);
-for (const [name, f] of [['today', today], ['proposed', proposed]] as const)
-  console.log(`${name}: tiers 3 to 9 cost ${sum(f, 3, 9).toFixed(0)}, ${(sum(f, 3, 9) / PACE / 60).toFixed(1)} h of fighting alone. Tiers 10 to 20: ${sum(f, 10, 20).toFixed(0)}`);
+let spare = 0;
+const sums = [0, 0, 0, 0];
+console.log('tier  minutes  a level  a grade  lessons    places  the rest  first times');
+for (const row of read('pace.csv')) {
+  const tier = Number(row.Tier), minutes = Number(row.Minutes);
+  const here = story.get(tier) ?? 0;
+  const rest = Object.entries(EACH).reduce((sum, [name, each]) => sum + each * Number(row[name]), 0);
+  // What did not fit into a tier is still there in the next.
+  const fresh = Math.min(minutes, here + rest + spare);
+  spare = Math.max(0, here + rest + spare - minutes);
+  const at = tier <= 9 ? 0 : 2;
+  sums[at] += minutes; sums[at + 1] += fresh;
+  console.log(`${String(tier).padStart(4)}${String(minutes).padStart(9)}${(minutes / 10).toFixed(1).padStart(9)}${(minutes / 30).toFixed(1).padStart(9)}${String(minutes * PACE).padStart(9)}${String(here).padStart(10)}${rest.toFixed(0).padStart(10)}${`${((100 * fresh) / minutes).toFixed(0)}%`.padStart(13)}`);
+}
+const say = (label: string, all: number, fresh: number) => console.log(`${label}: ${(all / 60).toFixed(1)} hours, ${((100 * fresh) / all).toFixed(0)}% of them spent on something for the first time`);
+say('\nTiers 1 to 9', sums[0], sums[1]);
+say('Tiers 10 to 20', sums[2], sums[3]);
