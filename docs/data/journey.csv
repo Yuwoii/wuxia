@@ -1,9 +1,9 @@
-Name,Tier,OpensAt,Title,Place,Season,Verb,Kind,Minutes,Lessons,Needs,Gives
-two_names,3,3,Two Names on a Door,Ferry Valley: Upper Ferry,"Early spring, dawn rain",carry,full,55,1800,,
-high_water,4,3,High Water,Lantern Gorge,"First full moon of the year, night",ride,full,55,1800,,the Fourth Bridge
-sweepers,5,5,The Sweepers,Ferry Valley: the peak,"Early summer, white noon",fill,short,25,900,,paper
-nine_seals,6,5,Nine Seals,The Inkstone: the Academy,"Thaw, its first afternoon",evade,full,55,1800,,
-house_that_holds,8,6,The House That Holds,Round Hills,"Summer rain, late gold light",bind,new,70,2300,high_water,glue
-dark_night,7,7,A Dark Night,Lantern Gorge: inside the Unlit Tower,"Late summer, no lamp lit",reveal,short,25,900,,soot
-own_line,9,9,His Own Line,The Inkstone: the ink stick,"White dew, its first dawn",climb what turns,short,25,900,,inkstone
-ten_thousand,9,9,Ten Thousand Blows,The Fourth Bridge,"Autumn, one night",defend,short,25,900,dark_night;house_that_holds,ink
+Name,Tier,OpensAt,Title,Place,Season,Verb,Kind,Build,Minutes,Lessons,Needs,Gives,Teaches
+two_names,3,3,Two Names on a Door,Ferry Valley: Upper Ferry,"Turn of the year, sleet",carry,long,must,55,1500,,,Shoulder Charge
+high_water,4,3,High Water,Lantern Gorge,"First full moon of the year, night",ride,long,must,55,1500,,fourth_bridge,Breaker
+sweepers,5,4,The Sweepers,Ferry Valley: the peak,"First days of summer, white noon",fill,short,must,25,700,,paper,Leave It Blank
+nine_seals,6,5,Nine Seals,The Inkstone: the Academy,"Early summer, the high lake thaws last",get out from under,short,could,25,700,,,The Seal
+dark_night,7,7,A Dark Night,Lantern Gorge: inside the Unlit Tower,"Ghost Festival, no lamp lit",reveal,short,must,25,700,,soot,Lightless Step
+round_hills,8,6,The House That Holds,Round Hills,"Always the evening of the Dragon Boat festival",bind,long,should,70,1900,fourth_bridge,glue,The Cord
+own_line,9,8,His Own Line,The Inkstone: the ink stick,"White dew, first dawn",break your habit,short,must,25,700,,inkstone,Your Own Line
+ten_thousand,9,9,Ten Thousand Blows,The Fourth Bridge,"Autumn, one night",defend,short,should,25,900,soot;glue,,

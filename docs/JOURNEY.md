@@ -1,7 +1,7 @@
 # The middle: from tier 3 to the ending at tier 10
 
-*Draft, 2026-12-23. Design for the Unreal game, nothing of it is built. Five designers wrote papers, this page settles where they disagree. `CLIMB.md` says what each tier
-opens, `FATE.md` who the hero is, `LORE.md` owns names and story. Minutes, lessons and body counts are guesses until one chapter exists.*
+*Second draft, 2026-12-23. Design for the Unreal game, nothing of it is built, and phish has not judged it. Five designers wrote papers, three critics found 33 faults, and this page settles them.
+`CLIMB.md` says what each tier opens, `FATE.md` who the hero is, `LORE.md` owns names and story. Minutes, lessons and body counts are guesses until one chapter exists.*
 
 **The gap.** The first walk through the valley, the gorge and the Inkstone lifts a hero to the start of tier 3. The story ends at tier 10. In between there was only "paint a
 region deeper and fight again", which is the most common complaint about this genre: a new realm that changes nothing but the numbers.
@@ -12,174 +12,206 @@ region deeper and fight again", which is the most common complaint about this ge
 
 | Layer | What | Share of the climb |
 |---|---|---|
-| **Chapters** | Eight, each with one new verb, one place, one choice that stays | about two thirds |
-| **Doings** | Things a player picks freely: a load, a duel by appointment, a storm called on purpose, a contested road, the hanging scroll | the rest |
+| **Chapters** | Eight. Each has a new verb, a place, a choice that stays, and **a move that the hero keeps** | about half |
+| **Doings** | Picked freely: a duel by appointment, a load, a storm called on purpose, a contested road, the hanging scroll | the other half |
 | **Fighting on** | Any painting, any depth, as built | can replace all of it |
 
-**Everything stays.** Whatever was chosen, delivered or burnt is still there an hour later. That is the painter's way of building depth by layers (積墨), and here the player does it.
+**Everything stays.** What was chosen, delivered or burnt is still there an hour later. The painter builds depth by layers of ink, and here the player does it.
 
 ## The eight chapters
 
-| Tier | Chapter | Where and when | The new verb | The choice | |
-|---|---|---|---|---|---|
-| 3 | **Two Names on a Door** | Upper Ferry above the valley, early spring, dawn rain | **Carry** | Whose name stands on the roof beam | must |
-| 4 | **High Water** | The gorge in flood, first full moon of the year | **Ride** | Save the town's rice or its lamp oil | must |
-| 5 | **The Sweepers** (short) | The peak, early summer, white noon | **Fill in** the ground you stand on | Leave one courtyard blank, or paint it | must |
-| 6 | **Nine Seals** | The Inkstone in thaw, its first afternoon | **Get out from under** | To whom the lake belongs | could |
-| 7 | **A Dark Night** (short) | Inside the Unlit Tower, late summer, no lamp lit | **Reveal** | A dark night every month, or never again | must |
-| 8 | **The House That Holds** | Round Hills, the new region, summer rain | **Bind** | Who gets the key | should |
-| 9 | **His Own Line** (short) | The ink stick, first dawn at the lake | **Break your own habit** | Tell him it is good, or that it is his | must |
-| 9 | **Ten Thousand Blows** (short) | The Fourth Bridge, one autumn night | **Defend** | None. Whoever your choices kept stands beside you | should |
+One year, from New Year to the Double Ninth. No region comes twice running, and the third visit to one is always short, and indoors or up.
 
-Two chapters are open at a time wherever the story allows. Round Hills opens from tier 6 to whoever has done High Water, so nobody has to make three returns in a row.
-Long ones last 45 to 70 minutes, short ones 25. No region comes twice running, and none is walked more than twice in full: the third time is short, and goes indoors or up.
+| Tier | Opens at | Chapter | Where and when | New verb | The hero keeps | Build |
+|---|---|---|---|---|---|---|
+| 3 | 3 | **Two Names on a Door** | Upper Ferry above the valley, the turn of the year, sleet | Carry | **Shoulder Charge:** strike out of a sprint. Bowls over light foes, turns a shield aside | must |
+| 4 | 3 | **High Water** | The gorge in flood, first full moon | Ride | **Breaker:** a plunge throws the light ones up round you, and you rise with them | must |
+| 5 | 4 | **The Sweepers** | The peak, first days of summer, white noon | Fill in the ground | **Leave It Blank:** an Ink Shadow wipes every mark off the ground round you | must |
+| 6 | 5 | **Nine Seals** | The Academy, early summer, when the high lake thaws last of all | Get out from under | **The Seal:** a Last Stroke stamps the ground, and the next foe who steps on it stands still | could |
+| 7 | 7 | **A Dark Night** | Inside the Unlit Tower, Ghost Festival, no lamp lit | Reveal | **Lightless Step:** after an Ink Shadow nobody sees you for a breath | must |
+| 8 | 6 | **The House That Holds** | Round Hills, the new region, where it is always one evening | Bind | **The Cord:** tie two foes together. What shakes one shakes both | should |
+| 9 | 8 | **His Own Line** | The ink stick, first dawn at the lake | Break your habit | **Your Own Line:** put your five strokes in any order you like | must |
+| 9 | 9 | **Ten Thousand Blows** | The Fourth Bridge, one autumn night | Defend | The ink | should |
+
+Long chapters take 55 to 70 minutes, short ones 25. **The ending asks only for The Sweepers, A Dark Night and His Own Line**, because those hold the three treasures. "Build" says how badly we want to make a chapter, not what a player has to do.
+Whoever meets Suchen or Mo Lin early gets the treasure at the next shrine once the tier for it is reached. No kept move needs a new button, and none opens a gate or a shortcut. They count towards the 25% that builds may differ.
+**Every chapter has two minutes of plain excess**: thirty bandits, a terrace full of monks, a captain who once was a wall and now kneels at first sight.
 
 ### 1. Two Names on a Door
 
-Behind a rockfall in the valley lies Upper Ferry, the village the White Sleeves came from. It was painted back out of other people's memory, so every door has two names and two families.
-**You are a porter again.** Three people carry a ridge beam uphill through three ambushes. Under the beam you cannot jump, but when you turn, it sweeps eight metres.
-At the top, on the raised beam, waits Pei, who is loyal and knows only his own. Whoever falls off has lost.
-*New habit:* the **doorman**, who carries the door of his lost house. Cuts from the front bounce. Dodge through him.
-*What stays:* the name on the beam, smoke over Upper Ferry, and no more bandits on that road.
+Behind a rockfall lies Upper Ferry, where the White Sleeves came from. It was painted back out of other people's memory, so every door has two names and two families. New couplets go up at New Year, and nobody agrees whose.
+**You are a porter again.** You carry a ridge beam uphill through three ambushes. Under it you cannot jump, but when you turn, it sweeps eight metres and everybody on it. At the top, on the raised beam, waits Pei, who is loyal and knows only his own. Whoever falls off has lost.
+
+- *New foe:* the **doorman**, who carries the door of his lost house. Cuts from the front bounce. Dodge through him.
+- *Choice:* whose name stands on the beam. The one you name keeps the road for you from then on, the other sends a challenger.
 
 ### 2. High Water
 
-The ice you freed at the lake breaks, and the gorge fills seven metres deep. The way leads over roofs and boats. Two barges tear loose, one with the town's rice and one with its oil. You drop onto one and fight along it. The other is lost.
-Uncle Dao counts one plank too many, and it is sticky and amber. It leads to the pier of the **Fourth Bridge** that only Mother Ha remembered. A drowned man holds that pier: Yuan, her boy with the kite, who has waited sixty years for a girl. Spared, he asks whether anybody is still over there.
-*New habits:* **rope hands**, who pull a rope taut at your knees (jump, do not dodge), and the drowned, who drag you with the current.
-*What stays:* what the town eats or how it is lit, and one end of a bridge.
+The ice in the river breaks and the gorge fills seven metres deep, on the night of the lamps. The way leads over roofs and boats. Two barges tear loose, one with the town's rice, one with its lamp oil. **You drop onto one and fight along it for 380 metres. The other is gone for good.**
+One plank too many on the high bridge leads to the pier of the **Fourth Bridge**, which only Mother Ha remembers. A drowned man holds it: Yuan, who had a kite, and was on his way to somebody on the other side when the bridge was pulled in. The drowned go free by taking another in their place. In sixty years he never has. His blows go out and come back like tides.
+
+- *New foes:* **rope hands**, who snap a rope taut at your knees (jump, do not dodge), and the drowned, who drag you with the current.
+- *Choice:* with the rice, porters block one end of the bridge in the last chapter. With the oil, you can set the river alight there.
 
 ### 3. The Sweepers
 
-Suchen has stopped. Nobody told his monks. They aim at your floor and never at you, so you ink your own footing.
-**Suchen, "No Room":** he has learned that empty needs full. Ink floods the peak, and one white patch is safe, with him in it. Then two patches, one each. At last he sits down, and whoever strikes gets it back. *Do nothing for three seconds, and he bows.* He gives the paper.
-*New habit:* the **held blow**, a raised sword that waits for you to flinch.
+Suchen has stopped. Nobody told his monks. They aim at your floor and never at you, so you paint your own footing.
+**Suchen, "No Room".** He has learned that empty needs full. Ink floods the peak, one white patch is safe, and he stands in it too. Then two patches, one each. At last he sits down, and whoever strikes gets it back. *Do nothing for three seconds, and he bows.* This is the only fight in the game that is won by not striking.
+
+- *New foe:* the **held blow**, a raised sword that waits for you to flinch. A stamp of the heel always comes just before it falls.
+- *Choice:* leave one courtyard blank, where no storm ever finds you, or paint it, and a garden with a duelling ground grows there.
 
 ### 4. Nine Seals
 
-A saved picture is worth owning. Red squares as large as fields fall from the sky, and what is stamped may not change: no herb opens, no sword flies over it. Each stamp has an owner, and it fades when he falls.
-The way goes straight over the lake on drifting floes to the Academy, which had been under snow. There waits the Connoisseur, who loves a thing without leaving it room. He ends as keeper of the margins.
-*New habit:* **three beats**, blows from three sides in time with a clapper that plays them first.
+A saved picture is worth owning. Red squares lie on the courts of the Academy, and inside them no herb opens and no technique works. Each belongs to somebody, and a heavy foe who is lured through one breaks it.
+**Quan Shou, the Connoisseur,** loves a thing without leaving it room. He stamps where you stand, and every stamp makes the court smaller for him as well. Shut him in with his own seals. He ends as keeper of the margins.
+
+- *New foes:* **three beats**, blows from three sides in time with a clapper that plays them first.
+- *Choice:* the lake belongs to the students, who then teach a twist, or to whoever looks, and travellers with duels come.
 
 ### 5. A Dark Night
 
-Song Wan has slept. The guild votes for one night without lamps, and the forgotten come up the river for their names. A nameless one cannot be hurt until lamplight shows who it was, and then many of them simply bow.
-Up the Unlit Tower from inside, one lamp in hand. Light a floor and fight, or slip past.
-**Song Wan, "Your Shift":** rested, quick, enjoying herself. One lamp passes between you by deflection. Whoever holds it sees every mark and has no techniques. When three lamps fail at once you may run for the best one, or tend one for her: she stops, laughs, and kneels twice as long. She gives the soot.
-*New habit:* the **high moth**, five metres up. Go and get it.
+Song Wan has slept. The guild votes for one night without lamps, and the forgotten come up the river for their names. A nameless one cannot be hurt until light shows who it was, and then many of them simply bow.
+**Song Wan, "Your Shift".** Rested, quick, enjoying herself. The fight is a chase up the Unlit Tower: she puts lamps out ahead of you, you light them behind her. Whoever stands in light is seen and strikes hard, whoever stands in the dark strikes first. On the roof one lamp is left for both. She gives the soot.
+
+- *New foe:* the **high moth**, five metres up. Go and get it.
+- *Choice:* a dark night every month, with its own foes and stars, or never again.
 
 ### 6. The House That Holds
 
-*What holds must also let go.* Red sandstone, tea terraces, and round earth houses with one gate, from the hills of Fujian, in summer rain, everything shining like resin. It was never rubbed out. It was **kept**. When the white came, the great house took everybody in, shut its gate and pulled in the bridge.
-That was sixty years ago, and dinner has not ended.
+**Round Hills** is the only new region before the ending: red sandstone towers, tea terraces, and one great round house of rammed earth, in summer rain, everything shining like resin. Sixty years ago the first white came, here at the edge.
+The house took everybody in, shut its one gate and pulled in the bridge, on the evening of the Dragon Boat festival. **It has been that evening ever since.** Nobody has aged, dinner has not ended, and everybody wears a five-coloured thread that is tied to somebody else.
+Since the hour never changes, the region can open at any time of the player's year.
 
-- **What only this place does:** the button that paints bridges throws a **cord** here, for eight seconds. You to a rock: lean back and be flung. Foe to foe: they share their balance, so shake one and both kneel. Foe to you: you are held too, and any cut frees both.
-- **Set piece, the dinner:** sixty round tables, and nobody strikes a person who is eating. Every bowl heals and lays a cord on you. *Stay*, or *Stand up*. Stand, and you run up four galleries and round the roof while doors close behind you.
-- **Boss, Lian Shouyuan,** nearly ninety, head of the house: holding that forgot letting go. On her cord hangs Cousin Six, the huge gatekeeper who has never been outside. Near each other neither stays down, so part them. She ties you to her people: tie them to each other. At last all the cords of the house hold her up, and grow back when cut.
-  **Lower your guard and stand still while she pulls,** and she has nothing to pull against. *"I counted them every night. I never asked if they were full."*
-- Then her daughter Qiao walks out to the pier. "You are late." "So are you." Yuan lets go.
-- The house gives the **glue**. It is no fifth treasure: soot and glue *together* are the ink.
-- *New habits:* the **charging ox**, which runs until something stops it, and the **mender**, who glues a fallen foe together unless touched.
+- **The cord.** The button that paints bridges throws a cord. You to a rock: lean back and be flung. Foe to foe: they share their balance. Foe to you: you are held too, and any cut frees both. Afterwards the hero can tie two foes together anywhere.
+- **The dinner.** Nobody strikes a person who is eating. Every bowl heals, and lays a thread on you. *Stay*, or *Stand up*. Stand, and you run up four galleries and round the roof while the doors close behind you.
+- **Boss: Lian Shouyuan,** head of the house: holding that forgot letting go. She ties you to her people: tie them to each other. All the threads of the house hold her up, and grow back when cut. *Lead her cord round the gate post, and her own pull brings the gate down.* She is spared.
+  "I counted them every night. I never asked if they were full."
+- *Then the pier:* the gate is open, and her daughter Qiao walks across the Fourth Bridge, as young as on that evening. Mother Ha, who carried their notes as a girl, is old, and comes to see it. "You are late." "So are you." Yuan lets go of the pillar.
+- *New foes:* the **runaway cart**, which two men push and nobody can stop, and the **mender**, who glues a fallen foe together unless touched.
+- *Choice:* the gate stays open, or gets a key, and you say who keeps it.
 
-If this region is cut, Old Song hands over a jar, and the last chapter is fought at the lamp town. The story still holds.
+She gives the **glue**. It is no fifth treasure: soot and glue *together* are the ink. Until the region is built, Old Song hands over a jar at tier 9, and Qiao comes to the pier all the same.
 
 ### 7. His Own Line
 
-Mo Lin has built a mill round the ink stick, and the tower turns while you climb.
-**Mo Lin, "Not Twice":** he has sworn off copying, for both of you. An opening used twice running comes back at you in ink. One he has not seen for a while passes his guard. In the end he drops every copy, and his last phase is three clumsy blows that nobody has ever seen, with long warnings. He gives the inkstone.
-*New habits:* wolves **under the ice**, and **empty outlines** beside a true one. Only the true one leaves prints.
+Mo Lin lives on the ink stick now, among everything he ever copied.
+**Mo Lin, "Not Twice".** He has sworn off copying, for both of you. An opening that you use twice running comes back at you as a stroke of ink. One he has not seen for a while passes his guard. In the last phase he drops every copy: new blows, fast and fair, that nobody has ever seen. He gives the inkstone.
+
+- *New foes:* wolves that sink into pools of ink and rise below you, and **empty outlines** beside a true one. Only the true one leaves prints.
+- *Choice:* tell him it is good, and he paints on in public, or that it is his, and he sends you a new duel now and then.
 
 ### 8. Ten Thousand Blows
 
-The ink is pounded on the Fourth Bridge, between the soot of one side and the glue of the other. Old outlines come for it over both ends. No boss. Porters, monks, students, the house, the drowned: **those you were good to come, and those you were not do not.** Nobody is needed to win. Then Nine Turns, and the ending as built.
+The ink is pounded on the Fourth Bridge, soot from one side, glue from the other. The pestle is the pole that you have carried since tier 3, and it splits that night. Tao cuts the good half down for the brush. Old outlines come for it from both ends. No boss, 25 minutes, the most foes at once in the whole story.
+**Those you were good to come, one event each:** porters block an end with the beam, monks sweep a whole wave off its feet, the drowned pull three under, one rival fights beside you. If nobody comes, both ends stay open. Harder, and still to be won alone.
+Then a quiet hour: a shrine, the open road, no fight that has to be fought. Only after that Nine Turns, and the ending as built.
 
 ## The doings
 
-| From | What | With your hands | Why the tenth differs from the first | |
+| From | What | With your hands | Why the tenth differs from the first | Build |
 |---|---|---|---|---|
-| 3 | **Load** | The pole is on your shoulder: run, but no sprint and no flight. Set it down to fight | Every load is another rule for your feet: salt hates water, tiles hate hard landings, a lit lamp hates a dodge, bees hate running. **What arrives stays** | should |
-| 4 | **Duel by appointment** | A note on a door. You choose place and hour, salute, and fight alone | They prepared for what beat them, and the note says so | must |
-| 5 | **Storm on purpose** | Carry your cloud to a ground you chose, and sit. Bolts strike foes and iron too | The ground decides its shape, and what is struck stays struck | should |
-| 6 | **Contested road** | Five posts. Take one for a house, for the other, or for nobody | The losers bring what they lacked. All five held, and that road is over for good | could |
+| 4 | **Duel by appointment** | A note on a door. You choose place and hour, salute, and fight alone. The five masters, three rivals, and proud people you spared | They come with a new move of their own. Win, and it is yours to try | must |
+| 3 | **Load** | The pole on your shoulder: run, but no sprint and no flight. **Each load is a weapon:** bees for whoever strikes you, iron that calls lightning, a bell stone that stuns. Four minutes | **What arrives stays:** a roof to run on, a bell, herbs. Three loads at first | should |
+| 5 | **Storm on purpose** | Call a full cloud at a shrine you chose. Bolts strike foes too | The ground decides its shape, and what is struck stays struck | should |
+| 6 | **Contested road** | Five posts. Take one for a house, for the other, or for nobody | The fights grow. All five held, and that road is over for good | could |
 | 7 | **Hanging scroll** | Sixty short fights, a mark every five | At each mark you choose two twists of three | should |
 
-A load has no clock, no slow companion and no marker, only the question which way to go with this on your shoulder. All doings are meant to teach about as much a minute as plain fighting, so none of them is the only sensible one.
-Night visits into houses were a sixth and are cut for now: they need rules for sneaking that nothing else uses.
+All are meant to teach about as much a minute as plain fighting. Chapters teach less a minute, and pay in moves, places and treasures. Never doing a doing is fine.
 
-**How each system is met.** On the day it starts to matter, and by a person. Lan feels your pulse at tier 3. At tier 4 a man called Fifth Qian kneels on a sack of salt with your own brotherhood's knot on it. At tier 5 a small cloud follows you home, people take in the washing,
-and Rong the watchman politely asks you to stand elsewhere. At 6 two houses want the road you walk every day. At 7 somebody rests where you rest, because your bribe took his place. At 8 blind Liu says "you breathed left again", and at the next shrine sits somebody who breathes left.
-*FATE.md opens birth all at once in tier 2. This page only gives it scenes, and that page decides when.*
+**For the curious: three pockets in each region**, five to ten minutes each, never marked and never needed. Behind each stands one thing: a master, a foe that lives nowhere else, a sword's deed, a dye or a cut for the wardrobe. The five hidden masters sit in such places already.
+
+**How each system is met.** On the day it starts to matter, and by a person. When birth, storms and bribes begin is settled in `FATE.md`. The scenes: Lan feels your pulse. Fifth Qian kneels on a sack of salt with your own brotherhood's knot on it.
+A small cloud follows you home, people take in the washing, and Rong the watchman politely asks you to stand elsewhere. Two houses want the road you walk every day. Whoever bribed a door meets the one whose place that was. Blind Liu says "you breathed left again", and at the next shrine sits somebody who breathes left.
 
 ## Enemies
 
-**Twelve new habits, one new skeleton.** New habits come mostly from old bodies under orders:
+Twelve new foes and habits, nearly all on bodies that exist already. They grow by company:
 
 - **A band** is bodies, a place and one order from a captain with a flag: cover, ring, run for the gong, beat, give way, carry (an archer riding a stone guardian). When the captain falls, all lose four seconds.
-- **Three rivals** come back at 5, 7 and 9, first alone, then as captains with the order that last beat *you*. The third time your own deed decides: spared, he stands beside you.
-- **Two promises:** every blow that touches you can be deflected, and every warning is seen **and** heard at least 0.4 s ahead.
-- **Show the climb once a tier:** a foe that used to be a wall kneels at first sight. One minute, then on.
+- **Three rivals** come back at 5, 7 and 9. The third time your own deed decides: spared, one stands beside you.
+- **Only the heart demon and Mo Lin turn your own style against you.** Everybody else brings something of their own.
+- **Every blow that touches you can be deflected, and every warning is seen and heard** at least 0.4 s ahead.
+- Story foes on the road stand 0 to 6 ranks below the player, whenever the chapter is played, and bosses at the same rank.
 
-| | New for the middle | Reused |
+| | New for the middle | Must exist first |
 |---|---|---|
-| Skeletons | The ox. It also grazes in every field | human, wolf, heavy stone, moth, blob, snake |
-| Human bodies | Pei, Yuan, the Connoisseur, Lian Shouyuan, Cousin Six, 3 rivals with a face of their own, 4 outfits | three rematch bosses, five masters, all foes |
-| Animations | about 90: 62 for foes and bosses, 12 for set pieces, 14 for doings. Perhaps half can be bought | everything the first walk needs |
-| Land | Round Hills, half the size of a region. Upper Ferry, the Academy, the Fourth Bridge, one tower floor | three regions |
+| Not human | none | wolf, stone guardian, moth, blot, snake |
+| Human | Pei, Yuan, the Connoisseur, Lian Shouyuan, Qiao, 3 rivals: faces and clothes, one skeleton | all other foes, 3 bosses, 5 masters |
+| Animations | about 120, with the snake's versions. Perhaps half can be bought | the hero's own, about 120 |
+| Land | Round Hills: two scenes and one great house. One scene each for Upper Ferry, the Academy court and the Fourth Bridge. One tower floor, used again | three regions |
+| Rules | loads, a moving floor, ground that is wiped, seals, light and dark, the cord, bands under orders | the fight |
 
-**None of the first walk exists in Unreal either.** About ten bodies and three regions come before most of this page.
+## As a snake
 
-## A snake in the middle
+Every chapter must be crossed by a snake before it counts as made. Its kept moves and what grows on it between tiers 5 and 10 belong to the beast thread.
 
-It crosses all of it: swims the flood, winds round the ridge beam and sweeps with its tail end, lies along a painted line as its ink, climbs the dark tower by the centre post with the lamp in a coil. In Round Hills **it is the cord**: a loop on each of two foes. A load costs it length, two metres wound round the crate.
-Its own crate was on the way to that house, for the glue pot. *"You were expected."* The pot is cold. The glue comes from antlers, which deer shed by themselves.
+| Chapter | The snake |
+|---|---|
+| Two Names | Two loops round the beam, the tail end sweeps. Pei is wound off it |
+| High Water | Swims, bites from below the barge's edge, and may take the river the whole way |
+| The Sweepers | Too long for the patch: pile up, or wind the only post, which is Suchen |
+| Nine Seals | Long enough to lie across two seals at once and break them |
+| Dark Night | Feels warmth in the dark. Up the centre post, a lamp in a coil |
+| Round Hills | **It is the cord:** a loop on each of two foes. Its crate was on the way to this house, for the glue pot. "You were expected" |
+| His Own Line | Two bites are one opening. Wind, spit, spring and pile are others |
+
+The glue that is given comes from antlers, which deer shed by themselves.
 
 ## Two players who say no
 
-- **"I only want to fight."** *Fight on* stays the first line at a shrine. Fights alone give every lesson, in about three hours at the prices below. The treasures wait.
+- **"I only want to fight."** *Fight on* stays the first line at a shrine. Fighting alone gives every lesson, in about three hours at the prices below. The three chapters with treasures wait for the day the player wants the ending.
 - **"I hate sects."** The road has a third side, nobody's. Whoever belongs to nobody is challenged by everybody.
 
 ## Prices
 
-`npx tsx tools/journey.ts` adds up `docs/data/journey.csv`. A lesson is the worth unit of a foe of your own rank.
+`npx tsx tools/journey.ts` plays `docs/data/journey.csv` against the ladder. A lesson is the worth unit of a foe of your own rank.
 
-| | Tiers 3 to 9 cost | Paid by chapters | Hours to the ending from tier 3 |
+| | Tiers 3 to 9 cost | From chapters | From tier 3 to the ending |
 |---|---|---|---|
-| Today | 27 700 | 52% | 8.7 |
-| **Proposed** | **20 000**, from 2680 rising by 60 a tier | 68% | 7.1 |
+| Today | 27 700 | 43% | 7.5 hours |
+| **Proposed** | **20 000** | 54% | 6.5 hours |
 
-Both at 110 lessons a minute, a guess for a person. **The rule matters more than the number: content sets the price.** A tier costs what its finished chapter pays, and a little more. A climax pays a whole level. No fight ever asks for more rank than the road to it pays.
-All 600 ranks stay. Nothing is changed in the game until phish has played one chapter.
+At 110 lessons a minute, a guess for a person. At 60 it is 7.6 hours. Pockets, looking around and the three first walks come on top. **The rule matters more than the number: content sets the price.** If a chapter falls away, the price of its tier falls too.
+
+- **A climax pays one whole level**, once for each chapter, at the player's own height. The built reward for a first win at a new depth stays at an eighth, or it could be farmed.
+- No fight asks for more rank than the road to it pays.
+- **The curve**, by tier *t*, with *k = t − 9*: tiers 1 and 2 as today, 3 to 9 cost 3040 + 60*k*, from 10 on 3040 + 60*k* + 143*k*². That joins both ends without a leap and leaves the last tier as it is. A critic tried it on a copy: only the exported tables change.
+- All 600 ranks stay. **Nothing is changed in the game until phish has played one chapter.**
 
 ## How a return is built
 
-1. **The ground never changes.** Before a region is built, all its visits are drawn on one map: closed gate, second path, high-water line. A route that was not planned from the first day is dear later.
-2. Light, weather and people are cheap. One bigger change for each visit, such as high water.
-3. **Is it a chapter or a repaint?** One "no" means repaint. Does the hand do something it did not do here before? Would the old way through fail? Can somebody say why the place changed, in one sentence with a person in it?
-4. **At most 40% of the way** was walked before, and never in the old order.
-5. Light has to stay live. Baked light would make every visit pay for its own light again.
+1. **All visits to a region are drawn on one map before it is built**: closed gate, second path, high-water line, the barge's channel, the inside of the tower. The ground never changes afterwards. A route that was not planned from the first day is dear.
+2. Light, weather and people are cheap. One bigger change for each visit, such as high water. A chapter's flood ends with the chapter.
+3. **What stays** from choices and doings is a small thing without collision and one flag in the save, a dozen for each region at most. Only chapters switch the region.
+4. **Chapter or repaint?** One "no" means repaint. Does the hand do something it did not do here before? Would the old way through fail? Can somebody say why the place changed, in one sentence with a person in it?
+5. Light has to stay live. Baked light would make every visit pay for its own light again, so in `UNREAL.md` it should be the last way out.
 
 ## Order of making
 
-| | Step | What phish plays |
+Each step is played by a bot and by phish, as a swordsman and as a snake.
+
+| | Step | What it tells |
 |---|---|---|
-| 1 | **The return test**, right after the fight of the proof: the same 150 m at night in rain, one path closed, one open, the doorman, and a salt load | The same place again. Does it feel new? |
-| 2 | Two Names on a Door, with the finished valley | Tiers 1 to 3, a whole evening |
-| 3 | The Sweepers, one duel by appointment, Fifth Qian | Tiers 1 to 5 in one region |
-| 4 | First walks of the gorge and the Inkstone, then the small ending | A whole game from start to end |
-| 5 | **His Own Line**, before the rest of the middle, because rushed last stretches are what this genre is blamed for | The way into the ending |
-| 6 | High Water and A Dark Night | |
-| 7 | Round Hills and Ten Thousand Blows | |
-| 8 | Nine Seals, the contested road | |
+| 1a | **The return test**, after phish's yes to the fight: the proof's 150 m at another hour, one path closed, one open, the doorman | Does the same place feel new? **The whole middle rests on this** |
+| 1b | One load through the same scene | Is carrying fun? If not, loads are cut, and the beam stays |
+| 1c | Grey boxes: a moving floor, a cord between two bodies, the beam | Can we make the three hard things? |
+| 2 | The valley, then Two Names on a Door | Tiers 1 to 3 |
+| 3 | The Sweepers, one duel, Fifth Qian | Tiers 1 to 5 in one region |
+| 4 | The gorge. Then the Inkstone. Then the small ending | A whole game from start to end, with low prices for the tiers that have no chapter yet |
+| 5 | His Own Line, before the rest, because rushed last stretches are what this genre is blamed for | |
+| 6 | A Dark Night, then High Water | |
+| 7 | Round Hills: the great house first, terraces and sling route after | |
+| 8 | Ten Thousand Blows, Nine Seals, the contested road | |
 
-**The whole middle rests on step 1.** We found no loved action game whose middle is mostly returns. If the return test fails, cut chapters with their price, and do not thin them all.
+**We found no loved action game whose middle is mostly returns.** If the return test fails, drop whole chapters with their price instead of thinning them all, and spend the work on a second new region.
 
-## Hardest parts, tried first with grey boxes
+**Cut first:** Nine Seals · the contested road · the terraces of Round Hills · Ten Thousand Blows · Round Hills whole.
+**Hold on to:** the beam, the barge, a move from every chapter, the pier, and that everything stays. In Round Hills, the dinner.
 
-Fights on moving floors (barge, floes, tower). A cord between two bodies and the hero with one camera. A load on the shoulder: escorts are hated, and this is one until it is proved to be fun.
+## Open
 
-**Cut first:** Nine Seals · the contested road · the turning of the tower · Cousin Six on the cord, so that Lian fights alone · Round Hills whole.
-**Never cut:** the beam, the barge, the dinner, Yuan and Qiao, and that everything stays.
-
-## To check before it is quoted
-
-The faithful man at the bridge pillar comes from Weisheng in the *Zhuangzi*, and old ink makers' glue from antlers. Both were seen only in excerpts.
+- Names and story are agreed with the lore thread, and not yet judged by phish or a native reader.
+- `CLIMB.md` still gives the first walks to tiers 3 and 4 and the ending to 3:12. Its calendar of what opens stays right, its clock does not.
+- The man who waits at a bridge pillar comes from Weisheng in the *Zhuangzi*, which the lore thread has checked. That old ink makers used antler glue is not confirmed, so the game does not quote it as a fact.
+- The long papers are in the project's shared folder under `journey/papers/`.
