@@ -33,7 +33,7 @@ The human story begins with a man who picks a load up. This one begins with **th
 
 **The ending** (tier 10). The same way and the same gifts as for people. The scratches in the rock under the sword are a riddle to them and a track to you: the last thing that your parent wrote. The last blow strikes true, and the skin that it cuts is empty, because you have shed.
 The dragon in the sky is **the old snake**, which finishes its own shedding. You do not become one there: the first dragon forms wait at tier 18.
-For the other four beasts this last scene still has to be written, since only the snake reads that track as its parent's.
+The other four can read the track too, as the last words of the snake that their old ones knew. The last blow then hits the fox's illusion, the tiger's shed winter coat, the husk that the spider has moulted, or a cloud of the bird's old feathers.
 
 There is no fox seductress and no White Snake of the lake.
 
@@ -366,7 +366,7 @@ A few wing-beats, given back by any perch. Enemies who are looked down on for to
 | II | **Rain Calling Dove** | Tile Sparrow | Sing from the roof of the Wild Ferry inn | Keep Strike pressed to call twice: mark enemies within **7 m**, then **Interrupt** attacks that would land within **0.25 s**<br>Second Call: **AoE**, 7 m radius. **Balance damage 2.6x**. Dive: **Single target**, where you land. **Damage 3.6x**. **Balance damage 3x** (from full height) |
 | III | **Ghost Owl** | Iron Claw Harrier, Black Swallow | Defeat 5 enemies who have not seen you | Call to reveal all enemies within **9 m**. An enemy who turns his head cannot guard against your dive<br>Dive: **Single target**, where you land. **Damage 5.2x**. **Balance damage 3x** (from full height) |
 | III | **Sparrow Clam** | Black Swallow, Rain Calling Dove | Fall from the high bridge into the gorge's river and sink | Rise on a bubble, then press Guard to dive in your shell. You are **Invincible** until your qi runs out. Opening the shell hits enemies around you<br>Shell Snap: **AoE**, 2 m radius. **AoE damage 3x**. **Balance damage 2x**. Dive: **Single target**, where you land. **Damage 4.2x**. **Balance damage 3x** (from full height) |
-| III | **Star Bridge Magpie** | Rain Calling Dove, Black Swallow, Iron Claw Harrier | Cross the gorge on the backs of your mist birds | **Hold** Jump for **0.5 s** in the air to build a nest, up to 2. Each nest is a perch<br>Dive: **Single target**, where you land. **Damage 5.2x**. **Balance damage 3x** (from full height) |
+| III | **Star Bridge Magpie** | Rain Calling Dove, Black Swallow, Iron Claw Harrier | Cross the gorge on the backs of your shadow birds | **Hold** Jump for **0.5 s** in the air to build a nest, up to 2. Each nest is a perch<br>Dive: **Single target**, where you land. **Damage 5.2x**. **Balance damage 3x** (from full height) |
 | III | **One-Legged Bifang** | Iron Claw Harrier, Rain Calling Dove | Fly through the fires of 3 beacons | Fly through a flame. For **12 s**, each wing-beat drops a fire, **1 m radius**, that lasts **3 s** and causes **Burn**<br>Dive: **Single target + AoE**, 3 m radius. **Damage 2.9x**. **AoE damage 1.7x**. **Balance damage 3x**. **AoE balance damage 1.8x** (from full height) |
 | IV | **Paired Wing Bird** | Ghost Owl, Star Bridge Magpie | Defeat 2 enemies in 1 pass | Dive on an enemy while your other half dives from the opposite side. He can guard against only 1 of you<br>Dive: **Single target**, where you land. **Damage 5.2x**. **Balance damage 4x** (from full height) |
 | IV | **White-Beaked Jingwei** | Star Bridge Magpie, Sparrow Clam | Drop 1 pebble into the black lake | Strike in the air to drop a stone. Stones on the ground **Stun 0.5 s**. 7 stones make a perch<br>Stone Drop: **Single target + AoE**, 3 m radius. **Damage 3.5x**. **AoE damage 1x**. **Balance damage 3x**. **AoE balance damage 0.9x** (from full height) |
@@ -388,7 +388,7 @@ A few wing-beats, given back by any perch. Enemies who are looked down on for to
 | 4 | Spirit Beast | First growth. Trust: a dog shows how much the people of a region trust you. People kneel to you from tier 2 on. Trail: Carp Style |
 | 5 | Spirit Markings | Evolution, and the first great forms. The sleeping court on the peak opens. Trail: White Crane Style |
 | 6 | Human Form | Second growth. You can take human form if you ask someone who trusts you. Trail: Quill Boar Style |
-| 7 | Night Eyes | Evolution. The lamp loft of the Unlit Tower opens. Trail: Moth Style |
+| 7 | Night Eyes | Evolution. The Unlit Tower in Lantern Gorge opens. Trail: Moth Style |
 | 8 | Inner Core | Third growth. Trail: Cicada Style |
 | 9 | Demon General | Evolution: your body for the ending. You meet a rival who has followed your tracks since tier 5. The Black Rock in the lake opens. Trail: Ant Style |
 | 10 | Heavenly Eye | Your Heavenly Eye opens, and you can read the word on the peak. The ending |
@@ -416,7 +416,7 @@ The demon in your own shape comes when [`FATE.md`](FATE.md) sends it, as for peo
 | Bird | **Proud Crest:** Land on a perch to keep enemies within **4 m** from guarding against your dive for **2 s** | **Night Feathers:** After gliding for **2 s**, your first dive counts as **Unseen** | **Silk Leash:** Fly past an enemy within **2 m** to **Pull** him behind you for **2 s** |
 
 **What the chapters give** ([`JOURNEY.md`](JOURNEY.md), tiers 3 to 9) hangs on moves that every beast has: a strike out of a sprint, a blow from above, a last-moment dodge, a Last Stroke, the plain chain. So each gift is one rule for all beasts, with one
-line of its own for the snake: [`kept.csv`](data/beasts/kept.csv). In Round Hills the snake already **is** the cord, so there the tie learns to hold without it. *"You were expected. For lunch, sixty years ago."*
+line of its own for the snake: [`kept.csv`](data/beasts/kept.csv). In Round Hills the snake already **is** the cord, so there the tie learns to hold without it. *"The cook ordered a snake sixty years ago. You are late."*
 
 ## Getting about
 
