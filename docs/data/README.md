@@ -3,6 +3,11 @@
 For the rebuild in Unreal Engine (phish, 2026-12-23). Written by `npm run export` from the browser game, so do not edit the files here by hand: change the game, export again, and
 `tests/export.test.ts` fails when the two differ. Nothing of this has been imported into Unreal yet.
 
+## What the player reads
+
+phish (2026-12-23) finds the Chinese characters on the screen too many. So show `Title` and keep the menus, health bars and messages in English. The Chinese names stand apart, in the columns `Han`, `FromHan`,
+`MoveHan` and `Seal` and the fields `han` and `seal`: they are for the landscape and a few big moments, never needed to understand a screen. Write large numbers in English too, as `spelled` in `checks.json` does.
+
 ## Files
 
 Each `.csv` is meant for one DataTable: the first column is the row name, and the header names are the properties of the row struct. Text is UTF-8 and quoted. **Tiers, levels, grades and realms count from 1 in
