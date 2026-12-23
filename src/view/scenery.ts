@@ -153,7 +153,7 @@ function water({ terrain: t, region }: Land, mirror: Mirror | null) {
         vec3 color = mix(uShallow, uDeep, smoothstep(0.0, 6.0, vDepth));
         color *= 0.9 + a * 0.25;
         float eye = distance(vWorld, cameraPosition);
-        color = mix(color, vec3(0.05, 0.06, 0.075), line * broken * 0.7 * exp(-eye * 0.012));
+        color = mix(color, vec3(0.05, 0.06, 0.075), line * broken * 0.7 * exp(-eye * 0.034));
         float lap = vDepth + (b - 0.5) * 0.9 + sin(uTime * 0.8 + p.x * 0.2) * 0.12;
         color = mix(color, uShallow * 0.4 + vec3(0.65, 0.6, 0.53) * dot(uShallow, vec3(0.61)), smoothstep(0.75, 0.35, lap) * 0.75);
         #ifdef MIRROR
@@ -823,13 +823,13 @@ export class Scenery {
     const town = TOWNS[region.id];
     const rng = makeRng(9);
     const full = detail >= 1;
-    const leaf = inkMaterial({ vertexColors: true, wind: 0.42, side: THREE.DoubleSide, wash: 0.3 });
-    const wood = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.3, snow: winter });
-    const stone = inkMaterial({ color: '#928f86', strokes: 0.5, wash: 0.4, snow: winter });
+    const leaf = inkMaterial({ vertexColors: true, wind: 0.42, side: THREE.DoubleSide, wash: 0.3, parts: true });
+    const wood = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.3, snow: winter, parts: true });
+    const stone = inkMaterial({ color: '#928f86', strokes: 0.5, wash: 0.4, snow: winter, parts: true });
     const blade = inkMaterial({ vertexColors: true, wind: 14, side: THREE.DoubleSide, bare: full });
     const tufts = new Scatter(tuftGeometry(), blade, 78);
     const pines = [21, 22, 23].map((s) => new Scatter(pineGeometry(s, full, mood.needles), wood, 330, true));
-    const petal = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.2, side: THREE.DoubleSide });
+    const petal = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.2, side: THREE.DoubleSide, parts: true });
     const plums = [31, 32].map((s) => new Scatter(valley || winter ? plumGeometry(s, mood.blossom, full) : mapleGeometry(s, mood.blossom, full ? 2.2 : 1.3), petal, 200, true));
     // Among the maples of the gorge stand a few yellow ginkgos, and by the houses persimmons.
     const others = valley || winter ? [] : [ginkgoGeometry(51, full), persimmonGeometry(52, full)].map((g) => new Scatter(g, petal, 200, true));

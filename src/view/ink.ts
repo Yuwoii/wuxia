@@ -107,6 +107,8 @@ export interface InkOptions {
   emissive?: THREE.ColorRepresentation;
   /** Too thin for a brush line round it, such as grass. */
   bare?: boolean;
+  /** Opens where it would hide the player from the camera. */
+  parts?: boolean;
 }
 
 export function inkMaterial(o: InkOptions = {}) {
@@ -142,8 +144,16 @@ export function inkMaterial(o: InkOptions = {}) {
         vec4 mvPosition = viewMatrix * worldAt;
         gl_Position = projectionMatrix * mvPosition;`);
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vWorld;\nvarying vec3 vWorldNormal;\nuniform sampler2D uNoise;\n${MIST_GLSL}`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vWorld;\nvarying vec3 vWorldNormal;\nuniform sampler2D uNoise;\nuniform vec3 uPlayer;\n${MIST_GLSL}`)
       .replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
+        ${o.parts ? `{
+          vec3 chest = uPlayer + vec3(0.0, 1.0, 0.0) - cameraPosition, off = vWorld - cameraPosition;
+          float far = length(chest), along = dot(off, chest) / far;
+          float torn = texture2D(uNoise, vWorld.xy * 0.9 + vWorld.z * 0.7).g - 0.5;
+          // A cone from the eye to the player, and a little room right in front of the eye.
+          float aside = length(off - chest / far * along) / max(along, 0.01) * far;
+          if (far < 40.0 && ((along < far - 0.8 && aside < 1.4 + torn * 0.12) || length(off) < 1.5 + torn * 0.12)) discard;
+        }` : ''}
         ${o.snow ? `{
           float drift = texture2D(uNoise, vWorld.xz * 0.11 + vWorld.y * 0.05).g - 0.5;
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.72, 0.78, 0.88), smoothstep(0.42, 0.62, normalize(vWorldNormal).y + drift * 0.5));
@@ -175,7 +185,7 @@ export function inkMaterial(o: InkOptions = {}) {
         #include <opaque_fragment>
         ${o.bare ? 'gl_FragColor.a = 0.0; // The line pass reads this.' : ''}`);
   };
-  m.customProgramCacheKey = () => `ink${wind}|${strokes}|${wash}|${o.dabs ?? false}|${o.snow ?? false}|${o.bare ?? false}`;
+  m.customProgramCacheKey = () => `ink${wind}|${strokes}|${wash}|${o.dabs ?? false}|${o.snow ?? false}|${o.bare ?? false}|${o.parts ?? false}`;
   return m;
 }
 
