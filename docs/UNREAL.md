@@ -1,3 +1,5 @@
+> Moved to `docs/PLAN.md` in the private repository `yuwoii/wuxia-unreal`. Changes go there.
+
 # The first proof in Unreal
 
 phish, 2026-12-23: "now in unreal for pc first", with Unreal Engine 5.9. The look to aim for is Where Winds Meet, "ink isnt a must", and still "VERY chinese".
