@@ -1,0 +1,13 @@
+Name,Move,MoveHan,OpensAtTier,Option,Han,Title,Rule
+"held","Five Linked Strokes","五連",2,1,"蓄勢","Held Breath","Hold Strike on the fifth stroke: the longer, the harder it lands"
+"chain","Five Linked Strokes","五連",2,2,"不斷","Unbroken","A dodge no longer breaks the chain. Go on where you left off"
+"tide","Five Linked Strokes","五連",2,3,"引潮","Drawing Tide","The third stroke draws in everyone before you, for the two that follow"
+"burst","Ink Shadow","墨影",4,1,"墨爆","Bursting Ink","The place you left bursts when time runs on"
+"broken","Ink Shadow","墨影",4,2,"奪勢","Stolen Rhythm","Time does not slow. Whoever missed you nearly falls to their knees"
+"decoy","Ink Shadow","墨影",4,3,"留影","Left Behind","Common foes go on fighting your shadow for two seconds"
+"back","Crescent","殘月",6,1,"回月","Returning Moon","It turns at the end of its way and cuts again, half as hard"
+"stay","Crescent","殘月",6,2,"駐月","Resting Moon","It stops at the first foe and goes on cutting there"
+"broad","Crescent","殘月",6,3,"滿月","Full Moon","Slow and wide. It passes through walls and wipes out missiles"
+"blade","Guard","守",8,1,"還劍","Returned Blade","Strike right after throwing back a blow to begin at the third stroke"
+"walk","Guard","守",8,2,"行守","Walking Guard","Guard at a walk and in the air, with a little less time to throw blows back"
+"mountain","Guard","守",8,3,"如山","Like a Mountain","Heavy blows can be blocked. Throw one back and its owner kneels"

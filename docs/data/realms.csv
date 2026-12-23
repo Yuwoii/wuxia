@@ -1,0 +1,9 @@
+Name,Realm,Han,Title,Seal,FromRank,Health,Qi,Power,Walk,Run
+"Realm1",1,"塵中境","Dust","塵",0,100,40,1,4.6,8
+"Realm2",2,"踏雲境","Cloud Step","雲",7,135,70,1.35,4.8,8.8
+"Realm3",3,"止水境","Still Water","水",15,175,95,1.75,5,9.6
+"Realm4",4,"劍心境","Sword Heart","劍",20,225,125,2.2,5,10
+"Realm5",5,"留影境","Echo Step","影",34,270,145,2.65,5,10.4
+"Realm6",6,"撒手境","Open Hand","撒",41,320,170,3.1,5,10.8
+"Realm7",7,"飛鴻境","Wild Goose","鴻",53,370,190,3.6,5,11
+"Realm8",8,"一畫境","First Line","一",57,425,215,4.1,5,11.2

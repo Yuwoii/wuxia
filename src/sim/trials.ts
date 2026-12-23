@@ -44,9 +44,9 @@ export const TRIALS: Trial[] = [
   { han: '百川', name: 'A Hundred Rivers', hint: 'All of it returns, and faster.', shapes: ['wall', 'echo', 'spiral', 'mirror', 'tiles', 'chase', 'closing', 'line'], gap: [1.2, 0.9], turns: true },
 ];
 
-const HOT = 0.55;
+export const HOT = 0.55;
 /** Share of the player's health that a bolt takes at the first gate, and what each later gate adds. */
-const BITE = [0.22, 0.013];
+export const BITE = [0.22, 0.013];
 
 /** One tick of a gate's storm. The world keeps the time and the circle. */
 export function stepTrial(w: World, tr: Tribulation, radius: number) {

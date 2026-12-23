@@ -103,4 +103,5 @@ A painting that is not among the last three teaches 25% more. Repeating one is n
 
 ## Moving to another engine
 
-`src/sim/cultivation.ts` and `src/sim/meridians.ts` import nothing from the game. `src/lore/ranks.ts` is plain data.
+phish decided on 2026-12-23 to rebuild the game in Unreal. Every table of this system is in [`data/`](data/README.md), written by `npm run export`, with the rules between them and numbers
+to check a rebuild against. This game stays the place where balance is tried out, because its bots can play a thousand fights in a minute or two.
