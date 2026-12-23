@@ -315,7 +315,7 @@ Elders joke when it is serious. Nobody explains their own symbolism. Lines are s
 
 白袖客 bandit · 白羽 archer · 蒼狼 pale wolf · 石敢當 guardian (real stones that guard roads and doors, now without a village) · 水鬼 wraith (the
 drowned, who seek a substitute) · 素影 shade · 滅燭人 snuffer · 燈蛾 lamp moth · 空燈 husk lantern · 殘影 echo (a pale copy of somebody who sleeps) ·
-霧魅 mist wraith and 小霧魅 mistling · 鈐印將 seal bearer (a general who stamps seals)
+霧魅 mist wraith and 霧滴 mistling · 鈐印將 seal bearer (a general who stamps seals)
 
 ## Sword forms
 
