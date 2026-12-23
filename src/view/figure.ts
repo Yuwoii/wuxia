@@ -202,6 +202,8 @@ export class Figure {
       // The hand lines its grip up with the blade, and the wrist follows the forearm.
       zAxis.copy(aim);
       yAxis.subVectors(joint, goal).normalize().addScaledVector(v1.set(0, 0.3, 0).applyQuaternion(chestQ), 1);
+      // A tray stays level, whatever the arm does.
+      if (this.outfit.weapon === 'tray') yAxis.set(0, 1, 0);
       yAxis.addScaledVector(zAxis, -yAxis.dot(zAxis));
       if (yAxis.lengthSq() < 1e-4) yAxis.set(1, 0, 0);
       yAxis.normalize();
