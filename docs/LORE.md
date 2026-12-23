@@ -47,7 +47,8 @@ it. Nobody had put down what they were carrying.
 ## How it ends
 
 phish on 2026-12-23, asked whether the story should end around tier 10 or at tier 20: "tier 10 it is then". The rest of this section is
-Claude's reading of that. The words are in `src/lore/ending.ts`. **None of it is built yet.**
+Claude's reading of that. The words are in `src/lore/ending.ts`, the rules in `src/sim/ending.ts`.
+**Built: 1 to 5, and the lock on the gate into tier 20. Not built: signing (7).**
 
 The painter left two notes, and they are the two halves of the game.
 

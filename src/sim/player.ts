@@ -1,3 +1,4 @@
+import { catchStem, stepStem, toStem } from './bamboo';
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
   AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, MANUAL, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, SWIFT, TECHNIQUES, TICK, TRIBULATION,
@@ -83,7 +84,7 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
   const facing = lightning || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, fromX, fromZ))) < 1.5;
   const mountain = heavy && !lightning && w.follows('mountain');
   if (p.state === 'guard' && facing) {
-    if (p.guardAge < Math.min(GUARD.most, GUARD.deflect + w.bonus.deflect) - (w.follows('walk') ? WAY.walk.window : 0)) {
+    if (p.guardAge < Math.min(GUARD.most, GUARD.deflect + w.bonus.deflect) - (w.follows('walk') ? WAY.walk.window : 0) + p.ease) {
       p.guardRest = GUARD.rest;
       if (w.follows('blade')) p.quick = WAY.blade;
       p.qi = Math.min(w.realm.qi, p.qi + 12);
@@ -268,12 +269,15 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.carry -= dt;
   const raise = input.guard && !p.guarding;
   p.guarding = input.guard;
+  p.ease = input.ease ? GUARD.ease : 0;
   p.flash -= dt;
   p.shadowWait -= dt;
   p.finishWait -= dt;
   p.held = input.attackHeld ? p.held + dt : 0;
   if (p.grounded) {
     p.air = p.walls = p.heads = p.glide = 0;
+    p.flung = false;
+    p.stem = p.bough = -1;
     w.trodden.clear();
     p.ground = p.y;
   }
@@ -322,6 +326,11 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   }
 
   if (p.state === 'wall' && stepWall(w, input, dt)) return;
+  if (p.state === 'stem') {
+    stepStem(w, p, input, dt);
+    return;
+  }
+  if (catchStem(w, p, input)) return;
   if (stepArt(w)) return;
   if (startArt(w, input, free || canCancel, wishYaw)) return;
   if (p.state === 'attack' && startRise(w)) return;
@@ -369,8 +378,8 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       p.vy = -PLUNGE.speed;
       w.emit({ type: 'plunge' });
     } else {
-      const next = p.carry > 0 ? p.next : p.swift >= SWIFT.ready ? SWIFT.form : 0;
-      const from = p.quick > 0 ? Math.max(2, next) : p.carry <= 0 && p.chainFor > 0 ? p.chain : next;
+      const next = p.carry > 0 ? p.next : 0;
+      const from = p.quick > 0 ? Math.max(2, next) : p.carry <= 0 && p.swift >= SWIFT.ready ? SWIFT.form : p.carry <= 0 && p.chainFor > 0 ? p.chain : next;
       p.quick = p.chainFor = 0;
       startCut(w, wishYaw, from);
     }
@@ -551,6 +560,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     p.vx = clamp((head.x - p.x) / left, -14, 14);
     p.vz = clamp((head.z - p.z) / left, -14, 14);
   } else p.glide = 0;
+  toStem(w, p);
   if (!p.grounded && p.state !== 'plunge') p.vy = Math.max(-38, p.vy - GRAVITY * (p.state === 'air' ? AIR.fall : 1) * (p.vy > 0 && !input.jumpHeld && p.state !== 'rise' && p.state !== 'air' ? 1.35 : 1) * dt);
   if (p.state === 'plunge') {
     p.vx *= 0.9;

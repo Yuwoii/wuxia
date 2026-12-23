@@ -16,6 +16,8 @@ export interface Input {
   /** Faster than the usual run, for as long as it is held. */
   swift?: boolean;
   guard: boolean;
+  /** Asks for more time to deflect. */
+  ease?: boolean;
   /** Rise while flying. */
   jumpHeld: boolean;
   /** The rest are true only on the tick when pressed. */
@@ -42,7 +44,7 @@ export const idleInput = (): Input => ({
 
 export type PlayerState =
   | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'ride' | 'echo' | 'meditate' | 'sink' | 'dead'
-  | 'flash' | 'rise' | 'air' | 'finish' | 'art' | 'wall';
+  | 'flash' | 'rise' | 'air' | 'finish' | 'art' | 'wall' | 'stem';
 
 export interface Player {
   x: number; y: number; z: number;
@@ -93,12 +95,22 @@ export interface Player {
   guardAge: number;
   /** Whether the guard was held a tick ago. Only a fresh press breaks off a cut. */
   guarding: boolean;
+  /** Seconds that the settings add to the moment for a deflection. */
+  ease: number;
   /** Seconds until a guard raised out of a cut lets the sword go again. */
   weave: number;
   /** The form that comes next if that guard throws a blow back, and the seconds left for it. */
   next: number;
   carry: number;
   sprinting: boolean;
+  /** The stem of bamboo last held, how high the hands are on it, and how far its tip is pulled. */
+  stem: number;
+  hold: number;
+  bendX: number;
+  bendZ: number;
+  /** Thrown by a stem and not yet down, and the stem that the throw goes to, or -1. */
+  flung: boolean;
+  bough: number;
   /** 0..1, how far a run has gathered into the swift step. */
   swift: number;
   /** Seconds left in which an early press still counts. */
@@ -257,7 +269,7 @@ export type GameEvent =
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; han: string; lines: string[] }
   | { type: 'read'; id: string; first: boolean }
-  | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
+  | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'stem'; stem: number } | { type: 'fling'; stem: number } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
   | { type: 'treasure'; id: TreasureId } | { type: 'write'; stroke: number } | { type: 'stroke'; n: number } | { type: 'oldSelf'; n: number; down: boolean } | { type: 'whole' } | { type: 'dinner' }

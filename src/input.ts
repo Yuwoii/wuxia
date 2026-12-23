@@ -17,6 +17,7 @@ export class Controls {
   touch = matchMedia('(pointer: coarse)').matches;
   sensitivity = 1;
   invert = false;
+  ease = false;
   enabled = false;
   onLock = () => {};
   onPause = () => {};
@@ -242,6 +243,7 @@ export class Controls {
   read(yaw: number, pitch: number, flying: boolean): Input {
     const i = idleInput();
     this.fast = (this.held.get('fast') ?? 0) > 0;
+    i.ease = this.ease;
     i.guard = (this.held.get('guard') ?? 0) > 0;
     i.jumpHeld = (this.held.get('jump') ?? 0) > 0;
     i.attackHeld = (this.held.get('attack') ?? 0) > 0;

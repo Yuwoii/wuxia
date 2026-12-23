@@ -542,6 +542,13 @@ export class Effects {
           break;
         }
         case 'launch': this.mist(p.x, p.y, p.z, 9, SNOW, 0.6, 3 + e.speed * 0.08); break;
+        case 'stem':
+        case 'fling': {
+          const s = w.bamboo[e.stem];
+          for (let i = 0; i < (e.type === 'fling' ? 16 : 7); i++) this.drops.add({ x: s.x + spread(1.6), y: s.y + 5 + rand() * 4 * s.scale, z: s.z + spread(1.6), vx: spread(2), vy: -0.6 - rand(), vz: spread(2), size: 0.16, life: 1.8, alpha: 0.8, drag: 1.4 });
+          if (e.type === 'fling') this.mist(p.x, p.y, p.z, 6, PAPER, 0.8, 1.2);
+          break;
+        }
         case 'pass': {
           const foe = w.enemies.find((x) => x.id === e.enemy);
           if (foe) this.mist(foe.x, foe.y + 1.1, foe.z, 4, PAPER, 0.6, 1.2);

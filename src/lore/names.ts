@@ -35,6 +35,7 @@ export const FORMS = {
   guard: { han: '藏鋒', name: 'Hidden Tip' },
   deflect: { han: '回鋒', name: 'Returning Tip' },
   swift: { han: '神行', name: 'Swift as a Spirit' },
+  stem: { han: '借竹騰身', name: 'Borrow the Bamboo' },
   dodge: { han: '留白', name: 'Leave It Blank' },
   crescent: { han: '殘月', name: 'Crescent' },
   ripple: { han: '漣漪', name: 'Ripple' },

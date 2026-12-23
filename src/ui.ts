@@ -58,6 +58,7 @@ const html = /* html */ `
   <label>Sound <input type="range" class="volume" min="0" max="1" step="0.05"></label>
   <label>Camera speed <input type="range" class="speed" min="0.3" max="2.2" step="0.1"></label>
   <label>Invert up and down <input type="checkbox" class="invert"></label>
+  <label>More time to deflect <input type="checkbox" class="ease"></label>
   <label>Damage numbers <input type="checkbox" class="numbers-on"></label>
   <label>Picture <select class="quality"><option value="auto">Automatic</option><option value="low">Fast</option><option value="high">Fine</option></select></label>
   <div class="list"><kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look</span><kbd>Left click</kbd><span>Strike</span><kbd>Right click</kbd><span>Guard, or C</span>
@@ -71,6 +72,8 @@ export interface Settings {
   volume: number;
   speed: number;
   invert: boolean;
+  /** More time to deflect. On from the start where fingers cover the screen. */
+  ease: boolean;
   /** Damage numbers over enemies. */
   numbers: boolean;
   quality: 'auto' | 'low' | 'high';
@@ -122,6 +125,7 @@ export class Interface {
   private readonly lessons: Lesson[] = [
     { id: 'move', when: (w) => w.time > 0.5 && w.player.realm === 0, done: (w) => w.time > 6 && Math.hypot(w.player.vx, w.player.vz) > 3, keys: '<kbd>W A S D</kbd> to run, and the mouse to look round', touch: 'Drag on the left to run, and on the right to look round' },
     { id: 'swift', when: (w) => this.learned.has('move') && !w.inCombat && w.player.sprinting, done: () => this.did.has('swift'), keys: 'Hold <kbd>Shift</kbd>, or tap <kbd>W</kbd> twice, to run like the wind 神行. Strike out of it for a long lunge', touch: 'Push the stick out past its ring to run like the wind 神行. <b>Strike</b> out of it for a long lunge' },
+    { id: 'stem', when: (w) => this.learned.has('swift') && !w.inCombat && w.forest(w.player.x, w.player.z) > 0.6, done: () => this.did.has('fling'), keys: 'Leap beside a bamboo and press <kbd>Space</kbd> again to catch it. Hold it, let it bend, let go. Keep <kbd>Space</kbd> down in the air to catch the next one', touch: 'Leap beside a bamboo and tap <b>Jump</b> again to catch it. Hold it, let it bend, let go. Keep holding in the air to catch the next one' },
     { id: 'strike', when: (w) => near(w, 14), done: () => this.did.has('swing'), keys: '<kbd>Left click</kbd> to strike. Five in a row are the Five Linked Strokes', touch: 'Tap <b>Strike</b>. Five in a row are the Five Linked Strokes' },
     { id: 'dodge', when: (w) => w.strikes.length > 0 && near(w, 9), done: () => this.did.has('dodge'), keys: 'Red ink shows where a blow will land. <kbd>Shift</kbd> to dodge out of it', touch: 'Red ink shows where a blow will land. Tap <b>Dodge</b> to get out of it' },
     { id: 'guard', when: (w) => this.learned.has('dodge') && near(w, 8), done: () => this.did.has('deflect') || this.did.has('block'), keys: '<kbd>Right click</kbd> to guard. Raise it at the last moment, even in the middle of a cut, and the blow is thrown back', touch: 'Hold <b>Guard</b>. Raise it at the last moment, even in the middle of a cut, and the blow is thrown back' },
@@ -201,6 +205,7 @@ export class Interface {
     bind('.volume', 'volume', (e) => Number(e.value));
     bind('.speed', 'speed', (e) => Number(e.value));
     bind('.invert', 'invert', (e) => e.checked);
+    bind('.ease', 'ease', (e) => e.checked);
     bind('.numbers-on', 'numbers', (e) => e.checked);
     bind('.quality', 'quality', (e) => e.value as Settings['quality']);
     this.device();
