@@ -1,0 +1,47 @@
+/** Draws pose sheets to shots/: tsx tools/studio/sheets.ts [name ...] */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { openPage } from '../shots';
+import type { Shot } from './studio';
+
+const times = (base: Shot, list: number[]): Shot[] => list.map((t) => ({ ...base, t }));
+const cast = ['player', 'bandit', 'archer', 'wraith', 'shade', 'abbot', 'guardian', 'elder', 'ferryman', 'healer'];
+const cut = [0.03, 0.07, 0.1, 0.13, 0.17, 0.22, 0.3, 0.4];
+
+const SHEETS: Record<string, [columns: number, shots: Shot[], size?: number]> = {
+  cast: [5, cast.flatMap((who) => [{ who, t: 0.5 }]).concat(cast.map((who) => ({ who, t: 0.5, view: Math.PI - 0.5 }))), 400],
+  close: [4, [0, 0.8, 1.6, 3.14].map((view) => ({ who: 'player', view, t: 0.5 })).concat([0, 0.8, 1.6, 3.14].map((view) => ({ who: 'player', view, t: 0.5, zoom: 3, height: 1.5 })) as never), 480],
+  cuts: [8, [0, 1].flatMap((what) => [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what, view, zoom: 0.75 }, cut)))],
+  spin: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 2, view, zoom: 0.75 }, [0.04, 0.09, 0.14, 0.19, 0.24, 0.32, 0.45, 0.62]))],
+  casts: [6, [1, 2, 3].flatMap((what) => times({ who: 'player', state: 'cast', what, zoom: 0.75 }, [0.06, 0.12, 0.18, 0.26, 0.36, 0.5]))],
+  moves: [6, [
+    { who: 'player', t: 0.6, label: 'idle' }, { who: 'player', fight: true, t: 0.6, label: 'ready' }, { who: 'player', state: 'guard', t: 0.3 },
+    { who: 'player', state: 'dodge', t: 0.08 }, { who: 'player', state: 'dodge', t: 0.2 }, { who: 'player', state: 'dodge', t: 0.36 },
+    { who: 'player', lift: 1, vy: 8, t: 0.2, label: 'rise' }, { who: 'player', lift: 1, vy: 8, what: 'flip', t: 0.2, label: 'flip' }, { who: 'player', lift: 1, vy: -8, t: 0.4, label: 'fall' },
+    { who: 'player', state: 'plunge', lift: 1, t: 0.2 }, { who: 'player', state: 'land', t: 0.1 }, { who: 'player', state: 'hurt', t: 0.08 },
+    { who: 'player', state: 'meditate', t: 1.5 }, { who: 'player', state: 'fly', lift: 1, speed: 20, t: 1.5 }, { who: 'player', state: 'heal', t: 0.35 },
+    { who: 'player', state: 'dead', t: 0.3 }, { who: 'player', state: 'dead', t: 0.9 }, { who: 'player', state: 'sink', t: 0.4 },
+  ]],
+  run: [8, [4.6, 8].flatMap((speed) => times({ who: 'player', speed, view: 1.4 }, [0.5, 0.56, 0.62, 0.68, 0.74, 0.8, 0.86, 0.92])).concat(times({ who: 'player', speed: 8, view: Math.PI - 0.3 }, [0.5, 0.56, 0.62, 0.68, 0.74, 0.8, 0.86, 0.92]))],
+  foes: [6, ([['bandit', 'slash'], ['bandit', 'lunge'], ['archer', 'shoot'], ['guardian', 'sweep'], ['guardian', 'slam'], ['wraith', 'spit'], ['wraith', 'swirl'], ['shade', 'slash'], ['abbot', 'sweep'], ['abbot', 'thrust'], ['abbot', 'slam'], ['abbot', 'cross']] as const)
+    .flatMap(([who, what]) => [...times({ who, state: 'windup', what, zoom: 0.7 }, [0.25, 0.55]), ...times({ who, state: 'recover', what, zoom: 0.7 }, [0.02, 0.07, 0.15, 0.35])]), 240],
+  wolf: [6, [
+    { who: 'wolf', state: 'idle', t: 0.5, view: 1.4 }, { who: 'wolf', state: 'idle', t: 0.5 }, { who: 'wolf', state: 'idle', t: 0.5, view: 2.6 }, { who: 'wolf', fight: true, t: 0.5, view: 0 }, { who: 'wolf', state: 'stagger', t: 0.2 }, { who: 'wolf', state: 'dead', t: 0.6 },
+    ...times({ who: 'wolf', speed: 3, view: 1.4 }, [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]), ...times({ who: 'wolf', speed: 7.4, view: 1.4 }, [0.5, 0.55, 0.6, 0.65, 0.7, 0.75]),
+    ...times({ who: 'wolf', state: 'windup', what: 'pounce', view: 1.4 }, [0.15, 0.45]), ...times({ who: 'wolf', state: 'recover', what: 'pounce', view: 1.4 }, [0.06, 0.16, 0.3, 0.5]),
+  ]],
+};
+
+const server = await createServer({ root: process.cwd(), configFile: false, server: { port: 5199 }, logLevel: 'error' });
+await server.listen();
+const { browser, page } = await openPage('http://localhost:5199/tools/studio/index.html', 400, 300);
+mkdirSync('shots', { recursive: true });
+for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(SHEETS)) {
+  const [columns, shots, size] = SHEETS[name];
+  if (name === 'wolf') for (const s of shots) s.zoom = 0.45;
+  const data = (await page.evaluate(`studio.sheet(${JSON.stringify(shots)}, ${columns}, ${size ?? 260})`)) as string;
+  writeFileSync(`shots/${name}.jpg`, Buffer.from(data.split(',')[1], 'base64'));
+}
+console.log(await page.evaluate(`Object.fromEntries(${JSON.stringify([...cast, 'wolf'])}.map((w) => [w, studio.triangles(w)]))`));
+await browser.close();
+await server.close();

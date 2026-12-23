@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { clamp, dampAngle, lerp } from '../sim/math';
+import { clamp, dampAngle, lerp, smooth } from '../sim/math';
 import { NPCS } from '../sim/level';
-import { COMBO, ENEMIES, HEAL, TECHNIQUES } from '../sim/tuning';
+import { COMBO, DODGE, ENEMIES, HEAL, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import type { World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry } from './figure';
@@ -9,21 +9,22 @@ import { inkMaterial } from './ink';
 import * as P from './poses';
 import { Wolf } from './wolf';
 
-const scratch = new Float32Array(P.COUNT);
-
-class PlayerActor {
+export class PlayerActor {
   readonly figure = new Figure('player', OUTFITS.player);
   private readonly sword: THREE.Mesh;
   private phase = 0;
   private flipTime = 9;
   private lastJumps = 0;
-  private yaw = Math.PI;
+  yaw = Math.PI;
   private lean = 0;
+  private held: 'hand' | 'board' | 'float' = 'hand';
+  private settle = 1;
   hover = 0;
 
   constructor() {
     this.sword = new THREE.Mesh(swordGeometry(), inkMaterial({ vertexColors: true, wash: 0.05, emissive: '#1a1c20' }));
     this.sword.castShadow = true;
+    this.sword.position.y = -0.035;
     this.figure.bones.handR.add(this.sword);
   }
 
@@ -35,103 +36,122 @@ class PlayerActor {
 
   update(p: Player, w: World, dt: number, time: number, x: number, y: number, z: number) {
     const f = this.figure;
+    const o = f.target;
     const speed = Math.hypot(p.vx, p.vz);
     const turnBefore = this.yaw;
     this.yaw = dampAngle(this.yaw, p.yaw, p.state === 'attack' ? 40 : 18, dt);
     const turning = clamp((this.yaw - turnBefore) / Math.max(dt, 0.001), -5, 5);
-    let rate = 14;
+    let action: string = p.state;
+    let blend = 0.1;
     let plant = p.grounded;
-    let clip: P.Clip | null = null;
-    let k = 0;
-    const pace = clamp((speed - 4.2) / 3.6, 0, 1);
 
     if (p.jumps === 2 && this.lastJumps < 2 && p.state === 'move') this.flipTime = 0;
     this.lastJumps = p.jumps;
     this.flipTime += dt;
     const flip = this.flipTime / 0.5;
     f.flip = flip < 1 && !p.grounded ? (1 - Math.pow(1 - flip, 2)) * Math.PI * 2 : 0;
+    const play = (name: string, length: number, fade: number) => {
+      P.sample(o, P.CLIPS[name], clamp(p.t / length, 0, 1));
+      action = name;
+      blend = fade;
+    };
 
     switch (p.state) {
-      case 'attack': clip = P.CLIPS[`cut${p.combo}`]; k = p.t / COMBO[p.combo].time; rate = 38; break;
-      case 'cast': clip = P.CLIPS[`cast${p.technique}`]; k = p.t / TECHNIQUES[p.technique - 1].time; rate = 30; break;
-      case 'heal': clip = P.CLIPS.heal; k = p.t / HEAL.time; break;
-      case 'hurt': clip = P.CLIPS.hurt; k = p.t / 0.32; rate = 26; break;
-      case 'dead': clip = P.CLIPS.dead; k = p.t / 0.9; plant = false; break;
-      case 'dodge': f.target.set(P.DODGE_POSE); rate = 26; break;
-      case 'guard':
-        f.target.set(P.GUARD_POSE);
-        rate = 26;
+      case 'attack': play(`cut${p.combo}`, COMBO[p.combo].time, 0.075); break;
+      case 'cast': play(`cast${p.technique}`, TECHNIQUES[p.technique - 1].time, 0.09); break;
+      case 'heal': play('heal', HEAL.time, 0.16); break;
+      case 'hurt': play('hurt', 0.32, 0.04); break;
+      case 'dead': play('dead', 0.9, 0.1); plant = false; break;
+      case 'dodge': play('dodge', DODGE.time, 0.07); break;
+      case 'guard': o.set(P.GUARD_POSE); break;
+      case 'plunge': o.set(P.PLUNGE_POSE); blend = 0.12; plant = false; break;
+      case 'land': o.set(P.LAND_POSE); blend = 0.05; break;
+      case 'meditate': o.set(P.LOTUS_POSE); o[P.at.chestX] += Math.sin(time * 1.3) * 0.015; blend = 0.5; plant = false; break;
+      case 'sink': o.set(P.SINK_POSE); blend = 0.2; plant = false; break;
+      case 'fly':
+        o.set(P.FLY_POSE);
+        // Crouch into speed and give with the wind.
+        o[P.at.y] -= clamp(speed / 34, 0, 1) * 0.16 + Math.sin(time * 2.2) * 0.02;
+        o[P.at.chestX] += clamp(speed / 34, 0, 1) * 0.3;
+        blend = 0.35;
+        plant = false;
         break;
-      case 'plunge': f.target.set(P.PLUNGE_POSE); rate = 24; plant = false; break;
-      case 'land': f.target.set(P.LAND_POSE); rate = 30; break;
-      case 'meditate': f.target.set(P.LOTUS_POSE); rate = 7; plant = false; break;
-      case 'sink': f.target.set(P.SINK_POSE); plant = false; break;
-      case 'fly': f.target.set(P.FLY_POSE); rate = 8; plant = false; break;
       default:
         if (!p.grounded) {
-          f.target.set(p.vy > 2 ? P.RISE : P.FALL);
-          rate = p.vy > 2 ? 16 : 7;
+          const rising = p.vy > 2;
+          o.set(rising ? P.RISE : P.FALL);
+          action = rising ? 'rise' : 'fall';
+          blend = rising ? 0.12 : 0.32;
         } else if (speed > 0.6) {
-          this.phase += (dt * speed) / lerp(0.62, 1.12, pace);
-          P.gait(f.target, this.phase, pace, true);
-          rate = 20;
+          this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
+          P.gait(o, this.phase, speed, 'armed');
+          action = 'run';
+          blend = 0.13;
         } else {
-          f.target.set(P.IDLE);
-          const breath = Math.sin(time * 1.7);
-          f.target[P.at.spineX] += breath * 0.02;
-          f.target[P.at.rO] += breath * 0.02;
-          f.target[P.at.lO] += breath * 0.02;
-          f.target[P.at.y] -= 0.01;
-          if (w.inCombat) {
-            // Ready stance with the blade forward.
-            f.target[P.at.rA] = 0.75;
-            f.target[P.at.rE] = 0.65;
-            f.target[P.at.rO] = 0.1;
-            f.target[P.at.rW] = 0.75;
-            f.target[P.at.hipY] = -0.35;
-            f.target[P.at.rL] = -0.32;
-            f.target[P.at.rK] = 0.4;
-            f.target[P.at.lL] = 0.42;
-            f.target[P.at.lK] = 0.46;
-            f.target[P.at.lA] = 0.35;
-            f.target[P.at.lE] = 1.2;
-            f.target[P.at.headY] = 0.3;
-          }
-          rate = 10;
+          o.set(w.inCombat ? P.READY.player : P.STAND.player);
+          action = w.inCombat ? 'ready' : 'stand';
+          blend = 0.22;
+          breathe(o, time, 1);
         }
     }
-    if (clip) {
-      P.sample(scratch, clip, clamp(k, 0, 1));
-      f.target.set(scratch);
-    }
-    this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.035 * pace : p.state === 'fly' ? -turning * 0.12 : 0) - this.lean) * Math.min(1, dt * 8);
-    f.target[P.at.roll] += this.lean;
-    // A finished spin equals no spin, so drop the full turn without unwinding it.
-    if (p.state !== 'attack' && f.pose[P.at.turn] < -4) f.pose[P.at.turn] += Math.PI * 2;
+    const fast = clamp((speed - 4.2) / 3.6, 0, 1);
+    this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.035 * fast : p.state === 'fly' ? -turning * 0.12 : 0) - this.lean) * Math.min(1, dt * 8);
+    o[P.at.roll] += this.lean;
 
     const fly = p.state === 'fly';
     this.hover += ((p.state === 'meditate' ? 0.35 + Math.sin(time * 1.5) * 0.06 : fly ? 0.32 + Math.sin(time * 2.2) * 0.05 : 0) - this.hover) * Math.min(1, dt * 4);
     f.group.position.set(x, y + this.hover, z);
     f.group.rotation.set(0, this.yaw, 0);
-    if (fly && this.sword.parent !== f.group) {
-      f.group.add(this.sword);
-      this.sword.position.set(0, -0.05, -1.05);
-      this.sword.rotation.set(0, 0, 0);
-      this.sword.scale.set(4.6, 3, 1.9);
-    } else if (!fly && this.sword.parent === f.group) {
-      f.bones.handR.add(this.sword);
-      this.sword.position.set(0, 0, 0);
-      this.sword.rotation.set(0, 0, 0);
-      this.sword.scale.setScalar(1);
-    }
-    f.update(dt, time, rate, plant);
+    this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : 'hand', dt, time);
+    f.update(dt, time, action, blend, plant);
     f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);
+  }
+
+  /** In the hand, underfoot, or hanging in the air behind someone who meditates. */
+  private carry(where: 'hand' | 'board' | 'float', dt: number, time: number) {
+    const { sword, figure } = this;
+    if (where !== this.held) {
+      this.held = where;
+      this.settle = 0;
+      (where === 'hand' ? figure.bones.handR : figure.group).add(sword);
+      sword.position.set(0, -0.035, 0);
+      sword.rotation.set(0, 0, 0);
+      sword.scale.setScalar(1);
+    }
+    this.settle = Math.min(1, this.settle + dt * 3.5);
+    const k = smooth(0, 1, this.settle);
+    if (where === 'board') {
+      // Turned on its side, so that the flat of the blade is underfoot.
+      sword.rotation.z = Math.PI / 2;
+      sword.scale.set(lerp(1, 2.4, k), lerp(1, 5.5, k), lerp(1, 1.9, k));
+      sword.position.set(0, -0.02, -1.15 * k);
+    } else if (where === 'float') {
+      sword.rotation.set(Math.PI / 2, 0, 0);
+      sword.position.set(0, 1.62 + Math.sin(time * 1.1) * 0.04, -0.5 - (1 - k) * 0.5);
+      sword.scale.setScalar(k);
+    }
   }
 }
 
+/** Small movements of someone who stands still. */
+function breathe(o: Float32Array, time: number, amount: number) {
+  const b = Math.sin(time * 1.7) * amount;
+  o[P.at.chestX] += b * 0.018;
+  o[P.at.y] += b * 0.004 - 0.004;
+  o[P.at.ry] += b * 0.007;
+  o[P.at.ly] += b * 0.007;
+  o[P.at.x] += Math.sin(time * 0.6) * 0.012 * amount;
+}
+
+/** The pose of the warning and the pose of the blow, for each attack. */
+const MOVES: Record<string, [string, string]> = {
+  slash: ['raise', 'chop'], lunge: ['coil', 'stab'], thrust: ['coil', 'stab'], shoot: ['draw', 'loose'], sweep: ['wind', 'sweep'],
+  slam: ['heave', 'crash'], rain: ['heave', 'crash'], cross: ['heave', 'crash'], spit: ['gather', 'cast'], swirl: ['furl', 'unfurl'],
+};
+
 const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1.95, wraith: 1.12 };
 
-class PersonActor {
+export class PersonActor {
   readonly figure: Figure;
   private phase = Math.random() * 6;
   private flash = 0;
@@ -146,60 +166,74 @@ class PersonActor {
 
   update(e: Enemy, dt: number, time: number) {
     const f = this.figure;
-    const speed = Math.hypot(e.vx, e.vz);
-    const scale = f.scale;
-    let rate = 14;
-    let plant = e.kind !== 'wraith';
-    let clip: P.Clip | null = null;
-    let k = 0;
-    const a = e.attack?.name;
-    const pair: [string, string] =
-      a === 'shoot' ? ['draw', 'loose']
-      : a === 'lunge' || a === 'thrust' ? ['coil', 'stab']
-      : a === 'slam' || a === 'rain' || a === 'swirl' ? ['heave', 'crash']
-      : a === 'cross' || a === 'spit' ? ['heave', 'chop']
-      : ['raise', 'chop'];
+    const o = f.target;
+    const speed = Math.hypot(e.vx, e.vz) / f.scale;
+    const ghost = e.kind === 'wraith';
+    const attack = e.attack?.name ?? '';
+    let action: string = e.state;
+    let blend = 0.12;
+    let plant = !ghost;
+    const play = (name: string, k: number, fade: number) => {
+      P.sample(o, P.CLIPS[name], clamp(k, 0, 1));
+      action = name;
+      blend = fade;
+    };
+    f.draw = -1;
     if (e.state === 'windup') {
-      clip = P.CLIPS[pair[0]];
-      k = e.t / e.windup;
-      rate = 16;
-    } else if (e.state === 'recover') {
-      clip = P.CLIPS[pair[1]];
-      k = e.t / e.attack!.recover;
-      rate = 34;
-    } else if (e.state === 'stagger') {
-      clip = P.CLIPS.reel;
-      k = e.t / (e.kind === 'abbot' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9);
-      rate = 22;
-    } else if (e.state === 'dead') {
-      clip = P.CLIPS.dead;
-      k = e.t / 0.8;
+      const k = e.t / e.windup;
+      play((MOVES[attack] ?? MOVES.slash)[0], k, 0.16);
+      if (attack === 'shoot') f.draw = smooth(0.28, 0.7, k);
+    } else if (e.state === 'recover') play((MOVES[attack] ?? MOVES.slash)[1], e.t / e.attack!.recover, 0.05);
+    else if (e.state === 'stagger') play('reel', e.t / (e.kind === 'abbot' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9), 0.06);
+    else if (e.state === 'dead') {
+      play('dead', e.t / 0.9, 0.08);
       plant = false;
-    } else if (speed > 0.5) {
-      const pace = clamp((speed / scale - 2.4) / 3.2, 0, 0.75);
-      this.phase += (dt * speed) / (scale * lerp(0.6, 1, pace));
-      P.gait(f.target, this.phase, pace, true);
-      if (e.alert && e.kind !== 'archer') f.target[P.at.rA] += 0.5;
+    } else if (speed > 0.4 && !ghost) {
+      this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
+      const ready = P.READY[e.kind];
+      P.gait(o, this.phase, speed, e.kind === 'guardian' ? 'heavy' : e.kind === 'archer' ? 'free' : 'armed');
+      // Someone who circles a foe keeps the guard up over moving feet.
+      if (e.alert && ready) {
+        const along = (e.vx * Math.sin(e.yaw) + e.vz * Math.cos(e.yaw)) / f.scale;
+        const guard = 1 - smooth(2.4, 4.4, speed);
+        for (let i = P.at.chestX; i < P.at.two; i++) o[i] = lerp(o[i], ready[i], guard);
+        sidestep(o, clamp(along / speed, -1, 1), (e.vx * Math.cos(e.yaw) - e.vz * Math.sin(e.yaw)) / f.scale / speed);
+      }
+      action = 'walk';
     } else {
-      f.target.set(P.IDLE);
-      f.target[P.at.spineX] += Math.sin(time * 1.6 + e.id) * 0.03 + (e.kind === 'guardian' && !e.alert ? 0.35 : 0);
-      if (e.alert) f.target[P.at.rA] = 0.5;
-      rate = 8;
+      o.set((e.alert ? P.READY[e.kind] : undefined) ?? P.STAND[e.kind] ?? P.RELAX);
+      action = e.alert ? 'ready' : 'stand';
+      blend = 0.25;
+      breathe(o, time + e.id * 1.7, 1.3);
+      if (ghost) {
+        // Drifting forward, the ghost leans and lets its arms trail.
+        const k = clamp(speed / 5, 0, 1);
+        o[P.at.chestX] += k * 0.25;
+        o[P.at.rz] -= k * 0.3;
+        o[P.at.lz] -= k * 0.4;
+        o[P.at.ry] += Math.sin(time * 1.3) * 0.05;
+        o[P.at.ly] += Math.sin(time * 1.3 + 2) * 0.05;
+      }
     }
-    if (clip) {
-      P.sample(scratch, clip, clamp(k, 0, 1));
-      f.target.set(scratch);
-    }
-    f.group.position.set(e.x, e.y + (e.kind === 'wraith' ? 0.35 + Math.sin(time * 1.8 + e.id) * 0.15 : 0), e.z);
+    f.group.position.set(e.x, e.y + (ghost ? 0.35 + Math.sin(time * 1.8 + e.id) * 0.15 : 0), e.z);
     f.group.rotation.y = e.yaw;
-    if (e.state === 'dead') f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * scale;
+    if (e.state === 'dead') f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
     this.flash = Math.max(0, this.flash - dt * 7);
     f.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
-    f.update(dt, time, rate, plant);
+    f.update(dt, time, action, blend, plant);
   }
 }
 
-class WolfActor {
+/** The feet of a gait turned to walk another way than the body faces. */
+function sidestep(o: Float32Array, along: number, across: number) {
+  for (const i of [P.at.rfx, P.at.lfx]) {
+    const z = o[i + 2];
+    o[i] = o[i] * 1.5 + z * across * 0.6;
+    o[i + 2] = z * along;
+  }
+}
+
+export class WolfActor {
   readonly wolf = new Wolf();
   private flash = 0;
   hit() {
@@ -227,12 +261,6 @@ export class Actors {
       const figure = new Figure(n.id, OUTFITS[n.id]);
       figure.group.position.set(n.x, w.floor(n.x, n.z, 20), n.z);
       figure.group.rotation.y = n.yaw;
-      if (n.id === 'elder') {
-        figure.target[P.at.rA] = 0.55;
-        figure.target[P.at.rE] = 0.75;
-        figure.target[P.at.rW] = 1.3;
-        figure.target[P.at.spineX] = 0.14;
-      }
       this.group.add(figure.group);
       this.people.push({ figure, id: n.id, yaw: n.yaw });
     }
@@ -261,6 +289,7 @@ export class Actors {
         this.enemies.set(e.id, a);
         this.group.add(a instanceof WolfActor ? a.wolf.group : a.figure.group);
       }
+      if (a instanceof PersonActor) a.figure.distant = d > 45;
       a.update(e, dt, time);
     }
     for (const [id, a] of this.enemies) {
@@ -277,8 +306,12 @@ export class Actors {
       if (!g.visible) continue;
       const want = d < 6 ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
       g.rotation.y = dampAngle(g.rotation.y, want, 3, dt);
-      n.figure.target[P.at.headX] = Math.sin(time * 0.9 + n.yaw * 3) * 0.05;
-      n.figure.update(dt, time, 8, true);
+      n.figure.distant = d > 45;
+      const o = n.figure.target;
+      o.set(P.STAND[n.id] ?? P.RELAX);
+      breathe(o, time + n.yaw * 3, 1);
+      o[P.at.headX] += Math.sin(time * 0.9 + n.yaw * 3) * 0.05;
+      n.figure.update(dt, time, 'stand', 0.2, true);
     }
   }
 }

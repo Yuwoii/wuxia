@@ -1,0 +1,158 @@
+import * as THREE from 'three';
+import type { EnemyKind } from '../../src/sim/level';
+import { COMBO, ENEMIES, TECHNIQUES, TICK } from '../../src/sim/tuning';
+import type { Enemy, Player } from '../../src/sim/types';
+import type { World } from '../../src/sim/world';
+import { PersonActor, PlayerActor, WolfActor } from '../../src/view/actors';
+import { Figure, OUTFITS } from '../../src/view/figure';
+import { STAND } from '../../src/view/poses';
+import { InkPass, inkMaterial, PAPER } from '../../src/view/ink';
+
+/** Draws characters alone on paper, stepping the real actors, so that poses can be judged on a sheet. */
+
+const canvas = document.createElement('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, preserveDrawingBuffer: true });
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+const pass = new InkPass(renderer, 4);
+pass.uniforms.uBlank.value = 0;
+
+const scene = new THREE.Scene();
+scene.background = PAPER;
+const sun = new THREE.DirectionalLight('#fff1d8', 2.3);
+sun.position.set(-7, 10, 7);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.normalBias = 0.03;
+Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 30 });
+const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 40).rotateX(-Math.PI / 2), inkMaterial({ color: '#d8cfb8' }));
+ground.receiveShadow = true;
+scene.add(sun, new THREE.HemisphereLight('#f2ecdf', '#8d8f8a', 1.55), ground);
+
+export interface Shot {
+  who: string;
+  state?: string;
+  /** Combo step, technique number or attack name. */
+  what?: number | string;
+  /** Seconds to run before the picture. */
+  t?: number;
+  speed?: number;
+  /** Camera turn around the figure, 0 looks at its face. */
+  view?: number;
+  zoom?: number;
+  height?: number;
+  lift?: number;
+  vy?: number;
+  fight?: boolean;
+  label?: string;
+}
+
+const player = (o: Partial<Player>): Player => ({
+  x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, grounded: true, onWater: false, state: 'move', t: 0, hp: 100, qi: 0, realm: 0, essence: 0, herbs: 0,
+  combo: 0, technique: 0, jumps: 0, guardAge: 0, sprinting: false, wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, safeTime: 0, done: false, ...o,
+});
+
+function stage(s: Shot): { group: THREE.Object3D; tall: number } {
+  const t = s.t ?? 0;
+  const steps = Math.max(1, Math.round(t / TICK));
+  const speed = s.speed ?? 0;
+  if (s.who === 'player') {
+    const a = new PlayerActor();
+    const w = { inCombat: !!s.fight, realm: { hp: 100 } } as World;
+    const p = player({ yaw: 0 });
+    a.yaw = 0;
+    const run = (n: number) => {
+      for (let i = 0; i < n; i++) {
+        clock += TICK;
+        p.t += TICK;
+        a.update(p, w, TICK, clock, 0, s.lift ?? 0, 0);
+      }
+    };
+    let clock = 0;
+    run(40);
+    const begin = (o: Partial<Player>) => Object.assign(p, { t: 0 }, o);
+    if (s.state === 'attack') {
+      // Play the cuts that come before, as the combo does.
+      for (let c = 0; c < (s.what as number); c++) {
+        begin({ state: 'attack', combo: c });
+        run(Math.round((COMBO[c].time * 0.64) / TICK));
+      }
+      begin({ state: 'attack', combo: s.what as number });
+    } else if (s.state === 'cast') begin({ state: 'cast', technique: s.what as number });
+    else begin({ state: (s.state ?? 'move') as Player['state'], vz: speed, vy: s.vy ?? 0, grounded: !s.lift, jumps: s.what === 'flip' ? 2 : 0 });
+    run(steps);
+    return { group: a.figure.group, tall: 1.8 };
+  }
+  if (!(s.who in ENEMIES)) {
+    const f = new Figure(s.who, OUTFITS[s.who]);
+    f.target.set(STAND[s.who]);
+    for (let i = 0; i < 60; i++) f.update(TICK, i * TICK, 'stand', 0.2, true);
+    return { group: f.group, tall: 1.8 };
+  }
+  const kind = s.who as EnemyKind;
+  const def = ENEMIES[kind];
+  const a = kind === 'wolf' ? new WolfActor() : new PersonActor(kind);
+  const e = { id: 1, kind, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: speed, yaw: 0, state: 'idle', t: 0, alert: !!s.fight, dash: 0, windup: 0, attack: null, strafe: 1 } as Enemy;
+  let clock = 0;
+  const run = (n: number) => {
+    for (let i = 0; i < n; i++) {
+      clock += TICK;
+      e.t += TICK;
+      e.dash = Math.max(0, e.dash - TICK);
+      a.update(e, TICK, clock);
+    }
+  };
+  run(30);
+  const attack = def.attacks.find((x) => x.name === s.what) ?? null;
+  if (attack) {
+    Object.assign(e, { attack, windup: attack.windup, state: 'windup', t: 0 });
+    if (s.state === 'recover') {
+      run(Math.round(attack.windup / TICK));
+      Object.assign(e, { state: 'recover', t: 0, dash: attack.dash ? (attack.size * 0.75) / attack.dash : 0 });
+    }
+  } else Object.assign(e, { state: s.state ?? 'chase', t: 0 });
+  run(steps);
+  return { group: a instanceof WolfActor ? a.wolf.group : a.figure.group, tall: def.height };
+}
+
+const camera = new THREE.PerspectiveCamera(24, 1, 0.3, 60);
+
+/** Fills a page with one picture for each shot. */
+function sheet(shots: Shot[], columns: number, size = 300) {
+  renderer.setPixelRatio(1);
+  renderer.setSize(size, size, false);
+  pass.resize(size, size, 1);
+  // As on a full screen, where lines are thicker than on so small a picture.
+  pass.uniforms.uLine.value = 1;
+  const out = document.createElement('canvas');
+  out.width = columns * size;
+  out.height = Math.ceil(shots.length / columns) * size;
+  const c = out.getContext('2d')!;
+  c.font = '14px sans-serif';
+  c.fillStyle = '#222';
+  shots.forEach((s, i) => {
+    const { group, tall } = stage(s);
+    scene.add(group);
+    const a = s.view ?? 0.6;
+    const d = (tall * 3.5) / (s.zoom ?? 1);
+    const y = (s.lift ?? 0) + (s.height ?? tall * 0.52);
+    camera.position.set(Math.sin(a) * d, y + tall * 0.35 / (s.zoom ?? 1), Math.cos(a) * d);
+    camera.lookAt(0, y, 0);
+    camera.updateMatrixWorld();
+    pass.render(scene, camera);
+    scene.remove(group);
+    const x = (i % columns) * size;
+    const top = Math.floor(i / columns) * size;
+    c.drawImage(canvas, x, top);
+    c.fillText(s.label ?? [s.who, s.state, s.what, s.t].filter((v) => v !== undefined).join(' '), x + 6, top + 16);
+  });
+  return out.toDataURL('image/jpeg', 0.9);
+}
+
+const triangles = (who: string) => {
+  let n = 0;
+  stage({ who }).group.traverse((o) => { if (o instanceof THREE.Mesh) n += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; });
+  return n;
+};
+
+Object.assign(window, { studio: { sheet, triangles, TECHNIQUES }, ready: true });
