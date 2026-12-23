@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { STACK, withBrush } from './brush';
 
 /** Small pictures drawn on a canvas and used as textures. */
 
@@ -7,13 +8,17 @@ export function glyph(text: string, color: string) {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d')!;
-  g.fillStyle = color;
-  g.font = '700 104px "Kaiti SC","STKaiti","KaiTi","Noto Serif CJK SC","Songti SC","Noto Serif SC",serif';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText(text, 64, 70);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
+  withBrush(() => {
+    g.clearRect(0, 0, 128, 128);
+    g.fillStyle = color;
+    g.font = `112px ${STACK}`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(text, 64, 68);
+    t.needsUpdate = true;
+  });
   return t;
 }
 

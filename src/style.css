@@ -1,4 +1,5 @@
 :root {
+  --brush: Brush, "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif CJK TC", "Songti TC", serif;
   --paper: #efe7d6; --paper-deep: #dccfb4; --ink: #1c1b20; --ink-soft: #55504c; --red: #b72f1c; --gold: #b5832a;
   --serif: "Kaiti SC", "STKaiti", "Noto Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   color-scheme: light;
@@ -15,6 +16,8 @@ html, body { height: 100%; overflow: hidden; background: var(--paper); color: va
 
 .self { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); display: flex; gap: 12px; align-items: center; }
 .seal { --fill: 0; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--red) calc(var(--fill) * 1turn), rgb(28 27 32 / .22) 0); }
+.seal span, .words big { font-family: var(--brush); }
+.zh { font-family: var(--brush); font-style: normal; font-weight: 400; }
 .seal span { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; font-size: 27px; line-height: 1; }
 .seal.full { animation: glow 1.4s ease-in-out infinite; }
 @keyframes glow { 50% { box-shadow: 0 0 0 5px rgb(183 47 28 / .3); } }
@@ -89,9 +92,9 @@ kbd { font: 600 13px/1 ui-sans-serif, system-ui, sans-serif; background: var(--i
 @keyframes throb { from { filter: brightness(1); } to { filter: brightness(1.22); } }
 .hud.scene .goal, .hud.scene .pin, .hud.scene .foes, .hud.scene .tip, .hud.scene .keys, .hud.scene .pad, .hud.scene .act { opacity: 0 !important; }
 .foe.kneels::after { content: '絕'; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 30px; height: 30px; line-height: 30px; text-align: center; font-size: 21px; color: var(--paper); background: var(--red); border-radius: 5px 8px 4px 9px; }
-.stamp { position: absolute; left: 80%; top: 32%; font-size: 40vmin; line-height: 1; color: var(--red); opacity: 0; transform: translate(-50%, -50%) rotate(-7deg); font-family: 'Kaiti SC', STKaiti, KaiTi, 'Noto Serif CJK SC', 'Songti SC', serif; font-weight: 700; mix-blend-mode: multiply; }
+.stamp { position: absolute; left: 84%; top: 46%; font-size: calc(46vmin / (.45 + var(--n, 1) * .55)); line-height: 1.02; writing-mode: vertical-rl; white-space: nowrap; color: var(--red); opacity: 0; transform: translate(-50%, -50%) rotate(-5deg); font-family: var(--brush); mix-blend-mode: multiply; }
 .stamp.on { animation: stamp 1s cubic-bezier(.1, .8, .3, 1); }
-@keyframes stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.9); } 14% { opacity: .92; transform: translate(-50%, -50%) rotate(-7deg) scale(1); } 65% { opacity: .85; } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.04); } }
+@keyframes stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-5deg) scale(1.9); } 14% { opacity: .92; transform: translate(-50%, -50%) rotate(-5deg) scale(1); } 65% { opacity: .85; } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-5deg) scale(1.04); } }
 .pad .ech { right: 180px; bottom: 122px; width: 60px; height: 60px; background: rgb(214 128 52 / .85); }
 .pad .pnt { right: 210px; bottom: 62px; width: 54px; height: 54px; }
 .lamp { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 3px solid #ffd08a; box-shadow: 0 0 0 2px rgb(28 27 32 / .55), inset 0 0 0 2px rgb(28 27 32 / .4); }
@@ -134,4 +137,60 @@ h1 { font-size: clamp(38px, 8.6vmin, 88px); font-weight: 400; line-height: 1.02;
   .act { bottom: 33%; }
   .list { grid-template-columns: auto 1fr; }
 }
+
+/* Chinese beside the English */
+.rh { margin-left: 3px; }
+.talk b .zh { color: var(--ink-soft); margin-left: 4px; }
+.top .zh { font-size: 20px; color: var(--red); }
+.top .bar i.now, .top .bar i.lag { font-size: 0; }
+.keys .zh { display: block; font-size: 17px; line-height: 1.25; margin-top: 3px; }
+.words .zh { display: block; text-decoration: none; }
+.words i.zh { font-size: clamp(56px, 15vmin, 130px); line-height: 1.1; }
+.words u.zh { font-size: clamp(17px, 3vmin, 26px); color: var(--red); margin: 2px 0 6px; }
+.words .zh:empty { display: none; }
+.yong { fill: rgb(28 27 32 / .14); }
+.yong .on { fill: var(--ink); }
+.yong .now { fill: var(--red); }
+.words .yong { width: clamp(64px, 14vmin, 120px); display: block; margin: 4px auto 8px; }
+.title .brush { position: absolute; right: clamp(20px, 7vw, 110px); top: 50%; transform: translateY(-50%); padding: 0; writing-mode: vertical-rl; display: flex; flex-direction: column; align-items: center; gap: 18px; text-shadow: 0 0 26px var(--paper), 0 0 9px var(--paper); }
+.title .brush b { white-space: nowrap; font-weight: 400; font-size: clamp(70px, 21vmin, 230px); line-height: 1; }
+.title .brush i { font-size: clamp(13px, 2.4vmin, 24px); background: var(--red); color: var(--paper); padding: .5em .22em; border-radius: 3px; letter-spacing: .06em; text-shadow: none; }
+
+.stone { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(760px, 94vw); max-height: 90vh; overflow: auto; background: var(--paper); border-radius: 5px 16px 6px 14px; padding: 24px 26px; display: none; gap: 28px; pointer-events: auto; cursor: pointer; z-index: 8; box-shadow: 0 3px 0 rgb(28 27 32 / .18), 0 0 0 100vmax rgb(28 27 32 / .22); }
+.stone.on { display: flex; align-items: center; }
+.stone .han { writing-mode: vertical-rl; font-family: var(--brush); font-size: clamp(22px, 5vmin, 36px); line-height: 1.42; flex: none; max-height: 58vh; }
+.stone .han span { display: block; white-space: nowrap; }
+.stone .han b { display: inline-block; font-weight: 400; background: var(--red); color: var(--paper); padding: .3em .1em; line-height: 1.15; border-radius: 3px; margin-left: .5em; }
+.stone .text { min-width: 0; flex: 1; }
+.stone h3 { font-weight: 400; font-size: 22px; color: var(--red); margin-bottom: 8px; }
+.stone p { font-size: 17px; line-height: 1.45; }
+.stone .by { color: var(--ink-soft); font-size: 15px; margin-top: 4px; }
+.stone .note { margin-top: 12px; font-size: 16px; }
+.stone small { display: block; color: var(--ink-soft); font-size: 14px; margin-top: 12px; }
+
+.panel[hidden] { display: none; }
+.panel h2 .zh { color: var(--red); }
+.journal h3 { font-weight: 400; font-size: 18px; margin: 16px 0 6px; }
+.journal h3 .zh { color: var(--red); }
+.journal h3 i:not(.zh) { font-style: normal; color: var(--ink-soft); font-size: 15px; }
+.journal p { font-size: 16px; line-height: 1.4; }
+.art { display: flex; gap: 20px; align-items: center; }
+.art .yong { width: 108px; flex: none; }
+.art h3 { margin-top: 0; }
+.forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 16px; }
+.forms div { display: flex; gap: 10px; align-items: baseline; font-size: 15px; }
+.forms .zh { font-size: 19px; white-space: nowrap; }
+.stones { display: flex; flex-wrap: wrap; gap: 8px; }
+.stones button { border: 0; background: var(--paper-deep); border-radius: 4px 10px 5px 9px; padding: 9px 13px; min-height: 44px; display: flex; gap: 9px; align-items: center; cursor: pointer; font-size: 15px; }
+.stones .zh { font-size: 20px; color: var(--red); }
+@media (max-width: 560px) {
+  .stone.on { flex-direction: column; gap: 16px; align-items: stretch; }
+  .stone .han { align-self: center; max-height: 40vh; }
+  .title .brush { top: 27%; right: 50%; transform: translate(50%, -50%); }
+  .rh { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .seal.full { animation: none; } }
+
+.chapters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 16px; font-size: 16px; }
+.chapters button { border: 0; background: rgb(244 238 224 / .8); color: var(--ink); font: inherit; padding: 8px 12px; border-radius: 4px 11px 5px 9px; box-shadow: inset 0 0 0 1.5px rgb(28 27 32 / .5); cursor: pointer; pointer-events: auto; }
+.chapters .zh { color: var(--red); margin-left: 4px; }

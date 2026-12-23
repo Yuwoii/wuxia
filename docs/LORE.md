@@ -1,0 +1,175 @@
+# Lore and style guide
+
+phish on 2026-12-23: "a lot of wuxia stuff and lore and very chinese. VERY chinese."
+
+This is what the world is, why it is that way, and how to add to it. The texts themselves live in `src/lore/`.
+
+## The idea: the world is a hanging scroll
+
+Everything Chinese in the game grows from one root: the world is a painted handscroll, 《萬里無款圖》,
+*Ten Thousand Li, Unsigned*. So its laws are the laws of ink. That gives us our own cultivation world, and not
+a copy of anybody's.
+
+- **Swordsmanship is calligraphy.** The oldest text on brushwork, 《筆陣圖》 (ascribed to Lady Wei, 4th century), already
+  calls the page a battlefield. The House of Yong took it at its word.
+- **Cultivation is one character.** 永, "forever", contains the eight strokes that every other character is made of
+  (永字八法). The game has eight realms. Each realm gives one stroke, in the order of writing. The hero finishes the game
+  when the word is finished.
+- **The enemy is a half-read idea.** Leaving paper blank (留白) is the glory of Chinese painting. "Where nothing is painted,
+  all is wonder" is the second half of a line. The abbot forgot the first half: "Empty and full give birth to each other."
+- **Every area is a treasure of the study** (文房四寶): paper, ink, inkstone, brush.
+- **People write on what they love.** Chinese scrolls carry the notes and seals of everyone who owned them. The
+  inscriptions in the game are those notes.
+
+## The story
+
+The painter had no equal and no name: the scroll is 無款, unsigned. They stopped one stroke short of the summit and wrote on
+a rock: *I leave one stroke, for whoever comes after.* Then they left.
+
+For seven hundred years the people inside argued over the gap. Then what was blank began to spread.
+
+1. **紙 Paper, the valley of 野渡.** Abbot Suchen of the Temple of the Left Blank meant to set the world free by finishing
+   what the painter began: taking everything away. He is not cruel. He is tidy. The porter reaches the peak and draws the
+   missing stroke.
+2. **墨 Ink, 萬燈峽.** Ink is made from lamp soot. Ten thousand lamps burn so that the scroll never runs out of black.
+   Song Wan keeps the last lamp and wrote to her father that she was tired. He corrected her handwriting. She put the lamp
+   out. She is not evil either: nobody asked the wick.
+3. **硯 Inkstone, 硯池.** Mo Lin, best student of the Academy by the Pool, can copy anything and has never drawn a line of
+   his own. He has traced every stroke in the scroll to keep it alive, and what is traced too often wears through.
+4. **筆 Brush** (an idea, not decided). Where the painter went, and who holds the brush now. The painter's last note
+   says: *I leave this corner, and wait for you to set down your name.*
+
+Each boss is a virtue that lost its other half: emptiness without fullness, duty without rest, study without a self. Each
+is spared.
+
+**The hero** is a porter with no name, member of the Shoulder-Pole Brotherhood. Never say "chosen". Anybody could have done
+it. Nobody had put down what they were carrying.
+
+## Realms
+
+| Realm | Chinese | Seal | Stroke of 永 | Where it comes from |
+|---|---|---|---|---|
+| Dust | 塵中境 | 塵 | 側 cè, dot | 紅塵, the red dust of the ordinary world. 《筆陣圖》: 如高峰墜石, a stone falling from a high peak |
+| Cloud Step | 踏雲境 | 雲 | 勒 lè, level | 《筆陣圖》: 如千里陣雲, like clouds arrayed for a thousand li |
+| Still Water | 止水境 | 水 | 努 nǔ, upright | Still water as a mirror for the mind (Zhuangzi) |
+| Sword Heart | 劍心境 | 劍 | 趯 tì, hook | 趯 means "leap" |
+| Echo Step | 留影境 | 影 | 策 cè, rising | 策 is the flick of a whip |
+| Open Hand | 撒手境 | 撒 | 掠 lüè, long sweep | 懸崖撒手, let go at the cliff (《無門關》, case 32) |
+| Wild Goose | 飛鴻境 | 鴻 | 啄 zhuó, short sweep | 應似飛鴻踏雪泥 (Su Shi). 啄 is a bird's peck |
+| First Line | 一畫境 | 一 | 磔 zhé, press | Shitao's one stroke: 法於何立，立於一畫 |
+
+A breakthrough is a 渡劫, a crossing through heaven's lightning. The seal is what the shrine and the interface show.
+
+## Schools and powers of the rivers and lakes (江湖)
+
+| | Chinese | Who they are | How to know them |
+|---|---|---|---|
+| House of Yong | 永字門 | Sword school that taught from a copybook. Ruined. Elder Wen is the last | Ink stain on the right cuff, straight sword (劍) |
+| Shoulder-Pole Brotherhood | 扁擔會 | Porters. Four rules. Recognise each other by tea bowls laid out on a table, as the old secret societies did | One callused shoulder, straw sandals |
+| Temple of the Left Blank | 留白寺 | Monks who tended emptiness. Now the abbot and his shades | Undyed robes |
+| Lampkeepers' Guild | 掌燈行 | The Song family. Light, soot and ink | Long snuffing pole, soot on the brow |
+| Academy by the Pool | 臨池院 | Scholars who copied until the lake turned black (after Zhang Zhi, 臨池學書，池水盡黑) | Scholar's cap, inky nails |
+| White Sleeves | 白袖幫 | Porters and villagers whose homes were rubbed out. They rob because there is nowhere to go back to | White sleeves, straw hats |
+
+Manners: hands meet as fist and palm (抱拳), right fist in left palm. Elders are named by surname and age: 文老, 殷婆婆.
+A guest taps the table to thank for tea. Debts are repaid. Nobody strikes a person who is eating.
+
+## People
+
+| Name | Chinese | What they want |
+|---|---|---|
+| Elder Wen | 文老 | One more argument with his friend Suchen |
+| Old Bao, ferryman | 老鮑 | A river with two sides |
+| Sister Lan, healer | 蘭姑 | Dust on her medicine shelves |
+| Aunt Qiu, noodle seller | 邱嬸 | Her three tiles |
+| Rong, night watchman | 阿榮 | The count to come out right. He calls 天乾物燥，小心火燭 |
+| Young Tao, porter | 小陶 | You back |
+| Weaver Shu | 舒織娘 | A blue that holds |
+| Old Song, lamplighter | 宋掌燈 | To have answered a letter differently |
+| Song Wan, the Last Lamplighter | 宋晚 | One night of sleep. 晚 is "late", and "evening" |
+| Mother Ha, tea seller | 哈媽媽 | Somebody else to remember the fourth bridge |
+| Uncle Dao, bridge keeper | 刀叔 | A hundred and six planks. 刀 is a real surname, and means knife |
+| Grandmother Yin | 殷婆婆 | The right day for the last stroke of her winter chart |
+| Abbot Suchen, the Pale Abbot | 素塵上人 | Silence. 素塵 is "plain dust", an old name for snow |
+| Mo Lin, the Copyist | 莫臨 | To be told what to draw. Read as a sentence, his name says "do not copy" |
+
+Elders joke when it is serious. Nobody explains their own symbolism. Lines are short enough to read on a phone.
+
+## Foes
+
+白袖客 bandit · 白羽 archer · 墨狼 wolf · 石敢當 guardian (real stones that guard roads and doors, now without a village) · 水鬼 wraith (the
+drowned, who seek a substitute) · 素影 shade · 滅燭人 snuffer · 紙蛾 paper moth · 空燈 husk lantern · 白描 draft (a real term: drawing in pure line) ·
+潑墨 blot (a real term: splashed ink) · 墨滴 droplet · 鈐印將 seal bearer (a general who stamps seals)
+
+## Sword forms
+
+The base moves are named after how a brush moves: 起・行・收 enter, travel, close (the combo) · 藏鋒 hidden tip (guard) · 回鋒
+returning tip (deflect) · 留白 leave it blank (dodge: be where no ink is) · 高峰墜石 (plunge).
+Techniques: 殘月 Crescent · 漣漪 Ripple · 劍雨 Sword Rain · 御劍 Sword Flight · 移燈換影 Echo Step · 墨橋 Bridge of Ink · 飛鴻踏雪 the snow
+ride · 一畫開天 First Line (an old saying about the first line of the trigrams).
+
+The second pass on combat has its names, seals, one line of lore each and the finisher's cries in `MOVES` and `CRIES` in
+`src/lore/names.ts`. Changes to the working names, and why:
+
+| Working name | Now | Why |
+|---|---|---|
+| 五式 | 連筆五式, with a name for each cut | 仙人指路 and 蝶戀花 are old phrases, and the last two poses fit them |
+| 升龍 | 魚躍龍門 | 升龍 reads as a well-known fighting game. The carp at Dragon Gate is ours and everyone's |
+| 千劍同書 | 千鋒一筆 | Shorter, and a true thing about brushes: a thousand hairs, one stroke |
+| 踏雪 | 蜻蜓點水 | 踏雪 already belongs to the ride. The dragonfly is the classic lightness skill |
+| 飛簷 | 飛簷走壁 | The whole saying |
+
+墨影, 絕筆 and 劍意 stay. **絕筆** is a good pun: the last writing of a life.
+
+## Hidden masters
+
+Five, with looks, places, lines, manuals (秘笈) and their twist, in `src/lore/masters.ts`: 雷三擔 (a pole in the fields), 苦竹師太 (a broom
+in the bamboo), 燕九娘 (on the handrail of the high bridge), 柳無弦 (a blind man with a stringless zither) and 陸不書 (a dry brush
+as long as a spear). They are found, never marked on the map, and they win gracefully.
+
+## Seasons and festivals
+
+| Area | Season | What people do |
+|---|---|---|
+| 野渡 | 穀雨 Grain Rain, late spring | First tea, dyeing, new couplets still bright on the doors |
+| 萬燈峽 | 重陽 Double Ninth, late autumn | Climb heights, wear dogwood, drink chrysanthemum wine, eat 重陽糕. Lamps on the river for the lost |
+| 硯池 | 冬至 winter solstice, the longest night | Dumplings, and the chart of nines: 亭前垂柳珍重待春風, nine characters of nine strokes, one stroke a day until spring |
+
+## How things look
+
+**Buildings.** Timber frame, white plaster, grey tile. Hip-and-gable or gable roofs with raised corners, a ridge with 鴟吻 at its
+ends, round tile ends. Lattice windows in stepped (步步錦) or cracked-ice (冰裂紋) patterns, never a plain square grid, which
+reads as shoji. Double doors with 福 and couplets. A village has a 牌坊 (pillared gate with a name board), never a torii: a
+torii has two bare crossbars, a paifang has a written board and tiled roofs.
+**Dress.** Crossed collar, the wearer's left side over the right (右衽). The other way is for the dead. Wide sleeves for scholars, tied
+sleeves for work. Hair up in a knot with a pin or cloth. Vermilion belongs to the player and to what matters.
+**Weapons.** The straight two-edged 劍 for the player, with a tassel. Curved single-edged 刀 for bandits. No katana shapes, no
+long two-handed grips.
+**Trees.** Plum and peach with angular dark branches, Huangshan pine, bamboo, willow, ginkgo, persimmon. Avoid round pink cherry.
+**Colours.** Ink, paper, vermilion, indigo, gamboge, malachite. Gold only on boards and seals.
+**Sound.** Guqin, guzheng, xiao and dizi, erhu, pipa, temple block, bell stone. The pentatonic scale with 角 and 羽 modes. Watchman's
+clapper and gong at night. No shakuhachi, koto or taiko phrasing.
+
+## Writing Chinese
+
+- Traditional characters always. The world is old.
+- Boards and gates read **right to left**. Columns run top to bottom, first column **on the right**.
+- Couplets: equal length, matching parts of speech, the first line ends on an oblique tone (仄) and hangs on the **right** of whoever
+  faces it, the second ends on a level tone (平). Compare 有燈皆是岸 / 無墨不成山.
+- Real quotations carry their author. Check every one against the source first. Never make up a line and give it to a poet.
+- Pinyin without tone marks for names (Song Wan, never Sung). English says what a thing means, Chinese says what it is called.
+- No invented characters, no decorative nonsense, nothing written only to look Chinese.
+- After adding any character run `python3 tools/font.py <folder with the two fonts>`. A test fails if one is missing.
+
+## Sources
+
+Checked against Chinese Wikisource on 2026-12-23: 《筆陣圖》, 《古畫品錄》 (six laws), 《苦瓜和尚畫語錄》 chapter 1 (shortened on the stone), 《畫筌》, 《無門關》
+case 32, 《道德經》 8 and 64, 《論語》 9, 《莊子・養生主》, 《帝京景物略》 book 2 (winter chart), and the poems of Wang Wei, Zhang Ji, Li Shen, Liu Zongyuan
+and Su Shi. 臨池學書，池水盡黑 is from Wei Heng's 《四體書勢》.
+
+Taken from secondary sources only: the wording of the 石敢當 stone (other tellings write 壓 for 厭) and the palace chart's 亭前垂柳
+(some write 庭前). The names of the eight strokes are standard. Traditional door couplets (未晚先投宿, 但願世間人無病, 耕讀傳家久, 向陽門第春常在 and
+others) are common property and unsigned.
+
+Made for this game: 一肩挑日月 / 兩腳踏江湖, 墜石成一點 / 陣雲起千山, 有燈皆是岸 / 無墨不成山, 池水千年黑 / 梅花一夜開, 門外千山雪 / 爐中一點春, the
+guild rules, the painter's notes, and every inscription without an author.

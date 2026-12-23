@@ -44,7 +44,7 @@ const SHEET: string[] = [
   `{type:'alert',enemy:1}`, `{type:'windup',enemy:1,name:'slash'}`, `{type:'windup',enemy:1,name:'slam'}`, `{type:'shoot',kind:'arrow'}`, `{type:'shoot',kind:'orb'}`,
   `{type:'strike',strike:{shape:'arc',kind:'blade',owner:1}}`, `{type:'strike',strike:{shape:'circle',kind:'blade',owner:1,heavy:true}}`, `{type:'strike',strike:{shape:'circle',kind:'lightning',owner:0}}`,
   `{type:'stagger',enemy:1}`, `{type:'rest',shrine:0}`, `{type:'tribulation'}`, `{type:'tribulationFailed'}`, `{type:'breakthrough',realm:1}`,
-  `{type:'fly',on:true}`, `{type:'fly',on:false}`, `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossDown'}`, `{type:'talk',name:'',lines:[]}`, `{type:'notice',text:''}`, `{type:'died'}`, `{type:'respawn'}`, `{type:'travel',region:'farbank'}`,
+  `{type:'fly',on:true}`, `{type:'fly',on:false}`, `{type:'bossStart'}`, `{type:'bossPhase',phase:1}`, `{type:'bossDown'}`, `{type:'talk',name:'',han:'',lines:[]}`, `{type:'notice',text:''}`, `{type:'died'}`, `{type:'respawn'}`, `{type:'travel',region:'farbank'}`,
 ];
 /** The same for the gorge. `by` says whose attack it is. */
 const windup = (by: string, name: string, wait: number, heavy = false) => `{type:'windup',enemy:1,name:'${name}',by:'${by}',wait:${wait},heavy:${heavy}}`;

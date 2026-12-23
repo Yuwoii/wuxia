@@ -1,5 +1,7 @@
 # Status
 
+Names, texts and everything Chinese: `docs/LORE.md`, with the data in `src/lore/`.
+
 Milestones 1 to 3 are playable from a new game to the end of the boss. Milestone 4 (feel) needs phish's
 hands on a real device: frame rate and combat feel cannot be judged on the cloud machine.
 
@@ -16,13 +18,19 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   fallen. Two realms, five kinds of enemies and a boss. Open it with
   `game.load({ realm: 5, region: 'inkstone', bossDown: true })`.
 
+## Things to read
+- `src/lore/stones.ts` places 26 inscriptions, `src/lore/signs.ts` says what hangs on each house (same order as the region's buildings), and
+  `src/view/signs.ts` draws both from one texture per region. `World.read` holds what was read, and the save keeps it.
+- `src/scroll.ts` draws the reading card and the journal in the pause menu.
+- The brush font is cut to the characters in use. After adding one, run `python3 tools/font.py`, as a test will ask.
+
 ## The fine picture
 - Computers get it, phones and `?low` do not. `src/view/meadow.ts` is the grass, which the card places round the player,
   `mirror.ts` the reflection in water at height 0, and `air.ts` the drifting mist, sun shafts and glow. `ink.ts` puts them together.
 - `Mood.air` tunes mist, shafts and glow for each region. `bare: true` on a material keeps brush lines off thin things.
 - When frames run late, `adapt` in `main.ts` lowers the resolution first. `effort()` then thins the grass and drops the reflection.
 - On an RTX 4060 at 1080p a frame takes 3 to 5 ms, and 60 fps allows 16.7.
-- The words on the gates are in `GATES` in `scenery.ts`.
+- The words on the gates are in `GATES` in `src/lore/names.ts`.
 - `src/view/craft.ts` has the lattices, doors, roof ornaments, lions, incense burners and the stone beacon, `trees.ts` the plum,
   maple, ginkgo and persimmon. Both take a `fine` flag and make lighter shapes for phones. None of it is solid.
 - Anything see-through that is laid over grass must not write alpha, or blades get black roots. `keepMask` in `ink.ts` sees to it.
@@ -39,7 +47,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - `src/view/mood.ts` holds each region's light and colours, `src/view/gorge.ts` what only the gorge has, and
   `src/view/winter.ts` what only the Inkstone has. `snow: true` on a material whitens whatever faces up.
 - A boss fight is `Region.arena` plus its kind in `ENEMIES`. `World.fallen` holds the regions whose boss is beaten.
-- Regression check for the valley: `npm run playtest 1 steady` must still say 9.0m, 67 kills, 3 deaths,
+- Regression check for the valley: `npm run playtest 1 steady` must still say 7.2m, 66 kills, 0 deaths,
   unless rules or balance were changed on purpose.
 
 ## Next

@@ -199,7 +199,7 @@ export const FARBANK: Region = {
   ],
   lamps: LAMPS, piers: PIERS, walls: [{ ...PAGODA, top: TOWER.top + 46 }], ceiling: 110,
   arena: {
-    x: 180, z: -140, r: 20, top: TOWER.top, boss: 'lastlamp', helper: 'moth', from: { x: 184, z: -148 }, narrow: 13, beacons: 5, name: 'The Last Lamplighter', opening: 'Nine nights she has let the tower stay dark',
+    x: 180, z: -140, r: 20, top: TOWER.top, boss: 'lastlamp', helper: 'moth', from: { x: 184, z: -148 }, narrow: 13, beacons: 5, name: 'The Last Lamplighter', opening: '"Everyone asks for the light. Nobody has ever asked the wick."',
     phases: [['She puts out the small lamps', 'What rises from the wicks has wings'], ['Only her lamp is left', 'Stay inside its light']],
     won: ['燈', 'The tower is lit', 'She has set down her pole. The gorge will be there in the morning.'],
   },
@@ -210,26 +210,27 @@ export const FARBANK: Region = {
   herbs: ([[-150, riverAt(-150) - 31], [-84, riverAt(-84) - 33], [78, -24], [100, -62], [40, -106], [-30, -116], [-52, 58], [20, 98], [-22, 118], [118, -124]] as const).map(([x, z], i) => ({ id: 100 + i, x, z })),
   npcs: [
     {
-      id: 'lamplighter', name: 'Old Sung, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,
-      after: ['I saw it from here. Seven floors, all of them lit.', 'She came down this morning and asked for tea. We did not speak of it. We counted lamps.', 'There is an ice boat at the landing. The river should not have ice on it this month. Whoever sent it writes a hand like yours.'],
+      id: 'lamplighter', name: 'Old Song, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,
+      after: ['I saw it from here. Seven floors, all of them lit.', 'She came down this morning and asked for tea. I said, I am glad you are here. It took me the whole pot to say it. Then we counted lamps.', 'There is an ice boat at the landing. The river should not have ice on it this month. Whoever sent it writes a hand like yours.'],
       talks: [
-        ['You came over the water. Nobody has come over the water since there was water.', 'Stay in the light after the bell. What the lamps do not touch is not always there in the morning.'],
-        ['Ten thousand lamps. I light the first, and my daughter lights the last, up in the tower.', 'She has not lit it for nine nights.'],
-        ['Look up. That is not cloud. That is bare paper, and a flying sword finds nothing there to hold.'],
+        ['You came over the water. Nobody has come over the water since there was water. Have you eaten? You have not eaten.', 'You find us on the Double Ninth. We drink chrysanthemum wine, we climb the heights, we count heads. This year we counted twice.', 'Stay in the light after the bell. What the lamps do not touch is not always there in the morning.'],
+        ['Ten thousand lamps. I am the head of the Lampkeepers, so I light the first. The youngest lights the last, up in the tower. That is my daughter. Song Wan.', 'She has not lit it for nine nights. She wrote to me. It said, Father, I am tired. I corrected her brushwork and sent it back.', 'I would give the tower and the gorge with it to have that letter again.'],
+        ['Look up. That is not cloud. That is bare paper, and a flying sword finds nothing there to hold. Light the beacons, and the sky comes back in pieces.', 'You know where ink comes from? Lamps. We brush the soot from the bowls and pound it with glue, ten thousand strokes of the pestle. Every mountain you ever stood on was somebody\'s evening.'],
       ],
     },
     {
       id: 'tea', name: 'Mother Ha, tea seller', x: -56, z: riverAt(-56) - 36.4, yaw: 0,
       talks: [
-        ['Chestnut or barley? Barley, for you. You look as if you have been struck by lightning.', 'Three times? Then two cups.'],
-        ['There were four bridges when I was a girl. I remember walking on the fourth. Nobody else does.'],
+        ['Sit, sit. Chestnut or barley? Barley, for you. You look as if you have been struck by lightning.', 'Three times? Then two cups. And I tap the table for you, since your fingers are still shaking. That is how a guest says thank you here.'],
+        ['There were four bridges when I was a girl. I remember walking on the fourth, with a boy who had a kite. Nobody else does. Not the bridge, not the boy.', 'So I float a lamp for him. I write on it, the one with the kite. It always burns longest.'],
+        ['You have seen the snuffers? Black coats, quiet shoes. They were lampkeepers. They only wanted one night of sleep. Do not hate them. Do hit them.'],
       ],
     },
     {
-      id: 'bridgekeeper', name: 'Dao, bridge keeper', x: 45, z: riverAt(45) - 30, yaw: -1.2,
+      id: 'bridgekeeper', name: 'Uncle Dao, bridge keeper', x: 45, z: riverAt(45) - 30, yaw: -1.2,
       talks: [
-        ['The terraces are the only way up on foot. The bridges start at the top.', 'Hold the rope. It is older than the town, and in a worse temper.'],
-        ['I oil the planks and count them. One hundred and six. Tell me if you count fewer.'],
+        ['The terraces are the only way up on foot. The bridges start at the top.', 'Hold the rope. It is older than the town, and in a worse temper. And step in the middle. The sides are for ghosts, it is only polite.'],
+        ['I oil the planks and count them. One hundred and six. Tell me if you count fewer.', 'My surname is Dao. It means knife. In the rivers and lakes they called me Uncle Knife, and I was good at it. Now I am good at rope. Rope is harder.'],
       ],
     },
   ],

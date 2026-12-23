@@ -6,6 +6,8 @@ import { WAYHOUSE } from '../sim/inkstone';
 import { ISLAND, LAKE, MESAS, PEAK, VILLAGE, type Building } from '../sim/level';
 import { CELL, CELLS, type Land, type Terrain, WORLD_SIZE } from '../sim/terrain';
 import type { World } from '../sim/world';
+import { GATES as WORDS } from '../lore/names';
+import { withBrush } from './brush';
 import { Gorge } from './gorge';
 import { GOLD, inkMaterial, MIST_GLSL, shared } from './ink';
 import { Life } from './life';
@@ -486,10 +488,12 @@ function houseGeometry(b: Building, lit: boolean, fine: boolean) {
 /** What is written on one face of a gate: the board, read from right to left, and a line down each pillar, right one first. */
 interface Writing { board: string; right?: string; left?: string }
 
+const written = (g: { board: string; couplet: string[]; back: string }) => ({ front: { board: g.board, right: g.couplet[0], left: g.couplet[1] }, back: { board: g.back } });
+
 /** The gates of the valley. `front` is the side the gate turns to with its yaw. */
 export const GATES: { x: number; z: number; yaw: number; front: Writing; back: Writing }[] = [
-  { x: -13, z: 131, yaw: 0.35, front: { board: '始於足下', right: '一肩挑日月', left: '兩腳踏江湖' }, back: { board: '野渡' } },
-  { x: -88, z: 62, yaw: 0.1, front: { board: '永字門', right: '墜石成一點', left: '陣雲起千山' }, back: { board: '心正筆正' } },
+  { x: -13, z: 131, yaw: 0.35, ...written(WORDS.village) },
+  { x: -88, z: 62, yaw: 0.1, ...written(WORDS.bamboo) },
 ];
 
 /** The writing of one gate: all its characters on one texture, and the planks of the couplets. */
@@ -510,10 +514,9 @@ function gateWriting(front: Writing, back: Writing) {
   canvas.width = signs.length * 128;
   canvas.height = 128;
   const g = canvas.getContext('2d')!;
+  const letters: HTMLCanvasElement[] = [];
   const parts = signs.map(({ c, size, x, y, z }, i) => {
-    const one = glyph(c, '#d9ab55');
-    g.drawImage(one.image as HTMLCanvasElement, i * 128, 0);
-    one.dispose();
+    letters.push(glyph(c, '#d9ab55').image as HTMLCanvasElement);
     const plane = new THREE.PlaneGeometry(size, size);
     const uv = plane.attributes.uv;
     for (let k = 0; k < uv.count; k++) uv.setX(k, (i + uv.getX(k)) / signs.length);
@@ -522,6 +525,11 @@ function gateWriting(front: Writing, back: Writing) {
   });
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
+  withBrush(() => {
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    letters.forEach((image, i) => g.drawImage(image, i * 128, 0));
+    map.needsUpdate = true;
+  });
   const text = new THREE.Mesh(mergeGeometries(parts)!, new THREE.MeshBasicMaterial({ map, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }));
   return { text, planks };
 }

@@ -17,6 +17,7 @@ import { Effects } from './view/fx';
 import { InkPass, keepMask, shared } from './view/ink';
 import { MOODS, setMood, type Mood } from './view/mood';
 import { Scenery } from './view/scenery';
+import { Signs } from './view/signs';
 
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 const root = document.getElementById('ui')!;
@@ -44,6 +45,7 @@ const STORM_LIGHT = new THREE.Color('#8a93a8');
 class Stage {
   readonly scene = new THREE.Scene();
   readonly scenery: Scenery;
+  readonly signs: Signs;
   readonly actors: Actors;
   readonly effects: Effects;
   readonly view: ChaseCamera;
@@ -68,6 +70,7 @@ class Stage {
     this.sky.groundColor.set(m.groundLight);
     this.sky.intensity = m.skyPower;
     this.scenery = new Scenery(w, fine ? 1 : 0.4);
+    this.signs = new Signs(w);
     this.actors = new Actors(w);
     this.effects = new Effects(w, () => this.actors.player.figure.mesh);
     this.view = new ChaseCamera(w);
@@ -78,7 +81,7 @@ class Stage {
     this.sun.shadow.bias = -0.0008;
     this.sun.shadow.normalBias = 0.06;
     Object.assign(this.sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 260 });
-    this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.actors.group, this.effects.group);
+    this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.signs.group, this.actors.group, this.effects.group);
     if (fine) keepMask(this.scene);
     this.cut();
   }
@@ -96,6 +99,7 @@ class Stage {
       if (o instanceof THREE.InstancedMesh) o.dispose();
       if (o instanceof THREE.Mesh) o.geometry.dispose();
     });
+    this.signs.dispose();
     this.sun.shadow.map?.dispose();
     this.scenery.meadow?.dispose();
     this.scenery.mirror?.target.dispose();
@@ -183,11 +187,11 @@ const mark = () => {
   sinceSave = 0;
 };
 
-ui.onBegin = (fresh) => {
+ui.onBegin = (fresh, from) => {
   sound.start();
   if (fresh) {
     stage.dispose();
-    stage = new Stage(new World(Date.now() & 0xffff));
+    stage = new Stage(new World(Date.now() & 0xffff, from));
     ui.setWorld(stage.w);
     resize();
     sheet = 1;
@@ -197,7 +201,7 @@ ui.onBegin = (fresh) => {
   controls.release();
   controls.enabled = true;
   controls.capture();
-  if (!stage.w.met) ui.words('', stage.w.region.name, stage.w.region.motto, 4.5);
+  if (!stage.w.met) ui.arrived();
 };
 const pause = () => {
   if (mode !== 'play') return;
