@@ -81,7 +81,7 @@ export class PaintedBridges {
       }
       s.mat.uniforms.uDrawn.value = this.w.drawn(b);
       // The last second and a half is a warning.
-      s.mat.uniforms.uGone.value = Math.max(0, (b.t - PAINT.life + 1.5) / 1.5) * 0.8;
+      s.mat.uniforms.uGone.value = Math.max(0, (b.t - (b.life ?? PAINT.life) + 1.5) / 1.5) * 0.8;
     }
   }
 }

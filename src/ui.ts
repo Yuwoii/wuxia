@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
 import { objective } from './sim/story';
-import { ECHO, ENEMIES, PAINT, REALMS, TECHNIQUES } from './sim/tuning';
+import { ECHO, ENEMIES, LINE, PAINT, REALMS, RIDE, TECHNIQUES } from './sim/tuning';
 import type { Enemy } from './sim/types';
 import type { World } from './sim/world';
 import { heightOf } from './view/actors';
@@ -41,7 +41,7 @@ const html = /* html */ `
   <label>Picture <select class="quality"><option value="auto">Automatic</option><option value="low">Fast</option><option value="high">Fine</option></select></label>
   <div class="list"><kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look</span><kbd>Left click</kbd><span>Strike</span><kbd>Right click</kbd><span>Guard, or C</span>
     <kbd>Shift</kbd><span>Dodge, or fly fast</span><kbd>Space</kbd><span>Jump, or fly up</span><kbd>Q</kbd><span>Eat a herb</span><kbd>E</kbd><span>Talk, meditate</span>
-    <kbd>1 2 3</kbd><span>Techniques</span><kbd>Tab</kbd><span>Lock on</span><kbd>F</kbd><span>Fly</span><kbd>R</kbd><span>Step to a lamp</span><kbd>G</kbd><span>Paint a bridge</span><kbd>Esc</kbd><span>Pause</span></div>
+    <kbd>1 2 3</kbd><span>Techniques</span><kbd>Tab</kbd><span>Lock on</span><kbd>F</kbd><span>Fly, or ride the snow</span><kbd>R</kbd><span>Step to a lamp</span><kbd>G</kbd><span>Paint a bridge, or ink a sketch</span><kbd>Esc</kbd><span>Pause</span></div>
   <div class="row"><button class="go resume">Continue</button></div></div></div>`;
 
 export interface Settings {
@@ -60,7 +60,7 @@ interface Lesson {
 }
 
 /** By the time anyone reaches the gorge, the rest is long learned. */
-const GORGE_LESSONS = ['heal', 'echo', 'paint'];
+const GORGE_LESSONS = ['heal', 'echo', 'paint', 'ride', 'line'];
 
 const near = (w: World, r: number) => w.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, w.player.x, w.player.z) < r);
 
@@ -92,7 +92,9 @@ export class Interface {
     { id: 'water', when: (w) => w.player.realm >= 2 && !w.tribulation, done: (w) => w.player.onWater, keys: 'Keep running and the water holds you', touch: 'Keep running and the water holds you' },
     { id: 'fly', when: (w) => w.player.realm >= 3 && !w.tribulation && !w.boss, done: () => this.did.has('fly'), keys: '<kbd>F</kbd> to step onto your sword. Look where you want to go. <kbd>Space</kbd> rises and <kbd>C</kbd> sinks', touch: 'Tap <b>Fly</b>. Look where you want to go. Hold <b>Jump</b> to rise and <b>Guard</b> to sink' },
     { id: 'echo', when: (w) => w.player.realm >= ECHO.realm && !w.tribulation && this.lampInReach, done: () => this.did.has('echo'), keys: 'Look towards a lamp, and <kbd>R</kbd> to step through the air to it', touch: 'Look towards a lamp, and tap <b>Echo Step</b> to go to it through the air' },
-    { id: 'paint', when: (w) => w.player.realm >= PAINT.realm && !w.tribulation && !w.boss, done: () => this.did.has('paint'), keys: '<kbd>G</kbd> to paint a bridge where you look. It lasts a few seconds', touch: 'Tap <b>Paint</b> for a bridge where you look. It lasts a few seconds' },
+    { id: 'paint', when: (w) => w.player.realm >= PAINT.realm && !w.tribulation && !w.boss && !w.windy, done: () => this.did.has('paint'), keys: '<kbd>G</kbd> to paint a bridge where you look. It lasts a few seconds', touch: 'Tap <b>Paint</b> for a bridge where you look. It lasts a few seconds' },
+    { id: 'ride', when: (w) => w.player.realm >= RIDE.realm && !w.tribulation && !w.boss && w.windy, done: () => this.did.has('launch'), keys: '<kbd>F</kbd> to ride your sword over the snow. Downhill it gathers speed, and <kbd>Space</kbd> leaps', touch: 'Tap <b>Ride</b> to take your sword over the snow. Downhill it gathers speed, and <b>Jump</b> leaps' },
+    { id: 'line', when: (w) => w.player.realm >= LINE.realm && !!w.sketchTarget(w.player.yaw), done: () => this.did.has('paint'), keys: 'A sketched line starts here. <kbd>G</kbd> to ink it, and it holds you for a while', touch: 'A sketched line starts here. Tap <b>Ink</b>, and it holds you for a while' },
   ];
   private lampInReach = false;
   private readonly did = new Set<string>();
@@ -330,7 +332,12 @@ export class Interface {
     }
 
     const lamp = this.talking || p.state === 'echo' || p.state === 'dead' ? null : w.echoTarget(look.yaw, look.pitch);
-    const paints = p.realm >= PAINT.realm && !w.boss && !w.tribulation;
+    const line = !!w.sketchTarget(look.yaw);
+    const paints = line || (p.realm >= PAINT.realm && !w.boss && !w.tribulation && !w.windy);
+    const brush = line ? 'Ink' : 'Paint';
+    const rides = p.realm >= RIDE.realm && !w.boss && !w.tribulation;
+    const flies = p.realm >= 3 && !w.boss && w.hasSky(p.x, p.z);
+    const sword = p.state === 'ride' ? 'Step off' : flies ? 'Fly' : 'Ride';
     this.lampInReach = !!lamp;
     const ring = this.$('.lamp');
     ring.hidden = !lamp || !this.place(ring, lamp.x, lamp.y, lamp.z, camera);
@@ -338,20 +345,22 @@ export class Interface {
     if (this.controls.touch) {
       this.$('.ech').hidden = !lamp;
       this.$('.pnt').hidden = !paints;
+      text('.pnt', brush);
+      text('.fly', sword);
       this.$('.pnt').classList.toggle('no', p.qi < PAINT.cost);
       for (let i = 0; i < 3; i++) {
         const b = this.$(`.t${i + 1}`);
         b.hidden = p.realm <= i;
         b.classList.toggle('no', p.qi < TECHNIQUES[i].cost);
       }
-      this.$('.fly').hidden = p.realm < 3 || !!w.boss || !w.hasSky(p.x, p.z);
+      this.$('.fly').hidden = !flies && !rides;
       this.$('.hea').classList.toggle('no', p.herbs === 0);
     } else {
       const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < t.cost ? 'no' : ''}"><kbd>${i + 1}</kbd><br>${t.name}</div>`);
       parts.unshift(`<div class="${p.herbs ? '' : 'no'}"><kbd>Q</kbd><br>Herb</div>`);
-      if (p.realm >= 3 && !w.boss && w.hasSky(p.x, p.z)) parts.push('<div><kbd>F</kbd><br>Fly</div>');
+      if (flies || rides) parts.push(`<div><kbd>F</kbd><br>${sword}</div>`);
       if (lamp) parts.push('<div><kbd>R</kbd><br>Echo Step</div>');
-      if (paints) parts.push(`<div class="${p.qi < PAINT.cost ? 'no' : ''}"><kbd>G</kbd><br>Paint</div>`);
+      if (paints) parts.push(`<div class="${p.qi < PAINT.cost ? 'no' : ''}"><kbd>G</kbd><br>${brush}</div>`);
       const joined = parts.join('');
       const keys = this.$('.keys');
       if (keys.dataset.now !== joined) {
