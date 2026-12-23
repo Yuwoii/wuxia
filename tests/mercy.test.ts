@@ -46,10 +46,10 @@ describe('foes whom the player has outgrown', () => {
     run(w, 1);
     const seen = types(run(w, TICK / 2, { interact: true }));
     expect(seen).toContain('spared');
-    expect(p.essence).toBeGreaterThan(0);
-    const essence = p.essence;
+    expect(p.insight).toBeGreaterThan(0);
+    const { insight } = p;
     run(w, TICK / 2, { interact: true });
-    expect(p.essence).toBe(essence);
+    expect(p.insight).toBe(insight);
     run(w, MERCY.time + 1);
     expect(w.enemies).not.toContain(e);
   });

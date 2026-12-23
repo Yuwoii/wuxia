@@ -10,11 +10,14 @@ const KEYS: Record<string, Press> = {
 };
 const HOLDS: Record<string, Hold> = { Space: 'jump', KeyK: 'guard', KeyC: 'guard', KeyJ: 'attack', ShiftLeft: 'fast', ShiftRight: 'fast' };
 
+const WAYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'];
+
 /** Keyboard and mouse, touch, and gamepad, all reduced to one Input. */
 export class Controls {
   touch = matchMedia('(pointer: coarse)').matches;
   sensitivity = 1;
   invert = false;
+  ease = false;
   enabled = false;
   onLock = () => {};
   onPause = () => {};
@@ -29,6 +32,11 @@ export class Controls {
   private readonly looks = new Map<number, { x: number; y: number }>();
   private padBefore: boolean[] = [];
   private fast = false;
+  /** The way that was tapped twice, and runs swiftly until it is let go. */
+  private twice = '';
+  private readonly tapped = { code: '', at: 0 };
+  /** Since when the thumb has been pushing past the edge of the stick, or 0. */
+  private far = 0;
   /** Pointer lock is refused here, so the bare mouse steers. */
   private bare = false;
   private locked = false;
@@ -40,6 +48,10 @@ export class Controls {
       if (e.repeat) return;
       this.setTouch(false);
       this.down.add(e.code);
+      if (WAYS.includes(e.code)) {
+        if (this.tapped.code === e.code && e.timeStamp - this.tapped.at < 300) this.twice = e.code;
+        Object.assign(this.tapped, { code: e.code, at: e.timeStamp });
+      }
       const press = KEYS[e.code];
       if (press) this.press(press);
       const hold = HOLDS[e.code];
@@ -116,7 +128,8 @@ export class Controls {
     this.held.clear();
     this.pressed.clear();
     this.stick.id = -1;
-    this.stick.x = this.stick.y = 0;
+    this.stick.x = this.stick.y = this.far = 0;
+    this.twice = '';
     this.looks.clear();
     this.drawStick();
   }
@@ -151,6 +164,7 @@ export class Controls {
         const dx = (e.clientX - this.stick.x0) / 56;
         const dy = (e.clientY - this.stick.y0) / 56;
         const l = Math.max(1, Math.hypot(dx, dy));
+        this.far = l > 1.25 ? this.far || e.timeStamp : l < 1.1 ? 0 : this.far;
         this.stick.x = dx / l;
         this.stick.y = dy / l;
         // The base follows a thumb that wanders.
@@ -171,7 +185,7 @@ export class Controls {
     const end = (e: PointerEvent) => {
       if (e.pointerId === this.stick.id) {
         this.stick.id = -1;
-        this.stick.x = this.stick.y = 0;
+        this.stick.x = this.stick.y = this.far = 0;
         this.drawStick();
       }
       this.looks.delete(e.pointerId);
@@ -229,6 +243,7 @@ export class Controls {
   read(yaw: number, pitch: number, flying: boolean): Input {
     const i = idleInput();
     this.fast = (this.held.get('fast') ?? 0) > 0;
+    i.ease = this.ease;
     i.guard = (this.held.get('guard') ?? 0) > 0;
     i.jumpHeld = (this.held.get('jump') ?? 0) > 0;
     i.attackHeld = (this.held.get('attack') ?? 0) > 0;
@@ -249,6 +264,10 @@ export class Controls {
     i.pitch = pitch;
     // Running is the normal pace. A light push of the stick walks.
     i.sprint = flying ? this.fast || (this.touch && clamp(l, 0, 1) > 0.97) : l > 0.6;
+    if (this.twice && !this.down.has(this.twice)) this.twice = '';
+    // Past the edge of the stick for a moment, so that a quick flick does not set it off.
+    i.swift = this.fast || !!this.twice || (this.far > 0 && performance.now() - this.far > 250);
+    this.ui.querySelector('.stick')?.classList.toggle('far', this.far > 0 && i.swift);
     i.jump = this.pressed.has('jump');
     i.attack = this.pressed.has('attack');
     i.dodge = this.pressed.has('dodge');

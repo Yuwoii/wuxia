@@ -49,7 +49,6 @@ export function spare(w: World, e: Enemy) {
   e.leaving = true;
   e.t = 0;
   if (w.guest) w.party!.tell({ k: 'spare', e: e.id });
-  w.gainEssence(ENEMIES[e.kind].essence);
   w.gainInsight(ENEMIES[e.kind].essence * w.teaches * e.tough ** 0.75, e.rank);
   w.emit({ type: 'spared', enemy: e.id, text: THANKS[e.id % THANKS.length] });
 }

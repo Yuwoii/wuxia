@@ -111,7 +111,7 @@ export function objective(w: World): Objective | null {
     if (shrine) {
       const at = { x: shrine.x, y: shrine.level, z: shrine.z };
       if (w.canBreakThrough) return { text: `Meditate at the ${shrine.name} to break through`, ...at };
-      return { text: shrine.id === 0 ? 'Gather essence on the way up the long slope' : 'Ride down from the shoulder, leap the crack, and gather essence at the studio', ...at };
+      return { text: shrine.id === 0 ? 'Fight your way up the long slope' : 'Ride down from the shoulder, leap the crack, and fight at the studio', ...at };
     }
     const first = w.region.sketch![0];
     return w.player.y > 45 ? { text: 'Follow the sketched line up to the light on the ink stick', x: STICK.x, y: STICK.top, z: STICK.z } : { text: 'Ink the sketched line at the edge of the terrace', x: first.ax, y: first.ay, z: first.az };
@@ -126,9 +126,9 @@ export function objective(w: World): Objective | null {
   const at = { x: goal.x, y: goal.top ?? goal.level, z: goal.z };
   if (w.canBreakThrough) return { text: `Meditate at the ${goal.name} to break through`, ...at };
   const how = [
-    'Gather essence in the bamboo forest',
-    'Gather essence and climb the Stairs',
-    'Gather essence and cross the lake',
+    'Fight your way through the bamboo forest',
+    'Fight your way up the Stairs',
+    'Cross the lake, and fight what waits there',
   ][w.player.realm];
   return { text: how, ...at };
 }

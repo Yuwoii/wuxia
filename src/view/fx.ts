@@ -558,6 +558,13 @@ export class Effects {
           break;
         }
         case 'launch': this.mist(p.x, p.y, p.z, 9, SNOW, 0.6, 3 + e.speed * 0.08); break;
+        case 'stem':
+        case 'fling': {
+          const s = w.bamboo[e.stem];
+          for (let i = 0; i < (e.type === 'fling' ? 16 : 7); i++) this.drops.add({ x: s.x + spread(1.6), y: s.y + 5 + rand() * 4 * s.scale, z: s.z + spread(1.6), vx: spread(2), vy: -0.6 - rand(), vz: spread(2), size: 0.16, life: 1.8, alpha: 0.8, drag: 1.4 });
+          if (e.type === 'fling') this.mist(p.x, p.y, p.z, 6, PAPER, 0.8, 1.2);
+          break;
+        }
         case 'pass': {
           const foe = w.enemies.find((x) => x.id === e.enemy);
           if (foe) this.mist(foe.x, foe.y + 1.1, foe.z, 4, PAPER, 0.6, 1.2);
@@ -587,6 +594,12 @@ export class Effects {
           this.ring(e.x, e.y + 0.3, e.z, 5, 0.75, new THREE.Color('#4d7f8c'));
           this.mist(e.x, e.y, e.z, 16, PAPER, 1.8, 6);
           this.shake = Math.max(this.shake, 0.35);
+          break;
+        case 'inkburst':
+          this.ring(e.x, e.y + 0.4, e.z, 3.5, 0.45, INK);
+          this.splat(e.x, e.y + 0.9, e.z, 34, INK, 8, 0.6, 5);
+          this.mist(e.x, e.y + 0.5, e.z, 10, INK, 1.3, 3);
+          this.shake = Math.max(this.shake, 0.25);
           break;
         case 'sweep': {
           this.ring(p.x, p.y + 0.9, p.z, 4.8, 0.45, INK);
@@ -737,6 +750,15 @@ export class Effects {
     }
     if (p.state === 'plunge') this.drops.add({ x: p.x + spread(0.3), y: p.y + 1.5, z: p.z + spread(0.3), size: 0.5, life: 0.35, alpha: 0.7 });
     if (p.sprinting && p.grounded && !p.onWater && rand() < dt * 9) this.mist(p.x, p.y, p.z, 1, PAPER, 0.7, 0.5);
+    if (p.swift > 0.5 && p.sprinting) {
+      // The wind it makes: long dry strokes that stay behind, and dust from under the feet.
+      if (rand() < dt * 26 * p.swift) {
+        const [a, r] = [rand() * 6.283, 0.7 + rand() * 1.3];
+        const [sx, sz] = [Math.cos(p.yaw), -Math.sin(p.yaw)];
+        this.drops.add({ x: p.x + sx * Math.cos(a) * r + p.vx * 0.12, y: p.y + 1.1 + Math.sin(a) * r * 0.8, z: p.z + sz * Math.cos(a) * r + p.vz * 0.12, vx: -p.vx * 0.55, vz: -p.vz * 0.55, size: 0.36, life: 0.42, alpha: 0.6, drag: 1 });
+      }
+      if (p.grounded && rand() < dt * 14) this.mist(p.x, p.y + 0.1, p.z, 1, PAPER, 0.8, 0.7);
+    }
     this.painted.update();
     this.great.update(dt);
     if (p.state === 'rise' || p.state === 'air') this.drops.add({ x: p.x + spread(0.4), y: p.y + 0.5 + rand(), z: p.z + spread(0.4), size: 0.35, life: 0.4, alpha: 0.6 });
@@ -768,8 +790,9 @@ export class Effects {
       o.position.set(s.x, s.y, s.z);
       const flat = Math.hypot(s.vx, s.vz);
       if (s.kind === 'crescent') {
-        o.rotation.set(0, Math.atan2(s.vx, s.vz), 0.22, 'YXZ');
-        o.scale.setScalar(1.15);
+        // One that rests turns where it stands.
+        o.rotation.set(0, s.way === 'rest' ? s.life * 14 : Math.atan2(s.vx, s.vz), s.way === 'rest' ? 0 : 0.22, 'YXZ');
+        o.scale.setScalar(s.way === 'rest' ? 0.8 : s.friendly ? (1.15 * s.radius) / 1.3 : 1.15);
         if (rand() < 0.6) this.drops.add({ x: s.x + spread(0.8), y: s.y, z: s.z + spread(0.8), size: 0.35, life: 0.3, alpha: 0.7 });
       } else o.rotation.set(-Math.atan2(s.vy, flat), Math.atan2(s.vx, s.vz), 0, 'YXZ');
       if (s.kind === 'orb' && rand() < 0.5) this.drops.add({ x: s.x, y: s.y, z: s.z, size: 0.4, life: 0.35, color: INK, alpha: 0.6 });

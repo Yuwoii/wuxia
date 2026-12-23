@@ -5,7 +5,8 @@ import { InkBot } from '../src/sim/inkbot';
 import { BUILDINGS, HERBS, LOTUSES, MESAS, PEAK, SHRINES, SPAWNS, STAIRS } from '../src/sim/level';
 import { CHAPTERS } from '../src/sim/regions';
 import { objective } from '../src/sim/story';
-import { REALMS, TICK } from '../src/sim/tuning';
+import { need } from '../src/sim/cultivation';
+import { GLOW, RANKING, REALMS, TICK } from '../src/sim/tuning';
 import { idleInput, type Input, type Save } from '../src/sim/types';
 import { World } from '../src/sim/world';
 
@@ -21,7 +22,7 @@ const run = (w: World, seconds: number, input: (t: number) => Partial<Input>) =>
 /** Jumps like someone who makes the most of every wall: up it to the end, a kick away, and back. */
 const climbing = (w: World) => {
   const p = w.player;
-  return { sprint: true, jumpHeld: true, dodge: false, jump: p.grounded || (p.state === 'wall' ? p.t > 0.4 : p.jumps < 2 && p.vy < 1) };
+  return { sprint: true, swift: true, jumpHeld: true, dodge: false, jump: p.grounded || (p.state === 'wall' ? p.t > 0.4 : p.jumps < 2 && p.vy < 1) };
 };
 const only = (w: World, ...keep: World['enemies']) => (w.enemies = keep);
 
@@ -37,7 +38,7 @@ function assault(realm: number, target: { x: number; z: number; r: number }) {
     put(w, x, z, w.terrain.height(x, z) + 0.1);
     for (let t = 0; t < 4; t += TICK) {
       only(w);
-      w.step({ ...idleInput(), mx: -Math.sin(a), mz: -Math.cos(a), sprint: true, jump: Math.floor(t * 60) % 9 === 0, jumpHeld: true });
+      w.step({ ...idleInput(), mx: -Math.sin(a), mz: -Math.cos(a), sprint: true, swift: true, jump: Math.floor(t * 60) % 9 === 0, jumpHeld: true });
       if (w.player.grounded) best = Math.max(best, w.player.y);
     }
   }
@@ -81,14 +82,14 @@ describe('places open in order', () => {
 });
 
 describe('fighting', () => {
-  it('kills a bandit with cuts and grants its essence', () => {
+  it('kills a bandit with cuts and learns from it', () => {
     const w = start();
     put(w, -20, 121);
     const foe = w.spawn('bandit', w.player.x, w.player.z + 1.6);
     only(w, foe);
     run(w, 6, () => ({ attack: true }));
     expect(foe.hp).toBeLessThanOrEqual(0);
-    expect(w.player.essence).toBeGreaterThan(0);
+    expect(w.player.insight + w.player.rank).toBeGreaterThan(0);
   });
 
   const blow = (input: (left: number) => Partial<Input>, heavy = false) => {
@@ -153,7 +154,7 @@ describe('the far bank', () => {
     run(w, 0.3, () => ({}));
     w.step({ ...idleInput(), fly: true });
     expect(w.player.state).toBe('fly');
-    run(w, 12, () => ({ mx: -1, sprint: true, yaw: -Math.PI / 2, pitch: 0 }));
+    run(w, 12, () => ({ mx: -1, sprint: true, swift: true, yaw: -Math.PI / 2, pitch: 0 }));
     expect(w.player.state).not.toBe('fly');
     expect(new World(1, w.toSave()).litBeacons.has(b.id)).toBe(true);
   });
@@ -215,9 +216,9 @@ describe('the Inkstone', () => {
     for (const realm of [1, 5]) for (const [x, z] of edges) {
       const w = start({ region: 'inkstone', realm });
       const tick = (t: number, n: number, k = 0) => Math.floor(t * 60) % n === k;
-      expect(cross(w, x, z, (t) => ({ sprint: true, jump: tick(t, 14), jumpHeld: true })), `leap ${x}`).toBe(false);
+      expect(cross(w, x, z, (t) => ({ sprint: true, swift: true, jump: tick(t, 14), jumpHeld: true })), `leap ${x}`).toBe(false);
       expect(cross(w, x, z, () => climbing(w)), `walls ${x}`).toBe(false);
-      expect(cross(w, x, z, (t) => ({ sprint: true, jump: tick(t, 14), jumpHeld: true, dodge: tick(t, 30, 9), fly: tick(t, 25), paint: tick(t, 31), echo: tick(t, 37) })), `all ${x}`).toBe(false);
+      expect(cross(w, x, z, (t) => ({ sprint: true, swift: true, jump: tick(t, 14), jumpHeld: true, dodge: tick(t, 30, 9), fly: tick(t, 25), paint: tick(t, 31), echo: tick(t, 37) })), `all ${x}`).toBe(false);
     }
   });
 
@@ -279,7 +280,7 @@ describe('the Inkstone', () => {
         const d = Math.hypot(x - p.x, z - p.z);
         const paint: boolean = !inked && d < 1;
         inked ||= paint;
-        w.step({ ...idleInput(), yaw, mx: (x - p.x) / Math.max(1, d), mz: (z - p.z) / Math.max(1, d), sprint: true, paint });
+        w.step({ ...idleInput(), yaw, mx: (x - p.x) / Math.max(1, d), mz: (z - p.z) / Math.max(1, d), sprint: true, swift: true, paint });
       }
       expect(p.y, `to ${s.bx.toFixed(0)},${s.bz.toFixed(0)}`).toBeCloseTo(s.by, 0);
     }
@@ -450,7 +451,7 @@ describe('the two powers of the gorge', () => {
         const d = Math.hypot(t.x - p.x, t.z - p.z) || 1;
         const k = Math.floor(s * 60);
         const flying = p.state === 'fly';
-        w.step({ ...idleInput(), mx: (t.x - p.x) / d, mz: (t.z - p.z) / d, yaw: Math.atan2(t.x - p.x, t.z - p.z), pitch: 0, sprint: true, fly: fly && k === 1, jump: !flying && k % 27 === 5, dodge: !flying && k % 27 === 20, jumpHeld: true, ...(climb && climbing(w)) });
+        w.step({ ...idleInput(), mx: (t.x - p.x) / d, mz: (t.z - p.z) / d, yaw: Math.atan2(t.x - p.x, t.z - p.z), pitch: 0, sprint: true, swift: true, fly: fly && k === 1, jump: !flying && k % 27 === 5, dodge: !flying && k % 27 === 20, jumpHeld: true, ...(climb && climbing(w)) });
         if (p.grounded && Math.hypot(t.x - p.x, t.z - p.z) < t.r) best = Math.max(best, p.y);
       }
     };
@@ -672,13 +673,44 @@ describe('scenery', () => {
 });
 
 describe('progress', () => {
-  it('needs a full realm for the tribulation', () => {
-    for (const essence of [REALMS[0].need - 1, REALMS[0].need]) {
-      const w = start({ essence, shrine: 0 });
+  it('opens a realm by rank alone, so that fighting is enough', () => {
+    for (const [realm, shrine] of [[0, 0], [1, 1], [2, 2]]) for (const short of [1, 0]) {
+      const w = start({ realm, shrine, rank: RANKING.realm[realm + 1] - short });
       only(w);
       run(w, 0.1, () => ({ interact: true }));
-      expect(!!w.tribulation).toBe(essence === REALMS[0].need);
+      expect(!!w.tribulation && !w.tribulation.gate).toBe(!short);
     }
+  });
+
+  it('says so once when the last fight for a realm is won', () => {
+    const w = start({ realm: 0, shrine: 0, rank: RANKING.realm[1] - 1 });
+    expect(w.ahead.realm).toBe(true);
+    expect(w.ahead.share).toBeLessThan(1);
+    w.gainInsight(need(w.player.rank));
+    expect(w.events.filter((e) => e.type === 'full')).toHaveLength(1);
+    expect(w.ahead.share).toBe(1);
+  });
+
+  it('teaches more while essence burns, and only fights use it up', () => {
+    const learned = (glow: number) => {
+      const w = start({ realm: 1, rank: 10 });
+      only(w);
+      w.player.glow = glow;
+      const foe = w.spawn('bandit', w.player.x + 2, w.player.z);
+      w.hitEnemy(foe, 9999, 0, false);
+      const e = w.events.find((o) => o.type === 'insight');
+      return e?.type === 'insight' ? e.amount : 0;
+    };
+    expect(learned(9)).toBeCloseTo(learned(0) * GLOW.share, 5);
+    const w = start();
+    only(w);
+    w.gainEssence(500);
+    run(w, 1, () => ({}));
+    expect(w.player.glow).toBe(GLOW.most);
+    const foe = w.spawn('guardian', w.player.x, w.player.z - 9);
+    foe.alert = true;
+    run(w, 1, () => ({}));
+    expect(w.player.glow).toBeLessThan(GLOW.most - 0.9);
   });
 
   it('survives a save', () => {

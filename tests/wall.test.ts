@@ -42,7 +42,7 @@ describe('Flying Eaves, Walking Walls', () => {
   it('runs up a wall that is met head on', () => {
     const { w, p, a } = before(1);
     const y = p.y;
-    const seen = go(w, 1.2, (t) => ({ mx: -Math.sin(a), mz: -Math.cos(a), sprint: true, jump: at(t, 0.1), jumpHeld: true }));
+    const seen = go(w, 1.2, (t) => ({ mx: -Math.sin(a), mz: -Math.cos(a), sprint: true, swift: true, jump: at(t, 0.1), jumpHeld: true }));
     expect(seen.states).toContain('wall');
     expect(p.side).toBe(0);
     expect(seen.top - y).toBeGreaterThan(JUMP.leap ** 2 / (2 * GRAVITY) + 0.5);
@@ -52,7 +52,7 @@ describe('Flying Eaves, Walking Walls', () => {
     const { w, p, a } = before(1, 2.5);
     const h = a + Math.PI + 1;
     const from = { x: p.x, z: p.z };
-    const seen = go(w, 1.3, (t) => ({ mx: Math.sin(h), mz: Math.cos(h), sprint: true, jump: at(t, 0), jumpHeld: true }));
+    const seen = go(w, 1.3, (t) => ({ mx: Math.sin(h), mz: Math.cos(h), sprint: true, swift: true, jump: at(t, 0), jumpHeld: true }));
     expect(seen.states.filter((s) => s === 'wall').length).toBeGreaterThan(25);
     expect(Math.abs(p.side)).toBe(1);
     expect(Math.hypot(p.x - from.x, p.z - from.z)).toBeGreaterThan(5);
@@ -62,8 +62,8 @@ describe('Flying Eaves, Walking Walls', () => {
     for (const turn of [1, -1]) {
       const { w, p, a } = before(1, 2.5);
       const h = a + Math.PI + turn;
-      for (let t = 0; t < 1.5 && p.state !== 'wall'; t += TICK) w.step({ ...idleInput(), mx: Math.sin(h), mz: Math.cos(h), sprint: true, jump: at(t, 0), jumpHeld: true });
-      for (let i = 0; i < 6; i++) w.step({ ...idleInput(), mx: Math.sin(h), mz: Math.cos(h), sprint: true, jumpHeld: true });
+      for (let t = 0; t < 1.5 && p.state !== 'wall'; t += TICK) w.step({ ...idleInput(), mx: Math.sin(h), mz: Math.cos(h), sprint: true, swift: true, jump: at(t, 0), jumpHeld: true });
+      for (let i = 0; i < 6; i++) w.step({ ...idleInput(), mx: Math.sin(h), mz: Math.cos(h), sprint: true, swift: true, jumpHeld: true });
       expect(p.state).toBe('wall');
       // Yaw grows to the left hand.
       const left = (rock.x - p.x) * Math.cos(p.yaw) - (rock.z - p.z) * Math.sin(p.yaw);
@@ -78,12 +78,12 @@ describe('Flying Eaves, Walking Walls', () => {
       let since = -1;
       const seen = go(w, 3, (t) => {
         if (p.state === 'wall') since++;
-        return { mx: -Math.sin(a), mz: -Math.cos(a), sprint: true, jump: at(t, 0.1) || since === k || Math.floor(t * 60) % k === 0, jumpHeld: true };
+        return { mx: -Math.sin(a), mz: -Math.cos(a), sprint: true, swift: true, jump: at(t, 0.1) || since === k || Math.floor(t * 60) % k === 0, jumpHeld: true };
       });
       expect(seen.top - y).toBeLessThan(LEAPS + 1.7);
     }
     const { w, p, a } = before(1);
-    go(w, 0.9, (t) => ({ mx: -Math.sin(a), mz: -Math.cos(a), sprint: true, jump: at(t, 0.1), jumpHeld: true }));
+    go(w, 0.9, (t) => ({ mx: -Math.sin(a), mz: -Math.cos(a), sprint: true, swift: true, jump: at(t, 0.1), jumpHeld: true }));
     if (p.state !== 'wall') throw new Error(`not on the wall: ${p.state}`);
     const near = Math.hypot(p.x - rock.x, p.z - rock.z);
     const seen = go(w, 0.4, (t) => ({ jump: at(t, 0), jumpHeld: true }));

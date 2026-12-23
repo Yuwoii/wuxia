@@ -53,7 +53,7 @@ type FoeRow = [id: number, kind: string, x: number, y: number, z: number, yaw: n
 
 export type Deed =
   // What a guest does to a foe.
-  | { k: 'wound'; e: number; d: number; p: number; h: boolean } | { k: 'jolt'; e: number; p: number } | { k: 'lift' | 'hold' | 'release' | 'spare'; e: number }
+  | { k: 'wound'; e: number; d: number; p: number; h: boolean } | { k: 'jolt'; e: number; p: number; f?: boolean } | { k: 'lift' | 'hold' | 'release' | 'spare'; e: number }
   | { k: 'push'; e: number; x: number; z: number } | { k: 'slow'; s: number }
   // What the host's painting does.
   | { k: 'strike'; s: Strike } | { k: 'drop'; e: number } | { k: 'shot'; s: Shot } | { k: 'fell'; e: number; boss: boolean } | { k: 'struck'; e: number; d: number; n: number; h: boolean; by: number }
@@ -419,7 +419,7 @@ export class Party {
     if (!e || e.state === 'dead' || e === w.duel?.enemy) return;
     switch (d.k) {
       case 'wound': w.wound(e, d.d, d.p, d.h, f.id); break;
-      case 'jolt': this.dare(w, e, f.id); w.jolt(e, d.p); break;
+      case 'jolt': this.dare(w, e, f.id); w.jolt(e, d.p, d.f === true); break;
       case 'lift': w.lift(e); break;
       case 'hold': if (w.kneels(e)) { e.state = 'stagger'; e.t = Math.min(e.t, 0.1); } break;
       case 'release': if (e.state === 'stagger') { e.state = 'chase'; e.t = 0; e.rest = 1.2; } break;
@@ -435,7 +435,7 @@ export class Party {
     switch (d.k) {
       case 'strike': w.strikes.push({ ...d.s, damage: d.s.damage * share }); break;
       case 'drop': w.strikes = w.strikes.filter((s) => s.owner !== d.e); break;
-      case 'shot': w.shots.push({ ...d.s, damage: d.s.damage * share, ghost: d.s.friendly, hit: [] }); break;
+      case 'shot': w.shots.push({ ...d.s, damage: d.s.damage * share, ghost: d.s.friendly, way: undefined, hit: [] }); break;
       case 'struck': {
         const e = w.enemies.find((x) => x.id === d.e);
         // Your own hits were shown when you struck.
@@ -472,7 +472,7 @@ export class Party {
       const now = state as EnemyState;
       if (!e) {
         if (now === 'dead') continue;
-        e = { id, kind, tier: 0, rank, outline: false, tough, brawn: 1, maxHp, x, y, z, vx, vy: 0, vz, yaw, homeX: x, homeY: y, homeZ: z, state: now, t, hp, poise: 0, attack: null, windup, rest: 1, strafe: 1, alert: false, dash: 0 };
+        e = { id, kind, tier: 0, rank, outline: false, tough, brawn: 1, maxHp, x, y, z, vx, vy: 0, vz, yaw, homeX: x, homeY: y, homeZ: z, state: now, t, hp, poise: 0, attack: null, windup, rest: 1, strafe: 1, alert: false, dash: 0, steady: 0 };
         w.enemies.push(e);
       }
       // The end of a foe is told as a deed, so that nobody misses what it teaches.

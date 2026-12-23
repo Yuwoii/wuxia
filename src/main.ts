@@ -174,6 +174,7 @@ let bot: Bot | null = null;
 function applySettings() {
   controls.sensitivity = settings.speed;
   controls.invert = settings.invert;
+  controls.ease = settings.ease;
   sound.setVolume(settings.volume);
   saveSettings(settings);
   resize();

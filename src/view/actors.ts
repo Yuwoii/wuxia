@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { angleDelta, clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
-import { AIR, ART, COMBO, DODGE, ENEMIES, FINISH, FLASH, HEAL, REALMS, REEL, RISE, TECHNIQUES } from '../sim/tuning';
+import { AIR, ART, BAMBOO, COMBO, DODGE, ENEMIES, FINISH, FLASH, HEAL, REALMS, REEL, RISE, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import { solid, type World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
@@ -163,6 +163,25 @@ export class PlayerActor {
       case 'rise': play('rise', RISE.time, 0.05); plant = false; break;
       case 'air': play(`air${Math.min(p.combo, 2)}`, AIR.time, 0.06); plant = false; break;
       case 'art': play('art', ART.time, 0.14); break;
+      case 'stem': {
+        // Hanging from the stem with both hands, knees drawn up as it bends, and then stretched for the throw.
+        const pull = clamp(p.t / BAMBOO.draw, 0, 1);
+        o.set(P.FALL);
+        for (const [hand, s] of [[P.at.rx, -1], [P.at.lx, 1]] as const) {
+          o[hand] = s * 0.07;
+          o[hand + 1] = s > 0 ? 1.78 : 1.6;
+          o[hand + 2] = 0.34;
+        }
+        o[P.at.pitch] = -0.35 - pull * 0.5;
+        o[P.at.rfx + 1] = 0.25 + pull * 0.3;
+        o[P.at.rfx + 2] = 0.35 + pull * 0.2;
+        o[P.at.lfx + 1] = 0.12 + pull * 0.2;
+        o[P.at.lfx + 2] = 0.2;
+        action = 'stem';
+        blend = 0.12;
+        plant = false;
+        break;
+      }
       case 'wall': {
         // The same run, with the wall for a floor.
         const pace = Math.max(6, Math.hypot(speed, p.vy));

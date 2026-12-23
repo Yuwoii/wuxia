@@ -20,8 +20,8 @@ export const LADDER = {
   /** What a newcomer's might is shown as. */
   start: 100,
   /** Insight for the first step of all, and for a step in the last tier, in worth of foes at the same rank. */
-  first: 40,
-  last: 2000,
+  first: 70,
+  last: 700,
   /** Steps grow dearer through a tier, and are cheap again after a breakthrough. */
   rise: [0.55, 1.45] as [number, number],
 };

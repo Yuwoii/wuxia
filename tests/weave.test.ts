@@ -66,4 +66,13 @@ describe('a deflection in the middle of a cut', () => {
     expect(cuts(seen)).toEqual([]);
     expect(cuts(run(w, 0.2, press('attack', 0)))).toEqual([0]);
   });
+
+  it('gives more time to those who ask for it', () => {
+    for (const ease of [false, true]) {
+      const { w, e } = cutting();
+      strike(w, e, GUARD.deflect + 0.05);
+      const seen = run(w, 0.5, () => ({ guard: true, ease }));
+      expect(seen.some((o) => o.type === 'deflect')).toBe(ease);
+    }
+  });
 });

@@ -155,8 +155,8 @@ export const INKSTONE: Region = {
   spawn: { x: 0, z: 198, yaw: Math.PI },
   paths: PATHS, mesas: PINNACLES, stairs: [], decks: [], walls: [STICK], piers: SCRAPS, sketch: SKETCH,
   shrines: [
-    { id: 0, name: 'Shoulder Shrine', realm: 5, essence: 260, seal: '雪', x: 190, z: -80, level: SHOULDER },
-    { id: 1, name: 'Studio Shrine', realm: 6, essence: 260, seal: '稿', x: -18, z: -150, level: STUDIO.level },
+    { id: 0, name: 'Shoulder Shrine', realm: 5, seal: '雪', x: 190, z: -80, level: SHOULDER },
+    { id: 1, name: 'Studio Shrine', realm: 6, seal: '稿', x: -18, z: -150, level: STUDIO.level },
   ],
   buildings: BUILDINGS, props: PROPS, spawns: SPAWNS, lotuses: [],
   herbs: ([[14, 128], [-6, 98], [66, 100], [150, 60], [186, 24], [30, -164], [-60, -148]] as const).map(([x, z], i) => ({ id: 200 + i, x, z })),

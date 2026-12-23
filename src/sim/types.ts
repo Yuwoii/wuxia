@@ -12,7 +12,11 @@ export interface Input {
   yaw: number;
   pitch: number;
   sprint: boolean;
+  /** Faster than the usual run, for as long as it is held. */
+  swift?: boolean;
   guard: boolean;
+  /** Asks for more time to deflect. */
+  ease?: boolean;
   /** Rise while flying. */
   jumpHeld: boolean;
   /** The rest are true only on the tick when pressed. */
@@ -39,7 +43,7 @@ export const idleInput = (): Input => ({
 
 export type PlayerState =
   | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'ride' | 'echo' | 'meditate' | 'sink' | 'dead'
-  | 'flash' | 'rise' | 'air' | 'finish' | 'art' | 'wall';
+  | 'flash' | 'rise' | 'air' | 'finish' | 'art' | 'wall' | 'stem';
 
 export interface Player {
   x: number; y: number; z: number;
@@ -53,11 +57,25 @@ export interface Player {
   hp: number;
   qi: number;
   realm: number;
-  essence: number;
+  /** Seconds of fighting for which essence makes foes teach more. */
+  glow: number;
   /** Place on the ladder, 0 to 599, and what has been gathered towards the next. */
   rank: number;
   insight: number;
   vessels: Vessels;
+  /** Vessels whose great knot works, and the option chosen for each of the WAYS, or -1. */
+  circuit: number[];
+  ways: number[];
+  /** Seconds that the fifth stroke has been held back. */
+  charge: number;
+  /** The cut that a dodge has kept, and for how long. */
+  chain: number;
+  chainFor: number;
+  /** Seconds left to begin at the third stroke, and until a heavy blow can floor its owner again. */
+  quick: number;
+  mountainWait: number;
+  /** Seconds since the guard came down. */
+  guardRest: number;
   /** A fatal blow has been survived since the last rest. */
   clung: boolean;
   herbs: number;
@@ -74,12 +92,24 @@ export interface Player {
   guardAge: number;
   /** Whether the guard was held a tick ago. Only a fresh press breaks off a cut. */
   guarding: boolean;
+  /** Seconds that the settings add to the moment for a deflection. */
+  ease: number;
   /** Seconds until a guard raised out of a cut lets the sword go again. */
   weave: number;
   /** The form that comes next if that guard throws a blow back, and the seconds left for it. */
   next: number;
   carry: number;
   sprinting: boolean;
+  /** The stem of bamboo last held, how high the hands are on it, and how far its tip is pulled. */
+  stem: number;
+  hold: number;
+  bendX: number;
+  bendZ: number;
+  /** Thrown by a stem and not yet down, and the stem that the throw goes to, or -1. */
+  flung: boolean;
+  bough: number;
+  /** 0..1, how far a run has gathered into the swift step. */
+  swift: number;
   /** Seconds left in which an early press still counts. */
   wantJump: number;
   wantAttack: number;
@@ -139,6 +169,8 @@ export interface Enemy {
   rest: number;
   strafe: number;
   alert: boolean;
+  /** Seconds left in which it keeps its balance better, after kneeling. */
+  steady: number;
   /** Only lines, except around the moment it strikes and while it reels. */
   outline: boolean;
   /** How much its health was brought up to the player's realm. */
@@ -185,6 +217,9 @@ export interface Shot {
   hit: number[];
   /** Thrown by a friend, whose own machine says whom it hits. */
   ghost?: boolean;
+  /** A Crescent of the player's that a way may change: on its way out, coming back, or resting. */
+  way?: 'out' | 'back' | 'rest';
+  every?: number;
 }
 
 /** A bridge of ink, straight from a to b. It can be stood on and never stops anyone. */
@@ -215,7 +250,7 @@ export type GameEvent =
   | { type: 'block' } | { type: 'deflect'; x: number; y: number; z: number }
   | { type: 'jump'; second: boolean } | { type: 'land'; speed: number } | { type: 'plunge' }
   | { type: 'dodge' } | { type: 'splash'; x: number; z: number } | { type: 'sink' }
-  | { type: 'cast'; technique: number } | { type: 'ripple'; x: number; y: number; z: number }
+  | { type: 'cast'; technique: number } | { type: 'ripple'; x: number; y: number; z: number } | { type: 'inkburst'; x: number; y: number; z: number }
   | { type: 'heal' } | { type: 'noQi' }
   | { type: 'herb'; id: number } | { type: 'lotus'; id: number }
   | { type: 'essence'; amount: number } | { type: 'full' }
@@ -235,7 +270,7 @@ export type GameEvent =
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; han: string; lines: string[] }
   | { type: 'read'; id: string; first: boolean }
-  | { type: 'notice'; text: string } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
+  | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'stem'; stem: number } | { type: 'fling'; stem: number } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
   | { type: 'died' } | { type: 'respawn' };
@@ -243,7 +278,8 @@ export type GameEvent =
 export interface Save {
   version: 1;
   realm: number;
-  essence: number;
+  /** From before realms went by rank. Not read any more. */
+  essence?: number;
   herbs: number;
   shrine: number;
   lotuses: number[];
@@ -265,6 +301,8 @@ export interface Save {
   vessels?: Vessels;
   /** Levels deep that beaten regions are painted, or null for as they were. */
   depth?: number | null;
+  circuit?: number[];
+  ways?: number[];
   twist?: TwistId | null;
   /** The last few paintings, as region and twist. */
   recent?: string[];

@@ -4,8 +4,8 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-23, 19:15 UTC, `main` at `3f523cb` (after pull request 25). **Edition 1, the base.** The designs for the
-[climb](CULTIVATION.md) and for birth, karma, sects and pills are still moving. [Anchors](#anchors) says what is settled and what is not.
+**Snapshot:** 2026-12-23, 19:30 UTC, `main` at `8a26a6b`, with pull request 29 (the climb) counted in. **Edition 1, with the finished calendar of the climb.** The design for birth,
+karma, sects and pills and the one for co-op are still moving. [Anchors](#anchors) says what is settled and what is not.
 
 **Two minutes to get going**
 
@@ -19,7 +19,8 @@
 | This one | Where we are headed, in what order, and why |
 | [STATUS](STATUS.md) | How the code works today and how to check it |
 | [PLAN](PLAN.md) | The first design of each region and of the combat moves. Its milestones are history; this page took over |
-| [CULTIVATION](CULTIVATION.md) | The 600 ranks, gates, vessels and repainting |
+| [CULTIVATION](CULTIVATION.md) | How the 600 ranks, gates, vessels and repainting work |
+| [CLIMB](CLIMB.md) | What each of the 20 tiers brings, and when each system opens |
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
 | `FATE.md` | Birth, karma, sects, pills. Only on branch `claude/project-thread-67hzxz` so far |
 | [Lessons from other cultivation games](https://claude.ai/artifact/7APAfqffqaQkV5TW1crUd1) | What players love and hate in this genre |
@@ -36,7 +37,9 @@ What phish asked for, in their words, and what it means for the work:
 | "insanely good and cool animations and mechanics" | The fight comes first. A new system that makes no fight better has to earn its place |
 | "very chinese. VERY chinese." | Chinese ideas belong in the rules, not only on the surface: strokes, seals, debts, ledgers, seasons |
 | "20 tiers and each sub tier has 10 levels and each level has low mid high" | The climb is long and always has a next step |
+| "playing with friends is a must" | Co-op is part of the game. See [Together](#together). It comes early, because it gets dearer with every system built for one player |
 | "tier 10 it is then" | **The story ends around tier 10 of 20.** Tiers 11 to 20 are a further climb for those who want it |
+| "fighting monsters works too, essence is just an exp boost" | One way forward: fighting is enough for every breakthrough, and essence makes it faster. Done, on `main` |
 | "addictive progress cycle but not quite actually" | Hard to put down because it is good. No paid chances, timers or daily chores, and no rank or item is ever lost |
 | "tons of customization options", "tons of content and map" | Builds, looks and places, each of them different and not recoloured |
 | Pill refining, tiers of the body, bloodlines like cold yin, talents with a price, a jealous heaven, cultivation demons, three ways, sects with an exam or a bribe (from a chat with a friend) | Stages 2 to 4. They are seeds, to be refined |
@@ -50,15 +53,15 @@ the test for each piece of work: **what does the player do differently afterward
 
 ## Where we are
 
-Built in under a day. Everything below is on `main` unless it says otherwise. **No person's verdict on the fighting, the difficulty or
-the speed on a phone is on record.** All balance is measured by bots.
+Built in under a day. Everything below is on `main` unless it says otherwise. phish played a bit on
+2026-12-23: "its very good, would be nice if theres sprinting though or other movement". **Difficulty and the speed on a phone are not judged yet**, and balance is measured by bots.
 
 | Area | State |
 |---|---|
 | Regions | 3, playable from start to boss: the valley, Lantern Gorge, the Inkstone. Bots need 5 to 8 minutes each |
-| Combat and movement | Five-cut combo, deflect, slow-motion dodge, launcher and air cuts, finisher, great art, wall running, water running, flight. Done as planned |
+| Combat and movement | A sprint since phish asked for it, five-cut combo, deflect, slow-motion dodge, launcher and air cuts, finisher, great art, wall running, water running, flight. Done as planned |
 | Foes | 13 common kinds, 3 bosses, 5 hidden masters whose manuals change a move |
-| Ladder | 600 ranks, 19 different gate trials, 8 vessels, repainting beaten regions, 8 twists |
+| Ladder | 600 ranks, 19 different gate trials, 8 vessels, repainting beaten regions, 8 twists, and with pull request 29 a choice of three for four moves |
 | Story and lore | 11 townspeople, 26 inscriptions, signs, journal. Talk has no choices, and nothing remembers a decision |
 | Birth, karma, sects, pills | Designed in a second draft on a branch. The rules there follow an older draft and are not connected to the game |
 | Gear, wardrobe, items | Nothing yet. The outfit code is a strong base for a wardrobe |
@@ -66,11 +69,11 @@ the speed on a phone is on record.** All balance is measured by bots.
 | Picture | Strong on a graphics card: 3 to 5 ms a frame on an RTX 4060. A phone has never been measured |
 | Safety | 141 tests pass. No automatic check on pull requests, and saves cannot be migrated |
 
-**How far the content reaches.** The story ends in tier 3 of 20 for a bot. Three regions with twists carry perhaps 9 to 12 hours of play (an
-estimate). The ladder takes a bot about 15 hours and a person perhaps 30. The gap between the two is what most of this roadmap fills.
+**How far the content reaches.** A steady bot leaves the last region in tier 3 of 20. The story is meant to end at tier 10, about 4 hours in for a person, and the whole climb to take 16 or 17
+hours. All of these are guesses until phish has played for longer.
 
-**What the tier 10 ending means.** Today's three regions carry the story to tier 3. It needs a road from there to tier 10 and an ending worth the name, so the
-fourth region and the first half of the ladder matter most. Tiers 11 to 20 can grow later without leaving the game unfinished.
+**What the tier 10 ending means.** The road from tier 3 to tier 10 is the next big gap. It is written and not built: three rematches that each give a treasure, and an ending on the
+first peak (`LORE.md`, How it ends). It works with today's three regions. More regions make it richer, and the climb after tier 14 stays thin until there is a fourth.
 
 ## The order of work
 
@@ -78,29 +81,30 @@ There are no dates. Each stage ends with something playable, and brings at least
 
 ```mermaid
 flowchart TD
-  P["phish plays 20 minutes on a phone"] --> F
   S0["0 Firm ground"] --> S1["1 The fight answers"]
-  S1 --> F{"Is it fun?"}
-  F -->|yes| S2["2 Someone kneels: deeds, sects"]
-  F -->|not yet| S1
-  S0 --> W["Wardrobe"]
-  S0 --> L["Land of region 4"]
+  S0 --> T1["Together 1: two heroes in one valley"]
+  S1 --> S2["2 Someone kneels: deeds, sects"]
+  T1 --> S2
+  S1 --> R["6 The road to the ending"]
   S2 --> S3["3 Born different: blood, body, heaven"]
   S3 --> S4["4 Yourself: heart demon, furnace"]
-  S4 --> S5["5 Things to own: gear, a choice at each tier"]
-  W --> S5
-  L --> S6["6 Fourth region"]
-  S2 --> S6
-  S5 --> S7
-  S6 --> S7["7 The road to the ending"]
-  S7 --> E{{"The story ends, around tier 10"}}
-  E --> S8["8 The further climb, tiers 11 to 20"]
+  S0 --> S5["5 Things to own: swords, robes, looks"]
+  S4 --> E{{"The story ends, at tier 10"}}
+  R --> E
+  S5 --> E
+  T1 --> T2["Together 2: friends in every region"]
+  T2 --> E
+  S1 --> S7["7 New regions"]
+  S7 --> S8["8 The further climb, tiers 11 to 20"]
+  E --> S8
 ```
 
-**Told only "do the next useful thing"?** Take the first of these that has no open branch or pull request, and open a draft pull request at once
-to claim it: 0.2 checks, 0.1 saves, 0.3 effects, 0.4 memory of choices, the wardrobe.
+Building order and opening order are two things. `CLIMB.md` says at which tier the player meets a system. This page says what to build first.
 
-**No verdict from phish yet?** Carry on with stage 2, but do not tune balance.
+**Told only "do the next useful thing"?** Take the first of these that has no open branch or pull request, and open a draft pull request at once
+to claim it: 0.2 checks, 0.1 saves, Together 1, 0.3 effects, 0.4 memory of choices, the small ending (stage 6), the wardrobe.
+
+**No verdict from phish yet on something?** Carry on, but do not tune balance.
 
 ### Now
 
@@ -113,23 +117,44 @@ to claim it: 0.2 checks, 0.1 saves, 0.3 effects, 0.4 memory of choices, the ward
 | 0.3 | **One place for effects.** `World.gifts` for numbers, and one list of move changes that manuals, vessels, gear, blood and sects all use | S to M | Otherwise every system scatters its own checks through `player.ts` and `arts.ts` |
 | 0.4 | **Memory of choices.** Saved story flags, answers in a dialogue, rewards | M | Sect trials, bribes, pleas and side stories all need it |
 | 0.5 | **Texture leak.** `Stage.dispose` in `main.ts` leaves about 10 textures behind on each journey | S | Long sessions on phones |
-| 0.6 | **One calendar of unlocks**, 20 tiers, all systems in one table | S | The climb thread is writing it. See [The climb at a glance](#the-climb-at-a-glance) |
 | 0.7 | **A first phone reading.** Frame time, heat and load on phish's phone | S | On the phone setting and without foes, the valley reaches 282 draw calls and the gorge 469,000 triangles. We would aim for 200 and 400,000 |
-| 0.8 | **Fit the last tier to the new ending.** The story ends around tier 10, but the name is signed (落款) at tier 20 | S | The lore and climb threads are working it out. `LORE.md` keeps signing for the very end, and `gateReady` checks only rank and insight, so nothing holds it back |
+| 0.8 | **Hold back the last tier.** The gate into tier 20, 落款, waits for a saved flag that the story is over | S | The climb thread adds it together with the ending, so that nobody is stuck before that. The ending is written in `LORE.md`, How it ends |
 
 *Done when* old saves load, a pull request that breaks a bot turns red, and ten journeys leave no more textures than one.
 
 **Stage 1. The fight answers.** Cheap changes that every fight feels.
 
+- Done, on `main`: sprinting, on keyboard, gamepad and phone. More ways to move (輕功) follow. The build thread is making bamboo that you can bend and fling yourself from.
 - A wider deflect window on touch, on from the start.
 - Done, on `main`: deflecting in the middle of a cut, and the five masters' own bodies and attacks.
-- Growth you can see. The build thread is making outgrown foes kneel or run, and villagers bow after a breakthrough. An aura in five inks is still to do.
+- Growth you can see. Outgrown foes kneel or run, and villagers bow after a breakthrough: done, on `main`. An aura in five inks is still to do.
 - Small ranks pass quietly and only a tier is a ceremony. It ends in a calm place, saved, with one line on what comes next.
 - A great art for each boss line. `PLAN.md` promised it, and only one exists.
 - Then balance, from what phish says after playing.
 
 *A bot can check:* all three skills finish every region, and no loop pays far more than normal play. *A person:* does phish start a second session
 unasked, and does a new tier feel stronger?
+
+### Together
+
+phish on 2026-12-23: "playing with friends is a must". The thread "Add playing with friends" owns this and is comparing browser, Roblox and Unity once more. It runs beside the numbered stages, in two steps.
+
+**Together 1. Two heroes in one valley** (M to L). Do this before the systems of stages 2 to 5 are merged, since each of them needs to know whose it is.
+
+- **What helps.** The rules in `src/sim` run at a fixed 60 steps a second, take an `Input`, and know nothing of drawing.
+- **What is in the way.** `World` holds one `player`. Slow motion and hit pauses belong to the world, so a friend's perfect dodge would slow your sword too. Travel moves everybody. Foes
+  look at one hero only.
+- **How we would do it.** One copy of the rules is the truth, on the host's machine or on a small server. Guests send what they press and see everybody else a moment late. The same
+  rules running on each machine in step is not safe, since a phone and a PC can round numbers differently.
+- **The connection is open.** Three ways to try: the friends connect directly (WebRTC), a small game server such as Colyseus, or the live `room` that a Claude artifact page offers. The last
+  needs no server of ours but loses messages now and then. Nobody has tried it at game speed.
+
+*Bot:* two bots finish the valley together, and one alone plays exactly as before. *Person:* phish and a friend beat the abbot together and want to go on.
+
+**Together 2. Friends in every region** (L). Joining and leaving in the middle, a foe strength that fits two, ranks far apart, gate trials side by side, who gets what, what a guest keeps.
+
+**Until step 1 is done, for all threads:** what belongs to a hero (rank, vessels, karma, pills, gear, looks) stays apart from what belongs to the world (bosses, beacons, land). New code takes the
+player as an argument and does not reach for `world.player`. Menus and choices must not need the world to stop.
 
 ### Next
 
@@ -147,7 +172,7 @@ or hide from. It builds on the 19 trials in `src/sim/trials.ts` and does not rep
 *Bot:* a player with one habit is read, and one who varies wins sooner. *Person:* is the fire fun the fifth time?
 
 **Stage 5. Things to own** (L). Swords and robes with ranks, found and never bought, looks apart from effects. A choice of three at each tier that
-changes a move and knows your blood, way and sect. The climb thread is already building a first version of that choice for four tiers.
+changes a move. The first four are built and wait in pull request 29. The swords, robes and the deeds that win them are listed in `CLIMB.md`.
 *Bot:* no pick sits in more than half of the best builds. *Person:* would you show your hero to a friend?
 
 **Beside these, at any time:**
@@ -155,58 +180,62 @@ changes a move and knows your blood, way and sect. The climb thread is already b
 - **The wardrobe** (M), the cheapest customization there is: robes, hair, colours and swords. First let `dress()` in `src/view/outfit.ts` tell two looks of one
   figure apart, since it caches by name only. Then let `actors.ts` rebuild the hero, save the look, and add the screen in a file of its own. Looks change no number.
   *Done when* 4 robes, 4 hairstyles, 6 palettes and 3 swords survive a reload and can be told apart on a phone. A few are free from the start and the rest are found.
-- **The land of region four**, hidden from players until its pitch has phish's yes.
+- **The land of a new region** (stage 7), hidden from players until its pitch has phish's yes.
+
+**Stage 6. The road to the ending** (M). The climb thread takes this next, so it runs beside stages 2 to 5. **A small ending comes first:** tier 10 reached and three bosses beaten, then the last card and
+the dinner at Aunt Qiu's. After that the rematches at tiers 5, 7 and 9 with their treasures, and the word 永 written stroke by stroke. The words are in `src/lore/ending.ts`.
+*Bot:* reaches the ending from a new game. *Person:* somebody who stops there feels that they finished the game.
 
 ### Later
 
-**Stage 6. The fourth region** (L). It can start after stage 2, beside stages 3 to 5, because phish wants a lot of map. Its own movement, 3 or 4 foes with habits of their own, a boss, a sect door, two duellists. The lore points to 筆, the brush,
-and to where the painter went. That is an idea and not decided.
-*Bot:* finishes it, and passes no gate early. *Person:* names one thing that only this region does.
+**Stage 7. New regions** (L each). phish wants a lot of map, so the land can start any time, hidden. The lore has room for two:
 
-**Stage 7. The road to the ending** (L). Tiers 4 to 10, and the ending itself: blood awakenings, ranks and rivals inside a sect, the old grudge, faces that come back, more twists.
-*Test:* something new at least once an hour. After five hours, ask "what do you want to do next?" Any answer but "the next level" passes.
-Somebody who stops after the ending should feel that they finished the game.
+- **A place about glue** (膠), before the ending, near tier 8: what holds people together. `LORE.md` leaves this slot open. With playing with friends in mind, it may be the better first choice.
+- **The painter's empty studio** (筆), in the further climb, where `CLIMB.md` puts it at tier 16.
 
-**Stage 8. The further climb** (XL). Tiers 11 to 20, for those who want more. Regions five and on, one by one, each taking over a stretch of the ladder. The last demon, and
-the signature.
-These tiers combine rules that exist rather than add systems. *Test:* no tier asks for one region more than about 15 times.
+Each needs its own movement, 3 or 4 foes with habits of their own, a boss, a sect door and two duellists. *Bot:* finishes it, and passes no gate early. *Person:* names one thing that only this
+region does.
+
+**Stage 8. The further climb** (XL). Tiers 11 to 20, for those who want more: two twists at once, three bosses in a row, flooded regions, the last fight painted by the player, the signature. It
+combines rules that exist rather than adding systems. *Test:* something new at least once an hour. Ask "what do you want to do next?" Any answer but "the next level" passes.
 
 **Why this order**
 
 - **Fight before systems.** Everything else multiplies the fight. If it is not fun, no sect saves it.
 - **Deeds before birth.** Deeds touch the story at once. Birth multiplies the balance work of all that follows. `FATE.md` puts both into one first stage; this
   is a suggestion to split it, so that phish can judge each part alone.
-- **Gear after blood and sects,** since the choice at each tier is meant to read them.
-- **A region before the road to the ending,** because no system makes three known places new, and the story needs somewhere to go after tier 3.
+- **The ending early, in a small version,** because a game with an end can be shown to a friend.
+- **Regions whenever there are hands,** because no system makes three known places new.
 
-**If time is short:** stages 0, 1 and 2, then the fourth region.
+**If time is short:** stages 0 and 1, Together 1, the small ending and stage 2, then one new region.
 
 ## The climb at a glance
 
-This is a sketch. The climb thread is writing the real calendar in `CULTIVATION.md`, which will replace this table. Hours are for a person, guessed at twice a bot's time
-(`npx tsx tools/pacing.ts steady 170`). The story covers tiers 1 to 3 and sets the pace there, so they take longer than shown.
+[CLIMB.md](CLIMB.md) holds the calendar, and it has been through two critics. In short, with hours for a person at half the speed of a bot:
 
-| Tiers | Treasure | Hours | On `main` | Coming, by the present drafts | Still missing |
-|---|---|---|---|---|---|
-| 1 to 5 | 紙 the body | about 1 | Story, 8 realms and 5 masters up to tier 3, then repainting and the first twists | Pleas, way, sects, birth, envy, furnace | **Too much at once.** Move about a third to later tiers |
-| 6 to 10 | 墨 qi | 1 to 3.5 | Gates, the other twists | Awakenings, sect ranks, stronger pills, more demons | **New places, and the ending near tier 10** |
-| 11 to 15 | 硯 the mind | 3.5 to 11 | Gates | A few late sect and blood steps | **A desert at 14 and 15** |
-| 16 to 20 | 筆 the spirit | 11 to 31 | Gates | The last demon, the signature | **A desert:** about two thirds of all hours, fewest new things |
+| Tiers | From | What opens | Built |
+|---|---|---|---|
+| 1 to 5 | 0 h | The three regions. Birth, kneeling and karma, pills, the first sword, the paper rematch | Regions, ladder, two of the choices of three |
+| 6 to 10 | 1.3 h | First sect, heaven's envy, first heart demon, robes, two rematches, **the ending** | Twists, two of the choices of three |
+| 11 to 15 | 3.8 h | Later choices, two twists at once, returning masters, three bosses in a row, high water | Gates only |
+| 16 to 20 | 8.2 h | The fourth region, one-blow duels, the player's own painting, the signature. **Thin until a fourth region exists** | Gates only |
 
-**How much content a climb of 30 hours needs.** These are estimates that rest on 3 to 4 honest hours per region. The first long playtest should correct them.
+At most one new system opens in 15 minutes.
+
+**How much content 16 hours need.** Estimates, at 3 to 4 honest hours of play per region. The first long playtest should correct them.
 
 | | Have | Aim for | Cost per hour of play |
 |---|---|---|---|
-| Repaint twists | 8 | 12 to 16 | lowest |
-| Duellists | 5 | 12 to 16 | low: one body and an arena |
-| Manuals and move choices | 5 | 25 to 35 | low |
-| Scenes of a few lines | about 30 | 120 to 160 | low |
-| Swords, robes and trinkets | 0 | 50 to 75 | medium |
-| Common foes | 13 | 32 to 42 | medium |
-| Regions, each with a boss | 3 | 9 to 11 | highest, and nothing replaces them |
+| Repaint twists | 8 | 12 | lowest |
+| Duellists | 5 | 8 to 10 | low: one body and an arena |
+| Manuals and move choices | 5, and 12 with pull request 29 | about 30 | low |
+| Scenes of a few lines | about 30 | 70 to 100 | low |
+| Swords and robes | 0 | 16, plus dyes, hair and cuts | medium |
+| Common foes | 13 | 20 to 25 | medium |
+| Regions, each with a boss | 3 | 5 or 6 | highest, and nothing replaces them |
 
-**The other lever** is `LADDER.last` in `src/sim/cultivation.ts`. It shortens the climb now and lengthens it as regions arrive, with all 600 ranks kept. phish asked
-for a very long climb, so that choice is phish's. With an ending at tier 10 the need is smaller: the story takes a third to a half of these numbers, and the rest can follow.
+**The other lever** is `LADDER.last` in `src/sim/cultivation.ts`. It stretches or shortens the climb with all 600 ranks kept. phish asked for a very long climb, so let it grow with every
+new region.
 
 ## Tracks
 
@@ -215,8 +244,8 @@ Side threads work on their own branch and open a pull request. The build thread 
 
 | Track | Files | Owner | Next step | Do not forget |
 |---|---|---|---|---|
-| **Build** | `src/sim/world.ts`, `player.ts`, `types.ts`, `tuning.ts`, `src/ui.ts`, `main.ts` | Build wuxia cultivation game | Stage 0, then the wider deflect window on touch | Balance waits for a person. Side paths in the valley |
-| **Climb** | `cultivation.ts`, `meridians.ts`, `trials.ts`, `twists.ts` | Build a huge cultivation levelling system | The calendar, then aura and choice of three | 200 points fill all eight vessels, so in the end every hero has the same ones |
+| **Build** | `src/sim/world.ts`, `player.ts`, `types.ts`, `tuning.ts`, `src/ui.ts`, `main.ts` | Build wuxia cultivation game | Flinging from bamboo, easier deflecting on phones, then stage 0 | Balance waits for a person. Side paths in the valley |
+| **Climb** | `cultivation.ts`, `meridians.ts`, `trials.ts`, `twists.ts`, `ways.ts`, `docs/CLIMB.md` | Build a huge cultivation levelling system | The rematches and the ending, then swords, robes and looks | The aura in five inks |
 | **Who you are** | `src/sim/fate.ts`, `sects.ts`, `pills.ts` on its branch | Add sects, bloodlines and karma | Critics, then one joint design | The draft code reached 3.1 times plain damage, against a rule of 25% more |
 | **Figures** | `src/view/figure.ts`, `poses.ts`, `outfit.ts`, `actors.ts`, `tools/studio` | Make the hero run and fight beautifully | The run, after phish has seen it | Next heavy job: kneeling in poses you can read |
 | **Wardrobe** | `src/view/outfit.ts`, `actors.ts`, `types.ts` (`Save`), a new screen | Nobody yet | See "Beside these" above | Agree with Figures first, who own the first two files |
@@ -224,7 +253,8 @@ Side threads work on their own branch and open a pull request. The build thread 
 | **Sound** | `src/audio.ts`, `src/audio/`, `tools/listen.ts` | Improve game sound and music | Sound for whatever stage 2 brings | Real instrument or voice recordings were offered |
 | **Picture** | `src/view/scenery.ts`, `ink.ts`, `meadow.ts`, `stages.ts` and others | Use gaming PC for better graphics | Phone budget (0.7) | Blender is on phish's PC and unused. Boss arenas were seen only in stills |
 | **Platform** | `src/save.ts`, checks, packaging | Nobody yet | 0.1 and 0.2 | Safari's storage rule |
-| **Fourth region** | a new file beside `src/sim/inkstone.ts` | Nobody yet | Pitch and rough land, hidden | See the recipe below |
+| **Together** | `World` in `src/sim/`, a new folder for the connection | Add playing with friends | Together 1 | Agree with Build, who own `world.ts` |
+| **New regions** | a new file beside `src/sim/inkstone.ts` | Nobody yet | Pitch and rough land, hidden | See the recipe below |
 
 **What can run at the same time without stepping on toes:** saves, checks, wardrobe, kneeling poses, region land, sect texts.
 **Where threads collide:** `world.ts`, `ui.ts`, `actors.ts`, `STATUS.md` and `src/lore/brush.ts`. Keep hooks there small, put new screens and rules
@@ -264,25 +294,23 @@ Questions that could bend the road. Only phish can close the first five. Until t
 
 | Question | Working assumption | Would change it | Cost of waiting |
 |---|---|---|---|
-| **How does fighting feel, and does it run well on the phone?** | Good enough to build on | phish's first long play | **High.** All balance rests on it |
-| **Is playing with friends a must?** | No, a solo game | phish says yes | **High.** Roughly 6 to 10 weeks for today's game, 3 to 6 months once sects and karma exist (estimates) |
+| **Is it the right difficulty, and does it run well on a phone?** | Good enough to build on. phish: "its very good" | phish's first long play | **High.** All balance rests on it |
+| **How do friends connect, and how many?** | Two to start, by invitation, fighting side by side and not against each other | The first prototype, and phish's taste | Medium. The rules come first and fit any answer |
 | **Steam or an app store?** | A link is enough | phish wants a release | Low. Web games have reached Steam in a wrapper, and phone stores are harder |
-| **Unity, Roblox or stay?** | Stay with Three.js, as recommended to phish | Unity: realistic swappable characters, one huge seamless map, consoles. Roblox: friends there are the point, and losing the ink look is fine | Grows with each scene. Rules and data would carry over |
+| **Unity, Roblox or stay?** | Stay with Three.js, as recommended to phish | Unity: realistic swappable characters, one huge seamless map, consoles. Roblox: it would make friends easy, but means starting over without the ink look. The co-op thread is comparing the three again, now that friends are a must | Grows with each scene. Rules and data would carry over |
 | **Random or provoked lightning?** phish and a friend spoke of random strikes | Provoked by playing well, always with a warning | phish's answer | Low until stage 3 |
-| What is region four? | 筆 Brush is the lore's idea | A better pitch, with phish's yes | Medium. The story needs it to get past tier 3 |
+| Which region comes next? | A place about glue, before the ending. The painter's studio follows | A better pitch, with phish's yes | Medium. Land takes longest |
 | Is the title "The Unpainted Peak" right? | Yes, chosen by Claude | phish's taste | Low |
 
 **Told to phish, but changed since.** The drafts choose birth about ten minutes in rather than at the start, and drop the Beggar Sect's secret. Tell phish when those systems
 are shown.
 
-**Cheap insurance for playing with friends:** keep what belongs to the player (rank, bag, karma) apart from what belongs to the world (bosses, beacons), and pass the
-player to new code instead of reaching for `world.player`.
-
 ## Risks
 
 | Risk | Sign | Answer |
 |---|---|---|
-| We build for days on a fight nobody has judged | Another stage done, still no word from a person | Ask for 20 minutes of play, make it easy, and watch before asking questions |
+| Co-op is bolted on last | A new system reaches for `world.player` | Together 1 before stages 2 to 5 merge |
+| We build for days without a longer play by a person | Another stage done, still no word on difficulty | Ask for 20 minutes of play, make it easy, and watch before asking questions |
 | Bigger numbers, same fight | A tier whose entry in the calendar is only might | Every tier gets a move, a habit, a rule or a place |
 | Five systems at once bury the player | More than one new thing in 15 minutes | Move openings to later tiers |
 | Bonuses multiply | One build in every bot's top ten | Simulate all parts together. Suspect first whatever rewards throwing blows back |
@@ -299,10 +327,11 @@ What this edition stands on, and what the next one waits for.
 | Three regions, combat, lore | Solid | |
 | Ladder, trials, twists | Solid, on `main` since pull request 24 | |
 | Research on other games | Solid, built into this page | |
-| Calendar over 20 tiers | Being written by the climb thread, then a critic | Replace [The climb at a glance](#the-climb-at-a-glance) with a link |
+| Calendar over 20 tiers | Solid after two critics: `CLIMB.md`, pull request 29 | |
 | Birth, karma, sects, pills | Second draft, critics to come | Fix stages 2 to 5, their sizes and their order |
-| Where the story ends | Decided by phish: around tier 10 | The calendar and `LORE.md` will show how |
-| phish's first long play | Waiting | Balance, phone budget, and whether stage 1 is done |
+| Where the story ends | Decided by phish: around tier 10. How it ends is Claude's draft in `LORE.md`, with the words in `src/lore/ending.ts` | Phish's reading of it. Nothing is built yet |
+| Playing with friends | Decided by phish: a must | The first prototype settles the connection |
+| phish's first long play | A first short one: "its very good" | Balance, phone budget, and whether stage 1 is done |
 
 ## A heavenly idea
 
@@ -329,3 +358,5 @@ a real folk singer or storyteller recorded for one scene.
 |---|---|---|
 | 2026-12-23 | Edition 1, the base | phish asked for a roadmap that future threads can find their way by |
 | 2026-12-23 | The story ends around tier 10 | phish: "tier 10 it is then" |
+| 2026-12-23 | Co-op becomes part of the plan and comes early. Sprinting joins stage 1 | phish: "playing with friends is a must" |
+| 2026-12-23 | The climb now follows `CLIMB.md`. The ending becomes a stage of its own and starts small. Regions may start at any time | The calendar passed its critics, and the ending is written |
