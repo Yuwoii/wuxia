@@ -25,6 +25,8 @@ export const REALMS: Realm[] = [
   { name: 'Sword Heart', seal: '劍', hp: 225, qi: 125, power: 2.2, walk: 5, run: 10, need: Infinity },
   { name: 'Echo Step', seal: '影', hp: 270, qi: 145, power: 2.65, walk: 5, run: 10.4, need: Infinity },
   { name: 'Open Hand', seal: '畫', hp: 320, qi: 170, power: 3.1, walk: 5, run: 10.8, need: Infinity },
+  { name: 'Wild Goose', seal: '雁', hp: 370, qi: 190, power: 3.6, walk: 5, run: 11, need: Infinity },
+  { name: 'First Line', seal: '稿', hp: 425, qi: 215, power: 4.1, walk: 5, run: 11.2, need: Infinity },
 ];
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
@@ -37,6 +39,10 @@ export const FLIGHT = { cruise: 21, fast: 34 };
 export const ECHO = { realm: 4, reach: 52, speed: 85, cone: 0.7, wait: 0.35 };
 /** A bridge of ink. `rise` is the steepest it can be drawn, up or down, per metre. */
 export const PAINT = { realm: 5, cost: 22, length: 24, reach: 29, width: 2.8, pace: 60, life: 8, wait: 0.5, rise: 0.36, aimRise: 0.55, cone: 0.5, most: 3 };
+/** Riding the sword over the ground. `pull` is downhill, `drag` grows with the square of the speed, `push` gets going up to `cruise`. */
+export const RIDE = { realm: 6, pull: 25, drag: 0.0052, rub: 1.2, push: 11, cruise: 16, brake: 20, turn: 1.7, jump: 11, gravity: 18, most: 52, ram: 17, damage: 30, poise: 60 };
+/** Inking a line that the painter only sketched. */
+export const LINE = { realm: 7, cost: 20, reach: 7, cone: 1.1, life: 13 };
 export const HEAL = { share: 0.4, time: 0.7 };
 
 export interface Cut {
@@ -79,6 +85,10 @@ export interface Attack {
   /** Forward speed while striking. */
   dash?: number;
   shot?: number;
+  /** The blow that follows at once. */
+  next?: string;
+  /** Used only from this phase of a boss fight on. */
+  phase?: number;
   /** Cannot be guarded. */
   heavy?: boolean;
   weight: number;
@@ -175,6 +185,47 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
       atk({ name: 'lamps', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 23, min: 5, max: 60 }),
     ],
   },
+  // The Inkstone. First guesses.
+  draft: {
+    name: 'Draft', hp: 190, speed: 5.4, radius: 0.45, height: 1.85, essence: 42, poise: 50, sight: 20, keep: 2.4, rest: [0.5, 1.2],
+    attacks: [
+      atk({ name: 'slash', size: 3, spread: 2, windup: 0.62, recover: 0.8, damage: 34, max: 2.8 }),
+      atk({ name: 'lunge', shape: 'line', size: 7, spread: 1.4, windup: 0.8, recover: 0.95, damage: 41, min: 2.6, max: 7, dash: 18 }),
+    ],
+  },
+  blot: {
+    name: 'Blot', hp: 210, speed: 4, radius: 0.8, height: 1.9, essence: 32, poise: 55, sight: 22, keep: 5, rest: [0.8, 1.8],
+    attacks: [
+      atk({ name: 'leap', shape: 'circle', size: 3.4, windup: 1, recover: 0.9, damage: 38, min: 2, max: 10 }),
+      atk({ name: 'spit', shape: 'line', size: 18, spread: 0.6, windup: 0.8, recover: 0.6, damage: 30, min: 5, max: 18, shot: 18 }),
+    ],
+  },
+  droplet: {
+    name: 'Droplet', hp: 80, speed: 5.6, radius: 0.5, height: 1.2, essence: 7, poise: 16, sight: 24, keep: 3.5, rest: [0.8, 1.9],
+    attacks: [atk({ name: 'leap', shape: 'circle', size: 2.3, windup: 0.85, recover: 0.8, damage: 24, max: 8 })],
+  },
+  sealer: {
+    name: 'Seal bearer', hp: 620, speed: 2.7, radius: 1, height: 3.1, essence: 72, poise: 130, sight: 18, keep: 3, rest: [0.6, 1.4],
+    attacks: [
+      atk({ name: 'stamp', shape: 'circle', size: 5, windup: 1.15, recover: 1.15, damage: 52, max: 5.5, heavy: true }),
+      atk({ name: 'shove', size: 4.8, spread: 2.8, windup: 0.85, recover: 0.8, damage: 37, max: 4.4 }),
+    ],
+  },
+  copyist: {
+    name: 'The Copyist', hp: 10000, speed: 5.6, radius: 0.8, height: 2.9, essence: 0, poise: 480, sight: 80, keep: 3.6, rest: [0.5, 1.05],
+    attacks: [
+      // The player's own three cuts, one after another.
+      atk({ name: 'cut', size: 4.8, spread: 2.2, windup: 0.6, recover: 0.12, damage: 27, max: 4.8, weight: 3, dash: 9, next: 'cut1' }),
+      atk({ name: 'cut1', size: 4.8, spread: 2.4, windup: 0.42, recover: 0.12, damage: 27, max: 0, weight: 0, dash: 9, next: 'cut2' }),
+      atk({ name: 'cut2', size: 5.8, spread: 2.9, windup: 0.6, recover: 0.95, damage: 38, max: 0, weight: 0, dash: 12 }),
+      atk({ name: 'crescent', shape: 'line', size: 24, spread: 1.6, windup: 0.75, recover: 0.6, damage: 31, min: 5, max: 40, shot: 25, weight: 2 }),
+      atk({ name: 'ripple', shape: 'circle', size: 7.5, windup: 1, recover: 1, damage: 45, max: 7, heavy: true }),
+      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 29, min: 5, max: 60 }),
+      atk({ name: 'echo', shape: 'line', size: 17, spread: 2.4, windup: 0.8, recover: 0.8, damage: 38, min: 6, max: 18, dash: 46, weight: 3, phase: 1 }),
+      // The only one that is his.
+      atk({ name: 'stroke', shape: 'line', size: 44, spread: 5, windup: 1.35, recover: 1.5, damage: 62, max: 60, weight: 3, heavy: true, phase: 2 }),
+    ],
+  },
   abbot: {
     name: 'The Pale Abbot', hp: 4600, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 320, sight: 80, keep: 3.4, rest: [0.45, 1],
     attacks: [
@@ -187,14 +238,18 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
   },
 };
 
+/** Seconds on the knees after losing all poise, where it is not the usual 0.9. */
+export const REEL: Partial<Record<EnemyKind, number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8 };
+/** Bosses who do not die, and stay where they were beaten. */
+export const SPARED: EnemyKind[] = ['lastlamp', 'copyist'];
 /** Added per tier. */
 export const TIER = { hp: 0.5, damage: 0.35 };
 
 export const TRIBULATION = {
   radius: 15,
-  seconds: [16, 20, 24, 24, 24],
+  seconds: [16, 20, 24, 24, 24, 24, 24],
   /** Seconds between strikes at the start and at the end. */
-  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.86, 0.5], [0.86, 0.5]] as [number, number][],
+  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.86, 0.5], [0.86, 0.5], [0.86, 0.5], [0.86, 0.5]] as [number, number][],
   damageShare: 0.24,
   strikeRadius: 2.7,
   warn: 0.95,

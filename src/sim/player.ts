@@ -1,6 +1,6 @@
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
-  COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, JUMP, PAINT, PLAYER_RADIUS, PLUNGE, TECHNIQUES, TICK,
+  COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, JUMP, LINE, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK,
 } from './tuning';
 import type { Lamp } from './level';
 import type { Enemy, Input, Player, PlayerState } from './types';
@@ -117,7 +117,7 @@ function castTechnique(w: World) {
       const d = dist2(p.x, p.z, e.x, e.z);
       if (e.state === 'dead' || d > 7.5 || Math.abs(e.y - p.y) > 4) continue;
       w.hitEnemy(e, tech.damage, tech.poise, true);
-      const push = e.kind === 'abbot' || e.kind === 'lastlamp' || e.kind === 'guardian' ? 3 : 11;
+      const push = REEL[e.kind] ? 3 : 11;
       e.vx += ((e.x - p.x) / (d || 1)) * push;
       e.vz += ((e.z - p.z) / (d || 1)) * push;
     }
@@ -185,7 +185,9 @@ function move(w: World, dt: number) {
   }
 }
 
-const NO_SKY = 'Here the sky is bare paper. Your sword finds nothing to hold.';
+const noSky = (w: World) => (w.windy ? 'The wind up here tears the sword from under you.' : 'Here the sky is bare paper. Your sword finds nothing to hold.');
+/** Can the sword be ridden over the ground here? */
+const canRide = (w: World) => w.player.realm >= RIDE.realm && !w.boss && !w.tribulation;
 const canFly = (w: World) => w.player.realm >= 3 && !w.boss && !w.tribulation && w.hasSky(w.player.x, w.player.z);
 
 export function stepPlayer(w: World, input: Input, dt: number) {
@@ -226,7 +228,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
         // The sword stops dead at the edge of the paint, so speed cannot carry anyone past it.
         p.vx *= 0.3;
         p.vz *= 0.3;
-        w.emit({ type: 'notice', text: NO_SKY });
+        w.emit({ type: 'notice', text: noSky(w) });
       }
       enter(p, 'move');
       p.jumps = 1;
@@ -235,6 +237,12 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       stepFlight(w, input, wish, dt);
       return;
     }
+  }
+
+  if (p.state === 'ride') {
+    if (stepRide(w, input, wish, dt)) return;
+    enter(p, 'move');
+    w.emit({ type: 'ride', on: false });
   }
 
   // Starting something new, most urgent first. A dodge also cancels a cut that has landed.
@@ -250,8 +258,13 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     p.grounded = false;
     w.emit({ type: 'fly', on: true });
     return;
+  } else if (input.fly && (free || canCancel) && canRide(w)) {
+    enter(p, 'ride');
+    w.rammed.clear();
+    w.emit({ type: 'ride', on: true });
+    return;
   } else if (input.fly && p.realm >= 3 && !w.hasSky(p.x, p.z)) {
-    w.emit({ type: 'notice', text: NO_SKY });
+    w.emit({ type: 'notice', text: noSky(w) });
   } else if (p.wantJump > 0 && (free || canCancel || p.state === 'meditate') && (p.coyote > 0 || (p.realm >= 1 && p.jumps < 2))) {
     const second = p.coyote <= 0;
     p.vy = second ? JUMP.second : p.realm >= 1 ? JUMP.leap : JUMP.mortal;
@@ -282,7 +295,15 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       } else w.emit({ type: 'noQi' });
     }
   } else if (input.paint && p.realm >= PAINT.realm && (free || canCancel) && p.paintWait <= 0 && !w.boss && !w.tribulation) {
-    if (p.qi >= PAINT.cost) {
+    const line = w.sketchTarget(input.yaw);
+    if (line || w.windy) {
+      if (!line) w.emit({ type: 'notice', text: p.realm >= LINE.realm ? 'No sketched line begins here.' : 'The ink freezes on your brush. It would need a line to follow.' });
+      else if (p.qi >= LINE.cost) {
+        p.qi -= LINE.cost;
+        p.paintWait = PAINT.wait;
+        w.ink(line);
+      } else w.emit({ type: 'noQi' });
+    } else if (p.qi >= PAINT.cost) {
       p.qi -= PAINT.cost;
       p.paintWait = PAINT.wait;
       p.yaw = input.yaw;
@@ -502,6 +523,97 @@ function settle(w: World, wish: number) {
     if (p.grounded && p.vy <= 0) p.vy = 0;
     p.grounded = false;
   }
+}
+
+/** Over the ground on the flat of the sword: downhill gathers speed, and a leap keeps it. False when it ends. */
+function stepRide(w: World, input: Input, wish: number, dt: number): boolean {
+  const p = w.player;
+  if (!canRide(w) || input.fly || p.wantAttack > 0 || p.wantDodge > 0) return false;
+  let speed = Math.hypot(p.vx, p.vz);
+  let heading = speed > 1 ? Math.atan2(p.vx, p.vz) : p.yaw;
+  if (wish > 0.05) {
+    // The faster, the wider the turn.
+    const most = RIDE.turn * (p.grounded ? 1 : 0.4) * clamp(24 / Math.max(speed, 6), 0.7, 2.6) * dt;
+    heading += clamp(angleDelta(heading, Math.atan2(input.mx, input.mz)), -most, most);
+  }
+  const onTerrain = p.grounded && !p.onWater && Math.abs(p.y - w.terrain.height(p.x, p.z)) < 0.3;
+  const [sx, sz] = onTerrain ? w.terrain.slope(p.x, p.z) : [0, 0];
+  const steep = Math.hypot(sx, sz);
+  if (p.grounded) {
+    const ahead = wish > 0.05 ? Math.max(0, Math.cos(angleDelta(heading, Math.atan2(input.mx, input.mz)))) * wish : 0;
+    if (speed < RIDE.cruise) speed += RIDE.push * ahead * dt;
+    speed = Math.max(0, speed - (RIDE.rub + RIDE.drag * speed * speed + (input.guard ? RIDE.brake : 0)) * dt);
+  }
+  p.vx = Math.sin(heading) * speed;
+  p.vz = Math.cos(heading) * speed;
+  if (p.grounded) {
+    const k = (RIDE.pull / (1 + steep * steep)) * dt;
+    p.vx -= sx * k;
+    p.vz -= sz * k;
+  }
+  speed = Math.hypot(p.vx, p.vz);
+  if (speed > RIDE.most) {
+    p.vx *= RIDE.most / speed;
+    p.vz *= RIDE.most / speed;
+  }
+  if (speed > 0.5) p.yaw = dampAngle(p.yaw, Math.atan2(p.vx, p.vz), 12, dt);
+  p.sprinting = speed > RIDE.cruise + 2;
+
+  if (p.wantJump > 0 && p.coyote > 0) {
+    p.wantJump = p.coyote = 0;
+    // Leaving the ground on a rise throws the rider higher.
+    p.vy = RIDE.jump + Math.max(0, p.vy) * 0.6;
+    p.grounded = p.onWater = false;
+    p.jumps = 1;
+    w.emit({ type: 'launch', speed });
+  } else if (p.wantJump > 0 && p.jumps < 2) {
+    p.wantJump = 0;
+    p.jumps = 2;
+    p.vy = Math.max(p.vy, RIDE.jump * 0.8);
+    w.emit({ type: 'jump', second: true });
+  }
+  if (!p.grounded) p.vy = Math.max(-38, p.vy - RIDE.gravity * dt);
+
+  const before = p.y;
+  const was = p.grounded;
+  /** Up or down: through the air, or along the ground that is about to end. */
+  const rising = p.vy;
+  const { vx, vz } = p;
+  if (p.grounded) p.vy = 0;
+  const [x, z] = [p.x, p.z];
+  move(w, dt);
+  if (!was) p.vy = rising;
+  // Running into a wall ends the ride.
+  if (speed > 6 && dist2(p.x, p.z, x, z) < speed * dt * 0.3) return false;
+  p.vx = vx;
+  p.vz = vz;
+  for (const e of [...w.enemies]) {
+    if (speed < RIDE.ram || e.state === 'dead' || (w.rammed.get(e.id) ?? -9) > w.time - 1.2) continue;
+    if (dist2(p.x, p.z, e.x, e.z) > ENEMIES[e.kind].radius + 1.5 || Math.abs(e.y - p.y) > 2.2) continue;
+    w.rammed.set(e.id, w.time);
+    w.hitEnemy(e, (RIDE.damage * speed) / 30, RIDE.poise, true);
+  }
+
+  const floor = w.floor(p.x, p.z, p.y);
+  const wet = floor < WATER - 0.7;
+  const ground = wet ? WATER : floor;
+  // Snow that falls away gently is followed. A lip is flown from.
+  const follow = p.grounded ? 0.12 + speed * dt * 1.1 : 0.02;
+  if (p.vy <= 0 && p.y <= ground + follow) {
+    if (!p.grounded && rising < -6) w.emit({ type: 'land', speed: -rising });
+    p.y = ground;
+    p.vy = p.grounded ? clamp((ground - before) / dt, -30, 14) : 0;
+    p.grounded = true;
+    p.onWater = wet;
+    p.coyote = JUMP.coyote;
+    p.jumps = 0;
+    if (wet && Math.floor(w.time * 9) !== Math.floor((w.time - TICK) * 9)) w.emit({ type: 'splash', x: p.x, z: p.z });
+    if (!wet && floor > 0.5 && steep < 0.7) w.safe = { x: p.x, y: p.y, z: p.z };
+  } else {
+    if (was) p.vy = rising;
+    p.grounded = false;
+  }
+  return true;
 }
 
 function stepFlight(w: World, input: Input, wish: number, dt: number) {

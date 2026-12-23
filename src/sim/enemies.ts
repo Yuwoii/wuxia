@@ -1,5 +1,5 @@
 import { angleDelta, damp, dampAngle, dist2, yawTo } from './math';
-import { ENEMIES, GRAVITY, TIER, type Attack } from './tuning';
+import { ENEMIES, GRAVITY, REEL, TIER, type Attack } from './tuning';
 import type { Enemy } from './types';
 import { WATER, type World } from './world';
 
@@ -7,7 +7,7 @@ import { WATER, type World } from './world';
 const MAX_ATTACKERS = 2;
 
 function choose(w: World, e: Enemy, d: number): Attack | null {
-  const options = ENEMIES[e.kind].attacks.filter((a) => d >= a.min && d <= a.max && !(a.name === 'cross' && (w.boss?.phase ?? 0) < 1));
+  const options = ENEMIES[e.kind].attacks.filter((a) => d >= a.min && d <= a.max && !(a.name === 'cross' && (w.boss?.phase ?? 0) < 1) && (w.boss?.phase ?? 0) >= (a.phase ?? 0));
   let roll = w.rng() * options.reduce((n, a) => n + a.weight, 0);
   for (const a of options) if ((roll -= a.weight) <= 0) return a;
   return null;
@@ -51,10 +51,18 @@ function begin(w: World, e: Enemy, a: Attack) {
       strike(e.x + Math.sin(angle) * r, e.z + Math.cos(angle) * r, { size: 2.3, warn: e.windup + i * 0.1 });
     }
     strike(p.x, p.z, { size: 2.6 });
+  } else if (a.name === 'leap') {
+    // It lands where the player stands now, if there is ground to land on.
+    const d = dist2(e.x, e.z, p.x, p.z);
+    const far = Math.max(0, d - 0.6) / (d || 1);
+    let to = { toX: e.x + (p.x - e.x) * far, toZ: e.z + (p.z - e.z) * far };
+    if (w.blocked(to.toX, to.toZ, e.y + 1.5, 1) || w.floor(to.toX, to.toZ, e.y + 2) < Math.max(0.2, e.y - 3)) to = { toX: e.x, toZ: e.z };
+    e.leap = { x: e.x, z: e.z, ...to };
+    strike(to.toX, to.toZ, { y: w.floor(to.toX, to.toZ, e.y + 2) });
   } else if (!a.shot) strike(e.x, e.z);
 }
 
-const PLACED = ['rain', 'cross', 'lamps'];
+const PLACED = ['rain', 'cross', 'lamps', 'leap'];
 
 /** A strike still being aimed turns with its owner. */
 function follow(w: World, e: Enemy) {
@@ -177,15 +185,28 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         e.yaw += angleDelta(e.yaw, yawTo(e.x, e.z, p.x, p.z)) * Math.min(1, dt * 7);
         follow(w, e);
       }
+      if (e.leap && k > 0.45) {
+        const j = Math.min(1, (k - 0.45) / 0.55);
+        e.x = e.leap.x + (e.leap.toX - e.leap.x) * j;
+        e.z = e.leap.z + (e.leap.toZ - e.leap.z) * j;
+        e.y = Math.max(e.y, w.floor(e.x, e.z, e.y + 1.5));
+      }
       if (e.t >= e.windup) {
+        e.leap = undefined;
         if (a.shot) {
           const y = e.y + 1.3;
           const time = Math.max(0.1, d / a.shot);
-          w.addShot({
-            kind: e.kind === 'archer' ? 'arrow' : 'orb', x: e.x + Math.sin(e.yaw) * 0.7, y, z: e.z + Math.cos(e.yaw) * 0.7,
-            vx: Math.sin(e.yaw) * a.shot, vy: (p.y + 1 - y) / time, vz: Math.cos(e.yaw) * a.shot,
-            friendly: false, damage: a.damage * (1 + e.tier * TIER.damage), poise: 20, radius: e.kind === 'archer' ? 0.2 : 0.45, life: 1.6,
+          const copied = a.name === 'crescent';
+          // Later he throws three of them, with room between.
+          for (const off of copied && (w.boss?.phase ?? 0) > 0 ? [-0.42, 0, 0.42] : [0]) w.addShot({
+            kind: e.kind === 'archer' ? 'arrow' : copied ? 'crescent' : 'orb', x: e.x + Math.sin(e.yaw) * 0.7, y, z: e.z + Math.cos(e.yaw) * 0.7,
+            vx: Math.sin(e.yaw + off) * a.shot, vy: (p.y + 1 - y) / time, vz: Math.cos(e.yaw + off) * a.shot,
+            friendly: false, damage: a.damage * (1 + e.tier * TIER.damage), poise: 20, radius: e.kind === 'archer' ? 0.2 : copied ? 0.9 : 0.45, life: 1.6,
           });
+        }
+        // A seal's mark stays hot, and burns twice more.
+        if (a.name === 'stamp') for (const warn of [1.1, 2.2]) {
+          w.addStrike({ shape: 'circle', x: e.x, y: e.y, z: e.z, yaw: e.yaw, size: a.size, spread: 0, warn, damage: a.damage * 0.5, heavy: false, owner: -2, kind: 'blade' });
         }
         if (a.dash) e.dash = (a.size * 0.75) / a.dash;
         e.state = 'recover';
@@ -201,7 +222,9 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         wantZ = Math.cos(e.yaw) * a.dash!;
         grip = 60;
       }
-      if (e.t >= a.recover) {
+      const next = e.t >= a.recover && def.attacks.find((o) => o.name === a.next);
+      if (next) begin(w, e, next);
+      else if (e.t >= a.recover) {
         const hurry = e === w.boss?.enemy ? 1 - (w.boss?.phase ?? 0) * 0.25 : 1;
         e.state = 'chase';
         e.t = 0;
@@ -211,7 +234,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
       break;
     }
     case 'stagger':
-      if (e.t > (e.kind === 'abbot' || e.kind === 'lastlamp' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9)) {
+      if (e.t > (REEL[e.kind] ?? 0.9)) {
         e.state = 'chase';
         e.t = 0;
         e.rest = 0.5;
