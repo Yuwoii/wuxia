@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clamp, dist2, fbm, lerp, makeRng, noise, smooth, type Rng } from '../sim/math';
 import { riverAt, TOWN } from '../sim/farbank';
 import { WAYHOUSE } from '../sim/inkstone';
@@ -10,6 +11,8 @@ import { GOLD, inkMaterial, MIST_GLSL, shared } from './ink';
 import { Life } from './life';
 import { glowTexture, glyph } from './marks';
 import { MOODS, moodUniforms, type Mood } from './mood';
+import { Meadow } from './meadow';
+import { Mirror } from './mirror';
 import { boulder, box, column, join, limb, paint } from './shapes';
 import { villageProps } from './village';
 import { Winter } from './winter';
@@ -93,7 +96,7 @@ function terrainMesh(land: Land, mood: Mood) {
 /** Where the water goes on past the edge of the ground. */
 const BEYOND = { valley: (_x: number, z: number) => z > 0, farbank: (x: number, z: number) => Math.abs(z - riverAt(x)) < 60, inkstone: (_x: number, z: number) => z > 0 };
 
-function water({ terrain: t, region }: Land) {
+function water({ terrain: t, region }: Land, mirror: Mirror | null) {
   const beyond = BEYOND[region.id];
   const size = WORLD_SIZE + 700;
   const cells = 150;
@@ -115,13 +118,16 @@ function water({ terrain: t, region }: Land) {
   }
   g.setIndex(wet);
   const m = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: true, uniforms: { ...shared, ...moodUniforms },
+    transparent: true, depthWrite: true, defines: mirror ? { MIRROR: 1 } : {}, uniforms: { ...shared, ...moodUniforms, ...mirror?.uniforms },
     vertexShader: /* glsl */ `
       attribute float depth; varying float vDepth; varying vec3 vWorld;
       void main() { vDepth = depth; vWorld = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: /* glsl */ `
       varying float vDepth; varying vec3 vWorld;
       uniform sampler2D uNoise; uniform float uTime; uniform vec3 uShallow, uDeep; ${MIST_GLSL}
+      #ifdef MIRROR
+      uniform sampler2D tMirror; uniform mat4 uMirrorAt; uniform float uMirror;
+      #endif
       void main() {
         if (vDepth < -4.5) discard;
         vec2 p = vWorld.xz;
@@ -135,6 +141,17 @@ function water({ terrain: t, region }: Land) {
         color = mix(color, vec3(0.05, 0.06, 0.075), line * broken * 0.7 * exp(-eye * 0.012));
         float lap = vDepth + (b - 0.5) * 0.9 + sin(uTime * 0.8 + p.x * 0.2) * 0.12;
         color = mix(color, uShallow * 0.4 + vec3(0.65, 0.6, 0.53) * dot(uShallow, vec3(0.61)), smoothstep(0.75, 0.35, lap) * 0.75);
+        #ifdef MIRROR
+          // The far bank stands in the water, pulled long by the brush.
+          vec4 m = uMirrorAt * vec4(vWorld.x, 0.0, vWorld.z, 1.0);
+          vec2 at = m.xy / m.w;
+          float close = exp(-eye * 0.02);
+          vec2 stir = vec2(texture2D(uNoise, p * 0.11 + uTime * 0.017).g - 0.5, texture2D(uNoise, p * vec2(0.05, 0.16) - uTime * 0.021).r - 0.5) * (0.018 + 0.026 * close);
+          vec3 seen = vec3(0.0);
+          for (int i = 0; i < 5; i++) seen += texture2D(tMirror, clamp(at + stir + vec2(0.0, (float(i) - 2.0) * 0.007), 0.002, 0.998)).rgb;
+          float graze = 1.0 - normalize(cameraPosition - vWorld).y;
+          color = mix(color, seen / 5.0 * 0.94, uMirror * (0.16 + 0.62 * graze * graze * graze) * smoothstep(0.2, 1.6, vDepth));
+        #endif
         gl_FragColor = vec4(mistOver(color, vWorld, cameraPosition), smoothstep(-0.05, 0.5, vDepth) * 0.94);
       }`,
   });
@@ -491,15 +508,107 @@ function houseGeometry(b: Building, lit: boolean) {
   return join(parts);
 }
 
+/** What is written on one face of a gate: the board, read from right to left, and a line down each pillar, right one first. */
+interface Writing { board: string; right?: string; left?: string }
+
+/** The gates of the valley. `front` is the side the gate turns to with its yaw. */
+export const GATES: { x: number; z: number; yaw: number; front: Writing; back: Writing }[] = [
+  { x: -13, z: 131, yaw: 0.35, front: { board: '始於足下', right: '一肩挑日月', left: '兩腳踏江湖' }, back: { board: '野渡' } },
+  { x: -88, z: 62, yaw: 0.1, front: { board: '永字門', right: '墜石成一點', left: '陣雲起千山' }, back: { board: '心正筆正' } },
+];
+
+/** The writing of one gate: all its characters on one texture, and the planks of the couplets. */
+function gateWriting(front: Writing, back: Writing) {
+  const signs: { c: string; size: number; x: number; y: number; z: number }[] = [];
+  const planks: THREE.BufferGeometry[] = [];
+  for (const [side, { board, right, left }] of [[1, front], [-1, back]] as const) {
+    const letters = [...board];
+    const step = Math.min(0.84, 2.6 / letters.length);
+    letters.forEach((c, i) => signs.push({ c, size: step * 0.96, x: side * ((letters.length - 1) / 2 - i) * step, y: 4.98, z: side * 0.215 }));
+    for (const [line, x] of [[right, side * 3.4], [left, side * -3.4]] as const) {
+      if (!line) continue;
+      planks.push(paint(box(0.46, 2.1, 0.1, x, 2.95, side * 0.34), '#1d2430'));
+      [...line].forEach((c, i) => signs.push({ c, size: 0.4, x, y: 3.75 - i * 0.4, z: side * 0.405 }));
+    }
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = signs.length * 128;
+  canvas.height = 128;
+  const g = canvas.getContext('2d')!;
+  const parts = signs.map(({ c, size, x, y, z }, i) => {
+    const one = glyph(c, '#d9ab55');
+    g.drawImage(one.image as HTMLCanvasElement, i * 128, 0);
+    one.dispose();
+    const plane = new THREE.PlaneGeometry(size, size);
+    const uv = plane.attributes.uv;
+    for (let k = 0; k < uv.count; k++) uv.setX(k, (i + uv.getX(k)) / signs.length);
+    if (z < 0) plane.rotateY(Math.PI);
+    return plane.translate(x, y, z);
+  });
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const text = new THREE.Mesh(mergeGeometries(parts)!, new THREE.MeshBasicMaterial({ map, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }));
+  return { text, planks };
+}
+
+/**
+ * A paifang: two pillars held between drum stones, painted beams, brackets that step outwards, and three roofs.
+ * The middle of the way through stays as wide as ever.
+ */
 function gateGeometry() {
   const parts: THREE.BufferGeometry[] = [];
+  const red = '#8c3324';
+  const stone = '#a39e92';
+  const green = '#3f7263';
+  const blue = '#3b5f83';
+  const gold = '#c99b45';
   for (const s of [-1, 1]) {
-    parts.push(paint(box(0.5, 6, 0.5, s * 3.4, 3, 0), '#8c3324'));
-    parts.push(paint(box(0.9, 0.8, 0.9, s * 3.4, 0.2, 0), '#8e8a80'));
+    parts.push(paint(new THREE.CylinderGeometry(0.27, 0.3, 6.2, 12).translate(s * 3.4, 3.1, 0), red));
+    parts.push(paint(box(1, 0.55, 1.9, s * 3.4, 0.2, 0), stone));
+    parts.push(paint(new THREE.CylinderGeometry(0.42, 0.5, 0.3, 12).translate(s * 3.4, 0.6, 0), stone));
+    // Drum stones brace the pillar before and behind.
+    for (const f of [-1, 1]) {
+      parts.push(paint(new THREE.CylinderGeometry(0.46, 0.46, 0.3, 18).rotateZ(Math.PI / 2).translate(s * 3.4, 0.92, f * 0.62), stone));
+      parts.push(paint(new THREE.CylinderGeometry(0.2, 0.2, 0.36, 12).rotateZ(Math.PI / 2).translate(s * 3.4, 0.92, f * 0.62), '#7f7b71'));
+      parts.push(paint(box(0.24, 0.9, 0.2, s * 3.4, 1.45, f * 0.34), stone));
+    }
+    parts.push(paint(box(0.32, 0.42, 0.32, s * 3.4, 4.05, 0), gold));
+    // Carved wings under the beam.
+    for (let i = 0; i < 4; i++) parts.push(paint(box(0.3, 0.42 - i * 0.09, 0.16, s * (3 - i * 0.3), 3.98 + i * 0.045, 0), i % 2 ? green : gold));
   }
-  parts.push(paint(box(8.4, 0.4, 0.4, 0, 5.1, 0), '#8c3324'));
-  parts.push(paint(box(2.6, 1, 0.2, 0, 4.5, 0), '#2a2422'));
-  for (const g of roofGeometry(10, 2.6, 5.9, 6.9)) parts.push(g);
+  /** A beam in the painted manner: ends of green and gold, a blue heart. */
+  const beam = (w: number, h: number, y: number, d: number) => {
+    parts.push(paint(box(w, h, d, 0, y, 0), red));
+    for (const [from, to, tone] of [[0, 0.2, blue], [0.22, 0.27, gold], [0.29, 0.4, green], [0.42, 0.45, gold]] as const) {
+      const x = ((from + to) / 2) * w;
+      for (const s of from ? [-1, 1] : [0]) parts.push(paint(box((to - from) * w * (from ? 1 : 2), h * 0.66, d + 0.06, s * x, y, 0), tone));
+    }
+  };
+  beam(7.4, 0.42, 4.35, 0.36);
+  beam(7.8, 0.5, 5.6, 0.42);
+  for (const x of [-2.75, -2, 2, 2.75]) parts.push(paint(box(0.12, 0.78, 0.16, x, 4.95, 0), red));
+  parts.push(paint(box(6.6, 0.74, 0.08, 0, 4.95, 0), '#4b2a20'));
+  // The board for the name.
+  parts.push(paint(box(2.9, 1.1, 0.34, 0, 4.98, 0), gold), paint(box(2.66, 0.88, 0.4, 0, 4.98, 0), '#1d2430'));
+  /** Brackets carry a roof: each row reaches further out than the one below. */
+  const brackets = (w: number, y: number, n: number, x0 = 0) => {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + (n > 1 ? (i / (n - 1) - 0.5) * w : 0);
+      for (let k = 0; k < 3; k++) {
+        parts.push(paint(box(0.16, 0.12, 0.5 + k * 0.42, x, y + k * 0.17, 0), k % 2 ? green : blue));
+        parts.push(paint(box(0.3 + k * 0.12, 0.1, 0.16, x, y + 0.08 + k * 0.17, 0), k % 2 ? blue : green));
+      }
+    }
+  };
+  brackets(6.6, 5.95, 9);
+  const roof = (w: number, d: number, eave: number, ridge: number, x: number) => {
+    for (const g of roofGeometry(w, d, eave, ridge)) parts.push(g.index ? g.toNonIndexed().translate(x, 0, 0) : g.translate(x, 0, 0));
+  };
+  for (const s of [-1, 1]) roof(3.9, 2.3, 6.42, 7.1, s * 3.15);
+  parts.push(paint(box(3.1, 0.75, 0.3, 0, 6.85, 0), red));
+  beam(3.2, 0.3, 7.15, 0.36);
+  brackets(2.5, 7.35, 4);
+  roof(5.4, 2.7, 7.85, 8.75, 0);
   return join(parts);
 }
 
@@ -577,6 +686,10 @@ export class Scenery {
   private readonly herbs = new Map<number, THREE.Object3D>();
   private readonly halos: THREE.Mesh[] = [];
   private readonly skyGroup = new THREE.Group();
+  /** Only in the fine picture. */
+  readonly mirror: Mirror | null;
+  readonly meadow: Meadow | null = null;
+  readonly water: THREE.Group;
   private readonly peakUniforms = { ...shared, uFloor: { value: PEAK.r + 6 }, uDone: { value: 0 } };
 
   constructor(private readonly w: World, detail: number) {
@@ -586,7 +699,14 @@ export class Scenery {
     moodUniforms.uPainted.value = w.region.beacons ? w.litBeacons.size / w.region.beacons.length : 1;
     // The river leaves the picture to the south of the valley, and at both ends of the gorge.
     this.skyGroup.add(sky(), ridges(w.region.id !== 'farbank' ? (a) => 1 - 0.72 * smooth(0.45, 0.9, Math.cos(a)) : (a) => 1 - 0.8 * smooth(0.9, 0.99, Math.abs(Math.sin(a)))));
-    this.group.add(this.skyGroup, terrainMesh(w.land, this.mood), water(w.land));
+    this.mirror = detail >= 1 ? new Mirror() : null;
+    this.water = water(w.land, this.mirror);
+    const ground = terrainMesh(w.land, this.mood);
+    this.group.add(this.skyGroup, ground, this.water);
+    if (detail >= 1 && w.region.id !== 'inkstone') {
+      this.meadow = new Meadow(w.land, TOWNS[w.region.id], (ground.children[0] as THREE.Mesh).geometry.attributes.color as THREE.BufferAttribute, this.mood);
+      this.group.add(this.meadow.mesh);
+    }
     this.addColumns();
     const lamps = this.addTown(t);
     if (valley) this.addLanding(t);
@@ -635,8 +755,10 @@ export class Scenery {
   private addLanding(t: Terrain) {
     const m = inkMaterial({ vertexColors: true, wash: 0.26 });
     const gate = gateGeometry();
-    for (const [x, z, yaw] of [[-13, 131, 0.35], [-88, 62, 0.1]]) {
-      const mesh = new THREE.Mesh(gate, m);
+    for (const { x, z, yaw, front, back } of GATES) {
+      const { text, planks } = gateWriting(front, back);
+      const mesh = new THREE.Mesh(join([gate, ...planks]), m);
+      mesh.add(text);
       mesh.position.set(x, t.height(x, z) - 0.2, z);
       mesh.rotation.y = yaw;
       mesh.castShadow = true;
@@ -702,7 +824,7 @@ export class Scenery {
     const leaf = inkMaterial({ vertexColors: true, wind: 0.42, side: THREE.DoubleSide, wash: 0.3 });
     const wood = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.3, snow: winter });
     const stone = inkMaterial({ color: '#928f86', strokes: 0.5, wash: 0.4, snow: winter });
-    const blade = inkMaterial({ vertexColors: true, wind: 14, side: THREE.DoubleSide });
+    const blade = inkMaterial({ vertexColors: true, wind: 14, side: THREE.DoubleSide, bare: full });
     const tufts = new Scatter(tuftGeometry(), blade, 78);
     const pines = [21, 22, 23].map((s) => new Scatter(pineGeometry(s, full, mood.needles), wood, 330, true));
     const petal = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.2, side: THREE.DoubleSide });
@@ -715,7 +837,8 @@ export class Scenery {
     for (const [i, p] of this.w.bamboo.entries()) bamboo[i % 3].add(p.x, p.y - 0.2, p.z, p.turn, 1, p.scale, 1);
 
     const tint = new THREE.Color();
-    for (let i = 0; i < 26000 * detail; i++) {
+    // Where the meadow grows, a few tall tufts are enough.
+    for (let i = 0; i < 26000 * (this.meadow ? 0.1 : detail); i++) {
       const x = (rng() - 0.5) * 460;
       const z = -215 + rng() * 420;
       const y = t.height(x, z);
@@ -819,7 +942,7 @@ export class Scenery {
           vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
           fragmentShader: `varying vec2 vUv; uniform sampler2D uNoise; uniform float uTime, uPower;
             void main() { float n = texture2D(uNoise, vec2(vUv.x * 2.0, vUv.y * 0.7 - uTime * 0.09)).g;
-            gl_FragColor = vec4(vec3(0.95, 0.42, 0.12), smoothstep(0.42, 0.75, n) * pow(1.0 - vUv.y, 1.7) * uPower * 0.55); }`,
+            gl_FragColor = vec4(vec3(0.95, 0.42, 0.12), smoothstep(0.42, 0.75, n) * pow(max(1.0 - vUv.y, 0.0), 1.7) * uPower * 0.55); }`,
         }),
       );
       halo.visible = false;
@@ -896,7 +1019,9 @@ export class Scenery {
     this.group.add(disc);
   }
 
-  update(eye: THREE.Vector3, time: number, reach: number) {
+  /** `effort` falls below 1 when the frames run late. */
+  update(eye: THREE.Vector3, time: number, reach: number, effort = 1) {
+    this.meadow?.update(eye, effort);
     this.skyGroup.position.set(eye.x * 0.92, 0, eye.z * 0.92);
     this.life.update(time);
     const { beacons } = this.w.region;

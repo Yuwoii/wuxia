@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { makeRng } from '../sim/math';
+import { Air } from './air';
 
 /** The painted look: shared colours, the washed material and the line pass. */
 
@@ -102,6 +103,8 @@ export interface InkOptions {
   /** Snow lies on whatever faces up. */
   snow?: boolean;
   emissive?: THREE.ColorRepresentation;
+  /** Too thin for a brush line round it, such as grass. */
+  bare?: boolean;
 }
 
 export function inkMaterial(o: InkOptions = {}) {
@@ -167,9 +170,10 @@ export function inkMaterial(o: InkOptions = {}) {
           outgoingLight *= 1.0 - dab * clump * grassy * 0.42 * smoothstep(75.0, 25.0, near);
         }` : ''}
         outgoingLight = mistOver(outgoingLight, vWorld, cameraPosition);
-        #include <opaque_fragment>`);
+        #include <opaque_fragment>
+        ${o.bare ? 'gl_FragColor.a = 0.0; // The line pass reads this.' : ''}`);
   };
-  m.customProgramCacheKey = () => `ink${wind}|${strokes}|${wash}|${o.dabs ?? false}|${o.snow ?? false}`;
+  m.customProgramCacheKey = () => `ink${wind}|${strokes}|${wash}|${o.dabs ?? false}|${o.snow ?? false}|${o.bare ?? false}`;
   return m;
 }
 
@@ -178,19 +182,26 @@ const quadVertex = /* glsl */ `
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
 `;
 
-/** Draws the scene to a buffer, then adds brush lines and paper. */
+/** Draws the scene to a buffer, then adds brush lines and paper. With samples it also adds mist, glow and smooth edges. */
 export class InkPass {
   private readonly target: THREE.WebGLRenderTarget;
-  private readonly scene = new THREE.Scene();
+  private readonly sheet: THREE.Mesh;
+  private readonly screen = new THREE.Scene();
   private readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  private readonly air: Air | null;
+  private readonly smooth: { target: THREE.WebGLRenderTarget; mat: THREE.ShaderMaterial } | null = null;
   readonly uniforms;
 
   constructor(private readonly renderer: THREE.WebGLRenderer, samples: number) {
+    const fine = samples > 0;
     this.target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples });
     this.target.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
+    this.air = fine ? new Air(this.target, shared) : null;
     this.uniforms = {
       tColor: { value: this.target.texture },
       tDepth: { value: this.target.depthTexture },
+      tVeil: { value: this.air?.veil.texture ?? null },
+      tGlow: { value: this.air?.glow.texture ?? null },
       uNoise: shared.uNoise,
       uTime: shared.uTime,
       uSize: { value: new THREE.Vector2(4, 4) },
@@ -204,21 +215,49 @@ export class InkPass {
       uFlash: { value: 0 },
       /** Tone of the margin, which is dimmer in the evening. */
       uMargin: { value: new THREE.Color(1, 1, 1) },
+      uGlow: { value: 1.5 },
     };
-    const mesh = new THREE.Mesh(
+    this.sheet = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
       new THREE.ShaderMaterial({
-        uniforms: this.uniforms, vertexShader: quadVertex, depthTest: false, depthWrite: false,
+        uniforms: this.uniforms, vertexShader: quadVertex, depthTest: false, depthWrite: false, defines: fine ? { FINE: 1 } : {},
         fragmentShader: /* glsl */ `
           varying vec2 vUv;
-          uniform sampler2D tColor, tDepth, uNoise;
+          uniform sampler2D tColor, tDepth, uNoise, tVeil, tGlow;
           uniform vec2 uSize;
-          uniform float uNear, uFar, uLine, uTime, uHurt, uBlank, uFlash;
+          uniform float uNear, uFar, uLine, uTime, uHurt, uBlank, uFlash, uGlow;
           uniform vec3 uMargin;
           float depthAt(vec2 uv) {
             float z = texture2D(tDepth, uv).x * 2.0 - 1.0;
             return 2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear));
           }
+          #ifdef FINE
+          /** Ink pools where two surfaces meet: where both neighbours lie nearer than the point between them. */
+          float pooling(vec2 uv, float c, float tilt) {
+            float sum = 0.0;
+            float reach = clamp(0.42 * uSize.y / c, 3.0, 60.0);
+            for (int i = 0; i < 8; i++) {
+              float a = (float(i) + tilt) * 0.3927;
+              float r = reach * (0.15 + 0.85 * fract(tilt * 7.3 + float(i) * 0.618));
+              vec2 o = vec2(cos(a), sin(a)) * r / uSize;
+              // A thing far in front of the point is not a corner.
+              vec2 rise = c - vec2(depthAt(uv + o), depthAt(uv - o));
+              sum += smoothstep(0.006, 0.09, min(rise.x, rise.y)) * (1.0 - smoothstep(0.3, 0.75, max(rise.x, rise.y)));
+            }
+            return sum / 8.0;
+          }
+          /** The mist is small, so take only the parts of it that lie at the same depth. */
+          vec4 veilAt(vec2 uv, float c) {
+            vec2 px = 4.0 / uSize;
+            vec4 sum = vec4(0.0); float total = 0.0;
+            for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+              vec2 at = uv + vec2(x, y) * px;
+              float w = 1.0 / (0.02 + abs(depthAt(at) - c) / c);
+              sum += texture2D(tVeil, at) * w; total += w;
+            }
+            return sum / total;
+          }
+          #endif
           void main() {
             vec2 px = 1.0 / uSize;
             float aspect = uSize.x / uSize.y;
@@ -234,9 +273,24 @@ export class InkPass {
             float bend = (abs(l + r - 2.0 * c) + abs(u + d - 2.0 * c)) / c;
             float edge = smoothstep(0.018, 0.085, bend) * exp(-c * 0.0085);
             edge *= step(c, uFar * 0.9);
-            vec3 color = texture2D(tColor, vUv).rgb;
+            vec4 painted = texture2D(tColor, vUv);
+            vec3 color = painted.rgb;
             float dry = smoothstep(0.2, 0.42, texture2D(uNoise, sheet * 3.7).g);
+            #ifdef FINE
+              float here = depthAt(vUv);
+              // Grass has no alpha, and asks for no lines.
+              vec2 o = px * w;
+              float firm = min(min(painted.a, texture2D(tColor, at).a), min(min(texture2D(tColor, at + vec2(o.x, 0.0)).a, texture2D(tColor, at - vec2(o.x, 0.0)).a), min(texture2D(tColor, at + vec2(0.0, o.y)).a, texture2D(tColor, at - vec2(0.0, o.y)).a)));
+              edge *= firm;
+              float pool = pooling(vUv, here, fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584))))) * (0.25 + 0.75 * painted.a) * exp(-here * 0.014) * step(here, uFar * 0.9);
+              color *= mix(vec3(1.0), vec3(0.3, 0.32, 0.38), clamp(pool * (0.9 + 0.4 * dry), 0.0, 0.7));
+            #endif
             color = mix(color, vec3(0.012, 0.011, 0.016), edge * (0.55 + 0.4 * dry));
+            #ifdef FINE
+              vec4 veil = veilAt(vUv, here);
+              color = color * veil.a + veil.rgb;
+              color += texture2D(tGlow, vUv).rgb * uGlow;
+            #endif
             // Paper grain, and a sheet that is lighter towards its margin.
             float grain = texture2D(uNoise, sheet * 5.0).b - 0.5;
             float fibre = texture2D(uNoise, sheet * vec2(1.3, 9.0)).g - 0.5;
@@ -245,6 +299,13 @@ export class InkPass {
             float margin = pow(max(m.x, m.y), 5.0) * 0.6 + pow(length(m) * 0.72, 5.0) * 0.6;
             float torn = texture2D(uNoise, sheet * 0.9).r;
             vec3 paper = vec3(0.855, 0.79, 0.665) * (1.0 + grain * 0.08);
+            #ifdef FINE
+              // Deeper darks and purer colours, and a narrower margin.
+              float lum = dot(color, vec3(0.3, 0.59, 0.11));
+              color = mix(vec3(lum), color, 1.14);
+              color = max(color, 0.0) * mix(0.86, 1.04, smoothstep(0.02, 0.45, lum));
+              margin *= 0.62;
+            #endif
             color = mix(color, paper * uMargin, clamp(margin * (0.25 + torn * 0.55), 0.0, 0.62));
             color = mix(color, vec3(0.58, 0.035, 0.012), clamp(uHurt * margin * 1.5, 0.0, 0.8));
             color = mix(color, vec3(1.0, 0.98, 0.92), uFlash);
@@ -252,28 +313,72 @@ export class InkPass {
             float bare = smoothstep(soak - 0.06, soak + 0.06, uBlank * 1.3 - 0.12);
             color = mix(color, paper, bare);
             gl_FragColor = vec4(color, 1.0);
-            #include <colorspace_fragment>
+            #ifdef FINE
+              gl_FragColor.rgb = pow(clamp(gl_FragColor.rgb, 0.0, 1.0), vec3(1.0 / 2.2));
+            #else
+              #include <colorspace_fragment>
+            #endif
           }`,
       }),
     );
-    mesh.frustumCulled = false;
-    this.scene.add(mesh);
+    this.sheet.frustumCulled = false;
+    this.screen.add(this.sheet);
+    if (fine) {
+      const target = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false });
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { tDone: { value: target.texture }, uSize: this.uniforms.uSize }, vertexShader: quadVertex, depthTest: false, depthWrite: false,
+        // Smooths along edges of brightness (after FXAA by Timothy Lottes), so that the brush lines have no steps.
+        fragmentShader: /* glsl */ `
+          varying vec2 vUv; uniform sampler2D tDone; uniform vec2 uSize;
+          float light(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+          void main() {
+            vec2 px = 1.0 / uSize;
+            vec3 m = texture2D(tDone, vUv).rgb;
+            float nw = light(texture2D(tDone, vUv + vec2(-1.0, 1.0) * px * 0.5).rgb), ne = light(texture2D(tDone, vUv + px * 0.5).rgb);
+            float sw = light(texture2D(tDone, vUv - px * 0.5).rgb), se = light(texture2D(tDone, vUv + vec2(1.0, -1.0) * px * 0.5).rgb);
+            float c = light(m), lo = min(c, min(min(nw, ne), min(sw, se))), hi = max(c, max(max(nw, ne), max(sw, se)));
+            if (hi - lo < max(0.03, hi * 0.09)) { gl_FragColor = vec4(m, 1.0); return; }
+            vec2 way = vec2(sw + se - nw - ne, nw + sw - ne - se);
+            way *= 1.0 / (min(abs(way.x), abs(way.y)) + max((nw + ne + sw + se) * 0.03125, 0.0078));
+            way = clamp(way, -8.0, 8.0) * px;
+            vec3 a = 0.5 * (texture2D(tDone, vUv - way * 0.1667).rgb + texture2D(tDone, vUv + way * 0.1667).rgb);
+            vec3 b = a * 0.5 + 0.25 * (texture2D(tDone, vUv - way * 0.5).rgb + texture2D(tDone, vUv + way * 0.5).rgb);
+            float lb = light(b);
+            gl_FragColor = vec4(lb < lo || lb > hi ? a : b, 1.0);
+          }`,
+      });
+      this.smooth = { target, mat };
+    }
   }
 
   resize(width: number, height: number, scale: number) {
     const w = Math.max(2, Math.round(width * scale));
     const h = Math.max(2, Math.round(height * scale));
     this.target.setSize(w, h);
+    this.air?.resize(w, h);
+    this.smooth?.target.setSize(w, h);
     this.uniforms.uSize.value.set(w, h);
     this.uniforms.uLine.value = Math.max(0.75, h / 820);
   }
 
   render(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+    const { renderer, sheet } = this;
     this.uniforms.uNear.value = camera.near;
     this.uniforms.uFar.value = camera.far;
-    this.renderer.setRenderTarget(this.target);
-    this.renderer.render(scene, camera);
-    this.renderer.setRenderTarget(null);
-    this.renderer.render(this.scene, this.camera);
+    renderer.setRenderTarget(this.target);
+    renderer.render(scene, camera);
+    this.air?.render(renderer, camera);
+    if (this.smooth) {
+      renderer.setRenderTarget(this.smooth.target);
+      renderer.render(this.screen, this.camera);
+      const inked = sheet.material;
+      sheet.material = this.smooth.mat;
+      renderer.setRenderTarget(null);
+      renderer.render(this.screen, this.camera);
+      sheet.material = inked;
+    } else {
+      renderer.setRenderTarget(null);
+      renderer.render(this.screen, this.camera);
+    }
   }
 }

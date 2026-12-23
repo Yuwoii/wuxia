@@ -3,6 +3,7 @@
  * tsx tools/tour.ts spots|gorge|inkstone|play [low] [from] [to]
  */
 import { mkdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { openPage } from './shots';
 
 const [what = 'spots', ...rest] = process.argv.slice(2);
@@ -34,7 +35,7 @@ const SETS: Record<string, [typeof SPOTS, string]> = { spots: [SPOTS, 'valley'],
 const W = low ? 600 : 640;
 const H = low ? 277 : 360;
 mkdirSync('shots/tour', { recursive: true });
-const { browser, page } = await openPage(`file://${process.cwd()}/dist/index.html?test${low ? '&low' : ''}`, W, H);
+const { browser, page } = await openPage(`${pathToFileURL('dist/index.html')}?test${low ? '&low' : ''}`, W, H);
 if (low) await page.evaluate(`document.getElementById('ui').classList.add('touch')`);
 const shoot = async (i: number, name: string) => {
   const c = (await page.evaluate('game.cost')) as { calls: number; triangles: number };
