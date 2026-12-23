@@ -35,16 +35,16 @@ dearer within a tier and are cheap again after a breakthrough, so each new tier 
 A boss that has been beaten at its depth pays about two common foes. The first win at a new depth adds an eighth of a level, once in each region.
 The first version paid bosses so well that repeating one of them reached the top in one to two hours. `tests/cultivation.test.ts` now holds the prices.
 
-`tools/pacing.ts steady 340` gives this. A steady bot that clears a region of equals earns about 340 insight a minute (200 to 530, by region), and 80 to 180 by repeating
-one boss. A person walks more and dies more, so twice these times is a fair guess, to be corrected by phish's play:
+`tools/pacing.ts steady 170` gives this. A steady bot that clears a region of equals earns about 340 insight a minute (200 to 530, by region), and 80 to 180 by
+repeating one boss. A person walks more and dies more, so half of the bot's 340 is assumed here, to be corrected by phish's play:
 
 | Tier | A step takes | Reached after |
 |---|---|---|
-| 1 | 4 to 10 seconds | the start |
-| 5 | 6 to 22 seconds | 20 minutes |
-| 10 | 25 seconds to 1 minute | 1.4 hours |
-| 15 | 1 to 3 minutes | 4.3 hours |
-| 20 | 3 to 8.5 minutes | 12.6 hours, and the end after 15.5 |
+| 1 | 14 to 35 seconds | the start |
+| 5 | 25 seconds to 1 minute | 1 hour |
+| 10, where the story ends | 40 seconds to 1.8 minutes | 3.2 hours |
+| 15 | 1.2 to 3.3 minutes | 7.1 hours |
+| 20 | 2.3 to 6 minutes | 14.4 hours, and the end after 16.4 |
 
 Change `LADDER.last` to stretch or shorten the whole.
 
@@ -61,6 +61,8 @@ Of 16 storms each, a steady bot wins 13 to 16 at every gate, and a novice betwee
 
 Each level gives one point, 200 in all, for eight vessels of 25. Each realm opens one more vessel. A point adds a few percent, and at
 10 and 25 a vessel changes how the hero fights, such as lesser Crescents beside the first. Points can be moved freely at any time, so trying a build costs nothing, only not in the middle of a fight. No vessel gives insight, because everybody would have to take it.
+
+The great knot at 25 works only for vessels on the circuit (周天): one place from the third tier, two from the sixth, three from the 14th.
 
 Gifts from elsewhere (`World.gifts`) add up among themselves and stop at ×1.6 for each factor, so that many small ones never multiply into a big one.
 
@@ -95,13 +97,9 @@ A repainting can also change one rule. Eight are built, in `src/sim/twists.ts`, 
 
 A painting that is not among the last three teaches 25% more. Repeating one is never punished below the plain price.
 
-## Next steps
+## What fills the climb
 
-1. **An aura that shows the tier**: five inks, from clear to scorched, round the hero and on the sword.
-2. **Swords and robes** (法寶) with ranks of their own, found and never bought, with looks that can be chosen apart from what they do.
-3. **A way (道) at every tier**: one choice out of three that changes a move, twenty in a whole climb.
-4. **Pills and herbs** (丹藥): recipes from what grows in each region.
-5. **More regions**, which take over stretches of the ladder.
+`CLIMB.md`: what each tier brings, ways, swords and robes, later regions, and the order of building.
 
 ## Moving to another engine
 

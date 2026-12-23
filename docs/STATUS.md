@@ -25,6 +25,8 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - `World.realm` is the realm with the vessels added. Use it, not `REALMS[...]`, for health and qi.
 - `npx tsx tools/pacing.ts steady` says how fast the ladder is climbed.
 - The storm at each gate comes from `src/sim/trials.ts`, and the rules a repainting can change from `src/sim/twists.ts`. `World.rule` is the one in force.
+- What each tier brings, and what is built of it: `docs/CLIMB.md`. The first choices of three are in `src/sim/ways.ts`; `World.follows(id)` asks for one.
+- `npx tsx tools/builds.ts` compares ways and plays two abuse bots that must not win. Run it after any change to guard, balance or combos.
 - `INSIGHT` in `tuning.ts` holds the prices. Measure before raising one: a boss that pays well turns the whole climb into one fight.
 
 ## Things to read

@@ -511,6 +511,7 @@ describe('ways', () => {
   const guarded = (id: WayId, heavy: boolean, early: boolean) => {
     const w = taught(id);
     const e = put(w, 'guardian', 0, 2);
+    w.player.safeTime = 0;
     if (early) run(w, 40, () => ({ guard: true }));
     const hp = w.player.hp;
     w.addStrike({ shape: 'circle', x: w.player.x, y: w.player.y, z: w.player.z + 1, yaw: 0, size: 4, spread: 0, warn: 0.05, damage: 20, heavy, owner: e.id, kind: 'blade' });

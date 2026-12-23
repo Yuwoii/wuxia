@@ -91,6 +91,13 @@ export function stepDuel(w: World, dt: number) {
   const { duel } = w;
   if (!duel) return;
   const p = w.player;
+  // A master gives no more ground than this, or a guest who presses on would drive the fight out of its place.
+  const e = duel.enemy;
+  const far = dist2(e.x, e.z, duel.x, duel.z);
+  if (far > DUEL.hold) {
+    e.x = duel.x + ((e.x - duel.x) / far) * DUEL.hold;
+    e.z = duel.z + ((e.z - duel.z) / far) * DUEL.hold;
+  }
   if (duel.won >= 0) {
     duel.won += dt;
     if (duel.won < DUEL.bow) return;

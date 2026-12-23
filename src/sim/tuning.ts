@@ -31,8 +31,10 @@ export const REALMS: Realm[] = [
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
 export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
-/** Blows are thrown back only by a guard that had been down for `rest` seconds, so that tapping it does nothing. A blow thrown back frees it at once. */
-export const GUARD = { deflect: 0.2, most: 0.28, rest: 0.35, leak: 0.25, qiPerDamage: 0.7 };
+/** Blows are thrown back only by a guard that had been down for `rest` seconds, so that tapping it does nothing. A blow thrown back frees it at once.
+ *  `most`: the longest that the moment for it may become. `weave`: how long a guard raised out of a cut keeps the sword from the next one.
+ *  `carry`: how long after a deflection the forms go on. */
+export const GUARD = { deflect: 0.2, most: 0.28, rest: 0.35, leak: 0.25, qiPerDamage: 0.7, weave: 0.22, carry: 0.6 };
 /** After kneeling, bosses and masters keep their balance better for a while: seconds, and the share that still counts. */
 export const STEADY = { time: 4, share: 0.5 };
 /** Seconds the player can stand on water before sinking. */
@@ -306,8 +308,8 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
 };
 
 /** Seconds on the knees after losing all poise, where it is not the usual 0.9. */
-/** Duels with hidden masters. `leave` is how far a guest may back off, `mercy` the share of health after a defeat, `bow` the seconds before the book changes hands. */
-export const DUEL = { leave: 26, mercy: 0.5, bow: 2.6 };
+/** Duels with hidden masters. `leave` is how far a guest may back off, `hold` how far a master can be driven, `mercy` the share of health after a defeat, `bow` the seconds before the book changes hands. */
+export const DUEL = { leave: 26, hold: 15, mercy: 0.5, bow: 2.6 };
 /** What the manuals add to the moves they are about. */
 export const MANUAL = {
   /** The fifth cut goes all the way round. */
@@ -350,9 +352,9 @@ export const DEATH_ESSENCE_LOSS = 0.15;
  * `floor` is the rank of a player who comes there from an old save, and `realm` the same for each realm.
  */
 export const RANKING = {
-  span: { valley: [0, 24], farbank: [27, 48], inkstone: [48, 66] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
-  floor: { valley: 0, farbank: 27, inkstone: 48 } as Record<'valley' | 'farbank' | 'inkstone', number>,
-  realm: [0, 5, 11, 20, 33, 40, 54, 60],
+  span: { valley: [0, 18], farbank: [24, 40], inkstone: [49, 58] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
+  floor: { valley: 0, farbank: 24, inkstone: 49 } as Record<'valley' | 'farbank' | 'inkstone', number>,
+  realm: [0, 7, 15, 20, 34, 41, 53, 57],
   /** How many levels above the player a region may be painted. */
   reach: 10,
 };

@@ -85,6 +85,13 @@ export interface Player {
   side: number;
   /** Seconds since the guard went up. */
   guardAge: number;
+  /** Whether the guard was held a tick ago. Only a fresh press breaks off a cut. */
+  guarding: boolean;
+  /** Seconds until a guard raised out of a cut lets the sword go again. */
+  weave: number;
+  /** The form that comes next if that guard throws a blow back, and the seconds left for it. */
+  next: number;
+  carry: number;
   sprinting: boolean;
   /** Seconds left in which an early press still counts. */
   wantJump: number;

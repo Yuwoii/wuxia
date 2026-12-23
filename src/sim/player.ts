@@ -87,6 +87,8 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       if (w.follows('blade')) p.quick = WAY.blade;
       p.qi = Math.min(w.realm.qi, p.qi + 12);
       p.safeTime = 0.12;
+      p.weave = 0;
+      p.carry = GUARD.carry;
       w.gainIntent(INTENT.deflect);
       w.freeze = 0.09;
       w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8 });
@@ -261,6 +263,10 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.chainFor -= dt;
   p.quick -= dt;
   p.mountainWait -= dt;
+  p.weave -= dt;
+  p.carry -= dt;
+  const raise = input.guard && !p.guarding;
+  p.guarding = input.guard;
   p.flash -= dt;
   p.shadowWait -= dt;
   p.finishWait -= dt;
@@ -355,14 +361,15 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     if (wish > 0.05) p.yaw = wishYaw;
     enter(p, 'move');
     w.emit({ type: 'jump', second });
-  } else if (p.wantAttack > 0 && free) {
+  } else if (p.wantAttack > 0 && free && p.weave <= 0) {
     p.wantAttack = 0;
     if (!p.grounded && p.y - w.floor(p.x, p.z, p.y) > 1.6) {
       enter(p, 'plunge');
       p.vy = -PLUNGE.speed;
       w.emit({ type: 'plunge' });
     } else {
-      const from = p.quick > 0 ? 2 : p.chainFor > 0 ? p.chain : 0;
+      const next = p.carry > 0 ? p.next : 0;
+      const from = p.quick > 0 ? Math.max(2, next) : p.carry <= 0 && p.chainFor > 0 ? p.chain : next;
       p.quick = p.chainFor = 0;
       startCut(w, wishYaw, from);
     }
@@ -399,7 +406,12 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     enter(p, 'heal');
   } else if (input.interact && free && p.grounded) {
     w.interact();
-  } else if (p.state === 'move' && input.guard && (p.grounded || w.follows('walk'))) {
+  } else if ((p.state === 'move' ? input.guard : p.state === 'attack' && raise) && (p.grounded || w.follows('walk'))) {
+    // Out of a cut, the forms go on after a deflection from where they were.
+    const cut = p.state === 'attack';
+    p.weave = cut ? GUARD.weave : 0;
+    p.next = cut ? (p.combo + (p.done ? 1 : 0)) % COMBO.length : 0;
+    p.carry = 0;
     enter(p, 'guard');
     // Too soon after the last time it only blocks.
     p.guardAge = p.guardRest >= GUARD.rest ? 0 : 9;
