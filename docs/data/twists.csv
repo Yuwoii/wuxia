@@ -1,5 +1,5 @@
 Name,Han,Title,Rule,OpensAtTier,Teaches
-"splash","潑墨","Splitting Ink","Every enemy you kill splits into 2 small ink droplets",3,1
+"splash","散霧","Splitting Mist","Every enemy you kill splits into 2 small mistlings",3,1
 "guests","客串","Uninvited Guests","Enemies from other regions replace the usual ones",4,1.05
 "seals","落印","Burning Ground","The ground explodes twice where an enemy dies, after 1.1 s and 2.2 s. Radius 3.4 m",5,1.05
 "night","夜行","Night Raid","Enemies see 60% less far. 4x damage to enemies who have not seen you",6,1

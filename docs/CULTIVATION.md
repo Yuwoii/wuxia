@@ -80,7 +80,9 @@ Foes that belong to an early realm are brought up to the player's in health and 
 Measured with a steady bot in the Inkstone, player at Martial Saint 5: three levels below, the boss lasts 17 seconds. Equal, 30. Four above, 50. Six above
 is over the edge of the next tier, and the bot dies every time.
 
-## Twists 改畫
+## Twists
+
+*This page describes the browser game as built. In Unreal a repainting is called Reclaim, its depth a layer of the White, and Splitting Ink is Splitting Mist (`tools/world.ts`).*
 
 A repainting can also change one rule. Eight are built, in `src/sim/twists.ts`, and learned one by one from the third tier to the tenth:
 
