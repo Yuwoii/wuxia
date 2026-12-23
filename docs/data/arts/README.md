@@ -6,12 +6,13 @@ Change a style there and export again. `tests/arts.test.ts` holds the limits. Sc
 | File | One row is |
 |---|---|
 | `styles.csv` | a style: a short history (`About`), door, rule, price, the two cuts of its own, what it does in the air, and the small build to make first. `GuessBoss`, `GuessBand`: time of the plain sword style ÷ its own, on paper. `GuessBand` is older than the last repairs |
-| `skills.csv` | a skill for 1, 2, 3. `AtHome` works only in its own stance. `Press`: tap, hold, again or direction. `Hit`: seconds until it lands. `Damage` and `Poise` are sums on one foe, with `Asks` fulfilled. `TurnA`, `TurnB`: one is worn |
+| `skills.csv` | a skill for 1, 2, 3. `AtHome` works only in its own stance. `Press`: tap, hold, again or direction. `Hit`: seconds until it lands. `Damage` and `Poise` are sums on one enemy, with `Asks` fulfilled. `Does` shows them as multiples of a basic cut (10 = 1x): the source says `{d}` and `{b}`, the export fills them in. `TurnA`, `TurnB`: one is worn |
 | `finishers.csv` | a finisher for T. It spends a full bar of Intent (100) |
 | `habits.csv` | `footwork` (only in its stance), `inner` (one is worn, in any stance), `whole` |
 | `meetings.csv` | a joint move. `With` is a style, or a state on the foe |
 | `lessons.csv` | the order in which a teacher offers things, and what each costs in steps. A player may choose otherwise |
 | `states.csv` | a state on a foe, the same for people and beasts. `Damage` and `Poise` for each count, or second where the rule says so |
+| `terms.csv` | a fixed word of skill texts and its one meaning, for every screen in the game. Source: `tools/terms.ts`, rules: `docs/WRITING.md`. Texts are plain, and the screen puts these words in bold with the number behind them |
 
 `Work`: `data` (numbers only), `clips` (new animation), `system` (new code). `Shape`: strike, line, circle, field, mark, self or call.
 

@@ -56,25 +56,24 @@ The painter left two notes, and they are the two halves of the game.
 
 | | The note | Asks for | Tiers |
 |---|---|---|---|
-| **The story** | 留一筆，待後來者. *I leave one stroke, for whoever comes after* | the work | 1 to 10, paper and ink |
-| **The climb** | 留此一角，待君落名. *I leave this corner, and wait for you to set down your name* | the one who did it | 11 to 20, inkstone and brush |
+| **The story** | 留一筆，待後來者. *I leave one stroke, for whoever comes after* | the work | 1 to 10, Mortal and Master |
+| **The climb** | 留此一角，待君落名. *I leave this corner, and wait for you to set down your name* | the one who did it | 11 to 20, Immortal and God |
 
 **1. Saved, but thin.** After Mo Lin the wind is gone and nothing is being rubbed out, but all three regions have been painted back only once,
 and one coat of ink is pale. A painter builds depth by layers (積墨). That is why the hero returns to the regions and repaints them (重繪): it is the
 fourth act of the story and not a chore beside it. The spared bosses are there because they live there. They fight as practice, and are glad to lose.
 
-**2. Four treasures, from four people.** Each is due at the tier whose name fits it, and three of them come after a rematch in a region
+**2. Four treasures, from four people.** Three of them come after a rematch in a region
 painted at least that deep.
 
-| Tier | Treasure | From | Why then |
+| Tier | Treasure | From | Why it is given |
 |---|---|---|---|
-| 5 礬身 | 素紙, a blank sheet | Suchen, who kept it blank for forty years | Sized paper holds ink |
-| 7 聚煙 | 燈煙, nine nights of soot | Song Wan, who has slept | Soot is being gathered |
-| 9 萬杵 | 舊硯, a worn inkstone | Mo Lin, who no longer needs it for copying | Ink is made to be ground |
-| 10 墨丹 | 扁擔, the carrying pole, now a brush | Young Tao, who said he would look after it | The hero is ink. What was put down is picked up again |
+| 5 Spirit Core | 素紙, a blank sheet | Suchen, who kept it blank for forty years | He has understood that a sheet is there to be painted on |
+| 7 Great Grandmaster | 燈煙, nine nights of soot | Song Wan, who has slept | The finest ink is made from lamp soot |
+| 9 Martial King | 舊硯, a worn inkstone | Mo Lin, who no longer needs it for copying | It belonged to the painter |
+| 10 Martial Saint | 扁擔, the carrying pole, now a brush | Young Tao, who said he would look after it | What was put down is picked up again |
 
-**3. Nine Turns.** The storm into the tenth tier is 九轉, the old alchemists' word for an elixir refined nine times. It makes the hero's own
-ink. It is the last test of the ladder in the story, and it can be passed before or after the gifts.
+**3. Nine Turns.** The storm into the tenth tier is 九轉, the old alchemists' word for an elixir refined nine times. It is the last test of the ladder in the story, and it can be passed before or after the gifts.
 
 **4. The whole word.** The ending opens with tier 10, the three bosses beaten, and the four treasures. On the first peak, where one stroke was missing, the hero writes
 永 from the first stroke to the last. Each stroke is drawn with the power of its realm, and the storm answers each. In between, the old selves of the three
@@ -83,8 +82,8 @@ bosses come back in bare outline (白描), to ask whether it was meant. The real
 **5. Dinner.** The card says 畫成, the picture is finished. Then everyone eats at Aunt Qiu's, and the small debts of the story are paid: the three
 tiles, Tao's very large dinner, the third cup on Elder Wen's table, chilli for the abbot. The last card is the empty corner. Nobody mentions it.
 
-**6. The climb.** Nothing needs saving any more, and that is the point. Paper and ink are what a picture is made of. Inkstone and brush, the mind and the
-spirit, are who makes it. Up to tier 19, 畫外, the climb is open to everyone, story or no story, so the ladder is never blocked. Only the gate into tier 20 waits
+**6. The climb.** Nothing needs saving any more, and that is the point. The first half made the picture whole. The second half is about
+who made it. Up to tier 19, God Emperor, the climb is open to everyone, story or no story, so the ladder is never blocked. Only the gate into tier 20 waits
 for the ending.
 
 **7. 落款.** The hero signs. The player writes a name of their own, in any script, and from then on it stands with a red seal in the corner of the title
@@ -96,7 +95,7 @@ Rules for whoever builds or adds to this:
   one at a time. Without the gifts, leave out the pole.
 - **A fourth region** belongs to the climb: the painter's empty studio, past the corner of the scroll. The story must never need it.
   A new region before tier 10 is welcome too, and has a slot: the glue. See Round Hills below.
-- **落款 is kept for the end of the climb.** Except in the list of tiers, no move, cry or sign uses the word before that.
+- **落款 is kept for the end of the climb.** No tier, move, cry or sign uses the word before that.
 - Deeds may change who sits at the table and what they say. They never take away the dinner or the signature.
 
 ## Realms
@@ -119,19 +118,20 @@ A breakthrough is a 渡劫, a crossing through heaven's lightning. The seal is w
 A realm (境) is a stroke of 永 and gives movement. A tier (階) is how deep the cultivator goes, and gives might. The two never use
 each other's words: a realm ends in 渡劫, a tier in 破關. The names are in `src/lore/ranks.ts`, and the rules in `docs/CULTIVATION.md`.
 
-A cultivator is made the way the four treasures are made, step by step:
+phish chose the names on 2026-12-23. An earlier list, named after the making of paper, ink, inkstone and brush, was too poetic and its steps did not
+seem connected. The names are plain titles that a reader of the genre knows, and each one clearly stands above the last.
 
-| Treasure | What is worked on | Tiers |
-|---|---|---|
-| 紙 Paper | the body | 浸骨 steep, 舂筋 pound, 凝膚 let the sheet set, 焙血 dry it on the hot wall, 礬身 size it with alum |
-| 墨 Ink | qi | 燃燈 light the lamp, 聚煙 gather the soot, 和膠 bind it with glue, 萬杵 strike it ten thousand times, 墨丹 let it dry |
-| 硯 Inkstone | the mind | 採石 quarry, 開池 cut the well, 發墨 a good stone wakes the ink, 磨心 grind, 墨海 the great inkstone |
-| 筆 Brush | the spirit | 擇毫 choose the hair, 立鋒 the tip stands, 忘筆 forget the brush, 畫外 beyond the picture, 落款 sign |
+| Stage | Tiers |
+|---|---|
+| Mortal 凡 | Mortal, Iron Body, Golden Body, Spirit Vein, Spirit Core |
+| Master 武 | Grandmaster, Great Grandmaster, Martial Lord, Martial King, Martial Saint |
+| Immortal 仙 | Half Immortal, Earth Immortal, Heaven Immortal, Immortal King, Immortal Emperor |
+| God 神 | Ascended God, War God, God King, God Emperor, Eternal Sovereign |
 
-- Within each treasure the aura darkens through five inks: 清 淡 重 濃 焦.
-- Levels are counted in 層, never 重, which is one of the inks. Grades are 初期, 中期, 後期.
-- 落款 is last because the scroll is unsigned. It ends the climb and not the story, which ends at 墨丹, and its gate waits until the
-  story is over. See [How it ends](#how-it-ends).
+- The names are titles for power and say nothing about the scroll. The laws of ink still explain the world, its places and its people.
+- The story ends at tier 10, Martial Saint, the peak of the martial world. The signature 落款 comes at tier 20, because the scroll is unsigned, and
+  the gate into tier 20 waits until the story is over. See [How it ends](#how-it-ends).
+- Levels are counted in 層, never 重, which is a shade of ink. Grades are 初期, 中期, 後期.
 - Each realm opens one of the eight extraordinary vessels (奇經八脈): 任 督 衝 帶 陰維 陽維 陰蹻 陽蹻.
 - To paint a beaten region anew is 重繪, and how deep it is painted is 墨深.
 

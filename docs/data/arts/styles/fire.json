@@ -4,19 +4,19 @@
  "han": "赤焰堂",
  "hand": "blade",
  "about": "The gunpowder hall of the Zhu clan, who claim descent from Zhu Rong, the god of fire. They forge blades, cast molten iron and sell thunder bombs to anyone with silver. Orthodox sects buy from them and refuse to sit at their table.",
- "answer": "Swings a white-hot blade into the attack and beats it back.",
- "rule": "Landing cuts heats your blade from dark to red to white. Swing a white blade into an attack to beat it back and spend the heat. Guarding cools it.",
- "price": "Standing still in your own fire burns you. Moving, cutting and dodging through it is safe.",
- "loop": "Land five cuts to make the blade white. Beat back the next attack or throw a free Molten Iron Shower, then heat the blade again while the ground burns.",
+ "answer": "Swing a white-hot blade into the attack and cancel it.",
+ "rule": "Cuts heat your blade: dark, red, white. Swing a white blade into an attack to cancel it. This uses all heat. Guarding also removes the heat.",
+ "price": "Standing still in your own fire hurts you. Moving, cutting and dodging through it does not.",
+ "loop": "Land 5 cuts to turn the blade white. Cancel the next attack or use a free Molten Iron Shower. Heat the blade again while the ground burns.",
  "door": {
   "tier": 4,
   "who": "Fire Crow Zhu Yan, master of the kilns",
   "where": "The kilns of the gorge",
-  "trial": "Zhu Yan's nephews attack you. Beat back three of their blows by swinging into them, without guarding, before a hot brick by the kiln door cools."
+  "trial": "Cancel 3 attacks with a white blade, without guarding, before the brick by the kiln door cools."
  },
  "cuts": [
-  "Trailing Sparks: a full turn with the point dragging along the ground. With a red or white blade everyone hit starts Burning.",
-  "Hammer on the Anvil: a running overhead blow. A Burning target loses its fire and heats your blade one step. As the fifth cut in a row it turns the blade white."
+  "Cut 4, Trailing Sparks: full turn. With a red or white blade it applies Burn.",
+  "Cut 5, Hammer on the Anvil: running overhead cut. Takes the Burn off the target for +1 heat. As the 5th cut in a row it turns the blade white."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Molten Iron Shower",
    "han": "鐵花漫天",
    "verb": "throw",
-   "does": "Throw molten iron and strike it with your blade. It sprays six metres wide and burns for four seconds.",
-   "home": "With a white blade it costs heat instead of qi.",
+   "does": "Spray molten iron 8 m forward, 6 m wide. {d} damage and Burn. The ground burns for 4 s.",
+   "home": "With a white blade it costs 0 qi and uses the heat.",
    "when": "Use it on a group, or on enemies near a wall.",
    "kind": "field",
    "use": "tap",
@@ -36,15 +36,15 @@
    "damage": 28,
    "poise": 30,
    "asks": "",
-   "state": "Burning",
+   "state": "Burn",
    "turns": [
     {
      "title": "Wall Burst",
-     "does": "The iron flies flat, bounces off a wall or shield and hits a second time."
+     "does": "Bounces off walls and shields and hits a second time."
     },
     {
      "title": "Falling Embers",
-     "does": "The iron goes straight up and falls in a ring around you a second later."
+     "does": "Falls in a ring around you after 1 s."
     }
    ],
    "clips": 2,
@@ -55,7 +55,7 @@
    "title": "Fire Dragon Trail",
    "han": "火龍引",
    "verb": "lay",
-   "does": "Hold and run to pour gunpowder behind you, up to twelve metres. Release to send fire racing back along it.",
+   "does": "Hold and run to lay up to 12 m of gunpowder. Release to light it. {d} damage and Burn.",
    "home": "Your blade does not cool while the trail burns.",
    "when": "Use it when enemies chase you.",
    "kind": "line",
@@ -67,15 +67,15 @@
    "damage": 28,
    "poise": 16,
    "asks": "running first",
-   "state": "Burning",
+   "state": "Burn",
    "turns": [
     {
      "title": "Hidden Fuse",
-     "does": "The trail lights when the first enemy steps on it."
+     "does": "Lights when the first enemy steps on it."
     },
     {
      "title": "Twin Fire Dragons",
-     "does": "The trail burns from both ends and explodes where the fires meet."
+     "does": "Burns from both ends and explodes in the middle."
     }
    ],
    "clips": 1,
@@ -86,8 +86,8 @@
    "title": "Fire Dragon's Breath",
    "han": "火龍吐息",
    "verb": "spit",
-   "does": "Breathe a seven-metre cone of flame across the blade. Light enemies stumble, and fires on the ground slide five metres forward.",
-   "home": "Moving a fire heats your blade one step.",
+   "does": "Breathe a 7 m cone of fire. {d} damage and Burn. Interrupt on light enemies. Fires on the ground move 5 m forward.",
+   "home": "+1 heat when you move a fire.",
    "when": "Use it to push a burning patch under your enemies.",
    "kind": "line",
    "use": "tap",
@@ -98,15 +98,15 @@
    "damage": 22,
    "poise": 20,
    "asks": "",
-   "state": "Burning",
+   "state": "Burn",
    "turns": [
     {
      "title": "Dragon Inhales",
-     "does": "You first draw fires and light enemies five metres closer, then breathe flame."
+     "does": "First Pull light enemies and fires 5 m closer."
     },
     {
      "title": "Fire Pearl",
-     "does": "A single ball of flame flies twelve metres and ignites whoever it hits."
+     "does": "Fires 1 ball that flies 12 m and hits the first enemy."
     }
    ],
    "clips": 1,
@@ -117,9 +117,9 @@
    "title": "Heaven Shaking Bomb",
    "han": "震天雷",
    "verb": "plant",
-   "does": "Set down an iron bomb with a three-second fuse. Press again beside it to kick it eight metres. Fire sets it off early.",
-   "home": "Hit it with a white blade and it explodes where it lands.",
-   "when": "Use it where a great enemy will stand in three seconds.",
+   "does": "Place a bomb that explodes after 3 s. {d} damage and {b} balance damage within 4.5 m. Recast to kick it 8 m. Fire sets it off early.",
+   "home": "Hit it with a white blade to make it explode where it lands.",
+   "when": "Use it where a elite will stand in 3 s.",
    "kind": "mark",
    "use": "again",
    "qi": 30,
@@ -133,11 +133,11 @@
    "turns": [
     {
      "title": "Chain Blast",
-     "does": "If another bomb, trail or shower sets it off, the explosion is twice as wide."
+     "does": "2x radius when another of your fire skills sets it off."
     },
     {
      "title": "Shrapnel Shell",
-     "does": "Half the balance damage, but everyone nearby starts Bleeding."
+     "does": "50% balance damage, but applies Bleed to everyone hit."
     }
    ],
    "clips": 2,
@@ -148,8 +148,8 @@
    "title": "Rocket Step Slash",
    "han": "火箭斬",
    "verb": "ride",
-   "does": "An explosion at your heels throws you nine metres, blade first. The blast hits whoever stood behind you.",
-   "home": "Land in your own fire and it explodes again under you.",
+   "does": "Dash 9 m in any direction, blade first. {d} damage. The blast hits enemies behind you.",
+   "home": "Land in your own fire for a second blast.",
    "when": "Use it to reach a distant enemy or escape a crowd.",
    "kind": "strike",
    "use": "direction",
@@ -164,11 +164,11 @@
    "turns": [
     {
      "title": "Backblast",
-     "does": "You fly backward and the blast hits the enemy in front of you."
+     "does": "Dash backward. The blast hits the enemy in front of you."
     },
     {
      "title": "Second Rocket",
-     "does": "Halfway, a second blast turns you toward the nearest Burning enemy."
+     "does": "Halfway, turn toward the nearest burning enemy."
     }
    ],
    "clips": 2,
@@ -179,9 +179,9 @@
    "title": "Fire Rat",
    "han": "火鼠",
    "verb": "startle",
-   "does": "A spinning firework runs between the feet of up to five enemies. A light enemy's attack is interrupted.",
-   "home": "Your blade heats one step for every two enemies it hits.",
-   "when": "Use it when two enemies attack at the same time.",
+   "does": "A firework runs through up to 5 enemies within 14 m. {d} damage in total and Burn. Interrupt on light enemies.",
+   "home": "+1 heat for every 2 enemies hit.",
+   "when": "Use it when 2 enemies attack at the same time.",
    "kind": "call",
    "use": "tap",
    "qi": 20,
@@ -191,15 +191,15 @@
    "damage": 24,
    "poise": 26,
    "asks": "",
-   "state": "Burning",
+   "state": "Burn",
    "turns": [
     {
      "title": "Rat Nest",
-     "does": "The first enemy who dies while it runs releases three more fire rats."
+     "does": "The first enemy that dies while it runs releases 3 more."
     },
     {
      "title": "Returning Rat",
-     "does": "It runs back to you and drags every ground fire it crosses along."
+     "does": "Runs back to you and drags ground fires along."
     }
    ],
    "clips": 1,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "rocket",
-  "does": "In the air it throws you down on the nearest enemy in a ring of fire."
+  "does": "Dash down to the nearest enemy and land in a ring of fire."
  },
  "finishers": [
   {
    "id": "tree",
    "title": "Fire Tree, Silver Flowers",
    "han": "火樹銀花",
-   "does": "Launch a ladle of molten iron into the sky. It opens into a tree of fire thirty metres high and falls on everyone, reaching first for Burning enemies.",
+   "does": "A 30 m tree of molten iron falls on all enemies, burning ones first. {d} damage and {b} balance damage.",
    "time": 2.6,
    "damage": 200,
    "poise": 140,
@@ -227,7 +227,7 @@
    "id": "kiln",
    "title": "Eight Trigrams Furnace",
    "han": "八卦爐",
-   "does": "A dome of fire nine metres wide traps everyone for six seconds, and your blade stays white. When you break it open, the blast shatters the balance of all inside.",
+   "does": "A 9 m dome traps all enemies for 6 s and your blade stays white. Then it explodes for {d} damage and {b} balance damage.",
    "time": 1.6,
    "damage": 90,
    "poise": 190,
@@ -239,34 +239,34 @@
  "footwork": {
   "title": "Flame Crossing Step",
   "han": "踏火步",
-  "does": "Dodge through any fire without harm and put it out. Your next cut sets its target Burning, and your blade does not cool for two seconds."
+  "does": "Dodge through fire without damage and put it out. Your next cut applies Burn and your blade does not cool for 2 s."
  },
  "inner": {
   "title": "Blazing Heart Art",
   "han": "熾心訣",
-  "does": "For one second after an enemy dies or a strong enemy stands back up, your next strike leaps to the nearest enemy within eight metres and starts at the third cut."
+  "does": "For 1 s after an enemy dies or an elite stands up again, your next cut can Dash up to 8 m and starts at cut 3."
  },
  "whole": {
   "title": "Heaven Burning Festival",
   "han": "焚天祭",
-  "does": "Beat back three attacks in one fight and all your fires explode into the sky. For six seconds, beating back an attack costs no heat."
+  "does": "Cancel 3 attacks in one fight to set off all your fires as fireworks. For 6 s cancelling attacks uses no heat."
  },
  "meetings": [
   {
    "with": "Venom",
    "title": "Poison Smoke",
-   "does": "Fire turns Venom into smoke. The burning enemy loses it, and everyone within four metres receives half as much."
+   "does": "Burn removes all Venom from the target. Enemies within 4 m get 50% of the stacks."
   },
   {
    "with": "Frost",
    "title": "Fire Meets Ice",
-   "does": "An enemy with both Burning and Frost loses both at once, and 6 balance for each layer of frost and each second of fire."
+   "does": "An enemy with Burn and Frost loses both. 0.6x balance damage for each Frost stack and each second of Burn."
   }
  ],
- "one": "A boss gives you steady hits, so your blade turns white every few seconds and beats back every second or third attack.",
- "many": "Fire spreads between enemies, Fire Rat interrupts them and each kill throws you at the next one.",
+ "one": "A boss gives you steady hits, so you can cancel every second or third attack.",
+ "many": "Burn spreads between enemies, Fire Rat applies Interrupt, and each kill lets you Dash to the next enemy.",
  "weak": "Enemies who avoid your blade: archers on high ground, those who back off until your blade cools, and wraiths in water.",
- "foe": "Zhu Yan attacks without pause and burns the ground you stand on. His white blade beats back your cuts, so avoid him until it turns dark, then attack. Kick his bomb back three times and you may learn Heaven Shaking Bomb.",
+ "foe": "Zhu Yan attacks without pause and burns the ground you stand on. His white blade cancels your cuts. Avoid him until it turns dark, then attack. Kick his bomb back 3 times to learn Heaven Shaking Bomb.",
  "calls": [
   "Intent",
   "Interrupt",

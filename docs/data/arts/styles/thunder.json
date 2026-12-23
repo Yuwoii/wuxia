@@ -4,19 +4,19 @@
  "han": "五雷門",
  "hand": "sword",
  "about": "Daoist exorcists who command five kinds of lightning with talismans. Villages send for them when a corpse walks or a drought will not end. A disciple becomes a master only after surviving a strike from the sky.",
- "answer": "Dodges at the last moment so lightning hits the attacker who followed.",
- "rule": "Dodge an attack at the last moment and lightning strikes the place you left 0.7 seconds later. If you come back too soon it hits you.",
- "price": "Your own lightning can hurt you in any stance. Your deflect deals only half balance damage.",
- "loop": "Place a Thunder Talisman at your feet and wait for an attack. Dodge late, and two bolts hit the enemy who followed. Put a talisman on enemies who refuse to follow.",
+ "answer": "Dodge late, so lightning hits whoever attacked you.",
+ "rule": "Dodge out of an attack at the last moment. After 0.7 s lightning strikes where you stood. If you return too soon, it hits you.",
+ "price": "Your own lightning can hurt you in any stance. Your deflect deals 50% balance damage.",
+ "loop": "Place a Thunder Talisman at your feet and wait for an attack. Dodge late, and 2 bolts hit the enemy who followed. Use Lightning Seal on enemies who do not follow.",
  "door": {
   "tier": 13,
   "who": "Thunder Daoist Shen, struck by lightning eleven times",
   "where": "The highest rock above the terrace",
-  "trial": "Shen attacks three times. Dodge each attack so late and so close that your lightning hits him."
+  "trial": "Dodge 3 of Shen's attacks so late and so close that your lightning hits him."
  },
  "cuts": [
-  "Cut 4, Trading Places: a level cut that carries you past the enemy.",
-  "Cut 5, Sword Calls the Thunder: a thrust into the ground, and a small bolt hits the same spot 0.6 s later."
+  "Cut 4, Trading Places: Dash past the enemy with a cut.",
+  "Cut 5, Sword Calls the Thunder: thrust at the ground for 50% damage. A bolt hits the same spot after 0.6 s for the other 50%."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Thunder Talisman",
    "han": "雷符",
    "verb": "address",
-   "does": "Throw a talisman at your feet or six metres away. Lightning strikes the spot after 1.2 seconds.",
-   "home": "A common enemy hit while starting an attack loses that attack.",
+   "does": "Mark your position, or a spot 6 m away. Lightning strikes it after 1.2 s. {d} damage and {b} balance damage.",
+   "home": "Interrupt common enemies who are starting an attack.",
    "when": "Use it where the enemy will stand in one second.",
    "kind": "mark",
    "use": "direction",
@@ -40,11 +40,11 @@
    "turns": [
     {
      "title": "Soul Chasing Talisman",
-     "does": "The mark follows the nearest enemy at walking speed and stops 0.4 s before the bolt."
+     "does": "The mark follows the nearest enemy at walking speed and stops 0.4 s before the strike."
     },
     {
      "title": "Triple Talisman",
-     "does": "Three marks in a line strike one after another for half damage each."
+     "does": "3 marks in a line, 50% damage each."
     }
    ],
    "clips": 1,
@@ -55,8 +55,8 @@
    "title": "Lightning Seal",
    "han": "引雷印",
    "verb": "paste",
-   "does": "Step in and slap a talisman on the enemy, leaving them Charged. The next bolt within six metres jumps to them.",
-   "home": "The talisman lasts for one extra bolt.",
+   "does": "Hit an enemy up to 3.5 m away. {d} damage and Charged. The next bolt within 6 m jumps to it.",
+   "home": "Lasts for 1 more bolt.",
    "when": "Use it on enemies too fast to hit with a placed bolt.",
    "kind": "strike",
    "use": "tap",
@@ -71,11 +71,11 @@
    "turns": [
     {
      "title": "Twin Seals",
-     "does": "The nearest common enemy within five metres receives a talisman too."
+     "does": "Also applies Charged to the nearest common enemy within 5 m."
     },
     {
      "title": "Buried Seal",
-     "does": "The talisman goes on the ground and leaves the first two enemies who step on it Charged."
+     "does": "Place it on the ground. The first 2 enemies who step on it are Charged."
     }
    ],
    "clips": 1,
@@ -86,8 +86,8 @@
    "title": "Seven Star Steps",
    "han": "七星步",
    "verb": "pace",
-   "does": "Press up to three times to step and leave a star each time. Then lightning runs along the stars and the lines between them.",
-   "home": "A step that avoids an attack also triggers your stance.",
+   "does": "Dash and leave a star. Recast up to 2 times. Then lightning hits everyone on the line between the stars. {d} damage and {b} balance damage.",
+   "home": "A Dash that avoids an attack also triggers your stance.",
    "when": "Use it to run between several enemies.",
    "kind": "line",
    "use": "again",
@@ -102,11 +102,11 @@
    "turns": [
     {
      "title": "Eighth Star",
-     "does": "You can take a fourth step."
+     "does": "+1 Dash."
     },
     {
      "title": "Closed Constellation",
-     "does": "End within two metres of your first star and lightning strikes everything inside the shape once."
+     "does": "End within 2 m of the first star to hit everyone inside the shape once."
     }
    ],
    "clips": 2,
@@ -117,8 +117,8 @@
    "title": "Five Thunders, Obey!",
    "han": "五雷聽令",
    "verb": "hurry",
-   "does": "Strike the ground with your command seal. Every waiting bolt falls at once, and enemies near you are shaken.",
-   "home": "If no bolt is waiting, lightning strikes the last place you dodged from.",
+   "does": "All your waiting bolts strike now. {b} balance damage to enemies within 3.5 m.",
+   "home": "With no bolt waiting, lightning strikes where you last dodged.",
    "when": "Use it when an enemy is on the mark but the bolt is not due yet.",
    "kind": "circle",
    "use": "tap",
@@ -133,11 +133,11 @@
    "turns": [
     {
      "title": "Hold the Storm",
-     "does": "The bolts wait up to three seconds and fall together when you press again."
+     "does": "The bolts wait up to 3 s. Recast for 0 qi to drop them together."
     },
     {
      "title": "Second Decree",
-     "does": "The bolts strike again a second later for half damage."
+     "does": "The bolts strike again after 1 s for 50% damage."
     }
    ],
    "clips": 1,
@@ -148,8 +148,8 @@
    "title": "Palm Thunder",
    "han": "掌心雷",
    "verb": "hurl",
-   "does": "A bolt shoots straight from your palm. If another of your bolts is due within a second, it deals double damage.",
-   "home": "The bolt bends once toward a Charged enemy.",
+   "does": "Shoot a 10 m bolt from your palm. {d} damage if another bolt of yours is due within 1 s, otherwise 50% of that.",
+   "home": "Turns once toward an enemy who is Charged.",
    "when": "Use it on enemies who stay away.",
    "kind": "line",
    "use": "tap",
@@ -164,11 +164,11 @@
    "turns": [
     {
      "title": "Forked Lightning",
-     "does": "The bolt splits into three, each for half damage."
+     "does": "Splits into 3 bolts with 50% damage each."
     },
     {
      "title": "Thunder Fist",
-     "does": "Lightning strikes the ground in a circle four metres around you."
+     "does": "Hits all enemies within 4 m instead."
     }
    ],
    "clips": 1,
@@ -179,8 +179,8 @@
    "title": "Thunder Pool",
    "han": "雷池",
    "verb": "fence",
-   "does": "A ring of lightning, five metres wide, lasts eight seconds. Enemies who step out are struck, twice at most. You can cross freely.",
-   "home": "Your own lightning does not hurt you inside the ring.",
+   "does": "Ring of lightning with 5 m radius for 8 s. Enemies who leave it are hit, up to 2 times each. {d} damage in total. You can cross it.",
+   "home": "Your own lightning does not hurt you inside.",
    "when": "Use it when enemies crowd around you and you want to leave.",
    "kind": "field",
    "use": "tap",
@@ -195,11 +195,11 @@
    "turns": [
     {
      "title": "Forbidden Ground",
-     "does": "It strikes enemies who step in."
+     "does": "Hits enemies who enter instead."
     },
     {
      "title": "Shrinking Pool",
-     "does": "The ring shrinks to half its size, so enemies who stand still are struck too."
+     "does": "The ring shrinks to 50%, so it also reaches enemies who stand still."
     }
    ],
    "clips": 1,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "paper",
-  "does": "In the air you run over the enemy's shoulders, place the talisman and land behind them."
+  "does": "Run over the enemy, apply Charged and land behind it."
  },
  "finishers": [
   {
    "id": "sevenstars",
    "title": "Seven Star Heavenly Tribulation",
    "han": "七星天劫",
-   "does": "Time slows and you take seven steps, leaving a star under each. Then seven heavenly bolts follow your path. They do not hurt you.",
+   "does": "Time slows while you take 7 steps. Then 7 bolts follow your path. {d} damage and {b} balance damage in total. They do not hurt you.",
    "time": 2.8,
    "damage": 210,
    "poise": 154,
@@ -227,7 +227,7 @@
    "id": "nineheavens",
    "title": "Sword from the Ninth Heaven",
    "han": "九天神雷劍",
-   "does": "Throw your sword into the clouds and fight with the scabbard. Three seconds later it falls in a pillar of lightning on the last enemy you hit.",
+   "does": "Throw your sword into the sky and fight with the scabbard. After 3 s it lands on the last enemy you hit. {d} damage and {b} balance damage.",
    "time": 1.0,
    "damage": 230,
    "poise": 200,
@@ -239,34 +239,34 @@
  "footwork": {
   "title": "Lightning Turn Step",
   "han": "電轉步",
-  "does": "You can change direction once halfway through a dodge. Lightning still strikes the place where you started."
+  "does": "Change direction once in the middle of a dodge. Lightning still strikes where you started."
  },
  "inner": {
   "title": "Thunder Drawing Body",
   "han": "引雷體",
-  "does": "An enemy whose attack you deflect becomes Charged. If you deflect lightning, the nearest enemy becomes Charged."
+  "does": "Enemies whose attack you deflect become Charged. If you deflect lightning, the nearest enemy becomes Charged."
  },
  "whole": {
   "title": "Lord of the Thunder Court",
   "han": "雷部天君",
-  "does": "Once per fight, the seventh bolt that hits an enemy turns day into night. For ten seconds every cut that lands calls a small bolt."
+  "does": "Once per fight, the 7th bolt that hits an enemy starts a storm. For 10 s each cut that lands calls a small bolt."
  },
  "meetings": [
   {
-   "with": "Tied",
+   "with": "Tether",
    "title": "Chain Lightning",
-   "does": "Lightning that hits a tied enemy also hits whoever is tied to them, for half damage."
+   "does": "Lightning on an enemy with a Tether also hits whoever it is joined to for 50% damage."
   },
   {
    "with": "puppet",
    "title": "Lightning Rod Puppet",
-   "does": "While your puppet stands, your own bolts hit it instead of you, and the next enemy it touches becomes Charged."
+   "does": "Your own bolts hit your puppet instead of you. The next enemy it touches becomes Charged."
   }
  ],
- "one": "Stay close and dodge late so the boss recovers under your lightning. Use Lightning Seal on fast bosses.",
- "many": "Enemies walk toward you, so place your marks and Thunder Pool where you stand and step out.",
+ "one": "Stay close and dodge late, so the boss recovers under your lightning. Use Lightning Seal on fast bosses.",
+ "many": "Enemies walk toward you. Place marks and Thunder Pool where you stand, then step out.",
  "weak": "Enemies who do not follow you: archers, hit-and-run attackers and those with very long reach.",
- "foe": "A red mark appears wherever you dodge or stand still for a second, and lightning follows. Shen never dodges, so lure him over his own marks. Deflect three bolts and you may learn Palm Thunder.",
+ "foe": "A red mark appears wherever you dodge or stand still for 1 s, and lightning follows. Shen never dodges, so lure him over his own marks. Deflect 3 bolts to learn Palm Thunder.",
  "calls": [
   "Intent",
   "Hit",

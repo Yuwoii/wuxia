@@ -4,19 +4,19 @@
  "han": "醉仙門",
  "hand": "empty",
  "about": "An unorthodox sect whose disciples fight as if drunk. Each form of their fist art copies one of the Eight Immortals. Orthodox masters laughed at them until three sword schools lost to one old man with a wine gourd.",
- "answer": "Falls under the blow, trips the attacker and kicks from the ground.",
- "rule": "Dodge makes you fall. For one second swings and arrows miss you and charging enemies trip over you. Every button gets you up with a different attack.",
- "price": "You can deflect but not block. Stomps, and any hit after that first second, deal half again as much damage while you are down.",
- "loop": "Fall under a swing, kick up into the chin, follow with the elbow and use Drunken God's Toast to turn the enemy's next attack on a friend. Fall again before the third enemy arrives.",
+ "answer": "Fall under the attack, then kick from the ground.",
+ "rule": "Dodge makes you fall. For 1 s swings and arrows miss you, and charging enemies suffer Knockdown. Each button gets you up with a different attack.",
+ "price": "You can deflect but not block. On the ground you take 1.5x damage from stomps, and from every hit after 1 s.",
+ "loop": "Fall under a swing, kick from the ground, follow with the elbow and use Drunken God's Toast to Redirect the next attack. Fall again before the third enemy arrives.",
  "door": {
   "tier": 3,
   "who": "Drunken Immortal Du Jiu, last of a troupe of eight, who performs all Eight Immortals alone",
   "where": "The river stage of Lantern Town, in the gorge",
-  "trial": "Fight Du Jiu on his stage. Make four of his attacks miss by falling, and get up a different way each time."
+  "trial": "Make 4 of Du Jiu's attacks miss by falling. Get up a different way each time."
  },
  "cuts": [
-  "Zhang Guolao Kicks the Donkey: hands on the ground, both heels up into the chin. Strike also gets you up from a fall this way.",
-  "Stumbling Elbow: you trip, fly four metres and land with the elbow."
+  "Cut 4, Zhang Guolao Kicks the Donkey: both heels to the chin. Also your Strike from the ground.",
+  "Cut 5, Stumbling Elbow: Leap 4 m and land with the elbow."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Jade Mountain Collapses",
    "han": "玉山傾倒",
    "verb": "topple",
-   "does": "Sway backward out of reach of swings, then release to crash down on the enemy. The longer you sway, the harder you hit.",
-   "home": "You end on the ground with a fresh second of protection.",
+   "does": "Hold to sway back out of reach. Release to crash onto the enemy. Up to {d} damage and {b} balance damage, more the longer you Hold.",
+   "home": "You end on the ground and swings miss you for 1 s again.",
    "when": "Use it when the enemy stands still and you have a moment.",
    "kind": "strike",
    "use": "hold",
@@ -40,11 +40,11 @@
    "turns": [
     {
      "title": "Landslide",
-     "does": "You roll over the target and flatten the next two enemies behind."
+     "does": "Also applies Knockdown to the next 2 enemies behind."
     },
     {
      "title": "Mountain Pin",
-     "does": "A light enemy stays pinned until you get up, and the others hesitate to attack."
+     "does": "Stun a light enemy until you get up. Other enemies hesitate to attack."
     }
    ],
    "clips": 1,
@@ -55,9 +55,9 @@
    "title": "Drunken God's Toast",
    "han": "醉神敬酒",
    "verb": "toast",
-   "does": "Force a cup of wine on the enemy. Push left or right, and their next attack swings that way into whoever stands there.",
-   "home": "Used from the ground, their next attack hits the floor and trips them.",
-   "when": "Use it when two enemies stand side by side.",
+   "does": "Force a drink on the enemy. Redirect its next attack to the left or right, into whoever stands there.",
+   "home": "From the ground: the attack hits the floor and the enemy suffers Knockdown.",
+   "when": "Use it when 2 enemies stand side by side.",
    "kind": "mark",
    "use": "direction",
    "qi": 14,
@@ -71,11 +71,11 @@
    "turns": [
     {
      "title": "Bottoms Up",
-     "does": "If the attack hits another enemy, both lose balance as if they had tripped."
+     "does": "If the attack hits another enemy, both take balance damage."
     },
     {
      "title": "Long Arm Toast",
-     "does": "The cup reaches eight metres and draws the enemy three steps closer."
+     "does": "Range 8 m. Pull the enemy 3 steps closer."
     }
    ],
    "clips": 1,
@@ -86,8 +86,8 @@
    "title": "Lan Caihe's Flying Boot",
    "han": "藍采和飛靴",
    "verb": "fling",
-   "does": "Kick your boot sixteen metres. It ruins an archer's aim and bounces back. Stand under it to kick it again for free, twice at most.",
-   "home": "From the ground you kick two boots.",
+   "does": "Kick your boot 16 m. {d} damage and Interrupt on archers. Stand under it when it bounces back to kick again for 0 qi, up to 2 times.",
+   "home": "From the ground you kick 2 boots.",
    "when": "Use it when an archer draws from far away.",
    "kind": "line",
    "use": "tap",
@@ -102,11 +102,11 @@
    "turns": [
     {
      "title": "Skipping Boot",
-     "does": "The boot bounces between up to three enemies."
+     "does": "Bounces to up to 3 enemies."
     },
     {
      "title": "Homing Boot",
-     "does": "The boot turns back and hits the target from behind."
+     "does": "Turns around and hits the target from behind."
     }
    ],
    "clips": 1,
@@ -117,8 +117,8 @@
    "title": "Fish Drum Palms",
    "han": "魚鼓掌",
    "verb": "drum",
-   "does": "Two light slaps, each delaying the enemy's attack by a third of a second. Press again in rhythm for a heavy palm.",
-   "home": "From the ground you hit the shins and the heavy palm trips the enemy.",
+   "does": "2 slaps, each with Delay 0.3 s. Recast in rhythm for a heavy palm. {d} damage and {b} balance damage in total.",
+   "home": "From the ground the heavy palm applies Knockdown.",
    "when": "Use it to delay an attack that comes too early.",
    "kind": "strike",
    "use": "again",
@@ -133,11 +133,11 @@
    "turns": [
     {
      "title": "Paired Drums",
-     "does": "The light slaps hit two enemies and delay both attacks to the same moment."
+     "does": "The slaps hit 2 enemies and make both attacks land at the same time."
     },
     {
      "title": "Thunder Belly",
-     "does": "The heavy palm shakes everyone within three and a half metres."
+     "does": "The heavy palm hits all enemies within 3.5 m."
     }
    ],
    "clips": 1,
@@ -148,8 +148,8 @@
    "title": "Cao Guojiu Takes His Seat",
    "han": "曹國舅就座",
    "verb": "sit",
-   "does": "Sit on a nearby enemy and drink, up to three times. Each drink makes your next fall shake the ground three metres wider.",
-   "home": "Swings miss you while you sit. Dodging off gives you a fresh second of protection.",
+   "does": "Sit on an enemy to Root it. Hold to drink, up to 3 times. Each drink adds 3 m of radius to your next fall. Up to {b} balance damage.",
+   "home": "Swings miss you while you sit. Dodge off and swings miss you for 1 s again.",
    "when": "Use it while the other enemies are still far away.",
    "kind": "strike",
    "use": "hold",
@@ -160,15 +160,15 @@
    "damage": 14,
    "poise": 70,
    "asks": "three swigs, half a second each",
-   "state": "Tied",
+   "state": "Root",
    "turns": [
     {
      "title": "Lord of the Banquet",
-     "does": "Common enemies in front of you hold their attacks until you stand up."
+     "does": "Common enemies in front of you do not attack until you stand up."
     },
     {
      "title": "Flying Stool",
-     "does": "When you stand up, the seat slides eight metres and knocks down whoever it hits."
+     "does": "The seat slides 8 m when you stand up and applies Knockdown."
     }
    ],
    "clips": 2,
@@ -179,8 +179,8 @@
    "title": "Lü Dongbin Borrows a Sword",
    "han": "呂洞賓借劍",
    "verb": "borrow",
-   "does": "Stumble into the enemy, take their weapon and make one wide cut. They are unarmed for two seconds. A great enemy's next attack is delayed.",
-   "home": "From the ground you pull yourself up by the weapon and take it along.",
+   "does": "Take the enemy's weapon and slash once. {d} damage and Disarm 2 s. Elites: Delay the next attack.",
+   "home": "From the ground you get up with the weapon in hand.",
    "when": "Use it on enemies with long weapons.",
    "kind": "strike",
    "use": "tap",
@@ -195,11 +195,11 @@
    "turns": [
     {
      "title": "Three Drunken Cuts",
-     "does": "You keep the weapon for your next three cuts, with one metre more reach."
+     "does": "Keep the weapon for your next 3 cuts. +1 m range."
     },
     {
      "title": "Sword Returned",
-     "does": "You throw the weapon twelve metres at the next enemy."
+     "does": "Throw the weapon 12 m at the next enemy."
     }
    ],
    "clips": 1,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "shoe",
-  "does": "In the air it is an overhead kick. The boot hits half again as hard and you land on the ground with a fresh second of protection."
+  "does": "Overhead kick for 1.5x damage. You land on the ground and swings miss you for 1 s."
  },
  "finishers": [
   {
    "id": "donkey",
    "title": "Zhang Guolao Rides Backward",
    "han": "張果老倒騎驢",
-   "does": "Unfold a paper donkey, spit wine on it and ride it backward. It charges three times through everyone and kicks the last enemy into the distance.",
+   "does": "Ride a paper donkey through all enemies 3 times. {d} damage and {b} balance damage in total. The last hit applies Knockback.",
    "time": 3.6,
    "damage": 170,
    "poise": 150,
@@ -227,7 +227,7 @@
    "id": "nap",
    "title": "Iron Crutch Leaves His Body",
    "han": "鐵拐李離魂",
-   "does": "You pass out, and your soul fights on for six seconds, untouchable. Attacks on your sleeping body miss and hit other enemies.",
+   "does": "You pass out and your soul fights for 6 s, Invincible. Attacks on your body hit other enemies. The final kick deals {d} damage and {b} balance damage.",
    "time": 6,
    "damage": 50,
    "poise": 140,
@@ -239,34 +239,34 @@
  "footwork": {
   "title": "Drunken Shoulder Step",
   "han": "醉步勾肩",
-  "does": "Fall toward a close enemy to grab their neck and swing behind them. Under a great enemy you roll between the legs."
+  "does": "Fall toward a close enemy to Dash behind it. Against elites you roll between the legs."
  },
  "inner": {
   "title": "Drunkard's Bones",
   "han": "醉骨功",
-  "does": "When a blow throws you, push in the direction you fly and press Dodge to roll and stand up at once. You still take the wound."
+  "does": "When an attack throws you, push the way you fly and press Dodge to stand up at once. You still take the damage."
  },
  "whole": {
   "title": "Feast of the Eight Immortals",
   "han": "八仙宴",
-  "does": "Each attack that misses or trips over you summons one of the Eight Immortals as an outline. With all eight present, your next fall crashes down on everyone within ten metres."
+  "does": "Each attack that misses you on the ground, or enemy that trips, summons 1 Immortal. At 8, your next fall hits all enemies within 10 m."
  },
  "meetings": [
   {
    "with": "fire",
    "title": "Fire Breath Toast",
-   "does": "Drunken God's Toast on a burning enemy bursts into a cone of flame, four metres long, to the side you chose. It puts out the fire on them."
+   "does": "Drunken God's Toast on a burning enemy: 4 m cone of fire to the side you chose. Removes the Burn."
   },
   {
    "with": "tang",
    "title": "Poisoned Wine",
-   "does": "A poisoned enemy who drinks your toast suffers all their Venom with the next attack. Whoever that attack hits receives the same amount."
+   "does": "If the target has Venom, all stacks trigger with its next attack. Whoever it hits gets the same stacks."
   }
  ],
- "one": "Swings miss, charges trip and stomps can be rolled away from, then Jade Mountain Collapses uses the opening.",
- "many": "Every enemy you trip or redirect gets in the way of the next one, so stay in the middle.",
+ "one": "Swings miss, charges end in Knockdown and you can roll away from stomps. Then use Jade Mountain Collapses.",
+ "many": "Every enemy you trip or Redirect gets in the way of the next one. Stay in the middle.",
  "weak": "Enemies who stomp or wait, burning ground, and iron-bodied monks who neither charge nor swing wide.",
- "foe": "Du Jiu falls under your cuts and forces wine on you, which turns your next cut to one side. Aim the other way and it lands. Hit him as he gets up. Kick his boot back three times and you may learn Lan Caihe's Flying Boot.",
+ "foe": "Du Jiu falls under your cuts and forces a drink on you, which Redirects your next cut. Aim the other way. Hit him as he gets up. Kick his boot back 3 times to learn Lan Caihe's Flying Boot.",
  "calls": [
   "Aim",
   "Intent",

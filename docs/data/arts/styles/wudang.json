@@ -4,19 +4,19 @@
  "han": "武當派",
  "hand": "sword",
  "about": "Daoist swordsmen of a mountain above the clouds, counted among the great orthodox sects. They teach softness against hardness: yield to a blow, keep its force and give it back.",
- "answer": "Lets the blow slide past, keeps its force and leaves the enemy open.",
- "rule": "A well-timed deflect stores one force and leaves the enemy open. Heavy attacks store three. At three, your next strike is Open Palm and releases them all.",
- "price": "Your deflect deals no balance damage. Taking a wound loses all stored force.",
- "loop": "Use Opening the Gate to draw an attack, deflect it, plant Needle in Cotton and deflect the heavy attack that follows. With three force stored, finish with Open Palm.",
+ "answer": "Deflect, store the force and release it in one palm strike.",
+ "rule": "A timed deflect stores 1 Force and leaves the enemy open. Heavy attacks store 3. At 3 Force your next attack is Open Palm and spends all Force.",
+ "price": "Your deflect deals no balance damage. Taking damage removes all Force.",
+ "loop": "Use Opening the Gate to draw an attack and deflect it. Place Needle in Cotton, then deflect the heavy attack that follows. At 3 Force, finish with Open Palm.",
  "door": {
   "tier": 2,
   "who": "Daoist Yunchi of the Wudang Sect, who came down the mountain to buy salt",
   "where": "The salt seller's shop in Ferry Village. The mountain itself opens later",
-  "trial": "Yunchi pushes you with one hand. Let three pushes slide past without stepping back, then return the fourth and make him sit down."
+  "trial": "Let 3 pushes pass without stepping back. Return the 4th and knock Yunchi down."
  },
  "cuts": [
-  "Taiji Circle: a slow round cut that turns the enemy's back to you, 18 damage and 18 balance.",
-  "Open Palm: a palm strike to the chest, 24 damage and 24 balance. Each stored force adds 12 damage (20 on a great enemy), 28 balance and three metres of knockback."
+  "Cut 4, Taiji Circle: 1.8x damage and 1.8x balance damage. Turns the enemy's back to you.",
+  "Cut 5, Open Palm: 2.4x damage and 2.4x balance damage. Each Force adds 1.2x damage (2x on elites), 2.8x balance damage and 3 m of Knockback."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Taiji Push",
    "han": "太極推手",
    "verb": "release",
-   "does": "A close palm strike with no windup. The enemy flies six metres, and anyone they hit takes the same damage.",
-   "home": "It releases all stored force, even one or two.",
+   "does": "Instant palm strike. {d} damage, {b} balance damage and Knockback 6 m. Enemies hit by the target take the same damage.",
+   "home": "Spends all stored Force, even 1 or 2.",
    "when": "Use it when a wall or another enemy is behind your target.",
    "kind": "strike",
    "use": "tap",
@@ -40,11 +40,11 @@
    "turns": [
     {
      "title": "Force Through the Mountain",
-     "does": "The target stays in place. Everyone behind them within eight metres is thrown back."
+     "does": "No Knockback on the target. All enemies up to 8 m behind it take Knockback instead."
     },
     {
      "title": "Sinking Force",
-     "does": "The target is pressed to the ground and their next attack comes late."
+     "does": "No Knockback. Delay the target's next attack."
     }
    ],
    "clips": 1,
@@ -55,8 +55,8 @@
    "title": "Sticky Sword",
    "han": "黏劍",
    "verb": "stick",
-   "does": "Your sword sticks to the enemy's weapon for four seconds. Stay close and keep walking to steer their attacks. Standing still or cutting breaks it.",
-   "home": "Every attack you steer stores one force, even a heavy one.",
+   "does": "For 4 s your sword sticks to the enemy. Stay close and keep walking to Redirect its attacks. Standing still or cutting ends it.",
+   "home": "Each attack you Redirect stores 1 Force, heavy or light.",
    "when": "Use it on one strong enemy who attacks too fast to deflect.",
    "kind": "mark",
    "use": "tap",
@@ -71,11 +71,11 @@
    "turns": [
     {
      "title": "Listening Force",
-     "does": "The bond reaches eight metres and warns you before the enemy attacks. It ends after one attack."
+     "does": "Range 8 m. Warns you before the enemy attacks. Ends after 1 attack."
     },
     {
      "title": "Cling and Cut",
-     "does": "Cutting no longer breaks the bond, and each cut turns the enemy a quarter. It lasts two seconds."
+     "does": "Cutting does not end it and turns the enemy by 90 degrees. Lasts 2 s."
     }
    ],
    "clips": 2,
@@ -86,8 +86,8 @@
    "title": "Silk Reeling Thrust",
    "han": "纏絲刺",
    "verb": "draw",
-   "does": "A long spiral thrust. Press again when the thread tightens to pull the enemy off balance. Heavy enemies pull you to them instead.",
-   "home": "A well-timed pull brings the enemy to you with their back turned.",
+   "does": "8 m thrust that hooks the enemy. Recast when the thread is tight to Pull it to you. {d} damage, {b} balance damage. Heavy enemies pull you instead.",
+   "home": "A timed Recast turns the enemy's back to you.",
    "when": "Use it on archers and other enemies at a distance.",
    "kind": "line",
    "use": "again",
@@ -102,11 +102,11 @@
    "turns": [
     {
      "title": "Twin Silk",
-     "does": "The thread passes through two enemies in a line and pulls them into each other."
+     "does": "Hooks 2 enemies in a line. Recast to make them collide."
     },
     {
      "title": "Silk Leash",
-     "does": "Don't pull, and the enemy stays bound within eight metres of you for four seconds."
+     "does": "Do not Recast: the enemy has a Tether to you, 8 m long, for 4 s."
     }
    ],
    "clips": 2,
@@ -117,8 +117,8 @@
    "title": "Cloud Hands",
    "han": "雲手",
    "verb": "gather",
-   "does": "Hold and walk to spin a wheel of qi that catches arrows. Release to throw them where you look and fling light enemies away.",
-   "home": "Each arrow the wheel catches also stores one force.",
+   "does": "Hold to walk with a wheel that catches arrows. Release to fire them where you aim. Light enemies within 4 m take {d} damage and Knockback.",
+   "home": "Each caught arrow stores 1 Force.",
    "when": "Use it against archers.",
    "kind": "circle",
    "use": "hold",
@@ -133,11 +133,11 @@
    "turns": [
     {
      "title": "Drifting Cloud",
-     "does": "The wheel stays in place for three seconds, catches arrows by itself and then throws them."
+     "does": "The wheel stays in place for 3 s, catches arrows and fires them."
     },
     {
      "title": "Gathering Clouds",
-     "does": "Releasing pulls light enemies in from eight metres instead of flinging them away."
+     "does": "Release applies Pull to light enemies within 8 m instead of Knockback."
     }
    ],
    "clips": 2,
@@ -148,8 +148,8 @@
    "title": "Opening the Gate",
    "han": "開門揖盜",
    "verb": "invite",
-   "does": "Lower your guard to provoke up to three idle enemies. Each attacks with a quick light strike, two at a time.",
-   "home": "They attack one after another with a short gap between them.",
+   "does": "Taunt up to 3 idle enemies within 9 m. Each uses a quick light attack, 2 at a time.",
+   "home": "The enemies attack one after another, never together.",
    "when": "Use it when nobody attacks and you need force.",
    "kind": "call",
    "use": "tap",
@@ -164,11 +164,11 @@
    "turns": [
     {
      "title": "Empty Fort",
-     "does": "You step aside as they attack, and they hit each other."
+     "does": "Dash aside when they attack. They hit each other."
     },
     {
      "title": "Exhausted Strike",
-     "does": "Common enemies who took the bait and missed cannot attack again for two seconds."
+     "does": "Common enemies who miss cannot attack for 2 s."
     }
    ],
    "clips": 1,
@@ -179,8 +179,8 @@
    "title": "Needle in Cotton",
    "han": "綿裡藏針",
    "verb": "wait",
-   "does": "A light touch. After four seconds it strikes from within for half the balance the enemy lost since, up to forty.",
-   "home": "Force released into the target during that time is stored and strikes together with the needle.",
+   "does": "Mark an enemy. After 4 s it takes {d} damage and loses again 50% of the balance it lost in that time, up to 4x balance damage.",
+   "home": "Force you spend on the target is stored and hits together with the needle.",
    "when": "Use it before your strongest attacks on one enemy.",
    "kind": "mark",
    "use": "tap",
@@ -195,11 +195,11 @@
    "turns": [
     {
      "title": "Threaded Needle",
-     "does": "If the target dies or kneels, the needle passes to the nearest enemy."
+     "does": "If the target dies or has to Kneel, the mark jumps to the nearest enemy."
     },
     {
      "title": "Waiting Needle",
-     "does": "The needle strikes the next time you deflect the target, within ten seconds."
+     "does": "The mark triggers when you deflect the target, within 10 s."
     }
    ],
    "clips": 1,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "silk",
-  "does": "In the air it pulls light enemies up to you and pulls you down to heavy ones."
+  "does": "Pull light enemies up to you. Against heavy enemies you Dash down to them."
  },
  "finishers": [
   {
    "id": "intent",
    "title": "Sword Intent",
    "han": "劍意",
-   "does": "Your sword stays in its sheath. For three seconds sword intent cuts everyone you look at, and anyone who attacks you is cut first. Then all the wounds open at once.",
+   "does": "For 3 s everyone you look at is cut, and attackers are cut first. Then all cuts hit at once. {d} damage and {b} balance damage.",
    "time": 3.0,
    "damage": 220,
    "poise": 152,
@@ -227,7 +227,7 @@
    "id": "wheel",
    "title": "Yin Yang Millstone",
    "han": "陰陽磨",
-   "does": "Seize one enemy and spin. Everyone within ten metres is lifted into the whirl and thrown where you look. A boss is swung around once and loses most of its balance.",
+   "does": "Pull all enemies within 10 m into a spin and throw them where you aim. {d} damage and {b} balance damage. Bosses are swung once.",
    "time": 3.2,
    "damage": 110,
    "poise": 240,
@@ -239,34 +239,34 @@
  "footwork": {
   "title": "Cloud Ladder Step",
   "han": "雲梯步",
-  "does": "Dodge just before a blow lands and its wind carries you up to seven metres in any direction, even over heads. Without a blow it is a normal dodge."
+  "does": "Dodge just before a hit to Dash up to 7 m in any direction, even over enemies. Otherwise a normal dodge."
  },
  "inner": {
   "title": "Turtle Breathing",
   "han": "龜息功",
-  "does": "Stand still in a fight and recover three qi per second until you move or are hurt. Guarding and deflecting do not interrupt it."
+  "does": "Stand still in combat to regain 3 qi per second until you move or take damage. Guarding and deflecting do not end it."
  },
  "whole": {
   "title": "Taiji Domain",
   "han": "太極域",
-  "does": "While you hold stored force, walk without running, attacking or guarding. Every attack and arrow slides past you for one force each, and the attacker is left open."
+  "does": "Walk with stored Force without running, attacking or guarding. Each attack or arrow misses, costs 1 Force and leaves the attacker open."
  },
  "meetings": [
   {
    "with": "thunder",
    "title": "Borrowed Thunder",
-   "does": "A lightning bolt you deflect counts as a heavy attack and stores three force. Your next Open Palm also leaves the target Charged."
+   "does": "Deflecting lightning counts as a heavy attack and stores 3 Force. Your next Open Palm applies Charged."
   },
   {
-   "with": "Burning",
+   "with": "Burn",
    "title": "Wheel of Fire",
-   "does": "Cloud Hands takes in fire from burning enemies and burning ground. Everything it throws sets its target on fire."
+   "does": "Cloud Hands catches fire from burning enemies and ground. Everything it fires applies Burn."
   }
  ],
- "one": "One heavy attack from a boss stores full force, and Needle in Cotton hits again after your best strike.",
- "many": "Opening the Gate brings enemies in one by one, and Open Palm throws one body through the rest.",
- "weak": "Enemies who refuse to attack or hold their strike, poison already in your body, and sound attacks.",
- "foe": "Rings of pale qi around the master count the cuts they have deflected. At three, their next palm throws you across the terrace. Stop cutting at two and attack once the force is spent. Ignore their open guard three times and you may learn Opening the Gate.",
+ "one": "1 heavy attack from a boss stores 3 Force, and Needle in Cotton repeats part of your best hit.",
+ "many": "Opening the Gate brings enemies in one by one. Open Palm sends one of them into the others.",
+ "weak": "Enemies who do not attack or delay their attacks, poison, and sound attacks.",
+ "foe": "Rings around the master show the cuts they have deflected. At 3, their next palm applies a long Knockback. Stop at 2 and attack once the Force is used. Ignore their open guard 3 times to learn Opening the Gate.",
  "calls": [
   "Intent",
   "Displace",
