@@ -1,5 +1,6 @@
 import { TRIALS } from './sim/trials';
 import { twistOf } from './sim/twists';
+import { WAYS } from './sim/ways';
 import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
@@ -356,7 +357,7 @@ export class Interface {
           if (e.step === 'tier') {
             const { tier } = place(e.rank);
             this.$('.climbed').classList.remove('on');
-            this.words('', TIERS[tier].name, `${TIERS[tier].says} Might ${count(shown(e.rank - 1))} to ${count(shown(e.rank))}.`, 6, TIERS[tier].han, `第${'一二三四五六七八九十'[tier] ?? (tier === 19 ? '二十' : `十${'一二三四五六七八九'[tier - 10]}`)}階`);
+            this.words('', TIERS[tier].name, `${TIERS[tier].says} Might ${count(shown(e.rank - 1))} to ${count(shown(e.rank))}.${WAYS.some((x) => x.tier === tier) ? ` A way opens for your ${WAYS.find((x) => x.tier === tier)!.move}.` : ''}`, 6, TIERS[tier].han, `第${'一二三四五六七八九十'[tier] ?? (tier === 19 ? '二十' : `十${'一二三四五六七八九'[tier - 10]}`)}階`);
           } else this.climb(e.rank, e.step === 'level');
           break;
         case 'gate': this.words('', `You stand before ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'Sit at any shrine to break through. Nothing you gather is lost', 4, WORDS.storm); break;
@@ -447,8 +448,8 @@ export class Interface {
     text('.rank span', rankName(p.rank));
     set('.climb .now', w.rankFill);
     this.$('.rank').classList.toggle('gate', w.gateReady);
-    this.$('.rank b').hidden = !w.points;
-    text('.rank b', String(w.points));
+    this.$('.rank b').hidden = !(w.points || w.waysWaiting);
+    text('.rank b', w.waysWaiting ? '道' : String(w.points));
     if (this.climbedLeft > 0 && (this.climbedLeft -= dt) <= 0) this.$('.climbed').classList.remove('on');
     for (const n of this.numbers) {
       n.left -= dt;

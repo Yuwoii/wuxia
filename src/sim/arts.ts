@@ -1,8 +1,9 @@
 import { angleDelta, clamp, lerp, dist2, yawTo } from './math';
 import { aimTarget, cut, enter } from './player';
-import { AIR, ART, ENEMIES, FINISH, FLASH, INTENT, JUMP, MANUAL, REEL, RISE, SHADOW, TICK, TREAD } from './tuning';
+import { AIR, ART, COMBO, ENEMIES, FINISH, FLASH, INTENT, JUMP, MANUAL, REEL, RISE, SHADOW, TICK, TREAD } from './tuning';
 import { NIGHT } from './twists';
 import type { Enemy, Input, PlayerState } from './types';
+import { WAY } from './ways';
 import type { World } from './world';
 
 /** The moves of a master: Ink Shadow, Rising Dragon, Last Stroke, Treading Snow and the great art. */
@@ -17,9 +18,18 @@ export function castShadow(w: World, by?: Enemy) {
   const e = by && by.state !== 'dead' ? by : aimTarget(w, 14, p.yaw);
   // 聽風譜: whoever only listens has longer.
   const away = e && Math.abs(angleDelta(w.look, yawTo(p.x, p.z, e.x, e.z))) > MANUAL.wind.away;
-  w.slow = SHADOW.slow * (away && w.manuals.has('liuwuxian') ? MANUAL.wind.share : 1);
+  const left = { x: p.fromX, y: p.y, z: p.fromZ };
+  const broken = w.follows('broken');
+  w.slow = broken ? 0 : SHADOW.slow * (away && w.manuals.has('liuwuxian') ? MANUAL.wind.share : 1);
   p.flash = SHADOW.open;
-  p.shadowWait = SHADOW.wait * w.bonus.shadowWait;
+  // Slow time never runs into the next, whatever shortens the wait.
+  p.shadowWait = Math.max(SHADOW.wait * w.bonus.shadowWait, w.slow + 1);
+  if (w.follows('burst')) w.burst = left;
+  if (w.follows('decoy')) w.decoy = { ...left, left: WAY.decoy.time };
+  if (broken && e) {
+    w.shake(e, WAY.broken);
+    if (e.state !== 'lifted' && e.poise >= ENEMIES[e.kind].poise) w.stagger(e);
+  }
   p.mark = e?.id ?? 0;
   p.qi = Math.min(w.realm.qi, p.qi + SHADOW.qi);
   w.gainIntent(INTENT.shadow);
@@ -79,7 +89,7 @@ export function startArt(w: World, input: Input, ready: boolean, yaw: number): b
   }
   if (p.wantAttack > 0 && ready && p.grounded) {
     const e = w.enemies.find((o) => w.kneels(o) && (REEL[o.kind] || p.finishWait <= 0 || w.rule === 'edgeless' || w.unseen(o)) && Math.abs(angleDelta(yaw, yawTo(p.x, p.z, o.x, o.z))) < 1.7
-      && dist2(p.x, p.z, o.x, o.z) < FINISH.reach + (w.manuals.has('lubushu') ? MANUAL.grave.reach : 0) + ENEMIES[o.kind].radius && Math.abs(o.y - p.y) < 1.5);
+      && dist2(p.x, p.z, o.x, o.z) < FINISH.reach + (w.manuals.has('lubushu') && !w.unseen(o) ? MANUAL.grave.reach : 0) + ENEMIES[o.kind].radius && Math.abs(o.y - p.y) < 1.5);
     const way = e && past(w, e);
     if (way) {
       p.finishWait = FINISH.wait;
@@ -113,7 +123,7 @@ export function startArt(w: World, input: Input, ready: boolean, yaw: number): b
         p.yaw = yawTo(p.x, p.z, next.x, next.z);
       }
       p.glide = next ? next.id : 0;
-      e.poise += TREAD.poise;
+      w.shake(e, TREAD.poise);
       e.alert = true;
       if (e.poise >= ENEMIES[e.kind].poise && e.state !== 'lifted') w.stagger(e);
       w.emit({ type: 'tread', enemy: e.id });
@@ -138,7 +148,7 @@ export function startArt(w: World, input: Input, ready: boolean, yaw: number): b
 /** Rising Dragon grows out of a cut when Strike stays down. */
 export function startRise(w: World) {
   const p = w.player;
-  if (p.held < RISE.hold || p.realm < RISE.realm || !p.grounded || p.onWater) return false;
+  if ((p.combo === COMBO.length - 1 && w.follows('held')) || p.held < RISE.hold || p.realm < RISE.realm || !p.grounded || p.onWater) return false;
   p.held = -9;
   const e = aimTarget(w, 4.5, p.yaw);
   if (e) p.yaw = yawTo(p.x, p.z, e.x, e.z);

@@ -58,6 +58,19 @@ export interface Player {
   rank: number;
   insight: number;
   vessels: Vessels;
+  /** Vessels whose great knot works, and the option chosen for each of the WAYS, or -1. */
+  circuit: number[];
+  ways: number[];
+  /** Seconds that the fifth stroke has been held back. */
+  charge: number;
+  /** The cut that a dodge has kept, and for how long. */
+  chain: number;
+  chainFor: number;
+  /** Seconds left to begin at the third stroke, and until a heavy blow can floor its owner again. */
+  quick: number;
+  mountainWait: number;
+  /** Seconds since the guard came down. */
+  guardRest: number;
   /** A fatal blow has been survived since the last rest. */
   clung: boolean;
   herbs: number;
@@ -132,6 +145,8 @@ export interface Enemy {
   rest: number;
   strafe: number;
   alert: boolean;
+  /** Seconds left in which it keeps its balance better, after kneeling. */
+  steady: number;
   /** Only lines, except around the moment it strikes and while it reels. */
   outline: boolean;
   /** How much its health was brought up to the player's realm. */
@@ -171,6 +186,9 @@ export interface Shot {
   radius: number;
   life: number;
   hit: number[];
+  /** A Crescent of the player's that a way may change: on its way out, coming back, or resting. */
+  way?: 'out' | 'back' | 'rest';
+  every?: number;
 }
 
 /** A bridge of ink, straight from a to b. It can be stood on and never stops anyone. */
@@ -201,7 +219,7 @@ export type GameEvent =
   | { type: 'block' } | { type: 'deflect'; x: number; y: number; z: number }
   | { type: 'jump'; second: boolean } | { type: 'land'; speed: number } | { type: 'plunge' }
   | { type: 'dodge' } | { type: 'splash'; x: number; z: number } | { type: 'sink' }
-  | { type: 'cast'; technique: number } | { type: 'ripple'; x: number; y: number; z: number }
+  | { type: 'cast'; technique: number } | { type: 'ripple'; x: number; y: number; z: number } | { type: 'inkburst'; x: number; y: number; z: number }
   | { type: 'heal' } | { type: 'noQi' }
   | { type: 'herb'; id: number } | { type: 'lotus'; id: number }
   | { type: 'essence'; amount: number } | { type: 'full' }
@@ -251,6 +269,8 @@ export interface Save {
   vessels?: Vessels;
   /** Levels deep that beaten regions are painted, or null for as they were. */
   depth?: number | null;
+  circuit?: number[];
+  ways?: number[];
   twist?: TwistId | null;
   /** The last few paintings, as region and twist. */
   recent?: string[];

@@ -31,7 +31,10 @@ export const REALMS: Realm[] = [
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
 export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
-export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7 };
+/** Blows are thrown back only by a guard that had been down for `rest` seconds, so that tapping it does nothing. A blow thrown back frees it at once. */
+export const GUARD = { deflect: 0.2, most: 0.28, rest: 0.35, leak: 0.25, qiPerDamage: 0.7 };
+/** After kneeling, bosses and masters keep their balance better for a while: seconds, and the share that still counts. */
+export const STEADY = { time: 4, share: 0.5 };
 /** Seconds the player can stand on water before sinking. */
 export const FLOAT = 1.5;
 export const FLIGHT = { cruise: 21, fast: 34 };

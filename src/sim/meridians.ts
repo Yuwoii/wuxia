@@ -1,3 +1,4 @@
+import { PER_TIER } from './cultivation';
 /**
  * The eight extraordinary vessels. Every level of the ladder gives one point, and 200 levels fill 8 vessels of 25.
  * Each realm opens one more vessel. Points can be taken back at any time and cost nothing to move.
@@ -58,13 +59,23 @@ export const VESSEL_TEXT: { each: string; ten: string; full: string }[] = [
   { each: '+2% technique damage', ten: 'Techniques cost a quarter less qi', full: 'Two lesser Crescents fly beside the first' },
   { each: '0.6% less damage taken', ten: 'More time to throw a blow back', full: 'A blow thrown back also wounds' },
   { each: '+3% qi', ten: 'Hits give half as much qi again', full: 'Qi comes back three times as fast' },
-  { each: '+2% to throwing foes off balance', ten: 'Foes kneel a third longer', full: 'A foe brought to its knees pulls down those around it' },
+  { each: '+2% to throwing foes off balance', ten: 'Foes kneel a third longer', full: 'A foe brought to its knees pulls down up to three around it' },
   { each: '+3% sword intent', ten: 'You rise from rest with a third of your intent', full: 'The great art leaves a third behind' },
   { each: '+3% damage out of an Ink Shadow', ten: 'More time to leave an Ink Shadow', full: 'Ink Shadow is ready twice as soon' },
 ];
 
-export function bonus(v: Vessels): Bonus {
-  const at = (i: number, n: number) => (v[i] ?? 0) >= n;
+/** The circuit 周天: the knot at 25 works only in vessels that lie on it. The tiers, counted from 0, that open its places. */
+export const CIRCUIT = [2, 5, 13];
+export const circuitPlaces = (rank: number) => CIRCUIT.filter((t) => rank >= t * PER_TIER).length;
+
+/** Keeps full vessels only, as many as there are places. Without a choice, the first full ones. */
+export function soundCircuit(c: unknown, v: Vessels, rank: number): number[] {
+  const full = v.flatMap((n, i) => (n >= VESSEL_MAX ? [i] : []));
+  return full.filter((i) => !Array.isArray(c) || c.includes(i)).slice(0, circuitPlaces(rank));
+}
+
+export function bonus(v: Vessels, circuit: number[] = []): Bonus {
+  const at = (i: number, n: number) => (v[i] ?? 0) >= n && (n < VESSEL_MAX || circuit.includes(i));
   const n = (i: number) => v[i] ?? 0;
   return {
     hp: 1 + 0.02 * n(0), mend: at(0, 10) ? 0.03 : 0, cling: at(0, 25),

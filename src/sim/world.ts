@@ -3,12 +3,13 @@ import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from '.
 import { REGIONS } from './regions';
 import { Land } from './terrain';
 import { isMaster, mastersOf, stepDuel, winDuel, type Duel, type ManualId, type MasterNpc } from './duels';
-import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
+import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, STEADY, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { atGate, edge, might, need as insightNeed, PER_TIER, RANKS, lesson, levelEffort, stepInto, TOP } from './cultivation';
+import { soundWays, WAY, WAYS, type WayId, wayOpen } from './ways';
 import { stepTrial, trialRadius, TRIALS } from './trials';
 import { BREATH, EDGELESS, FRESH, GUESTS, NATIVE, THUNDER, twistOf, type TwistId } from './twists';
-import { bonus, combine, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, type Bonus } from './meridians';
+import { bonus, circuitPlaces, combine, soundCircuit, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, type Bonus } from './meridians';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
 import { castShadow } from './arts';
 import { stepEnemy } from './enemies';
@@ -107,6 +108,9 @@ export class World {
   recent: string[] = [];
   /** This painting is not one of the last few. */
   fresh = false;
+  /** Where an Ink Shadow was left, to burst or to be fought. */
+  burst: { x: number; y: number; z: number } | null = null;
+  decoy: { x: number; y: number; z: number; left: number } | null = null;
   /** The Last Stroke under way was begun unseen. */
   sneaking = false;
   private thunder = THUNDER.every;
@@ -123,7 +127,7 @@ export class World {
     this.land = Land.of(REGIONS[save?.region ?? 'valley']);
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
-      hp: 0, qi: 0, realm: 0, essence: 0, rank: 0, insight: 0, vessels: noVessels(), clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
+      hp: 0, qi: 0, realm: 0, essence: 0, rank: 0, insight: 0, vessels: noVessels(), circuit: [], ways: WAYS.map(() => -1), charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
       wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
@@ -138,6 +142,8 @@ export class World {
       p.rank = clamp(Math.floor(save.rank ?? Math.max(RANKING.realm[p.realm], RANKING.floor[save.region ?? 'valley'])), 0, TOP);
       p.insight = Math.max(0, save.insight ?? 0);
       p.vessels = sound(save.vessels, p.rank);
+      p.circuit = soundCircuit(save.circuit, p.vessels, p.rank);
+      p.ways = soundWays(save.ways, p.rank);
       this.depth = save.depth ?? null;
       this.twist = twistOf(save.twist ?? null)?.id ?? null;
       this.fresh = save.fresh === true;
@@ -222,7 +228,7 @@ export class World {
 
   /** Works out again what realm, vessels and gifts give. Call it after a gift has changed. */
   measure() {
-    const b = combine(bonus(this.player.vessels), ...this.gifts.map((g) => g()));
+    const b = combine(bonus(this.player.vessels, this.player.circuit), ...this.gifts.map((g) => g()));
     const r = REALMS[this.player.realm];
     this.stats = { bonus: b, realm: { ...r, hp: Math.round(r.hp * b.hp), qi: Math.round(r.qi * b.qi) } };
   }
@@ -242,6 +248,7 @@ export class World {
     const v = this.player.vessels;
     if (vessel >= this.openVessels || this.inCombat) return;
     v[vessel] += Math.max(0, Math.min(n, this.points, VESSEL_MAX - v[vessel]));
+    this.relink();
     this.measure();
   }
 
@@ -255,12 +262,14 @@ export class World {
       if (v[least] >= VESSEL_MAX) break;
       v[least]++;
     }
+    this.relink();
     this.measure();
   }
 
   empty() {
     if (this.inCombat) return;
     this.player.vessels = noVessels();
+    this.relink();
     this.measure();
     this.player.hp = Math.min(this.player.hp, this.realm.hp);
     this.player.qi = Math.min(this.player.qi, this.realm.qi);
@@ -397,7 +406,7 @@ export class World {
     return {
       version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
       lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read], manuals: [...this.manuals],
-      rank: p.rank, insight: p.insight, vessels: [...p.vessels], depth: this.depth, twist: this.twist, recent: [...this.recent], fresh: this.fresh, deepest: { ...this.deepest },
+      rank: p.rank, insight: p.insight, vessels: [...p.vessels], circuit: [...p.circuit], ways: [...p.ways], depth: this.depth, twist: this.twist, recent: [...this.recent], fresh: this.fresh, deepest: { ...this.deepest },
     };
   }
 
@@ -559,7 +568,7 @@ export class World {
     const tough = deep ? Math.max(1, now.power / native.power) : 1;
     const maxHp = Math.round(ENEMIES[kind].hp * (1 + tier * TIER.hp) * tough);
     const e: Enemy = {
-      id: this.id(), kind, tier, rank: this.rankAt(kind, x, z), outline: kind === 'draft' || (this.rule === 'outline' && !plain), tough, brawn: deep ? Math.max(1, now.hp / native.hp) : 1, maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
+      id: this.id(), kind, tier, rank: this.rankAt(kind, x, z), steady: 0, outline: kind === 'draft' || (this.rule === 'outline' && !plain), tough, brawn: deep ? Math.max(1, now.hp / native.hp) : 1, maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
       state: 'idle', t: 0, hp: maxHp, poise: 0, attack: null, windup: 0, rest: 1, strafe: this.rng() < 0.5 ? 1 : -1, alert: false, dash: 0,
     };
     this.enemies.push(e);
@@ -612,6 +621,7 @@ export class World {
     p.qi = this.realm.qi;
     this.takenHerbs.clear();
     this.enemies = [];
+    this.burst = this.decoy = null;
     this.strikes = [];
     this.shots = [];
     for (const s of this.region.spawns) this.spawn(this.rule === 'guests' ? (GUESTS[s.kind] ?? s.kind) : s.kind, s.x, s.z);
@@ -626,8 +636,14 @@ export class World {
     if (p.essence >= need) this.emit({ type: 'full' });
   }
 
-  /** `sure` also hits those that a blade would pass through. */
-  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false) {
+  /** Takes balance from a foe. One that already kneels has none to lose, and so gets up again. */
+  shake(e: Enemy, poise: number) {
+    if (e.state === 'stagger') return;
+    e.poise += poise * (e.steady > 0 ? STEADY.share : 1);
+  }
+
+  /** `sure` also hits those that a blade would pass through. `quiet` is for what goes on by itself: it neither stops the world nor feeds the player. */
+  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false, quiet = false) {
     if (e.state === 'dead') return;
     if (!sure && !solid(e)) {
       e.alert = true;
@@ -639,13 +655,13 @@ export class World {
     const dealt = Math.max(1, Math.round(damage * this.realm.power * edge(this.player.rank, e.rank) * (down ? 1.35 * this.bonus.kneeling : this.rule === 'edgeless' && !sure ? EDGELESS.share : 1) * (0.92 + this.rng() * 0.16)));
     e.hp -= dealt;
     e.alert = true;
-    e.poise += poise * this.bonus.poise * (this.rule === 'edgeless' ? EDGELESS.poise : 1);
+    this.shake(e, poise * this.bonus.poise * (this.rule === 'edgeless' ? EDGELESS.poise : 1));
     if (e.state === 'lifted') e.vy = Math.max(e.vy, AIR.lift);
-    this.gainIntent(INTENT.hit);
+    if (!quiet) this.gainIntent(INTENT.hit);
     const killed = e.hp <= 0;
     if (killed && e === this.duel?.enemy) winDuel(this);
     this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, shown: dealt * might(e.rank), heavy, enemy: e.id, killed });
-    this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
+    if (!quiet || killed) this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
     if (killed) {
       e.state = 'dead';
       e.t = 0;
@@ -669,7 +685,7 @@ export class World {
   /** What the rule of this painting does with one who fell. */
   private afterFall(e: Enemy, boss: boolean) {
     const p = this.player;
-    if (this.rule === 'breath') {
+    if (this.rule === 'breath' && e.kind !== 'droplet') {
       p.qi = Math.min(this.realm.qi, p.qi + BREATH.qi);
       if (p.state !== 'dead') p.hp = Math.min(this.realm.hp, p.hp + this.realm.hp * BREATH.hp);
     }
@@ -695,13 +711,19 @@ export class World {
     e.leap = undefined;
     e.t = 0;
     e.poise = 0;
+    if (e === this.boss?.enemy || isMaster(e.kind)) e.steady = STEADY.time;
     e.attack = null;
     e.dash = 0;
     this.dropStrikes(e.id);
     this.emit({ type: 'stagger', enemy: e.id });
     if (this.bonus.topple && upright && !this.toppling) {
       this.toppling = true;
-      for (const o of this.enemies) if (o !== e && o.state !== 'dead' && o.state !== 'stagger' && o.state !== 'lifted' && !REEL[o.kind] && !isMaster(o.kind) && dist2(o.x, o.z, e.x, e.z) < 5) this.stagger(o);
+      const near = this.enemies.filter((o) => o !== e && o.state !== 'dead' && o.state !== 'stagger' && o.state !== 'lifted' && !REEL[o.kind] && !isMaster(o.kind) && dist2(o.x, o.z, e.x, e.z) < 5);
+      for (const o of near.sort((a, b) => dist2(a.x, a.z, e.x, e.z) - dist2(b.x, b.z, e.x, e.z)).slice(0, 3)) {
+        this.stagger(o);
+        // They are up again in half the time.
+        o.t = 0.45 * this.bonus.kneel;
+      }
       this.toppling = false;
     }
   }
@@ -827,6 +849,8 @@ export class World {
     }
     this.look = input.yaw;
     this.slow -= TICK;
+    if (this.burst && this.slow <= 0) this.burstInk(this.burst);
+    if (this.decoy && (this.decoy.left -= TICK * this.pace) <= 0) this.decoy = null;
     stepPlayer(this, input, TICK);
     const pace = TICK * this.pace;
     for (const b of [...this.painted]) if ((b.t += TICK) > (b.life ?? PAINT.life)) this.fade(b);
@@ -900,6 +924,61 @@ export class World {
     }
   }
 
+  /** Has the player settled on this way? */
+  follows(id: WayId) {
+    return this.player.ways.some((n, i) => n >= 0 && WAYS[i].options[n].id === id);
+  }
+
+  /** Settles on a way, or on none with -1. */
+  chooseWay(i: number, option: number) {
+    if (this.inCombat || !wayOpen(i, this.player.rank)) return;
+    this.player.ways[i] = option;
+  }
+
+  /** Ways that are open and still wait for a choice. */
+  get waysWaiting() {
+    return this.player.ways.filter((n, i) => n < 0 && wayOpen(i, this.player.rank)).length;
+  }
+
+  /** Puts a full vessel on the circuit or takes it off. With no place left, the oldest makes room. */
+  link(vessel: number) {
+    const p = this.player;
+    const places = circuitPlaces(p.rank);
+    if (this.inCombat || p.vessels[vessel] < VESSEL_MAX || !places) return;
+    p.circuit = p.circuit.includes(vessel) ? p.circuit.filter((i) => i !== vessel) : [...p.circuit, vessel].slice(-places);
+    this.measure();
+  }
+
+  /** After points have moved: only full vessels stay on, and one that is full takes a free place. */
+  private relink() {
+    const p = this.player;
+    p.circuit = p.circuit.filter((i) => p.vessels[i] >= VESSEL_MAX);
+    for (const [i, n] of p.vessels.entries()) if (n >= VESSEL_MAX && !p.circuit.includes(i) && p.circuit.length < circuitPlaces(p.rank)) p.circuit.push(i);
+  }
+
+  /** Whom a foe takes for the player: common ones are fooled by a shadow that was left behind. */
+  seenBy(e: Enemy): Player {
+    const { decoy, player } = this;
+    if (!decoy || e === this.boss?.enemy || isMaster(e.kind) || dist2(e.x, e.z, decoy.x, decoy.z) > WAY.decoy.reach) return player;
+    return { ...player, x: decoy.x, y: decoy.y, z: decoy.z };
+  }
+
+  private burstInk(at: { x: number; y: number; z: number }) {
+    this.burst = null;
+    this.emit({ type: 'inkburst', ...at });
+    for (const e of [...this.enemies]) if (dist2(e.x, e.z, at.x, at.z) < WAY.burst.size + ENEMIES[e.kind].radius && Math.abs(e.y - at.y) < 3) this.hitEnemy(e, WAY.burst.damage * this.bonus.flash, WAY.burst.poise, true, false, true);
+  }
+
+  /** A Crescent whose flight is over may turn back or come to rest. */
+  private turnShot(s: Shot) {
+    if (s.way !== 'out') return;
+    if (this.follows('back')) Object.assign(s, { way: 'back', life: WAY.back.life, hit: [], damage: s.damage * WAY.back.share, poise: s.poise * WAY.back.share });
+    else if (this.follows('stay')) {
+      for (const o of this.shots) if (o.way === 'rest') o.life = 0;
+      Object.assign(s, { way: 'rest', life: WAY.stay.life, vx: 0, vz: 0, every: 0, damage: WAY.stay.damage * this.bonus.art, poise: WAY.stay.poise });
+    }
+  }
+
   private stepShots(slowed: number) {
     const p = this.player;
     for (const s of this.shots) {
@@ -908,13 +987,25 @@ export class World {
       s.x += s.vx * dt;
       s.y += s.vy * dt;
       s.z += s.vz * dt;
+      if (s.way === 'back') {
+        const yaw = yawTo(s.x, s.z, p.x, p.z);
+        [s.vx, s.vz] = [Math.sin(yaw) * 27, Math.cos(yaw) * 27];
+        if (dist2(s.x, s.z, p.x, p.z) < 1) s.life = 0;
+      }
+      if (s.way === 'rest' && (s.every! -= dt) <= 0) {
+        s.every = WAY.stay.every;
+        s.hit = [];
+      }
+      const broad = s.way === 'out' && s.radius >= WAY.broad.radius;
+      if (broad) for (const o of this.shots) if (!o.friendly && dist2(o.x, o.z, s.x, s.z) < s.radius && Math.abs(o.y - s.y) < 2) o.life = 0;
       if (s.friendly) {
-        for (const e of this.enemies) {
+        for (const e of [...this.enemies]) {
           if (e.state === 'dead' || s.hit.includes(e.id)) continue;
           const def = ENEMIES[e.kind];
           if (dist2(e.x, e.z, s.x, s.z) < s.radius + def.radius && s.y > e.y - 0.8 && s.y < e.y + def.height + 0.8) {
             s.hit.push(e.id);
-            this.hitEnemy(e, s.damage, s.poise, false);
+            this.hitEnemy(e, s.damage, s.poise, false, false, s.way === 'rest');
+            if (s.way === 'out' && this.follows('stay')) this.turnShot(s);
             if (s.kind === 'arrow') s.life = 0;
           }
         }
@@ -929,7 +1020,8 @@ export class World {
           s.life = 2;
         } else if (result !== 'missed') s.life = 0;
       }
-      if (s.life > 0 && s.kind !== 'sword' && this.floor(s.x, s.z, s.y + 30) > s.y + 0.1 && this.blocked(s.x, s.z, s.y - 0.4, 0.2)) s.life = 0;
+      if (s.life <= 0) this.turnShot(s);
+      if (s.life > 0 && s.kind !== 'sword' && !broad && this.floor(s.x, s.z, s.y + 30) > s.y + 0.1 && this.blocked(s.x, s.z, s.y - 0.4, 0.2)) s.life = 0;
       if (s.kind === 'sword' && s.y < this.floor(s.x, s.z, s.y + 1)) s.life = 0;
     }
     this.shots = this.shots.filter((s) => s.life > 0);

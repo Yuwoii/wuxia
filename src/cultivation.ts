@@ -1,9 +1,10 @@
 import { GRADES, INKS, LEVEL_HAN, TIERS, TREASURES, VESSELS, WORDS } from './lore/ranks';
 import { FOES } from './lore/names';
 import { atGate, count, edge, LEVELS, need, place, PER_TIER, shown, spell, TOP } from './sim/cultivation';
-import { KNOTS, spent, VESSEL_MAX, VESSEL_TEXT } from './sim/meridians';
+import { CIRCUIT, circuitPlaces, KNOTS, spent, VESSEL_MAX, VESSEL_TEXT } from './sim/meridians';
 import { REALMS } from './sim/tuning';
 import { FRESH, TWISTS, type TwistId, twistOf } from './sim/twists';
+import { WAYS, wayOpen } from './sim/ways';
 import type { World } from './sim/world';
 
 /** The cultivation screen in the pause menu: where the player stands on the ladder, the vessels, and how deep the region is painted. */
@@ -49,15 +50,25 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
 
   const pips = Array.from({ length: LEVELS }, (_, l) => `<i>${[0, 1, 2].map((g) => `<u class="${l * 3 + g < p.rank % PER_TIER ? 'on' : l === level && g === grade ? 'on now' : ''}"></u>`).join('')}</i>`).join('');
 
+  const places = circuitPlaces(p.rank);
+  const nextPlace = CIRCUIT[places];
+  const ways = WAYS.map((way, i) => {
+    if (!wayOpen(i, p.rank)) return `<div class="way shut">${zh(way.han)} ${way.move}<small>Opens with ${TIERS[way.tier].name}</small></div>`;
+    const chosen = way.options[p.ways[i]];
+    return `<div class="way"><div>${zh(way.han)} ${way.move}</div><div class="rules">${way.options.map((o, k) => `<button data-key="way${i}${k}" data-way="${i}" data-n="${k}" aria-pressed="${p.ways[i] === k}" ${w.inCombat ? 'disabled' : ''}>${zh(o.han)}<small>${o.name}</small></button>`).join('')}</div>
+      ${chosen ? `<p>${chosen.rule}.</p>` : `<ul>${way.options.map((o) => `<li><b>${o.name}.</b> ${o.rule}.</li>`).join('')}</ul>`}</div>`;
+  }).join('');
+
   const rows = VESSELS.map((v, i) => {
     const open = i < w.openVessels;
     const n = p.vessels[i];
     const t = VESSEL_TEXT[i];
     if (!open) return `<div class="vessel shut"><div>${zh(v.han)} ${v.name}<small>Opens with ${REALMS[i].name}</small></div></div>`;
-    const knots = [t.ten, t.full].map((text, k) => `<li class="${n >= KNOTS[k] ? 'on' : ''}">At ${KNOTS[k]}: ${text}</li>`).join('');
+    const on = p.circuit.includes(i);
+    const knots = [t.ten, t.full].map((text, k) => `<li class="${n >= KNOTS[k] && (!k || on) ? 'on' : ''}">At ${KNOTS[k]}${k ? ', on the circuit' : ''}: ${text}</li>`).join('');
     const no = w.inCombat || !w.points || n >= VESSEL_MAX ? 'disabled' : '';
-    return `<div class="vessel"><div>${zh(v.han)} ${v.name} <em>${n} of ${VESSEL_MAX}</em><small>${t.each} a point</small><div class="flow"><i style="transform:scaleX(${n / VESSEL_MAX})"></i></div><ul>${knots}</ul></div>
-      <span><button data-key="one${i}" data-fill="${i}" data-n="1" ${no} aria-label="One point into ${v.name}">+1</button><button data-key="five${i}" data-fill="${i}" data-n="5" ${no} aria-label="Five points into ${v.name}">+5</button></span></div>`;
+    return `<div class="vessel"><div>${zh(v.han)} ${v.name} <em>${n} of ${VESSEL_MAX}</em><small>${t.each} a point</small><div class="flow"><i style="transform:scaleX(${n / VESSEL_MAX})"></i></div><ul>${knots}</ul>${n >= VESSEL_MAX && places ? `<button class="link" data-key="link${i}" data-link="${i}" aria-pressed="${on}" ${w.inCombat ? 'disabled' : ''}>${on ? 'On the circuit' : 'Put on the circuit'}</button>` : ''}</div>
+      <span class="add"><button data-key="one${i}" data-fill="${i}" data-n="1" ${no} aria-label="One point into ${v.name}">+1</button><button data-key="five${i}" data-fill="${i}" data-n="5" ${no} aria-label="Five points into ${v.name}">+5</button></span></div>`;
   }).join('');
 
   root.innerHTML = `
@@ -71,14 +82,27 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     <h3>Twenty tiers ${zh('二十階')}</h3>
     <p>${TREASURES[treasure].says} This tier is ${INKS[tier % 5].name} ink ${zh(INKS[tier % 5].han)}. Every tier is ten times the might of the one below.</p>
     <div class="tiers">${chips}</div>
+    <h3>Ways ${zh('道')}</h3>
+    <p>One of three for each move. ${w.waysWaiting ? `<strong>${w.waysWaiting === 1 ? 'One waits' : `${w.waysWaiting} wait`} for your choice.</strong> ` : ''}Change them whenever no enemy is near.</p>
+    <div class="ways">${ways}</div>
     <h3>Eight vessels ${zh(WORDS.vessels)}</h3>
     <p>Every level gives a point. <strong>${w.points} to spend.</strong> ${w.inCombat ? 'They are held fast while enemies are near.' : 'Taking them back is free.'}</p>
+    <p>Circuit ${zh('周天')}: ${places ? `${p.circuit.length} of ${places} ${places === 1 ? 'place' : 'places'} taken. A full vessel shows its greatest gift only there.` : 'full vessels show their greatest gift there.'}${nextPlace === undefined ? '' : ` ${places ? 'Another' : 'The first'} place opens with ${TIERS[nextPlace].name}.`}</p>
     <div class="row small"><button class="second" data-key="even" data-even ${w.points && !w.inCombat ? '' : 'disabled'}>Spread evenly</button><button class="second" data-key="empty" data-empty ${spent(p.vessels) && !w.inCombat ? '' : 'disabled'}>Take all back</button></div>
     <div class="vessels">${rows}</div>
     <h3>Depth of the painting ${zh(WORDS.depth)}</h3><div class="depth"></div>`;
 
   root.querySelectorAll<HTMLElement>('[data-fill]').forEach((b) => (b.onclick = () => {
     w.fill(Number(b.dataset.fill), Number(b.dataset.n));
+    again();
+  }));
+  root.querySelectorAll<HTMLElement>('[data-way]').forEach((b) => (b.onclick = () => {
+    const [i, n] = [Number(b.dataset.way), Number(b.dataset.n)];
+    w.chooseWay(i, p.ways[i] === n ? -1 : n);
+    again();
+  }));
+  root.querySelectorAll<HTMLElement>('[data-link]').forEach((b) => (b.onclick = () => {
+    w.link(Number(b.dataset.link));
     again();
   }));
   root.querySelector<HTMLElement>('[data-even]')!.onclick = () => {

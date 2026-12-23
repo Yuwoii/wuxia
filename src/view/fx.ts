@@ -572,6 +572,12 @@ export class Effects {
           this.mist(e.x, e.y, e.z, 16, PAPER, 1.8, 6);
           this.shake = Math.max(this.shake, 0.35);
           break;
+        case 'inkburst':
+          this.ring(e.x, e.y + 0.4, e.z, 3.5, 0.45, INK);
+          this.splat(e.x, e.y + 0.9, e.z, 34, INK, 8, 0.6, 5);
+          this.mist(e.x, e.y + 0.5, e.z, 10, INK, 1.3, 3);
+          this.shake = Math.max(this.shake, 0.25);
+          break;
         case 'sweep': {
           this.ring(p.x, p.y + 0.9, p.z, 4.8, 0.45, INK);
           this.ring(p.x, p.y + 1, p.z, 3.4, 0.35, VERMILION);
@@ -752,8 +758,9 @@ export class Effects {
       o.position.set(s.x, s.y, s.z);
       const flat = Math.hypot(s.vx, s.vz);
       if (s.kind === 'crescent') {
-        o.rotation.set(0, Math.atan2(s.vx, s.vz), 0.22, 'YXZ');
-        o.scale.setScalar(1.15);
+        // One that rests turns where it stands.
+        o.rotation.set(0, s.way === 'rest' ? s.life * 14 : Math.atan2(s.vx, s.vz), s.way === 'rest' ? 0 : 0.22, 'YXZ');
+        o.scale.setScalar(s.way === 'rest' ? 0.8 : s.friendly ? (1.15 * s.radius) / 1.3 : 1.15);
         if (rand() < 0.6) this.drops.add({ x: s.x + spread(0.8), y: s.y, z: s.z + spread(0.8), size: 0.35, life: 0.3, alpha: 0.7 });
       } else o.rotation.set(-Math.atan2(s.vy, flat), Math.atan2(s.vx, s.vz), 0, 'YXZ');
       if (s.kind === 'orb' && rand() < 0.5) this.drops.add({ x: s.x, y: s.y, z: s.z, size: 0.4, life: 0.35, color: INK, alpha: 0.6 });
