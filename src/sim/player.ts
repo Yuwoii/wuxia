@@ -69,6 +69,8 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
     if (p.guardAge < GUARD.deflect + w.bonus.deflect) {
       p.qi = Math.min(w.realm.qi, p.qi + 12);
       p.safeTime = 0.12;
+      p.weave = 0;
+      p.carry = GUARD.carry;
       w.gainIntent(INTENT.deflect);
       w.freeze = 0.09;
       w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8 });
@@ -235,6 +237,10 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.paintWait -= dt;
   p.safeTime -= dt;
   p.guardAge += dt;
+  p.weave -= dt;
+  p.carry -= dt;
+  const raise = input.guard && !p.guarding;
+  p.guarding = input.guard;
   p.flash -= dt;
   p.shadowWait -= dt;
   p.finishWait -= dt;
@@ -325,13 +331,13 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     if (wish > 0.05) p.yaw = wishYaw;
     enter(p, 'move');
     w.emit({ type: 'jump', second });
-  } else if (p.wantAttack > 0 && free) {
+  } else if (p.wantAttack > 0 && free && p.weave <= 0) {
     p.wantAttack = 0;
     if (!p.grounded && p.y - w.floor(p.x, p.z, p.y) > 1.6) {
       enter(p, 'plunge');
       p.vy = -PLUNGE.speed;
       w.emit({ type: 'plunge' });
-    } else startCut(w, wishYaw, 0);
+    } else startCut(w, wishYaw, p.carry > 0 ? p.next : 0);
   } else if (input.technique > 0 && (free || canCancel)) {
     if (input.technique <= p.realm) {
       const cost = w.techniqueCost(input.technique);
@@ -365,7 +371,12 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     enter(p, 'heal');
   } else if (input.interact && free && p.grounded) {
     w.interact();
-  } else if (p.state === 'move' && input.guard && p.grounded) {
+  } else if ((p.state === 'move' ? input.guard : p.state === 'attack' && raise) && p.grounded) {
+    // Out of a cut, the forms go on after a deflection from where they were.
+    const cut = p.state === 'attack';
+    p.weave = cut ? GUARD.weave : 0;
+    p.next = cut ? (p.combo + (p.done ? 1 : 0)) % COMBO.length : 0;
+    p.carry = 0;
     enter(p, 'guard');
     p.guardAge = 0;
     const target = aimTarget(w, 12, wishYaw);

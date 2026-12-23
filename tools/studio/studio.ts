@@ -66,7 +66,7 @@ export interface Shot {
 
 const player = (o: Partial<Player>): Player => ({
   x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, grounded: true, onWater: false, state: 'move', t: 0, hp: 100, qi: 0, realm: 0, essence: 0, rank: 0, insight: 0, vessels: [], clung: false, herbs: 0,
-  combo: 0, technique: 0, jumps: 0, guardAge: 0, sprinting: false, wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
+  combo: 0, technique: 0, jumps: 0, guardAge: 0, guarding: false, weave: 0, next: 0, carry: 0, sprinting: false, wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
   fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, finishWait: 0, intent: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, ...o,
 });
 

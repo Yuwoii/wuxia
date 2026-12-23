@@ -111,6 +111,20 @@ describe('hidden masters', () => {
     expect(run(w, 0.1)).toContain('duelLost');
   });
 
+  it('hold their ground, so that nobody loses by driving them back', () => {
+    for (const m of MASTERS) {
+      const { w } = visit(m.id);
+      ask(w);
+      ask(w);
+      const { duel } = w;
+      const e = duel!.enemy;
+      Object.assign(e, { x: duel!.x + DUEL.hold + 6, rest: 99 });
+      w.player.safeTime = 99;
+      w.step(idleInput());
+      expect(Math.hypot(e.x - duel!.x, e.z - duel!.z)).toBeLessThan(DUEL.hold + 0.01);
+    }
+  });
+
   it('use every move they have', () => {
     for (const id of ids) {
       const { w, p, npc } = visit(id);

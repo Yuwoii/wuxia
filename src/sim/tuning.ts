@@ -31,7 +31,8 @@ export const REALMS: Realm[] = [
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
 export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
-export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7 };
+/** `weave`: how long a guard raised out of a cut keeps the sword from the next one. `carry`: how long after a deflection the forms go on. */
+export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7, weave: 0.22, carry: 0.6 };
 /** Seconds the player can stand on water before sinking. */
 export const FLOAT = 1.5;
 export const FLIGHT = { cruise: 21, fast: 34 };
@@ -303,8 +304,8 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
 };
 
 /** Seconds on the knees after losing all poise, where it is not the usual 0.9. */
-/** Duels with hidden masters. `leave` is how far a guest may back off, `mercy` the share of health after a defeat, `bow` the seconds before the book changes hands. */
-export const DUEL = { leave: 26, mercy: 0.5, bow: 2.6 };
+/** Duels with hidden masters. `leave` is how far a guest may back off, `hold` how far a master can be driven, `mercy` the share of health after a defeat, `bow` the seconds before the book changes hands. */
+export const DUEL = { leave: 26, hold: 15, mercy: 0.5, bow: 2.6 };
 /** What the manuals add to the moves they are about. */
 export const MANUAL = {
   /** The fifth cut goes all the way round. */
