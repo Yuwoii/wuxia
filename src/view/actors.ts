@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import { clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
-import { COMBO, DODGE, ENEMIES, HEAL, TECHNIQUES } from '../sim/tuning';
+import { COMBO, DODGE, ENEMIES, HEAL, REEL, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
-import type { World } from '../sim/world';
+import { solid, type World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
+import { Blot } from './inkfolk';
 import { inkMaterial } from './ink';
+import { box, join, paint } from './shapes';
 import * as P from './poses';
 import { Wolf } from './wolf';
 
@@ -186,13 +188,32 @@ const MOVES: Record<string, [string, string]> = {
   slash: ['raise', 'chop'], lunge: ['coil', 'stab'], thrust: ['coil', 'stab'], shoot: ['draw', 'loose'], sweep: ['wind', 'sweep'],
   hook: ['aim', 'hook'], reap: ['gauge', 'reap'], douse: ['lift', 'douse'],
   lance: ['coil', 'stab'], wheel: ['furlPole', 'wheel'], toll: ['hush', 'toll'], lamps: ['call', 'fall'],
+  stamp: ['hoist', 'stamp'], shove: ['wind', 'sweep'], echo: ['vanish', 'appear'], stroke: ['consider', 'stroke'],
+  cut: ['cutCopy', 'cutBlow'], cut1: ['cut1Copy', 'cut1Blow'], cut2: ['cut2Copy', 'cut2Blow'], crescent: ['crescentCopy', 'crescentBlow'], ripple: ['rippleCopy', 'rippleBlow'],
   slam: ['heave', 'crash'], rain: ['heave', 'crash'], cross: ['heave', 'crash'], spit: ['gather', 'cast'], swirl: ['furl', 'unfurl'],
 };
 
-const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1.95, wraith: 1.12, snuffer: 1.22, lastlamp: 1.6 };
+const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1.95, wraith: 1.12, snuffer: 1.22, lastlamp: 1.6, sealer: 1.95, copyist: 1.6 };
+/** Attacks that look different in other hands. */
+const OWN: Partial<Record<Enemy['kind'], Record<string, [string, string]>>> = {
+  lastlamp: { sweep: MOVES.reap }, copyist: { rain: ['rainCopy', 'rainBlow'] },
+};
+/** How those end who do not fall down. */
+const ENDS: Partial<Record<Enemy['kind'], string>> = { lastlamp: 'kneel', copyist: 'sit' };
+
+/** A low desk with one sheet on it, and one line on the sheet. */
+function deskGeometry() {
+  const [y, z, wood] = [0.44, 0.66, '#4a2f28'];
+  const parts = [paint(box(1.05, 0.035, 0.42, 0, y - 0.018, z), wood)];
+  for (const s of [-1, 1]) parts.push(paint(box(0.05, y - 0.03, 0.36, s * 0.44, (y - 0.03) / 2, z), wood), paint(box(0.04, 0.045, 0.42, s * 0.52, y, z), wood));
+  parts.push(paint(box(0.56, 0.006, 0.3, 0.02, y + 0.004, z), '#f1efe8'), paint(box(0.36, 0.006, 0.034, 0.02, y + 0.008, z), '#101116'));
+  parts.push(paint(box(0.12, 0.03, 0.17, -0.4, y + 0.015, z), '#23252c'));
+  return join(parts);
+}
 
 export class PersonActor {
   readonly figure: Figure;
+  private desk: THREE.Mesh | null = null;
   private phase = Math.random() * 6;
   private flash = 0;
 
@@ -219,26 +240,29 @@ export class PersonActor {
       blend = fade;
     };
     f.draw = -1;
-    // Her pole is swept like the snuffer's.
-    const moves = MOVES[e.kind === 'lastlamp' && attack === 'sweep' ? 'reap' : attack] ?? MOVES.slash;
+    const moves = OWN[e.kind]?.[attack] ?? MOVES[attack] ?? MOVES.slash;
+    const ends = ENDS[e.kind];
     if (e.state === 'windup') {
       const k = e.t / e.windup;
       play(moves[0], k, 0.16);
       if (attack === 'shoot') f.draw = smooth(0.28, 0.7, k);
-    } else if (e.state === 'recover') play(moves[1], e.t / e.attack!.recover, 0.05);
-    else if (e.state === 'stagger') {
-      play('reel', e.t / (e.kind === 'abbot' || e.kind === 'lastlamp' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9), 0.06);
+    } else if (e.state === 'recover') {
+      // A cut that runs on into the next keeps its own pace.
+      const { recover } = e.attack!;
+      play(moves[1], e.t / (attack.startsWith('cut') ? Math.max(recover, 0.45) : recover), 0.05);
+    } else if (e.state === 'stagger') {
+      play('reel', e.t / (REEL[e.kind] ?? 0.9), 0.06);
       if (f.hangs) [o[P.at.bx], o[P.at.by], o[P.at.bz]] = [-0.35, 0.9, 0.3];
     } else if (e.state === 'dead') {
-      if (e.kind === 'lastlamp') play('kneel', e.t / 1.6, 0.2);
+      if (ends) play(ends, e.t / 1.6, 0.2);
       else play('dead', e.t / 0.9, 0.08);
       plant = false;
     } else if (speed > 0.4 && !ghost) {
       this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
       const ready = P.READY[e.kind];
-      P.gait(o, this.phase, speed, e.kind === 'guardian' ? 'heavy' : e.kind === 'archer' ? 'free' : 'armed');
-      if (f.hangs) {
-        // A long pole would drag on the ground behind a runner.
+      P.gait(o, this.phase, speed, e.kind === 'guardian' || e.kind === 'sealer' ? 'heavy' : e.kind === 'archer' ? 'free' : 'armed');
+      if (f.hangs || e.kind === 'sealer') {
+        // A long pole would drag on the ground behind a runner, and a seal is not swung.
         const carried = e.alert && ready ? ready : P.STAND[e.kind];
         for (let i = P.at.rx; i < P.at.rfx; i++) o[i] = carried[i];
       }
@@ -267,10 +291,26 @@ export class PersonActor {
     }
     f.group.position.set(e.x, e.y + (ghost ? 0.35 + Math.sin(time * 1.8 + e.id) * 0.15 : 0), e.z);
     f.group.rotation.y = e.yaw;
-    if (e.state === 'dead' && e.kind !== 'lastlamp') f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
+    if (e.state === 'dead' && !ends) f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
     this.flash = Math.max(0, this.flash - dt * 7);
     f.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
+    if (e.kind === 'draft') {
+      // Filled in for as long as he can be cut.
+      f.solid.value = damp(f.solid.value, solid(e) ? 1 : 0, 22, dt);
+      f.mesh.castShadow = f.solid.value > 0.5;
+    }
+    if (e.kind === 'copyist' && e.state === 'dead') {
+      if (!this.desk) f.group.add((this.desk = new THREE.Mesh(deskGeometry(), inkMaterial({ vertexColors: true, wash: 0.2 }))));
+      this.desk.castShadow = true;
+      this.desk.scale.setScalar(Math.max(0.001, smooth(0.9, 1.7, e.t)));
+    }
     f.update(dt, time, action, blend, plant);
+  }
+
+  dispose() {
+    this.desk?.geometry.dispose();
+    (this.desk?.material as THREE.Material | undefined)?.dispose();
+    this.figure.dispose();
   }
 }
 
@@ -298,12 +338,12 @@ export class WolfActor {
   }
 }
 
-/** Things that hang in the air. The rules keep them on the ground, and they are lifted here. */
-export class DriftActor {
-  readonly body: Moth | Husk;
+/** Things without a skeleton of ours. The rules keep them on the ground, and those that fly or leap are lifted here. */
+export class CreatureActor {
+  readonly body: Moth | Husk | Blot;
   private flash = 0;
-  constructor(kind: 'moth' | 'husk') {
-    this.body = kind === 'moth' ? new Moth() : new Husk();
+  constructor(kind: 'moth' | 'husk' | 'blot' | 'droplet') {
+    this.body = kind === 'moth' ? new Moth() : kind === 'husk' ? new Husk() : new Blot(kind === 'blot' ? 1.15 : 0.69);
   }
   hit() {
     this.flash = 1;
@@ -316,10 +356,10 @@ export class DriftActor {
   }
 }
 
-type EnemyActor = PersonActor | WolfActor | DriftActor;
+type EnemyActor = PersonActor | WolfActor | CreatureActor;
 export const actorFor = (kind: Enemy['kind']): EnemyActor =>
-  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' ? new DriftActor(kind) : new PersonActor(kind);
-export const bodyOf = (a: EnemyActor) => (a instanceof WolfActor ? a.wolf : a instanceof DriftActor ? a.body : a.figure);
+  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' || kind === 'blot' || kind === 'droplet' ? new CreatureActor(kind) : new PersonActor(kind);
+export const bodyOf = (a: EnemyActor) => (a instanceof WolfActor ? a.wolf : a instanceof CreatureActor ? a.body : a.figure);
 
 /** Every living thing on screen, kept in step with the simulation. */
 export class Actors {
@@ -369,7 +409,7 @@ export class Actors {
       if (seen.has(id)) continue;
       const g = bodyOf(a);
       this.group.remove(g.group);
-      g.dispose();
+      (a instanceof PersonActor ? a : g).dispose();
       this.enemies.delete(id);
     }
     for (const n of this.people) {

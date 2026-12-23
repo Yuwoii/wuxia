@@ -20,7 +20,7 @@ export interface Outfit {
   skirt?: number;
   /** Width of the sleeves: 0 is tied at the wrist, 1 is very wide. */
   sleeve?: number;
-  hat?: 'straw' | 'hood' | 'scarf';
+  hat?: 'straw' | 'hood' | 'scarf' | 'scholar';
   /** Cloth of a scarf tied over the hair. */
   scarf?: string;
   hairStyle?: 'knot' | 'long' | 'bald' | 'short';
@@ -30,7 +30,9 @@ export interface Outfit {
   /** Cloth over the mouth. */
   mask?: string;
   /** What the hands hold: a weapon or a tool. */
-  weapon?: 'sabre' | 'bow' | 'staff' | 'brush' | 'lamp' | 'coldlamp' | 'tray' | 'snuffer';
+  weapon?: 'sabre' | 'bow' | 'staff' | 'brush' | 'lamp' | 'coldlamp' | 'tray' | 'snuffer' | 'sword' | 'longbrush' | 'seal';
+  /** Drawn in charcoal, with nothing between the lines. */
+  sketch?: boolean;
   apron?: string;
   /** Rope carried over one shoulder. */
   coil?: string;
@@ -41,6 +43,8 @@ export interface Outfit {
   bulk?: number;
   /** Ink that has soaked up from the hem and the cuffs. */
   stain?: string;
+  /** How far up the stain has climbed, 0 to 1. */
+  soak?: number;
   /** The hem hangs in rags. */
   torn?: boolean;
   beads?: string;
@@ -204,7 +208,7 @@ function person(o: Outfit) {
   const mixed = new THREE.Color();
   const border = 1 - 0.045 / long;
   skirt(0, long, (v, u) => {
-    if (o.stain) return mixed.copy(robe).lerp(stain, smooth(0.45, 1, v + Math.sin(u * 31) * 0.09 + Math.sin(u * 83) * 0.05));
+    if (o.stain) return mixed.copy(robe).lerp(stain, smooth(0.45 - (o.soak ?? 0) * 0.25, 1 - (o.soak ?? 0) * 0.35, v + Math.sin(u * 31) * 0.09 + Math.sin(u * 83) * 0.05));
     return v > border - 0.03 || u < 0.01 || u > 0.97 ? trim : robe;
   });
 
@@ -325,6 +329,14 @@ function person(o: Outfit) {
       shade: (v, u) => 0.92 + Math.sin(v * 14 + u * 5) * 0.08,
     });
   }
+  if (o.hat === 'scholar') {
+    // A stiff cap of black gauze with a wing on each side.
+    const cap = '#15151b';
+    t.sheet({ rows: 6, cols: 20, closed: true, color: cap, tie: ID.head, shade: (v, u) => 1 + Math.sin(u * 44 + v * 9) * 0.12,
+      point: (v, u) => { const p = headAt(lerp(1, 0.66, v), -u * 6.283, 0.024); return [p[0], p[1] + 0.012, p[2]]; } });
+    t.solid(new THREE.BoxGeometry(0.15, 0.1, 0.1).rotateX(-0.12).translate(0, 1.85, -0.05), cap, ID.head);
+    for (const s of [-1, 1]) t.solid(new THREE.BoxGeometry(0.25, 0.012, 0.05).rotateZ(-s * 0.1).translate(s * 0.2, 1.775, -0.085), cap, ID.head);
+  }
   if (o.hat === 'scarf') {
     const cloth = o.scarf ?? o.trim;
     const line = (a: number) => lerp(lerp(0.75, 0.52, smooth(0.5, 1.3, a)), 0.3, smooth(1.4, 2.3, a));
@@ -418,7 +430,7 @@ function person(o: Outfit) {
     const dyed = new THREE.Color();
     t.sheet({
       rows: 14, cols: 12, closed: true,
-      color: (v) => (o.stain ? dyed.copy(robe).lerp(stain, smooth(0.75, 1, v) * 0.9) : v > 0.93 ? trim : robe),
+      color: (v) => (o.stain ? dyed.copy(robe).lerp(stain, smooth(0.75 - (o.soak ?? 0) * 0.3, 1 - (o.soak ?? 0) * 0.28, v) * 0.9) : v > 0.93 ? trim : robe),
       point: (v, u) => {
         const p = path(v, u);
         // The extra width hangs under the forearm.
@@ -547,6 +559,32 @@ function arm(t: Tailor, kind: Outfit['weapon']) {
       put(new THREE.TorusGeometry(0.1, 0.013, 5, 9, Math.PI * 0.9).rotateY(Math.PI / 2).rotateX(Math.PI * 0.4).translate(0, -0.1, 1.5), '#4a4245');
       put(new THREE.LatheGeometry([[0.012, 0.3], [0.05, 0.26], [0.085, 0.14], [0.13, 0.02], [0.16, 0]].map(([r, y]) => new THREE.Vector2(r, y)), 12).translate(0, -0.44, 1.56), '#4a4245', (_x, y) => 0.75 + (y - 0.4) * 1.1);
       break;
+    case 'sword':
+      put(new THREE.BoxGeometry(0.008, 0.05, 0.98).translate(0, 0, 0.62), '#c9d0da');
+      put(new THREE.BoxGeometry(0.03, 0.13, 0.03).translate(0, 0, 0.12), '#3c404a');
+      put(new THREE.CylinderGeometry(0.017, 0.015, 0.2, 6).rotateX(Math.PI / 2), '#2a2c33');
+      break;
+    case 'longbrush':
+      put(new THREE.CylinderGeometry(0.022, 0.019, 1.05, 8).rotateX(Math.PI / 2).translate(0, 0, 0.27), '#7d2a22');
+      for (const z of [-0.24, 0.7, 0.78]) put(new THREE.CylinderGeometry(0.031, 0.031, 0.03, 9).rotateX(Math.PI / 2).translate(0, 0, z), '#d9cfb0');
+      put(new THREE.TorusGeometry(0.03, 0.005, 4, 9).rotateY(Math.PI / 2).translate(0, 0, -0.29), '#b4322a');
+      put(new THREE.LatheGeometry([[0.026, 0], [0.066, 0.09], [0.074, 0.17], [0.056, 0.27]].map(([r, y]) => new THREE.Vector2(r, y)), 11).rotateX(Math.PI / 2).translate(0, 0, 0.8), '#cfd3d8');
+      put(new THREE.LatheGeometry([[0.057, 0.265], [0.036, 0.36], [0.013, 0.44], [0.001, 0.52]].map(([r, y]) => new THREE.Vector2(r, y)), 11).rotateX(Math.PI / 2).translate(0, 0, 0.8), '#0e0e13');
+      break;
+    case 'seal': {
+      // Held by the knob on its back, with the cut face away from the hand.
+      put(boulder(1, 9, 0.35).scale(0.13, 0.13, 0.1).translate(0, 0, 0.08), '#8d8674');
+      put(new THREE.BoxGeometry(0.5, 0.5, 0.48).translate(0, 0, 0.38), '#a39b87', (x, y) => 0.9 + (x + y) * 0.12);
+      put(new THREE.BoxGeometry(0.47, 0.47, 0.03).translate(0, 0, 0.63), '#b3261c');
+      const cut = (x: number, y: number, w: number, h: number) => put(new THREE.BoxGeometry(w, h, 0.012).translate(x, y, 0.645), '#ead9c4');
+      for (const s of [-1, 1]) {
+        cut(s * 0.2, 0, 0.025, 0.42);
+        cut(0, s * 0.2, 0.42, 0.025);
+        cut(s * 0.09, -0.02, 0.028, 0.25);
+      }
+      for (const y of [-0.1, 0.02, 0.13]) cut(0, y, 0.24, 0.026);
+      break;
+    }
     case 'brush':
       put(new THREE.CylinderGeometry(0.03, 0.026, 1.7, 8).rotateX(Math.PI / 2).translate(0, 0, 0.32), '#4a3226');
       for (const z of [-0.5, 1.05, 1.18]) put(new THREE.CylinderGeometry(0.04, 0.04, 0.045, 9).rotateX(Math.PI / 2).translate(0, 0, z), '#b08a3c');
@@ -576,20 +614,22 @@ function arm(t: Tailor, kind: Outfit['weapon']) {
 }
 
 /** The same skeleton dressed as piled boulders. */
-function stoneman() {
+function stoneman(o: Outfit) {
   const t = new Tailor();
+  const stone = o.robe || '#85847d';
+  const moss = o.trim || '#73806a';
   let seed = 1;
-  const rock = (x: number, y: number, z: number, sx: number, sy: number, sz: number, bone: number, color = '#85847d') => {
+  const rock = (x: number, y: number, z: number, sx: number, sy: number, sz: number, bone: number, color = stone) => {
     const g = boulder(1, seed++ * 5.3, 0.42).scale(sx, sy * 1.25, sz).translate(x, y, z);
     g.computeVertexNormals();
     t.solid(g, color, bone, (_x, h) => 0.82 + h * 0.16);
   };
   rock(0, 0.98, 0, 0.25, 0.19, 0.21, ID.hips);
   rock(0, 1.29, -0.02, 0.35, 0.27, 0.26, ID.spine);
-  rock(0.13, 1.47, -0.1, 0.19, 0.14, 0.17, ID.spine, '#73806a');
+  rock(0.13, 1.47, -0.1, 0.19, 0.14, 0.17, ID.spine, moss);
   rock(-0.16, 1.45, -0.08, 0.17, 0.13, 0.15, ID.spine);
   rock(0, 1.63, 0.09, 0.14, 0.12, 0.14, ID.head);
-  rock(0, 1.69, 0.13, 0.13, 0.045, 0.1, ID.head, '#73806a');
+  rock(0, 1.69, 0.13, 0.13, 0.045, 0.1, ID.head, moss);
   for (const s of [-1, 1]) {
     const R = s < 0;
     const x = s * 0.24;
@@ -602,6 +642,14 @@ function stoneman() {
     rock(s * 0.13, 0.07, 0.05, 0.155, 0.075, 0.21, R ? ID.footR : ID.footL);
     t.solid(new THREE.OctahedronGeometry(0.026).scale(1.4, 0.7, 1).translate(s * 0.05, 1.64, 0.225), '#ff5a2a', ID.head);
   }
+  if (o.weapon === 'seal') {
+    // Snow on the shoulders, and a stele on the back.
+    for (const s of [-1, 1]) rock(s * 0.29, 1.54, 0, 0.13, 0.045, 0.14, s < 0 ? ID.armR : ID.armL, moss);
+    t.solid(new THREE.BoxGeometry(0.62, 1.05, 0.13).rotateX(0.14).translate(0, 1.36, -0.31), '#30343e', ID.spine, (_x, y) => 0.7 + y * 0.3);
+    t.solid(new THREE.BoxGeometry(0.72, 0.1, 0.22).rotateX(0.14).translate(0, 1.9, -0.23), moss, ID.spine);
+    arm(t, 'seal');
+    return t.finish();
+  }
   // A seal on the chest that the player learns to aim for.
   t.solid(new THREE.CircleGeometry(0.1, 14).translate(0, 1.32, 0.262), '#c9341f', ID.spine);
   t.solid(new THREE.RingGeometry(0.118, 0.134, 16).translate(0, 1.32, 0.258), '#c9341f', ID.spine);
@@ -611,7 +659,7 @@ function stoneman() {
 const cache = new Map<string, THREE.BufferGeometry>();
 export function dress(key: string, o: Outfit) {
   let g = cache.get(key);
-  if (!g) cache.set(key, (g = o.stone ? stoneman() : person(o)));
+  if (!g) cache.set(key, (g = o.stone ? stoneman(o) : person(o)));
   return g;
 }
 
@@ -636,6 +684,11 @@ export const OUTFITS: Record<string, Outfit> = {
   snuffer: { robe: '#4b464f', trim: '#38343c', sash: '#6b6068', skin: '#17161a', hair: '#17161a', inner: '#25232a', hat: 'hood', hairStyle: 'short', blank: true, weapon: 'snuffer', skirt: 0.92, sleeve: 0.9, stain: '#c4b7a8', torn: true, trousers: '#38343c' },
   // The daughter who stopped lighting the tower. Half of her has been rubbed out, and she carries a cold lamp.
   lastlamp: { robe: '#23222b', trim: '#8f3a22', sash: '#c9541f', skin: '#e6d2bb', hair: '#141318', inner: '#8f3a22', hairStyle: 'long', ribbon: '#c9541f', weapon: 'coldlamp', skirt: 0.92, sleeve: 1, stain: '#efe7d6', torn: true, trousers: '#23222b' },
+  // The Inkstone.
+  draft: { robe: '#a9b1c0', trim: '#33363f', sash: '#a33328', skin: '#d3d6da', hair: '#22242a', inner: '#e4e8ee', hairStyle: 'knot', ribbon: '#a33328', weapon: 'sword', skirt: 0.62, sleeve: 0.4, trousers: '#5b606b', sketch: true },
+  sealer: { robe: '#4d525f', trim: '#dfe7f1', sash: '', skin: '', hair: '', stone: true, weapon: 'seal' },
+  // He has traced every stroke and drawn none, and the ink has climbed up his sleeves.
+  copyist: { robe: '#d5dbe3', trim: '#4a5468', sash: '#3a4256', skin: '#e2d9cd', hair: '#1b1b21', inner: '#f2f3f4', hat: 'scholar', hairStyle: 'long', beard: '#25252c', weapon: 'longbrush', skirt: 0.92, sleeve: 0.95, stain: '#12131a', soak: 1, trousers: '#4a5468' },
   porter: { robe: '#8c7f62', trim: '#5b5141', sash: '#5f6b70', skin: '#c4976f', hair: '#1f1c20', hairStyle: 'short', trousers: '#5d5a52', skirt: 0.3, sleeve: 0 },
   weaver: { robe: '#5d7391', trim: '#efe7d6', sash: '#c98a6a', skin: '#dfbe9b', hair: '#4a4542', hairStyle: 'knot', ribbon: '#c98a6a', skirt: 0.9, sleeve: 0.45 },
 };

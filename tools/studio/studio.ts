@@ -32,7 +32,7 @@ const sky = new THREE.HemisphereLight();
 scene.add(sun, sky, ground);
 
 /** The light of one region. */
-function light(region: 'valley' | 'farbank') {
+function light(region: 'valley' | 'farbank' | 'inkstone') {
   const m = MOODS[region];
   setMood(m, shared.uMist.value);
   sun.color.set(m.sunLight);
@@ -60,7 +60,7 @@ export interface Shot {
   lift?: number;
   vy?: number;
   fight?: boolean;
-  region?: 'valley' | 'farbank';
+  region?: 'valley' | 'farbank' | 'inkstone';
   label?: string;
 }
 
