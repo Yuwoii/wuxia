@@ -43,8 +43,8 @@ export const beastTables = (csv: (rows: Row[]) => string, json: (v: unknown) => 
   'beasts/kept.csv': csv(KEPT.map((k) => ({ Name: k.id, Tier: k.tier, Chapter: k.chapter, Person: k.person, HangsOn: k.hook, Beast: k.beast, Snake: k.snake, WhyABeast: k.why }))),
   'beasts/trails.csv': csv(TRAILS.map((t) => ({ Name: t.id, Tier: t.tier, Title: t.title, Han: t.han, Idea: t.idea, Where: t.where, Trial: t.trial }))),
   'beasts/trail_skills.csv': csv([
-    ...TRAILS.flatMap((t) => t.pieces.map((p, i): Row => ({ Name: p.id, Trail: t.id, Step: ORDER.findIndex(([n, what]) => n === i + 1 && what === 'piece') + 1, TwistStep: ORDER.findIndex(([n, what]) => n === i + 1 && what === 'twists') + 1, Slot: p.slot, Body: p.body, Breath: p.cost, Title: p.title, Rule: p.rule, TwistA: p.twists[0], TwistB: p.twists[1], NewSystem: p.system }))),
-    ...CROSSED.map((c): Row => ({ Name: c.id, Trail: c.from.join(' '), Step: 1, TwistStep: 2, Slot: 'skill', Body: c.body, Breath: c.cost, Title: c.title, Rule: c.rule, TwistA: c.twists[0], TwistB: c.twists[1], NewSystem: undefined, FromTier: c.tier })),
+    ...TRAILS.flatMap((t) => t.pieces.map((p, i): Row => ({ Name: p.id, Trail: t.id, Step: ORDER.findIndex(([n, what]) => n === i + 1 && what === 'piece') + 1, TwistStep: ORDER.findIndex(([n, what]) => n === i + 1 && what === 'twists') + 1, Slot: p.slot, Body: p.body, Qi: p.cost, Title: p.title, Rule: p.rule, TwistA: p.twists[0], TwistB: p.twists[1], NewSystem: p.system }))),
+    ...CROSSED.map((c): Row => ({ Name: c.id, Trail: c.from.join(' '), Step: 1, TwistStep: 2, Slot: 'skill', Body: c.body, Qi: c.cost, Title: c.title, Rule: c.rule, TwistA: c.twists[0], TwistB: c.twists[1], NewSystem: undefined, FromTier: c.tier })),
   ]),
   'beasts/own_skills.csv': csv(STARTERS.flatMap((s) => [...OWN[s].skills, OWN[s].finisher].map((title, i): Row => ({ Name: `${s}Own${i + 1}`, Starter: s, Slot: i < 3 ? 'skill' : 'finisher', Title: title, TwistA: OWN[s].twists?.[i][0], TwistB: OWN[s].twists?.[i][1] })))),
   'beasts/crossings.csv': csv(STARTERS.flatMap((s) => CROSSINGS[s].map((way, i) => ({ Name: `${s}${i + 1}`, Starter: s, Obstacle: i + 1, What: OBSTACLES[i], Way: way })))),

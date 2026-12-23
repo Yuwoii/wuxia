@@ -3,33 +3,34 @@
  "forms": [
   {
    "id": "keeps",
-   "rule": "A form has its own rule and the rule of the form it grew out of. The rule before that falls asleep, and leaves its trait. Only the price of the skin that is worn counts"
+   "rule": "A form has its own rule and the rule of the form it grew from. The rule before that is lost, but its trait stays. Only the weakness of the form you wear counts"
   },
   {
    "id": "counts",
-   "rule": "Conditions count over deaths, rests and skins, and nothing ever takes a count back. From the third body on, only foes count that are at most one tier below the gate"
+   "rule": "Progress on a condition is kept when you die, rest or change form, and nothing lowers it. From the third body on, only enemies at most one tier below the gate count"
   },
   {
    "id": "later",
-   "rule": "A condition can be met at any time after its gate. At a shrine an old skin can evolve again from where it stands, several bodies in a row if their conditions are met"
+   "rule": "You can meet a condition at any time after its gate. At a shrine you can put on an old form and evolve again from there, several bodies in a row if you meet their conditions"
   },
   {
    "id": "lone",
-   "rule": "Rules that need a fallen foe: against a lone foe or a boss, each quarter of its health counts as one"
+   "rule": "Some rules need a fallen enemy. Against a single enemy or a boss, each quarter of his health counts as one fallen enemy"
   },
   {
    "id": "calm",
-   "rule": "A boss is stopped, turned, fooled or made to miss by forms and skills together once in ten seconds"
+   "rule": "Forms and skills together can stop, turn or trick a boss once every 10 seconds"
   },
   {
    "id": "boss",
-   "rule": "Anybody may put one loop round a boss, for 3 s at most. He strains once in that time"
+   "rule": "Every snake can put 1 coil round a boss, for 3 seconds at most. He struggles once in that time"
   }
  ],
  "snakeBody": {
   "bones": 64,
   "headRadius": 0.35,
-  "mostDrawnInFight": 8.5,
+  "mostDrawnInFight": 10,
+  "coilRadius": 0.24,
   "mostDrawnIndoors": 6,
   "mostThick": 0.6,
   "camera": 6.4,
@@ -67,39 +68,39 @@
  "limits": [
   {
    "id": "calm",
-   "rule": "A guardian or a boss can be stopped, turned or made to miss by skills once in ten seconds. After that a skill only does its damage and balance"
+   "rule": "Skills can stop, turn or trick a guardian or boss once every 10 seconds. After that they only do damage and take balance"
   },
   {
    "id": "save",
-   "rule": "Whatever saves you from a blow counts as the one save of those ten seconds"
+   "rule": "All your skills together can save you from a blow once every 10 seconds"
   },
   {
    "id": "price",
-   "rule": "Of all discounts only the largest counts, and no skill costs less than half"
+   "rule": "If several effects make a skill cheaper, only the largest counts. No skill costs less than half"
   },
   {
    "id": "heavy",
-   "rule": "Heavy blows and rings go through every settle"
+   "rule": "Heavy blows and attacks that strike all around break through your stances"
   },
   {
    "id": "heart",
-   "rule": "A leap counts as your dodge and a settle as your stillness, so the heart of your starter works through both"
+   "rule": "A leap counts as your dodge, and a stance counts as standing still, so the main move of your beast works with both"
   },
   {
    "id": "hold",
-   "rule": "While you hold a foe, throw and settle work and keep your hold. Sweep, leap and finisher let go first"
+   "rule": "While you hold an enemy you can use throwing skills and stances. Sweeps, leaps and finishers make you let go first"
   },
   {
    "id": "air",
-   "rule": "A bird settles in the air. It hangs there, and each second costs a wing-beat"
+   "rule": "A bird can use a stance in the air. Each second costs 1 wing-beat"
   },
   {
    "id": "own",
-   "rule": "Forms with a body of their own use one clip for all four gestures, and the effect tells them apart"
+   "rule": "Forms with a body of their own use one animation for all four gestures. The effect shows which skill it is"
   },
   {
    "id": "ink",
-   "rule": "What a skill calls up is ink, and washes away"
+   "rule": "Everything a skill summons is ink and washes away"
   }
  ]
 }

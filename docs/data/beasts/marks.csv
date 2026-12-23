@@ -1,6 +1,6 @@
 Name,Title,Han,EarnedBy,EachInCoat,PatternClosed
-"fang","Fang","牙","Blows that land, and foes brought to their knees","+0.8% damage, but not on techniques","Foes stay on their knees a third longer"
-"hide","Hide","皮","Blows thrown back, blocked, or taken while you keep your hold","-0.7% damage taken","Once between rests, a fatal blow leaves you standing"
-"shadow","Shadow","影","Dodges that avoid a blow, and foes struck before they saw you","+0.9% damage for 2 s after an avoided blow","A dodge in the last moment is ready again at once"
-"breath","Breath","息","Techniques, and whatever is spat, sung, burned or poisoned","+1% technique damage","Techniques cost a quarter less"
-"roam","Roam","遊","New ground, heights, water, inscriptions, and foes beaten far from the last one","+1.4% breath regained","A kill gives back 3% of your health"
+"fang","Fang","牙","Land strikes and make enemies kneel","+0.8% damage, but not for skills","Enemies kneel a third longer"
+"hide","Hide","皮","Deflect and block, or take a blow without letting go of an enemy","-0.7% damage taken","Once between rests, you survive a fatal blow"
+"shadow","Shadow","影","Dodge blows and strike enemies who have not seen you","+0.9% damage for 2 seconds after you dodge a blow","After a last-moment dodge you can dodge again at once"
+"breath","Qi","氣","Use skills, venom, fire and song","+1% skill damage","Skills cost a quarter less qi"
+"roam","Roam","遊","Find new ground, heights, waters and inscriptions, and hunt far from your last fight","+1.4% qi regained","Each kill restores 3% of your health"

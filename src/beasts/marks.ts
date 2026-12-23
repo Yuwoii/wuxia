@@ -6,11 +6,11 @@ export const MARKS = ['fang', 'hide', 'shadow', 'breath', 'roam'] as const;
 export type Mark = (typeof MARKS)[number];
 
 export const MARK_TEXT: Record<Mark, { han: string; title: string; earned: string; each: string; closed: string }> = {
-  fang: { han: '牙', title: 'Fang', earned: 'Blows that land, and foes brought to their knees', each: '+0.8% damage, but not on techniques', closed: 'Foes stay on their knees a third longer' },
-  hide: { han: '皮', title: 'Hide', earned: 'Blows thrown back, blocked, or taken while you keep your hold', each: '-0.7% damage taken', closed: 'Once between rests, a fatal blow leaves you standing' },
-  shadow: { han: '影', title: 'Shadow', earned: 'Dodges that avoid a blow, and foes struck before they saw you', each: '+0.9% damage for 2 s after an avoided blow', closed: 'A dodge in the last moment is ready again at once' },
-  breath: { han: '息', title: 'Breath', earned: 'Techniques, and whatever is spat, sung, burned or poisoned', each: '+1% technique damage', closed: 'Techniques cost a quarter less' },
-  roam: { han: '遊', title: 'Roam', earned: 'New ground, heights, water, inscriptions, and foes beaten far from the last one', each: '+1.4% breath regained', closed: 'A kill gives back 3% of your health' },
+  fang: { han: '牙', title: 'Fang', earned: 'Land strikes and make enemies kneel', each: '+0.8% damage, but not for skills', closed: 'Enemies kneel a third longer' },
+  hide: { han: '皮', title: 'Hide', earned: 'Deflect and block, or take a blow without letting go of an enemy', each: '-0.7% damage taken', closed: 'Once between rests, you survive a fatal blow' },
+  shadow: { han: '影', title: 'Shadow', earned: 'Dodge blows and strike enemies who have not seen you', each: '+0.9% damage for 2 seconds after you dodge a blow', closed: 'After a last-moment dodge you can dodge again at once' },
+  breath: { han: '氣', title: 'Qi', earned: 'Use skills, venom, fire and song', each: '+1% skill damage', closed: 'Skills cost a quarter less qi' },
+  roam: { han: '遊', title: 'Roam', earned: 'Find new ground, heights, waters and inscriptions, and hunt far from your last fight', each: '+1.4% qi regained', closed: 'Each kill restores 3% of your health' },
 };
 
 export const COAT = {
@@ -31,16 +31,16 @@ export const COAT = {
  * and only logs of real fights can say so.
  */
 export const EVENTS: { id: string; mark: (typeof MARKS)[number]; counts: number; what: string }[] = [
-  { id: 'hit', mark: 'fang', counts: 1, what: 'A plain blow lands. Several foes in one blow count once' },
-  { id: 'floor', mark: 'fang', counts: 5, what: 'A foe loses its balance' },
-  { id: 'thrown', mark: 'hide', counts: 6, what: 'A blow is thrown back' },
-  { id: 'held', mark: 'hide', counts: 4, what: 'A blow is blocked, or taken without letting go' },
-  { id: 'avoided', mark: 'shadow', counts: 4, what: 'A dodge avoids a blow that would have hit' },
-  { id: 'unseen', mark: 'shadow', counts: 6, what: 'A foe is struck that did not see you' },
-  { id: 'technique', mark: 'breath', counts: 5, what: 'A technique hits' },
-  { id: 'lingers', mark: 'breath', counts: 2, what: 'Venom, fire or song hurts a foe, once each time it is laid on' },
-  { id: 'faraway', mark: 'roam', counts: 12, what: 'The first foe of a band falls more than 40 m from where the last band fell' },
-  { id: 'found', mark: 'roam', counts: 25, what: 'New ground, an inscription, a height or a crossing, each once in a region and again in each repainting' },
+  { id: 'hit', mark: 'fang', counts: 1, what: 'A strike lands. Several enemies hit by one strike count once' },
+  { id: 'floor', mark: 'fang', counts: 5, what: 'An enemy kneels' },
+  { id: 'thrown', mark: 'hide', counts: 6, what: 'You deflect a blow' },
+  { id: 'held', mark: 'hide', counts: 4, what: 'You block a blow, or take it without letting go' },
+  { id: 'avoided', mark: 'shadow', counts: 4, what: 'You dodge a blow that would have hit' },
+  { id: 'unseen', mark: 'shadow', counts: 6, what: 'You strike an enemy who has not seen you' },
+  { id: 'technique', mark: 'breath', counts: 5, what: 'A skill hits' },
+  { id: 'lingers', mark: 'breath', counts: 2, what: 'Venom, fire or song hurts an enemy, once for each use' },
+  { id: 'faraway', mark: 'roam', counts: 12, what: 'The first enemy of a group falls more than 40 metres from the last group' },
+  { id: 'found', mark: 'roam', counts: 25, what: 'You find new ground, an inscription, a height or a crossing. Each counts once in a region, and again each time the region is repainted' },
 ];
 
 export type Tally = Record<Mark, number>;
