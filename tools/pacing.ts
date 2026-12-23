@@ -47,7 +47,7 @@ CHAPTERS.forEach((chapter, i) => {
   console.log(`${w.region.name}: ${minutes.toFixed(1)} min, ${name(from)} to ${name(rank)}, ${steps} steps, longest wait ${longest.toFixed(0)}s, ${(base / minutes).toFixed(0)} insight a minute, ${deaths} deaths${w.gateReady ? ', waits at a gate' : ''}`);
 });
 
-console.log('\nThe Inkstone repainted, for a player at Ink Core 5, by how many levels deeper the foes are');
+console.log('\nThe Inkstone repainted, for a player at Martial Saint 5, by how many levels deeper the foes are');
 for (const off of [-10, -3, 0, 2, 4, 6, 10]) {
   const results: string[] = [];
   for (let seed = 1; seed <= 4; seed++) {

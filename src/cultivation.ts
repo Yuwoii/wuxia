@@ -1,4 +1,4 @@
-import { GRADES, INKS, TIERS, TREASURES, VESSELS } from './lore/ranks';
+import { GRADES, STAGES, TIERS, VESSELS } from './lore/ranks';
 import { atGate, brief, edge, LEVELS, need, place, PER_TIER, shown, spell, TOP } from './sim/cultivation';
 import { CIRCUIT, circuitPlaces, KNOTS, spent, VESSEL_MAX, VESSEL_TEXT } from './sim/meridians';
 import { REALMS } from './sim/tuning';
@@ -33,12 +33,12 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
   };
   const p = w.player;
   const { tier, level, grade } = place(p.rank);
-  const treasure = Math.floor(tier / 5);
+  const stage = Math.floor(tier / 5);
   const next = p.rank < TOP;
   const gate = atGate(p.rank);
   const what = !next ? 'You have reached the highest rank.' : w.sealed ? 'The last breakthrough opens after you finish the story.' : w.gateReady ? `Sit at any shrine to break into ${TIERS[tier + 1].name}. You keep the insight you gain until then.` : `Next: ${rankName(p.rank + 1)}, ${gate ? `${edge(p.rank + 1, p.rank).toFixed(0)} times your might` : `+${((edge(p.rank + 1, p.rank) - 1) * 100).toFixed(1)}% might`}`;
 
-  const chips = TREASURES.map((t, row) => `<div class="treasure"><b>${t.name}</b>${TIERS.slice(row * 5, row * 5 + 5).map((x, i) => {
+  const chips = STAGES.map((t, row) => `<div class="treasure"><b>${t.name}</b>${TIERS.slice(row * 5, row * 5 + 5).map((x, i) => {
     const n = row * 5 + i;
     return `<div class="tier ${n < tier ? 'past' : n === tier ? 'here' : ''}" style="--ink:${i}">${n + 1}<small>${x.name}</small></div>`;
   }).join('')}</div>`).join('');
@@ -84,7 +84,7 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     <div class="flow big"><i style="transform:scaleX(${w.rankFill})"></i></div>
     <p class="next">${what}${next && !w.gateReady ? ` <small>Insight ${brief(p.insight)} of ${brief(need(p.rank))}</small>` : ''}</p>
     <h3>Twenty tiers</h3>
-    <p>${TREASURES[treasure].says} This tier is ${INKS[tier % 5].name} ink. Every tier is ten times the might of the one below.</p>
+    <p>${STAGES[stage].says} Every tier is ten times the might of the one below.</p>
     <div class="tiers">${chips}</div>
     <h3>Ways</h3>
     <p>Choose one of three for each move. ${w.waysWaiting ? `<strong>${w.waysWaiting === 1 ? 'One waits' : `${w.waysWaiting} wait`} for your choice.</strong> ` : ''}You can change them whenever no enemy is near.</p>

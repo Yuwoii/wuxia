@@ -1,45 +1,39 @@
 /**
- * The twenty tiers (階) of the ladder. The scroll is made of the four treasures, and a cultivator is made the same way:
- * the body like paper, the qi like ink, the mind like an inkstone, the spirit like a brush.
- * docs/LORE.md says why. The eight realms (境) are something else: they are strokes of 永, and give movement.
+ * The twenty tiers (階) of the ladder, chosen by phish on 2026-12-24: plain titles from the genre, five to a stage.
+ * The eight realms (境) are something else: they are strokes of 永, and give movement.
  */
-export const TREASURES = [
-  { han: '紙', name: 'Paper', says: 'The body is made the way paper is made.' },
-  { han: '墨', name: 'Ink', says: 'Qi is made the way ink is made.' },
-  { han: '硯', name: 'Inkstone', says: 'The mind is worked the way an inkstone is worked.' },
-  { han: '筆', name: 'Brush', says: 'The spirit is shaped the way a brush is shaped.' },
-];
-
-/** The five inks. Within each treasure the aura darkens from one to the next. */
-export const INKS = [
-  { han: '清', name: 'clear' }, { han: '淡', name: 'pale' }, { han: '重', name: 'heavy' }, { han: '濃', name: 'thick' }, { han: '焦', name: 'scorched' },
+export const STAGES = [
+  { han: '凡', name: 'Mortal', says: 'You train your body and learn to use qi.' },
+  { han: '武', name: 'Master', says: 'You rise to the top of the martial world.' },
+  { han: '仙', name: 'Immortal', says: 'You leave old age and death behind.' },
+  { han: '神', name: 'God', says: 'You rise above the immortals and take your place among the gods.' },
 ];
 
 export const TIERS: { han: string; name: string; says: string }[] = [
-  { han: '浸骨', name: 'Steeped Bone', says: 'Qi soaks into your bones and washes out what is weak in them.' },
-  { han: '舂筋', name: 'Pounded Sinew', says: 'Your sinews are pounded until they are as tough as bowstrings.' },
-  { han: '凝膚', name: 'Settled Skin', says: 'Your skin hardens. An ordinary knife can no longer cut it.' },
-  { han: '焙血', name: 'Fire-dried Blood', says: 'Your blood runs hot, and wounds close before your eyes.' },
-  { han: '礬身', name: 'Sized Body', says: 'Skin, sinew, blood and bone become one. The mortal body is complete.' },
-  { han: '燃燈', name: 'Lit Lamp', says: 'A flame is lit below your heart, and you can feel qi for the first time.' },
-  { han: '聚煙', name: 'Gathered Soot', says: 'Qi gathers around you like smoke from ten thousand lamps.' },
-  { han: '和膠', name: 'Bound Qi', says: 'The scattered qi is bound together and obeys your will.' },
-  { han: '萬杵', name: 'Ten Thousand Blows', says: 'Your qi is hammered ten thousand times, until nothing impure is left.' },
-  { han: '墨丹', name: 'Ink Core', says: 'Your qi condenses into a core, black as ink and hard as jade.' },
-  { han: '採石', name: 'Quarried Stone', says: 'You dive into the depths of your own mind and return with a will of stone.' },
-  { han: '開池', name: 'Opened Pool', says: 'A pool opens in your mind, wide enough to hold a lake of qi.' },
-  { han: '發墨', name: 'Waking Ink', says: 'Mind and qi meet for the first time, and your techniques shine.' },
-  { han: '磨心', name: 'Ground Heart', says: 'Your heart is ground smooth. Fear and anger no longer move it.' },
-  { han: '墨海', name: 'Sea of Ink', says: 'The pool has become a sea. Your qi does not run dry.' },
-  { han: '擇毫', name: 'Chosen Hair', says: 'Out of a thousand sword arts you choose the few that are truly yours.' },
-  { han: '立鋒', name: 'Standing Tip', says: 'A thousand edges gather into one point. Nothing can stop it.' },
-  { han: '忘筆', name: 'Forgotten Brush', says: 'You no longer think of the sword. It moves when you wish it.' },
-  { han: '畫外', name: 'Beyond the Picture', says: 'You see beyond the sky, to the edge of the world itself.' },
-  { han: '落款', name: 'The Signature', says: 'The painter\'s own height. You may sign your name on the world.' },
+  { han: '凡人', name: 'Mortal', says: 'You have the body of an ordinary person, and you have started to train it.' },
+  { han: '鐵身', name: 'Iron Body', says: 'Your muscles and bones are as hard as iron. A wooden staff breaks when it hits you.' },
+  { han: '金身', name: 'Golden Body', says: 'Your skin shines like bronze in the sun, and ordinary blades no longer cut it.' },
+  { han: '靈脈', name: 'Spirit Vein', says: 'Your meridians open, and qi flows through your body for the first time.' },
+  { han: '靈丹', name: 'Spirit Core', says: 'The qi in your belly condenses into a core. Your mortal training is complete.' },
+  { han: '宗師', name: 'Grandmaster', says: 'Your name is known in every teahouse, and schools send students to learn from you.' },
+  { han: '大宗師', name: 'Great Grandmaster', says: 'You could found a school of your own. Few people alive can last ten moves against you.' },
+  { han: '武尊', name: 'Martial Lord', says: 'Your qi leaves the body and strikes from a distance. Sect leaders bow when you enter.' },
+  { han: '武王', name: 'Martial King', says: 'Whole armies avoid the road you are on.' },
+  { han: '武聖', name: 'Martial Saint', says: 'You have reached the peak of the martial world. Such a master appears once in a hundred years.' },
+  { han: '半仙', name: 'Half Immortal', says: 'You have one foot in the world of the immortals. Your hair stops turning grey.' },
+  { han: '地仙', name: 'Earth Immortal', says: 'You no longer age, and mountains and rivers lend you their qi.' },
+  { han: '天仙', name: 'Heaven Immortal', says: 'You walk on the clouds, and the heavens know your name.' },
+  { han: '仙王', name: 'Immortal King', says: 'Other immortals kneel before you and follow your orders.' },
+  { han: '仙帝', name: 'Immortal Emperor', says: 'You rule over all immortals. One word from you ends a war.' },
+  { han: '登神', name: 'Ascended God', says: 'You leave the immortals behind and rise among the gods.' },
+  { han: '戰神', name: 'War God', says: 'People pray to you before a battle. You have never lost one since your ascension.' },
+  { han: '神王', name: 'God King', says: 'Lesser gods serve in your palace and carry your banners.' },
+  { han: '神帝', name: 'God Emperor', says: 'All the gods obey you, and heaven itself no longer dares to test you.' },
+  { han: '永恆至尊', name: 'Eternal Sovereign', says: 'Nothing stands above you, and time cannot touch you. You may sign your name on the world.' },
 ];
 
-/** Low, mid and high within each level. */
-export const GRADES = [{ han: '初期', name: 'Low' }, { han: '中期', name: 'Mid' }, { han: '後期', name: 'High' }];
+/** Early, middle and late within each level. */
+export const GRADES = [{ han: '初期', name: 'Early' }, { han: '中期', name: 'Middle' }, { han: '後期', name: 'Late' }];
 export const LEVEL_HAN = '一二三四五六七八九十';
 
 /** What the panel and the messages call things. */

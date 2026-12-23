@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { DINNER, FINISHED, GIFTS, LAST, OLD_SELVES, STROKES } from '../src/lore/ending';
 import { FOES, REALM_LORE } from '../src/lore/names';
-import { GRADES, LEVEL_HAN, TIERS, TREASURES, VESSELS } from '../src/lore/ranks';
+import { GRADES, LEVEL_HAN, STAGES, TIERS, VESSELS } from '../src/lore/ranks';
 import { SPINES } from '../src/lore/yong';
 import { edge, effort, LADDER, lesson, levelEffort, need, place, RANKS, shown, spell, stepInto, worth } from '../src/sim/cultivation';
 import { ENDING, GATE_OF_THE_NAME, strokeLength, TREASURE_TEXT, treasureGifts } from '../src/sim/ending';
@@ -66,7 +66,7 @@ export function tables(): Record<string, string> {
         Need: rank < RANKS - 1 ? need(rank) : -1, Points: pointsAt(rank),
       };
     })),
-    'tiers.csv': csv(TIERS.map((t, i) => ({ Name: `Tier${i + 1}`, Tier: i + 1, Han: t.han, Title: t.name, Says: t.says, Treasure: TREASURES[Math.floor(i / 5)].name, FirstRank: i * 30, CircuitPlaces: CIRCUIT.filter((c) => i >= c).length }))),
+    'tiers.csv': csv(TIERS.map((t, i) => ({ Name: `Tier${i + 1}`, Tier: i + 1, Han: t.han, Title: t.name, Says: t.says, Stage: STAGES[Math.floor(i / 5)].name, FirstRank: i * 30, CircuitPlaces: CIRCUIT.filter((c) => i >= c).length }))),
     'realms.csv': csv(tuning.REALMS.map((r, i) => ({ Name: `Realm${i + 1}`, Realm: i + 1, Han: REALM_LORE[i].han, Title: r.name, Seal: r.seal, FromRank: tuning.RANKING.realm[i], Health: r.hp, Qi: r.qi, Power: r.power, Walk: r.walk, Run: r.run }))),
     'vessels.csv': csv(VESSELS.map((v, i) => {
       const at = (n: number, on: boolean) => changes(bonus(noVessels().map((_, k) => (k === i ? n : 0)), on ? [i] : []));

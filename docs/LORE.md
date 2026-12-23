@@ -223,7 +223,7 @@ were **heard of** have one person and a reputation. Schools from **hearsay** sta
 
 Abbess Kuzhu has left the White Void Temple, and Night Swallow Yan Jiu never had a school. They teach what fits every style: an inner art and a way of moving.
 
-Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is not used. Thunder rites are a living religion: no real talisman or invocation is copied. Copying scripture in one's own blood was an act of devotion, so the Red Ledger never uses scripture.
+Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is not used. Thunder rites are a living religion: no real talisman or invocation is copied. Copying scripture in one's own blood was an act of devotion, so the Blood Demon Cult never uses scripture.
 
 ## Birth, ways and doors
 Words in `src/lore/fate.ts`, rules in `FATE.md`.
