@@ -66,6 +66,12 @@ async function touch() {
   await press('.pnt');
   check('touch: Paint', (await inked()) === 1);
   check('touch: Echo Step', (await press('.ech')).s === 'echo');
+  await p.evaluate(`(()=>{game.load({realm:7,region:'inkstone',fallen:['valley','farbank']});const w=game.w,q=w.player,l=w.region.sketch[0];q.x=l.ax;q.z=l.az;q.y=l.ay;q.yaw=Math.atan2(l.bx-l.ax,l.bz-l.az);game.skip(.1)})()`);
+  await frames(p, 2);
+  await press('.pnt');
+  check('touch: Ink a sketched line', (await inked()) === 1);
+  check('touch: Ride', (await press('.fly')).s === 'ride');
+  check('touch: Step off', (await press('.fly')).s !== 'ride');
   await c.close();
 }
 

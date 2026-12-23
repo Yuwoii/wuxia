@@ -12,7 +12,7 @@ export class PaintedBridges {
   constructor(private readonly w: World) {
     // Runs from 0 to 1 along z, and across from -1 to 1.
     const g = new THREE.PlaneGeometry(2, 1, 10, 40).rotateX(-Math.PI / 2).translate(0, 0, 0.5);
-    for (let i = 0; i < PAINT.most + 1; i++) {
+    for (let i = 0; i < Math.max(PAINT.most, w.region.sketch?.length ?? 0) + 1; i++) {
       const mat = new THREE.ShaderMaterial({
         transparent: true, side: THREE.DoubleSide,
         uniforms: { ...shared, uDrawn: { value: 0 }, uGone: { value: 0 }, uLength: { value: 1 }, uSeed: { value: 0 } },

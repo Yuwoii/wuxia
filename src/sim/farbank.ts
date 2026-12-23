@@ -204,13 +204,14 @@ export const FARBANK: Region = {
     won: ['燈', 'The tower is lit', 'She has set down her pole. The gorge will be there in the morning.'],
   },
   ferry: { x: -206, z: riverAt(-206) - 25, to: 'valley' },
+  onward: { x: -184, z: riverAt(-184) - 25, to: 'inkstone' },
   buildings: BUILDINGS, props: PROPS, spawns: SPAWNS,
   lotuses: [],
   herbs: ([[-150, riverAt(-150) - 31], [-84, riverAt(-84) - 33], [78, -24], [100, -62], [40, -106], [-30, -116], [-52, 58], [20, 98], [-22, 118], [118, -124]] as const).map(([x, z], i) => ({ id: 100 + i, x, z })),
   npcs: [
     {
       id: 'lamplighter', name: 'Old Sung, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,
-      after: ['I saw it from here. Seven floors, all of them lit.', 'She came down this morning and asked for tea. We did not speak of it. We counted lamps.'],
+      after: ['I saw it from here. Seven floors, all of them lit.', 'She came down this morning and asked for tea. We did not speak of it. We counted lamps.', 'There is an ice boat at the landing. The river should not have ice on it this month. Whoever sent it writes a hand like yours.'],
       talks: [
         ['You came over the water. Nobody has come over the water since there was water.', 'Stay in the light after the bell. What the lamps do not touch is not always there in the morning.'],
         ['Ten thousand lamps. I light the first, and my daughter lights the last, up in the tower.', 'She has not lit it for nine nights.'],

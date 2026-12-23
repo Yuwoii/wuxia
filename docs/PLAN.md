@@ -80,9 +80,7 @@ whatever stands in lamplight cannot be rubbed out. Each night a few more lamps f
 **Why it feels different.** The valley is wide, pale and green, and is climbed towards one white peak. The gorge is
 deep, narrow and dusky, red with maples and lit by lamps, and is crossed from side to side over bridges.
 
-**Flight is not a shortcut.** The sky over the gorge is still blank paper, and a flying sword finds nothing to hold.
-Each lit beacon paints a piece of sky, and flight works again beneath it. So the player keeps what they earned and
-earns it back in a new shape.
+**Flight is not a shortcut.** A freezing wind blows until the boss falls: no sword flies in it, and ink freezes on the brush.
 
 | Realm | Gained at | New movement | New technique | Opens |
 |---|---|---|---|---|
@@ -103,7 +101,7 @@ on the south side, and the Unlit Tower, where the last region's boss is the lamp
 
 ## The third region: the Inkstone
 
-*Proposed by Claude on 2026-12-23. phish has not chosen it yet.*
+*phish chose it on 2026-12-23. It is playable from the boat to the end of its boss.*
 
 **Premise.** The gorge's river comes down from a black lake in the mountains: the painter's inkstone, where every line in
 the scroll was wet once. The last stick of ink stands in the middle of it. The painter left long ago, but a light still
@@ -120,8 +118,8 @@ It cannot cross a crack or climb a wall. When the boss falls the storm ends, and
 
 | Realm | Gained at | New movement | New technique | Opens |
 |---|---|---|---|---|
-| 7. Wild Goose | Shoulder Shrine | ride the sword downhill, gather speed and leap from it | to be decided | the crack before the studio |
-| 8. First Line | Studio Shrine | see the painter's sketch, and stand on what was drawn but never inked | to be decided | the sketched stairs up the ink stick |
+| 7. Wild Goose | Shoulder Shrine | ride the sword downhill, gather speed and leap from it | ramming at speed | the crack before the studio |
+| 8. First Line | Studio Shrine | ink the lines the painter only sketched, with the Paint button | none | the sketched stairs up the ink stick |
 
 **Enemies**
 
@@ -135,10 +133,33 @@ It cannot cross a crack or climb a wall. When the boss falls the storm ends, and
 **The way through.** Landing, wayhouse, lake shore, the long slope to the Shoulder Shrine, down it and over the crack to the
 painter's terrace, and up to the flat top of the ink stick, where the Copyist waits.
 
-**Order of work**
+**Order of work.** Done: land, both powers, enemies, boss, sound, the ice boat from the gorge landing. After a lost fight
+the inked way up stays, so nobody climbs it twice.
 
-1. Land and light. Done as a rough, with a first person to talk to. No way there for players yet.
-2. Once phish has kept or changed the idea: the two realms, then enemies, then the boss, then the boat from the gorge.
+## Combat and movement, second pass
+
+phish on 2026-12-23: "i want this game to be insanely good and cool animations and mechanics and a lot of wuxia stuff and
+lore and very chinese. VERY chinese."
+
+**Aim.** A fight should look like a duel in a wuxia film and be decided by reading the other. Everything rewards
+timing, and everything works with the buttons a phone already has. Names are proposals until the lore thread settles them.
+
+| # | Move | How | What it does |
+|---|---|---|---|
+| 1 | 五式 Five Forms | Strike x5 | Longer combo: butterfly twist, then "the immortal points the way" |
+| 2 | 墨影 Ink Shadow | Dodge at the last moment | The world slows to a crawl for a breath, an ink double is left behind, and the next Strike flashes behind the attacker |
+| 3 | 升龍 Rising Dragon | Hold Strike | Throws a light enemy into the air and rises after it. Three cuts up there, then the plunge |
+| 4 | 絕筆 Last Stroke | Strike a foe on its knees | A finisher: camera swings in, one cut through, a brush character over the picture |
+| 5 | 劍意 Sword Intent | Filled by cuts, deflections and Ink Shadows | A full gauge lets loose one great art. Every realm of the boss line teaches its own |
+| 6 | 千劍同書 A Thousand Swords, One Line | Intent full, both Guard and Strike, or its own button | The sky darkens, swords are painted in a ring overhead and come down as one stroke |
+| 7 | 踏雪 Treading Snow | Jump onto an enemy's head | A springboard: no harm to it, a fresh leap for you, and it staggers |
+| 8 | 飛簷 Flying Eaves | Jump at a wall while sprinting | A short run along or up it, and a kick away. Never higher than a second leap already reaches, so no gate breaks |
+
+**Rules that stay.** Gates between places are proved by the tests, so 7 and 8 must pass them. The bots must still finish
+every region. Enemies stay readable: slow motion belongs to the player and is never needed to win.
+
+**Order.** 1, 2 and 4 first, because they change every fight. Then 3, 5 and 6. Then 7 and 8. After that, hidden masters
+who duel for a manual (秘笈), each teaching one variation of a move.
 
 ## Risks
 

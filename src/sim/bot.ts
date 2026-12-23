@@ -193,7 +193,7 @@ export class Bot {
     return i;
   }
 
-  private visit(i: Input, x: number, z: number, near: number): Input {
+  protected visit(i: Input, x: number, z: number, near: number): Input {
     this.task = 'visit';
     const p = this.w.player;
     if (dist2(p.x, p.z, x, z) < near) i.interact = true;
@@ -281,9 +281,9 @@ export class Bot {
   }
 
   /** Walks there along a searched path. False when there is no way. */
-  private travel(i: Input, x: number, z: number, sprint: boolean): boolean {
+  protected travel(i: Input, x: number, z: number, sprint: boolean): boolean {
     const p = this.w.player;
-    if ((this.above() > 3 && p.grounded) || this.w.region.id !== 'valley') {
+    if ((this.above() > 3 && p.grounded) || this.w.region.id === 'farbank') {
       this.steer(i, x, z, true);
       return true;
     }

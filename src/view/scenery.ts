@@ -590,6 +590,7 @@ export class Scenery {
     this.addColumns();
     const lamps = this.addTown(t);
     if (valley) this.addLanding(t);
+    else this.addBoats();
     this.addPlants(t, detail);
     this.addShrines(t);
     this.addPickups(t);
@@ -629,6 +630,8 @@ export class Scenery {
     return lamps;
   }
 
+  private iceBoat?: THREE.Mesh;
+
   private addLanding(t: Terrain) {
     const m = inkMaterial({ vertexColors: true, wash: 0.26 });
     const gate = gateGeometry();
@@ -653,6 +656,39 @@ export class Scenery {
     dock.position.set(dx, 0, dz);
     dock.castShadow = true;
     this.group.add(dock);
+  }
+
+  /** The boats of the later regions, pulled up at the shore. */
+  private addBoats() {
+    const { region } = this.w;
+    const m = inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.26, snow: region.id === 'inkstone' });
+    for (const at of [region.ferry, region.onward]) {
+      if (!at) continue;
+      const ice = at === region.onward || region.id === 'inkstone';
+      const parts = [
+        paint(new THREE.CylinderGeometry(1, 0.62, 0.8, 14, 1, true).scale(1, 1, 3.2).translate(0, 0.35, 0), ice ? '#4d4a52' : '#6e5642'),
+        paint(new THREE.CircleGeometry(0.75, 14).rotateX(-Math.PI / 2).scale(1, 1, 3.2).translate(0, 0.12, 0), '#8a7558'),
+        paint(new THREE.CylinderGeometry(0.95, 0.95, 2.2, 10, 1, true, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate(0, 0.7, 0.3), ice ? '#b9b6ae' : '#a3895f'),
+      ];
+      if (ice) {
+        // Runners, a mast and a battened sail.
+        for (const s of [-1, 1]) parts.push(paint(box(0.12, 0.3, 6.4, s * 0.8, -0.22, 0), '#c9ccd2'));
+        parts.push(paint(box(0.14, 5.4, 0.14, 0, 2.8, 1.6), '#3b3034'));
+        for (let i = 0; i < 5; i++) {
+          parts.push(paint(box(2.7 - i * 0.22, 0.78, 0.04, 0.5, 1.75 + i * 0.84, 1.72), i % 2 ? '#a93a2c' : '#983225'));
+          parts.push(paint(box(2.8 - i * 0.22, 0.07, 0.09, 0.5, 2.16 + i * 0.84, 1.74), '#3b3034'));
+        }
+      }
+      const boat = new THREE.Mesh(join(parts), m);
+      // Out from the shore, where the river begins.
+      let z = at.z;
+      while (this.w.terrain.height(at.x, z) > -0.5 && z < at.z + 20) z += 0.5;
+      boat.position.set(at.x, 0.1, z + 1);
+      boat.rotation.y = Math.PI / 2 - 0.25;
+      boat.castShadow = true;
+      this.group.add(boat);
+      if (at === region.onward) this.iceBoat = boat;
+    }
   }
 
   private addPlants(t: Terrain, detail: number) {
@@ -880,6 +916,7 @@ export class Scenery {
       h.visible = u.value > 0.02;
     });
     this.peakUniforms.uFloor.value = this.w.boss ? this.w.boss.floor : PEAK.r + 6;
+    if (this.iceBoat) this.iceBoat.visible = this.w.fallen.has(this.w.region.id);
     this.peakUniforms.uDone.value += ((this.w.bossDown ? 1 : 0) - this.peakUniforms.uDone.value) * 0.01;
   }
 }

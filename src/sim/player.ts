@@ -504,8 +504,13 @@ function settle(w: World, wish: number) {
     const onTerrain = Math.abs(ground - w.terrain.height(p.x, p.z)) < 0.05 && !p.onWater;
     p.y = ground;
     if (onTerrain && steep > STEEP * 1.15) {
-      p.vx -= (sx / steep) * 26 * TICK;
-      p.vz -= (sz / steep) * 26 * TICK;
+      // Nobody clings to a cliff: whatever pushes uphill is lost, and the feet slide.
+      const [ux, uz] = [sx / steep, sz / steep];
+      const up = p.vx * ux + p.vz * uz;
+      if (up > -5) {
+        p.vx -= ux * (up + 5);
+        p.vz -= uz * (up + 5);
+      }
     } else {
       p.coyote = JUMP.coyote;
       p.jumps = 0;
