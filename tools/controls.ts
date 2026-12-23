@@ -28,8 +28,11 @@ async function touch() {
   await frames(p, 8);
   const b = await state(p);
   check('touch: stick up runs forward', b.z < a.z - 0.8);
+  // The browser can hand a move over after the call returns, so wait until the page has it.
+  await p.evaluate(`addEventListener('pointermove', (e) => { if (e.clientX === 520) window.looked = true; })`);
   await send('touchStart', [130, 180, 1], [420, 150, 2]);
   await send('touchMove', [130, 180, 1], [520, 150, 2]);
+  await p.waitForFunction('window.looked', undefined, { timeout: 5000 });
   await frames(p, 2);
   check('touch: a second finger turns the camera right', (await state(p)).yaw < b.yaw - 0.2);
   await send('touchEnd');

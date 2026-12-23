@@ -397,7 +397,7 @@ export class Effects {
       switch (e.type) {
         case 'swing': {
           const s = this.free(this.cuts);
-          const tilt = [[0.42, 0.12], [-0.3, -0.1], [0.05, 0]][e.combo];
+          const tilt = [[-0.42, 0.12], [-0.3, -0.1], [0.05, 0]][e.combo];
           s.mesh.position.set(p.x, p.y + [1.15, 1.2, 1][e.combo], p.z);
           s.mesh.rotation.set(tilt[1], p.yaw, tilt[0], 'YXZ');
           s.mesh.scale.setScalar(e.combo === 2 ? 1.22 : 1);
