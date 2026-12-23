@@ -56,10 +56,10 @@ describe('the ending', () => {
     expect(STROKES.length).toBe(REALM_LORE.length);
     expect(OLD_SELVES.map((o) => o.boss)).toEqual(ids.map((id) => REGIONS[id].arena!.boss));
   });
-  it('gives its treasures in order, the last with the Ink Core', () => {
+  it('gives its treasures in order, the last with the Martial Saint', () => {
     const tiers = GIFTS.map((g) => g.tier);
     expect(tiers).toEqual([...tiers].sort((a, b) => a - b));
-    expect(tiers.map((t) => TIERS[t - 1].han)).toEqual(['礬身', '聚煙', '萬杵', '墨丹']);
+    expect(tiers.map((t) => TIERS[t - 1].han)).toEqual(['結丹', '大宗師', '武王', '武聖']);
   });
 });
 

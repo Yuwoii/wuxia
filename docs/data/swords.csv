@@ -1,6 +1,6 @@
 Name,Han,Title,Trait,Deed,CutTime,Reach,GroundDamage,AirDamage,Gives
-"pole","挑刀","Porter's Blade","Enemies stay on their knees 20% longer","Yours from the start",1,1,1,1,"kneel=1.2"
-"broad","闊山","Broad Mountain Sword","Your cuts are 18% slower, but deal 20% more damage and break balance 20% faster","Bring 5 strong enemies to their knees without resting",1.18,1,1,1,"blade=1.2 poise=1.2"
-"heron","白鷺","White Heron Sword","Cuts from the air deal 35% more damage, cuts from the ground 8% less","Leap from 8 walls, heads or bamboo stems without touching the ground",1,1,0.92,1.35,""
-"blunt","無鋒","Edgeless Sword","Your cuts deal 25% less damage, but break balance 55% faster","Bring the same boss to its knees 4 times in one fight",1,1,1,1,"blade=0.75 poise=1.55"
-"broken","斷劍","Broken Sword","Your reach is 18% shorter. You have more time to deflect, and each deflection wounds the attacker","Deflect 7 attacks in a row without being hurt",1,0.82,1,1,"deflect=0.04 riposte=18"
+"pole","挑刀","Porter's Blade","Kneel lasts 20% longer","Yours from the start",1,1,1,1,"kneel=1.2"
+"broad","闊山","Broad Mountain Sword","20% more damage and balance damage. Cuts take 18% longer","Make 5 elites Kneel without resting",1.18,1,1,1,"blade=1.2 poise=1.2"
+"heron","白鷺","White Heron Sword","35% more damage in the air, 8% less on the ground","Use 8 walls, heads or bamboo stems without touching the ground",1,1,0.92,1.35,""
+"blunt","無鋒","Edgeless Sword","55% more balance damage, 25% less damage","Make one boss Kneel 4 times in a fight",1,1,1,1,"blade=0.75 poise=1.55"
+"broken","斷劍","Broken Sword","0.04 s more time to deflect, and each deflect deals 1.8x damage. 18% less range","Deflect 7 attacks in a row without being hurt",1,0.82,1,1,"deflect=0.04 riposte=18"
