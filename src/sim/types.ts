@@ -115,7 +115,7 @@ export interface Player {
   done: boolean;
 }
 
-export type EnemyState = 'idle' | 'chase' | 'windup' | 'recover' | 'stagger' | 'lifted' | 'dead';
+export type EnemyState = 'idle' | 'chase' | 'windup' | 'recover' | 'stagger' | 'lifted' | 'yield' | 'dead';
 
 export interface Enemy {
   id: number;
@@ -149,6 +149,9 @@ export interface Enemy {
   dash: number;
   /** Where a leap starts and ends. */
   leap?: { x: number; z: number; toX: number; toZ: number };
+  /** Has given up and is on the way out, and then is out of the picture. */
+  leaving?: boolean;
+  gone?: boolean;
 }
 
 /** A coming hit, drawn on the ground until it lands. */
@@ -228,7 +231,7 @@ export type GameEvent =
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; han: string; lines: string[] }
   | { type: 'read'; id: string; first: boolean }
-  | { type: 'notice'; text: string }
+  | { type: 'notice'; text: string } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
   | { type: 'died' } | { type: 'respawn' };

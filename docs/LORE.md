@@ -91,8 +91,8 @@ Rules for whoever builds or adds to this:
 
 - **A small version comes first.** With tier 10 reached and the three bosses fallen: the card 畫成, the dinner lines, the last card. The gifts, the eight strokes and the signing can follow
   one at a time. Without the gifts, leave out the pole.
-- **A fourth region** belongs to the climb: the painter's empty studio, past the corner of the scroll. The story must never need it. New regions before tier 10 are side
-  roads unless phish wants otherwise.
+- **A fourth region** belongs to the climb: the painter's empty studio, past the corner of the scroll. The story must never need it.
+  A new region before tier 10 is welcome too, and has a slot: nobody gives the glue yet (膠, tier 8 和膠). It would be a place about what holds people together.
 - **落款 is kept for the end of the climb.** Except in the list of tiers, no move, cry or sign uses the word before that.
 - Deeds may change who sits at the table and what they say. They never take away the dinner or the signature.
 
