@@ -29,7 +29,7 @@ Times are for a person at 170 insight a minute, half of what a steady bot earns.
 | 3 凝膚 | 0:25 | ■ The first heart demon (FATE), after three deeds | ■ first place on the circuit. ■ Splashed Ink, once a boss is beaten | Gorge |
 | 4 焙血 | 0:41 | ■ Way of the Ink Shadow | ■ Guest Players | The lake |
 | 5 礬身 | 1:00 | Pills (FATE) | First sword. ■ Heaven envies everyone from here (FATE). ■ Falling Seals | Rematch in the valley: the paper |
-| 6 燃燈 | 1:20 | ■ Way of the Crescent | ■ Second place on the circuit. ■ Night Walk | |
+| 6 燃燈 | 1:20 | The door of the Tang Clan, a martial style ([ARTS.md](ARTS.md)). ■ Way of the Crescent, in the browser game only: in Unreal it is part of the first style | ■ Second place on the circuit. ■ Night Walk | |
 | 7 聚煙 | 1:43 | The hanging scroll 立軸 | ■ In One Breath | Rematch in the gorge: the soot |
 | 8 和膠 | 2:08 | ■ Way of the Guard | ■ Bare Outline | |
 | 9 萬杵 | 2:38 | Robes | ■ Walking Thunder | Rematch at the lake: the inkstone |

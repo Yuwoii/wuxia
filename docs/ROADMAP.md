@@ -22,7 +22,7 @@ In Unreal an empty project builds and tests itself, and the first valley scene i
 | [HANDOVER](HANDOVER.md), [data](data/README.md) | How hero and foes behave, all numbers as tables, and recorded runs to check a rebuild against |
 | [CLIMB](CLIMB.md), [CULTIVATION](CULTIVATION.md) | What each of the 20 tiers brings, and how ranks, gates and vessels work |
 | [JOURNEY](JOURNEY.md) | The way to the ending: length, chapters, things to do, an order of making |
-| The martial arts, being designed | Styles, their skills and finishers |
+| [ARTS](ARTS.md), [tables](data/arts/README.md) | Styles, their skills and finishers |
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
 | `FATE.md`, `data/fate/` | Birth, karma, storms, sects, the heart demon |
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
@@ -183,8 +183,8 @@ The valley from the gate to the Pale Abbot, as a swordsman or a snake. Tiers 1 a
 They meet in the same valley, so each can be played as soon as it works. If hands are short, take the first piece of each in this order.
 
 **Stage 4. The climb and who you are.** In the order of `CLIMB.md`: gates and trials, vessels and ways, kneeling and karma, birth, the first sects with an honest bribe, storms, the heart demon, swords and robes, the furnace.
-**Martial arts are the largest part.** By the proposal in `JOURNEY.md` the first style opens in tier 2, a player knows about four by the ending, and every level gives one step in an art. The styles are being designed in a thread of their own.
-**Build one style completely first,** three skills and a finisher, on phish's own hands, and count what it cost. Only then decide how many there will be. Every style needs its own animations, and that decides the number.
+**Martial arts are the largest part.** By the proposal in `JOURNEY.md` the first style opens in tier 2, a player knows about four by the ending, and every level gives one step in an art. [ARTS.md](ARTS.md) has twelve, of which six are promised.
+**Build one style first, Wudang,** its rule, three skills and Sword Intent, on phish's own hands, and count what it cost. Only then decide how many there will be. Every style needs its own animations, and that decides the number.
 Bring over **one system at a time, and only once it changes a fight.** The Beggar Sect still only has disadvantages.
 *Person:* can you say in one sentence who your hero is?
 
@@ -264,7 +264,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | **Rules handover** | Build wuxia cultivation game | Part 1 of the handover is done, enough for the proof. Then part 2, and 2.3 after the fight has phish's yes | No |
 | **Beasts** | Create a playable beast path | Design, tables and balance model are done: `BEASTS.md`. Next, answers for the proof, and tuning once somebody has played it | No |
 | **Climb** | Build a huge cultivation levelling system | Numbers are exported, the way to the ending is designed (`JOURNEY.md`). Next, its pace together with the martial arts | No |
-| **Martial arts** | Design martial arts skills and styles | The rules for styles, then each style with its skills and finisher | No |
+| **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Next, answers for the first build, and bots for crowds | No |
 | **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Next, what of it opens in the first valley | No |
 | **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
 | **Lore** | Make the world deeply Chinese | What a painted world means when it no longer looks painted. A check that bought models are Chinese and not Japanese | No |
@@ -341,7 +341,7 @@ What this edition stands on, and what the next one waits for.
 | Beasts | Wanted by phish. Second draft after four critics, tables exported, nobody has played it | Whether winding is fun, in the proof. Then sizes and order of stage 5 |
 | Birth, karma, sects | Third draft after three critics, rules and tables on `main` | Stage 4 |
 | The way from tier 3 to 10 | Approved by phish, with more length: "return for now, rest sounds good" | The return test, and one chapter played |
-| Martial arts | Wanted by phish. Design has begun | How many styles, and their share in the pace |
+| Martial arts | Twelve designed, six promised, Wudang built first | How many styles, and their share in the pace |
 | Calendar, ladder, ending, swords and robes | Solid, for people. Hours were guesses for the browser game | The same for beasts |
 | phish's taste | "its very good" on the browser game, "music good so far" | The verdict on the proof |
 

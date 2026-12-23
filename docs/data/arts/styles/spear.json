@@ -1,0 +1,297 @@
+{
+ "id": "spear",
+ "title": "Pole and Spear",
+ "han": "扁擔槍",
+ "hand": "long",
+ "answer": "The blow never arrives: he has to step in to strike, and the point is already lying where he must step.",
+ "rule": "Hold Guard: the spear lies level, a line five metres long. Whoever comes onto its point is stopped, and the faster he came, the more balance he loses.",
+ "price": "A thrust, once sent, cannot turn into a guard. Closer than two metres only the shaft strikes, half as hard.",
+ "loop": "Lay the line early and let one man run onto it. Thrust through him and whoever stands behind. When somebody gets past the point, step back, and he is in front of it again.",
+ "door": {
+  "tier": 10,
+  "who": "Lei Three-Loads, asleep against a load of salt. He has heard that you broke your pole on a pot of ink, and he has brought another. Somebody put iron on this one",
+  "where": "The fields east of the road in the valley",
+  "trial": "He runs at you with two baskets of salt. Stop him three times on the point. Do not strike, do not dodge, and do not spill the salt."
+ },
+ "cuts": [
+  "Cut 4, Off My Road: the shaft rolls over his weapon and shoves him back to point's length. A great foe stands, and it shoves you back instead.",
+  "Cut 5, The Lone Stake: one hand lets go and the whole spear shoots out seven metres. Nothing can call it back."
+ ],
+ "skills": [
+  {
+   "id": "level",
+   "title": "The Level Point",
+   "han": "中平槍",
+   "verb": "thrust",
+   "does": "One straight thrust, seven metres, through everyone in the line. Whoever is struck by the last metre, the point itself, loses twice the balance.",
+   "home": "Out of a held Guard it needs no wind-up, and afterwards the line lies there again.",
+   "when": "You press this when two of them stand one behind the other.",
+   "kind": "line",
+   "use": "tap",
+   "qi": 16,
+   "time": 0.45,
+   "hit": 0.2,
+   "reach": 7,
+   "damage": 24,
+   "poise": 24,
+   "asks": "the right distance: numbers are for the last metre",
+   "state": "",
+   "turns": [
+    {
+     "title": "The Phoenix Nods",
+     "does": "Three quick thrusts at one foe instead of one through all of them."
+    },
+    {
+     "title": "Close the Ranks",
+     "does": "The thrust pushes the whole line back four metres, each into the one behind him."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "circle",
+   "title": "The Small Circle",
+   "han": "圈槍",
+   "verb": "circle",
+   "does": "The point circles a raised weapon and wipes it aside: his blow lands beside you. Press again within a second to thrust.",
+   "home": "A foe who was just stopped on your line can be circled without raising his weapon.",
+   "when": "You press this when one man has just begun to raise his weapon.",
+   "kind": "strike",
+   "use": "again",
+   "qi": 14,
+   "time": 0.5,
+   "hit": 0.2,
+   "reach": 4.5,
+   "damage": 20,
+   "poise": 34,
+   "asks": "before the last third of his windup, later his next blow is wiped aside. No great foe twice running",
+   "state": "",
+   "turns": [
+    {
+     "title": "Inner Gate",
+     "does": "You press his weapon to the ground, and he is held bent over it for one more second."
+    },
+    {
+     "title": "Outer Gate",
+     "does": "The circle grows to three metres: arrows and up to two more weapons are wiped aside too."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "horse",
+   "title": "The Returning Horse",
+   "han": "回馬槍",
+   "verb": "flee",
+   "does": "Hold: turn your back and run, and the nearest foe follows. Let go: the spear comes back over your shoulder, driven in by his own speed.",
+   "home": "Let go with a light foe less than two metres behind you, and he drops to his knees.",
+   "when": "You press this when you are crowded and would like to leave.",
+   "kind": "strike",
+   "use": "hold",
+   "qi": 20,
+   "time": 0.6,
+   "hit": 0.25,
+   "reach": 6,
+   "damage": 40,
+   "poise": 34,
+   "asks": "a foe who follows: a standing one takes half. A great foe follows only from his rest. Time counts the release",
+   "state": "",
+   "turns": [
+    {
+     "title": "A False Rout",
+     "does": "Everyone near runs after you, and the thrust goes through all of them, two thirds as deep."
+    },
+    {
+     "title": "Second Rein",
+     "does": "If it lands, you may hold again at once, once more, for no qi."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "load",
+   "title": "Shoulder the Load",
+   "han": "挑擔",
+   "verb": "heave",
+   "does": "The pole lifts a light foe, and he flies over your shoulder, six metres, into whoever stands where you push. A great foe loses his balance.",
+   "home": "A foe you have just stopped on the point flies twice as far.",
+   "when": "You press this when a light foe is close and his friends behind you.",
+   "kind": "strike",
+   "use": "direction",
+   "qi": 24,
+   "time": 0.65,
+   "hit": 0.35,
+   "reach": 3.5,
+   "damage": 28,
+   "poise": 48,
+   "asks": "a light foe, or a great one to lever",
+   "state": "",
+   "turns": [
+    {
+     "title": "One in Each Basket",
+     "does": "Two light foes who stand side by side go up together, one at each end."
+    },
+    {
+     "title": "To Market",
+     "does": "He flies low and straight, through everyone in the way, until a wall stops him."
+    }
+   ],
+   "clips": 1,
+   "work": "clips"
+  },
+  {
+   "id": "punt",
+   "title": "Punt Over",
+   "han": "撐篙",
+   "verb": "vault",
+   "does": "Plant the butt and swing over your foe like a boatman over mud, above whatever strikes the ground. Both heels hit his back.",
+   "home": "You land already turned round, with the line laid against his back.",
+   "when": "You press this when the ground under you is about to be struck.",
+   "kind": "strike",
+   "use": "tap",
+   "qi": 22,
+   "time": 0.6,
+   "hit": 0.45,
+   "reach": 5,
+   "damage": 24,
+   "poise": 48,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "Mud Everywhere",
+     "does": "Where you land, light foes are thrown back three metres on every side."
+    },
+    {
+     "title": "Stay Up There",
+     "does": "Stand on top of the pole, two seconds at most. Strike comes down on whomever you face."
+    }
+   ],
+   "clips": 3,
+   "work": "clips"
+  },
+  {
+   "id": "broom",
+   "title": "The Iron Broom",
+   "han": "鐵掃帚",
+   "verb": "sweep",
+   "does": "The whole pole goes round at knee height, five metres wide. Light foes fall over, and whoever still stands is swept out to point's length.",
+   "home": "You come out of the turn on guard, and the line lies towards whoever gets up first.",
+   "when": "You press this when they are all round you and inside the point.",
+   "kind": "circle",
+   "use": "tap",
+   "qi": 26,
+   "time": 0.58,
+   "hit": 0.3,
+   "reach": 5,
+   "damage": 20,
+   "poise": 56,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "The King Waves the Flag",
+     "does": "Held high instead: you may walk while it turns, 1.5 seconds, and arrows are struck down."
+    },
+    {
+     "title": "Half a Broom",
+     "does": "Only the half before you, in half the time, and it no longer pushes anyone away."
+    }
+   ],
+   "clips": 2,
+   "work": "data"
+  }
+ ],
+ "air": {
+  "skill": "level",
+  "does": "From a jump it goes steeply down, pins a light foe by his coat, and carries you."
+ },
+ "finishers": [
+  {
+   "id": "pear",
+   "title": "Twenty Years of Pear Blossom",
+   "han": "梨花槍",
+   "does": "The point draws a flower as tall as a gate. For three seconds you walk behind it, and nothing comes through. Then it closes, and one thrust leaves the middle, fifteen metres long.",
+   "time": 3.6,
+   "damage": 206,
+   "poise": 160,
+   "silhouette": "A man walking behind a disc of points, taller than himself",
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "third",
+   "title": "The Third Load",
+   "han": "第三擔",
+   "does": "The pole goes under the greatest foe near you and bends like a bow. He leaves the ground, boss or not, passes over your shoulder, and comes down on everybody behind you.",
+   "time": 2.8,
+   "damage": 176,
+   "poise": 228,
+   "silhouette": "A small man, a pole bent like a bow, a giant overhead",
+   "clips": 2,
+   "work": "system"
+  }
+ ],
+ "footwork": {
+  "title": "Long Weapon, Short Hand",
+  "han": "長兵短用",
+  "does": "Dodge back and your hands slide: the point stays where you stood for half a second and stops whoever follows. Dodge forward, and your next cut is at full strength even chest to chest."
+ },
+ "inner": {
+  "title": "A Pole Has Two Ends",
+  "han": "一擔兩頭",
+  "does": "In any stance: after you deflect or block, your next cut also lands, just as hard, on whoever stands right behind you."
+ },
+ "whole": {
+  "title": "One Man at the Pass",
+  "han": "一夫當關",
+  "does": "Stop three foes on the point without a wound or a step back. For ten seconds a half-ring of eight metres stands before you: the light dare not cross, and every charge breaks."
+ },
+ "meetings": [
+  {
+   "with": "Burning",
+   "title": "One Skewer",
+   "does": "Foes on one spear are touching. The Level Point through a burning man sets fire to everyone behind him in the line."
+  },
+  {
+   "with": "Tied",
+   "title": "Two on a Pole",
+   "does": "Heave one of two tied foes over your shoulder, and the other is pulled after him through the air. Both land hard."
+  }
+ ],
+ "one": "His charges are the spear's food: the point costs him balance and delays him by a step, and a second tap of Guard deflects what still arrives. Punt Over is for his stamps, the Lone Stake for his recovery.",
+ "many": "Back away so that they come one behind the other, stop the first, thrust through all of them, and sweep whoever got round the side back out to where the point is.",
+ "weak": "Archers, who never step onto anything. Two quick people from two sides, and Swallow Nine, who is inside the point before you have seen her.",
+ "foe": "Lei walks at you behind a level pole and lets you run onto it, and when he turns his back and trots away he is not tired. Do not follow. Throw back the thrust that comes over his shoulder three times, and The Returning Horse is yours.",
+ "calls": [
+  "Aim",
+  "Intent",
+  "Interrupt",
+  "Displace",
+  "Hit",
+  "Nature"
+ ],
+ "clips_own": 19,
+ "small": {
+  "skills": [
+   "level",
+   "horse",
+   "broom"
+  ],
+  "finisher": "pear"
+ },
+ "boss": 0.93,
+ "band": 0.67,
+ "sources": [
+  "Qi Jiguang, Jixiao xinshu, scroll 10, 'long weapons must be used short': step back or shorten the grip when a thrust misses; the thrust with one hand is called the lone stake; 'then he will not dare to come in lightly': checked on Wikisource",
+  "Same scroll: 'twenty years of pear blossom spear, and no match under heaven'; the names pear blossom shakes its head, the phoenix nods, the king of Qin waves the flag, iron broom, inner and outer gate; 'the level spear is king of spears, one point in the middle': checked on Wikisource",
+  "Wu Shu, Shoubi lu, scroll 1: 'within the circles of my spear, three feet before me, no fly can enter': checked on Wikisource",
+  "Lan, na, zha (outer circle, inner circle, thrust) as the root of spear play: the same scroll of Qi Jiguang drills them as answer and counter: checked. The three-word formula itself: unchecked",
+  "The returning horse thrust, traditional in opera and in many spear schools: unchecked",
+  "Gao Chong lifting iron carts on his spear, from the opera Tiao huache and Shuo Yue quanzhuan, behind the second finisher: unchecked",
+  "One man at the pass, ten thousand cannot open it, Li Bai, The Road to Shu is Hard: checked on Wikisource by the lore thread"
+ ]
+}

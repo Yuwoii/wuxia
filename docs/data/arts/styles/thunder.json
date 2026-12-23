@@ -1,0 +1,298 @@
+{
+ "id": "thunder",
+ "title": "Thunder Rites",
+ "han": "雷法",
+ "hand": "sword",
+ "answer": "The thunder priest steps out of the blow as late as he dares, and lightning finds the man who followed him into the empty place.",
+ "rule": "Dodge out of a blow's mark, and 0.7 seconds later lightning strikes the place you left. Come back too soon and it strikes you.",
+ "price": "Your own bolts strike you too, in every stance. A blow thrown back shakes its owner only half as much.",
+ "loop": "Lay a writ at your own feet, stand on it until a foe commits, leave at the last moment, and two bolts meet him there. Paste an order on whoever will not follow.",
+ "door": {
+  "tier": 13,
+  "who": "Shen Does-Not-Duck, struck eleven times and curious about the twelfth",
+  "where": "The highest bare rock, which looks exactly as everybody imagines it",
+  "trial": "Shen swings and never ducks. Leave each of three blows so late, and stand so near, that your lightning finds him. Then he will have been struck fourteen times."
+ },
+ "cuts": [
+  "Cut 4: a level cut that carries you past the foe, so that the two of you have changed places.",
+  "Cut 5: the sword points at the ground. Half its force is the thrust, the other half a small bolt on that spot 0.6 s later."
+ ],
+ "skills": [
+  {
+   "id": "writ",
+   "title": "Thunder Writ",
+   "han": "雷符",
+   "verb": "address",
+   "does": "An official order on paper. Lightning falls 1.2 s later at your feet, or six metres away where you push. A red seal marks the place.",
+   "home": "A common foe struck while winding up loses that blow.",
+   "when": "You press this when you know where he will stand in one second.",
+   "kind": "mark",
+   "use": "direction",
+   "qi": 14,
+   "time": 0.4,
+   "hit": 1.4,
+   "reach": 6,
+   "damage": 22,
+   "poise": 24,
+   "asks": "knowing where he will be",
+   "state": "",
+   "turns": [
+    {
+     "title": "Forwarding Address",
+     "does": "The seal creeps after the nearest foe at a walk, and stops 0.4 s before the bolt."
+    },
+    {
+     "title": "In Triplicate",
+     "does": "Three seals in a row away from you, one after the other, each half as strong."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "paper",
+   "title": "Paste the Order",
+   "han": "貼符",
+   "verb": "paste",
+   "does": "A short step and a slap: he wears your order and is Charged. The next bolt that falls within six metres leaps to him.",
+   "home": "The paper outlasts its first bolt, once.",
+   "when": "You press this when he is too quick for any place you could name.",
+   "kind": "strike",
+   "use": "tap",
+   "qi": 10,
+   "time": 0.45,
+   "hit": 0.18,
+   "reach": 3.5,
+   "damage": 12,
+   "poise": 14,
+   "asks": "arm's length",
+   "state": "Charged",
+   "turns": [
+    {
+     "title": "Fair Copy",
+     "does": "The nearest other common foe within five metres gets one too."
+    },
+    {
+     "title": "Under the Sole",
+     "does": "It goes on the ground instead. The first two foes who tread there are Charged."
+    }
+   ],
+   "clips": 1,
+   "work": "clips"
+  },
+  {
+   "id": "yustep",
+   "title": "Pace of Yu",
+   "han": "禹步",
+   "verb": "pace",
+   "does": "Press up to three times: dragging steps, each leaving a star. After the last, lightning walks the stars in your order, and the lines between.",
+   "home": "Steps that leave a blow's mark count as dodges for the rule.",
+   "when": "You press this when several foes stand where you could walk between them.",
+   "kind": "line",
+   "use": "again",
+   "qi": 24,
+   "time": 0.9,
+   "hit": 1.3,
+   "reach": 7,
+   "damage": 40,
+   "poise": 50,
+   "asks": "foes between your stars",
+   "state": "",
+   "turns": [
+    {
+     "title": "The Handle",
+     "does": "A fourth step, for a longer line."
+    },
+    {
+     "title": "The Ladle",
+     "does": "End within two metres of the first star, and everything the path encloses is struck, once."
+    }
+   ],
+   "clips": 2,
+   "work": "system"
+  },
+  {
+   "id": "statute",
+   "title": "By Statute",
+   "han": "急急如律令",
+   "verb": "hurry",
+   "does": "You knock the wooden command block. Every bolt of yours still on its way falls now. The knock itself shakes everyone near you.",
+   "home": "With nothing on its way, the last place you left by a dodge is struck.",
+   "when": "You press this when he is standing right and your bolt is not there yet.",
+   "kind": "circle",
+   "use": "tap",
+   "qi": 16,
+   "time": 0.35,
+   "hit": 0.15,
+   "reach": 3.5,
+   "damage": 6,
+   "poise": 48,
+   "asks": "",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Adjourned",
+     "does": "The bolts wait instead, up to three seconds, and fall together when you knock again, free."
+    },
+    {
+     "title": "Read Twice",
+     "does": "What falls now falls again a second later, half as hard."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "palm",
+   "title": "Palm Thunder",
+   "han": "掌心雷",
+   "verb": "hurl",
+   "does": "A white line from your open hand. If a bolt of yours is due within a second, the line is twice as strong.",
+   "home": "The line bends once, towards a foe who is Charged.",
+   "when": "You press this when he keeps away and your bolt is about to fall.",
+   "kind": "line",
+   "use": "tap",
+   "qi": 20,
+   "time": 0.5,
+   "hit": 0.25,
+   "reach": 10,
+   "damage": 36,
+   "poise": 30,
+   "asks": "a bolt of your own on its way. Without one, half of these numbers",
+   "state": "",
+   "turns": [
+    {
+     "title": "Three Fingers",
+     "does": "The line splits in three like a fan, each half as strong."
+    },
+    {
+     "title": "Closed Fist",
+     "does": "No line: the ground is struck in a ring of four metres round you."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "pool",
+   "title": "The Thunder Pool",
+   "han": "雷池",
+   "verb": "fence",
+   "does": "A ring of five metres stays for eight seconds. Any foe who steps out is struck where he stepped, twice at most. You may pass.",
+   "home": "Inside the ring your own bolts do not hurt you.",
+   "when": "You press this when they crowd around you and you are about to leave.",
+   "kind": "field",
+   "use": "tap",
+   "qi": 26,
+   "time": 0.6,
+   "hit": 0.4,
+   "reach": 5,
+   "damage": 40,
+   "poise": 22,
+   "asks": "making them follow you out",
+   "state": "",
+   "turns": [
+    {
+     "title": "The Near Bank",
+     "does": "It strikes whoever steps in, not out. The place to stand when many come."
+    },
+    {
+     "title": "Falling Water",
+     "does": "The ring draws in to half while it lasts, so even one who stands still must cross."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  }
+ ],
+ "air": {
+  "skill": "paper",
+  "does": "From a jump you run across his shoulders, paste the order as you pass, and land behind him."
+ },
+ "finishers": [
+  {
+   "id": "sevenstars",
+   "title": "Seven Stars, One Road",
+   "han": "步罡踏斗",
+   "does": "The world slows. You walk seven limping steps where you like, a star under each. Then time runs, the Dipper overhead tips, and seven bolts follow your road. They spare you.",
+   "time": 2.8,
+   "damage": 210,
+   "poise": 154,
+   "silhouette": "A limping walker on seven joined stars, a ladle tipping above",
+   "clips": 2,
+   "work": "system"
+  },
+  {
+   "id": "nineheavens",
+   "title": "Read in the Ninth Heaven",
+   "han": "上達九霄",
+   "does": "You throw your sword into the clouds and fight with the scabbard. Three seconds later it falls as a pillar on whoever you struck last.",
+   "time": 1.0,
+   "damage": 230,
+   "poise": 200,
+   "silhouette": "Empty hand raised, one line splitting the picture from top to bottom",
+   "clips": 2,
+   "work": "system"
+  }
+ ],
+ "footwork": {
+  "title": "Crooked Star",
+  "han": "轉斗",
+  "does": "A dodge can turn once, halfway, in the direction you push. The place that counts is still the one where it began."
+ },
+ "inner": {
+  "title": "Light Before Sound",
+  "han": "先電後雷",
+  "does": "Whoever's blow you throw back is Charged. If it was a bolt you threw back, yours or heaven's, the nearest foe is."
+ },
+ "whole": {
+  "title": "The Dipper on the Ground",
+  "han": "北斗在地",
+  "does": "Once a fight, the seventh bolt that strikes a foe turns day to night, and the Dipper lights up under you. For ten seconds each cut that lands calls a small bolt."
+ },
+ "meetings": [
+  {
+   "with": "Tied",
+   "title": "Both Ends Burn",
+   "does": "A bolt on a tied foe runs along the tie: whatever or whoever holds the other end is struck as well, half as hard."
+  },
+  {
+   "with": "puppet",
+   "title": "The Wooden Priest",
+   "does": "While your puppet stands, your own bolts strike it instead of you, and the next foe it touches is Charged."
+  }
+ ],
+ "one": "Stand near, leave late, and he recovers in your bolt. For the quick ones, an order pasted on the brow turns a near miss into a hit.",
+ "many": "Six bandits all walk towards you, so the place where you stand is always the best address: ring, writ, step out, and let them follow over the edge.",
+ "weak": "Whoever does not follow: archers, foes who strike and are gone, and very wide blows whose owner stands too far from the place you left.",
+ "foe": "He never cuts first: wherever you begin a dodge or stand still for a second a red seal opens, and lightning follows. He does not duck, so lure him over his own seals. Throw back three of his bolts and you may take Palm Thunder.",
+ "calls": [
+  "Intent",
+  "Hit",
+  "Status",
+  "Interrupt",
+  "Nature",
+  "Perceive",
+  "Leave"
+ ],
+ "clips_own": 13,
+ "small": {
+  "skills": [
+   "writ",
+   "paper",
+   "statute"
+  ],
+  "finisher": "sevenstars"
+ },
+ "boss": 1.04,
+ "band": 0.63,
+ "sources": [
+  "禹步, three steps of the lame Yu, one foot drawn up to the other: Baopuzi, inner chapter 17: checked on Wikisource",
+  "步罡踏斗, walking the Dipper in Daoist rites, and thunder rites 雷法 from the Song on: checked in secondary sources only",
+  "雷池, 'not one step past the Thunder Pool', letter in Jin Shu 73: checked in secondary sources only. It was a lake, not lightning: the pun is ours",
+  "急急如律令, closing words of talismans: checked. That it was taken from Han official documents: unchecked",
+  "掌心雷 as a rite, and the thunder block 令牌: unchecked. Palm thunder is common property of many tales",
+  "上達九霄, 轉斗, 先電後雷 and 北斗在地 are made for this game",
+  "Papers are drawn as an official's written order, never as a real talisman or invocation: thunder rites are a living religion (LORE.md)"
+ ]
+}

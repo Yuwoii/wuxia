@@ -1,0 +1,301 @@
+{
+ "id": "puppet",
+ "title": "String Puppets",
+ "han": "懸絲傀儡",
+ "hand": "hidden",
+ "answer": "The puppeteer stops moving, so the blow goes to the one who still does, and that one is made of wood.",
+ "rule": "Stand still, and the puppet drops in behind your foe, repeats your last cuts and draws his blow. Move, and it folds onto your back.",
+ "price": "Your own cuts hurt half. Three blows, or a heavy one, break the puppet until you land five cuts alone.",
+ "loop": "Cut three times, and stop dead as he raises his weapon. The puppet drops in, knocks out the same three cuts, and he turns to it. Now his back is yours.",
+ "door": {
+  "tier": 17,
+  "who": "Old Yan of the Yan Troupe, who talks without a pause, and a silent partner. The one who talks is the puppet",
+  "where": "The river stage of Lantern Town at night, before benches kept empty for the dead",
+  "trial": "Let three blows that were meant for you fall on the wood, by standing still. Then bow to the right one of the two."
+ },
+ "cuts": [
+  "Cut 4: you go low and wide with the knife while the other hand already gathers the strings.",
+  "Cut 5: both hands jerk down, and the puppet drops on him heels first. You strike in the same instant."
+ ],
+ "skills": [
+  {
+   "id": "change",
+   "title": "Change Places",
+   "han": "易位",
+   "verb": "swap",
+   "does": "The puppet drops in, and you change places with it, both straight through the foe between you. Nothing hurts you on the way.",
+   "home": "Pressed at the last moment, the blow lands on the wood and leaves no crack.",
+   "when": "You press this when a blow is falling and you want his back.",
+   "kind": "strike",
+   "use": "tap",
+   "qi": 12,
+   "time": 0.32,
+   "hit": 0.13,
+   "reach": 10,
+   "damage": 16,
+   "poise": 20,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "Behind the Curtain",
+     "does": "You arrive two metres further off and count as standing still at once."
+    },
+    {
+     "title": "Mind the Door",
+     "does": "Every light foe on the way is thrown aside."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "fling",
+   "title": "Thrown Guest",
+   "han": "拋偶",
+   "verb": "hurl",
+   "does": "Throw the puppet nine metres, head over heels, through everybody in the way. It stays a breath behind the last one it hits.",
+   "home": "It repeats your next cut the moment it lands, not half a beat late.",
+   "when": "You press this when an archer or a straggler stands too far away.",
+   "kind": "line",
+   "use": "tap",
+   "qi": 16,
+   "time": 0.36,
+   "hit": 0.17,
+   "reach": 9,
+   "damage": 18,
+   "poise": 24,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "One More House",
+     "does": "It bounces from the last foe to another one nearby."
+    },
+    {
+     "title": "Stay There",
+     "does": "It keeps the spot where it lands for six seconds, and repeats your cuts from there."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "embrace",
+   "title": "Reunion",
+   "han": "故人相抱",
+   "verb": "embrace",
+   "does": "The puppet holds your foe from behind: three seconds if light, half that if heavy. A boss's next light blow breaks off, never twice running.",
+   "home": "It goes on repeating your cuts meanwhile, with its forehead.",
+   "when": "You press this when one strong foe must keep still.",
+   "kind": "call",
+   "use": "tap",
+   "qi": 20,
+   "time": 0.4,
+   "hit": 0.25,
+   "reach": 9,
+   "damage": 16,
+   "poise": 40,
+   "asks": "",
+   "state": "Tied",
+   "turns": [
+    {
+     "title": "Come and Meet Him",
+     "does": "It walks a light foe over to you, and he arrives with his back turned."
+    },
+    {
+     "title": "Two Under One Arm",
+     "does": "It holds two light foes, half as long."
+    }
+   ],
+   "clips": 1,
+   "work": "clips"
+  },
+  {
+   "id": "sleeves",
+   "title": "Long Sleeves",
+   "han": "水袖",
+   "verb": "whirl",
+   "does": "Hold to wind the puppet up as you walk. Let go, and it whirls with blades in its sleeves, four metres round.",
+   "home": "While it whirls nobody looks at you, even if you walk.",
+   "when": "You press this when they crowd round the puppet.",
+   "kind": "circle",
+   "use": "hold",
+   "qi": 24,
+   "time": 0.45,
+   "hit": 0.22,
+   "reach": 9,
+   "damage": 22,
+   "poise": 44,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "Wide Sleeves",
+     "does": "Arrows and other shots that meet the sleeves fly back."
+    },
+    {
+     "title": "Spinning Top",
+     "does": "A narrow ring, but it wanders from foe to foe."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "apart",
+   "title": "Fall to Pieces",
+   "han": "散架",
+   "verb": "scatter",
+   "does": "Head, arms and legs fly out in three pieces, up to six metres. Press again to call them home, and they strike again on the way.",
+   "home": "Before you call them, each piece repeats your next cut where it lies.",
+   "when": "You press this when foes stand scattered, with gaps between them.",
+   "kind": "circle",
+   "use": "again",
+   "qi": 28,
+   "time": 0.6,
+   "hit": 0.24,
+   "reach": 9,
+   "damage": 36,
+   "poise": 46,
+   "asks": "Calling back while foes stand in the way",
+   "state": "",
+   "turns": [
+    {
+     "title": "Head First",
+     "does": "Only the head flies, at one foe. It takes half as much balance again."
+    },
+    {
+     "title": "Where Is My Arm",
+     "does": "Pieces left lying catch the first foe who steps on each by the ankle. Tied."
+    }
+   ],
+   "clips": 2,
+   "work": "system"
+  },
+  {
+   "id": "living",
+   "title": "Living Puppet",
+   "han": "活傀儡",
+   "verb": "possess",
+   "does": "Strings on a kneeling foe: for six seconds he is your second puppet and repeats your cuts. A boss does so on himself, until he rises.",
+   "home": "Your wooden puppet repeats them too, and he does not wait for you to stand still.",
+   "when": "You press this when one kneels and his friends still stand.",
+   "kind": "mark",
+   "use": "tap",
+   "qi": 22,
+   "time": 0.4,
+   "hit": 0.12,
+   "reach": 9,
+   "damage": 36,
+   "poise": 0,
+   "asks": "A foe on his knees",
+   "state": "",
+   "turns": [
+    {
+     "title": "One More Bow",
+     "does": "When the time is over he takes a bow, and kneels again."
+    },
+    {
+     "title": "Two on One Hand",
+     "does": "A second kneeling foe joins him. Both dance for three seconds."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  }
+ ],
+ "air": {
+  "skill": "change",
+  "does": "From a jump, the puppet is left hanging in your place, and you land behind him, already still."
+ },
+ "finishers": [
+  {
+   "id": "hands",
+   "title": "The Hands Above",
+   "han": "天外有手",
+   "does": "Two vast hands of ink reach down out of the sky and take the foe by strings. He dances three steps of an opera and takes a bow, and the hands let go.",
+   "time": 2.6,
+   "damage": 180,
+   "poise": 150,
+   "silhouette": "Two giant hands in the sky, a foe hanging between them",
+   "clips": 1,
+   "work": "clips"
+  },
+  {
+   "id": "house",
+   "title": "Full House",
+   "han": "滿堂",
+   "does": "Twelve puppets drop from the sky and hang among your foes. For six seconds all repeat each cut of yours and draw every blow. With the last beat all twelve drop on them together.",
+   "time": 1.2,
+   "damage": 210,
+   "poise": 130,
+   "silhouette": "Twelve figures hanging in the air, one standing below",
+   "clips": 1,
+   "work": "system"
+  }
+ ],
+ "footwork": {
+  "title": "The Stagehand",
+  "han": "檢場",
+  "does": "A dodge that does not go towards your foe does not count as moving. You cross the stage in plain sight, and he still watches the puppet."
+ },
+ "inner": {
+  "title": "Nobody Watches the Still One",
+  "han": "靜",
+  "does": "Stand still for one second, and every archer who aims at you holds back one shot. Once in a fight for each of them."
+ },
+ "whole": {
+  "title": "Who Pulls Whom",
+  "han": "誰牽誰",
+  "does": "Once between rests, a blow that would kill you finds wood. Your body falls apart into arms, legs and strings. Across the foe the puppet lowers its hands, and it was you all along."
+ },
+ "meetings": [
+  {
+   "with": "tang",
+   "title": "One Dose, Two Sleeves",
+   "does": "What you dip, the puppet dips. The cuts it repeats lay the colour too, he strikes at the wood, and pays for it."
+  },
+  {
+   "with": "thunder",
+   "title": "The Wooden Rod",
+   "does": "Pin the talisman on the puppet instead of on a foe. The bolt falls where it stands, on everyone gathered round it, and leaves the wood whole."
+  }
+ ],
+ "one": "A boss can only face one of two: every blow he spends on the wood is time at his back, until the wood breaks and you must earn it again.",
+ "many": "Stand still, and six bandits gather round the puppet: then Long Sleeves, and strings on the first one who kneels.",
+ "weak": "Heavy blows, fire, and spear lines that pass through both of you. Alone, with broken wood, you hit like half a swordsman.",
+ "foe": "Old Yan fights you and strikes at whatever moved last, while his partner sits motionless at the edge: stand still, and the blow goes past you. When you kneel, strings settle on your arms. Pull against them three times without striking, and you may take Living Puppet.",
+ "calls": [
+  "Intent",
+  "Aim",
+  "Perceive",
+  "Interrupt",
+  "Seize",
+  "Displace",
+  "Hit",
+  "Missile",
+  "Nature"
+ ],
+ "clips_own": 18,
+ "small": {
+  "skills": [
+   "change",
+   "fling",
+   "sleeves"
+  ],
+  "finisher": "house"
+ },
+ "boss": 0.95,
+ "band": 0.85,
+ "sources": [
+  "Liezi, Questions of Tang: Yan Shi's figure of leather, wood, glue, lacquer, white, black, red and blue: checked",
+  "Yuefu zalu: a wooden dancer on the wall of Pingcheng fools a besieger's wife: checked",
+  "Dongjing menghua lu 5: string puppets in the Song capital: checked",
+  "The Tang poem of the old man of carved wood and pulled strings, ascribed to emperor Xuanzong: checked in a search extract only",
+  "Stagehands of the old opera, in full view and by agreement not seen: unchecked",
+  "Quanzhou string puppets play Mulian: checked in a news report; that they do so in the ghost month: unchecked",
+  "Front benches kept empty for the dead in the ghost month: unchecked",
+  "Long water sleeves of the opera: common knowledge, unchecked"
+ ]
+}

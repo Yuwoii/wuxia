@@ -1,0 +1,304 @@
+{
+ "id": "tang",
+ "title": "Tang Clan",
+ "han": "唐門",
+ "hand": "hidden",
+ "answer": "Tang lets the blow come, because swinging it is what drives the poison home: the arm that strikes is the arm that pays.",
+ "rule": "Strike throws needles that lay Venom, two into a raised weapon. When he strikes, it bites him and feeds you qi. Black and White together spoil his blow.",
+ "price": "Your needles hurt less than half and give no qi. Whoever never strikes at you barely feels them.",
+ "loop": "Stand where he wants to strike, throw into the raised weapon, lay the other colour, be gone as the blow falls, and let his own swing bite him. Then step back in.",
+ "door": {
+  "tier": 6,
+  "who": "Eleventh Aunt Tang, who grinds colours and mixes medicine. Her medicine and her poison stand on one shelf",
+  "where": "Her colour shop on the stairs of Lantern Town, the one that supplies Sister Lan",
+  "trial": "Across her counter, plant three needles in her arm while it is raised to strike you. One thrown a moment too early does not count."
+ },
+ "cuts": [
+  "Cut 4: a turn away and a backward hop of three metres, with two needles thrown under your own arm without looking.",
+  "Cut 5: back in low beneath his arm, the knife handle taps the needles deeper, and he has one Venom more."
+ ],
+ "skills": [
+  {
+   "id": "plum",
+   "title": "Plum Blossom Needles",
+   "han": "梅花針",
+   "verb": "pierce",
+   "does": "Five needles, tipped with Black. Within four metres all five go in and lay three Venom. Further off they spread, and lay one.",
+   "home": "Thrown into a raised weapon, all five go in from any distance.",
+   "when": "You press this when he raises his weapon and you stand close.",
+   "kind": "line",
+   "use": "tap",
+   "qi": 14,
+   "time": 0.42,
+   "hit": 0.14,
+   "reach": 12,
+   "damage": 28,
+   "poise": 12,
+   "asks": "Standing within 4 m, and his next blow",
+   "state": "Venom",
+   "turns": [
+    {
+     "title": "Loose Hand",
+     "does": "The five part ways and find up to five foes, one Venom each."
+    },
+    {
+     "title": "Buttoned Sleeve",
+     "does": "Within two metres they pin his sleeve to his side. Tied for a moment and a half."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "dust",
+   "title": "White Dust",
+   "han": "鉛粉",
+   "verb": "cloud",
+   "does": "Throw a paper ball. Its White cloud hangs five seconds, lays Venom on all who stay, and hides you from archers while you stand inside.",
+   "home": "Your needles that fly through the cloud become White too.",
+   "when": "You press this when several come at once, or archers aim at you.",
+   "kind": "field",
+   "use": "tap",
+   "qi": 20,
+   "time": 0.35,
+   "hit": 0.18,
+   "reach": 9,
+   "damage": 24,
+   "poise": 16,
+   "asks": "",
+   "state": "Venom",
+   "turns": [
+    {
+     "title": "Clinging Dust",
+     "does": "The cloud goes with the first foe who breathed it, and dusts whoever stands near him."
+    },
+    {
+     "title": "Sealed Ball",
+     "does": "No cloud. The ball lies waiting, and any needle bursts it: all its Venom in one breath."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "tomb",
+   "title": "Tomb Crossbow",
+   "han": "機弩",
+   "verb": "set",
+   "does": "Set down a bronze crossbow for twelve seconds. When a foe within six metres raises his weapon, three White bolts strike him. Then it is empty.",
+   "home": "Hit it with a needle, and it fires at once.",
+   "when": "You press this when you know where the next fight will stand.",
+   "kind": "call",
+   "use": "tap",
+   "qi": 22,
+   "time": 0.6,
+   "hit": 0.3,
+   "reach": 6,
+   "damage": 41,
+   "poise": 24,
+   "asks": "A place where he will strike",
+   "state": "Venom",
+   "turns": [
+    {
+     "title": "Two Keys",
+     "does": "Two crossbows may stand at once, with two bolts in each."
+    },
+    {
+     "title": "The Patient One",
+     "does": "It waits for a heavy blow. Then all bolts strike as one, for three times the balance."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "dip",
+   "title": "Dip",
+   "han": "淬毒",
+   "verb": "dip",
+   "does": "Push left for Black, right for White. Your next three hits, with any weapon, lay one more Venom each in that colour.",
+   "home": "The fifth cut is dipped as well, and uses none up.",
+   "when": "You press this when one colour is in him and the other missing.",
+   "kind": "self",
+   "use": "direction",
+   "qi": 10,
+   "time": 0.25,
+   "hit": 0.12,
+   "reach": 0,
+   "damage": 15,
+   "poise": 12,
+   "asks": "Three more hits",
+   "state": "Venom",
+   "turns": [
+    {
+     "title": "One Drop",
+     "does": "One hit only. In a raised weapon it is Black and White at once."
+    },
+    {
+     "title": "Taste It Yourself",
+     "does": "You drink it. For six seconds whoever strikes you takes two Venom of that colour."
+    }
+   ],
+   "clips": 2,
+   "work": "data"
+  },
+  {
+   "id": "shadow",
+   "title": "Shadow Sand",
+   "han": "射影",
+   "verb": "spread",
+   "does": "Blow Black sand at his shadow. His next bite comes again half a second later, five Venom at most: to him and everyone within three metres.",
+   "home": "The second bite gives qi as well.",
+   "when": "You press this when he is full of Venom and his friends are near.",
+   "kind": "mark",
+   "use": "tap",
+   "qi": 16,
+   "time": 0.45,
+   "hit": 0.2,
+   "reach": 10,
+   "damage": 25,
+   "poise": 20,
+   "asks": "Five Venom already in him",
+   "state": "Venom",
+   "turns": [
+    {
+     "title": "Long Evening",
+     "does": "It lasts for three bites, but only the others feel the second one."
+    },
+    {
+     "title": "Shared Bowl",
+     "does": "If his blow was spoiled, the next blow of the nearest foe is spoiled too."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "bow",
+   "title": "The Polite Crossbow",
+   "han": "低頭弩",
+   "verb": "bow",
+   "does": "Hold to bow with folded hands. Let go, and a crossbow on your back shoots a White bolt. The nearer he is, the further he flies.",
+   "home": "Let go at the last moment, and his blow passes over your lowered head.",
+   "when": "You press this when he stands right before you and you need room.",
+   "kind": "strike",
+   "use": "hold",
+   "qi": 18,
+   "time": 0.5,
+   "hit": 0.18,
+   "reach": 4,
+   "damage": 29,
+   "poise": 26,
+   "asks": "Holding still in front of him",
+   "state": "Venom",
+   "turns": [
+    {
+     "title": "Deep Bow",
+     "does": "Held to the full, the bolt goes through everyone in line and throws nobody back."
+    },
+    {
+     "title": "He Bows Too",
+     "does": "All Venom in him is spent without a bite. Each one takes twelve of his balance."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  }
+ ],
+ "air": {
+  "skill": "plum",
+  "does": "Thrown from a jump, the five needles fall in a ring, one into every raised weapon below you."
+ },
+ "finishers": [
+  {
+   "id": "drawers",
+   "title": "A Hundred Drawers",
+   "han": "百子櫃",
+   "does": "A wall of a hundred medicine drawers unfolds behind you and opens row by row. Everybody before you is struck and carries Black and White: their next two blows are spoiled.",
+   "time": 2.4,
+   "damage": 186,
+   "poise": 110,
+   "silhouette": "A small figure before a towering wall of open drawers",
+   "clips": 2,
+   "work": "system"
+  },
+  {
+   "id": "seven",
+   "title": "Seven Steps",
+   "han": "七步",
+   "does": "Touch him with one finger, turn round and walk away. Each of his next seven steps or blows costs him more, the seventh by far the most. While he stands still, it waits.",
+   "time": 1.5,
+   "damage": 215,
+   "poise": 80,
+   "silhouette": "One man walking off, one frozen in the middle of a stride",
+   "clips": 2,
+   "work": "data"
+  }
+ ],
+ "footwork": {
+  "title": "Swallow Through the Curtain",
+  "han": "燕子穿簾",
+  "does": "Dodging away carries you seven metres with your face to him. Dodging towards him slides you under his arm and leaves a needle in it, two Venom if it was raised."
+ },
+ "inner": {
+  "title": "The Dregs",
+  "han": "藥渣",
+  "does": "When you take a herb you pour the dregs at your feet. For ten seconds whoever steps there takes three Venom."
+ },
+ "whole": {
+  "title": "The Contest of Herbs",
+  "han": "鬥百草",
+  "does": "When three blows have been spoiled in one fight, the ground flowers for twelve seconds, black near you, white further out. Whoever your needles hit takes the colour he stands in."
+ },
+ "meetings": [
+  {
+   "with": "fire",
+   "title": "Flash of Dust",
+   "does": "White Dust that meets a flame of yours goes up in one flash: all Venom in everyone inside bites at once, without waiting for their blows."
+  },
+  {
+   "with": "yong",
+   "title": "Black Rain",
+   "does": "Dip, then call Sword Rain. All the swords carry the colour and leave one Venom in every foe they touch, and the whole rain uses up the dip."
+  }
+ ],
+ "one": "A boss strikes every two seconds, so he never stops swallowing: slide under the light blows, spoil the one you fear, and let him pay for all of them.",
+ "many": "A needle for each, sand on the shadow of the busiest one, a crossbow in the middle, and the first bandit to swing bites the whole ring.",
+ "weak": "Patient foes who stand and wait, a rush by several that leaves no time for the second colour, and anyone who brings fire to your dust.",
+ "foe": "She stands behind her counter and does nothing: once her needles are in, your own strikes are what hurt you, and she throws only while your arm is raised. Strike seldom, and deflect the bolt from her bow three times to take The Polite Crossbow.",
+ "calls": [
+  "Intent",
+  "Status",
+  "Hit",
+  "Interrupt",
+  "Perceive",
+  "Displace",
+  "Seize",
+  "Missile",
+  "Nature"
+ ],
+ "clips_own": 18,
+ "small": {
+  "skills": [
+   "plum",
+   "dust",
+   "tomb"
+  ],
+  "finisher": "seven"
+ },
+ "boss": 0.96,
+ "band": 0.55,
+ "sources": [
+  "Shiji 6: crossbows in the First Emperor's tomb that shoot whoever comes near: checked",
+  "Huainanzi 19: Shennong tasted the hundred herbs and met seventy poisons in a day: checked",
+  "Wujing Zongyao, first part 11: poison smoke ball with aconite: checked",
+  "Sunzi: near waits for far, rested waits for tired: checked",
+  "The creature Yu that strikes a man's shadow with sand, in Lu Ji's notes on the Odes: checked in a search extract only",
+  "Eighteen Clashes, herbs that must not meet in one recipe: unchecked",
+  "Back crossbow fired by lowering the head, sleeve arrows, plum blossom needles, in lists of hidden weapons: unchecked",
+  "Swallow Through the Curtain, an old name for a move: unchecked",
+  "Pouring medicine dregs on the road, folk custom: unchecked",
+  "The Tang Clan of Sichuan is common property of the genre, no document found for it: unchecked",
+  "Contest of Herbs, the old game of matching plants: name given by the lore thread, unchecked by me"
+ ]
+}

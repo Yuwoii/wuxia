@@ -1,0 +1,300 @@
+{
+ "id": "fire",
+ "title": "Fire Clan",
+ "han": "祝家窯",
+ "hand": "blade",
+ "answer": "It does not guard or step aside: it swings white-hot iron straight into the blow, as a hammer meets an anvil, and beats it back.",
+ "rule": "Cuts that land heat the blade: dark, red, white. Swing white into a blow and you beat it back, but the heat is gone. Guarding puts it out.",
+ "price": "Stand still in your own fire and it burns you. Moving, cutting and dodging through it is safe.",
+ "loop": "Five landed cuts make the blade white. Beat back the next blow with it or throw a free Iron Flower, then earn the heat again before the ground burns out.",
+ "door": {
+  "tier": 4,
+  "who": "Zhu Half-Brick, kiln master of the gorge. His family throws melted iron at the wall on New Year's Eve, and nobody in a paper world asks them indoors",
+  "where": "The kilns of the gorge",
+  "trial": "Half a brick cools beside the kiln door. Beat back three blows of his nephews by swinging into them, never guarding, before it goes dark."
+ },
+ "cuts": [
+  "Cut 4, Rake: the point is dragged round through the dirt in a full turn and throws a low fan of sparks. On a red or white blade everyone it touches is set Burning.",
+  "Cut 5, Anvil: a running overhead smith's blow. If the foe is Burning, your blade takes the fire off him and grows one colour hotter. As the fifth cut in a row it turns white."
+ ],
+ "skills": [
+  {
+   "id": "flower",
+   "title": "Iron Flower",
+   "han": "打鐵花",
+   "verb": "throw",
+   "does": "Toss a ladle of melted iron and strike it with the flat of the blade. It fans out six metres wide and burns four seconds.",
+   "home": "With a white blade it costs no qi, and spends the heat instead.",
+   "when": "You press this when several stand before you, or a wall behind them.",
+   "kind": "field",
+   "use": "tap",
+   "qi": 24,
+   "time": 0.5,
+   "hit": 0.24,
+   "reach": 8,
+   "damage": 28,
+   "poise": 30,
+   "asks": "",
+   "state": "Burning",
+   "turns": [
+    {
+     "title": "Cold Wall",
+     "does": "Thrown flat. Off a wall, stone or a shield it bursts back and strikes a second time."
+    },
+    {
+     "title": "High Shed",
+     "does": "Struck straight up. It falls a second later in a ring round you, and your place stays clear."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "trail",
+   "title": "Powder Trail",
+   "han": "引線",
+   "verb": "lay",
+   "does": "Hold and run: powder runs from your sleeve, twelve metres at most. Let go, and fire races back along it from your heels.",
+   "home": "While your trail burns, your blade does not cool.",
+   "when": "You press this when they chase you, and the way behind will be theirs.",
+   "kind": "line",
+   "use": "hold",
+   "qi": 16,
+   "time": 0.3,
+   "hit": 0.3,
+   "reach": 12,
+   "damage": 28,
+   "poise": 16,
+   "asks": "running first",
+   "state": "Burning",
+   "turns": [
+    {
+     "title": "Slow Match",
+     "does": "It does not light when you let go, but under the first foe who steps on it."
+    },
+    {
+     "title": "Two Flames",
+     "does": "It burns from both ends at once, and bursts where the two fires meet."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "bellows",
+   "title": "Bellows",
+   "han": "風箱",
+   "verb": "spit",
+   "does": "Spit oil across the blade: a cone of flame, seven metres long. Light foes stumble back, and fires already on the ground slide five metres on.",
+   "home": "Your blade grows one colour hotter for a fire you moved.",
+   "when": "You press this when a fire burns where nobody stands.",
+   "kind": "line",
+   "use": "tap",
+   "qi": 14,
+   "time": 0.4,
+   "hit": 0.18,
+   "reach": 7,
+   "damage": 22,
+   "poise": 20,
+   "asks": "",
+   "state": "Burning",
+   "turns": [
+    {
+     "title": "Draw",
+     "does": "You breathe in first: fires and light foes come five metres towards you, and then the flame."
+    },
+    {
+     "title": "Flying Ember",
+     "does": "No cone. One ball of flame flies twelve metres and sets alight whoever it meets."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "pot",
+   "title": "Thunder Pot",
+   "han": "震天雷",
+   "verb": "plant",
+   "does": "Set down an iron pot with a three-second fuse. Press again beside it to kick it eight metres. Fire sets it off early.",
+   "home": "Beat it away with a white blade, and it bursts where it lands.",
+   "when": "You press this when a great foe will stand here three seconds from now.",
+   "kind": "mark",
+   "use": "again",
+   "qi": 30,
+   "time": 0.45,
+   "hit": 3,
+   "reach": 4.5,
+   "damage": 38,
+   "poise": 86,
+   "asks": "three seconds, or a fire",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Full Belly",
+     "does": "Another pot, trail or flower that reaches it makes it burst twice as wide."
+    },
+    {
+     "title": "Thin Shell",
+     "does": "It breaks into shards: half the balance, but everyone near is left Bleeding."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "rocket",
+   "title": "Fire Arrow",
+   "han": "火箭",
+   "verb": "ride",
+   "does": "A charge at your heels throws you nine metres the way you push, blade first. Whoever stood behind you takes the blast.",
+   "home": "Land in your own fire, and it goes off again under your feet.",
+   "when": "You press this when the one you want is far, or you are surrounded.",
+   "kind": "strike",
+   "use": "direction",
+   "qi": 18,
+   "time": 0.55,
+   "hit": 0.22,
+   "reach": 9,
+   "damage": 26,
+   "poise": 34,
+   "asks": "",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Recoil",
+     "does": "You fly backwards instead, and the blast strikes the foe you were facing."
+    },
+    {
+     "title": "Second Stage",
+     "does": "Halfway a second charge turns you once more, towards the nearest Burning foe."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "rat",
+   "title": "Ground Rat",
+   "han": "地老鼠",
+   "verb": "startle",
+   "does": "A spinning firework runs hissing between feet, up to five foes in turn. Each one hops, and a light foe's raised weapon has to begin again.",
+   "home": "Your blade grows one colour hotter for every two foes it startles.",
+   "when": "You press this when two raise their weapons and you can answer only one.",
+   "kind": "call",
+   "use": "tap",
+   "qi": 20,
+   "time": 0.4,
+   "hit": 0.6,
+   "reach": 14,
+   "damage": 24,
+   "poise": 26,
+   "asks": "",
+   "state": "Burning",
+   "turns": [
+    {
+     "title": "Nest",
+     "does": "The first foe who falls while it runs lets three small ones loose."
+    },
+    {
+     "title": "Fetch",
+     "does": "It comes back to you, and drags every ground fire it crosses behind it."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  }
+ ],
+ "air": {
+  "skill": "rocket",
+  "does": "In the air it hurls you down at the nearest foe, into a ring of fire."
+ },
+ "finishers": [
+  {
+   "id": "tree",
+   "title": "Fire Tree",
+   "han": "火樹銀花",
+   "does": "One huge ladle, one blow straight up. For a moment, nothing. Then a tree of white iron opens, thirty metres high, and falls on everyone. Its branches bend towards foes who are Burning.",
+   "time": 2.6,
+   "damage": 200,
+   "poise": 140,
+   "silhouette": "Tiny figure, arm up, under an enormous tree of falling lines",
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "kiln",
+   "title": "Seal the Kiln",
+   "han": "封窯",
+   "does": "A dome of fire closes, nine metres wide. For six seconds nobody leaves and your blade stays white. Then you break the door, cold air rushes in, and whoever stands loses his balance.",
+   "time": 1.6,
+   "damage": 90,
+   "poise": 190,
+   "silhouette": "Low dome with one glowing door, black figures moving inside",
+   "clips": 2,
+   "work": "system"
+  }
+ ],
+ "footwork": {
+  "title": "Jump the Fire",
+  "han": "跳火堆",
+  "does": "Dodge through any fire, your own or a foe's, and it does not burn you. The blade carries it off: your next cut sets its foe Burning and the blade cannot cool for two seconds. The place is put out."
+ },
+ "inner": {
+  "title": "Strike While It Is Hot",
+  "han": "趁熱打鐵",
+  "does": "For one second after a foe falls, or after a strong foe gets up from its knees, your next Strike springs to the nearest foe within eight metres and opens with the third cut. Works in every stance."
+ },
+ "whole": {
+  "title": "Last Night of the Year",
+  "han": "除夕",
+  "does": "Beat back three blows in one fight, and all your fires go up at once as fireworks. While they fall, six seconds, beating back a blow costs no heat."
+ },
+ "meetings": [
+  {
+   "with": "Venom",
+   "title": "Bitter Smoke",
+   "does": "Set fire to a poisoned foe, and his Venom goes up as smoke. It leaves him, and everyone within four metres breathes in half his count."
+  },
+  {
+   "with": "Frost",
+   "title": "Hot Iron, Cold Water",
+   "does": "A foe who has both loses both at once, with a crack like a split pot. He loses 6 balance for each layer of frost and each second of fire."
+  }
+ ],
+ "one": "A boss gives steady iron to hit, so the blade is white every few seconds and beats back every second or third blow, while pot, trail and flame decide where he may stand.",
+ "many": "Fire leaps from bandit to bandit, the rat breaks their timing, the flame pushes the burning ground under them, and each one who falls throws you at the next.",
+ "weak": "Whoever will not be hit: archers on ledges, foes who back away until the iron is dark, wraiths by water, and the patience of the Winter Chart.",
+ "foe": "Zhu Half-Brick never stops, and burns away the ground you stand on. A white blade beats back your cuts, so give him nothing to hit until it is dark, then strike. Kick his Thunder Pot back three times, and you may take it.",
+ "calls": [
+  "Intent",
+  "Interrupt",
+  "Displace",
+  "Hit",
+  "Status",
+  "Nature"
+ ],
+ "clips_own": 19,
+ "small": {
+  "skills": [
+   "flower",
+   "rocket",
+   "bellows"
+  ],
+  "finisher": "tree"
+ },
+ "boss": 1.11,
+ "band": 0.89,
+ "sources": [
+  "Beating iron flowers at Queshan: melted iron struck up with sticks into a shed hung with firecrackers; struck high so that it does not fall on bare shoulders: checked (ihchina.cn, the national heritage site)",
+  "Throwing iron at a cold town wall at Nuanquan, with a willow ladle, a wet straw hat and a sheepskin worn fur side out; smiths too poor to buy fireworks: checked (Xinhua 2019 for the tools, press only for the legend)",
+  "Fire lance that burnt ten paces ahead, History of Jin: checked in the Gujin Tushu Jicheng copy. Iron thunder pots of the same siege: checked (secondary)",
+  "Ground rat that frightened a dowager empress at a palace feast, Zhou Mi, Qidong Yeyu: checked (secondary only)",
+  "Two-stage rocket, fire dragon out of the water, Huolongjing: checked (secondary)",
+  "Title of Fire Tree from Su Weidao's lantern night poem, Tang: checked (author and poem, secondary)",
+  "Jumping over New Year fires in southern Fujian, for luck: checked (press)",
+  "Poison smoke ball in the Wujing Zongyao, behind the meeting with Venom: unchecked",
+  "Sealing a kiln and letting it cool: checked (secondary). That air let in too early spoils or colours the ware: unchecked",
+  "The family name Zhu, after Zhurong, god of fire: from LORE.md, not checked again"
+ ]
+}

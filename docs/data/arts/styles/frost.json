@@ -1,0 +1,302 @@
+{
+ "id": "frost",
+ "title": "Winter Chart",
+ "han": "消寒門",
+ "hand": "sword",
+ "answer": "It does nothing until the blow can no longer change its mind. Then one cut leaves later than the blow and arrives before it.",
+ "rule": "Strike in the last moment before a blow, and yours lands first. Standing still whitens whoever faces you, and that cut breaks it all.",
+ "price": "Walking whitens nobody. Only your first cut out of stillness is sharp. A wound melts all your frost.",
+ "loop": "Stand, and let them come and whiten. Glide half a step, cut once in the last moment, and be still again before the pieces land. Now and then wait for the ninth layer.",
+ "door": {
+  "tier": 15,
+  "who": "Grandmother Yin, keeper of the wayhouse. She paints one stroke a day on her winter chart, nine to a character, and has never been early",
+  "where": "The wayhouse, and the new ice on the pool behind it",
+  "trial": "Stand on new ice while three guests of the wayhouse attack. Nine times, land your cut in the last moment before a blow. Each early cut cracks the ice."
+ },
+ "cuts": [
+  "Cut 4, Give Ground: a turn with the flat of the sword that slides you two metres back. You come out of it already still.",
+  "Cut 5, Late Wound: one long closing line. The foe goes on for half a second as if nothing had happened, and then the blow counts."
+ ],
+ "skills": [
+  {
+   "id": "breath",
+   "title": "One Breath",
+   "han": "一息",
+   "verb": "draw",
+   "does": "Hold, even while walking, sword flat along your arm. Let go: one cut in a line, ten metres after a full second, and you with it.",
+   "home": "Hold it standing still, and frost settles twice as fast.",
+   "when": "You press this when nobody strikes yet and two stand in one line.",
+   "kind": "strike",
+   "use": "hold",
+   "qi": 18,
+   "time": 0.4,
+   "hit": 0.12,
+   "reach": 10,
+   "damage": 36,
+   "poise": 30,
+   "asks": "one full second of holding",
+   "state": "",
+   "turns": [
+    {
+     "title": "The Cut Goes Alone",
+     "does": "You stay where you are, and still. Only the cut goes, a white line along the ground."
+    },
+    {
+     "title": "Long Way",
+     "does": "Hold a second longer, and the line bends once, through a second foe."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "thin",
+   "title": "Thin Ice",
+   "han": "薄冰",
+   "verb": "freeze",
+   "does": "The ground before you freezes, five metres round, for eight seconds. Whoever walks is safe. Whoever runs, leaps or lunges slides past you and falls.",
+   "home": "You glide on it without moving your feet, and that counts as standing still.",
+   "when": "You press this when they come running.",
+   "kind": "field",
+   "use": "tap",
+   "qi": 22,
+   "time": 0.5,
+   "hit": 0.25,
+   "reach": 9,
+   "damage": 8,
+   "poise": 66,
+   "asks": "a foe in a hurry",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "New Ice",
+     "does": "It holds only so much: the third foe on it goes through, and is Tied for two seconds."
+    },
+    {
+     "title": "Old Ice",
+     "does": "Smaller, and lasts twenty seconds. Arrows and thrown things skid off it, back up at foes."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "line",
+   "title": "Scored Line",
+   "han": "鑿冰",
+   "verb": "score",
+   "does": "A thin line, fourteen metres, through everyone on it. Within four seconds the next blow on a scored foe splits it and bites again.",
+   "home": "Does not end stillness. Frost broken on one scored foe breaks on all, more lightly on the others.",
+   "when": "You press this when your next cut is certain, just before it.",
+   "kind": "mark",
+   "use": "tap",
+   "qi": 12,
+   "time": 0.4,
+   "hit": 0.16,
+   "reach": 14,
+   "damage": 22,
+   "poise": 18,
+   "asks": "a second blow within four seconds",
+   "state": "",
+   "turns": [
+    {
+     "title": "Three Lines",
+     "does": "A foe can be scored three times. One blow opens all three."
+    },
+    {
+     "title": "Through the Ground",
+     "does": "The line stays on the ground. A slam, theirs too, splits it and shakes whoever stands across."
+    }
+   ],
+   "clips": 1,
+   "work": "data"
+  },
+  {
+   "id": "eaves",
+   "title": "Winter Eaves",
+   "han": "冰掛",
+   "verb": "hang",
+   "does": "Icicles grow in the air over four foes, for ten seconds. Any landing, slam or heavy blow brings them down. The longer they grew, the harder.",
+   "home": "Every icicle that falls leaves three layers of frost.",
+   "when": "You press this when a great foe is about to leap or slam.",
+   "kind": "call",
+   "use": "tap",
+   "qi": 26,
+   "time": 0.5,
+   "hit": 0.3,
+   "reach": 10,
+   "damage": 34,
+   "poise": 30,
+   "asks": "a landing, a slam or a heavy blow",
+   "state": "Frost",
+   "turns": [
+    {
+     "title": "One Long Eave",
+     "does": "All four hang over one foe, and fall one after another."
+    },
+    {
+     "title": "Long Winter",
+     "does": "One icicle only, over the strongest foe. It falls when your own cut lands on him."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "pane",
+   "title": "Window Pane",
+   "han": "冰窗",
+   "verb": "raise",
+   "does": "Raise a pane of ice, two metres wide. It stops one blow or arrow. Or cut it yourself, and it flies eight metres in pieces.",
+   "home": "Behind your pane you count as still, even while you walk.",
+   "when": "You press this when an arrow comes, or a blow you cannot answer.",
+   "kind": "self",
+   "use": "tap",
+   "qi": 16,
+   "time": 0.35,
+   "hit": 0.12,
+   "reach": 8,
+   "damage": 14,
+   "poise": 42,
+   "asks": "",
+   "state": "",
+   "turns": [
+    {
+     "title": "Lattice",
+     "does": "Four narrow panes, one on each side of you, each for one blow and with fewer pieces."
+    },
+    {
+     "title": "Thick Ice",
+     "does": "No pieces fly. The weapon that struck it stays stuck in it for a second and a half."
+    }
+   ],
+   "clips": 1,
+   "work": "system"
+  },
+  {
+   "id": "stuck",
+   "title": "Stuck Fast",
+   "han": "黏鐵",
+   "verb": "grip",
+   "does": "Your wet palm on his weapon. Winter iron does not let go: he is frozen to the ground, or to another foe, for two seconds.",
+   "home": "Whoever is stuck gathers frost as if you stood still, even while you move.",
+   "when": "You press this when he has just missed and stands within arm's reach.",
+   "kind": "mark",
+   "use": "tap",
+   "qi": 20,
+   "time": 0.5,
+   "hit": 0.2,
+   "reach": 2.6,
+   "damage": 12,
+   "poise": 56,
+   "asks": "arm's length",
+   "state": "Tied",
+   "turns": [
+    {
+     "title": "Torn Loose",
+     "does": "Your next cut tears him free early, and he loses twice the balance."
+    },
+    {
+     "title": "Hand in Hand",
+     "does": "He is frozen to you instead, comes along wherever you glide, and stands between you and the others."
+    }
+   ],
+   "clips": 2,
+   "work": "clips"
+  }
+ ],
+ "air": {
+  "skill": "breath",
+  "does": "In the air you hang still for half a second. Let go, and the cut falls with you."
+ },
+ "finishers": [
+  {
+   "id": "earth",
+   "title": "Like Earth Falling",
+   "han": "如土委地",
+   "does": "Three slow steps, sixteen metres. Nobody sees the sword move. Whoever you pass falls behind you at that step, like a wall of earth, one after another, and all frost breaks.",
+   "time": 2.4,
+   "damage": 190,
+   "poise": 150,
+   "silhouette": "A calm walker, and behind him a row of figures toppling",
+   "clips": 2,
+   "work": "clips"
+  },
+  {
+   "id": "fishing",
+   "title": "Fishing Alone",
+   "han": "獨釣",
+   "does": "Sit down and cast one line. The ground cracks, and a carp of ice, big as a house, leaps through him and shatters. Its pieces whiten everyone within twelve metres.",
+   "time": 3.5,
+   "damage": 200,
+   "poise": 150,
+   "silhouette": "One small seated figure, a line, and an enormous leaping carp",
+   "clips": 2,
+   "work": "clips"
+  }
+ ],
+ "footwork": {
+  "title": "Half a Step",
+  "han": "寸步",
+  "does": "Dodge without a direction is one gliding half-step, a metre and a half, to the side the blow leaves open. You stay still, and an avoided blow lays one layer of frost. Dodge with a direction stays as it was."
+ },
+ "inner": {
+  "title": "Three Times the Ice",
+  "han": "三其凌",
+  "does": "Qi won beyond a full bar is not lost. It lies in the cellar, up to one skill's worth, two thirds melt on the way in, and it comes up by itself when a skill would fail. Works in every stance."
+ },
+ "whole": {
+  "title": "Solid Ice Comes",
+  "han": "堅冰至",
+  "does": "Stand still for three breaths, and for ten seconds the ground is black ice, fifteen metres round. Reflections in it strike half a second before their foes. A last-moment cut reaches everyone on it."
+ },
+ "meetings": [
+  {
+   "with": "Burning",
+   "title": "Hot Iron, Cold Water",
+   "does": "A foe who has both loses both at once, with a crack like a split pot. He loses 6 balance for each layer of frost and each second of fire."
+  },
+  {
+   "with": "zither",
+   "title": "Brittle Things Ring",
+   "does": "A note that passes a frosted foe breaks his frost, 5 damage and 3 balance a layer, and runs on from him to the next frosted foe, once each."
+  }
+ ],
+ "one": "A boss must strike, so each blow is an invitation: layers settle between two of them, and one last-moment cut returns them all and takes as much balance as a deflect.",
+ "many": "Whoever runs falls on thin ice, whoever slams brings the icicles down, and Scored Line carries one good cut through everyone who has whitened.",
+ "weak": "Whoever does not come: archers, foes who hold a raised sword and wait for you to flinch, falling rain that makes you move, and wounds from behind.",
+ "foe": "Grandmother Yin stands and lets you whiten, and whoever swings first is cut first. Feint with a dodge, let her one cut come, and strike before she is still again. Stay unhurt until her Scored Line fades, three times, and you may take it.",
+ "calls": [
+  "Intent",
+  "Interrupt",
+  "Aim",
+  "Seize",
+  "Displace",
+  "Hit",
+  "Status",
+  "Nature"
+ ],
+ "clips_own": 18,
+ "small": {
+  "skills": [
+   "breath",
+   "thin",
+   "pane"
+  ],
+  "finisher": "fishing"
+ },
+ "boss": 0.95,
+ "band": 0.56,
+ "sources": [
+  "Tread on hoarfrost, solid ice comes; Book of Changes, Kun, first line: checked (Wikisource, ctext)",
+  "Set out after him, arrive before him; Zhuangzi 30, On Swords, 'show him emptiness, open with advantage': checked (ctext)",
+  "Cook Ding: the look stops, the hand slows, the knife moves very little, and it falls apart like earth to the ground; Zhuangzi 3: checked (Wikisource)",
+  "The ice officers of the Rites of Zhou, who cut ice in the twelfth month and store three times what is needed: checked (Wikisource). That two thirds melt is the usual reading: secondary",
+  "They chop the ice, chong chong, and carry it to the cold cellar; Book of Songs, Seventh Month: checked (Wikisource)",
+  "As if treading on thin ice; Book of Songs, Xiaomin: checked (dictionary)",
+  "Scoring ice before splitting it as old Chinese practice: unchecked",
+  "Cracked-ice lattice and crackled glaze as the look of the cracks: lattice from LORE.md, glaze unchecked",
+  "The winter chart of nine characters with nine strokes, one a day from the solstice: from LORE.md, whose source is Dijing Jingwu Lue 2",
+  "Fishing Alone from Liu Zongyuan's River Snow, among the poets checked in LORE.md. The carp of ice is made for this game"
+ ]
+}

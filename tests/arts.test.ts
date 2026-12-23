@@ -1,0 +1,89 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { ARTS_FOLDER, artsTables, floorOf, lessons, pace, STATES, stepsOf, STYLES, worth } from '../tools/artsdata';
+
+const words = (s: string) => s.split(/\s+/).length;
+const skills = STYLES.flatMap((s) => s.skills.map((k) => ({ ...k, style: s.id })));
+
+describe('the martial arts', () => {
+  it('has twelve styles of one shape, each behind a door of its own', () => {
+    expect(STYLES.length).toBe(12);
+    expect(new Set(STYLES.map((s) => s.door.tier)).size).toBe(12);
+    for (const s of STYLES) {
+      expect([s.skills.length, s.finishers.length, s.cuts.length, s.meetings.length], s.id).toEqual([6, 2, 2, 2]);
+      expect(s.small.skills.every((id) => s.skills.some((k) => k.id === id)) && s.small.skills.length === 3, s.id).toBe(true);
+      expect(s.finishers.some((f) => f.id === s.small.finisher), s.id).toBe(true);
+      expect(s.skills.some((k) => k.id === s.air.skill), s.id).toBe(true);
+      expect(stepsOf(s), s.id).toBe(19);
+    }
+  });
+
+  it('has everything phish named open by tier 7', () => {
+    for (const id of ['yong', 'wudang', 'drunken', 'fire', 'tang', 'blood']) expect(STYLES.find((s) => s.id === id)!.door.tier, id).toBeLessThanOrEqual(7);
+  });
+
+  it('gives no two things the same name, and no skill of a style the verb of its sister', () => {
+    const names = STYLES.flatMap((s) => [s.title, ...s.skills.flatMap((k) => [k.title, ...k.turns.map((t) => t.title)]), ...s.finishers.map((f) => f.title), s.footwork.title, s.inner.title, s.whole.title]);
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+    for (const s of STYLES) expect(new Set(s.skills.map((k) => k.verb)).size, s.id).toBe(6);
+  });
+
+  it('can be read once and understood', () => {
+    for (const s of STYLES) expect(words(s.rule), `${s.id}: ${s.rule}`).toBeLessThanOrEqual(30);
+    for (const k of skills) {
+      expect(words(k.title), k.title).toBeLessThanOrEqual(3);
+      expect(words(k.does), k.title).toBeLessThanOrEqual(26);
+    }
+  });
+
+  it('shows no Chinese characters on a screen', () => {
+    const look = (v: unknown, key: string): void => {
+      if (key === 'han' || key === 'sources') return;
+      if (typeof v === 'string') expect(v).not.toMatch(/\p{Script=Han}/u);
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) look(x, k);
+    };
+    for (const s of STYLES) look(s, '');
+  });
+
+  it('keeps the purse: at most twenty animations of its own for a style', () => {
+    for (const s of STYLES) expect(s.clips_own, s.id).toBeLessThanOrEqual(20);
+  });
+
+  it('uses only the shared states', () => {
+    for (const k of skills) if (k.state) expect(STATES.map((s) => s.Title).concat('Shaken'), k.title).toContain(k.state);
+  });
+
+  it('prices skills within reach of free cuts, unless they pay in something else', () => {
+    // These bring no damage of their own worth speaking of: they call foes, turn blows, charge others or move a debt.
+    const other = ['invite', 'call', 'toast', 'paste', 'reassign', 'fling', 'spill'];
+    for (const k of skills) if (!other.includes(k.verb)) expect(worth(k), `${k.style} ${k.title}`).toBeGreaterThanOrEqual(floorOf(k) - 3.5);
+  });
+
+  it('stays within the limits on paper against one boss', () => {
+    for (const s of STYLES) {
+      expect(s.boss, s.id).toBeGreaterThanOrEqual(0.9);
+      expect(s.boss, s.id).toBeLessThanOrEqual(1.25);
+    }
+  });
+});
+
+describe('learning them', () => {
+  it('teaches the whole only after four skills, footwork, inner art and a finisher', () => {
+    for (const s of STYLES) {
+      const before = lessons(s).slice(0, lessons(s).findIndex((l) => l.kind === 'whole')).map((l) => l.kind);
+      // The door gives the first skill.
+      expect([before.filter((k) => k === 'skill').length + 1, before.includes('footwork'), before.includes('inner'), before.includes('finisher')], s.id).toEqual([4, true, true, true]);
+    }
+  });
+
+  it('never leaves a player without something to learn for longer than two levels', () => {
+    const { out } = pace();
+    const at = out.filter((o) => !o.what.startsWith('door')).map((o) => (o.tier - 1) * 10 + o.level);
+    expect(Math.max(...at.slice(1).map((n, i) => n - at[i]))).toBeLessThanOrEqual(2);
+    expect(at.at(-1)).toBeGreaterThanOrEqual(198);
+  });
+});
+
+it('has the tables of the martial arts up to date', () => {
+  for (const [name, text] of Object.entries(artsTables())) expect(readFileSync(new URL(name, ARTS_FOLDER), 'utf8'), `${name}: npm run export`).toBe(text);
+});
