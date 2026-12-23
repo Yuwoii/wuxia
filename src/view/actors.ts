@@ -14,6 +14,8 @@ import { Wolf } from './wolf';
 const stroke = new Float32Array(P.COUNT);
 /** Seconds to put the sword up after a fight. */
 const FLOWER = 0.95;
+/** The great art, and when the sword leaves the hand. */
+const ART = { time: 2.6, thrown: 0.96 };
 
 /** The tassel on the hilt swings by its own weight. */
 class Tassel {
@@ -69,7 +71,7 @@ export class PlayerActor {
   private flower = 9;
   yaw = Math.PI;
   private lean = 0;
-  private held: 'hand' | 'board' | 'float' = 'hand';
+  private held: 'hand' | 'board' | 'float' | 'sky' = 'hand';
   private settle = 1;
   hover = 0;
   /** How far the body is tipped forward on the way to a lamp. */
@@ -122,7 +124,11 @@ export class PlayerActor {
       blend = fade;
     };
 
-    switch (p.state) {
+    // How the hero stands off from a wall underfoot.
+    let aside = 0;
+    let ahead = 0;
+    const { side = 0 } = p as { side?: number };
+    switch (p.state as Player['state'] | 'flash' | 'finish' | 'rise' | 'air' | 'art' | 'wall') {
       case 'attack':
         play(`cut${p.combo}`, COMBO[p.combo].time, 0.075);
         // Cuts in the air have nothing to stand on: one knee up, the other leg trailing.
@@ -133,6 +139,31 @@ export class PlayerActor {
       case 'hurt': play('hurt', 0.32, 0.04); break;
       case 'dead': play('dead', 0.9, 0.1); plant = false; break;
       case 'dodge': play('dodge', DODGE.time, 0.07); break;
+      case 'flash': play('flash', 0.34, 0.04); break;
+      case 'finish': play('finish', 1.25, 0.09); break;
+      case 'rise': play('rise', 0.5, 0.05); plant = false; break;
+      case 'air': play(`air${Math.min(p.combo, 2)}`, 0.34, 0.06); plant = false; break;
+      case 'art': play('art', ART.time, 0.14); break;
+      case 'wall': {
+        // The same run, with the wall for a floor.
+        const pace = Math.max(6, Math.hypot(speed, p.vy));
+        this.phase = (this.phase + (dt * pace) / P.stride(pace)) % 1;
+        P.gait(o, this.phase, pace, 'armed');
+        if (side) {
+          o[P.at.roll] = side * 1.05;
+          o[P.at.headZ] = -side * 0.5;
+          o[P.at.up] = 0.3;
+          aside = side * 0.4;
+        } else {
+          o[P.at.pitch] = -1.25;
+          o[P.at.up] = 0.2;
+          ahead = 0.4;
+        }
+        action = `wall${side}`;
+        blend = 0.12;
+        plant = false;
+        break;
+      }
       case 'guard': o.set(P.GUARD_POSE); break;
       case 'plunge': o.set(P.PLUNGE_POSE); blend = 0.12; plant = false; break;
       case 'land': o.set(P.LAND_POSE); blend = 0.05; break;
@@ -190,13 +221,14 @@ export class PlayerActor {
     const riding = p.state === 'ride';
     const fly = p.state === 'fly' || riding;
     this.hover += ((p.state === 'meditate' ? 0.35 + Math.sin(time * 1.5) * 0.06 : riding ? 0.13 : fly ? 0.32 + Math.sin(time * 2.2) * 0.05 : 0) - this.hover) * Math.min(1, dt * 4);
-    f.group.position.set(x, y + this.hover, z);
+    const [sin, cos] = [Math.sin(this.yaw), Math.cos(this.yaw)];
+    f.group.position.set(x + cos * aside + sin * ahead, y + this.hover, z - sin * aside + cos * ahead);
     // On the sword the body goes with the slope.
     this.slope = damp(this.slope, riding && speed > 3 ? clamp(-Math.atan2(p.vy, speed), -0.6, 0.6) * 0.8 : 0, 9, dt);
     f.group.rotation.set(this.slope, this.yaw, 0, 'YXZ');
-    this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : 'hand', dt, time);
+    this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : action === 'art' && p.t > ART.thrown ? 'sky' : 'hand', dt, time);
     f.update(dt, time, action, blend, plant);
-    this.tassel.update(dt, !fly);
+    this.tassel.update(dt, this.held === 'hand' || this.held === 'float');
     f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'echo' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);
   }
 
@@ -219,7 +251,7 @@ export class PlayerActor {
   }
 
   /** In the hand, underfoot, or hanging in the air behind someone who meditates. */
-  private carry(where: 'hand' | 'board' | 'float', dt: number, time: number) {
+  private carry(where: 'hand' | 'board' | 'float' | 'sky', dt: number, time: number) {
     const { sword, figure } = this;
     if (where !== this.held) {
       this.held = where;
@@ -236,6 +268,12 @@ export class PlayerActor {
       sword.rotation.z = Math.PI / 2;
       sword.scale.set(lerp(1, 2.4, k), lerp(1, 5.5, k), lerp(1, 1.9, k));
       sword.position.set(0, -0.02, -1.15 * k);
+    } else if (where === 'sky') {
+      // Thrown up turning, until it is one of the many up there.
+      const up = this.settle * 3.5;
+      sword.rotation.set(-Math.PI / 2, 0, up * 9);
+      sword.position.set(-0.2, 2 + this.settle * 6.5, 0.12);
+      sword.scale.setScalar(smooth(1, 0.55, this.settle));
     } else if (where === 'float') {
       sword.rotation.set(Math.PI / 2, 0, 0);
       sword.position.set(0, 1.62 + Math.sin(time * 1.1) * 0.04, -0.5 - (1 - k) * 0.5);
@@ -282,6 +320,9 @@ function deskGeometry() {
   return join(parts);
 }
 
+/** Thrown up into the air by a blow. */
+const lifted = (e: Enemy) => (e.state as string) === 'lifted';
+
 export class PersonActor {
   readonly figure: Figure;
   private desk: THREE.Mesh | null = null;
@@ -324,6 +365,10 @@ export class PersonActor {
     } else if (e.state === 'stagger') {
       play('reel', e.t / (REEL[e.kind] ?? 0.9), 0.06);
       if (f.hangs) [o[P.at.bx], o[P.at.by], o[P.at.bz]] = [-0.35, 0.9, 0.3];
+    } else if (lifted(e)) {
+      play('lifted', e.t / 0.6, 0.08);
+      o[P.at.turn] = e.t * 1.7;
+      plant = false;
     } else if (e.state === 'dead') {
       if (ends) play(ends, e.t / 1.6, 0.2);
       else play('dead', e.t / 0.9, 0.08);
@@ -396,13 +441,17 @@ function sidestep(o: Float32Array, along: number, across: number) {
 
 export class WolfActor {
   readonly wolf = new Wolf();
+  /** 0..1, thrown on its back. */
+  private turned = 0;
   private flash = 0;
   hit() {
     this.flash = 1;
   }
   update(e: Enemy, dt: number, time: number) {
     this.wolf.group.position.set(e.x, e.y - (e.state === 'dead' ? Math.max(0, e.t - 1.4) * 0.8 : 0), e.z);
-    this.wolf.group.rotation.y = e.yaw;
+    this.turned = damp(this.turned, lifted(e) ? 1 : 0, 9, dt);
+    this.wolf.group.position.y += this.turned * 1.5;
+    this.wolf.group.rotation.set(0, e.yaw + (lifted(e) ? e.t * 1.7 : 0), this.turned * 2.7, 'YXZ');
     this.flash = Math.max(0, this.flash - dt * 7);
     this.wolf.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
     this.wolf.update(e, dt, time);

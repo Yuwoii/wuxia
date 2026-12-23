@@ -29,6 +29,15 @@ const SHEETS: Record<string, [columns: number, shots: Shot[], size?: number]> = 
   spin: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 2, view, zoom: 0.75 }, [0.04, 0.09, 0.14, 0.19, 0.24, 0.32, 0.45, 0.62]))],
   twist: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 3, view, zoom: 0.7 }, [0.05, 0.11, 0.17, 0.23, 0.29, 0.36, 0.45, 0.6]))],
   point: [8, [1.2, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 4, view, zoom: 0.7 }, [0.05, 0.13, 0.25, 0.31, 0.36, 0.45, 0.6, 0.8]))],
+  secrets: [8, [
+    ...times({ who: 'player', state: 'flash', view: 1.3 }, [0.03, 0.07, 0.11, 0.15, 0.18, 0.22, 0.28, 0.33]),
+    ...times({ who: 'player', state: 'finish', view: 0.9 }, [0.15, 0.4, 0.5, 0.56, 0.7, 0.93, 1.02, 1.24]),
+    ...times({ who: 'player', state: 'rise', view: 0.9, lift: 0.6 }, [0.04, 0.08, 0.13, 0.17, 0.22, 0.28, 0.36, 0.48]),
+    ...[0, 1, 2].flatMap((what) => times({ who: 'player', state: 'air', what, view: 0.9, lift: 1 }, what === 2 ? [0.06, 0.13, 0.18, 0.3] : [0.05, 0.1, 0.16, 0.22, 0.3, 0.33])),
+    ...times({ who: 'player', state: 'art', view: 0.6 }, [0.2, 0.45, 0.7, 0.84, 0.98, 1.1, 1.3, 1.6, 1.85, 1.95, 2.05, 2.3]),
+    ...[-1, 1, 0].flatMap((what) => times({ who: 'player', state: 'wall', what, speed: 9, lift: 1, view: what ? 0.3 : 1.4 }, [0.3, 0.4])), { who: 'player', state: 'wall', what: 1, speed: 9, lift: 1, view: 2.8, t: 0.35 },
+    ...['bandit', 'wolf', 'sealer'].map((who): Shot => ({ who, state: 'lifted', lift: 1, t: 0.5, zoom: 0.6 })),
+  ].map((s) => ({ zoom: 0.7, ...s })), 240],
   flourish: [8, [
     ...times({ who: 'player', state: 'dodge', view: 0.8 }, [0.04, 0.1, 0.15, 0.2, 0.25, 0.3, 0.36, 0.41]),
     ...times({ who: 'player', what: 'flower', view: 0.6 }, [0.06, 0.14, 0.22, 0.3, 0.4, 0.5, 0.65, 0.95]),
