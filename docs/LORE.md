@@ -60,6 +60,26 @@ it. Nobody had put down what they were carrying.
 
 A breakthrough is a 渡劫, a crossing through heaven's lightning. The seal is what the shrine and the interface show.
 
+## The twenty tiers
+
+A realm (境) is a stroke of 永 and gives movement. A tier (階) is how deep the cultivator goes, and gives might. The two never use
+each other's words: a realm ends in 渡劫, a tier in 破關. The names are in `src/lore/ranks.ts`, and the rules in `docs/CULTIVATION.md`.
+
+A cultivator is made the way the four treasures are made, step by step:
+
+| Treasure | What is worked on | Tiers |
+|---|---|---|
+| 紙 Paper | the body | 浸骨 steep, 舂筋 pound, 凝膚 let the sheet set, 焙血 dry it on the hot wall, 礬身 size it with alum |
+| 墨 Ink | qi | 燃燈 light the lamp, 聚煙 gather the soot, 和膠 bind it with glue, 萬杵 strike it ten thousand times, 墨丹 let it dry |
+| 硯 Inkstone | the mind | 採石 quarry, 開池 cut the well, 發墨 a good stone wakes the ink, 磨心 grind, 墨海 the great inkstone |
+| 筆 Brush | the spirit | 擇毫 choose the hair, 立鋒 the tip stands, 忘筆 forget the brush, 畫外 beyond the picture, 落款 sign |
+
+- Within each treasure the aura darkens through five inks: 清 淡 重 濃 焦.
+- Levels are counted in 層, never 重, which is one of the inks. Grades are 初期, 中期, 後期.
+- 落款 is last because the scroll is unsigned. The name is the player's own. Nobody says who the painter was.
+- Each realm opens one of the eight extraordinary vessels (奇經八脈): 任 督 衝 帶 陰維 陽維 陰蹻 陽蹻.
+- To paint a beaten region anew is 重繪, and how deep it is painted is 墨深.
+
 ## Schools and powers of the rivers and lakes (江湖)
 
 | | Chinese | Who they are | How to know them |

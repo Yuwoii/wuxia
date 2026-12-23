@@ -18,6 +18,13 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   fallen. Two realms, five kinds of enemies and a boss. Open it with
   `game.load({ realm: 5, region: 'inkstone', bossDown: true })`.
 
+## The ladder
+- 20 tiers of 10 levels of 3 grades, apart from the eight realms. Design, numbers and next steps: `docs/CULTIVATION.md`.
+- `Player.rank` is 0 to 599. Every enemy has a rank too, and damage both ways follows the difference. Equals fight as the tables in
+  `tuning.ts` say, so balance a foe at equal rank. Might never touches speed, jumps or anything else that a gate depends on.
+- `World.realm` is the realm with the vessels added. Use it, not `REALMS[...]`, for health and qi.
+- `npx tsx tools/pacing.ts steady` says how fast the ladder is climbed.
+
 ## Things to read
 - `src/lore/stones.ts` places 26 inscriptions, `src/lore/signs.ts` says what hangs on each house (same order as the region's buildings), and
   `src/view/signs.ts` draws both from one texture per region. `World.read` holds what was read, and the save keeps it.

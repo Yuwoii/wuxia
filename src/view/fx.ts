@@ -576,6 +576,15 @@ export class Effects {
           break;
         case 'strike': this.land(e.strike, eye); break;
         case 'stagger': { const at = w.enemies.find((x) => x.id === e.enemy); if (at) this.ring(at.x, at.y + 1, at.z, 1.8, 0.45, VERMILION); break; }
+        case 'rankUp':
+          if (e.step !== 'tier') {
+            const level = e.step === 'level';
+            this.ring(p.x, p.y + 0.2, p.z, level ? 4.5 : 2.4, level ? 0.8 : 0.5, level ? GOLD : INK);
+            for (let i = 0; i < (level ? 26 : 9); i++) this.drops.add({ x: p.x + spread(0.7), y: p.y + rand() * 1.2, z: p.z + spread(0.7), vx: spread(1), vy: 2 + rand() * (level ? 4 : 2), vz: spread(1), size: 0.16, life: 1, color: rand() < 0.7 ? GOLD : VERMILION, drag: 1.4 });
+            if (level) this.flash = Math.max(this.flash, 0.18);
+            break;
+          }
+        // falls through
         case 'breakthrough':
           this.flash = 1;
           this.shake = 0.8;

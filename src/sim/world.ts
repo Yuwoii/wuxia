@@ -254,6 +254,8 @@ export class World {
     if (!this.fallen.has(this.region.id) || this.inCombat || this.crossing || this.player.state === 'dead') return false;
     this.depth = depth === null ? null : clamp(Math.floor(depth), 0, this.deepestAllowed);
     this.placeAtShrine();
+    // This happens between two steps, so what the last one said is over.
+    this.events = [];
     this.emit({ type: 'repaint', depth: this.depth });
     return true;
   }
