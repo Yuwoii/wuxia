@@ -333,7 +333,7 @@ A few wing-beats, given back by any perch. Enemies who are looked down on for to
 | 16 | Sea Crossing | A new region, with crossings for beasts |
 | 17 | Demon Emperor | Duels that end with the first clean strike |
 | 18 | True Body | The last evolution, and the only legends. Your finisher shows your form at its full size |
-| 19 | Realm Breaking | You paint your own last fight and choose 3 rules, 1 boss and 1 place |
+| 19 | World Breaking | You paint your own last fight and choose 3 rules, 1 boss and 1 place |
 | 20 | Divine Beast | A friend paints your second eye, or you do it yourself over still water. Then you leave the scroll or stay |
 
 The demon with your own bare outline comes when [`FATE.md`](FATE.md) sends it, as for people.

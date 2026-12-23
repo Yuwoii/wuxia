@@ -25,7 +25,7 @@ export const BEAST_TIERS: { han: string; title: string; brings: string }[] = [
   { han: '渡海', title: 'Sea Crossing', brings: 'A new region, with crossings for beasts' },
   { han: '妖皇', title: 'Demon Emperor', brings: 'Duels that end with the first clean strike' },
   { han: '真身', title: 'True Body', brings: 'The last evolution, and the only legends. Your finisher shows your form at its full size' },
-  { han: '破界', title: 'Realm Breaking', brings: 'You paint your own last fight and choose 3 rules, 1 boss and 1 place' },
+  { han: '破界', title: 'World Breaking', brings: 'You paint your own last fight and choose 3 rules, 1 boss and 1 place' },
   { han: '神獸', title: 'Divine Beast', brings: 'A friend paints your second eye, or you do it yourself over still water. Then you leave the scroll or stay' },
 ];
 
