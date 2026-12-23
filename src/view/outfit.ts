@@ -632,6 +632,10 @@ export const OUTFITS: Record<string, Outfit> = {
   lamplighter: { robe: '#8a5a3a', trim: '#3d3a44', sash: '#c98a3a', skin: '#c99f78', hair: '#d9d6cc', inner: '#d9cdb4', hat: 'scarf', scarf: '#3d3a44', hairStyle: 'short', beard: '#e3e0d6', trousers: '#4d4a50', weapon: 'lamp', skirt: 0.58, sleeve: 0.28 },
   tea: { robe: '#5f7f78', trim: '#33474a', sash: '#c9783f', skin: '#d3a77f', hair: '#57504e', inner: '#efe0c4', hat: 'scarf', scarf: '#b5532f', hairStyle: 'short', apron: '#e2d3b4', weapon: 'tray', skirt: 0.84, sleeve: 0.08, bulk: 1.12 },
   bridgekeeper: { robe: '#4d5a4c', trim: '#b08f5a', sash: '#7c3227', skin: '#a97a55', hair: '#2a2422', inner: '#c9b78f', hairStyle: 'knot', ribbon: '#7c3227', trousers: '#5d5346', weapon: 'staff', coil: '#c2a469', skirt: 0.4, sleeve: 0, bulk: 1.16 },
+  // Tall, slow and without a face. It reaches for lamps with a candle snuffer as long as a spear.
+  snuffer: { robe: '#4b464f', trim: '#38343c', sash: '#6b6068', skin: '#17161a', hair: '#17161a', inner: '#25232a', hat: 'hood', hairStyle: 'short', blank: true, weapon: 'snuffer', skirt: 0.92, sleeve: 0.9, stain: '#c4b7a8', torn: true, trousers: '#38343c' },
+  // The daughter who stopped lighting the tower. Half of her has been rubbed out, and she carries a cold lamp.
+  lastlamp: { robe: '#23222b', trim: '#8f3a22', sash: '#c9541f', skin: '#e6d2bb', hair: '#141318', inner: '#8f3a22', hairStyle: 'long', ribbon: '#c9541f', weapon: 'coldlamp', skirt: 0.92, sleeve: 1, stain: '#efe7d6', torn: true, trousers: '#23222b' },
   porter: { robe: '#8c7f62', trim: '#5b5141', sash: '#5f6b70', skin: '#c4976f', hair: '#1f1c20', hairStyle: 'short', trousers: '#5d5a52', skirt: 0.3, sleeve: 0 },
   weaver: { robe: '#5d7391', trim: '#efe7d6', sash: '#c98a6a', skin: '#dfbe9b', hair: '#4a4542', hairStyle: 'knot', ribbon: '#c98a6a', skirt: 0.9, sleeve: 0.45 },
 };

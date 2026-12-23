@@ -14,10 +14,11 @@ const SHEETS: Record<string, [columns: number, shots: Shot[], size?: number]> = 
   gorge: [4, ['lamplighter', 'tea', 'bridgekeeper'].flatMap((who) => [
     { who, t: 0.5, region: 'farbank' as const, zoom: 0.85 }, { who, t: 0.5, view: 2.5, region: 'farbank' as const, zoom: 0.85 }, { who, t: 0.5, view: 0.3, zoom: 2.6, height: 1.5, region: 'farbank' as const }, { who, t: 0.5 },
   ]), 400],
-  gorgefoes: [5, [
-    ...['snuffer', 'lastlamp'].flatMap((who): Shot[] => [{ who, zoom: 0.55 }, { who, view: 2.5, zoom: 0.55 }, { who, fight: true, zoom: 0.55 }, { who, speed: 2.6, t: 0.3, view: 1.4, zoom: 0.55 }, { who, zoom: 2.4, height: who === 'snuffer' ? 1.9 : 2, view: 0.4 }]),
-    ...([['moth', [0.02, 0.12, 0.24, 0.34, 0.5]], ['husk', [0.1, 0.5, 0.9, 1.3, 1.7]]] as const).flatMap(([who, list]) => list.map((t, i): Shot => ({ who, t, speed: i > 2 ? 5 : 0, view: [0.5, 0.1, 2.6, 1.2, 0.7][i], height: 1.4 }))),
-  ].map((s) => ({ ...s, region: 'farbank' as const })), 400],
+  gorgefoes: [6, [
+    ...['snuffer', 'lastlamp', 'moth', 'husk'].flatMap((who): Shot[] => [{ who, state: 'idle', t: 0.5 }, { who, state: 'idle', t: 0.5, view: 2.6 }, { who, fight: true, t: 0.5 }, { who, speed: 3, t: 0.5, view: 1.4 }, { who, state: 'stagger', t: 0.3 }, { who, state: 'dead', t: 1.3 }]),
+  ].map((s) => ({ ...s, zoom: 0.6, region: 'farbank' as const })), 300],
+  gorgeblows: [6, ([['snuffer', 'hook'], ['snuffer', 'reap'], ['snuffer', 'douse'], ['lastlamp', 'sweep'], ['lastlamp', 'lance'], ['lastlamp', 'wheel'], ['lastlamp', 'toll'], ['lastlamp', 'lamps'], ['moth', 'dive'], ['moth', 'dust'], ['husk', 'gaze'], ['husk', 'flare']] as const)
+    .flatMap(([who, what]): Shot[] => [...times({ who, state: 'windup', what }, [0.3, 0.6]), ...times({ who, state: 'recover', what }, [0.02, 0.08, 0.2, 0.45])]).map((s) => ({ ...s, zoom: 0.72, view: 0.9, region: 'farbank' as const })), 260],
   cuts: [8, [0, 1].flatMap((what) => [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what, view, zoom: 0.75 }, cut)))],
   spin: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 2, view, zoom: 0.75 }, [0.04, 0.09, 0.14, 0.19, 0.24, 0.32, 0.45, 0.62]))],
   casts: [6, [1, 2, 3].flatMap((what) => times({ who: 'player', state: 'cast', what, zoom: 0.75 }, [0.06, 0.12, 0.18, 0.26, 0.36, 0.5]))],

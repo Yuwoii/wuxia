@@ -142,6 +142,39 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
       atk({ name: 'lunge', shape: 'line', size: 6, spread: 1.4, windup: 0.75, recover: 0.8, damage: 21, min: 2.5, max: 6, dash: 16 }),
     ],
   },
+  // Lantern Gorge. First guesses, to be tuned once the fights are in.
+  snuffer: {
+    name: 'Lamp snuffer', hp: 170, speed: 3.4, radius: 0.55, height: 2.25, essence: 40, poise: 60, sight: 20, keep: 4, rest: [0.8, 1.7],
+    attacks: [
+      atk({ name: 'hook', shape: 'line', size: 6, spread: 1.2, windup: 0.85, recover: 0.9, damage: 30, min: 2.5, max: 6 }),
+      atk({ name: 'reap', size: 4.2, spread: 2.6, windup: 0.75, recover: 0.75, damage: 27, max: 3.8 }),
+      atk({ name: 'douse', shape: 'circle', size: 4.4, windup: 1.1, recover: 1, damage: 40, max: 4.4, heavy: true }),
+    ],
+  },
+  moth: {
+    name: 'Paper moth', hp: 75, speed: 6.6, radius: 0.6, height: 2.1, essence: 22, poise: 20, sight: 24, keep: 5.5, rest: [0.9, 2],
+    attacks: [
+      atk({ name: 'dive', shape: 'line', size: 8, spread: 1.6, windup: 0.65, recover: 0.8, damage: 25, min: 2, max: 8, dash: 18 }),
+      atk({ name: 'dust', shape: 'circle', size: 3.6, windup: 0.8, recover: 0.8, damage: 21, max: 3.6 }),
+    ],
+  },
+  husk: {
+    name: 'Husk lantern', hp: 110, speed: 3.6, radius: 0.5, height: 2, essence: 28, poise: 34, sight: 26, keep: 10, rest: [1, 2.2],
+    attacks: [
+      atk({ name: 'gaze', shape: 'line', size: 20, spread: 0.6, windup: 0.95, recover: 0.6, damage: 27, min: 3, max: 22, shot: 20 }),
+      atk({ name: 'flare', shape: 'circle', size: 4.2, windup: 1, recover: 1, damage: 36, max: 4, heavy: true }),
+    ],
+  },
+  lastlamp: {
+    name: 'The Last Lamplighter', hp: 9000, speed: 5.2, radius: 0.8, height: 2.9, essence: 0, poise: 420, sight: 80, keep: 3.8, rest: [0.45, 1],
+    attacks: [
+      atk({ name: 'sweep', size: 5.4, spread: 2.8, windup: 0.62, recover: 0.6, damage: 36, max: 5, weight: 2 }),
+      atk({ name: 'lance', shape: 'line', size: 12, spread: 1.8, windup: 0.75, recover: 0.6, damage: 42, min: 4, max: 12, dash: 22, weight: 2 }),
+      atk({ name: 'wheel', shape: 'circle', size: 5.6, windup: 0.8, recover: 1, damage: 38, max: 5.6 }),
+      atk({ name: 'toll', shape: 'circle', size: 7.5, windup: 1.05, recover: 0.9, damage: 50, max: 7.5, heavy: true }),
+      atk({ name: 'lamps', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 34, min: 5, max: 60 }),
+    ],
+  },
   abbot: {
     name: 'The Pale Abbot', hp: 4600, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 320, sight: 80, keep: 3.4, rest: [0.45, 1],
     attacks: [

@@ -254,7 +254,7 @@ function scatterPinnacles(): Mesa[] {
 export const PINNACLES = scatterPinnacles();
 export const MESAS: Mesa[] = [...STAIRS, ...FLOATING, PEAK, ...PINNACLES];
 
-export type EnemyKind = 'bandit' | 'archer' | 'wolf' | 'guardian' | 'wraith' | 'shade' | 'abbot';
+export type EnemyKind = 'bandit' | 'archer' | 'wolf' | 'guardian' | 'wraith' | 'shade' | 'abbot' | 'snuffer' | 'moth' | 'husk' | 'lastlamp';
 
 export interface Spawn {
   kind: EnemyKind;

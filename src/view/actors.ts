@@ -4,6 +4,7 @@ import { COMBO, DODGE, ENEMIES, HEAL, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import type { World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry } from './figure';
+import { Husk, Moth } from './gorgefolk';
 import { inkMaterial } from './ink';
 import * as P from './poses';
 import { Wolf } from './wolf';
@@ -176,10 +177,12 @@ function breathe(o: Float32Array, time: number, amount: number) {
 /** The pose of the warning and the pose of the blow, for each attack. */
 const MOVES: Record<string, [string, string]> = {
   slash: ['raise', 'chop'], lunge: ['coil', 'stab'], thrust: ['coil', 'stab'], shoot: ['draw', 'loose'], sweep: ['wind', 'sweep'],
+  hook: ['aim', 'hook'], reap: ['gauge', 'reap'], douse: ['lift', 'douse'],
+  lance: ['coil', 'stab'], wheel: ['furlPole', 'wheel'], toll: ['hush', 'toll'], lamps: ['call', 'fall'],
   slam: ['heave', 'crash'], rain: ['heave', 'crash'], cross: ['heave', 'crash'], spit: ['gather', 'cast'], swirl: ['furl', 'unfurl'],
 };
 
-const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1.95, wraith: 1.12 };
+const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1.95, wraith: 1.12, snuffer: 1.22, lastlamp: 1.6 };
 
 export class PersonActor {
   readonly figure: Figure;
@@ -209,19 +212,29 @@ export class PersonActor {
       blend = fade;
     };
     f.draw = -1;
+    // Her pole is swept like the snuffer's.
+    const moves = MOVES[e.kind === 'lastlamp' && attack === 'sweep' ? 'reap' : attack] ?? MOVES.slash;
     if (e.state === 'windup') {
       const k = e.t / e.windup;
-      play((MOVES[attack] ?? MOVES.slash)[0], k, 0.16);
+      play(moves[0], k, 0.16);
       if (attack === 'shoot') f.draw = smooth(0.28, 0.7, k);
-    } else if (e.state === 'recover') play((MOVES[attack] ?? MOVES.slash)[1], e.t / e.attack!.recover, 0.05);
-    else if (e.state === 'stagger') play('reel', e.t / (e.kind === 'abbot' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9), 0.06);
-    else if (e.state === 'dead') {
-      play('dead', e.t / 0.9, 0.08);
+    } else if (e.state === 'recover') play(moves[1], e.t / e.attack!.recover, 0.05);
+    else if (e.state === 'stagger') {
+      play('reel', e.t / (e.kind === 'abbot' || e.kind === 'lastlamp' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9), 0.06);
+      if (f.hangs) [o[P.at.bx], o[P.at.by], o[P.at.bz]] = [-0.35, 0.9, 0.3];
+    } else if (e.state === 'dead') {
+      if (e.kind === 'lastlamp') play('kneel', e.t / 1.6, 0.2);
+      else play('dead', e.t / 0.9, 0.08);
       plant = false;
     } else if (speed > 0.4 && !ghost) {
       this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
       const ready = P.READY[e.kind];
       P.gait(o, this.phase, speed, e.kind === 'guardian' ? 'heavy' : e.kind === 'archer' ? 'free' : 'armed');
+      if (f.hangs) {
+        // A long pole would drag on the ground behind a runner.
+        const carried = e.alert && ready ? ready : P.STAND[e.kind];
+        for (let i = P.at.rx; i < P.at.rfx; i++) o[i] = carried[i];
+      }
       // Someone who circles a foe keeps the guard up over moving feet.
       if (e.alert && ready) {
         const along = (e.vx * Math.sin(e.yaw) + e.vz * Math.cos(e.yaw)) / f.scale;
@@ -247,7 +260,7 @@ export class PersonActor {
     }
     f.group.position.set(e.x, e.y + (ghost ? 0.35 + Math.sin(time * 1.8 + e.id) * 0.15 : 0), e.z);
     f.group.rotation.y = e.yaw;
-    if (e.state === 'dead') f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
+    if (e.state === 'dead' && e.kind !== 'lastlamp') f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
     this.flash = Math.max(0, this.flash - dt * 7);
     f.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
     f.update(dt, time, action, blend, plant);
@@ -278,11 +291,34 @@ export class WolfActor {
   }
 }
 
+/** Things that hang in the air. The rules keep them on the ground, and they are lifted here. */
+export class DriftActor {
+  readonly body: Moth | Husk;
+  private flash = 0;
+  constructor(kind: 'moth' | 'husk') {
+    this.body = kind === 'moth' ? new Moth() : new Husk();
+  }
+  hit() {
+    this.flash = 1;
+  }
+  update(e: Enemy, dt: number, time: number) {
+    this.body.act(e, dt, time);
+    this.flash = Math.max(0, this.flash - dt * 7);
+    const lit = this.body instanceof Husk ? this.body.glow : 0;
+    this.body.material.emissive.setRGB(this.flash * 0.55 + lit * 0.8, this.flash * 0.1 + lit * 0.24, this.flash * 0.05 + lit * 0.04);
+  }
+}
+
+type EnemyActor = PersonActor | WolfActor | DriftActor;
+export const actorFor = (kind: Enemy['kind']): EnemyActor =>
+  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' ? new DriftActor(kind) : new PersonActor(kind);
+export const bodyOf = (a: EnemyActor) => (a instanceof WolfActor ? a.wolf : a instanceof DriftActor ? a.body : a.figure);
+
 /** Every living thing on screen, kept in step with the simulation. */
 export class Actors {
   readonly group = new THREE.Group();
   readonly player = new PlayerActor();
-  private readonly enemies = new Map<number, PersonActor | WolfActor>();
+  private readonly enemies = new Map<number, EnemyActor>();
   private readonly people: { figure: Figure; id: string; yaw: number }[] = [];
 
   constructor(private readonly w: World) {
@@ -302,7 +338,7 @@ export class Actors {
 
   position(id: number) {
     const a = this.enemies.get(id);
-    return a instanceof WolfActor ? a.wolf.group.position : a?.figure.group.position;
+    return a && bodyOf(a).group.position;
   }
 
   update(dt: number, time: number, x: number, y: number, z: number) {
@@ -315,16 +351,16 @@ export class Actors {
       seen.add(e.id);
       let a = this.enemies.get(e.id);
       if (!a) {
-        a = e.kind === 'wolf' ? new WolfActor() : new PersonActor(e.kind);
+        a = actorFor(e.kind);
         this.enemies.set(e.id, a);
-        this.group.add(a instanceof WolfActor ? a.wolf.group : a.figure.group);
+        this.group.add(bodyOf(a).group);
       }
       if (a instanceof PersonActor) a.figure.distant = d > 45;
       a.update(e, dt, time);
     }
     for (const [id, a] of this.enemies) {
       if (seen.has(id)) continue;
-      const g = a instanceof WolfActor ? a.wolf : a.figure;
+      const g = bodyOf(a);
       this.group.remove(g.group);
       g.dispose();
       this.enemies.delete(id);
