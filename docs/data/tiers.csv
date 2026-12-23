@@ -1,21 +1,21 @@
-Name,Tier,Han,Title,Says,Treasure,FirstRank,CircuitPlaces
-"Tier1",1,"浸骨","Steeped Bone","Qi soaks into your bones and washes out what is weak in them.","Paper",0,0
-"Tier2",2,"舂筋","Pounded Sinew","Your sinews are pounded until they are as tough as bowstrings.","Paper",30,0
-"Tier3",3,"凝膚","Settled Skin","Your skin hardens. An ordinary knife can no longer cut it.","Paper",60,1
-"Tier4",4,"焙血","Fire-dried Blood","Your blood runs hot, and wounds close before your eyes.","Paper",90,1
-"Tier5",5,"礬身","Sized Body","Skin, sinew, blood and bone become one. The mortal body is complete.","Paper",120,1
-"Tier6",6,"燃燈","Lit Lamp","A flame is lit below your heart, and you can feel qi for the first time.","Ink",150,2
-"Tier7",7,"聚煙","Gathered Soot","Qi gathers around you like smoke from ten thousand lamps.","Ink",180,2
-"Tier8",8,"和膠","Bound Qi","The scattered qi is bound together and obeys your will.","Ink",210,2
-"Tier9",9,"萬杵","Ten Thousand Blows","Your qi is hammered ten thousand times, until nothing impure is left.","Ink",240,2
-"Tier10",10,"墨丹","Ink Core","Your qi condenses into a core, black as ink and hard as jade.","Ink",270,2
-"Tier11",11,"採石","Quarried Stone","You dive into the depths of your own mind and return with a will of stone.","Inkstone",300,2
-"Tier12",12,"開池","Opened Pool","A pool opens in your mind, wide enough to hold a lake of qi.","Inkstone",330,2
-"Tier13",13,"發墨","Waking Ink","Mind and qi meet for the first time, and your techniques shine.","Inkstone",360,2
-"Tier14",14,"磨心","Ground Heart","Your heart is ground smooth. Fear and anger no longer move it.","Inkstone",390,3
-"Tier15",15,"墨海","Sea of Ink","The pool has become a sea. Your qi does not run dry.","Inkstone",420,3
-"Tier16",16,"擇毫","Chosen Hair","Out of a thousand sword arts you choose the few that are truly yours.","Brush",450,3
-"Tier17",17,"立鋒","Standing Tip","A thousand edges gather into one point. Nothing can stop it.","Brush",480,3
-"Tier18",18,"忘筆","Forgotten Brush","You no longer think of the sword. It moves when you wish it.","Brush",510,3
-"Tier19",19,"畫外","Beyond the Picture","You see beyond the sky, to the edge of the world itself.","Brush",540,3
-"Tier20",20,"落款","The Signature","The painter's own height. You may sign your name on the world.","Brush",570,3
+Name,Tier,Han,Title,Says,Stage,FirstRank,CircuitPlaces
+"Tier1",1,"凡人","Mortal","You have the body of an ordinary person, and you have started to train it.","Mortal",0,0
+"Tier2",2,"鐵身","Iron Body","Your muscles and bones are as hard as iron. A wooden staff breaks when it hits you.","Mortal",30,0
+"Tier3",3,"金身","Golden Body","Your skin shines like bronze in the sun, and ordinary blades no longer cut it.","Mortal",60,1
+"Tier4",4,"靈脈","Spirit Vein","Your meridians open, and qi flows through your body for the first time.","Mortal",90,1
+"Tier5",5,"靈丹","Spirit Core","The qi in your belly condenses into a core. Your mortal training is complete.","Mortal",120,1
+"Tier6",6,"宗師","Grandmaster","Your name is known in every teahouse, and schools send students to learn from you.","Master",150,2
+"Tier7",7,"大宗師","Great Grandmaster","You could found a school of your own. Few people alive can last ten moves against you.","Master",180,2
+"Tier8",8,"武尊","Martial Lord","Your qi leaves the body and strikes from a distance. Sect leaders bow when you enter.","Master",210,2
+"Tier9",9,"武王","Martial King","Whole armies avoid the road you are on.","Master",240,2
+"Tier10",10,"武聖","Martial Saint","You have reached the peak of the martial world. Such a master appears once in a hundred years.","Master",270,2
+"Tier11",11,"半仙","Half Immortal","You have one foot in the world of the immortals. Your hair stops turning grey.","Immortal",300,2
+"Tier12",12,"地仙","Earth Immortal","You no longer age, and mountains and rivers lend you their qi.","Immortal",330,2
+"Tier13",13,"天仙","Heaven Immortal","You walk on the clouds, and the heavens know your name.","Immortal",360,2
+"Tier14",14,"仙王","Immortal King","Other immortals kneel before you and follow your orders.","Immortal",390,3
+"Tier15",15,"仙帝","Immortal Emperor","You rule over all immortals. One word from you ends a war.","Immortal",420,3
+"Tier16",16,"登神","Ascended God","You leave the immortals behind and rise among the gods.","God",450,3
+"Tier17",17,"戰神","War God","People pray to you before a battle. You have never lost one since your ascension.","God",480,3
+"Tier18",18,"神王","God King","Lesser gods serve in your palace and carry your banners.","God",510,3
+"Tier19",19,"神帝","God Emperor","All the gods obey you, and heaven itself no longer dares to test you.","God",540,3
+"Tier20",20,"永恆至尊","Eternal Sovereign","Nothing stands above you, and time cannot touch you. You may sign your name on the world.","God",570,3

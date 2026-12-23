@@ -24,26 +24,26 @@ Times are for a person at 170 insight a minute, half of what a steady bot earns.
 
 | Tier | From | The new thing | Also opens | Story |
 |---|---|---|---|---|
-| 1 浸骨 | 0:00 | ■ Ladder and first vessel | | The valley |
-| 2 舂筋 | 0:11 | ■ Way of the Five Strokes, ■ first trial | ■ Birth: blood, body and root (FATE) | The valley |
-| 3 凝膚 | 0:25 | ■ The first heart demon (FATE), after three deeds | ■ first place on the circuit. ■ Splashed Ink, once a boss is beaten | Gorge |
-| 4 焙血 | 0:41 | ■ Way of the Ink Shadow | ■ Guest Players | The lake |
-| 5 礬身 | 1:00 | Pills (FATE) | First sword. ■ Heaven envies everyone from here (FATE). ■ Falling Seals | Rematch in the valley: the paper |
-| 6 燃燈 | 1:20 | The door of the Tang Clan, a martial style ([ARTS.md](ARTS.md)). ■ Way of the Crescent, in the browser game only: in Unreal it is part of the first style | ■ Second place on the circuit. ■ Night Walk | |
-| 7 聚煙 | 1:43 | The hanging scroll 立軸 | ■ In One Breath | Rematch in the gorge: the soot |
-| 8 和膠 | 2:08 | ■ Way of the Guard | ■ Bare Outline | |
-| 9 萬杵 | 2:38 | Robes | ■ Walking Thunder | Rematch at the lake: the inkstone |
-| 10 墨丹 | 3:12 | **The ending**: 永 in eight strokes | Choose the great art. ■ No Edge | The brush |
-| 11 採石 | 3:50 | Way of the Ripple | Second body, thunder marks (FATE) | The climb |
-| 12 開池 | 4:30 | Two twists at once, a pair that the player names | Collectors (FATE) | |
-| 13 發墨 | 5:15 | Way of the Last Stroke | Masters return stronger. Blood 3 (FATE) | |
-| 14 磨心 | 6:07 | Three bosses in a row 三絕, health carried over | ■ Third place on the circuit | |
-| 15 墨海 | 7:06 | High water: old regions flooded, fights on the run | Way of Sword Rain | |
-| 16 擇毫 | 8:13 | The fourth region 筆 | Inner pill, third body (FATE) | |
-| 17 立鋒 | 9:28 | Way of the Rising Dragon | One-blow duels. Head of the sect (FATE) | |
-| 18 忘筆 | 10:55 | Marks on the ground fade halfway. Stance and sound still tell | Blood 4 (FATE) | |
-| 19 畫外 | 12:34 | The player paints the last fight: three twists, one boss, one place | Way of the great art | |
-| 20 落款 | 14:25 | Signing the scroll. Its gate waits for the ending of the story | | End after 16:20 |
+| 1 Mortal 凡人 | 0:00 | ■ Ladder and first vessel | | The valley |
+| 2 Iron Body 鐵身 | 0:11 | ■ Way of the Five Strokes, ■ first trial | ■ Birth: blood, body and root (FATE) | The valley |
+| 3 Golden Body 金身 | 0:25 | ■ The first heart demon (FATE), after three deeds | ■ first place on the circuit. ■ Splitting Ink, once a boss is beaten | Gorge |
+| 4 Spirit Vein 靈脈 | 0:41 | ■ Way of the Ink Shadow | ■ Uninvited Guests | The lake |
+| 5 Spirit Core 靈丹 | 1:00 | Pills (FATE) | First sword. ■ Heaven envies everyone from here (FATE). ■ Burning Ground | Rematch in the valley: the paper |
+| 6 Grandmaster 宗師 | 1:20 | The door of the Tang Clan, a martial style ([ARTS.md](ARTS.md)). ■ Way of the Crescent, in the browser game only: in Unreal it is part of the first style | ■ Second place on the circuit. ■ Night Raid | |
+| 7 Great Grandmaster 大宗師 | 1:43 | The hanging scroll 立軸 | ■ Single Breath | Rematch in the gorge: the soot |
+| 8 Martial Lord 武尊 | 2:08 | ■ Way of the Guard | ■ Phantom Bodies | |
+| 9 Martial King 武王 | 2:38 | Robes | ■ Heavenly Thunder | Rematch at the lake: the inkstone |
+| 10 Martial Saint 武聖 | 3:12 | **The ending**: 永 in eight strokes | Choose the great art. ■ Blunt Blades | The brush |
+| 11 Half Immortal 半仙 | 3:50 | Way of the Ripple | Second body, thunder marks (FATE) | The climb |
+| 12 Earth Immortal 地仙 | 4:30 | Two twists at once, a pair that the player names | Collectors (FATE) | |
+| 13 Heaven Immortal 天仙 | 5:15 | Way of the Last Stroke | Masters return stronger. Blood 3 (FATE) | |
+| 14 Immortal King 仙王 | 6:07 | Three bosses in a row 三絕, health carried over | ■ Third place on the circuit | |
+| 15 Immortal Emperor 仙帝 | 7:06 | High water: old regions flooded, fights on the run | Way of Sword Rain | |
+| 16 Ascended God 登神 | 8:13 | The fourth region 筆 | Inner pill, third body (FATE) | |
+| 17 War God 戰神 | 9:28 | Way of the Rising Dragon | One-blow duels. Head of the sect (FATE) | |
+| 18 God King 神王 | 10:55 | Marks on the ground fade halfway. Stance and sound still tell | Blood 4 (FATE) | |
+| 19 God Emperor 神帝 | 12:34 | The player paints the last fight: three twists, one boss, one place | Way of the great art | |
+| 20 Eternal Sovereign 永恆至尊 | 14:25 | Signing the scroll. Its gate waits for the ending of the story | | End after 16:20 |
 
 The last of a band kneels from the first day, and the doors of the four houses in the valley stand open to whoever finds them (■, FATE).
 

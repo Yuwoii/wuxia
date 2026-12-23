@@ -77,7 +77,7 @@ three regions there are. It is not a substitute for new places, which is what th
 
 Foes that belong to an early realm are brought up to the player's in health and blows, and teach more for it, so the valley stays worth a visit.
 
-Measured with a steady bot in the Inkstone, player at Ink Core 5: three levels below, the boss lasts 17 seconds. Equal, 30. Four above, 50. Six above
+Measured with a steady bot in the Inkstone, player at Martial Saint 5: three levels below, the boss lasts 17 seconds. Equal, 30. Four above, 50. Six above
 is over the edge of the next tier, and the bot dies every time.
 
 ## Twists 改畫
@@ -86,14 +86,14 @@ A repainting can also change one rule. Eight are built, in `src/sim/twists.ts`, 
 
 | Twist | Rule |
 |---|---|
-| 潑墨 Splashed Ink | Whoever falls splashes into two droplets |
-| 客串 Guest Players | Foes from other regions |
-| 落印 Falling Seals | The ground burns twice where a foe falls |
-| 夜行 Night Walk | It is dark, and a foe that has not seen the hero falls to one Last Stroke |
-| 一氣呵成 In One Breath | No herbs, qi does not return, kills give back both |
-| 白描 Bare Outline | Foes can be cut only while they strike or reel |
-| 天雷 Walking Thunder | Lightning follows every fight and strikes foes too |
-| 無鋒 No Edge | Blades hardly cut, but break balance |
+| 潑墨 Splitting Ink | Every enemy you kill splits into two small ink droplets |
+| 客串 Uninvited Guests | Foes from other regions |
+| 落印 Burning Ground | The ground burns twice where a foe falls |
+| 夜行 Night Raid | It is dark, and a foe that has not seen the hero falls to one Last Stroke |
+| 一氣呵成 Single Breath | No herbs, qi does not return, kills give back both |
+| 白描 Phantom Bodies | Foes can be cut only while they strike or reel |
+| 天雷 Heavenly Thunder | Lightning follows every fight and strikes foes too |
+| 無鋒 Blunt Blades | Blades hardly cut, but break balance |
 
 A painting that is not among the last three teaches 25% more. Repeating one is never punished below the plain price.
 
