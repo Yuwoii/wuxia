@@ -1,12 +1,14 @@
-# Roadmap
+# Jiansheng: Path to Eternity. Roadmap
 
 > **This is a guide, not the law.** phish on 2026-12-23: "make sure that its just a guide and not the ultimate source of truth in case
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-23, 23:15 UTC, `main` at `f038a98`. **The browser game is on hold,** and Unreal is the only game being worked on. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
+**Snapshot:** 2026-12-23, 23:15 UTC, `main` at `f038a98`. **Working title: Jiansheng: Path to Eternity** (see [LORE.md](LORE.md#the-title)). **The browser game is on hold,** and Unreal is the only game being worked on. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
 and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
 In Unreal the first valley stands (phish: "i like the valley, looks great"), and the swordsman moves and fights a wooden training post in it (phish: "movement looks alr for the beginning so far"). Next come the bandits and the snake, each made by a thread of its own. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
+
+**The working title** is *Jiansheng: Path to Eternity* (phish, 2026-12-23, 23:18 UTC: "working title for now"). *The Unpainted Peak* is the browser game, which keeps its name.
 
 **Two minutes to get going**
 
@@ -241,7 +243,7 @@ The design is in `COOP.md`, and a test with bots worked in the browser game.
 
 About 45 more hours, if we can fill them. By `JOURNEY.md` first times would cover only about a quarter of these tiers today. So they **open in steps, about two tiers with each new region**, and nobody is asked to grind through an empty rest.
 
-Tiers 11 to 20: new regions, arts that open only here, twists on old ones, the last forms, the signature. `CLIMB.md` holds the calendar, and `LORE.md` leaves room for the painter's empty studio (筆).
+Tiers 11 to 20: new regions, arts that open only here, twists on old ones, the last forms, the signature. `CLIMB.md` holds the calendar, and `LORE.md` says who waits up there.
 Ask players "what do you want to do next?" Any answer but "the next level" passes.
 
 **Why this order**
@@ -286,7 +288,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Next, answers for the first build, and bots for crowds | No |
 | **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Next, bloodlines and bodies as found legacies, then what of it opens in the first valley | No |
 | **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
-| **Lore** | Make the world deeply Chinese | What a painted world means when it no longer looks painted. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
+| **Lore** | Make the world deeply Chinese | The story of the sword snake, after phish has judged the draft. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
 | **Sound** | Improve game sound and music | Tunes as files that Unreal can play in layers, and a list of sounds for the proof | No |
 
 **Free to take:** the asset list (2.6), saves (2.5), a budget sheet (2.8).
@@ -321,7 +323,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 |---|---|---|---|
 | **Is Unreal right for us?** | Yes, phish chose it | The proof | None. The proof is running |
 | **What may be spent on models and animations?** | Free ones without asking, then one short shopping list for phish | phish's answer | High after the proof. It decides the look more than anything we write |
-| **Does the painted scroll stay as the story?** | Yes. It may even gain: inside the picture the world looks real, and only at its unpainted edges do you see paper | The lore thread, and phish's taste | Medium. Names, ending and title rest on it |
+| **Does the painted scroll stay as the story?** | Settled: no. phish chose "Real world, sword snake legend" on 2026-12-23. The new story is in [LORE.md](LORE.md#the-story), a draft that phish has yet to judge | phish | Medium. Names stay, reasons change |
 | **Unreal's ability system or our own rules?** | Our own, and none of it in the proof. That keeps bots and cloud work | What the proof finds about effort | Medium. Settle it before stage 3. Unreal's system brings help for playing online, so weigh stage 8 too |
 | **Steam?** | Likely, since it is a PC game now, but not asked for | phish wants a release | Low |
 | **Do friends fight each other?** | No, side by side only | phish asks for duels | Low until stage 8 |
@@ -403,3 +405,4 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | The look has passed. Twelve martial arts are designed, and Wudang is built first. Large new designs wait for the fight | phish: "i like the valley, looks great". `ARTS.md` passed its critics |
 | 2026-12-23 | Snake and bandits for the proof are made by two cloud threads and put together on the PC. All names and texts follow `WRITING.md` | phish: "cant you handoff the snake etc to other threads or agents?", and that texts "look very ai" |
 | 2026-12-23 | The browser game is on hold: no fixes, no tests, no new versions. Unreal is the only game being worked on | phish: "put the browser game competely on hold and out of focus for now" |
+| 2026-12-23 | The working title is *Jiansheng: Path to Eternity* | phish: "jiansheng: path to eternity working title for now" |

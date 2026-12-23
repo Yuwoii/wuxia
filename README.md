@@ -1,4 +1,6 @@
-# The Unpainted Peak
+# Jiansheng: Path to Eternity
+
+Working title since 2026-12-23. The browser version in this repository keeps its old name, *The Unpainted Peak*.
 
 A third-person wuxia cultivation adventure that plays in the browser, drawn like an ink painting.
 
