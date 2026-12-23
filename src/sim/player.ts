@@ -3,6 +3,7 @@ import {
   AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK,
 } from './tuning';
 import { castShadow, startArt, startRise, stepArt, UNTOUCHED } from './arts';
+import { startWall, stepWall } from './wall';
 import type { Lamp } from './level';
 import type { Enemy, Input, Player, PlayerState } from './types';
 import { WATER, type World } from './world';
@@ -213,7 +214,10 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.shadowWait -= dt;
   p.finishWait -= dt;
   p.held = input.attackHeld ? p.held + dt : 0;
-  if (p.grounded) p.air = 0;
+  if (p.grounded) {
+    p.air = p.walls = 0;
+    p.ground = p.y;
+  }
   p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6);
 
   const wish = Math.min(1, Math.hypot(input.mx, input.mz));
@@ -234,6 +238,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     w.emit({ type: 'notice', text: 'No lamp in sight that way.' });
   }
 
+  if (p.state === 'fly' || p.state === 'ride') p.ground = p.y - 3.7;
   if (p.state === 'fly') {
     if (!canFly(w) || input.fly) {
       if (!input.fly && !w.hasSky(p.x, p.z)) {
@@ -257,6 +262,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     w.emit({ type: 'ride', on: false });
   }
 
+  if (p.state === 'wall' && stepWall(w, input, dt)) return;
   if (stepArt(w)) return;
   if (startArt(w, input, free || canCancel, wishYaw)) return;
   if (p.state === 'attack' && startRise(w)) return;
@@ -339,6 +345,8 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     const target = aimTarget(w, 12, wishYaw);
     if (target) p.yaw = yawTo(p.x, p.z, target.x, target.z);
   }
+
+  if (p.state === 'move' && startWall(w, input)) return;
 
   let wantX = 0;
   let wantZ = 0;
@@ -480,6 +488,7 @@ function stepEcho(w: World) {
   p.vy = 5;
   p.jumps = 1;
   p.echoWait = ECHO.wait;
+  p.ground = p.y - 3.2;
   enter(p, 'move');
   w.emit({ type: 'echoed' });
 }

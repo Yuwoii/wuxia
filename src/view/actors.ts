@@ -127,8 +127,8 @@ export class PlayerActor {
     // How the hero stands off from a wall underfoot.
     let aside = 0;
     let ahead = 0;
-    const { side = 0 } = p as { side?: number };
-    switch (p.state as Player['state'] | 'wall') {
+    const { side } = p;
+    switch (p.state) {
       case 'attack':
         play(`cut${p.combo}`, COMBO[p.combo].time, 0.075);
         // Cuts in the air have nothing to stand on: one knee up, the other leg trailing.

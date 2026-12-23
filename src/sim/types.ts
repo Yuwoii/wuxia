@@ -36,7 +36,7 @@ export const idleInput = (): Input => ({
 
 export type PlayerState =
   | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'ride' | 'echo' | 'meditate' | 'sink' | 'dead'
-  | 'flash' | 'rise' | 'air' | 'finish' | 'art';
+  | 'flash' | 'rise' | 'air' | 'finish' | 'art' | 'wall';
 
 export interface Player {
   x: number; y: number; z: number;
@@ -55,6 +55,12 @@ export interface Player {
   combo: number;
   technique: number;
   jumps: number;
+  /** Height of the last ground, walls taken to since then, which way the last one faced, and where it is: 1 left, -1 right, 0 ahead. */
+  ground: number;
+  walls: number;
+  wallX: number;
+  wallZ: number;
+  side: number;
   /** Seconds since the guard went up. */
   guardAge: number;
   sprinting: boolean;
@@ -165,7 +171,7 @@ export type GameEvent =
   | { type: 'pass'; enemy: number }
   | { type: 'shadow'; x: number; y: number; z: number; yaw: number; enemy: number }
   | { type: 'flash'; x: number; y: number; z: number; toX: number; toY: number; toZ: number }
-  | { type: 'rise' } | { type: 'lifted'; enemy: number } | { type: 'air'; combo: number } | { type: 'tread'; enemy: number }
+  | { type: 'wall'; side: number } | { type: 'rise' } | { type: 'lifted'; enemy: number } | { type: 'air'; combo: number } | { type: 'tread'; enemy: number }
   | { type: 'finish'; enemy: number } | { type: 'finished'; enemy: number; x: number; y: number; z: number }
   | { type: 'art' } | { type: 'artWave'; n: number } | { type: 'artEnd' } | { type: 'intentFull' }
   | { type: 'hurt'; damage: number }

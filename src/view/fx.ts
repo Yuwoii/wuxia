@@ -409,6 +409,9 @@ export class Effects {
     return list.find((s) => !s.busy) ?? list[0];
   }
 
+  /** Seconds until the next footprint on a wall. */
+  private step = 0;
+
   splat(x: number, y: number, z: number, n: number, color: THREE.Color, speed = 4, size = 0.32, push = 0) {
     const p = this.w.player;
     const far = Math.hypot(x - p.x, z - p.z) || 1;
@@ -677,6 +680,16 @@ export class Effects {
         const side = i ? 1 : -1;
         const [ax, az] = [Math.cos(p.yaw) * side, -Math.sin(p.yaw) * side];
         this.drops.add({ x: p.x + ax * 0.3 - (p.vx / speed) * 0.9, y: p.y + 0.12, z: p.z + az * 0.3 - (p.vz / speed) * 0.9, vx: ax * (1.5 + rand() * 2.5) + p.vx * 0.25, vy: 1 + rand() * speed * 0.09, vz: az * (1.5 + rand() * 2.5) + p.vz * 0.25, size: 0.16 + rand() * 0.22, grow: 1.1, life: 0.35 + rand() * 0.35, fall: 6, drag: 1.4, color: SNOW, alpha: 0.5, kind: 1, spin: spread(0.6) });
+      }
+    }
+    if (p.state === 'wall') {
+      // Each step leaves a wet mark on the wall and a little dust.
+      this.step -= dt;
+      if (this.step <= 0) {
+        this.step = 0.11;
+        const [x, y, z] = [p.x - p.wallX * 0.55, p.y + 0.35, p.z - p.wallZ * 0.55];
+        this.drops.add({ x, y, z, size: 0.42, life: 1.4, alpha: 0.75, drag: 9, spin: 0 });
+        this.mist(x, y, z, 2, PAPER, 0.4, 0.9);
       }
     }
     if (p.state === 'plunge') this.drops.add({ x: p.x + spread(0.3), y: p.y + 1.5, z: p.z + spread(0.3), size: 0.5, life: 0.35, alpha: 0.7 });

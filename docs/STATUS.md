@@ -55,7 +55,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   unless rules or balance were changed on purpose.
 
 ## Next
-0. The second pass on combat and movement, see PLAN.md.
+0. Hidden masters who duel for a manual, see `src/lore/masters.ts`. The second pass on combat and movement is done: `arts.ts` and `wall.ts`.
 1. Fix what the first real playtest turns up. Balance waits for that too: 12 of 12 bot runs finish, in 7 to 12
    minutes, which a person will not match.
 2. The gorge has its ferry, its beacons and the sky they paint. Its realms, enemies and boss are in. Their numbers are first guesses, checked

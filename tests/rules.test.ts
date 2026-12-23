@@ -18,6 +18,11 @@ const put = (w: World, x: number, z: number, from = 200) => {
 const run = (w: World, seconds: number, input: (t: number) => Partial<Input>) => {
   for (let t = 0; t < seconds; t += TICK) w.step({ ...idleInput(), ...input(t) });
 };
+/** Jumps like someone who makes the most of every wall: up it to the end, a kick away, and back. */
+const climbing = (w: World) => {
+  const p = w.player;
+  return { sprint: true, jumpHeld: true, dodge: false, jump: p.grounded || (p.state === 'wall' ? p.t > 0.4 : p.jumps < 2 && p.vy < 1) };
+};
 const only = (w: World, ...keep: World['enemies']) => (w.enemies = keep);
 
 /** Runs and jumps at a target as hard as the realm allows, and returns the greatest height reached. */
@@ -211,6 +216,7 @@ describe('the Inkstone', () => {
       const w = start({ region: 'inkstone', realm });
       const tick = (t: number, n: number, k = 0) => Math.floor(t * 60) % n === k;
       expect(cross(w, x, z, (t) => ({ sprint: true, jump: tick(t, 14), jumpHeld: true })), `leap ${x}`).toBe(false);
+      expect(cross(w, x, z, () => climbing(w)), `walls ${x}`).toBe(false);
       expect(cross(w, x, z, (t) => ({ sprint: true, jump: tick(t, 14), jumpHeld: true, dodge: tick(t, 30, 9), fly: tick(t, 25), paint: tick(t, 31), echo: tick(t, 37) })), `all ${x}`).toBe(false);
     }
   });
@@ -439,12 +445,12 @@ describe('the two powers of the gorge', () => {
     const w = gorge(realm, beacons);
     let best = -99;
     const p = w.player;
-    const go = (seconds: number, fly: boolean) => {
+    const go = (seconds: number, fly: boolean, climb = false) => {
       for (let s = 0; s < seconds; s += TICK) {
         const d = Math.hypot(t.x - p.x, t.z - p.z) || 1;
         const k = Math.floor(s * 60);
         const flying = p.state === 'fly';
-        w.step({ ...idleInput(), mx: (t.x - p.x) / d, mz: (t.z - p.z) / d, yaw: Math.atan2(t.x - p.x, t.z - p.z), pitch: 0, sprint: true, fly: fly && k === 1, jump: !flying && k % 27 === 5, dodge: !flying && k % 27 === 20, jumpHeld: true });
+        w.step({ ...idleInput(), mx: (t.x - p.x) / d, mz: (t.z - p.z) / d, yaw: Math.atan2(t.x - p.x, t.z - p.z), pitch: 0, sprint: true, fly: fly && k === 1, jump: !flying && k % 27 === 5, dodge: !flying && k % 27 === 20, jumpHeld: true, ...(climb && climbing(w)) });
         if (p.grounded && Math.hypot(t.x - p.x, t.z - p.z) < t.r) best = Math.max(best, p.y);
       }
     };
@@ -452,12 +458,16 @@ describe('the two powers of the gorge', () => {
       const a = (k / 16) * 6.283;
       const x = t.x + Math.sin(a) * (t.r + 9);
       const z = t.z + Math.cos(a) * (t.r + 9);
-      put(w, x, z, w.terrain.height(x, z) + 0.2);
-      go(5, false);
+      for (const climb of [false, true]) {
+        put(w, x, z, w.terrain.height(x, z) + 0.2);
+        go(5, false, climb);
+      }
     }
     for (const [x, z, y] of tops) {
-      put(w, x, z, y + 0.3);
-      go(6, false);
+      for (const climb of [false, true]) {
+        put(w, x, z, y + 0.3);
+        go(6, false, climb);
+      }
     }
     for (const id of beacons) {
       const b = w.region.beacons![id];
