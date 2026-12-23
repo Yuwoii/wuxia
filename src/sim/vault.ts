@@ -31,7 +31,7 @@ function landing(w: World, p: Player, yaw: number, reach: number): Place | null 
   const [sx, sz] = w.terrain.slope(x, z);
   if (y < VAULT.high || y > p.y + 16 || Math.hypot(sx, sz) > 1 || w.floor(x, z, y + 4) > y + 1) return null;
   const [t, up] = arc(p, x, y, z);
-  for (let k = 0.15; k < 0.95; k += 0.08) if (w.blocked(p.x + (x - p.x) * k, p.z + (z - p.z) * k, p.y + up * t * k - (VAULT.gravity * (t * k) ** 2) / 2, 2)) return null;
+  for (let k = 0.1; k < 0.97; k += 0.025) if (w.blocked(p.x + (x - p.x) * k, p.z + (z - p.z) * k, p.y + up * t * k - (VAULT.gravity * (t * k) ** 2) / 2, 2)) return null;
   return [x, y, z];
 }
 
