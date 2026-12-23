@@ -1,5 +1,7 @@
 # The Unpainted Peak: plan
 
+*The order of work has moved to [ROADMAP.md](ROADMAP.md). This page keeps the first plan and the design of each region and move.*
+
 A third-person wuxia cultivation adventure that plays in a browser, on a phone or a computer.
 
 **Premise.** The mountain is a painting, and its painter stopped before the summit. You are a porter
