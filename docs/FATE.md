@@ -1,28 +1,50 @@
 # Fate: who the hero is
 
-*First draft, 2026-12-23. The outline that the design agents argue with. It will be replaced by the finished design.*
+*Second draft, 2026-12-23, put together from the six papers in docs/design/. Where they disagree, this page wins. Numbers not given here are in the papers.*
 
-**One sentence.** Every strength is noticed: by heaven, by a sect, or by yourself.
+**One sentence.** Everything you do is noticed, by heaven, by people, or by yourself, and each of them comes to collect.
 
-**The machine.** A purer body draws heaven's envy. Envy brings lightning. Lightning tempers the body and burns out pill poison.
-Haste and foul deeds bring karma. Karma brings the heart demon and harder tribulations. A sect or a way changes how much each of these weighs.
-Pills help with every one of them and leave poison, which limits how pure a body can be. So every cure costs something from another part.
+**Three collectors.** Heaven answers skill (envy, storms). People answer deeds (karma, creditors, sects). You answer your own habits (the heart demon).
+Birth sets how you fight. Pills bend one rule for one outing.
 
-| System | Outline |
-|---|---|
-| Birth | Talent (sharp, middling, dull root), physique (mortal, jade bones, stone, flawless), bloodline (plain, cold yin, red sun, ink) |
-| Body | Purity 0 to 100. A flawless body is what heaven envies: storms strike anywhere, and surviving nine of them tempers it further |
-| Karma | 0 to 100. From haste, foul deeds, bribes. From 35 on, resting at a shrine wakes the heart demon, a duel with yourself |
-| Deeds | A beaten bandit kneels for five seconds. Button: spare him (orthodox). Sword: kill him (demonic). Wait: he buys his life (unorthodox) |
-| Ways | Orthodox, unorthodox, demonic. Made by deeds, never picked from a menu |
-| Sects | House of Yong, White Sleeves, House of Borrowed Ink, Beggar Sect. Found in the world. Trial or bribe, and a bribe comes back |
-| Pills | A furnace fed by hand. Barrier, bone and clear heart pills, in four grades. All but perfect ones leave poison |
+## Every system in one line
 
-Drafts of the rules: `src/sim/fate.ts`, `src/sim/sects.ts`, `src/sim/pills.ts`, words in `src/lore/fate.ts`.
+| System | The decision | How often | Paper |
+|---|---|---|---|
+| Blood | Hold the gauge, or let go | seconds | 1 |
+| Deeds | Spare, kill, or let him pay | about 10 minutes | 3 |
+| Storm | Call it, hide, or let it thicken | 10 to 20 minutes | 2 |
+| Pill | Which rule to bend, and which to lose | each rest | 5 |
+| Gate | Pass it, or pass it well | each tier | 2 |
+| Sect | Whose hand do I learn | hours | 4 |
+| Heart demon | Stop being who I was | every 2 to 4 hours | 3 |
 
-**Fixed points**
-- Movement heights, speeds and stamina never change: the gates between areas depend on them.
-- Whoever has not chosen a birth plays exactly as before.
-- The Beggar Sect has only disadvantages. That is phish's own joke.
-- No playing with real money, no daily chores, no punishment for staying away.
-- The ranks belong to docs/CULTIVATION.md. This document owns birth, physique, bloodline, ways, sects, karma, heart demons and pills.
+## What was settled between the papers
+
+1. **Birth is chosen about ten minutes in**, with Sister Lan after the first storm. Trial fights, free to change through tier 5, later by washing the marrow. Before it, nothing here exists, except that people already kneel.
+2. **Deeds are one list of twelve.** A way is 7 of the last 12. The same list decides how foes react ("name"). There is no second list of eight.
+3. **Only the last human standing kneels**, at most one plea every 3 to 15 minutes. Not one per camp, not by chance. Sword presses are cleared for 0.8 s, and only a Last Stroke aimed at him kills him.
+4. **Karma is a sum of named debts.** Rest washes nothing, for anybody. It never gives power: the demonic way gets wet ink over its health instead, and the demon-fed bonus and `blade × karma` are cut.
+5. **Envy is filled by skill, never by a timer.** Heaven strikes uninvited only in worthy fights, with a warning, and cannot kill.
+6. **Purity comes from gates and storms only.** The bone pill burns poison by deflecting. Purity gives rules and envy, never health.
+7. **Barrier pill:** the next gate at lightning x0.6, without the Met seal.
+8. **Marrow pill:** six herbs and one rare thing from each region, no silver.
+9. **Heart pill** (問心丹) shows why someone kneels and hides 15 karma from the next storm.
+10. **Sects give an art that changes a move**, never power or insight. Multipliers only on karma, envy and silver.
+11. **Losing costs nothing** anywhere here, beyond the attempt.
+12. **The Beggar Sect** gives nothing, and a test forbids gains. No rumour of a secret anywhere in the game.
+
+## First playable stage
+
+1. Pulse reading with three bloods: cold yin, chime, plain. Roots, bodies. (paper 1, stage 1)
+2. Gates with three seals, one fold of cloud, call and hide, bolts that hurt foes. (paper 2, stage 1)
+3. Kneeling, the ledger, the first heart demon with three readings. (paper 3, stage 1)
+4. Deeds make a way, with one rule for each. Yong, White Sleeves and Beggars with their doors, trials and first arts. (paper 4, stage 1)
+5. Lan's furnace, two or three pills. (paper 5, stage 1)
+
+## Budget
+
+- A thumb: no new permanent button. Hold Art to call a storm. Interact spares.
+- A screen: one gauge arc round the health seal, one cloud mark, everything else in the pause menu.
+- Strength: the best build within 25% of the plainest, measured with bots, all parts together.
+- Teaching: at most one new system in 15 minutes.
