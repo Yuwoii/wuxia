@@ -124,6 +124,9 @@ Han Yong takes the chisel and writes the second line on the new stone himself: *
 **As the snake.** The same way and the same gifts. The human stone is a riddle to it, but the scratches under the sword are a track, and it can read them: the last thing that its parent wrote. Tao walks one step behind with the stone on the pole. Han Yong sees it come and thinks that his teacher has come back.
 His eighth stroke strikes true, and the skin that it cuts is empty. The snake has shed. That is the true eighth stroke, and nobody has to be taught it who can do it.
 
+**As fox, tiger, spider or bird.** Every beast can read a track, so they read the scratches too: the last words of the snake that their old ones told them about. Han Yong's eighth stroke also misses them, each in its own way. He cuts the fox's illusion.
+He cuts the tiger's winter coat, which comes off in one piece. He cuts the husk that the spider has moulted, and it is still standing in its web. He cuts a cloud of old feathers, and the bird is above him. All of them leave something behind and go on, and that is the true eighth stroke.
+
 **8. The climb, tiers 11 to 20.** Nothing needs saving any more. Up there sit immortals who saw it all and wrote "sword saint" into the register of heaven, because no snake was to stand in it. The climb goes to the last name in that register. Up to tier 19 it is open to everyone, story or no story, so the ladder is never blocked. Only the gate into tier 20 waits for the ending.
 
 **9. The name.** At tier 20, Eternal Sovereign, the player writes a name of their own under the sword snake's, in any script. From then on it stands on the peak and in the title picture. The hero is the next Jiansheng.
