@@ -445,7 +445,7 @@ describe('ways', () => {
     expect(start({ rank: 0, ways: [1, 1, 1, 1] }).player.ways).toEqual([-1, -1, -1, -1]);
   });
 
-  it('Held Breath: a stroke held back lands harder', () => {
+  it('Gathered Force: a stroke held back lands harder', () => {
     const blow = (hold: boolean) => {
       const w = taught('held');
       const e = put(w, 'guardian', 0, 2.5);
@@ -456,7 +456,7 @@ describe('ways', () => {
     expect(blow(true) / blow(false)).toBeGreaterThan(1.25);
   });
 
-  it('Unbroken: a dodge keeps the chain', () => {
+  it('Unbroken Sword: a dodge keeps the chain', () => {
     for (const [id, combo] of [['chain', 2], ['tide', 0]] as const) {
       const w = taught(id);
       Object.assign(w.player, { state: 'attack', combo: 1, t: 0.2, done: true });
@@ -465,7 +465,7 @@ describe('ways', () => {
     }
   });
 
-  it('Drawing Tide: the third stroke draws foes in', () => {
+  it('Tide Pull: the third stroke draws foes in', () => {
     const w = taught('tide');
     const e = put(w, 'draft', 0, 6);
     Object.assign(w.player, { state: 'attack', combo: 2, t: 0, done: false });
@@ -481,7 +481,7 @@ describe('ways', () => {
     return { w, e, seen: run(w, 3) };
   };
 
-  it('Bursting Ink, Stolen Rhythm and Left Behind: each makes something else of a dodge at the last moment', () => {
+  it('Ink Burst, Stolen Momentum and Shadow Decoy: each makes something else of a dodge at the last moment', () => {
     const a = missed('burst');
     expect(a.w.slow).toBeGreaterThan(0);
     expect(run(a.w, 90).some((e) => e.type === 'inkburst')).toBe(true);
@@ -495,7 +495,7 @@ describe('ways', () => {
     expect(c.w.seenBy(c.e)).toBe(c.w.player);
   });
 
-  it('Returning, Resting and Full Moon: each sends the Crescent another way', () => {
+  it('Returning, Still and Full Moon: each sends the Crescent another way', () => {
     const hits = (id: WayId, kind: EnemyKind = 'guardian') => {
       const w = taught(id);
       const e = put(w, kind, 0, 9);
@@ -521,7 +521,7 @@ describe('ways', () => {
     return { w, e, lost: hp - w.player.hp };
   };
 
-  it('Returned Blade, Walking Guard and Like a Mountain: each makes something else of the guard', () => {
+  it('Sword Counter, Walking Guard and Mountain Guard: each makes something else of the guard', () => {
     const a = guarded('blade', false, false);
     expect(a.lost).toBe(0);
     expect(run(a.w, 20, (k) => ({ attack: k === 1 })).find((x) => x.type === 'swing')).toMatchObject({ combo: 2 });

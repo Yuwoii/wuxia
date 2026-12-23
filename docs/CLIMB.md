@@ -86,27 +86,27 @@ favourite never dies. Deeds count from the first minute; the choice of a sword o
 
 | Sword | Trait | Deed |
 |---|---|---|
-| ■ 挑刀 Pole-knife | Foes kneel a fifth longer | the start |
-| ■ 闊山 Broad Mountain | Slower, heavier, shakes foes more | five strong foes to their knees without a rest |
-| ■ 白鷺 Heron | A third harder from the air, softer from the ground | eight walls, heads or stems without landing |
-| ■ 無鋒 No Edge At All | Balance instead of blood | one boss to its knees four times in a fight |
+| ■ 挑刀 Porter's Blade | Foes kneel a fifth longer | the start |
+| ■ 闊山 Broad Mountain Sword | Slower, heavier, shakes foes more | five strong foes to their knees without a rest |
+| ■ 白鷺 White Heron Sword | A third harder from the air, softer from the ground | eight walls, heads or stems without landing |
+| ■ 無鋒 Edgeless Sword | Balance instead of blood | one boss to its knees four times in a fight |
 | ■ 斷劍 Broken Sword | Short, more time to deflect (never over 0.28 s), and that wounds | seven blows thrown back in a row unhurt |
-| Twin Leaves | Every second cut is a pair | beat the first master |
-| Willow | Long reach, weak close by | cross the valley on roofs, walls and heads, without flying |
-| Lamp-iron | Carries fire from any lamp to the next foe | light every beacon of the gorge |
-| Brush-sword | Cuts leave a line that cuts again | throw back three of the Copyist's own strokes in one fight |
-| Unfinished Sword | Borrows the trait of any other | the end of the hanging scroll |
+| Twin Leaf Swords | Every second cut is a pair | beat the first master |
+| Willow Sword | Long reach, weak close by | cross the valley on roofs, walls and heads, without flying |
+| Lamp Iron Sword | Carries fire from any lamp to the next foe | light every beacon of the gorge |
+| Ink Brush Sword | Cuts leave a line that cuts again | throw back three of the Copyist's own strokes in one fight |
+| Nameless Sword | Borrows the trait of any other | the end of the hanging scroll |
 
 | Robe | Trait | Deed |
 |---|---|---|
 | ■ 短褐 Porter's Jacket | A blow does not stop a herb | the start |
-| ■ 長袖 Long Sleeves | A dodge cuts short what follows a technique | all three techniques in one fight |
-| ■ 素衣 Undyed Robe | Blocking is paid in sword intent before qi | beat a boss without herbs |
-| Sweeper's Grey | A dodge through burning ground puts it out | beat Sister Kuzhu with three thrown-back blows |
-| Rope-Runner | After a wall or a head, the next plunge is twice as wide | in the gorge, cross it by rope and wall alone |
+| ■ 長袖 Flowing Sleeve Robe | A dodge cuts short what follows a technique | all three techniques in one fight |
+| ■ 素衣 Plain White Robe | Blocking is paid in sword intent before qi | beat a boss without herbs |
+| Grey Monk's Robe | A dodge through burning ground puts it out | beat Sister Kuzhu with three thrown-back blows |
+| Rope Runner's Robe | After a wall or a head, the next plunge is twice as wide | in the gorge, cross it by rope and wall alone |
 | Paper Robe | Hold Jump to glide | reach a marked stone from the terrace of the lake |
 
-`npx tsx tools/builds.ts` with steady bots, 10 fights each: against the Copyist the five swords take 31 to 37 s, against six foes 15 to 17 s. Bots hardly fight from the air, so Heron looks weaker than it is.
+`npx tsx tools/builds.ts` with steady bots, 10 fights each: against the Copyist the five swords take 31 to 37 s, against six foes 15 to 17 s. Bots hardly fight from the air, so the White Heron Sword looks weaker than it is.
 
 ### Looks 衣冠
 

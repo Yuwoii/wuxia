@@ -13,24 +13,24 @@ export interface Way {
 
 export const WAYS: Way[] = [
   { tier: 1, han: '五連', move: 'Five Linked Strokes', options: [
-    { id: 'held', han: '蓄勢', name: 'Held Breath', rule: 'Hold Strike on the fifth stroke: the longer, the harder it lands' },
-    { id: 'chain', han: '不斷', name: 'Unbroken', rule: 'A dodge no longer breaks the chain. Go on where you left off' },
-    { id: 'tide', han: '引潮', name: 'Drawing Tide', rule: 'The third stroke draws in everyone before you, for the two that follow' },
+    { id: 'held', han: '蓄勢', name: 'Gathered Force', rule: 'Hold Strike on the fifth cut to gather force. After 0.8 seconds it deals 50% more damage' },
+    { id: 'chain', han: '不斷', name: 'Unbroken Sword', rule: 'Dodging does not break your sword combo. Strike again right after the dodge to continue it' },
+    { id: 'tide', han: '引潮', name: 'Tide Pull', rule: 'Your third cut pulls every enemy within 8 metres in front of you towards your blade' },
   ] },
   { tier: 3, han: '墨影', move: 'Ink Shadow', options: [
-    { id: 'burst', han: '墨爆', name: 'Bursting Ink', rule: 'The place you left bursts when time runs on' },
-    { id: 'broken', han: '奪勢', name: 'Stolen Rhythm', rule: 'Time does not slow. Whoever missed you nearly falls to their knees' },
-    { id: 'decoy', han: '留影', name: 'Left Behind', rule: 'Common foes go on fighting your shadow for two seconds' },
+    { id: 'burst', han: '墨爆', name: 'Ink Burst', rule: 'When the slow time ends, the shadow you left behind explodes and damages enemies within 3.5 metres' },
+    { id: 'broken', han: '奪勢', name: 'Stolen Momentum', rule: 'Time does not slow. Instead, the enemy who missed you loses most of his balance' },
+    { id: 'decoy', han: '留影', name: 'Shadow Decoy', rule: 'Ordinary enemies within 12 metres attack your shadow for 2 seconds. Bosses and masters are not fooled' },
   ] },
   { tier: 5, han: '殘月', move: 'Crescent', options: [
-    { id: 'back', han: '回月', name: 'Returning Moon', rule: 'It turns at the end of its way and cuts again, half as hard' },
-    { id: 'stay', han: '駐月', name: 'Resting Moon', rule: 'It stops at the first foe and goes on cutting there' },
-    { id: 'broad', han: '滿月', name: 'Full Moon', rule: 'Slow and wide. It passes through walls and wipes out missiles' },
+    { id: 'back', han: '回月', name: 'Returning Moon', rule: 'The crescent flies back to you and cuts a second time for half damage' },
+    { id: 'stay', han: '駐月', name: 'Still Moon', rule: 'The crescent stops at the first enemy it hits and keeps cutting there for 3 seconds' },
+    { id: 'broad', han: '滿月', name: 'Full Moon', rule: 'The crescent flies slower and is much wider. It passes through walls and destroys arrows' },
   ] },
   { tier: 7, han: '守', move: 'Guard', options: [
-    { id: 'blade', han: '還劍', name: 'Returned Blade', rule: 'Strike right after throwing back a blow to begin at the third stroke' },
-    { id: 'walk', han: '行守', name: 'Walking Guard', rule: 'Guard at a walk and in the air, with a little less time to throw blows back' },
-    { id: 'mountain', han: '如山', name: 'Like a Mountain', rule: 'Heavy blows can be blocked. Throw one back and its owner kneels' },
+    { id: 'blade', han: '還劍', name: 'Sword Counter', rule: 'Strike within half a second of deflecting, and your combo starts at the third cut' },
+    { id: 'walk', han: '行守', name: 'Walking Guard', rule: 'You can guard while walking and in the air. The time to deflect is slightly shorter' },
+    { id: 'mountain', han: '如山', name: 'Mountain Guard', rule: 'You can block heavy attacks. Deflect one, and the attacker falls to his knees. This works once every 10 seconds' },
   ] },
 ];
 

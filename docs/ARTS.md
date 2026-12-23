@@ -72,7 +72,7 @@ From tier 8 on a step may also buy a **meeting**, a named joint move of two styl
 6. **Life as a price:** 1% of health buys 2 qi. Never paid from wet ink, never the last 5%.
 7. **States** on foes are one list for people and beasts: [`states.csv`](data/arts/states.csv).
 8. **Ink Shadow comes first** and is the same for all. Footwork changes the path and the pose, not that.
-9. *Your Own Line* (`JOURNEY.md`) orders the five cuts of whatever stance is held. The ways for the five cuts, Ink Shadow and Guard stay at tiers 2, 4 and 8 for everybody. In the stance of Yong, *Unbroken* keeps the sentence through a wound.
+9. *Free Sword Form* (`JOURNEY.md`) orders the five cuts of whatever stance is held. The ways for the five cuts, Ink Shadow and Guard stay at tiers 2, 4 and 8 for everybody. In the stance of Yong, *Unbroken Sword* keeps the sentence through a wound.
    Drunken Immortal Sect and Vajra Temple have no block and need their own version of the way of the guard. That is open.
 10. **Strength:** each style whole between 0.9 and 1.25 of the plain sword style, without birth or house. The strongest pair of style and fate at most 1.4.
 

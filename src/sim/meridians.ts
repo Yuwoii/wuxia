@@ -54,14 +54,14 @@ export interface Bonus {
 
 /** What each vessel gives: for every point, at 10 and at 25. Same order as VESSELS in the lore. */
 export const VESSEL_TEXT: { each: string; ten: string; full: string }[] = [
-  { each: '+2% health', ten: 'Every kill gives back 3% of your health', full: 'Once between rests, a fatal blow leaves you standing' },
-  { each: '+1.5% sword damage', ten: 'The last two of the five strokes hit 25% harder', full: 'Kneeling foes take 30% more' },
-  { each: '+2% technique damage', ten: 'Techniques cost a quarter less qi', full: 'Two lesser Crescents fly beside the first' },
-  { each: '0.6% less damage taken', ten: 'More time to throw a blow back', full: 'A blow thrown back also wounds' },
-  { each: '+3% qi', ten: 'Hits give half as much qi again', full: 'Qi comes back three times as fast' },
-  { each: '+2% to throwing foes off balance', ten: 'Foes kneel a third longer', full: 'A foe brought to its knees pulls down up to three around it' },
-  { each: '+3% sword intent', ten: 'You rise from rest with a third of your intent', full: 'The great art leaves a third behind' },
-  { each: '+3% damage out of an Ink Shadow', ten: 'More time to leave an Ink Shadow', full: 'Ink Shadow is ready twice as soon' },
+  { each: '+2% health', ten: 'Every kill restores 3% of your health', full: 'Once between rests, you survive a fatal blow' },
+  { each: '+1.5% sword damage', ten: 'The fourth and fifth cut deal 25% more damage', full: 'Kneeling enemies take 30% more damage' },
+  { each: '+2% technique damage', ten: 'Techniques cost 25% less qi', full: 'Two smaller crescents fly beside the first' },
+  { each: '0.6% less damage taken', ten: 'You have more time to deflect', full: 'Deflecting also wounds the attacker' },
+  { each: '+3% qi', ten: 'Your cuts restore 50% more qi', full: 'Your qi recovers three times as fast' },
+  { each: '+2% balance damage', ten: 'Enemies stay on their knees 35% longer', full: 'When an enemy falls to its knees, up to three enemies nearby fall too' },
+  { each: '+3% sword intent', ten: 'You start with a third of your sword intent after resting', full: 'Your great art uses up only two thirds of your sword intent' },
+  { each: '+3% Ink Shadow damage', ten: 'You have more time to trigger Ink Shadow', full: 'Ink Shadow recovers twice as fast' },
 ];
 
 /** The circuit 周天: the knot at 25 works only in vessels that lie on it. The tiers, counted from 0, that open its places. */
