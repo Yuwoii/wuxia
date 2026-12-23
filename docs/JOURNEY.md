@@ -173,7 +173,7 @@ Twelve new foes and habits, nearly all on bodies that exist already. They grow b
 
 ## As a snake
 
-Every chapter must be crossed by a snake before it counts as made. Its version of every kept move, and what grows on it at tiers 6, 7 and 8, are in `BEASTS.md` and `data/beasts/`.
+Every chapter must be crossed by a snake before it counts as made. Its version of every kept move, and what grows on it between two evolutions, are in `BEASTS.md` and `data/beasts/`.
 Animals are heard again after each first boss, and seen again step by step at tiers 5, 7 and 9: that is why a beast goes on.
 
 | Chapter | The snake |

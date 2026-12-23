@@ -20,7 +20,7 @@ shed your skin and come out as a python. **Now his struggle makes you tighter.**
 
 - **The stick steers the head, at once.** The tightest circle is 0.7 m. The body follows the exact path that the head took. Nobody ever steers the tail.
 - **One capsule at the head** (radius 0.35) in Unreal's own character movement. The body has no collision with the ground and never pushes the player about.
-- **The spine:** one straight chain of about 48 bones, the same skeleton for both forms. Keep the head's path as points every 5 cm, long enough for the body, and lay the bones along it at equal distances. Trace down to the ground at every fourth bone and smooth between them.
+- **The spine:** one straight chain of 64 bones, enough for every later and longer snake, the same skeleton for both forms. Keep the head's path as points every 5 cm, long enough for the body, and lay the bones along it at equal distances. Trace down to the ground at every fourth bone and smooth between them.
   Add a sideways wave that runs from neck to tail: about 0.18 m wide at walking pace, narrower when sprinting, none when still. Not a physics chain.
 - **Winding uses the same code.** The head runs along a helix round the foe, and the body follows it. No animation is needed for it.
 - In a fight a loose tail draws in to about 3 m behind the head.
@@ -88,7 +88,8 @@ The Chinese name, 蟒, may stand once as a large brushed character at this momen
 | The bandit | Bound and swaying · straining · thrown · squeezed on his knees. **Four** |
 | Sound | Scales on leaves and on stone, a dry creak of tightening, a hiss, the drum |
 
-**Two things that usually go wrong.** A coil that cuts into the body: take the radius of the helix from the foe's capsule plus half the thickness of the snake, and let loops climb by one thickness each.
+**Three things that usually go wrong.** Loops longer than the snake: two loops round a bandit's capsule would need 7.4 m of a 6 m body. Draw them at the waist (radius 0.2 m plus half the body), let the bones stretch by a third while holding, and draw what still does not fit as a tighter squeeze, never as another ring.
+A coil that cuts into the body: take the radius of the helix from the foe's capsule plus half the thickness of the snake, and let loops climb by one thickness each.
 And a body that slides sideways in curves: bones must keep to the head's old path, with the wave added on top, never the other way round.
 
 ## 5. When is it good?
@@ -102,3 +103,12 @@ And a body that slides sideways in curves: bones must keep to the head's old pat
 **If it is too hard:** let the shiver last 0.7 s first. **If it is too strong:** let him break free after 4 s instead of 5. **If the winding makes people dizzy:** cut each loop to 0.35 s and keep the camera still.
 
 **Leave out for now:** venom, climbing, jumping on roofs, swimming, other forms, ranks and marks.
+
+## 6. Right after the proof: two pythons
+
+phish wants pythons of different colours that really differ. It is also the cheapest test of the whole tree: the same mesh in another skin, one new rule each.
+
+1. **White Python** (rare). *Five times, swing the foe you hold into a friend's blow, and then squeeze.* A friend's blow that falls while you hold is stored, three at most, and the squeeze gives each back to everybody near. It needs a counter and a flash.
+2. **Black Python** (common). *Hold foes wound for sixty seconds in all.* With three loops on him the foe stops straining, and you drag him at half your pace for up to 6 s. Whoever he is dragged into loses balance too. Without that pause a bandit kneels at his second strain, and there would be nobody to drag.
+
+**The question:** does somebody who plays both fight differently? White wants to be hit while holding, black wants to go for a walk. If they feel alike, the tree needs fewer and larger forms. The rest is in [`BEASTS`](../BEASTS.md#the-five-starters).

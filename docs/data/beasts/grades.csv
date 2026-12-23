@@ -1,5 +1,5 @@
 Name,Title,WholeFight,OwnMove,Asks
 "common","Common",1,1,"Fills by itself for whoever fights that way"
 "rare","Rare",1.05,1.2,"A craft shown several times, or a journey"
-"great","Great",1.1,1.4,"A feat within one fight"
+"great","Great",1.1,1.4,"A feat in one go: one fight, one storm, or without a rest"
 "legend","Legend",1.15,1.6,"A great feat, at the last gate only"

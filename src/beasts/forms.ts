@@ -15,7 +15,7 @@ export const GRADES = {
   /** `whole`: how a whole fight goes, against the plain swordsman. `move`: about how much more the form's own move does. */
   common: { title: 'Common', whole: 1, move: 1, asks: 'Fills by itself for whoever fights that way' },
   rare: { title: 'Rare', whole: 1.05, move: 1.2, asks: 'A craft shown several times, or a journey' },
-  great: { title: 'Great', whole: 1.1, move: 1.4, asks: 'A feat within one fight' },
+  great: { title: 'Great', whole: 1.1, move: 1.4, asks: 'A feat in one go: one fight, one storm, or without a rest' },
   legend: { title: 'Legend', whole: 1.15, move: 1.6, asks: 'A great feat, at the last gate only' },
 } as const;
 export type Grade = keyof typeof GRADES;
