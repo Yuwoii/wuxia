@@ -1,4 +1,5 @@
 import { penAt, type Writing } from './ending';
+import { kneels, MERCY } from './mercy';
 import { dist2, makeRng, yawTo } from './math';
 import { HERBS, LOTUSES, PEAK, SHRINES, STAIRS } from './level';
 import { ENEMIES, TECHNIQUES } from './tuning';
@@ -61,6 +62,8 @@ export class Bot {
       i.heal = true;
       if (p.grounded) return i;
     }
+    const kneeling = w.enemies.find((e) => kneels(e) && dist2(e.x, e.z, p.x, p.z) < 12 && Math.abs(e.y - p.y) < 2);
+    if (kneeling && p.grounded) return this.visit(i, kneeling.x, kneeling.z, MERCY.reach - 0.4);
     if (w.goalShrine < 0) return this.flyTo(i, PEAK.x, PEAK.top, PEAK.z + 6);
     if (!w.met && p.realm === 0) return this.visit(i, 3.5, 172, 2.6);
     if (w.canBreakThrough) return this.goShrine(i, w.goalShrine);
@@ -274,7 +277,7 @@ export class Bot {
         best = { x, z, id };
       }
     };
-    for (const e of w.enemies) if (e.state !== 'dead' && Math.abs(e.y - w.terrain.height(e.x, e.z)) < 3) consider(e.x, e.z, e.id, e.kind === 'guardian' && p.realm === 0 ? 80 : 0);
+    for (const e of w.enemies) if (e.state !== 'dead' && e.state !== 'yield' && Math.abs(e.y - w.terrain.height(e.x, e.z)) < 3) consider(e.x, e.z, e.id, e.kind === 'guardian' && p.realm === 0 ? 80 : 0);
     for (const l of LOTUSES) if (!w.takenLotuses.has(l.id) && l.y === undefined) consider(l.x, l.z, -1 - l.id, -10);
     if (p.herbs < 6) for (const h of HERBS) if (!w.takenHerbs.has(h.id)) consider(h.x, h.z, -100 - h.id, 0);
     if (!best) {

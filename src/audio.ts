@@ -7,7 +7,7 @@ import { MASTERS } from './lore/masters';
 import { isMaster, type ManualId } from './sim/duels';
 import { clamp, dist2, lerp, smooth } from './sim/math';
 import { deckHeight } from './sim/terrain';
-import { ART, COMBO, ECHO, FINISH, FLASH, PAINT, REALMS, RIDE, RISE } from './sim/tuning';
+import { ART, COMBO, ECHO, FINISH, FLASH, PAINT, RIDE, RISE } from './sim/tuning';
 import type { Enemy, GameEvent, Painted, Strike } from './sim/types';
 import { WATER, type World } from './sim/world';
 import { bound } from './view/poses';
@@ -25,6 +25,9 @@ const HERE: Spot = { gain: 1, pan: 0, wet: 0.06 };
 
 /** Steps to lamps in quick succession play through the start of the gorge's tune. */
 const LAMP_TUNE = [7, 9, 10, 9, 8, 7, 9, 8, 6, 8, 9, 7];
+
+/** And throws from bamboo to bamboo through the forest's. */
+const STEM_TUNE = [7, 8, 10, 9, 8, 10, 12, 13, 12, 10, 9, 8];
 
 const KINDS_WITH_BLADES: EnemyKind[] = ['bandit', 'shade'];
 
@@ -92,6 +95,9 @@ export class Sound {
   /** Quick pickups climb a scale. */
   private ladder = 0;
   private lampNote = 0;
+  /** Throws from stem to stem, in one flight. */
+  private throws = 0;
+  private nextStrain = 0;
   private nextDrip = 0;
   private nextWing = 0;
   /** The flat of the sword on snow, from the first ride on. */
@@ -158,6 +164,7 @@ export class Sound {
     synth.want('culm', 0, 1, 2);
     synth.want('rustle', 0, 1);
     synth.want('broom', 0, 1);
+    synth.want('creak', 0, 1);
     synth.want('qing', midi(15));
 
     [this.wind, this.windTone] = this.weather('bandpass', 380, 0.7);
@@ -378,6 +385,54 @@ export class Sound {
         case 'heal': this.pluck([10, 12, 13, 15], t, 0.07, 0.1, 'chime'); this.pluck([5, 8], t, 0.07, 0.24); break;
         case 'herb': this.pluck([8, 10], t, 0.07, 0.24); this.one('grass', 3, HERE, 0.3); break;
         case 'lotus': this.pluck([5, 8, 10, 12, 13], t, 0.075, 0.32); this.pluck([15, 18, 20], t + 0.3, 0.1, 0.09, 'chime'); break;
+        case 'stem':
+          this.one('culm', 3, HERE, 0.2, { rate: 0.8, wet: 0.12 });
+          this.one('cloth', 2, HERE, 0.18, { rate: 1.1 });
+          this.one('creak', 2, HERE, 0.23, { at: t + 0.06, rate: 1.15, wet: 0.1 });
+          this.nextStrain = t + 0.6;
+          break;
+        case 'fling': {
+          // The stem whips back past the ear, and each throw of one flight is the next note of a tune.
+          this.throws = t - (this.last.get('fling') ?? -9) < 3 ? (this.throws + 1) % STEM_TUNE.length : 0;
+          this.last.set('fling', t);
+          synth.swell(fx, t, 0.2, 500, 2400, 1, 0.28);
+          this.one('sweep', 1, HERE, 0.14, { rate: 0.95 });
+          this.one('culm', 3, HERE, 0.17, { at: t + 0.05, rate: 0.65, wet: 0.25 });
+          this.one('rustle', 2, HERE, 0.26, { at: t + 0.04, rate: 1.25, wet: 0.2 });
+          this.pluck([STEM_TUNE[this.throws]], t + 0.04, 0, 0.2, 'zheng');
+          break;
+        }
+        case 'swift':
+          // The air opens, and stays open for as long as the step lasts.
+          synth.swell(fx, t, 0.4, 450, 2300, 0.9, 0.24);
+          this.one('cloth', 2, HERE, 0.26, { rate: 1.25 });
+          this.pluck([10, 13], t + 0.1, 0.07, 0.08, 'chime');
+          break;
+        case 'yield': {
+          const foe = find(e.enemy);
+          if (!foe) break;
+          const at = this.hear(w, foe.x, foe.z);
+          if (foe.kind === 'wolf') this.one('growl', 1, at, 0.5, { rate: 1.9 });
+          else if (foe.kind === 'moth') this.one('flutter', 2, at, 0.5, { rate: 1.3 });
+          else {
+            // The blade falls flat and bounces once, and then the knees.
+            this.one('parry', 1, at, 0.36, { at: t + 0.12, rate: 1.45, wet: 0.15 });
+            this.one('parry', 1, at, 0.17, { at: t + 0.27, rate: 1.7, wet: 0.15 });
+            this.one('cloth', 2, at, 0.35, { at: t + 0.2, rate: 0.8 });
+            this.one('earth', 3, at, 0.45, { at: t + 0.4, rate: 0.75 });
+          }
+          break;
+        }
+        case 'spared':
+          this.pluck([5, 8, 12], t + 0.05, 0.16, 0.16, 'float');
+          synth.shot(fx, 'qing', midi(15), { at: t + 0.55, gain: 0.08, wet: 0.45 });
+          break;
+        case 'essence':
+          // Rare, and warm: it glows for a while.
+          this.pluck([5, 8, 10], t, 0.09, 0.26);
+          this.pluck([12, 15], t + 0.27, 0.12, 0.09, 'chime');
+          synth.swell(fx, t, 0.5, 400, 1500, 1, 0.13);
+          break;
         case 'insight': {
           const quick = t - (this.last.get('insight') ?? -9) < 4;
           this.ladder = quick ? Math.min(this.ladder + 1, 8) : 0;
@@ -1319,13 +1374,19 @@ export class Sound {
       }
     }
 
+    // Bent as far as it goes, and still held.
+    if (p.state === 'stem' && now > this.nextStrain) {
+      this.nextStrain = now + 0.38;
+      this.one('creak', 2, HERE, 0.14, { rate: 1.7, wet: 0.1 });
+    }
+
     this.spelled(w, now);
     this.weatherNow(w, now);
     this.dripping(w, now);
     if (w.region.id !== 'valley') this.nearDark(w, now);
     this.riding(w, now);
 
-    const share = p.hp / REALMS[p.realm].hp;
+    const share = p.hp / w.realm.hp;
     if (share < 0.3 && p.state !== 'dead' && now > this.nextBeat) {
       this.synth.shot(this.fx, 'heart', 0, { gain: lerp(0.7, 0.4, share / 0.3) });
       this.nextBeat = now + lerp(0.62, 0.95, share / 0.3);
@@ -1403,7 +1464,7 @@ export class Sound {
     const storm = w.tribulation ? 1 : 0;
     const shore = gorge ? smooth(34, 20, Math.abs(p.z - riverAt(p.x))) * smooth(14, 4, p.y) * 0.7 : p.y < 25 ? 1 - smooth(LAKE.r - 14, LAKE.r + 26, dist2(p.x, p.z, LAKE.x, LAKE.z)) : 0;
     const set = (g: AudioParam, v: number, slow = 0.5) => g.setTargetAtTime(v, now, slow);
-    set(this.rush.gain, p.state === 'fly' ? 0.03 + speed * 0.0045 : p.state === 'ride' ? speed * 0.004 : p.grounded ? 0 : Math.max(0, speed - 12) * 0.004, 0.2);
+    set(this.rush.gain, p.state === 'fly' ? 0.03 + speed * 0.0045 : p.state === 'ride' ? speed * 0.004 : p.grounded ? (p.sprinting ? 0.05 * p.swift ** 2 : 0) : Math.max(0, speed - 12) * 0.004, 0.2);
     if (storm && now > this.nextRumble) {
       this.synth.shot(this.nature, 'rumble', 0, { gain: 0.5, rate: 0.8 + Math.random() * 0.4, pan: Math.random() - 0.5 });
       this.nextRumble = now + 3 + Math.random() * 3;
@@ -1539,10 +1600,10 @@ export class Sound {
     const p = w.player;
     let heat = 0;
     for (const e of w.enemies) {
-      if (!e.alert || e.state === 'dead' || dist2(e.x, e.z, p.x, p.z) > 26) continue;
+      if (!e.alert || e.state === 'dead' || e.state === 'yield' || dist2(e.x, e.z, p.x, p.z) > 26) continue;
       heat += HEAT[e.kind] ?? 0.28;
     }
-    if (p.hp < REALMS[p.realm].hp * 0.3) heat += 0.3;
+    if (p.hp < w.realm.hp * 0.3) heat += 0.3;
     return {
       mood: p.state === 'dead' ? 'still' : w.duel ? (w.duel.won < 0 ? 'duel' : 'still') : w.boss || w.writing?.self ? 'boss' : w.tribulation || w.writing ? 'storm' : w.inCombat ? 'fight' : 'calm',
       place: this.place(w),

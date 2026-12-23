@@ -1,4 +1,4 @@
-import { begging, spare } from './mercy';
+import { begForLife, begging, lastOfBand, MERCY, spare } from './mercy';
 import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
 import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
@@ -139,7 +139,7 @@ export class World {
     this.land = Land.of(REGIONS[save?.region ?? 'valley']);
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
-      hp: 0, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: noVessels(), circuit: [], ways: WAYS.map(() => -1), treasures: [], charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, ease: 0, weave: 0, next: 0, carry: 0, swift: 0, stem: -1, hold: 0, bendX: 0, bendZ: 0, flung: false, bough: -1, sprinting: false,
+      hp: 0, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: noVessels(), circuit: [], ways: WAYS.map(() => -1), treasures: [], charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, ease: 0, stay: 0, weave: 0, next: 0, carry: 0, swift: 0, stem: -1, hold: 0, bendX: 0, bendZ: 0, flung: false, bough: -1, sprinting: false,
       wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
@@ -688,9 +688,9 @@ export class World {
   }
 
   /** `sure` also hits those that a blade would pass through. `quiet` is for what goes on by itself: it neither stops the world nor feeds the player. */
-  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false, quiet = false) {
+  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false, quiet = false, by = this.player) {
     // In the middle of a fight the blade goes round those who have given up.
-    if (e.state === 'dead' || (e.state === 'yield' && this.inCombat)) return;
+    if (e.state === 'dead' || (e.state === 'yield' && (this.inCombat || (e.last && e.t < MERCY.stay)))) return;
     if (!sure && !solid(e)) {
       e.alert = true;
       this.emit({ type: 'pass', enemy: e.id });
@@ -701,16 +701,23 @@ export class World {
     const dealt = Math.max(1, Math.round(damage * this.realm.power * edge(this.player.rank, e.rank) * (down ? 1.35 * this.bonus.kneeling : this.rule === 'edgeless' && !sure ? EDGELESS.share : 1) * (0.92 + this.rng() * 0.16)));
     // Whoever has thrown down the sword does not stand a cut.
     if (e.state === 'yield') e.hp = Math.min(e.hp, dealt);
-    e.hp -= dealt;
+    const begs = e.state !== 'yield' && e.state !== 'lifted' && e.hp - dealt < e.maxHp * MERCY.health && lastOfBand(this, e);
+    e.hp = begs ? Math.max(1, e.hp - dealt) : e.hp - dealt;
     e.alert = true;
     this.shake(e, poise * this.bonus.poise * (this.rule === 'edgeless' ? EDGELESS.poise : 1));
     if (e.state === 'lifted') e.vy = Math.max(e.vy, AIR.lift);
     if (!quiet) this.gainIntent(INTENT.hit);
     const killed = e.hp <= 0;
     if (killed && e === this.duel?.enemy) winDuel(this);
-    this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, shown: dealt * might(e.rank), heavy, enemy: e.id, killed });
+    this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, shown: dealt * might(e.rank), heavy, enemy: e.id, killed, by });
+    if (begs) {
+      this.freeze = Math.max(this.freeze, 0.09);
+      begForLife(this, e, by);
+      return;
+    }
     if (!quiet || killed) this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
     if (killed) {
+      if (e.state !== 'yield') this.felled = { x: e.x, z: e.z, time: this.time };
       e.state = 'dead';
       e.t = 0;
       e.attack = null;
@@ -787,6 +794,11 @@ export class World {
     return !beacons || beacons.some((b) => this.litBeacons.has(b.id) && dist2(x, z, b.x, b.z) < b.r);
   }
 
+  /** Where and when a foe last fell. */
+  felled: { x: number; z: number; time: number } | null = null;
+  /** Asked when someone on the knees has waited in vain. True if it has dealt with him; otherwise he slips away. */
+  onWaited: ((e: Enemy) => boolean) | null = null;
+
   /** Called by the player when interacting. Returns what the button would do. */
   nearby(): { kind: 'write' } | { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'mercy'; enemy: Enemy } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | null {
     const p = this.player;
@@ -831,7 +843,7 @@ export class World {
       return;
     }
     if (near.kind === 'mercy') {
-      spare(this, near.enemy);
+      spare(this, near.enemy, this.player);
       return;
     }
     if (near.kind === 'stone') {
