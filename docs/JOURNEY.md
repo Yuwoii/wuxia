@@ -1,32 +1,60 @@
-# The middle: from tier 3 to the ending at tier 10
+# The way to the ending: places, chapters and length
 
-*Second draft, 2026-12-23. Design for the Unreal game, nothing of it is built, and phish has not judged it. Five designers wrote papers, three critics found 33 faults, and this page settles them.
+*Third draft, 2026-12-23. Design for the Unreal game, nothing of it is built. phish on the second draft: "return for now, rest sounds good", and "8-10 hours is to little, the first few levels you can rush through but level up slows down a bit over
+time so learning new skills can be a fun thing". So the climb is now [much longer](#length), and what fills it is learning. Five designers wrote papers, three critics found 33 faults, and this page settles them.
 `CLIMB.md` says what each tier opens, `FATE.md` who the hero is, `LORE.md` owns names and story. Minutes, lessons and body counts are guesses until one chapter exists.*
 
-**The gap.** The first walk through the valley, the gorge and the Inkstone lifts a hero to the start of tier 3. The story ends at tier 10. In between there was only "paint a
+**The gap.** At the browser game's prices the first walk through the valley, the gorge and the Inkstone lifts a hero to the start of tier 3, and the story ends at tier 10. In between there was only "paint a
 region deeper and fight again", which is the most common complaint about this genre: a new realm that changes nothing but the numbers.
 
 **The answer in one sentence.** The first walk asked what is missing. The middle asks **what a saved world does with itself**: the water comes back, and so do owners, collectors, monks nobody told, and the dead.
 
+## Length
+
+**About 20 hours until the ending, and about 65 for all 600 ranks once the further climb is filled.** Quick at first, then slower:
+
+| Tier | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Minutes | 15 | 40 | 80 | 115 | 135 | 150 | 165 | 180 | 200 | 210 | 310 |
+| One level takes | 1.5 | 4 | 8 | 11 | 13 | 15 | 16 | 18 | 20 | 21 | 31 |
+| One grade takes | 0.5 | 1.3 | 2.7 | 4 | 4.5 | 5 | 5.5 | 6 | 7 | 7 | 10 |
+
+- **A longer climb must not be more of the same.** `npx tsx tools/journey.ts` counts first times: a place, a chapter, a style, a duel that has not been fought. For tiers 1 to 9 there are enough of them for all 18 hours, if a player takes the chapters and about
+  half of the rest. Whoever skips them fights instead, with skills that keep changing.
+- **After tier 10 there are not.** First times fill only about a quarter of tiers 10 to 20. So those tiers **open in steps, about two with each new region**, and nobody is asked to grind through the empty rest.
+- **Every level gives something to choose:** a point for a vessel, as built, and one step in an art.
+
+## Something to learn at every level
+
+phish wants many different skills and finishers, by style: Wudang, Tang poison, a fire clan, demons, the drunken fighter, and really different ones, not one skill in five colours. **The styles themselves are designed in a thread of their own.** This is the place they get in the climb, a proposal until that design is ready:
+
+- **The first style from tier 2,** about twenty minutes in. Then a new door about every tier and a half. By the ending a player knows about four.
+- **A style is found** at a person or a place, and begins with a trial. Never in a menu.
+- **One step in an art with every level**, about 80 until the ending and 110 after it. A skill for 1, 2 or 3, the finisher on T, or a real choice between two ways to use one.
+- **Mixing is free** outside a fight. No style opens a gate, and the best build stays within 25% of the plainest.
+- A tier brings its own thing, as in `CLIMB.md`. The arts are what goes on inside it.
+
 ## Three layers
 
-| Layer | What | Share of the climb |
+| Layer | What | Of the 18 hours in tiers 1 to 9 |
 |---|---|---|
-| **Chapters** | Eight. Each has a new verb, a place, a choice that stays, and **a move that the hero keeps** | about half |
-| **Doings** | Picked freely: a duel by appointment, a load, a storm called on purpose, a contested road, the hanging scroll | the other half |
+| **Places** | Three first walks and eight chapters. Each chapter has a new verb, a choice that stays, and **a move that the hero keeps** | about 8 |
+| **Learning and doings** | Styles with their trials and teachers, duels by appointment, loads, storms, a contested road, the hanging scroll, pockets for the curious | about 10 |
 | **Fighting on** | Any painting, any depth, as built | can replace all of it |
+
+**The first walks** carry tiers 1 to 4: the valley in 1 and 2, the gorge in 3, the Inkstone in 4. Two chapters already run beside them, so returns and new land take turns.
 
 **Everything stays.** What was chosen, delivered or burnt is still there an hour later. The painter builds depth by layers of ink, and here the player does it.
 
 ## The eight chapters
 
-One year, from New Year to the Double Ninth. No region comes twice running, and the third visit to one is always short, and indoors or up.
+The chapters make one year, from New Year to the Double Ninth. No region comes twice running, and the third visit to one is always short, and indoors or up.
 
 | Tier | Opens at | Chapter | Where and when | New verb | The hero keeps | Build |
 |---|---|---|---|---|---|---|
 | 3 | 3 | **Two Names on a Door** | Upper Ferry above the valley, the turn of the year, sleet | Carry | **Shoulder Charge:** strike out of a sprint. Bowls over light foes, turns a shield aside | must |
-| 4 | 3 | **High Water** | The gorge in flood, first full moon | Ride | **Breaker:** a plunge throws the light ones up round you, and you rise with them | must |
-| 5 | 4 | **The Sweepers** | The peak, first days of summer, white noon | Fill in the ground | **Leave It Blank:** an Ink Shadow wipes every mark off the ground round you | must |
+| 4 | 4 | **High Water** | The gorge in flood, first full moon | Ride | **Breaker:** a plunge throws the light ones up round you, and you rise with them | must |
+| 5 | 5 | **The Sweepers** | The peak, first days of summer, white noon | Fill in the ground | **Leave It Blank:** an Ink Shadow wipes every mark off the ground round you | must |
 | 6 | 5 | **Nine Seals** | The Academy, early summer, when the high lake thaws last of all | Get out from under | **The Seal:** a Last Stroke stamps the ground, and the next foe who steps on it stands still | could |
 | 7 | 7 | **A Dark Night** | Inside the Unlit Tower, Ghost Festival, no lamp lit | Reveal | **Lightless Step:** after an Ink Shadow nobody sees you for a breath | must |
 | 8 | 6 | **The House That Holds** | Round Hills, the new region, where it is always one evening | Bind | **The Cord:** tie two foes together. What shakes one shakes both | should |
@@ -34,7 +62,7 @@ One year, from New Year to the Double Ninth. No region comes twice running, and 
 | 9 | 9 | **Ten Thousand Blows** | The Fourth Bridge, one autumn night | Defend | The ink | should |
 
 Long chapters take 55 to 70 minutes, short ones 25. **The ending asks only for The Sweepers, A Dark Night and His Own Line**, because those hold the three treasures. "Build" says how badly we want to make a chapter, not what a player has to do.
-Whoever meets Suchen or Mo Lin early gets the treasure at the next shrine once the tier for it is reached. No kept move needs a new button, and none opens a gate or a shortcut. They count towards the 25% that builds may differ.
+Whoever meets Mo Lin early gets the treasure at the next shrine once the tier for it is reached. High Water waits for the Inkstone, whose ice it is that breaks. No kept move needs a new button, and none opens a gate or a shortcut. They count towards the 25% that builds may differ.
 **Every chapter has two minutes of plain excess**: thirty bandits, a terrace full of monks, a captain who once was a wall and now kneels at first sight.
 
 ### 1. Two Names on a Door
@@ -47,7 +75,7 @@ Behind a rockfall lies Upper Ferry, where the White Sleeves came from. It was pa
 
 ### 2. High Water
 
-The ice in the river breaks and the gorge fills seven metres deep, on the night of the lamps. The way leads over roofs and boats. Two barges tear loose, one with the town's rice, one with its lamp oil. **You drop onto one and fight along it for 380 metres. The other is gone for good.**
+The lake is free, the ice in the river breaks and the gorge fills seven metres deep, on the night of the lamps. The way leads over roofs and boats. Two barges tear loose, one with the town's rice, one with its lamp oil. **You drop onto one and fight along it for 380 metres. The other is gone for good.**
 One plank too many on the high bridge leads to the pier of the **Fourth Bridge**, which only Mother Ha remembers. A drowned man holds it: Yuan, who had a kite, and was on his way to somebody on the other side when the bridge was pulled in. The drowned go free by taking another in their place. In sixty years he never has. His blows go out and come back like tides.
 
 - *New foes:* **rope hands**, who snap a rope taut at your knees (jump, do not dodge), and the drowned, who drag you with the current.
@@ -118,7 +146,7 @@ Then a quiet hour: a shrine, the open road, no fight that has to be fought. Only
 | 6 | **Contested road** | Five posts. Take one for a house, for the other, or for nobody | The fights grow. All five held, and that road is over for good | could |
 | 7 | **Hanging scroll** | Sixty short fights, a mark every five | At each mark you choose two twists of three | should |
 
-All are meant to teach about as much a minute as plain fighting. Chapters teach less a minute, and pay in moves, places and treasures. Never doing a doing is fine.
+Never doing a doing is fine.
 
 **For the curious: three pockets in each region**, five to ten minutes each, never marked and never needed. Behind each stands one thing: a master, a foe that lives nowhere else, a sword's deed, a dye or a cut for the wardrobe. The five hidden masters sit in such places already.
 
@@ -162,24 +190,19 @@ The glue that is given comes from antlers, which deer shed by themselves.
 
 ## Two players who say no
 
-- **"I only want to fight."** *Fight on* stays the first line at a shrine. Fighting alone gives every lesson, in about three hours at the prices below. The three chapters with treasures wait for the day the player wants the ending.
+- **"I only want to fight."** *Fight on* stays the first line at a shrine. Fighting alone gives every lesson, in about the same time as everything else. The three chapters with treasures wait for the day the player wants the ending.
 - **"I hate sects."** The road has a third side, nobody's. Whoever belongs to nobody is challenged by everybody.
 
 ## Prices
 
-`npx tsx tools/journey.ts` plays `docs/data/journey.csv` against the ladder. A lesson is the worth unit of a foe of your own rank.
+A lesson is the worth unit of a foe of your own rank. A person who only fights gets about 110 a minute, a guess that counts walking and dying.
 
-| | Tiers 3 to 9 cost | From chapters | From tier 3 to the ending |
-|---|---|---|---|
-| Today | 27 700 | 43% | 7.5 hours |
-| **Proposed** | **20 000** | 54% | 6.5 hours |
-
-At 110 lessons a minute, a guess for a person. At 60 it is 7.6 hours. Pockets, looking around and the three first walks come on top. **The rule matters more than the number: content sets the price.** If a chapter falls away, the price of its tier falls too.
-
-- **A climax pays one whole level**, once for each chapter, at the player's own height. The built reward for a first win at a new depth stays at an eighth, or it could be farmed.
+- **A tier costs its minutes times 110**, so 8800 lessons in tier 3 and 22 000 in tier 9. In the browser game they cost 2700 and 5500, and it stays that way there, because it has no content for more.
+- **Whatever is done for the first time teaches at least as well as fighting on.** A chapter, a walk, a won duel or a passed trial pays its share when it ends, once, at the player's own height. So nobody loses time by doing what is fun, and nothing can be farmed.
+  The built reward for a first win at a new depth stays at an eighth of a level.
 - No fight asks for more rank than the road to it pays.
-- **The curve**, by tier *t*, with *k = t − 9*: tiers 1 and 2 as today, 3 to 9 cost 3040 + 60*k*, from 10 on 3040 + 60*k* + 143*k*². That joins both ends without a leap and leaves the last tier as it is. A critic tried it on a copy: only the exported tables change.
-- All 600 ranks stay. **Nothing is changed in the game until phish has played one chapter.**
+- **Content sets the price.** If a chapter or a style is not made, its minutes leave `docs/data/pace.csv`, and the tier gets cheaper. Tiers that have nothing yet are short.
+- All 600 ranks stay. The minutes are corrected after phish has played one chapter.
 
 ## How a return is built
 
@@ -214,6 +237,6 @@ Each step is played by a bot and by phish, as a swordsman and as a snake.
 ## Open
 
 - Names and story are agreed with the lore thread, and not yet judged by phish or a native reader.
-- `CLIMB.md` still gives the first walks to tiers 3 and 4 and the ending to 3:12. Its calendar of what opens stays right, its clock does not.
+- The number of styles, and how many steps one holds, wait for the thread that designs them.
 - The man who waits at a bridge pillar comes from Weisheng in the *Zhuangzi*, which the lore thread has checked. That old ink makers used antler glue is not confirmed, so the game does not quote it as a fact.
 - The long papers are in the project's shared folder under `journey/papers/`.

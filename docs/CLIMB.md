@@ -20,6 +20,8 @@ further climb for those who want it.
 
 Times are for a person at 170 insight a minute, half of what a steady bot earns. A guess until phish has played.
 
+**The clock below belongs to the browser game.** phish on 2026-12-23: "8-10 hours is to little". For Unreal the ending comes after about 20 hours, see [JOURNEY.md](JOURNEY.md#length). What opens at which tier stays.
+
 | Tier | From | The new thing | Also opens | Story |
 |---|---|---|---|---|
 | 1 浸骨 | 0:00 | ■ Ladder and first vessel | | The valley |
