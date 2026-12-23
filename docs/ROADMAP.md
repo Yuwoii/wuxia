@@ -243,7 +243,7 @@ The design is in `COOP.md`, and a test with bots worked in the browser game.
 
 About 45 more hours, if we can fill them. By `JOURNEY.md` first times would cover only about a quarter of these tiers today. So they **open in steps, about two tiers with each new region**, and nobody is asked to grind through an empty rest.
 
-Tiers 11 to 20: new regions, arts that open only here, twists on old ones, the last forms, the signature. `CLIMB.md` holds the calendar, and `LORE.md` leaves room for the painter's empty studio (筆).
+Tiers 11 to 20: new regions, arts that open only here, twists on old ones, the last forms, the signature. `CLIMB.md` holds the calendar, and `LORE.md` says who waits up there.
 Ask players "what do you want to do next?" Any answer but "the next level" passes.
 
 **Why this order**
@@ -288,7 +288,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Next, answers for the first build, and bots for crowds | No |
 | **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Next, bloodlines and bodies as found legacies, then what of it opens in the first valley | No |
 | **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
-| **Lore** | Make the world deeply Chinese | What a painted world means when it no longer looks painted. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
+| **Lore** | Make the world deeply Chinese | The story of the sword snake, after phish has judged the draft. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
 | **Sound** | Improve game sound and music | Tunes as files that Unreal can play in layers, and a list of sounds for the proof | No |
 
 **Free to take:** the asset list (2.6), saves (2.5), a budget sheet (2.8).
@@ -323,7 +323,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 |---|---|---|---|
 | **Is Unreal right for us?** | Yes, phish chose it | The proof | None. The proof is running |
 | **What may be spent on models and animations?** | Free ones without asking, then one short shopping list for phish | phish's answer | High after the proof. It decides the look more than anything we write |
-| **Does the painted scroll stay as the story?** | Yes. It may even gain: inside the picture the world looks real, and only at its unpainted edges do you see paper | The lore thread, and phish's taste | Medium. Names, ending and title rest on it |
+| **Does the painted scroll stay as the story?** | Settled: no. phish chose "Real world, sword snake legend" on 2026-12-23. The new story is in [LORE.md](LORE.md#the-story), a draft that phish has yet to judge | phish | Medium. Names stay, reasons change |
 | **Unreal's ability system or our own rules?** | Our own, and none of it in the proof. That keeps bots and cloud work | What the proof finds about effort | Medium. Settle it before stage 3. Unreal's system brings help for playing online, so weigh stage 8 too |
 | **Steam?** | Likely, since it is a PC game now, but not asked for | phish wants a release | Low |
 | **Do friends fight each other?** | No, side by side only | phish asks for duels | Low until stage 8 |
