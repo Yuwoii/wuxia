@@ -5,7 +5,7 @@ import { Land } from './terrain';
 import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { atGate, edge, might, need as insightNeed, RANKS, stepInto, TOP, worth } from './cultivation';
-import { bonus, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, type Bonus } from './meridians';
+import { bonus, combine, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, type Bonus } from './meridians';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
 import { castShadow } from './arts';
 import { stepEnemy } from './enemies';
@@ -91,6 +91,8 @@ export class World {
   readonly deepest: Partial<Record<Region['id'], number>> = {};
   /** The boss of a deeper painting comes back once for every rest. */
   private rematch = false;
+  /** Everything besides the vessels that makes the player stronger, such as birth or a pill, adds itself here. */
+  readonly gifts: (() => Partial<Bonus>)[] = [];
   private stats!: { realm: Realm; bonus: Bonus };
 
   constructor(seed = 1, save?: Save) {
@@ -187,9 +189,9 @@ export class World {
     return this.stats.bonus;
   }
 
-  /** Works out again what realm and vessels give. */
-  private measure() {
-    const b = bonus(this.player.vessels);
+  /** Works out again what realm, vessels and gifts give. Call it after a gift has changed. */
+  measure() {
+    const b = combine(bonus(this.player.vessels), ...this.gifts.map((g) => g()));
     const r = REALMS[this.player.realm];
     this.stats = { bonus: b, realm: { ...r, hp: Math.round(r.hp * b.hp), qi: Math.round(r.qi * b.qi) } };
   }

@@ -150,6 +150,13 @@ describe('vessels', () => {
     expect(w.player.hp).toBeLessThanOrEqual(w.realm.hp);
   });
 
+  it('mix with gifts from elsewhere', () => {
+    const w = start({ rank: 8, vessels: [3] });
+    w.gifts.push(() => ({ hp: 2, mend: 0.1, cling: true }));
+    w.measure();
+    expect([w.realm.hp, w.bonus.mend, w.bonus.cling]).toEqual([218, 0.1, true]);
+  });
+
   it('do not believe a save that spent too much', () => expect(spent(sound([25, 25, 25], 8))).toBe(3));
 
   it('let the first one hold on to life once between rests', () => {

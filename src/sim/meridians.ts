@@ -76,6 +76,19 @@ export function bonus(v: Vessels): Bonus {
   };
 }
 
+/** What starts at nothing and is added up. All other numbers are factors. */
+const ADDED: (keyof Bonus)[] = ['mend', 'deflect', 'riposte', 'shadow', 'keep', 'ready'];
+
+/** Lays gifts from other sources over what the vessels give. */
+export function combine(first: Bonus, ...more: Partial<Bonus>[]): Bonus {
+  const out = { ...first } as Record<keyof Bonus, number | boolean>;
+  for (const gift of more) for (const [k, v] of Object.entries(gift) as [keyof Bonus, number | boolean][]) {
+    const had = out[k];
+    out[k] = typeof v === 'boolean' ? had || v : ADDED.includes(k) ? (had as number) + v : (had as number) * v;
+  }
+  return out as unknown as Bonus;
+}
+
 export const spent = (v: Vessels) => v.reduce((a, b) => a + b, 0);
 /** One point for every level reached, the first one included. */
 export const pointsAt = (rank: number) => Math.floor(rank / 3) + 1;
