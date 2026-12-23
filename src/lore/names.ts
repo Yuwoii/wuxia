@@ -96,5 +96,5 @@ export const CRIES = [
   { han: '入木三分', says: 'Three tenths deep into the wood' },
   { han: '力透紙背', says: 'Through the back of the paper' },
   { han: '畫龍點睛', says: 'And last, the dragon\'s eye' },
-  { han: '落款', says: 'Signed' },
+  { han: '一氣呵成', says: 'All in one breath' },
 ];
