@@ -5,6 +5,7 @@ import type { Enemy, Player } from '../sim/types';
 import type { World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
+import { Blot } from './inkfolk';
 import { inkMaterial } from './ink';
 import * as P from './poses';
 import { Wolf } from './wolf';
@@ -179,10 +180,19 @@ const MOVES: Record<string, [string, string]> = {
   slash: ['raise', 'chop'], lunge: ['coil', 'stab'], thrust: ['coil', 'stab'], shoot: ['draw', 'loose'], sweep: ['wind', 'sweep'],
   hook: ['aim', 'hook'], reap: ['gauge', 'reap'], douse: ['lift', 'douse'],
   lance: ['coil', 'stab'], wheel: ['furlPole', 'wheel'], toll: ['hush', 'toll'], lamps: ['call', 'fall'],
+  stamp: ['hoist', 'stamp'], shove: ['wind', 'sweep'], echo: ['vanish', 'appear'], stroke: ['consider', 'stroke'],
+  cut: ['cutCopy', 'cutBlow'], cut1: ['cut1Copy', 'cut1Blow'], cut2: ['cut2Copy', 'cut2Blow'], crescent: ['crescentCopy', 'crescentBlow'], ripple: ['rippleCopy', 'rippleBlow'],
   slam: ['heave', 'crash'], rain: ['heave', 'crash'], cross: ['heave', 'crash'], spit: ['gather', 'cast'], swirl: ['furl', 'unfurl'],
 };
 
-const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1.95, wraith: 1.12, snuffer: 1.22, lastlamp: 1.6 };
+const SCALE: Partial<Record<Enemy['kind'], number>> = { guardian: 1.75, abbot: 1.95, wraith: 1.12, snuffer: 1.22, lastlamp: 1.6, sealer: 1.95, copyist: 1.6 };
+/** Attacks that look different in other hands. */
+const OWN: Partial<Record<Enemy['kind'], Record<string, [string, string]>>> = {
+  lastlamp: { sweep: MOVES.reap }, copyist: { rain: ['rainCopy', 'rainBlow'] },
+};
+/** How long each kind reels, and how those end who do not fall down. */
+const REEL: Partial<Record<Enemy['kind'], number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8 };
+const ENDS: Partial<Record<Enemy['kind'], string>> = { lastlamp: 'kneel', copyist: 'sit' };
 
 export class PersonActor {
   readonly figure: Figure;
@@ -212,26 +222,26 @@ export class PersonActor {
       blend = fade;
     };
     f.draw = -1;
-    // Her pole is swept like the snuffer's.
-    const moves = MOVES[e.kind === 'lastlamp' && attack === 'sweep' ? 'reap' : attack] ?? MOVES.slash;
+    const moves = OWN[e.kind]?.[attack] ?? MOVES[attack] ?? MOVES.slash;
+    const ends = ENDS[e.kind];
     if (e.state === 'windup') {
       const k = e.t / e.windup;
       play(moves[0], k, 0.16);
       if (attack === 'shoot') f.draw = smooth(0.28, 0.7, k);
     } else if (e.state === 'recover') play(moves[1], e.t / e.attack!.recover, 0.05);
     else if (e.state === 'stagger') {
-      play('reel', e.t / (e.kind === 'abbot' || e.kind === 'lastlamp' ? 2.6 : e.kind === 'guardian' ? 1.8 : 0.9), 0.06);
+      play('reel', e.t / (REEL[e.kind] ?? 0.9), 0.06);
       if (f.hangs) [o[P.at.bx], o[P.at.by], o[P.at.bz]] = [-0.35, 0.9, 0.3];
     } else if (e.state === 'dead') {
-      if (e.kind === 'lastlamp') play('kneel', e.t / 1.6, 0.2);
+      if (ends) play(ends, e.t / 1.6, 0.2);
       else play('dead', e.t / 0.9, 0.08);
       plant = false;
     } else if (speed > 0.4 && !ghost) {
       this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
       const ready = P.READY[e.kind];
-      P.gait(o, this.phase, speed, e.kind === 'guardian' ? 'heavy' : e.kind === 'archer' ? 'free' : 'armed');
-      if (f.hangs) {
-        // A long pole would drag on the ground behind a runner.
+      P.gait(o, this.phase, speed, e.kind === 'guardian' || e.kind === 'sealer' ? 'heavy' : e.kind === 'archer' ? 'free' : 'armed');
+      if (f.hangs || e.kind === 'sealer') {
+        // A long pole would drag on the ground behind a runner, and a seal is not swung.
         const carried = e.alert && ready ? ready : P.STAND[e.kind];
         for (let i = P.at.rx; i < P.at.rfx; i++) o[i] = carried[i];
       }
@@ -260,9 +270,15 @@ export class PersonActor {
     }
     f.group.position.set(e.x, e.y + (ghost ? 0.35 + Math.sin(time * 1.8 + e.id) * 0.15 : 0), e.z);
     f.group.rotation.y = e.yaw;
-    if (e.state === 'dead' && e.kind !== 'lastlamp') f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
+    if (e.state === 'dead' && !ends) f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
     this.flash = Math.max(0, this.flash - dt * 7);
     f.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
+    if (e.kind === 'draft') {
+      // Filled in for as long as he can be cut.
+      const real = e.state === 'windup' ? smooth(0.2, 0.5, e.t / e.windup) : e.state === 'recover' ? smooth(0.95, 0.7, e.t / e.attack!.recover) : e.state === 'stagger' ? 1 : 0;
+      f.solid.value = damp(f.solid.value, real, 14, dt);
+      f.mesh.castShadow = f.solid.value > 0.5;
+    }
     f.update(dt, time, action, blend, plant);
   }
 }
@@ -291,12 +307,12 @@ export class WolfActor {
   }
 }
 
-/** Things that hang in the air. The rules keep them on the ground, and they are lifted here. */
-export class DriftActor {
-  readonly body: Moth | Husk;
+/** Things without a skeleton of ours. The rules keep them on the ground, and those that fly or leap are lifted here. */
+export class CreatureActor {
+  readonly body: Moth | Husk | Blot;
   private flash = 0;
-  constructor(kind: 'moth' | 'husk') {
-    this.body = kind === 'moth' ? new Moth() : new Husk();
+  constructor(kind: 'moth' | 'husk' | 'blot' | 'droplet') {
+    this.body = kind === 'moth' ? new Moth() : kind === 'husk' ? new Husk() : new Blot(kind === 'blot' ? 1.15 : 0.69);
   }
   hit() {
     this.flash = 1;
@@ -309,10 +325,10 @@ export class DriftActor {
   }
 }
 
-type EnemyActor = PersonActor | WolfActor | DriftActor;
+type EnemyActor = PersonActor | WolfActor | CreatureActor;
 export const actorFor = (kind: Enemy['kind']): EnemyActor =>
-  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' ? new DriftActor(kind) : new PersonActor(kind);
-export const bodyOf = (a: EnemyActor) => (a instanceof WolfActor ? a.wolf : a instanceof DriftActor ? a.body : a.figure);
+  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' || kind === 'blot' || kind === 'droplet' ? new CreatureActor(kind) : new PersonActor(kind);
+export const bodyOf = (a: EnemyActor) => (a instanceof WolfActor ? a.wolf : a instanceof CreatureActor ? a.body : a.figure);
 
 /** Every living thing on screen, kept in step with the simulation. */
 export class Actors {

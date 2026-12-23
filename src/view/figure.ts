@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { angleDelta, clamp, smooth } from '../sim/math';
 import { inkMaterial } from './ink';
+import { charcoalMaterial } from './inkfolk';
 import { bend, goal, joint, lowerQ, pole, start, Strand, upperQ, worldTurn } from './limbs';
 import { dress, type Outfit } from './outfit';
 import { at, COUNT, RELAX } from './poses';
@@ -56,6 +57,8 @@ export class Figure {
   distant = false;
   /** 0..1, how far a bow is drawn. Negative hides the arrow. */
   draw = -1;
+  /** 0..1, how far a sketched figure is filled in. */
+  readonly solid = { value: 0 };
   private action = '';
   /** Carries a long pole with something hanging from its end. */
   readonly hangs: boolean;
@@ -70,7 +73,7 @@ export class Figure {
 
   constructor(key: string, private readonly outfit: Outfit, readonly scale = 1) {
     this.hangs = ['lamp', 'coldlamp', 'snuffer'].includes(outfit.weapon ?? '');
-    this.material = inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.14 });
+    this.material = outfit.sketch ? charcoalMaterial(this.solid) : inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.14 });
     this.mesh = new THREE.SkinnedMesh(dress(key, outfit), this.material);
     const list = BONES.map((name) => {
       const bone = new THREE.Bone();
