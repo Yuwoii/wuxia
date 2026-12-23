@@ -21,5 +21,47 @@
  "sameForEverybody": {
   "damage": 14,
   "poise": 8
- }
+ },
+ "steps": {
+  "fromTier": 2,
+  "everyLevels": 2
+ },
+ "limits": [
+  {
+   "id": "calm",
+   "rule": "A guardian or a boss can be stopped, turned or made to miss by skills once in ten seconds. After that a skill only does its damage and balance"
+  },
+  {
+   "id": "save",
+   "rule": "Whatever saves you from a blow counts as the one save of those ten seconds"
+  },
+  {
+   "id": "price",
+   "rule": "Of all discounts only the largest counts, and no skill costs less than half"
+  },
+  {
+   "id": "heavy",
+   "rule": "Heavy blows and rings go through every settle"
+  },
+  {
+   "id": "heart",
+   "rule": "A leap counts as your dodge and a settle as your stillness, so the heart of your starter works through both"
+  },
+  {
+   "id": "hold",
+   "rule": "While you hold a foe, throw and settle work and keep your hold. Sweep, leap and finisher let go first"
+  },
+  {
+   "id": "air",
+   "rule": "A bird settles in the air. It hangs there, and each second costs a wing-beat"
+  },
+  {
+   "id": "own",
+   "rule": "Forms with a body of their own use one clip for all four gestures, and the effect tells them apart"
+  },
+  {
+   "id": "ink",
+   "rule": "What a skill calls up is ink, and washes away"
+  }
+ ]
 }

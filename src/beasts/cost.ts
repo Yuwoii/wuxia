@@ -21,7 +21,8 @@ export const VERBS: { id: string; first: boolean; what: string; who: string }[] 
   { id: 'Seize', first: true, what: 'Held by somebody at an anchor: wound, pinned, gripped, ridden, swallowed. Accepted, resisted or refused, and it strains, escapes, is let go', who: 'Snake, tiger, harrier' },
   { id: 'Displace', first: true, what: 'Pushed or pulled along a way, with an answer for wall, edge and deep water', who: 'Hooktail, usher, sea spider' },
   { id: 'Hit', first: true, what: 'Damage and balance from anybody, another foe included', who: 'Fox, contrary, quail' },
-  { id: 'Status', first: false, what: 'Venom, fire, turns, tied, afraid: a name, a number, a time', who: 'Viper, purple fox, spider' },
+  { id: 'Status', first: false, what: 'What everybody can see on a foe: Venom, Burning, Bleeding, Afraid, and the others of the arts of people, under the same names. Wound is ours: turns of body or thread, 0 to 5, counted apart from Tied', who: 'Viper, purple fox, spider' },
   { id: 'Nature', first: true, what: 'Light, heavy or boss; which skeleton; whether it can kneel or be fooled; anchors for feet, waist, shoulder and weapon', who: 'Everybody' },
+  { id: 'Missile', first: false, what: 'Whatever flies has an owner, and can be caught, turned, slowed or drawn to somebody', who: 'Toad, moth, clam, house snake' },
   { id: 'Leave', first: true, what: 'Why it is gone: dead, spared, fled, swallowed, changed sides', who: 'Trust, swallower, ghosts\' general' },
 ];

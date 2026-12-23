@@ -190,7 +190,7 @@ Bring over **one system at a time, and only once it changes a fight.** The Begga
 
 **Stage 5. Beasts.** The snake to tier 10 first, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
 
-- **Foes are the price, more than bodies.** `BEASTS.md` designs 15 forms for each of five starters. Most share their starter's skeleton, 8 of 75 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same eleven calls, so **the first bandit is built with them.**
+- **Foes are the price, more than bodies.** `BEASTS.md` designs 15 forms for each of five starters. Most share their starter's skeleton, 8 of 75 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same twelve calls, so **the first bandit is built with them.**
 - **Promised first: 12 forms,** the snake to its fourth stage. Then the first two stages of fox and tiger. The other 55 are a store of ideas until those are fun.
 - A form must be recognisable as a black shape and must play differently.
 
@@ -377,4 +377,5 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | **Edition 2.** The game is rebuilt in Unreal for the PC, a proof first. Beasts become a second path. The browser game becomes the description of the rules. Friends move behind the ending | phish: "now in unreal for pc first", "multiplayer towards the end of roadmap after solo is great" |
 | 2026-12-23 | The way from tier 3 to 10 is filled by eight chapters. A small ending comes before them. Three tests follow the proof | `JOURNEY.md` passed its critics |
 | 2026-12-23 | The beast path is designed. The snake to stage IV comes first, and every foe answers a small set of common calls from the start | `BEASTS.md`, after a player's, a balance, a cost and a story critic |
+| 2026-12-23 | Beasts learn too: eight trails left by vanished animals, a step every second level. A twelfth foe call, `Missile` | The longer climb left 14 hours between two evolutions |
 | 2026-12-23 | The climb grows to about 20 hours to the ending and 65 in all, filled by learning martial arts. One style is built completely before the others. Tiers 11 to 20 open with new regions | phish: "8-10 hours is to little", and the wish for many styles |

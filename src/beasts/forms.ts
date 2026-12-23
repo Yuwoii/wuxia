@@ -60,7 +60,7 @@ const SNAKE = grow('snake', [
   ],
   [
     ['swallower', '巴蛇', 'Swallower', 'hooktail twoheads yongzhou', 'fang', 'parts', 'Finish a seal bearer, or any foe as large', 'A jaw like a gate, and a bulge that travels',
-      'A finisher on a common foe swallows it for 12 s. Then spit it at the others, each in its own manner', 'Kept Bones: a finisher gives back 8% of your health', 'While full you are a quarter slower and cannot jump', 'The elephant took three years. Bandits are smaller.'],
+      'A Last Stroke on a common foe swallows it for 12 s. Then spit it at the others, each in its own manner', 'Kept Bones: a Last Stroke gives back 8% of your health', 'While full you are a quarter slower and cannot jump', 'The elephant took three years. Bandits are smaller.'],
     ['flood', '蛟', 'Flood Snake', 'hooktail mistwinder', 'roam', 'parts', 'Ride the gorge river from end to end, under every bridge, without leaving the water', 'One stub of horn, a mane of water',
       'Every third blow leaves a pool. From a pool you draw a sleeve of water: 4 m more to wind with, and the next blow washes you aside instead of hurting', 'Dripping: after touching water, one blow is taken by water', 'Dry, it is 3 m shorter than it should be', 'People hang a sword under the bridge for this. It ducks.'],
     ['feet', '添足', 'Painted Feet', 'mistwinder twoheads', 'even', 'parts', 'Carry a wound foe ten metres without letting go', 'A fine snake with four bad feet in somebody else\'s hand',

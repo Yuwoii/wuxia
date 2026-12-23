@@ -10,6 +10,8 @@ Screens show `Title`. The Chinese stands apart in `Han`, for the landscape and a
 | `foe_verbs.csv` | one call that every foe answers, so that no beast reaches into a foe |
 | `marks.csv`, `stages.csv` | a kind of mark; what an evolution into a stage looks at and asks for |
 | `tiers.csv`, `growths.csv` | what a tier brings a beast; what grows on it at tiers 6, 7 and 8 |
+| `trails.csv`, `trail_skills.csv` | a trail that a vanished animal left; a skill, finisher or habit that it teaches. `Step`, `TwistStep`: which step of the trail opens it and its twists. Two names in `Trail`: a crossed skill, open once both are finished and from `FromTier` on. `NewSystem`: what it needs beyond the calls |
+| `own_skills.csv` | what a starter can do from the beginning. Twists are written for the snake only, one step each pair |
 | `kept.csv` | what a chapter gives, for a person, for any beast, and for the snake |
 | `crossings.csv` | how a starter passes one of eight kinds of obstacle, at the ranks of `../realms.csv` |
 | `budgets.csv` | what a form may do in a fight. `human` is the swordsman, measured the same way |
@@ -29,6 +31,9 @@ Screens show `Title`. The Chinese stands apart in `Han`, for the landscape and a
 6. **Skins.** Everything ever opened can be worn at any shrine. A skin changes no rank, mark or deed. The cicada change (tier 9) goes to the skin that was chosen at the last shrine. Share of health, breath, waits and prices that are running go with the hero.
 7. **Traits.** A skin always has the trait of the form it was first reached from. From tier 11 one more, from any form ever opened. A trait does nothing on the form it comes from, and never lifts the `Price` of the skin that is worn: Eight Spokes gives no second line to whoever has only one.
 8. **Saves** (an empty skin, a bubble, a fatal blow survived, somebody stepping in): at most one in ten seconds, whatever its source.
+9. **Steps.** From tier `steps.fromTier` on, every `steps.everyLevels`th level gives one. It opens the next `Step` of any trail whose tier is reached and whose trial is done, or a pair of twists of the starter's own skills. Unused steps stay.
+10. **Worn:** three skills, one finisher, one habit, from anything opened. One twist for each. Changed at any shrine, not in a fight. A finisher spends a full bar of intent.
+11. **Limits** in `rules.json` hold for every skill, whatever its `Rule` says.
 
 ## Budgets
 
