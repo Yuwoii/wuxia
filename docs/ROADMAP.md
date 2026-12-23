@@ -36,6 +36,7 @@ What phish asked for, in their words, and what it means for the work:
 | "insanely good and cool animations and mechanics" | The fight comes first. A new system that makes no fight better has to earn its place |
 | "very chinese. VERY chinese." | Chinese ideas belong in the rules, not only on the surface: strokes, seals, debts, ledgers, seasons |
 | "20 tiers and each sub tier has 10 levels and each level has low mid high" | The climb is long and always has a next step |
+| "tier 10 it is then" | **The story ends around tier 10 of 20.** Tiers 11 to 20 are a further climb for those who want it |
 | "addictive progress cycle but not quite actually" | Hard to put down because it is good. No paid chances, timers or daily chores, and no rank or item is ever lost |
 | "tons of customization options", "tons of content and map" | Builds, looks and places, each of them different and not recoloured |
 | Pill refining, tiers of the body, bloodlines like cold yin, talents with a price, a jealous heaven, cultivation demons, three ways, sects with an exam or a bribe (from a chat with a friend) | Stages 2 to 4. They are seeds, to be refined |
@@ -68,6 +69,9 @@ the speed on a phone is on record.** All balance is measured by bots.
 **How far the content reaches.** The story ends in tier 3 of 20 for a bot. Three regions with twists carry perhaps 9 to 12 hours of play (an
 estimate). The ladder takes a bot about 15 hours and a person perhaps 30. The gap between the two is what most of this roadmap fills.
 
+**What the tier 10 ending means.** Today's three regions carry the story to tier 3. It needs a road from there to tier 10 and an ending worth the name, so the
+fourth region and the first half of the ladder matter most. Tiers 11 to 20 can grow later without leaving the game unfinished.
+
 ## The order of work
 
 There are no dates. Each stage ends with something playable, and brings at least one new move or pose worth filming. A bot can check rules, but only a person can say whether it is good.
@@ -89,7 +93,8 @@ flowchart TD
   S2 --> S6
   S5 --> S7
   S6 --> S7["7 The long middle"]
-  S7 --> S8["8 The brush tiers and the ending"]
+  S7 --> E{{"The story ends, around tier 10"}}
+  E --> S8["8 The further climb, tiers 11 to 20"]
 ```
 
 **Told only "do the next useful thing"?** Take the first of these that has no open branch or pull request, and open a draft pull request at once
@@ -110,7 +115,7 @@ to claim it: 0.2 checks, 0.1 saves, 0.3 effects, 0.4 memory of choices, the ward
 | 0.5 | **Texture leak.** `Stage.dispose` in `main.ts` leaves about 10 textures behind on each journey | S | Long sessions on phones |
 | 0.6 | **One calendar of unlocks**, 20 tiers, all systems in one table | S | The climb thread is writing it. See [The climb at a glance](#the-climb-at-a-glance) |
 | 0.7 | **A first phone reading.** Frame time, heat and load on phish's phone | S | On the phone setting and without foes, the valley reaches 282 draw calls and the gorge 469,000 triangles. We would aim for 200 and 400,000 |
-| 0.8 | **A lock on the last tier.** The Signature, 落款, waits for the end of the story | S | `LORE.md` asks for it and `gateReady` checks only rank and insight |
+| 0.8 | **Fit the last tier to the new ending.** The story ends around tier 10, but the name is signed (落款) at tier 20 | S | The lore and climb threads are working it out. `LORE.md` keeps signing for the very end, and `gateReady` checks only rank and insight, so nothing holds it back |
 
 *Done when* old saves load, a pull request that breaks a bot turns red, and ten journeys leave no more textures than one.
 
@@ -118,7 +123,7 @@ to claim it: 0.2 checks, 0.1 saves, 0.3 effects, 0.4 memory of choices, the ward
 
 - A wider deflect window on touch, on from the start.
 - Done, on `main`: deflecting in the middle of a cut, and the five masters' own bodies and attacks.
-- Growth you can see: an aura in five inks, weak foes that flee, villagers who stare after a breakthrough.
+- Growth you can see. The build thread is making outgrown foes kneel or run, and villagers bow after a breakthrough. An aura in five inks is still to do.
 - Small ranks pass quietly and only a tier is a ceremony. It ends in a calm place, saved, with one line on what comes next.
 - A great art for each boss line. `PLAN.md` promised it, and only one exists.
 - Then balance, from what phish says after playing.
@@ -142,7 +147,7 @@ or hide from. It builds on the 19 trials in `src/sim/trials.ts` and does not rep
 *Bot:* a player with one habit is read, and one who varies wins sooner. *Person:* is the fire fun the fifth time?
 
 **Stage 5. Things to own** (L). Swords and robes with ranks, found and never bought, looks apart from effects. A choice of three at each tier that
-changes a move and knows your blood, way and sect.
+changes a move and knows your blood, way and sect. The climb thread is already building a first version of that choice for four tiers.
 *Bot:* no pick sits in more than half of the best builds. *Person:* would you show your hero to a friend?
 
 **Beside these, at any time:**
@@ -158,10 +163,12 @@ changes a move and knows your blood, way and sect.
 and to where the painter went. That is an idea and not decided.
 *Bot:* finishes it, and passes no gate early. *Person:* names one thing that only this region does.
 
-**Stage 7. The long middle** (L). Tiers 6 to 15: blood awakenings, ranks and rivals inside a sect, the old grudge, faces that come back, more twists.
+**Stage 7. The road to the ending** (L). Tiers 4 to 10, and the ending itself: blood awakenings, ranks and rivals inside a sect, the old grudge, faces that come back, more twists.
 *Test:* something new at least once an hour. After five hours, ask "what do you want to do next?" Any answer but "the next level" passes.
+Somebody who stops after the ending should feel that they finished the game.
 
-**Stage 8. The brush tiers** (XL). Regions five and on, one by one, each taking over a stretch of the ladder. The last demon, and the signature.
+**Stage 8. The further climb** (XL). Tiers 11 to 20, for those who want more. Regions five and on, one by one, each taking over a stretch of the ladder. The last demon, and
+the signature.
 These tiers combine rules that exist rather than add systems. *Test:* no tier asks for one region more than about 15 times.
 
 **Why this order**
@@ -170,7 +177,7 @@ These tiers combine rules that exist rather than add systems. *Test:* no tier as
 - **Deeds before birth.** Deeds touch the story at once. Birth multiplies the balance work of all that follows. `FATE.md` puts both into one first stage; this
   is a suggestion to split it, so that phish can judge each part alone.
 - **Gear after blood and sects,** since the choice at each tier is meant to read them.
-- **A region before the long middle,** because no system makes three known places new.
+- **A region before the road to the ending,** because no system makes three known places new, and the story needs somewhere to go after tier 3.
 
 **If time is short:** stages 0, 1 and 2, then the fourth region.
 
@@ -182,7 +189,7 @@ This is a sketch. The climb thread is writing the real calendar in `CULTIVATION.
 | Tiers | Treasure | Hours | On `main` | Coming, by the present drafts | Still missing |
 |---|---|---|---|---|---|
 | 1 to 5 | 紙 the body | about 1 | Story, 8 realms and 5 masters up to tier 3, then repainting and the first twists | Pleas, way, sects, birth, envy, furnace | **Too much at once.** Move about a third to later tiers |
-| 6 to 10 | 墨 qi | 1 to 3.5 | Gates, the other twists | Awakenings, sect ranks, stronger pills, more demons | A new place, and perhaps an ending near tier 10 |
+| 6 to 10 | 墨 qi | 1 to 3.5 | Gates, the other twists | Awakenings, sect ranks, stronger pills, more demons | **New places, and the ending near tier 10** |
 | 11 to 15 | 硯 the mind | 3.5 to 11 | Gates | A few late sect and blood steps | **A desert at 14 and 15** |
 | 16 to 20 | 筆 the spirit | 11 to 31 | Gates | The last demon, the signature | **A desert:** about two thirds of all hours, fewest new things |
 
@@ -199,7 +206,7 @@ This is a sketch. The climb thread is writing the real calendar in `CULTIVATION.
 | Regions, each with a boss | 3 | 9 to 11 | highest, and nothing replaces them |
 
 **The other lever** is `LADDER.last` in `src/sim/cultivation.ts`. It shortens the climb now and lengthens it as regions arrive, with all 600 ranks kept. phish asked
-for a very long climb, so that choice is phish's.
+for a very long climb, so that choice is phish's. With an ending at tier 10 the need is smaller: the story takes a third to a half of these numbers, and the rest can follow.
 
 ## Tracks
 
@@ -253,7 +260,7 @@ without a body has crashed the page before.
 
 ## Open branches
 
-Questions that could bend the road. Only phish can close the first six. Until then we build on the working assumption.
+Questions that could bend the road. Only phish can close the first five. Until then we build on the working assumption.
 
 | Question | Working assumption | Would change it | Cost of waiting |
 |---|---|---|---|
@@ -261,7 +268,6 @@ Questions that could bend the road. Only phish can close the first six. Until th
 | **Is playing with friends a must?** | No, a solo game | phish says yes | **High.** Roughly 6 to 10 weeks for today's game, 3 to 6 months once sects and karma exist (estimates) |
 | **Steam or an app store?** | A link is enough | phish wants a release | Low. Web games have reached Steam in a wrapper, and phone stores are harder |
 | **Unity, Roblox or stay?** | Stay with Three.js, as recommended to phish | Unity: realistic swappable characters, one huge seamless map, consoles. Roblox: friends there are the point, and losing the ink look is fine | Grows with each scene. Rules and data would carry over |
-| **An ending around tier 10?** | Undecided, asked in the research doc | phish's answer | Medium. It shapes the calendar and the story |
 | **Random or provoked lightning?** phish and a friend spoke of random strikes | Provoked by playing well, always with a warning | phish's answer | Low until stage 3 |
 | What is region four? | 筆 Brush is the lore's idea | A better pitch, with phish's yes | Low until its land is built |
 | Is the title "The Unpainted Peak" right? | Yes, chosen by Claude | phish's taste | Low |
@@ -295,6 +301,7 @@ What this edition stands on, and what the next one waits for.
 | Research on other games | Solid, built into this page | |
 | Calendar over 20 tiers | Being written by the climb thread, then a critic | Replace [The climb at a glance](#the-climb-at-a-glance) with a link |
 | Birth, karma, sects, pills | Second draft, critics to come | Fix stages 2 to 5, their sizes and their order |
+| Where the story ends | Decided by phish: around tier 10 | The calendar and `LORE.md` will show how |
 | phish's first long play | Waiting | Balance, phone budget, and whether stage 1 is done |
 
 ## A heavenly idea
@@ -321,3 +328,4 @@ a real folk singer or storyteller recorded for one scene.
 | Date | Change | Why |
 |---|---|---|
 | 2026-12-23 | Edition 1, the base | phish asked for a roadmap that future threads can find their way by |
+| 2026-12-23 | The story ends around tier 10 | phish: "tier 10 it is then" |
