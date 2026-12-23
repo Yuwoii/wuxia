@@ -486,7 +486,7 @@ export class Actors {
   readonly group = new THREE.Group();
   readonly player = new PlayerActor();
   private readonly enemies = new Map<number, EnemyActor>();
-  private readonly people: { figure: Figure; id: string; yaw: number }[] = [];
+  private readonly people: { figure: Figure; id: string; yaw: number; met: number }[] = [];
 
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
@@ -495,7 +495,7 @@ export class Actors {
       figure.group.position.set(n.x, w.floor(n.x, n.z, 20), n.z);
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
-      this.people.push({ figure, id: n.look ?? n.id, yaw: n.yaw });
+      this.people.push({ figure, id: n.look ?? n.id, yaw: n.yaw, met: 9 });
     }
   }
 
@@ -545,7 +545,11 @@ export class Actors {
       o.set(P.STAND[n.id] ?? P.RELAX);
       breathe(o, time + n.yaw * 3, 1);
       o[P.at.headX] += Math.sin(time * 0.9 + n.yaw * 3) * 0.05;
-      n.figure.update(dt, time, 'stand', 0.2, true);
+      // Whoever has a hand free greets a guest, once each visit.
+      n.met = d > 9 ? -1 : n.met < 0 ? (d < 4.5 ? 0 : -1) : n.met + dt;
+      const greets = n.met >= 0.35 && n.met < 1.7 && !OUTFITS[n.id].weapon;
+      if (greets) o.set(P.SALUTE);
+      n.figure.update(dt, time, greets ? 'salute' : 'stand', 0.3, true);
     }
   }
 }

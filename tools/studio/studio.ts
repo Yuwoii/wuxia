@@ -5,7 +5,7 @@ import type { Enemy, Player } from '../../src/sim/types';
 import type { World } from '../../src/sim/world';
 import { actorFor, bodyOf, PlayerActor } from '../../src/view/actors';
 import { Figure, OUTFITS } from '../../src/view/figure';
-import { STAND } from '../../src/view/poses';
+import { RELAX, STAND } from '../../src/view/poses';
 import { InkPass, inkMaterial, PAPER, shared } from '../../src/view/ink';
 import { MOODS, setMood } from '../../src/view/mood';
 
@@ -128,7 +128,7 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
   }
   if (!(s.who in ENEMIES)) {
     const f = new Figure(s.who, OUTFITS[s.who]);
-    f.target.set(STAND[s.who]);
+    f.target.set(STAND[s.who] ?? RELAX);
     for (let i = 0; i < 60; i++) f.update(TICK, i * TICK, 'stand', 0.2, true);
     return { group: f.group, tall: 1.8 };
   }

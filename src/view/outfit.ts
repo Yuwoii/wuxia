@@ -47,6 +47,14 @@ export interface Outfit {
   waves?: { thread: string; near: string; far: string };
   /** The collar between the shirt and the robe. */
   collar?: string;
+  /** Sleeves of another cloth than the robe. */
+  sleeves?: string;
+  /** Ink on the right cuff only, from years at the desk: the House of Yong. */
+  inky?: boolean;
+  /** Hair looped up into two rings, with a pin of this colour through them and beads that hang from it. */
+  loops?: string;
+  /** A rain cape of straw. */
+  cape?: string;
   /** A ring of jade that hangs from the belt. */
   jade?: string;
   /** How far up the stain has climbed, 0 to 1. */
@@ -123,6 +131,8 @@ const torso = table([
   [0.9, 0.137, 0.104], [1.0, 0.13, 0.1], [1.1, 0.135, 0.1], [1.22, 0.152, 0.112], [1.32, 0.168, 0.118], [1.39, 0.17, 0.112],
   [1.44, 0.138, 0.095], [1.48, 0.085, 0.075], [1.52, 0.054, 0.056],
 ]);
+
+const INKED = new THREE.Color('#14141a');
 
 function person(o: Outfit) {
   const t = new Tailor();
@@ -348,6 +358,31 @@ function person(o: Outfit) {
       }
     }
   }
+  if (o.loops) {
+    for (const s of [-1, 1]) {
+      t.solid(new THREE.TorusGeometry(0.044, 0.015, 7, 16).scale(0.85, 1.15, 1).rotateZ(-s * 0.35).rotateY(s * 0.3).translate(s * 0.042, 1.862, -0.035), o.hair, ID.head);
+      // Beads on a thread, beside the temple.
+      for (let i = 0; i < 4; i++) t.solid(new THREE.SphereGeometry(i === 3 ? 0.011 : 0.007, 6, 5).translate(s * 0.118, 1.79 - i * 0.026, -0.01), i === 3 ? '#8fc4a6' : o.loops, ID.head);
+      // A blossom where the pin comes out.
+      for (let i = 0; i < 5; i++) t.solid(new THREE.SphereGeometry(0.011, 5, 4).scale(1, 1, 0.5).translate(Math.sin(i * 1.257) * 0.013, Math.cos(i * 1.257) * 0.013, 0).rotateY(s * 1.1).translate(s * 0.1, 1.812, 0.012), o.loops, ID.head);
+    }
+    t.solid(new THREE.CylinderGeometry(0.005, 0.005, 0.24, 5).rotateZ(Math.PI / 2).translate(0, 1.812, -0.01), o.loops, ID.head);
+  }
+  if (o.cape) {
+    // Layers of straw, each with a ragged edge that stands off the one below.
+    [[1.5, 0.52, 0.27], [1.51, 0.34, 0.25], [1.52, 0.17, 0.22]].forEach(([top, drop, wide], i) => t.sheet({
+      rows: 5, cols: 46, closed: true, color: o.cape!, tie: ID.spine,
+      point: (v, u) => {
+        const a = u * 6.283;
+        const k = lerp(0.062, wide, Math.pow(v, 0.55));
+        const y = top - Math.pow(v, 1.35) * (drop + (v > 0.95 ? Math.sin(u * 151) * 0.035 : 0));
+        // Open in front, so that the arms are free.
+        const open = 1 - Math.max(0, Math.cos(a)) * 0.42;
+        return [Math.sin(-a) * k * b, lerp(top, y, open), Math.cos(a) * k * 0.74 * b];
+      },
+      shade: (v, u) => 0.78 + i * 0.07 + Math.sin(u * 220) * 0.17 + v * 0.06,
+    }));
+  }
   if (o.beard) {
     t.sheet({ rows: 6, cols: 9, closed: true, color: o.beard, tie: (v) => [[ID.head, 1 - v * 0.3], [ID.spine, v * 0.3]], shade: (_v, u) => 0.92 + Math.sin(u * 44) * 0.1,
       point: tube([[0, 0, 1.59, 0.075, 0.045, 0.03], [0.4, 0, 1.52, 0.115, 0.042, 0.022], [1, 0, 1.31, 0.135, 0.002, 0.002]]) });
@@ -474,9 +509,10 @@ function person(o: Outfit) {
     ]);
     const hang = 0.05 + sleeve * 0.24;
     const dyed = new THREE.Color();
+    const cloth = o.sleeves ? new THREE.Color(o.sleeves) : robe;
     t.sheet({
       rows: 14, cols: 12, closed: true,
-      color: (v) => (o.stain ? dyed.copy(robe).lerp(stain, smooth(0.75 - (o.soak ?? 0) * 0.3, 1 - (o.soak ?? 0) * 0.28, v) * 0.9) : v > 0.93 ? trim : robe),
+      color: (v) => (o.inky && R ? dyed.copy(v > 0.93 ? trim : cloth).lerp(INKED, smooth(0.66, 0.9, v) * 0.92) : o.stain ? dyed.copy(robe).lerp(stain, smooth(0.75 - (o.soak ?? 0) * 0.3, 1 - (o.soak ?? 0) * 0.28, v) * 0.9) : v > 0.93 ? trim : cloth),
       point: (v, u) => {
         const p = path(v, u);
         // The extra width hangs under the forearm.
@@ -492,7 +528,7 @@ function person(o: Outfit) {
         return [[arm, 1 - bend], [fore, bend * (1 - loose)], [flap, bend * loose]];
       },
     });
-    if (o.waves) t.sheet({
+    if (o.waves && !(o.inky && R)) t.sheet({
       rows: 1, cols: 12, closed: true, color: o.waves.thread,
       point: (k, u) => {
         const v = 0.86 + k * 0.022;
@@ -721,16 +757,16 @@ export function dress(key: string, o: Outfit) {
 }
 
 export const OUTFITS: Record<string, Outfit> = {
-  player: { robe: '#39455a', trim: '#e6dcc6', sash: '#c9341f', skin: '#dcb893', hair: '#1f1c20', trousers: '#4a4a50', hairStyle: 'knot', ribbon: '#c9341f', skirt: 0.76, sleeve: 0.8, collar: '#b8352a', jade: '#8fc4a6', waves: { thread: '#d9b25a', near: '#5f86a0', far: '#2f5672' } },
-  bandit: { robe: '#7d5f45', trim: '#3d3029', sash: '#4a3a2c', skin: '#b98d68', hair: '#2a2220', inner: '#5a4636', trousers: '#51463c', hat: 'straw', hairStyle: 'short', mask: '#3d3029', weapon: 'sabre', skirt: 0.36, sleeve: 0, bulk: 1.14, shawl: '#8a7356' },
-  archer: { robe: '#69704d', trim: '#4b5138', sash: '#3d3029', skin: '#b98d68', hair: '#2a2220', inner: '#8a8462', trousers: '#4d463a', hat: 'hood', hairStyle: 'short', weapon: 'bow', skirt: 0.4, sleeve: 0 },
+  player: { robe: '#39455a', trim: '#e6dcc6', sash: '#c9341f', skin: '#dcb893', hair: '#1f1c20', trousers: '#4a4a50', hairStyle: 'knot', ribbon: '#c9341f', skirt: 0.76, sleeve: 0.8, collar: '#b8352a', inky: true, jade: '#8fc4a6', waves: { thread: '#d9b25a', near: '#5f86a0', far: '#2f5672' } },
+  bandit: { robe: '#7d5f45', trim: '#3d3029', sash: '#4a3a2c', skin: '#b98d68', hair: '#2a2220', inner: '#5a4636', trousers: '#51463c', hat: 'straw', hairStyle: 'short', mask: '#3d3029', weapon: 'sabre', skirt: 0.36, sleeve: 0.16, sleeves: '#e8e1d0', bulk: 1.14, cape: '#a08a58' },
+  archer: { robe: '#69704d', trim: '#4b5138', sash: '#3d3029', skin: '#b98d68', hair: '#2a2220', inner: '#8a8462', trousers: '#4d463a', hat: 'scarf', scarf: '#3f4636', mask: '#e8e1d0', hairStyle: 'short', weapon: 'bow', skirt: 0.4, sleeve: 0.16, sleeves: '#e8e1d0' },
   wraith: { robe: '#a9bcc2', trim: '#7e969e', sash: '#5f7a84', skin: '#cfd8d6', hair: '#17171c', hairStyle: 'long', legless: true, skirt: 1, sleeve: 1, blank: true, stain: '#2c4048', torn: true },
   shade: { robe: '#efe9da', trim: '#d5cdb9', sash: '#b9b09b', skin: '#f2eddf', hair: '#cfc7b4', hairStyle: 'short', weapon: 'sabre', skirt: 0.62, sleeve: 0.35, blank: true, stain: '#3a383c', torn: true, trousers: '#8d877a' },
   abbot: { robe: '#f0eadb', trim: '#b8ae97', sash: '#1f1d22', skin: '#f3eee1', hair: '#ffffff', hairStyle: 'bald', weapon: 'brush', skirt: 0.92, sleeve: 0.95, blank: true, trousers: '#d5cdb9', stain: '#1c1b20', beads: '#1f1d22' },
   guardian: { robe: '', trim: '', sash: '', skin: '', hair: '', stone: true },
-  elder: { robe: '#6d6f6a', trim: '#e6dcc6', sash: '#3f4a55', skin: '#cda67f', hair: '#d9d6cc', hairStyle: 'knot', beard: '#e3e0d6', weapon: 'staff', skirt: 0.88, sleeve: 0.9 },
-  ferryman: { robe: '#5f6b70', trim: '#8c8571', sash: '#8a7558', skin: '#b98d68', hair: '#6d6862', hat: 'straw', hairStyle: 'short', trousers: '#7d7564', skirt: 0.34, sleeve: 0.05 },
-  healer: { robe: '#8fa88f', trim: '#efe7d6', sash: '#d9a07f', skin: '#dfbe9b', hair: '#1f1c20', hairStyle: 'long', ribbon: '#d9a07f', skirt: 0.9, sleeve: 0.8 },
+  elder: { robe: '#6d6f6a', trim: '#e6dcc6', sash: '#3f4a55', skin: '#cda67f', hair: '#d9d6cc', hairStyle: 'knot', beard: '#e3e0d6', weapon: 'staff', skirt: 0.88, sleeve: 0.9, inky: true, jade: '#a9bfae' },
+  ferryman: { robe: '#5f6b70', trim: '#8c8571', sash: '#8a7558', skin: '#b98d68', hair: '#6d6862', hat: 'straw', hairStyle: 'short', trousers: '#7d7564', skirt: 0.34, sleeve: 0.05, cape: '#94845c' },
+  healer: { robe: '#8fa88f', trim: '#efe7d6', sash: '#d9a07f', skin: '#dfbe9b', hair: '#1f1c20', hairStyle: 'long', ribbon: '#d9a07f', skirt: 0.9, sleeve: 0.8, loops: '#d8b25c', jade: '#7fb59a', collar: '#d9a07f', waves: { thread: '#efe0b0', near: '#5f8f78', far: '#76a08a' } },
   cook: { robe: '#a0674c', trim: '#e6dcc6', sash: '#e6dcc6', skin: '#d3a77f', hair: '#2a2422', hairStyle: 'knot', skirt: 0.8, sleeve: 0.12, bulk: 1.1 },
   watchman: { robe: '#4f565c', trim: '#a08a5e', sash: '#7c3227', skin: '#b98d68', hair: '#3a3634', hairStyle: 'knot', beard: '#4a4542', trousers: '#4a4a50', weapon: 'staff', skirt: 0.5, sleeve: 0.1, bulk: 1.08 },
   // Lantern Gorge.
@@ -740,12 +776,12 @@ export const OUTFITS: Record<string, Outfit> = {
   // Tall, slow and without a face. It reaches for lamps with a candle snuffer as long as a spear.
   snuffer: { robe: '#4b464f', trim: '#38343c', sash: '#6b6068', skin: '#17161a', hair: '#17161a', inner: '#25232a', hat: 'hood', hairStyle: 'short', blank: true, weapon: 'snuffer', skirt: 0.92, sleeve: 0.9, stain: '#c4b7a8', torn: true, trousers: '#38343c' },
   // The daughter who stopped lighting the tower. Half of her has been rubbed out, and she carries a cold lamp.
-  lastlamp: { robe: '#23222b', trim: '#8f3a22', sash: '#c9541f', skin: '#e6d2bb', hair: '#141318', inner: '#8f3a22', hairStyle: 'long', ribbon: '#c9541f', weapon: 'coldlamp', skirt: 0.92, sleeve: 1, stain: '#efe7d6', torn: true, trousers: '#23222b' },
+  lastlamp: { robe: '#23222b', trim: '#8f3a22', sash: '#c9541f', skin: '#e6d2bb', hair: '#141318', inner: '#8f3a22', hairStyle: 'long', ribbon: '#c9541f', loops: '#c98a3a', weapon: 'coldlamp', skirt: 0.92, sleeve: 1, stain: '#efe7d6', torn: true, trousers: '#23222b' },
   // The Inkstone.
   draft: { robe: '#a9b1c0', trim: '#33363f', sash: '#a33328', skin: '#d3d6da', hair: '#22242a', inner: '#e4e8ee', hairStyle: 'knot', ribbon: '#a33328', weapon: 'sword', skirt: 0.62, sleeve: 0.4, trousers: '#5b606b', sketch: true },
   sealer: { robe: '#4d525f', trim: '#dfe7f1', sash: '', skin: '', hair: '', stone: true, weapon: 'seal' },
   // He has traced every stroke and drawn none, and the ink has climbed up his sleeves.
   copyist: { robe: '#d5dbe3', trim: '#4a5468', sash: '#3a4256', skin: '#e2d9cd', hair: '#1b1b21', inner: '#f2f3f4', hat: 'scholar', hairStyle: 'long', beard: '#25252c', weapon: 'longbrush', skirt: 0.92, sleeve: 0.95, stain: '#12131a', soak: 1, trousers: '#4a5468' },
-  porter: { robe: '#8c7f62', trim: '#5b5141', sash: '#5f6b70', skin: '#c4976f', hair: '#1f1c20', hairStyle: 'short', trousers: '#5d5a52', skirt: 0.3, sleeve: 0 },
-  weaver: { robe: '#5d7391', trim: '#efe7d6', sash: '#c98a6a', skin: '#dfbe9b', hair: '#4a4542', hairStyle: 'knot', ribbon: '#c98a6a', skirt: 0.9, sleeve: 0.45 },
+  porter: { robe: '#8c7f62', trim: '#5b5141', sash: '#5f6b70', skin: '#c4976f', hair: '#1f1c20', hat: 'scarf', scarf: '#5f6b70', hairStyle: 'short', trousers: '#5d5a52', skirt: 0.3, sleeve: 0 },
+  weaver: { robe: '#5d7391', trim: '#efe7d6', sash: '#c98a6a', skin: '#dfbe9b', hair: '#4a4542', hairStyle: 'knot', ribbon: '#c98a6a', skirt: 0.9, sleeve: 0.45, collar: '#c98a6a', waves: { thread: '#efe7d6', near: '#2f4a72', far: '#44608a' } },
 };
