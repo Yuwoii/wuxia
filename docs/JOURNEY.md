@@ -103,7 +103,7 @@ Mo Lin lives on the ink stick now, among everything he ever copied.
 
 ### 8. Ten Thousand Blows
 
-The ink is pounded on the Fourth Bridge, soot from one side, glue from the other. The pestle is the pole that you have carried since tier 3, and it splits that night. Tao cuts the good half down for the brush. Old outlines come for it from both ends. No boss, 25 minutes, the most foes at once in the whole story.
+The ink is pounded on the Fourth Bridge, soot from one side, glue from the other. The pestle is the pole that you have carried since tier 3, and it splits that night. Tao cuts the good half down for the brush. Old outlines come for the ink from both ends. No boss, 25 minutes, the most foes at once in the whole story.
 **Those you were good to come, one event each:** porters block an end with the beam, monks sweep a whole wave off its feet, the drowned pull three under, one rival fights beside you. If nobody comes, both ends stay open. Harder, and still to be won alone.
 Then a quiet hour: a shrine, the open road, no fight that has to be fought. Only after that Nine Turns, and the ending as built.
 
