@@ -4,7 +4,7 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-23, 19:15 UTC, `main` at `3f523cb` (after pull request 25). **Edition 1, the base.** The designs for the
+**Snapshot:** 2026-12-23, 19:20 UTC, `main` at `bae29ca` (after pull request 26). **Edition 1, the base.** The designs for the
 [climb](CULTIVATION.md) and for birth, karma, sects and pills are still moving. [Anchors](#anchors) says what is settled and what is not.
 
 **Two minutes to get going**
@@ -36,7 +36,9 @@ What phish asked for, in their words, and what it means for the work:
 | "insanely good and cool animations and mechanics" | The fight comes first. A new system that makes no fight better has to earn its place |
 | "very chinese. VERY chinese." | Chinese ideas belong in the rules, not only on the surface: strokes, seals, debts, ledgers, seasons |
 | "20 tiers and each sub tier has 10 levels and each level has low mid high" | The climb is long and always has a next step |
+| "playing with friends is a must" | Co-op is part of the game. See [Together](#together). It comes early, because it gets dearer with every system built for one player |
 | "tier 10 it is then" | **The story ends around tier 10 of 20.** Tiers 11 to 20 are a further climb for those who want it |
+| "fighting monsters works too, essence is just an exp boost" | One way forward: fighting is enough for every breakthrough. The build and climb threads are merging the two meters |
 | "addictive progress cycle but not quite actually" | Hard to put down because it is good. No paid chances, timers or daily chores, and no rank or item is ever lost |
 | "tons of customization options", "tons of content and map" | Builds, looks and places, each of them different and not recoloured |
 | Pill refining, tiers of the body, bloodlines like cold yin, talents with a price, a jealous heaven, cultivation demons, three ways, sects with an exam or a bribe (from a chat with a friend) | Stages 2 to 4. They are seeds, to be refined |
@@ -50,8 +52,8 @@ the test for each piece of work: **what does the player do differently afterward
 
 ## Where we are
 
-Built in under a day. Everything below is on `main` unless it says otherwise. **No person's verdict on the fighting, the difficulty or
-the speed on a phone is on record.** All balance is measured by bots.
+Built in under a day. Everything below is on `main` unless it says otherwise. phish played a bit on
+2026-12-23: "its very good, would be nice if theres sprinting though or other movement". **Difficulty and the speed on a phone are not judged yet**, and balance is measured by bots.
 
 | Area | State |
 |---|---|
@@ -78,7 +80,11 @@ There are no dates. Each stage ends with something playable, and brings at least
 
 ```mermaid
 flowchart TD
-  P["phish plays 20 minutes on a phone"] --> F
+  P["phish plays longer, and on a phone"] --> F
+  S0 --> T1["Together 1: rules that hold several heroes, two players in one valley"]
+  T1 --> S2
+  T1 --> T2["Together 2: friends in every region"]
+  T2 --> E
   S0["0 Firm ground"] --> S1["1 The fight answers"]
   S1 --> F{"Is it fun?"}
   F -->|yes| S2["2 Someone kneels: deeds, sects"]
@@ -98,9 +104,9 @@ flowchart TD
 ```
 
 **Told only "do the next useful thing"?** Take the first of these that has no open branch or pull request, and open a draft pull request at once
-to claim it: 0.2 checks, 0.1 saves, 0.3 effects, 0.4 memory of choices, the wardrobe.
+to claim it: 0.2 checks, 0.1 saves, Together 1, 0.3 effects, 0.4 memory of choices, the wardrobe.
 
-**No verdict from phish yet?** Carry on with stage 2, but do not tune balance.
+**No verdict from phish yet on something?** Carry on, but do not tune balance.
 
 ### Now
 
@@ -121,15 +127,38 @@ to claim it: 0.2 checks, 0.1 saves, 0.3 effects, 0.4 memory of choices, the ward
 
 **Stage 1. The fight answers.** Cheap changes that every fight feels.
 
+- **Sprinting, and more ways to move** (輕功), from the first area on. phish asked for it. Today a keyboard always runs at full speed (`read` in `src/input.ts`), so there is no
+  faster gear to choose. The build thread has this.
 - A wider deflect window on touch, on from the start.
 - Done, on `main`: deflecting in the middle of a cut, and the five masters' own bodies and attacks.
-- Growth you can see. The build thread is making outgrown foes kneel or run, and villagers bow after a breakthrough. An aura in five inks is still to do.
+- Growth you can see. Outgrown foes kneel or run, and villagers bow after a breakthrough: done, on `main`. An aura in five inks is still to do.
 - Small ranks pass quietly and only a tier is a ceremony. It ends in a calm place, saved, with one line on what comes next.
 - A great art for each boss line. `PLAN.md` promised it, and only one exists.
 - Then balance, from what phish says after playing.
 
 *A bot can check:* all three skills finish every region, and no loop pays far more than normal play. *A person:* does phish start a second session
 unasked, and does a new tier feel stronger?
+
+### Together
+
+phish on 2026-12-23: "playing with friends is a must". The thread "Add playing with friends" owns this and is comparing browser, Roblox and Unity once more. It runs beside the numbered stages, in two steps.
+
+**Together 1. Two heroes in one valley** (M to L). Do this before the systems of stages 2 to 5 are merged, since each of them needs to know whose it is.
+
+- **What helps.** The rules in `src/sim` run at a fixed 60 steps a second, take an `Input`, and know nothing of drawing.
+- **What is in the way.** `World` holds one `player`. Slow motion and hit pauses belong to the world, so a friend's perfect dodge would slow your sword too. Travel moves everybody. Foes
+  look at one hero only.
+- **How we would do it.** One copy of the rules is the truth, on the host's machine or on a small server. Guests send what they press and see everybody else a moment late. The same
+  rules running on each machine in step is not safe, since a phone and a PC can round numbers differently.
+- **The connection is open.** Three ways to try: the friends connect directly (WebRTC), a small game server such as Colyseus, or the live `room` that a Claude artifact page offers. The last
+  needs no server of ours but loses messages now and then. Nobody has tried it at game speed.
+
+*Bot:* two bots finish the valley together, and one alone plays exactly as before. *Person:* phish and a friend beat the abbot together and want to go on.
+
+**Together 2. Friends in every region** (L). Joining and leaving in the middle, a foe strength that fits two, ranks far apart, gate trials side by side, who gets what, what a guest keeps.
+
+**Until step 1 is done, for all threads:** what belongs to a hero (rank, vessels, karma, pills, gear, looks) stays apart from what belongs to the world (bosses, beacons, land). New code takes the
+player as an argument and does not reach for `world.player`. Menus and choices must not need the world to stop.
 
 ### Next
 
@@ -179,7 +208,7 @@ These tiers combine rules that exist rather than add systems. *Test:* no tier as
 - **Gear after blood and sects,** since the choice at each tier is meant to read them.
 - **A region before the road to the ending,** because no system makes three known places new, and the story needs somewhere to go after tier 3.
 
-**If time is short:** stages 0, 1 and 2, then the fourth region.
+**If time is short:** stages 0 and 1, Together 1, stage 2, then the fourth region.
 
 ## The climb at a glance
 
@@ -224,6 +253,7 @@ Side threads work on their own branch and open a pull request. The build thread 
 | **Sound** | `src/audio.ts`, `src/audio/`, `tools/listen.ts` | Improve game sound and music | Sound for whatever stage 2 brings | Real instrument or voice recordings were offered |
 | **Picture** | `src/view/scenery.ts`, `ink.ts`, `meadow.ts`, `stages.ts` and others | Use gaming PC for better graphics | Phone budget (0.7) | Blender is on phish's PC and unused. Boss arenas were seen only in stills |
 | **Platform** | `src/save.ts`, checks, packaging | Nobody yet | 0.1 and 0.2 | Safari's storage rule |
+| **Together** | `World` in `src/sim/`, a new folder for the connection | Add playing with friends | Together 1 | Agree with Build, who own `world.ts` |
 | **Fourth region** | a new file beside `src/sim/inkstone.ts` | Nobody yet | Pitch and rough land, hidden | See the recipe below |
 
 **What can run at the same time without stepping on toes:** saves, checks, wardrobe, kneeling poses, region land, sect texts.
@@ -264,10 +294,10 @@ Questions that could bend the road. Only phish can close the first five. Until t
 
 | Question | Working assumption | Would change it | Cost of waiting |
 |---|---|---|---|
-| **How does fighting feel, and does it run well on the phone?** | Good enough to build on | phish's first long play | **High.** All balance rests on it |
-| **Is playing with friends a must?** | No, a solo game | phish says yes | **High.** Roughly 6 to 10 weeks for today's game, 3 to 6 months once sects and karma exist (estimates) |
+| **Is it the right difficulty, and does it run well on a phone?** | Good enough to build on. phish: "its very good" | phish's first long play | **High.** All balance rests on it |
+| **How do friends connect, and how many?** | Two to start, by invitation, fighting side by side and not against each other | The first prototype, and phish's taste | Medium. The rules come first and fit any answer |
 | **Steam or an app store?** | A link is enough | phish wants a release | Low. Web games have reached Steam in a wrapper, and phone stores are harder |
-| **Unity, Roblox or stay?** | Stay with Three.js, as recommended to phish | Unity: realistic swappable characters, one huge seamless map, consoles. Roblox: friends there are the point, and losing the ink look is fine | Grows with each scene. Rules and data would carry over |
+| **Unity, Roblox or stay?** | Stay with Three.js, as recommended to phish | Unity: realistic swappable characters, one huge seamless map, consoles. Roblox: it would make friends easy, but means starting over without the ink look. The co-op thread is comparing the three again, now that friends are a must | Grows with each scene. Rules and data would carry over |
 | **Random or provoked lightning?** phish and a friend spoke of random strikes | Provoked by playing well, always with a warning | phish's answer | Low until stage 3 |
 | What is region four? | 筆 Brush is the lore's idea | A better pitch, with phish's yes | Medium. The story needs it to get past tier 3 |
 | Is the title "The Unpainted Peak" right? | Yes, chosen by Claude | phish's taste | Low |
@@ -275,14 +305,12 @@ Questions that could bend the road. Only phish can close the first five. Until t
 **Told to phish, but changed since.** The drafts choose birth about ten minutes in rather than at the start, and drop the Beggar Sect's secret. Tell phish when those systems
 are shown.
 
-**Cheap insurance for playing with friends:** keep what belongs to the player (rank, bag, karma) apart from what belongs to the world (bosses, beacons), and pass the
-player to new code instead of reaching for `world.player`.
-
 ## Risks
 
 | Risk | Sign | Answer |
 |---|---|---|
-| We build for days on a fight nobody has judged | Another stage done, still no word from a person | Ask for 20 minutes of play, make it easy, and watch before asking questions |
+| Co-op is bolted on last | A new system reaches for `world.player` | Together 1 before stages 2 to 5 merge |
+| We build for days without a longer play by a person | Another stage done, still no word on difficulty | Ask for 20 minutes of play, make it easy, and watch before asking questions |
 | Bigger numbers, same fight | A tier whose entry in the calendar is only might | Every tier gets a move, a habit, a rule or a place |
 | Five systems at once bury the player | More than one new thing in 15 minutes | Move openings to later tiers |
 | Bonuses multiply | One build in every bot's top ten | Simulate all parts together. Suspect first whatever rewards throwing blows back |
@@ -302,7 +330,8 @@ What this edition stands on, and what the next one waits for.
 | Calendar over 20 tiers | Being written by the climb thread, then a critic | Replace [The climb at a glance](#the-climb-at-a-glance) with a link |
 | Birth, karma, sects, pills | Second draft, critics to come | Fix stages 2 to 5, their sizes and their order |
 | Where the story ends | Decided by phish: around tier 10 | The calendar and `LORE.md` will show how |
-| phish's first long play | Waiting | Balance, phone budget, and whether stage 1 is done |
+| Playing with friends | Decided by phish: a must | The first prototype settles the connection |
+| phish's first long play | A first short one: "its very good" | Balance, phone budget, and whether stage 1 is done |
 
 ## A heavenly idea
 
@@ -329,3 +358,4 @@ a real folk singer or storyteller recorded for one scene.
 |---|---|---|
 | 2026-12-23 | Edition 1, the base | phish asked for a roadmap that future threads can find their way by |
 | 2026-12-23 | The story ends around tier 10 | phish: "tier 10 it is then" |
+| 2026-12-23 | Co-op becomes part of the plan and comes early. Sprinting joins stage 1 | phish: "playing with friends is a must" |
