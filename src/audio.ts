@@ -80,6 +80,8 @@ export class Sound {
   private nextBeat = 0;
   private nextLamp = 0;
   private nextBell = 0;
+  private nextWatch = 0;
+  private nextLeaf = 0;
   private nextCreak = 0;
   /** Quick pickups climb a scale. */
   private ladder = 0;
@@ -147,6 +149,8 @@ export class Sound {
       synth.want(name, ...Array.from({ length: n }, (_, i) => i));
     synth.want('chime', ...[10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 8, 9].map(midi));
     synth.want('pipa', ...[0, 3, 15].map(midi));
+    synth.want('culm', 0, 1, 2);
+    synth.want('qing', midi(15));
 
     [this.wind, this.windTone] = this.weather('bandpass', 380, 0.7);
     [this.leaves] = this.weather('bandpass', 4200, 0.6);
@@ -159,6 +163,7 @@ export class Sound {
     this.fireSide.connect(this.nature.out);
     [this.fire] = this.weather('bandpass', 330, 0.5, this.fireSide);
     this.nextBird = ctx.currentTime + 2;
+    this.nextLeaf = ctx.currentTime + 3;
   }
 
   /** Endless noise through one filter, silent until its level is raised. */
@@ -468,7 +473,22 @@ export class Sound {
           this.pluck([5, 3, 1, 0, -5], t + 0.3, 0.32, 0.4);
           break;
         case 'respawn': synth.shot(fx, 'bell', 0, { gain: 0.32, wet: 0.5 }); break;
-        case 'talk': this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.24, 'pipa'); break;
+        case 'talk':
+          // The night watchman is never without his clapper.
+          if (e.name.startsWith('Rong')) for (const at of [0, 0.3]) this.one('culm', 1, HERE, 0.3, { at: t + at, wet: 0.12 });
+          else this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.24, 'pipa');
+          break;
+        case 'read':
+          // One harmonic of the qin. Words that are new are answered by a bell stone and the open string.
+          if (!e.first) {
+            this.pluck([10], t, 0, 0.18, 'float');
+            break;
+          }
+          synth.shot(fx, 'qin', midi(0), { gain: 0.34, wet: 0.35 });
+          this.pluck([10, 12, 15], t + 0.12, 0.34, 0.2, 'float');
+          synth.shot(fx, 'qing', midi(15), { at: t + 1.14, gain: 0.13, wet: 0.45 });
+          this.dip(0.5, 1.4);
+          break;
         case 'depart': this.voyage(t); break;
         case 'beacon': after = t + this.kindle(this.hear(w, e.x, e.z), w, t) + 0.4; break;
         case 'echo': this.echo(this.hear(w, e.toX, e.toZ), Math.hypot(e.toX - e.x, e.toY - e.y, e.toZ - e.z), t); break;
@@ -720,6 +740,21 @@ export class Sound {
     else this.one('block', 1, at, 0.35, { rate: 0.7 });
     if (e.attack?.name === 'stroke') this.dip(0.3, windup);
     this.rising(e, windup, at, t);
+  }
+
+  /** Somewhere among the houses the watch goes round: bamboo, then a small gong. */
+  private nightWatch(at: Spot, far: number, strokes: number[], now: number) {
+    if (now < this.nextWatch) return;
+    this.nextWatch = now + 110 + Math.random() * 60;
+    const gain = 1 / (1 + (far / 70) ** 2);
+    if (gain < 0.12) return;
+    const o = { pan: at.pan * 0.8, wet: 0.35 + 0.3 * smooth(15, 90, far) };
+    // Never right beside the player, because nobody is drawn there.
+    const loud = Math.min(gain, 0.6);
+    for (const round of [0, 3.6]) {
+      strokes.forEach((s) => this.synth.shot(this.nature, 'culm', 0, { ...o, at: now + round + s, gain: 0.2 * loud, rate: 1.05 }));
+      this.synth.shot(this.nature, 'xiaoluo', 0, { ...o, at: now + round + strokes[strokes.length - 1] + 0.7, gain: 0.11 * loud, rate: 0.8 });
+    }
   }
 
   /** The part of a warning that grows for `seconds` and ends with the blow. */
@@ -1099,7 +1134,10 @@ export class Sound {
       this.howl ??= this.weather('bandpass', 560, 11);
       this.nextIce = now + 8;
     }
+    if (id === 'valley') synth.want('rustle', 0, 1);
+    else this.nextWatch = now + 30 + Math.random() * 20;
     if (id !== 'farbank') return;
+    synth.want('temple');
     for (const [name, n] of [['plank', 3], ['lamp', 2], ['creak', 2], ['cricket', 3], ['frog', 2], ['owl', 1], ['ember', 2], ['iron', 1], ['flutter', 2], ['snuff', 1], ['hollow', 1], ['fall', 3]] as [string, number][]) synth.want(name, ...Array.from({ length: n }, (_, i) => i));
     synth.want('lute', ...[5, 6, 7, 8, 9, 10, 11, 12].map(midi));
     synth.want('chime', ...[9, 19, 21, 22].map(midi));
@@ -1179,6 +1217,8 @@ export class Sound {
     set(this.water.gain, shore * (0.045 + 0.04 * Math.sin(now * 1.3) * Math.sin(now * 0.6)));
 
     const quiet = !w.inCombat && !w.boss;
+    // The third watch, in the middle of the longest night: one slow, two quick.
+    if (quiet) this.nightWatch(this.hear(w, WAYHOUSE.x, WAYHOUSE.z), dist2(p.x, p.z, WAYHOUSE.x, WAYHOUSE.z), [0, 0.85, 1.2], now);
     if (now > this.nextIce) {
       this.nextIce = now + 9 + Math.random() * 16;
       const at = this.hear(w, WELL.x, WELL.z);
@@ -1235,6 +1275,15 @@ export class Sound {
     if (gorge) {
       this.evening(w, now, gust);
       return;
+    }
+    if (now > this.nextLeaf) {
+      this.nextLeaf = now + lerp(6, 2.2, gust) + Math.random() * 2;
+      if (wood > 0.15) {
+        const place = { pan: Math.random() * 1.6 - 0.8, wet: 0.12 };
+        this.synth.shot(this.nature, 'rustle', Math.floor(Math.random() * 2), { ...place, gain: wood * (0.05 + 0.13 * gust), rate: 0.85 + Math.random() * 0.3 });
+        // A gust leans the stems together.
+        if (gust > 0.6) for (let i = 0; i < 2; i++) this.synth.shot(this.nature, 'culm', Math.floor(Math.random() * 3), { ...place, at: now + 1 + i * (0.16 + Math.random() * 0.4), gain: wood * 0.05, rate: 0.55 + Math.random() * 0.25, wet: 0.3 });
+      }
     }
     if (now > this.nextBird) {
       this.nextBird = now + 1.5 + Math.random() * 7;
@@ -1319,14 +1368,18 @@ export class Sound {
       else synth.shot(nature, 'cricket', Math.floor(Math.random() * 3), { ...place, gain: (0.012 + Math.random() * 0.02) * (0.4 + 0.6 * wild) });
     }
 
+    // The first watch of the night: one slow, one quick.
+    if (quiet) this.nightWatch(this.hear(w, TOWN.x, TOWN.z), dist2(p.x, p.z, TOWN.x, TOWN.z), [0, 0.85], now);
+
     if (now > this.nextBell && quiet) {
       // The great bell across the water. It is meant to be heard from everywhere.
       this.nextBell = now + 70 + Math.random() * 35;
       const shrine = w.region.shrines.find((s) => s.name === 'Bell Shrine');
       if (shrine) {
+        // As in the old poem, where it comes to a traveller's boat at midnight.
         const at = this.hear(w, shrine.x, shrine.z);
         const far = dist2(shrine.x, shrine.z, p.x, p.z);
-        synth.shot(nature, 'bell', 0, { gain: 0.5 / (1 + (far / 110) ** 2) + 0.05, rate: 0.5, pan: at.pan * 0.6, wet: 0.35 + 0.5 * smooth(20, 160, far) });
+        synth.shot(nature, 'temple', 0, { gain: 0.5 / (1 + (far / 110) ** 2) + 0.05, pan: at.pan * 0.6, wet: 0.35 + 0.5 * smooth(20, 160, far) });
       }
     }
   }
