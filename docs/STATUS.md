@@ -31,6 +31,10 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - When frames run late, `adapt` in `main.ts` lowers the resolution first. `effort()` then thins the grass and drops the reflection.
 - On an RTX 4060 at 1080p a frame takes 3 to 5 ms, and 60 fps allows 16.7.
 - The words on the gates are in `GATES` in `src/lore/names.ts`.
+- `src/view/scroll.ts` paints the far ranges and the hanging scrolls on a canvas when the page opens. `weather.ts` has rain, snow,
+  leaves and sky lanterns, all moved by the card. `stages.ts` has what surrounds each boss; it is looks only and stays outside
+  the ring or flat on its floor. New see-through things must be in the scene before `keepMask` runs.
+- `parts: true` on a material opens it where it would hide the player from the camera.
 - `src/view/craft.ts` has the lattices, doors, roof ornaments, lions, incense burners and the stone beacon, `trees.ts` the plum,
   maple, ginkgo and persimmon. Both take a `fine` flag and make lighter shapes for phones. None of it is solid.
 - Anything see-through that is laid over grass must not write alpha, or blades get black roots. `keepMask` in `ink.ts` sees to it.

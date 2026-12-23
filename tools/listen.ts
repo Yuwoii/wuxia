@@ -75,6 +75,7 @@ const INK_SHEET: string[] = [
 const MOVES_SHEET: string[] = [
   ...[0, 1, 2, 3, 4].map((n) => `{type:'swing',combo:${n}}`), `{type:'shadow',x:0,y:0,z:0,yaw:0,enemy:1}`, `{type:'flash',x:0,y:0,z:0,toX:0,toY:0,toZ:0}`,
   `{type:'rise'}`, `{type:'lifted',enemy:1}`, ...[0, 1, 2].map((n) => `{type:'air',combo:${n}}`), `{type:'tread',enemy:1}`, `{type:'intentFull'}`,
+  `{type:'talk',name:'Rong, night watchman',han:'',lines:[]}`, `{type:'read',id:'',first:false}`, `{type:'read',id:'',first:true}`,
   `{type:'finish',enemy:1}`, `{type:'finished',enemy:1,x:0,y:0,z:0}`, `{type:'art'}`, ...[0, 5].map((n) => `{type:'artWave',n:${n}}`), `{type:'artEnd'}`, `{type:'bossDown'}`,
 ];
 const sheet = (list: string[]) => `(w, t, first) => {

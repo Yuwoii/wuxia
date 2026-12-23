@@ -198,7 +198,7 @@ export class Signs {
     const solid: THREE.BufferGeometry[] = [];
     const text: THREE.BufferGeometry[] = [];
     const paper: Look = { color: INK, back: '#e2452a' };
-    if (s.fu) text.push(this.sheet.plane(['福'], 0.78, 0.78, { ...paper, diamond: true }, 128).translate(door, 1.65, front + 0.13));
+    if (s.fu) text.push(this.sheet.plane(['福'], 0.62, 0.62, { ...paper, diamond: true }, 160).translate(door, 1.95, front + 0.14));
     if (s.couplet) s.couplet.forEach((line, i) => text.push(this.sheet.plane([line], 0.32, 1.95, paper).translate(door + (i ? -1 : 1) * 0.89, 1.6, front + 0.05)));
     if (s.over) text.push(this.sheet.plane([s.over], 1.3, 0.34, { ...paper, across: true }).translate(door, 2.73, front + 0.07));
     if (s.board) {

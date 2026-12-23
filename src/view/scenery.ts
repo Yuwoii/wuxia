@@ -18,7 +18,10 @@ import { Mirror } from './mirror';
 import { boulder, box, column, join, limb, paint } from './shapes';
 import { doubleDoor, incenseBurner, lattice, LATTICES, lion, roofTrim } from './craft';
 import { ginkgoGeometry, mapleGeometry, persimmonGeometry, plumGeometry } from './trees';
+import { rangeTexture } from './scroll';
+import { bossStage, type BossStage } from './stages';
 import { villageProps } from './village';
+import { Weather } from './weather';
 import { Winter } from './winter';
 
 const HALF = WORLD_SIZE / 2;
@@ -128,7 +131,15 @@ function water({ terrain: t, region }: Land, mirror: Mirror | null) {
       void main() { vDepth = depth; vWorld = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: /* glsl */ `
       varying float vDepth; varying vec3 vWorld;
-      uniform sampler2D uNoise; uniform float uTime; uniform vec3 uShallow, uDeep; ${MIST_GLSL}
+      uniform sampler2D uNoise; uniform float uTime, uRain; uniform vec3 uShallow, uDeep; ${MIST_GLSL}
+      /** One drop lands in each square now and then, and its ring spreads. */
+      float rings(vec2 p, float shift) {
+        vec2 cell = floor(p), f = fract(p) - 0.5;
+        float id = fract(sin(dot(cell, vec2(127.1, 311.7)) + shift) * 43758.5453);
+        float t = fract(uTime * 1.1 + id * 7.0);
+        float d = length(f - (vec2(fract(id * 17.0), fract(id * 53.0)) - 0.5) * 0.45);
+        return smoothstep(0.035, 0.0, abs(d - t * 0.27)) * (1.0 - t) * step(fract(id * 91.0 + floor(uTime * 1.1 + id * 7.0) * 0.37), uRain);
+      }
       #ifdef MIRROR
       uniform sampler2D tMirror; uniform mat4 uMirrorAt; uniform float uMirror;
       #endif
@@ -142,7 +153,7 @@ function water({ terrain: t, region }: Land, mirror: Mirror | null) {
         vec3 color = mix(uShallow, uDeep, smoothstep(0.0, 6.0, vDepth));
         color *= 0.9 + a * 0.25;
         float eye = distance(vWorld, cameraPosition);
-        color = mix(color, vec3(0.05, 0.06, 0.075), line * broken * 0.7 * exp(-eye * 0.012));
+        color = mix(color, vec3(0.05, 0.06, 0.075), line * broken * 0.7 * exp(-eye * 0.034));
         float lap = vDepth + (b - 0.5) * 0.9 + sin(uTime * 0.8 + p.x * 0.2) * 0.12;
         color = mix(color, uShallow * 0.4 + vec3(0.65, 0.6, 0.53) * dot(uShallow, vec3(0.61)), smoothstep(0.75, 0.35, lap) * 0.75);
         #ifdef MIRROR
@@ -156,6 +167,7 @@ function water({ terrain: t, region }: Land, mirror: Mirror | null) {
           float graze = 1.0 - normalize(cameraPosition - vWorld).y;
           color = mix(color, seen / 5.0 * 0.94, uMirror * (0.16 + 0.62 * graze * graze * graze) * smoothstep(0.2, 1.6, vDepth));
         #endif
+        if (uRain > 0.01) color += (uShallow * 0.5 + 0.12) * (rings(p * 1.1, 0.0) + rings(p * 1.7 + 0.4, 3.0)) * exp(-eye * 0.045);
         gl_FragColor = vec4(mistOver(color, vWorld, cameraPosition), smoothstep(-0.05, 0.5, vDepth) * 0.94);
       }`,
   });
@@ -203,55 +215,49 @@ function sky() {
   return mesh;
 }
 
-/** Layers of far ridges, dark along the crest and lost in mist below. */
-function ridges(open: (a: number) => number) {
+/** Three painted ranges, one behind the other, dark along the crest and lost in mist below. Where `open` is small they sink. */
+function ridges(open: (a: number) => number, dusk: boolean, fine: boolean) {
   const group = new THREE.Group();
-  const layers = [
-    { r: 390, base: 34, tall: 80, ink: 0.4, seed: 3 },
-    { r: 520, base: 62, tall: 125, ink: 0.27, seed: 11 },
-    { r: 680, base: 100, tall: 170, ink: 0.16, seed: 23 },
-  ];
-  for (const l of layers) {
-    const n = 420;
+  for (const [i, { r, ink }] of [{ r: 400, ink: 0.95 }, { r: 530, ink: 0.62 }, { r: 690, ink: 0.36 }].entries()) {
+    const n = 180;
+    const high = r * Math.PI * (768 / 4096);
     const pos: number[] = [];
-    const crest: number[] = [];
+    const uv: number[] = [];
     const index: number[] = [];
-    for (let i = 0; i <= n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      const x = Math.sin(a) * l.r;
-      const z = Math.cos(a) * l.r;
-      const s = 3.2 * (l.r / 390);
-      const peaks = Math.pow(fbm(Math.sin(a) * s + l.seed, Math.cos(a) * s, 3), 1.6) * 1.9;
-      const spikes = Math.pow(noise(Math.sin(a) * s * 5 + l.seed, Math.cos(a) * s * 5), 3) * 0.6;
-      const top = (l.base + (peaks + spikes) * l.tall + fbm(a * 60, l.seed, 2) * 7) * open(a);
-      pos.push(x, -20, z, x, top, z);
-      crest.push(0, 1);
-      if (i < n) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+    for (let k = 0; k <= n; k++) {
+      const a = (k / n) * Math.PI * 2;
+      const foot = -26 - (1 - open(a)) * high * 0.75;
+      for (const top of [0, 1]) {
+        pos.push(Math.sin(a) * r, foot + top * high, Math.cos(a) * r);
+        uv.push((k / n) * 2 + i * 0.37, top);
+      }
+      if (k < n) index.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 1, k * 2 + 3, k * 2 + 2);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute('crest', new THREE.Float32BufferAttribute(crest, 1));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(index);
     const m = new THREE.ShaderMaterial({
       side: THREE.DoubleSide, transparent: true, depthWrite: false,
-      uniforms: { ...shared, uInk: { value: l.ink } },
-      vertexShader: `attribute float crest; varying float vCrest; varying vec3 vWorld;
-        void main() { vCrest = crest; vWorld = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      uniforms: { ...shared, tRange: { value: rangeTexture(i, fine) }, uInk: { value: ink }, uLit: { value: dusk ? 1 : 0 } },
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: /* glsl */ `
-        varying float vCrest; varying vec3 vWorld; uniform sampler2D uNoise; uniform vec3 uMist; uniform float uInk, uStorm;
+        varying vec2 vUv; uniform sampler2D tRange, uNoise; uniform vec3 uMist; uniform float uInk, uStorm, uLit, uTime;
         void main() {
-          vec2 uv = vec2(atan(vWorld.x, vWorld.z) * 6.0, vWorld.y * 0.012);
-          float n = texture2D(uNoise, uv * vec2(1.0, 0.35)).g;
-          float n2 = texture2D(uNoise, uv * 0.6).r;
-          float strength = smoothstep(0.12, 1.0, vCrest) * (0.5 + n * 0.7) + smoothstep(0.9, 1.0, vCrest) * 0.35;
-          vec3 ink = mix(vec3(0.13, 0.16, 0.18), vec3(0.03), uStorm);
+          vec4 p = texture2D(tRange, vUv);
+          // Mist goes up and down along the range.
+          float bank = texture2D(uNoise, vec2(vUv.x * 1.5 + uTime * 0.0016, vUv.y * 0.5)).r;
+          float veil = smoothstep(0.62, 0.05, vUv.y - (bank - 0.5) * 0.5);
+          vec3 ink = mix(vec3(0.10, 0.13, 0.15), vec3(0.03), uStorm);
           vec3 mist = mix(uMist, uMist * vec3(0.42, 0.44, 0.5), uStorm);
-          gl_FragColor = vec4(mix(mist, ink, clamp(strength * uInk * (0.7 + n2 * 0.6), 0.0, 1.0)), smoothstep(0.0, 0.25, vCrest));
+          vec3 color = mix(mist, ink, p.r * uInk * (1.0 - veil * 0.6));
+          color += vec3(1.0, 0.42, 0.12) * p.g * uLit * uInk * 1.5;
+          gl_FragColor = vec4(color, p.a);
         }`,
     });
     const mesh = new THREE.Mesh(g, m);
     mesh.frustumCulled = false;
-    mesh.renderOrder = -9 + (700 - l.r) / 1000;
+    mesh.renderOrder = -9 + (700 - r) / 1000;
     group.add(mesh);
   }
   return group;
@@ -680,6 +686,9 @@ export class Scenery {
   private readonly peakUniforms = { ...shared, uFloor: { value: PEAK.r + 6 }, uDone: { value: 0 } };
 
   private readonly fine: boolean;
+  private readonly stage: BossStage | null;
+  private readonly weather: Weather;
+  private last = 0;
 
   constructor(private readonly w: World, detail: number) {
     this.fine = detail >= 1;
@@ -688,7 +697,7 @@ export class Scenery {
     this.mood = MOODS[w.region.id];
     moodUniforms.uPainted.value = w.region.beacons ? w.litBeacons.size / w.region.beacons.length : 1;
     // The river leaves the picture to the south of the valley, and at both ends of the gorge.
-    this.skyGroup.add(sky(), ridges(w.region.id !== 'farbank' ? (a) => 1 - 0.72 * smooth(0.45, 0.9, Math.cos(a)) : (a) => 1 - 0.8 * smooth(0.9, 0.99, Math.abs(Math.sin(a)))));
+    this.skyGroup.add(sky(), ridges(w.region.id !== 'farbank' ? (a) => 1 - 0.72 * smooth(0.45, 0.9, Math.cos(a)) : (a) => 1 - 0.8 * smooth(0.9, 0.99, Math.abs(Math.sin(a))), this.mood.dusk, detail >= 1));
     this.mirror = detail >= 1 ? new Mirror() : null;
     this.water = water(w.land, this.mirror);
     const ground = terrainMesh(w.land, this.mood);
@@ -709,7 +718,10 @@ export class Scenery {
       if (FALL) this.group.add(waterfall(FALL));
     }
     this.life = valley ? new Life(w) : w.region.id === 'farbank' ? new Gorge(w, lamps, detail) : new Winter(w, lamps, detail);
-    this.group.add(this.life.group);
+    this.stage = bossStage(w, this.fine);
+    this.weather = new Weather(w.region, detail, TOWNS[w.region.id], this.mood.blossom);
+    this.group.add(this.life.group, this.weather.group);
+    if (this.stage) this.group.add(this.stage.group);
   }
 
   private addColumns() {
@@ -811,13 +823,13 @@ export class Scenery {
     const town = TOWNS[region.id];
     const rng = makeRng(9);
     const full = detail >= 1;
-    const leaf = inkMaterial({ vertexColors: true, wind: 0.42, side: THREE.DoubleSide, wash: 0.3 });
-    const wood = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.3, snow: winter });
-    const stone = inkMaterial({ color: '#928f86', strokes: 0.5, wash: 0.4, snow: winter });
+    const leaf = inkMaterial({ vertexColors: true, wind: 0.42, side: THREE.DoubleSide, wash: 0.3, parts: true });
+    const wood = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.3, snow: winter, parts: true });
+    const stone = inkMaterial({ color: '#928f86', strokes: 0.5, wash: 0.4, snow: winter, parts: true });
     const blade = inkMaterial({ vertexColors: true, wind: 14, side: THREE.DoubleSide, bare: full });
     const tufts = new Scatter(tuftGeometry(), blade, 78);
     const pines = [21, 22, 23].map((s) => new Scatter(pineGeometry(s, full, mood.needles), wood, 330, true));
-    const petal = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.2, side: THREE.DoubleSide });
+    const petal = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.2, side: THREE.DoubleSide, parts: true });
     const plums = [31, 32].map((s) => new Scatter(valley || winter ? plumGeometry(s, mood.blossom, full) : mapleGeometry(s, mood.blossom, full ? 2.2 : 1.3), petal, 200, true));
     // Among the maples of the gorge stand a few yellow ginkgos, and by the houses persimmons.
     const others = valley || winter ? [] : [ginkgoGeometry(51, full), persimmonGeometry(52, full)].map((g) => new Scatter(g, petal, 200, true));
@@ -896,6 +908,7 @@ export class Scenery {
         const r = Math.sqrt(reeds()) * m.r * 0.92;
         const s = 0.5 + reeds() * 0.55;
         tint.set(mood.tufts[reeds() < 0.75 ? 0 : 1]).multiplyScalar(0.85 + reeds() * 0.3);
+        if (region.arena && dist2(m.x + Math.cos(a) * r, m.z + Math.sin(a) * r, region.arena.x, region.arena.z) < region.arena.r + 1.5) continue;
         tufts.add(m.x + Math.cos(a) * r, m.top - 0.04, m.z + Math.sin(a) * r, reeds() * 6.28, s, s, s, 0, tint);
       }
     }
@@ -1031,6 +1044,14 @@ export class Scenery {
     this.meadow?.update(eye, effort);
     this.skyGroup.position.set(eye.x * 0.92, 0, eye.z * 0.92);
     this.life.update(time);
+    const dt = Math.min(0.1, Math.max(0, time - this.last));
+    this.last = time;
+    if (this.stage) {
+      const { arena } = this.w.region;
+      this.stage.group.visible = dist2(eye.x, eye.z, arena!.x, arena!.z) < 210;
+      this.stage.update(dt, time);
+    }
+    shared.uRain.value = this.weather.update(time, shared.uStorm.value, moodUniforms.uPainted.value);
     const { beacons } = this.w.region;
     const painted = beacons ? this.w.litBeacons.size / beacons.length : 1;
     moodUniforms.uPainted.value += (painted - moodUniforms.uPainted.value) * 0.012;
