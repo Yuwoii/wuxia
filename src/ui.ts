@@ -11,14 +11,14 @@ import { CHAPTERS } from './sim/regions';
 import type { Enemy, Save } from './sim/types';
 import type { World } from './sim/world';
 import { MASTERS } from './lore/masters';
-import { CRIES, FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/names';
+import { TITLE } from './lore/names';
 import { DINNER, FINISHED, GIFTS, LAST, OLD_SELVES, STROKES } from './lore/ending';
 import { pieceOf, robesOpen, SWORDS, swordsOpen } from './sim/gear';
 import { strokeLength, TREASURE_TEXT } from './sim/ending';
 import { ALL_STONES, type Stone } from './lore/stones';
-import { rankHan, rankName, showLadder } from './cultivation';
-import { TIERS, WORDS } from './lore/ranks';
-import { count, place, shown, TOP } from './sim/cultivation';
+import { rankName, showLadder } from './cultivation';
+import { TIERS } from './lore/ranks';
+import { brief, place, shown, TOP } from './sim/cultivation';
 import { showJournal, showStone, yong } from './scroll';
 import './view/brush';
 import { heightOf } from './view/actors';
@@ -26,14 +26,14 @@ import { heightOf } from './view/actors';
 const html = /* html */ `
 <div class="hud off">
   <div class="self"><div class="seal"><span></span></div>
-    <div class="bars"><div class="realm"><span><span class="name"></span> <span class="zh rh"></span></span><span class="herbs"></span></div>
+    <div class="bars"><div class="realm"><span><span class="name"></span></span><span class="herbs"></span></div>
       <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div><div class="bar intent" hidden><i class="now"></i></div>
       <button class="rank" data-press="ladder" aria-label="Cultivation"><span></span><b hidden></b><div class="bar climb"><i class="now"></i></div><em></em></button></div></div>
   <div class="numbers" aria-hidden="true"></div><div class="climbed" role="status"></div>
   <div class="goal"></div><div class="pin"></div><div class="lamp" hidden></div>
-  <div class="top" hidden><span></span> <i class="zh"></i><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
+  <div class="top" hidden><span></span><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
   <div class="foes"></div>
-  <div class="tip" role="status"></div><div class="leap" role="status" hidden><b class="zh">飛渡</b><span></span></div>
+  <div class="tip" role="status"></div><div class="leap" role="status" hidden><span></span></div>
   <div class="keys"></div>
   <div class="stick"><i></i></div>
   <button class="act" data-press="interact"></button>
@@ -43,18 +43,17 @@ const html = /* html */ `
     <button class="ddg" data-press="dodge">Dodge</button><button class="grd" data-press="" data-hold="guard">Guard</button>
     <button class="hea" data-press="heal">Herb</button><button class="fly" data-press="fly">Fly</button>
     <button class="t1" data-press="tech1">Cres-<br>cent</button><button class="t2" data-press="tech2">Ripple</button><button class="t3" data-press="tech3">Sword<br>Rain</button>
-    <button class="ech" data-press="echo" hidden>Echo<br>Step</button><button class="pnt" data-press="paint" hidden>Paint</button><button class="art" data-press="art" aria-label="Loose your sword intent" hidden>劍意</button>
+    <button class="ech" data-press="echo" hidden>Echo<br>Step</button><button class="pnt" data-press="paint" hidden>Paint</button><button class="art" data-press="art" hidden>Sword<br>Intent</button>
   </div>
   <button class="menu" aria-label="Pause">❚❚</button>
 </div>
-<div class="stamp" aria-hidden="true"></div>
 <div class="words" role="status"></div>
 <div class="talk"></div>
 <div class="stone"></div>
 <div class="sheet title on"><div class="brush zh" lang="zh-Hant" aria-hidden="true"><b>${TITLE.han}</b><i>${TITLE.scroll}</i></div><div><h1>The Unpainted Peak</h1>
   <p>The mountain is a painting, and its painter stopped before the summit. Climb it anyway.</p>
   <div class="choices"><button class="begin"></button><button class="second fresh">New game</button></div>
-  <div class="chapters"><span>Or start at</span><button data-chapter="1">Lantern Gorge <i class="zh">萬燈峽</i></button><button data-chapter="2">The Inkstone <i class="zh">硯池</i></button></div></div></div>
+  <div class="chapters"><span>Or start at</span><button data-chapter="1">Lantern Gorge</button><button data-chapter="2">The Inkstone</button></div></div></div>
 <div class="sheet pause"><div class="panel"><h2>Paused</h2>
   <label>Sound <input type="range" class="volume" min="0" max="1" step="0.05"></label>
   <label>Camera speed <input type="range" class="speed" min="0.3" max="2.2" step="0.1"></label>
@@ -66,8 +65,8 @@ const html = /* html */ `
     <kbd>Shift</kbd><span>Dodge, or fly fast</span><kbd>Space</kbd><span>Jump, or fly up</span><kbd>Q</kbd><span>Eat a herb</span><kbd>E</kbd><span>Talk, meditate</span>
     <kbd>1 2 3</kbd><span>Techniques</span><kbd>Tab</kbd><span>Lock on</span><kbd>F</kbd><span>Fly, or ride the snow</span><kbd>R</kbd><span>Step to a lamp</span><kbd>G</kbd><span>Paint a bridge, or ink a sketch</span><kbd>V</kbd><span>Cultivation</span><kbd>Esc</kbd><span>Pause</span></div>
   <div class="row"><button class="go resume">Continue</button><button class="second mount">Cultivation</button><button class="second open">Journal</button></div></div>
-  <div class="panel ladder" hidden><h2>Cultivation <span class="zh">${WORDS.ladder}</span></h2><div class="rungs"></div><div class="row"><button class="go down">Back</button></div></div>
-  <div class="panel journal" hidden><h2>Journal <span class="zh">行卷</span></h2><div class="pages"></div><div class="row"><button class="go close">Back</button></div></div></div>`;
+  <div class="panel ladder" hidden><h2>Cultivation</h2><div class="rungs"></div><div class="row"><button class="go down">Back</button></div></div>
+  <div class="panel journal" hidden><h2>Journal</h2><div class="pages"></div><div class="row"><button class="go close">Back</button></div></div></div>`;
 
 export interface Settings {
   volume: number;
@@ -107,9 +106,8 @@ export class Interface {
   private readonly foes: { el: HTMLElement; bar: HTMLElement; poise: HTMLElement }[] = [];
   private lines: string[] = [];
   private speaker = '';
-  private speakerHan = '';
   /** Who says each of the lines, where it is more than one, and what comes after the last. */
-  private cast: { who: string; han: string }[] = [];
+  private cast: string[] = [];
   private after: (() => void) | null = null;
   /** The inscription on the card, if one is open. */
   private stone: Stone | null = null;
@@ -125,14 +123,14 @@ export class Interface {
   private climbedLeft = 0;
   private readonly lessons: Lesson[] = [
     { id: 'move', when: (w) => w.time > 0.5 && w.player.realm === 0, done: (w) => w.time > 6 && Math.hypot(w.player.vx, w.player.vz) > 3, keys: '<kbd>W A S D</kbd> to run, and the mouse to look round', touch: 'Drag on the left to run, and on the right to look round' },
-    { id: 'swift', when: (w) => this.learned.has('move') && !w.inCombat && w.player.sprinting, done: () => this.did.has('swift'), keys: 'Hold <kbd>Shift</kbd>, or tap <kbd>W</kbd> twice, to run like the wind 神行. Strike out of it for a long lunge', touch: 'Push the stick out past its ring to run like the wind 神行. <b>Strike</b> out of it for a long lunge' },
+    { id: 'swift', when: (w) => this.learned.has('move') && !w.inCombat && w.player.sprinting, done: () => this.did.has('swift'), keys: 'Hold <kbd>Shift</kbd>, or tap <kbd>W</kbd> twice, to run like the wind. Strike out of it for a long lunge', touch: 'Push the stick out past its ring to run like the wind. <b>Strike</b> out of it for a long lunge' },
     { id: 'stem', when: (w) => this.learned.has('swift') && !w.inCombat && w.forest(w.player.x, w.player.z) > 0.6, done: () => this.did.has('fling'), keys: 'Leap beside a bamboo and press <kbd>Space</kbd> again to catch it. Hold it, let it bend, let go. Keep <kbd>Space</kbd> down in the air to catch the next one', touch: 'Leap beside a bamboo and tap <b>Jump</b> again to catch it. Hold it, let it bend, let go. Keep holding in the air to catch the next one' },
     { id: 'strike', when: (w) => near(w, 14), done: () => this.did.has('swing'), keys: '<kbd>Left click</kbd> to strike. Five in a row are the Five Linked Strokes', touch: 'Tap <b>Strike</b>. Five in a row are the Five Linked Strokes' },
     { id: 'dodge', when: (w) => w.strikes.length > 0 && near(w, 9), done: () => this.did.has('dodge'), keys: 'Red ink shows where a blow will land. <kbd>Shift</kbd> to dodge out of it', touch: 'Red ink shows where a blow will land. Tap <b>Dodge</b> to get out of it' },
     { id: 'guard', when: (w) => this.learned.has('dodge') && near(w, 8), done: () => this.did.has('deflect') || this.did.has('block'), keys: '<kbd>Right click</kbd> to guard. Raise it at the last moment, even in the middle of a cut, and the blow is thrown back', touch: 'Hold <b>Guard</b>. Raise it at the last moment, even in the middle of a cut, and the blow is thrown back' },
     { id: 'finish', when: (w) => w.enemies.some((e) => e.state === 'stagger' && e.t < 0.3 && (REEL[e.kind] || w.player.finishWait <= 0) && dist2(e.x, e.z, w.player.x, w.player.z) < 5), done: () => this.did.has('finish'), keys: 'It is on its knees. <kbd>Left click</kbd> now for the Last Stroke', touch: 'It is on its knees. <b>Strike</b> now for the Last Stroke' },
     { id: 'shadow', when: (w) => this.learned.has('dodge') && w.strikes.length > 0 && near(w, 8), done: () => this.did.has('flash'), keys: 'Dodge at the very last moment and time slows. Then <kbd>Left click</kbd> to flash behind the attacker', touch: 'Dodge at the very last moment and time slows. Then <b>Strike</b> to flash behind the attacker' },
-    { id: 'art', when: (w) => w.player.intent >= INTENT.full && near(w, 20), done: () => this.did.has('art'), keys: 'Your sword intent is full. <kbd>T</kbd> lets it all loose', touch: 'Your sword intent is full. Tap <b>劍意</b> to let it all loose' },
+    { id: 'art', when: (w) => w.player.intent >= INTENT.full && near(w, 20), done: () => this.did.has('art'), keys: 'Your sword intent is full. <kbd>T</kbd> lets it all loose', touch: 'Your sword intent is full. Tap <b>Sword Intent</b> to let it all loose' },
     { id: 'heal', when: (w) => w.player.hp < w.realm.hp * 0.55 && w.player.herbs > 0, done: () => this.did.has('heal'), keys: '<kbd>Q</kbd> to eat a herb', touch: 'Tap <b>Herb</b> to heal' },
     { id: 'leap', when: (w) => w.player.realm >= 1 && !w.tribulation, done: () => this.did.has('second'), keys: '<kbd>Space</kbd> to leap, and again in the air. Hold it to go higher', touch: '<b>Jump</b>, and again in the air. Hold it to go higher' },
     { id: 'wall', when: (w) => w.player.realm >= WALL.realm && w.player.sprinting && this.did.has('second') && !w.inCombat && !w.tribulation, done: () => this.did.has('wall'), keys: 'Run and leap at a wall to run along it, or straight up. <kbd>Space</kbd> kicks away', touch: 'Run and leap at a wall to run along it, or straight up. <b>Jump</b> kicks away' },
@@ -236,8 +234,8 @@ export class Interface {
   }
 
   arrived() {
-    const { id, name, motto } = this.w.region;
-    this.words('', name, motto, 5.5, PLACES[id].han, PLACES[id].season);
+    const { name, motto } = this.w.region;
+    this.words(name, motto, 5.5);
   }
 
   device() {
@@ -278,12 +276,11 @@ export class Interface {
     const el = this.$('.climbed');
     el.className = `climbed${level ? ' level' : ''}`;
     void el.offsetWidth;
-    el.innerHTML = '<i class="zh"></i><b></b><span></span>';
-    el.children[0].textContent = rankHan(rank);
-    el.children[1].textContent = rankName(rank);
-    el.children[2].innerHTML = 'Might <u></u> to <strong></strong>';
-    el.querySelector('u')!.textContent = count(shown(rank - (level ? 3 : 1)));
-    el.querySelector('strong')!.textContent = count(shown(rank)) + (level ? ' · a vessel point' : '');
+    el.innerHTML = '<b></b><span></span>';
+    el.children[0].textContent = rankName(rank);
+    el.children[1].innerHTML = 'Might <u></u> to <strong></strong>';
+    el.querySelector('u')!.textContent = brief(shown(rank - (level ? 3 : 1)));
+    el.querySelector('strong')!.textContent = brief(shown(rank)) + (level ? ' · a vessel point' : '');
     el.classList.add('on');
     this.climbedLeft = level ? 2.8 : 1.7;
   }
@@ -293,7 +290,7 @@ export class Interface {
     const n = this.numbers[this.nextNumber++ % this.numbers.length];
     Object.assign(n, { x: x + Math.random() * 0.9 - 0.45, y: y + 0.5, z, left: 0.85 });
     const b = n.el.firstElementChild!;
-    b.textContent = count(amount);
+    b.textContent = brief(amount);
     b.className = '';
     void n.el.offsetWidth;
     b.className = great ? 'go great' : 'go';
@@ -330,29 +327,24 @@ export class Interface {
     const t = this.$('.talk');
     t.classList.toggle('on', this.lines.length > 0);
     if (!this.lines.length) return;
-    if (this.cast.length) [this.speaker, this.speakerHan] = [this.cast[0].who, this.cast[0].han];
+    if (this.cast.length) this.speaker = this.cast[0];
     t.innerHTML = '<b></b><span></span><small></small>';
-    t.children[0].textContent = `${this.speaker} `;
-    const han = document.createElement('i');
-    han.className = 'zh';
-    han.textContent = this.speakerHan;
-    t.children[0].append(han);
+    t.children[0].textContent = this.speaker;
     t.children[1].textContent = this.lines[0];
     t.children[2].textContent = this.controls.touch ? 'Tap to go on' : 'E to go on';
   }
 
-  /** Large words over the picture. `big` is a red seal, `han` the Chinese name of what `title` says, and `small` a line under it. */
-  words(big: string, title: string, text: string, seconds: number, han = '', small = '') {
+  /** Large words over the picture. `seal` is one red character, only for a moment that comes once in the story (docs/LORE.md). */
+  words(title: string, text: string, seconds: number, seal = '') {
     const el = this.$('.words');
-    el.innerHTML = '<big></big><i class="zh"></i><u class="zh"></u><b></b><em></em>';
-    [big, han, small, title, text].forEach((t, i) => (el.children[i].textContent = t));
+    el.innerHTML = '<big></big><b></b><em></em>';
+    [seal, title, text].forEach((t, i) => (el.children[i].textContent = t));
     el.classList.add('on');
     this.wordsLeft = seconds;
   }
 
-  private speak(name: string, han: string, lines: string[], after: (() => void) | null = null) {
+  private speak(name: string, lines: string[], after: (() => void) | null = null) {
     this.speaker = name;
-    this.speakerHan = han;
     this.lines = [...lines];
     this.cast = [];
     this.after = after;
@@ -371,36 +363,36 @@ export class Interface {
       this.did.add(e.type);
       switch (e.type) {
         case 'jump': if (e.second) this.did.add('second'); break;
-        case 'talk': this.speak(e.name, e.han, e.lines); break;
+        case 'talk': this.speak(e.name, e.lines); break;
         case 'earned': {
           const g = pieceOf(e.id);
           const open = (SWORDS.some((s) => s.id === e.id) ? swordsOpen : robesOpen)(this.w.player.rank);
-          this.say(`${g.name} ${g.han} is yours. ${open ? `${g.trait}.` : 'It waits in the cultivation screen for a higher tier.'}`);
+          this.say(`${g.name} is yours. ${open ? `${g.trait}.` : 'It waits in the cultivation screen for a higher tier.'}`);
           break;
         }
         case 'treasure': {
           const g = GIFTS.find((o) => o.id === e.id)!;
-          this.speak(g.from, g.fromHan, g.lines, () => this.words('', g.name, `${TREASURE_TEXT[g.id]}, for good`, 6, g.han));
+          this.speak(g.from, g.lines, () => this.words(g.name, `${TREASURE_TEXT[g.id]}, for good`, 6));
           break;
         }
-        case 'write': this.words('', e.stroke ? 'The brush again' : 'The whole word', 'Run each stroke from the red mark to its end, and stay out of the lightning', 5, '永'); break;
-        case 'stroke': if (e.n < 7) this.words('', STROKES[e.n], '', 3.4); break;
+        case 'write': this.words(e.stroke ? 'The brush again' : 'The whole word', 'Run each stroke from the red mark to its end, and stay out of the lightning', 5); break;
+        case 'stroke': if (e.n < 7) this.words(STROKES[e.n], '', 3.4); break;
         case 'oldSelf': {
           const self = OLD_SELVES[e.n];
-          if (e.down) this.words('', self.helper, '', 5);
-          else this.words('', self.line, 'It is only outline. Cut when it strikes, or when it kneels', 4.5, FOES[self.boss]);
+          if (e.down) this.words(self.helper, '', 5);
+          else this.words(self.line, 'It is only outline. Cut when it strikes, or when it kneels', 4.5);
           break;
         }
         case 'whole':
-          this.words(FINISHED.seal, FINISHED.title, FINISHED.text, 9, FINISHED.han);
+          this.words(FINISHED.title, FINISHED.text, 9);
           this.$('.words big').insertAdjacentHTML('afterend', yong(8));
           break;
         case 'dinner':
-          this.speak('', '', DINNER.map((d) => d.line), () => {
-            this.words('', LAST.title, LAST.text, 11, LAST.han);
+          this.speak('', DINNER.map((d) => d.line), () => {
+            this.words(LAST.title, LAST.text, 11);
             this.onFed();
           });
-          this.cast = DINNER.map(({ who, han }) => ({ who, han }));
+          this.cast = DINNER.map((d) => d.who);
           this.showLine();
           break;
         case 'read': this.read(ALL_STONES.find((s) => s.id === e.id)!); break;
@@ -408,65 +400,55 @@ export class Interface {
         case 'yield': if (e.text) this.say(e.text); break;
         case 'spared': this.say(e.text); break;
         case 'lotus': this.say('A spirit lotus. While its essence burns in you, every fight teaches half as much again.'); break;
-        case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : `You are ready for ${REALMS[this.w.player.realm + 1]?.name ?? 'more'}`, `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
+        case 'full': this.words(this.w.region.beacons ? 'The lamps know you' : `You are ready for ${REALMS[this.w.player.realm + 1]?.name ?? 'more'}`, `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
         case 'rest': this.say('You rest. The mountain stirs again behind you.'); break;
         case 'tribulation':
-          if (e.gate) this.words('破', TRIALS[this.w.tribulation!.trial].name, TRIALS[this.w.tribulation!.trial].hint, 4, '', TRIALS[this.w.tribulation!.trial].han);
-          else this.words('劫', 'Tribulation', 'The sky objects. Keep moving.', 3);
+          if (e.gate) this.words(TRIALS[this.w.tribulation!.trial].name, TRIALS[this.w.tribulation!.trial].hint, 4);
+          else this.words('Tribulation', 'The sky objects. Keep moving.', 3);
           break;
         case 'hit': this.number(e.x, e.y, e.z, e.shown, e.heavy || e.killed); break;
         case 'rankUp':
           if (e.step === 'tier') {
             const { tier } = place(e.rank);
             this.$('.climbed').classList.remove('on');
-            this.words('', TIERS[tier].name, `${TIERS[tier].says} Might ${count(shown(e.rank - 1))} to ${count(shown(e.rank))}.${WAYS.some((x) => x.tier === tier) ? ` A way opens for your ${WAYS.find((x) => x.tier === tier)!.move}.` : ''}`, 6, TIERS[tier].han, `第${'一二三四五六七八九十'[tier] ?? (tier === 19 ? '二十' : `十${'一二三四五六七八九'[tier - 10]}`)}階`);
+            this.words(TIERS[tier].name, `${TIERS[tier].says} Might ${brief(shown(e.rank - 1))} to ${brief(shown(e.rank))}.${WAYS.some((x) => x.tier === tier) ? ` A way opens for your ${WAYS.find((x) => x.tier === tier)!.move}.` : ''}`, 6);
           } else this.climb(e.rank, e.step === 'level');
           break;
-        case 'gate': this.words('', `You stand before ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'Sit at any shrine to break through. Nothing you gather is lost', 4, WORDS.storm); break;
-        case 'repaint': this.words('', e.depth === null ? 'As it was' : `Repainted at ${TIERS[place(e.depth * 3).tier].name} ${place(e.depth * 3).level + 1}`, e.depth === null ? '' : twistOf(e.twist) ? `${twistOf(e.twist)!.name}. ${twistOf(e.twist)!.rule}.` : 'Its foes are stronger, and teach more', e.twist ? 6 : 4, twistOf(e.twist)?.han ?? WORDS.repaint); break;
+        case 'gate': this.words(`You stand before ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'Sit at any shrine to break through. Nothing you gather is lost', 4); break;
+        case 'repaint': this.words(e.depth === null ? 'As it was' : `Repainted at ${TIERS[place(e.depth * 3).tier].name} ${place(e.depth * 3).level + 1}`, e.depth === null ? '' : twistOf(e.twist) ? `${twistOf(e.twist)!.name}. ${twistOf(e.twist)!.rule}.` : 'Its foes are stronger, and teach more', e.twist ? 6 : 4); break;
         case 'deeper': this.say('The deepest you have won here. The mark is worth an eighth of a level.'); break;
         case 'tribulationFailed': this.say('The storm breaks you. Sit again when you are ready.'); break;
         case 'breakthrough': {
           const gifts = ['', 'Leap to the rooftops, and cut from afar with Crescent', 'Run on water, and break a circle of foes with Ripple', 'Ride your sword into the sky, and call down Sword Rain', 'Step through the air to any lamp you can see', 'Paint a bridge of ink, and cross before it runs', 'Ride your sword downhill, and leap from it at full speed', 'See what the painter only sketched. Ink it, and stand on it'];
-          const lore = REALM_LORE[e.realm];
-          this.words(REALMS[e.realm].seal, REALMS[e.realm].name, gifts[e.realm], 7, '', `${lore.han}　永字第${'一二三四五六七八'[e.realm]}筆・${lore.stroke}`);
+          this.words(REALMS[e.realm].name, gifts[e.realm], 7);
           this.$('.words big').insertAdjacentHTML('afterend', yong(e.realm + 1));
           break;
         }
         case 'duel': {
           const m = MASTERS.find((o) => o.id === e.id)!;
-          this.words('', m.name, m.duel[0], 2.4, m.han, `${m.schoolHan}・請教`);
+          this.words(m.name, m.duel[0], 2.4);
           break;
         }
         case 'duelWon': {
           const m = MASTERS.find((o) => o.id === e.id)!;
-          this.words(e.first ? '秘笈' : '', e.first ? m.manual : m.name, e.first ? `${m.twist}. It is yours, and in your journal.` : m.duel[1], e.first ? 8 : 4, e.first ? m.manualHan : m.han);
+          this.words(e.first ? m.manual : m.name, e.first ? `${m.twist}. It is yours, and in your journal.` : m.duel[1], e.first ? 8 : 4);
           break;
         }
         case 'duelLost': {
           const m = MASTERS.find((o) => o.id === e.id)!;
-          this.words('', m.name, m.duel[2], 4, m.han, '承讓');
+          this.words(m.name, m.duel[2], 4);
           break;
         }
-        case 'bossStart': this.words('', arena.name, arena.opening, 5, FOES[arena.boss]); break;
-        case 'bossPhase': this.words('', ...arena.phases[e.phase - 1], 3); break;
-        case 'bossDown': this.w.deep === null || this.first ? this.words(...arena.won, 9) : this.words('', `${arena.name} yields again`, 'Rest, or have the region painted deeper', 5, FOES[arena.boss]); break;
+        case 'bossStart': this.words(arena.name, arena.opening, 5); break;
+        case 'bossPhase': this.words(...arena.phases[e.phase - 1], 3); break;
+        case 'bossDown': this.w.deep === null || this.first ? this.words(arena.won[1], arena.won[2], 9, arena.won[0]) : this.words(`${arena.name} yields again`, 'Rest, or have the region painted deeper', 5); break;
         case 'beacon': {
           const all = this.w.region.beacons ?? [];
           const left = all.length - this.w.litBeacons.size;
-          this.words('', left ? 'A piece of sky comes back' : 'The whole sky is back', left ? 'Your sword will fly beneath it' : '', 4);
+          this.words(left ? 'A piece of sky comes back' : 'The whole sky is back', left ? 'Your sword will fly beneath it' : '', 4);
           break;
         }
-        case 'died': this.words('', 'The ink runs', '', 2.4, '墨散'); break;
-        case 'finished': {
-          const s = this.$('.stamp');
-          s.textContent = CRIES[Math.floor(this.w.time * 7) % CRIES.length].han;
-          s.style.setProperty('--n', String(s.textContent.length));
-          s.classList.remove('on');
-          void s.offsetWidth;
-          s.classList.add('on');
-          break;
-        }
+        case 'died': this.words('The ink runs', '', 2.4); break;
         case 'noQi': {
           const q = this.$('.qi');
           q.classList.add('short');
@@ -499,9 +481,8 @@ export class Interface {
       const el = this.$(sel);
       if (el.textContent !== t) el.textContent = t;
     };
-    text('.seal span', w.realm.seal);
+    text('.seal span', String(p.realm + 1));
     text('.realm .name', w.realm.name);
-    text('.realm .rh', REALM_LORE[p.realm].han);
     text('.realm .herbs', `Herbs ${p.herbs}`);
     const seal = this.$('.seal');
     seal.style.setProperty('--fill', String(w.fullness));
@@ -514,11 +495,11 @@ export class Interface {
     this.$('.climb').style.setProperty('--steps', String(Math.max(1, to - from)));
     this.$('.rank').classList.toggle('glow', p.glow > 0);
     const tier = TIERS[place(Math.min(TOP, to)).tier];
-    const next = realm ? `${REALMS[p.realm + 1]?.name ?? ''} ${REALM_LORE[p.realm + 1]?.han ?? ''}` : `${tier.name} ${tier.han}`;
-    text('.rank em', p.glow > 0 ? `Essence 精氣: fights teach ×${GLOW.share}` : w.sealed ? 'The last gate waits for the finished picture' : share < 1 ? `Next: ${next}` : `Ready for ${next}`);
+    const next = realm ? REALMS[p.realm + 1]?.name ?? '' : tier.name;
+    text('.rank em', p.glow > 0 ? `Essence: fights teach ×${GLOW.share}` : w.sealed ? 'The last gate waits for the finished picture' : share < 1 ? `Next: ${next}` : `Ready for ${next}`);
     this.$('.rank').classList.toggle('gate', w.gateReady || w.canBreakThrough);
     this.$('.rank b').hidden = !(w.points || w.waysWaiting);
-    text('.rank b', w.waysWaiting ? '道' : String(w.points));
+    text('.rank b', w.waysWaiting ? '!' : String(w.points));
     if (this.climbedLeft > 0 && (this.climbedLeft -= dt) <= 0) this.$('.climbed').classList.remove('on');
     for (const n of this.numbers) {
       n.left -= dt;
@@ -533,19 +514,16 @@ export class Interface {
     if (boss) {
       top.className = 'top';
       text('.top span', w.duel ? w.duel.master.name : w.writing ? 'What was given up' : w.region.arena?.name ?? '');
-      text('.top i.zh', FOES[boss.kind]);
       set('.top .now', boss.hp / boss.maxHp);
       set('.top .lag', boss.hp / boss.maxHp);
     } else if (w.writing) {
       top.className = 'top storm';
       text('.top span', `Stroke ${w.writing.stroke + 1} of 8`);
-      text('.top i.zh', '永');
       set('.top .now', (w.writing.stroke + w.writing.along / strokeLength(w.writing.stroke)) / 8);
       set('.top .lag', 0);
     } else if (w.tribulation) {
       top.className = 'top storm';
       text('.top span', 'Endure the storm');
-      text('.top i.zh', '渡劫');
       set('.top .now', 1 - w.tribulation.t / w.tribulation.dur);
       set('.top .lag', 0);
     }
@@ -629,10 +607,10 @@ export class Interface {
       this.$('.fly').hidden = !flies && !rides;
       this.$('.hea').classList.toggle('no', p.herbs === 0);
     } else {
-      const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < w.techniqueCost(i + 1) ? 'no' : ''}"><kbd>${i + 1}</kbd><br><i class="zh">${TECHNIQUE_HAN[i]}</i>${t.name}</div>`);
+      const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < w.techniqueCost(i + 1) ? 'no' : ''}"><kbd>${i + 1}</kbd><br>${t.name}</div>`);
       parts.unshift(`<div class="${p.herbs ? '' : 'no'}"><kbd>Q</kbd><br>Herb</div>`);
       if (flies || rides) parts.push(`<div><kbd>F</kbd><br>${sword}</div>`);
-      if (full) parts.push('<div class="ready"><kbd>T</kbd><br>劍意</div>');
+      if (full) parts.push('<div class="ready"><kbd>T</kbd><br>Sword Intent</div>');
       if (lamp) parts.push('<div><kbd>R</kbd><br>Echo Step</div>');
       if (paints) parts.push(`<div class="${p.qi < PAINT.cost ? 'no' : ''}"><kbd>G</kbd><br>${brush}</div>`);
       const joined = parts.join('');

@@ -31,6 +31,12 @@ describe('Chinese in the game', () => {
     for (const f of files('src').filter((x) => !x.endsWith('brush.ts'))) expect(readFileSync(f, 'utf8').match(slips)?.[0], f).toBeUndefined();
   });
 
+  it('stays in the world and off the screens', () => {
+    for (const f of ['src/ui.ts', 'src/cultivation.ts', 'src/scroll.ts', 'src/style.css', 'src/lore/mercy.ts', 'index.html']) expect(readFileSync(f, 'utf8').match(/[\u3400-\u9fff]/)?.[0], f).toBeUndefined();
+    // The names from src/lore must not come in by the back door. Only the title picture has one.
+    for (const f of ['src/ui.ts', 'src/cultivation.ts']) expect(readFileSync(f, 'utf8').replace('TITLE.han', '').match(/\.\w*[hH]an\b/)?.[0], f).toBeUndefined();
+  });
+
   it('names every realm, person and foe', () => {
     expect(REALM_LORE.length).toBe(REALMS.length);
     for (const k of Object.keys(ENEMIES)) expect(FOES[k as keyof typeof FOES], k).toBeTruthy();
