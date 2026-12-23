@@ -33,8 +33,12 @@ export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
 export const SWIFT = { more: 0.5, gather: 0.55, lose: 0.3, ready: 0.8, form: 2 };
 /** Bamboo as a bow. `top` is how high on a stem the hands go, `lean` how far its tip is pulled, `far` how far off the next stem may be. */
 export const BAMBOO = { reach: 1.9, top: 6.4, climb: 6, curve: 1.6, lean: 6.5, draw: 0.5, quick: 0.12, most: 1.1, up: 9.5, out: 14, least: 4, far: 13, cone: 0.75 };
-/** `weave`: how long a guard raised out of a cut keeps the sword from the next one. `carry`: how long after a deflection the forms go on. */
-export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7, weave: 0.22, carry: 0.6 };
+/** Blows are thrown back only by a guard that had been down for `rest` seconds, so that tapping it does nothing. A blow thrown back frees it at once.
+ *  `most`: the longest that the moment for it may become, before `ease`, which the settings add. `weave`: how long a guard raised out of a cut keeps the sword from the next one.
+ *  `carry`: how long after a deflection the forms go on. */
+export const GUARD = { deflect: 0.2, ease: 0.1, most: 0.28, rest: 0.35, leak: 0.25, qiPerDamage: 0.7, weave: 0.22, carry: 0.6 };
+/** After kneeling, bosses and masters keep their balance better for a while: seconds, and the share that still counts. */
+export const STEADY = { time: 4, share: 0.5 };
 /** Seconds the player can stand on water before sinking. */
 export const FLOAT = 1.5;
 export const FLIGHT = { cruise: 21, fast: 34 };
@@ -350,9 +354,9 @@ export const GLOW = { share: 1.5, lotus: 60, stone: 15, foe: 15, most: 90, stron
  * `floor` is the rank of a player who comes there from an old save, and `realm` the rank at which each realm can be broken into.
  */
 export const RANKING = {
-  span: { valley: [0, 24], farbank: [27, 48], inkstone: [48, 66] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
-  floor: { valley: 0, farbank: 27, inkstone: 48 } as Record<'valley' | 'farbank' | 'inkstone', number>,
-  realm: [0, 7, 17, 27, 33, 40, 52, 58],
+  span: { valley: [0, 18], farbank: [24, 40], inkstone: [49, 58] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
+  floor: { valley: 0, farbank: 24, inkstone: 49 } as Record<'valley' | 'farbank' | 'inkstone', number>,
+  realm: [0, 7, 15, 20, 34, 41, 53, 57],
   /** How many levels above the player a region may be painted. */
   reach: 10,
 };

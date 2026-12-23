@@ -65,8 +65,8 @@ export interface Shot {
 }
 
 const player = (o: Partial<Player>): Player => ({
-  x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, grounded: true, onWater: false, state: 'move', t: 0, hp: 100, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: [], clung: false, herbs: 0,
-  combo: 0, technique: 0, jumps: 0, guardAge: 0, guarding: false, weave: 0, next: 0, carry: 0, swift: 0, stem: -1, hold: 0, bendX: 0, bendZ: 0, flung: false, bough: -1, sprinting: false, wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
+  x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, grounded: true, onWater: false, state: 'move', t: 0, hp: 100, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: [], circuit: [], ways: [], charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 0,
+  combo: 0, technique: 0, jumps: 0, guardAge: 0, guarding: false, ease: 0, weave: 0, next: 0, carry: 0, swift: 0, stem: -1, hold: 0, bendX: 0, bendZ: 0, flung: false, bough: -1, sprinting: false, wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
   fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, finishWait: 0, intent: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, ...o,
 });
 

@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { TIERS, VESSELS } from '../src/lore/ranks';
 import { atGate, count, edge, effort, lesson, levelEffort, might, need, place, PER_TIER, rankOf, RANKS, stepInto, TIER_COUNT, TOP, worth } from '../src/sim/cultivation';
-import { bonus, GIFT_LIMIT, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, VESSEL_TEXT } from '../src/sim/meridians';
+import { bonus, GIFT_LIMIT, noVessels, pointsAt, sound, soundCircuit, spent, VESSEL_COUNT, VESSEL_MAX, VESSEL_TEXT } from '../src/sim/meridians';
 import { InkBot } from '../src/sim/inkbot';
 import { Bot, SKILLS } from '../src/sim/bot';
 import { CHAPTERS } from '../src/sim/regions';
-import { INSIGHT, TICK } from '../src/sim/tuning';
+import { GUARD, INSIGHT, TICK } from '../src/sim/tuning';
 import { idleInput, type Save } from '../src/sim/types';
 import type { EnemyKind } from '../src/sim/level';
 import { TRIALS } from '../src/sim/trials';
+import { type WayId, WAYS } from '../src/sim/ways';
 import { EDGELESS, type TwistId, TWISTS } from '../src/sim/twists';
 import { World } from '../src/sim/world';
 
@@ -385,5 +386,166 @@ describe('trials', () => {
       if (w.player.rank >= (i + 1) * PER_TIER) won++;
     }
     expect(won).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('the circuit', () => {
+  it('lets the great knot work only where there is a place, and gives a place to a vessel that has just filled', () => {
+    expect(soundCircuit(undefined, [25], 2 * PER_TIER - 1)).toEqual([]);
+    const later = beaten({ rank: 90, vessels: [25] });
+    expect(later.bonus.cling).toBe(true);
+    later.link(0);
+    expect(later.bonus.cling).toBe(false);
+  });
+
+  it('keeps old saves whole, and never holds more than its places', () => {
+    const full = Array(8).fill(25);
+    expect(beaten({ rank: TOP, vessels: full }).player.circuit).toEqual([0, 1, 2]);
+    const w = beaten({ rank: TOP, vessels: full, circuit: [5, 7] });
+    expect(w.player.circuit).toEqual([5, 7]);
+    w.link(0);
+    w.link(3);
+    expect(w.player.circuit).toEqual([7, 0, 3]);
+    w.empty();
+    expect(w.player.circuit).toEqual([]);
+  });
+});
+
+describe('ways', () => {
+  const taught = (id: WayId, more: Partial<Save> = {}) => {
+    const w = beaten({ rank: TOP - 5, depth: 190, ways: WAYS.map((way) => way.options.findIndex((o) => o.id === id)), ...more });
+    w.enemies = [];
+    w.player.yaw = 0;
+    return w;
+  };
+  const put = (w: World, kind: EnemyKind, x: number, z: number) => {
+    const e = w.spawn(kind, w.player.x + x, w.player.z + z, w.player.y + 1);
+    Object.assign(e, { alert: true, rest: 99, hp: 1e9, maxHp: 1e9 });
+    return e;
+  };
+  const run = (w: World, ticks: number, input: (k: number) => object = () => ({})) => {
+    const seen = [];
+    for (let k = 0; k < ticks; k++) {
+      w.step({ ...idleInput(), ...input(k) });
+      seen.push(...w.events);
+    }
+    return seen;
+  };
+
+  it('open with their tiers, are kept, and cannot change in a fight', () => {
+    const w = start({ rank: PER_TIER });
+    expect(w.waysWaiting).toBe(1);
+    w.chooseWay(1, 0);
+    w.chooseWay(0, 2);
+    expect(w.player.ways).toEqual([2, -1, -1, -1]);
+    expect(start(w.toSave()).follows('tide')).toBe(true);
+    Object.assign(w.enemies[0], { alert: true, x: w.player.x, z: w.player.z });
+    w.chooseWay(0, 1);
+    expect(w.player.ways[0]).toBe(2);
+    expect(start({ rank: 0, ways: [1, 1, 1, 1] }).player.ways).toEqual([-1, -1, -1, -1]);
+  });
+
+  it('Held Breath: a stroke held back lands harder', () => {
+    const blow = (hold: boolean) => {
+      const w = taught('held');
+      const e = put(w, 'guardian', 0, 2.5);
+      Object.assign(w.player, { state: 'attack', combo: 4, t: 0, done: false, charge: 0 });
+      run(w, 110, () => ({ attackHeld: hold }));
+      return 1e9 - e.hp;
+    };
+    expect(blow(true) / blow(false)).toBeGreaterThan(1.25);
+  });
+
+  it('Unbroken: a dodge keeps the chain', () => {
+    for (const [id, combo] of [['chain', 2], ['tide', 0]] as const) {
+      const w = taught(id);
+      Object.assign(w.player, { state: 'attack', combo: 1, t: 0.2, done: true });
+      const seen = run(w, 45, (k) => ({ dodge: k === 0, attack: k === 32 }));
+      expect(seen.find((e) => e.type === 'swing'), id).toMatchObject({ combo });
+    }
+  });
+
+  it('Drawing Tide: the third stroke draws foes in', () => {
+    const w = taught('tide');
+    const e = put(w, 'draft', 0, 6);
+    Object.assign(w.player, { state: 'attack', combo: 2, t: 0, done: false });
+    run(w, 40);
+    expect(e.z - w.player.z).toBeLessThan(4.5);
+  });
+
+  const missed = (id: WayId) => {
+    const w = taught(id);
+    const e = put(w, 'draft', 0, 2);
+    Object.assign(w.player, { state: 'dodge', t: 0.05, fromX: w.player.x, fromZ: w.player.z, shadowWait: 0 });
+    w.addStrike({ shape: 'circle', x: w.player.x, y: w.player.y, z: w.player.z, yaw: 0, size: 4, spread: 0, warn: 0, damage: 5, heavy: false, owner: e.id, kind: 'blade' });
+    return { w, e, seen: run(w, 3) };
+  };
+
+  it('Bursting Ink, Stolen Rhythm and Left Behind: each makes something else of a dodge at the last moment', () => {
+    const a = missed('burst');
+    expect(a.w.slow).toBeGreaterThan(0);
+    expect(run(a.w, 90).some((e) => e.type === 'inkburst')).toBe(true);
+    const b = missed('broken');
+    expect(b.w.slow).toBeLessThanOrEqual(0);
+    expect(b.seen.some((e) => e.type === 'stagger')).toBe(true);
+    const c = missed('decoy');
+    c.w.player.x += 8;
+    expect(c.w.seenBy(c.e).x).not.toBe(c.w.player.x);
+    run(c.w, 700);
+    expect(c.w.seenBy(c.e)).toBe(c.w.player);
+  });
+
+  it('Returning, Resting and Full Moon: each sends the Crescent another way', () => {
+    const hits = (id: WayId, kind: EnemyKind = 'guardian') => {
+      const w = taught(id);
+      const e = put(w, kind, 0, 9);
+      return { w, e, n: run(w, 260, (k) => ({ technique: k === 0 ? 1 : 0 })).filter((x) => x.type === 'hit').length };
+    };
+    expect(hits('tide').n).toBe(1);
+    expect(hits('back').n).toBe(2);
+    expect(hits('stay').n).toBeGreaterThan(4);
+    const w = taught('broad');
+    w.addShot({ kind: 'arrow', x: w.player.x, y: w.player.y + 1, z: w.player.z + 9, vx: 0, vy: 0, vz: 0, friendly: false, damage: 1, poise: 0, radius: 0.2, life: 9 });
+    run(w, 70, (k) => ({ technique: k === 0 ? 1 : 0 }));
+    expect(w.shots.some((s) => s.kind === 'arrow')).toBe(false);
+  });
+
+  const guarded = (id: WayId, heavy: boolean, early: boolean) => {
+    const w = taught(id);
+    const e = put(w, 'guardian', 0, 2);
+    w.player.safeTime = 0;
+    if (early) run(w, 40, () => ({ guard: true }));
+    const hp = w.player.hp;
+    w.addStrike({ shape: 'circle', x: w.player.x, y: w.player.y, z: w.player.z + 1, yaw: 0, size: 4, spread: 0, warn: 0.05, damage: 20, heavy, owner: e.id, kind: 'blade' });
+    run(w, 8, () => ({ guard: true }));
+    return { w, e, lost: hp - w.player.hp };
+  };
+
+  it('Returned Blade, Walking Guard and Like a Mountain: each makes something else of the guard', () => {
+    const a = guarded('blade', false, false);
+    expect(a.lost).toBe(0);
+    expect(run(a.w, 20, (k) => ({ attack: k === 1 })).find((x) => x.type === 'swing')).toMatchObject({ combo: 2 });
+    const pace = (id: WayId) => {
+      const w = taught(id);
+      run(w, 40, () => ({ guard: true, mx: 1 }));
+      return Math.hypot(w.player.vx, w.player.vz);
+    };
+    expect(pace('walk')).toBeGreaterThan(pace('blade') * 1.4);
+    expect(guarded('mountain', true, true).lost).toBeLessThan(guarded('blade', true, true).lost);
+    expect(guarded('mountain', true, false).e.state).toBe('stagger');
+  });
+
+  it('add up: a tapped guard only blocks, and one that kneels gets up again', () => {
+    const w = taught('blade');
+    run(w, 12, (k) => ({ guard: k < 6 || k > 8 }));
+    expect(w.player.guardAge).toBeGreaterThan(GUARD.most);
+    const e = put(w, 'draft', 0, 2);
+    w.stagger(e);
+    let up = 0;
+    for (; up < 200 && e.state === 'stagger'; up++) {
+      if (up % 6 === 0) w.hitEnemy(e, 1, 60, false);
+      w.step(idleInput());
+    }
+    expect(up).toBeLessThan(150);
   });
 });

@@ -8,6 +8,7 @@ import { startWall, stepWall } from './wall';
 import { loseDuel } from './duels';
 import type { Lamp } from './level';
 import type { Enemy, Input, Player, PlayerState } from './types';
+import { WAY } from './ways';
 import { WATER, type World } from './world';
 
 const STEEP = 1.25;
@@ -59,6 +60,20 @@ function sweepLeaves(w: World, by: Enemy) {
   }
 }
 
+/** 引潮: the third stroke pulls everyone in front towards the blade. */
+function drawTide(w: World) {
+  const p = w.player;
+  const { reach, pull, heavy } = WAY.tide;
+  for (const e of w.enemies) {
+    const d = dist2(p.x, p.z, e.x, e.z);
+    if (e.state === 'dead' || e.state === 'yield' || d < 2 || d > reach || Math.abs(e.y - p.y) > 3 || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, e.x, e.z))) > 1.2) continue;
+    const speed = Math.min(d * 3, REEL[e.kind] ? heavy : pull);
+    e.vx = ((p.x - e.x) / d) * speed;
+    e.vz = ((p.z - e.z) / d) * speed;
+    if (e.state === 'idle') e.alert = true;
+  }
+}
+
 export type HitResult = 'missed' | 'deflected' | 'blocked' | 'hurt';
 
 export function damagePlayer(w: World, damage: number, fromX: number, fromZ: number, heavy: boolean, by?: Enemy, lightning = false): HitResult {
@@ -67,8 +82,11 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
   if (p.state === 'dead' || p.safeTime > 0 || (p.state === 'dodge' && p.t < DODGE.safe) || UNTOUCHED.includes(p.state)) return 'missed';
   if (!lightning) damage *= w.bonus.hurt;
   const facing = lightning || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, fromX, fromZ))) < 1.5;
+  const mountain = heavy && !lightning && w.follows('mountain');
   if (p.state === 'guard' && facing) {
-    if (p.guardAge < GUARD.deflect + w.bonus.deflect) {
+    if (p.guardAge < Math.min(GUARD.most, GUARD.deflect + w.bonus.deflect) - (w.follows('walk') ? WAY.walk.window : 0) + p.ease) {
+      p.guardRest = GUARD.rest;
+      if (w.follows('blade')) p.quick = WAY.blade;
       p.qi = Math.min(w.realm.qi, p.qi + 12);
       p.safeTime = 0.12;
       p.weave = 0;
@@ -79,18 +97,20 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       if (lightning) w.gainInsight(2);
       if (lightning && w.tribulation?.gate) w.tribulation.t += TRIBULATION.deflected;
       if (by && by.state !== 'dead') {
-        by.poise += 55;
-        if (by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
+        w.shake(by, 55);
+        const floored = mountain && p.mountainWait <= 0;
+        if (floored) p.mountainWait = WAY.mountain.wait;
+        if (floored || by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
         if (w.bonus.riposte) w.hitEnemy(by, w.bonus.riposte, 0, false);
         if (w.manuals.has('kuzhu')) sweepLeaves(w, by);
       }
       return 'deflected';
     }
-    if (!heavy) {
-      const cost = damage * GUARD.qiPerDamage;
+    if (!heavy || mountain) {
+      const cost = damage * GUARD.qiPerDamage * (mountain ? WAY.mountain.cost : 1);
       if (p.qi >= cost) {
         p.qi -= cost;
-        p.hp -= damage * GUARD.leak;
+        p.hp -= damage * (mountain ? WAY.mountain.leak : GUARD.leak);
         w.emit({ type: 'block' });
         const away = yawTo(fromX, fromZ, p.x, p.z);
         p.vx += Math.sin(away) * 4;
@@ -144,9 +164,11 @@ function castTechnique(w: World) {
   const p = w.player;
   const tech = TECHNIQUES[p.technique - 1];
   if (p.technique === 1) {
+    const broad = w.follows('broad');
     for (const off of w.bonus.crescents > 1 ? [-0.3, 0, 0.3] : [0]) w.addShot({
+      ...(off ? {} : { way: 'out' as const }),
       kind: 'crescent', x: p.x + Math.sin(p.yaw), y: p.y + 1.1, z: p.z + Math.cos(p.yaw),
-      vx: Math.sin(p.yaw + off) * 27, vy: 0, vz: Math.cos(p.yaw + off) * 27, friendly: true, damage: tech.damage * w.bonus.art * (off ? 0.25 : 1), poise: tech.poise * (off ? 0.25 : 1), radius: 1.3, life: 0.75,
+      vx: Math.sin(p.yaw + off) * (broad && !off ? WAY.broad.speed : 27), vy: 0, vz: Math.cos(p.yaw + off) * (broad && !off ? WAY.broad.speed : 27), friendly: true, damage: tech.damage * w.bonus.art * (off ? 0.25 : 1), poise: tech.poise * (off ? 0.25 : 1), radius: broad && !off ? WAY.broad.radius : 1.3, life: broad && !off ? WAY.broad.life : 0.75,
     });
   } else if (p.technique === 2) {
     w.emit({ type: 'ripple', x: p.x, y: p.y, z: p.z });
@@ -239,10 +261,15 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.paintWait -= dt;
   p.safeTime -= dt;
   p.guardAge += dt;
+  if (p.state !== 'guard') p.guardRest += dt;
+  p.chainFor -= dt;
+  p.quick -= dt;
+  p.mountainWait -= dt;
   p.weave -= dt;
   p.carry -= dt;
   const raise = input.guard && !p.guarding;
   p.guarding = input.guard;
+  p.ease = input.ease ? GUARD.ease : 0;
   p.flash -= dt;
   p.shadowWait -= dt;
   p.finishWait -= dt;
@@ -314,6 +341,10 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     p.fromX = p.x;
     p.fromZ = p.z;
     p.yaw = wishYaw;
+    if (p.state === 'attack' && w.follows('chain')) {
+      p.chain = (p.combo + 1) % COMBO.length;
+      p.chainFor = DODGE.time + WAY.chain;
+    }
     enter(p, 'dodge');
     p.vy = Math.max(p.vy, 0);
     w.emit({ type: 'dodge' });
@@ -346,7 +377,12 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       enter(p, 'plunge');
       p.vy = -PLUNGE.speed;
       w.emit({ type: 'plunge' });
-    } else startCut(w, wishYaw, p.carry > 0 ? p.next : p.swift >= SWIFT.ready ? SWIFT.form : 0);
+    } else {
+      const next = p.carry > 0 ? p.next : 0;
+      const from = p.quick > 0 ? Math.max(2, next) : p.carry <= 0 && p.swift >= SWIFT.ready ? SWIFT.form : p.carry <= 0 && p.chainFor > 0 ? p.chain : next;
+      p.quick = p.chainFor = 0;
+      startCut(w, wishYaw, from);
+    }
   } else if (input.technique > 0 && (free || canCancel)) {
     if (input.technique <= p.realm) {
       const cost = w.techniqueCost(input.technique);
@@ -380,14 +416,16 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     enter(p, 'heal');
   } else if (input.interact && free && p.grounded) {
     w.interact();
-  } else if ((p.state === 'move' ? input.guard : p.state === 'attack' && raise) && p.grounded) {
+  } else if ((p.state === 'move' ? input.guard : p.state === 'attack' && raise) && (p.grounded || w.follows('walk'))) {
     // Out of a cut, the forms go on after a deflection from where they were.
     const cut = p.state === 'attack';
     p.weave = cut ? GUARD.weave : 0;
     p.next = cut ? (p.combo + (p.done ? 1 : 0)) % COMBO.length : 0;
     p.carry = 0;
     enter(p, 'guard');
-    p.guardAge = 0;
+    // Too soon after the last time it only blocks.
+    p.guardAge = p.guardRest >= GUARD.rest ? 0 : 9;
+    p.guardRest = 0;
     const target = aimTarget(w, 12, wishYaw);
     if (target) p.yaw = yawTo(p.x, p.z, target.x, target.z);
   }
@@ -423,8 +461,9 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       break;
     }
     case 'guard': {
-      wantX = input.mx * 2;
-      wantZ = input.mz * 2;
+      const speed = w.follows('walk') ? w.realm.walk * WAY.walk.speed : 2;
+      wantX = input.mx * speed;
+      wantZ = input.mz * speed;
       const target = aimTarget(w, 12, p.yaw);
       if (target) p.yaw = dampAngle(p.yaw, yawTo(p.x, p.z, target.x, target.z), 10, dt);
       if (!input.guard && p.t > 0.12) enter(p, 'move');
@@ -432,6 +471,14 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     }
     case 'attack': {
       const c = COMBO[p.combo];
+      // 蓄勢: the point waits as long as Strike stays down.
+      if (p.combo === COMBO.length - 1 && !p.done && input.attackHeld && p.t >= WAY.held.at && p.charge < WAY.held.most && w.follows('held')) {
+        p.t = WAY.held.at;
+        p.charge = Math.min(WAY.held.most, p.charge + dt);
+        const target = aimTarget(w, 5.5, p.yaw);
+        if (target) p.yaw = dampAngle(p.yaw, yawTo(p.x, p.z, target.x, target.z), 10, dt);
+      }
+      const held = p.charge / WAY.held.most;
       const push = p.t < c.hit + 0.05 && p.t >= (c.from ?? 0) ? c.lunge : 0;
       wantX = Math.sin(p.yaw) * push;
       wantZ = Math.cos(p.yaw) * push;
@@ -440,7 +487,8 @@ export function stepPlayer(w: World, input: Input, dt: number) {
         p.done = true;
         const round = p.combo === COMBO.length - 1 && w.manuals.has('leisandan') ? MANUAL.sweep : null;
         if (round) w.emit({ type: 'sweep' });
-        cut(w, c.range + (round?.range ?? 0), round?.arc ?? c.arc, c.damage * (p.combo >= 3 ? w.bonus.finisher : 1) * (round?.share ?? 1), c.poise, p.combo >= 2);
+        if (p.combo === 2 && w.follows('tide')) drawTide(w);
+        cut(w, c.range + (round?.range ?? 0), round?.arc ?? c.arc, c.damage * (p.combo >= 3 ? w.bonus.finisher : 1) * (round?.share ?? 1) * (1 + WAY.held.damage * held), c.poise + WAY.held.poise * held, p.combo >= 2);
       }
       if (p.done && p.wantAttack > 0 && p.t > c.time * 0.62 && p.combo < COMBO.length - 1) {
         p.wantAttack = 0;
@@ -465,7 +513,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
         p.done = true;
         castTechnique(w);
       }
-      if (p.t >= tech.time) enter(p, 'move');
+      if (p.t >= (p.technique === 1 && w.follows('broad') ? WAY.broad.time : tech.time)) enter(p, 'move');
       break;
     }
     case 'heal':
@@ -564,6 +612,7 @@ function startCut(w: World, yaw: number, combo: number) {
   const target = aimTarget(w, 5.5, yaw);
   p.yaw = target ? yawTo(p.x, p.z, target.x, target.z) : yaw;
   p.combo = combo;
+  p.charge = 0;
   enter(p, 'attack');
   w.emit({ type: 'swing', combo });
 }

@@ -363,6 +363,12 @@ export class Sound {
         case 'splash': this.one('splash', 3, HERE, 0.14); break;
         case 'sink': this.one('sink', 1, HERE, 0.42); break;
         case 'cast': this.cast(e.technique, t); break;
+        case 'inkburst': {
+          const at = this.hear(w, e.x, e.z);
+          this.one('splash', 3, at, 0.5, { rate: 0.7 });
+          this.one('boom', 1, at, 0.35, { rate: 1.5 });
+          break;
+        }
         case 'ripple':
           this.one('boom', 1, HERE, 0.7);
           this.one('splash', 3, HERE, 0.45, { rate: 0.6 });

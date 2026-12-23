@@ -19,7 +19,7 @@ function choose(w: World, e: Enemy, d: number): Attack | null {
 const earnest = (w: World, e: Enemy) => e === w.duel?.enemy && e.hp < e.maxHp / 2;
 
 function begin(w: World, e: Enemy, a: Attack) {
-  const p = w.player;
+  const p = w.seenBy(e);
   const hurry = e === w.boss?.enemy ? [1, 0.88, 0.76][w.boss?.phase ?? 0] : earnest(w, e) ? 0.85 : 1;
   e.state = 'windup';
   e.t = 0;
@@ -122,10 +122,11 @@ function walk(w: World, e: Enemy, dt: number) {
 
 export function stepEnemy(w: World, e: Enemy, dt: number) {
   const def = ENEMIES[e.kind];
-  const p = w.player;
+  const p = w.seenBy(e);
   const d = dist2(e.x, e.z, p.x, p.z);
   const reachable = Math.abs(p.y - e.y) < (def.attacks.some((a) => a.shot) ? 9 : 4.5) && p.state !== 'fly' && p.state !== 'dead';
   e.t += dt;
+  e.steady -= dt;
   e.poise = Math.max(0, e.poise - dt * def.poise * 0.09);
   let wantX = 0;
   let wantZ = 0;

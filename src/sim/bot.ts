@@ -36,6 +36,7 @@ export class Bot {
   private wanted = 0;
   private wantedSince = 0;
   private stuck = 0;
+  private aside = 0;
   private lastX = 0;
   private lastZ = 0;
   private wall: Uint8Array | null = null;
@@ -289,7 +290,10 @@ export class Bot {
     }
     const goal = `${Math.round(x / 3)},${Math.round(z / 3)},${p.realm}`;
     if (goal !== this.pathGoal || this.stuck > 60) {
-      if (this.stuck > 60) i.jump = true;
+      if (this.stuck > 60) {
+        i.jump = true;
+        this.aside = this.w.time + 0.5;
+      }
       this.stuck = 0;
       this.pathGoal = goal;
       const found = dist2(p.x, p.z, x, z) < 7 ? [[x, z] as [number, number]] : this.search(p.x, p.z, x, z);
@@ -305,6 +309,8 @@ export class Bot {
     while (this.path.length > 1 && dist2(p.x, p.z, this.path[0][0], this.path[0][1]) < 2.6) this.path.shift();
     const [tx, tz] = this.path[0] ?? [x, z];
     this.steer(i, tx, tz, sprint);
+    // Round the tree that stands in the way.
+    if (this.w.time < this.aside) [i.mx, i.mz] = [-i.mz, i.mx];
     if (dist2(p.x, p.z, this.lastX, this.lastZ) < 0.02 && p.state === 'move') this.stuck++;
     else this.stuck = Math.max(0, this.stuck - 1);
     this.lastX = p.x;

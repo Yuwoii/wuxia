@@ -10,7 +10,7 @@ const check = (name: string, ok: unknown) => {
   if (!ok) failed++;
   console.log(ok ? 'ok  ' : 'FAIL', name);
 };
-const state = (p: Page) => p.evaluate(`(()=>{const q=game.w.player,v=game.stage.view;return {x:q.x,z:q.z,s:q.state,t:q.t,yaw:v.yaw,g:q.grounded,j:q.jumps,herbs:q.herbs}})()`) as Promise<{ x: number; z: number; s: string; yaw: number; g: boolean; j: number; herbs: number }>;
+const state = (p: Page) => p.evaluate(`(()=>{const q=game.w.player,v=game.stage.view;return {x:q.x,z:q.z,s:q.state,t:q.t,yaw:v.yaw,g:q.grounded,w:q.swift,j:q.jumps,herbs:q.herbs}})()`) as Promise<{ x: number; z: number; s: string; yaw: number; w: number; g: boolean; j: number; herbs: number }>;
 const frames = (p: Page, n: number) => p.evaluate(`(()=>{for(let i=0;i<${n};i++)game.frame(1/30)})()`);
 
 const browser = await chromium.launch({ ...BROWSER, args: FLAGS });
@@ -33,6 +33,12 @@ async function touch() {
   await frames(p, 8);
   const b = await state(p);
   check('touch: stick up runs forward', b.z < a.z - 0.8);
+  check('touch: inside the ring is the usual run', b.w === 0);
+  await send('touchMove', [130, 150, 1]);
+  await p.waitForTimeout(400);
+  await frames(p, 6);
+  check('touch: past the ring is the swift step', (await state(p)).w > 0.2);
+  await send('touchMove', [130, 180, 1]);
   // The browser can hand a move over after the call returns, so wait until the page has it.
   await p.evaluate(`addEventListener('pointermove', (e) => { if (e.clientX === 520) window.looked = true; })`);
   await send('touchStart', [130, 180, 1], [420, 150, 2]);
@@ -89,6 +95,22 @@ async function keys() {
   await frames(p, 8);
   const b = await state(p);
   check('keys: W runs forward', b.z < a.z - 0.8);
+  check('keys: one tap of W is the usual run', b.w === 0);
+  await p.keyboard.up('KeyW');
+  await p.keyboard.down('KeyW');
+  await p.keyboard.up('KeyW');
+  await p.keyboard.down('KeyW');
+  await frames(p, 24);
+  check('keys: W twice is the swift step', (await state(p)).w > 0.2);
+  await p.keyboard.up('KeyW');
+  await frames(p, 12);
+  await p.waitForTimeout(350);
+  await p.keyboard.down('KeyW');
+  await p.keyboard.down('ShiftLeft');
+  await frames(p, 24);
+  check('keys: Shift held is the swift step', (await state(p)).w > 0.2);
+  await p.keyboard.up('ShiftLeft');
+  await frames(p, 4);
   await p.keyboard.down('KeyD');
   await frames(p, 8);
   check('keys: D goes right', (await state(p)).x > b.x + 0.3);

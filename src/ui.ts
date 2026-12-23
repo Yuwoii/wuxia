@@ -1,5 +1,6 @@
 import { TRIALS } from './sim/trials';
 import { twistOf } from './sim/twists';
+import { WAYS } from './sim/ways';
 import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
@@ -55,6 +56,7 @@ const html = /* html */ `
   <label>Sound <input type="range" class="volume" min="0" max="1" step="0.05"></label>
   <label>Camera speed <input type="range" class="speed" min="0.3" max="2.2" step="0.1"></label>
   <label>Invert up and down <input type="checkbox" class="invert"></label>
+  <label>More time to deflect <input type="checkbox" class="ease"></label>
   <label>Damage numbers <input type="checkbox" class="numbers-on"></label>
   <label>Picture <select class="quality"><option value="auto">Automatic</option><option value="low">Fast</option><option value="high">Fine</option></select></label>
   <div class="list"><kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look</span><kbd>Left click</kbd><span>Strike</span><kbd>Right click</kbd><span>Guard, or C</span>
@@ -68,6 +70,8 @@ export interface Settings {
   volume: number;
   speed: number;
   invert: boolean;
+  /** More time to deflect. On from the start where fingers cover the screen. */
+  ease: boolean;
   /** Damage numbers over enemies. */
   numbers: boolean;
   quality: 'auto' | 'low' | 'high';
@@ -194,6 +198,7 @@ export class Interface {
     bind('.volume', 'volume', (e) => Number(e.value));
     bind('.speed', 'speed', (e) => Number(e.value));
     bind('.invert', 'invert', (e) => e.checked);
+    bind('.ease', 'ease', (e) => e.checked);
     bind('.numbers-on', 'numbers', (e) => e.checked);
     bind('.quality', 'quality', (e) => e.value as Settings['quality']);
     this.device();
@@ -360,7 +365,7 @@ export class Interface {
           if (e.step === 'tier') {
             const { tier } = place(e.rank);
             this.$('.climbed').classList.remove('on');
-            this.words('', TIERS[tier].name, `${TIERS[tier].says} Might ${count(shown(e.rank - 1))} to ${count(shown(e.rank))}.`, 6, TIERS[tier].han, `第${'一二三四五六七八九十'[tier] ?? (tier === 19 ? '二十' : `十${'一二三四五六七八九'[tier - 10]}`)}階`);
+            this.words('', TIERS[tier].name, `${TIERS[tier].says} Might ${count(shown(e.rank - 1))} to ${count(shown(e.rank))}.${WAYS.some((x) => x.tier === tier) ? ` A way opens for your ${WAYS.find((x) => x.tier === tier)!.move}.` : ''}`, 6, TIERS[tier].han, `第${'一二三四五六七八九十'[tier] ?? (tier === 19 ? '二十' : `十${'一二三四五六七八九'[tier - 10]}`)}階`);
           } else this.climb(e.rank, e.step === 'level');
           break;
         case 'gate': this.words('', `You stand before ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'Sit at any shrine to break through. Nothing you gather is lost', 4, WORDS.storm); break;
@@ -458,8 +463,8 @@ export class Interface {
     const next = realm ? `${REALMS[p.realm + 1]?.name ?? ''} ${REALM_LORE[p.realm + 1]?.han ?? ''}` : `${tier.name} ${tier.han}`;
     text('.rank em', p.glow > 0 ? `Essence 精氣: fights teach ×${GLOW.share}` : share < 1 ? `Next: ${next}` : `Ready for ${next}`);
     this.$('.rank').classList.toggle('gate', w.gateReady || w.canBreakThrough);
-    this.$('.rank b').hidden = !w.points;
-    text('.rank b', String(w.points));
+    this.$('.rank b').hidden = !(w.points || w.waysWaiting);
+    text('.rank b', w.waysWaiting ? '道' : String(w.points));
     if (this.climbedLeft > 0 && (this.climbedLeft -= dt) <= 0) this.$('.climbed').classList.remove('on');
     for (const n of this.numbers) {
       n.left -= dt;

@@ -264,12 +264,21 @@ h1 { font-size: clamp(38px, 8.6vmin, 88px); font-weight: 400; line-height: 1.02;
 .vessel ul { list-style: none; padding: 0; font-size: 14px; line-height: 1.3; color: var(--ink-soft); }
 .vessel .on { color: var(--ink); }
 .vessel li.on::before { content: '● '; color: var(--red); font-size: 10px; vertical-align: 2px; }
-.vessel span:last-child { display: grid; gap: 6px; align-content: start; }
+.vessel .add { display: grid; gap: 6px; align-content: start; }
 .vessel button, .dial button { min-width: 46px; min-height: 44px; border: 0; border-radius: 4px 10px 5px 9px; background: var(--ink); color: var(--paper); }
 .vessel.shut { opacity: .6; }
 .row.small { margin-top: 8px; }
 .row.small button { font-size: 16px; padding: 10px 16px; min-height: 44px; }
 .dial { display: flex; gap: 8px; align-items: center; margin: 12px 0 8px; }
+.vessel .link { margin-top: 7px; width: 100%; background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(28 27 32 / .3); }
+.vessel .link[aria-pressed='true'] { background: var(--red); color: var(--paper); box-shadow: none; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.way { background: var(--paper-deep); border-radius: 5px 13px 6px 11px; padding: 11px 13px; font-size: 16px; min-width: 0; }
+.way > .zh, .way > div > .zh { font-size: 21px; color: var(--red); }
+.way small { display: block; }
+.way .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.way ul { list-style: none; padding: 0; font-size: 14.5px; line-height: 1.35; }
+.way.shut { opacity: .6; }
 .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 7px; margin: 10px 0 6px; }
 .rules button { position: relative; min-height: 58px; padding: 7px 6px 6px; border: 0; border-radius: 4px 10px 5px 9px; background: none; box-shadow: inset 0 0 0 1px rgb(28 27 32 / .3); color: var(--ink); line-height: 1.2; }
 .rules button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
@@ -280,7 +289,7 @@ h1 { font-size: clamp(38px, 8.6vmin, 88px); font-weight: 400; line-height: 1.02;
 .dial div { flex: 1; text-align: center; min-width: 0; }
 .dial strong { font-weight: 400; font-size: 20px; display: block; }
 @media (max-width: 640px) {
-  .vessels { grid-template-columns: 1fr; }
+  .vessels, .ways { grid-template-columns: 1fr; }
   .treasure { grid-template-columns: 26px repeat(5, 1fr); gap: 4px; }
   .tier small { font-size: 11.5px; hyphens: auto; }
   .climbed { top: 39%; }
