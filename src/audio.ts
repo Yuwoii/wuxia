@@ -3,12 +3,14 @@ import { Bus, filter, Synth, type ShotOptions } from './audio/synth';
 import { riverAt, TOWER, TOWN } from './sim/farbank';
 import { STICK, STUDIO, WAYHOUSE, WELL } from './sim/inkstone';
 import { LAKE, PEAK, VILLAGE, type Deck, type EnemyKind, type Region } from './sim/level';
+import { MASTERS } from './lore/masters';
+import { isMaster, type ManualId } from './sim/duels';
 import { clamp, dist2, lerp, smooth } from './sim/math';
 import { deckHeight } from './sim/terrain';
 import { ART, COMBO, ECHO, FINISH, FLASH, PAINT, REALMS, RIDE, RISE } from './sim/tuning';
 import type { Enemy, GameEvent, Painted, Strike } from './sim/types';
 import { WATER, type World } from './sim/world';
-import { stride } from './view/poses';
+import { bound } from './view/poses';
 import { FALL } from './view/scenery';
 
 /** Turns what happens in the game into sound. Instruments are in audio/synth, the music in audio/score. */
@@ -154,6 +156,8 @@ export class Sound {
     synth.want('chime', ...[10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 8, 9].map(midi));
     synth.want('pipa', ...[0, 3, 15].map(midi));
     synth.want('culm', 0, 1, 2);
+    synth.want('rustle', 0, 1);
+    synth.want('broom', 0, 1);
     synth.want('qing', midi(15));
 
     [this.wind, this.windTone] = this.weather('bandpass', 380, 0.7);
@@ -304,7 +308,12 @@ export class Sound {
           if (struck === 'moth') this.one('flutter', 2, at, 0.35, { rate: 1.2 });
           else if (struck === 'husk') this.one('lamp', 2, at, 0.5, { rate: 1.3 });
           else if (struck) this.inked(struck, e.killed, at, t);
-          if (e.killed) this.one('burst', 1, at, struck === 'moth' ? 0.4 : 0.6, { at: t + 0.04, wet: 0.2, rate: struck === 'moth' ? 1.4 : 1 });
+          if (e.killed && struck && isMaster(struck)) {
+            // Down on one knee, and nobody is hurt.
+            this.one('cloth', 2, at, 0.4, { at: t + 0.1, rate: 0.75 });
+            this.one('drum', 1, at, 0.5, { rate: 0.8, wet: 0.35 });
+            this.dip(0.2, 1);
+          } else if (e.killed) this.one('burst', 1, at, struck === 'moth' ? 0.4 : 0.6, { at: t + 0.04, wet: 0.2, rate: struck === 'moth' ? 1.4 : 1 });
           // The light inside goes out.
           if (e.killed && (struck === 'husk' || struck === 'moth')) this.one('snuff', 1, at, 0.4, { at: t + 0.12, wet: 0.2 });
           break;
@@ -500,8 +509,45 @@ export class Sound {
         case 'talk':
           // The night watchman is never without his clapper.
           if (e.name.startsWith('Rong')) for (const at of [0, 0.3]) this.one('culm', 1, HERE, 0.3, { at: t + at, wet: 0.12 });
-          else this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.24, 'pipa');
+          else {
+            const master = MASTERS.find((m) => m.name === e.name);
+            if (master) this.greet(master.id as ManualId, t);
+            else this.pluck([5 + Math.floor(Math.random() * 4)], t, 0, 0.24, 'pipa');
+          }
           break;
+        case 'duel':
+          // A bow with fist and palm, the clapper, and the first question.
+          this.score.hold(1.5);
+          this.one('cloth', 2, HERE, 0.3, { rate: 0.85 });
+          for (const at of [0.35, 0.6]) synth.shot(fx, 'block', 0, { at: t + at, gain: 0.3, rate: 0.85, wet: 0.3 });
+          synth.shot(fx, 'daluo', 0, { at: t + 0.85, gain: 0.45, wet: 0.35 });
+          synth.shot(fx, 'gong', 0, { at: t + 0.85, gain: 0.3, rate: 1.1, wet: 0.4 });
+          break;
+        case 'duelWon':
+          // Paper changes hands.
+          synth.shot(fx, 'brush', 1, { gain: 0.3, rate: 2.2, wet: 0.2 });
+          this.score.handOver(fx, e.id as ManualId, e.first);
+          break;
+        case 'duelLost':
+          // No gong for this. The question is asked again, a little lower, by somebody who is smiling.
+          this.score.hold(5);
+          this.one('cloth', 2, HERE, 0.3, { rate: 0.8 });
+          synth.shot(fx, 'muyu', 0, { at: t + 0.35, gain: 0.35, wet: 0.35 });
+          this.pluck([5, 5, 7, 8, 7], t + 0.6, 0.24, 0.3);
+          this.pluck([5, 3], t + 1.95, 0.3, 0.34);
+          break;
+        case 'sweep':
+          // Once round, like a carrying pole.
+          this.one('sweep', 2, HERE, 0.4, { rate: 0.72, wet: 0.12 });
+          this.one('culm', 3, HERE, 0.22, { rate: 0.7 });
+          break;
+        case 'leaves': {
+          const at = this.hear(w, e.x + Math.sin(e.yaw) * 4, e.z + Math.cos(e.yaw) * 4);
+          this.one('broom', 2, at, 0.6, { rate: 0.8, wet: 0.25 });
+          this.one('rustle', 2, at, 0.3, { rate: 1.6, wet: 0.25 });
+          synth.swell(fx, t, 0.26, 700, 2700, 0.9, 0.4 * at.gain, at.pan);
+          break;
+        }
         case 'read':
           // One harmonic of the qin. Words that are new are answered by a bell stone and the open string.
           if (!e.first) {
@@ -737,7 +783,8 @@ export class Sound {
     const loud = Math.sqrt(at.gain);
     if (e.attack?.heavy) {
       synth.shot(fx, 'bright', 0, { gain: 0.3 * loud, rate: 0.8, pan: at.pan, wet: 0.15 });
-    } else if (e.kind === 'wolf') this.one('growl', 1, at, 0.75);
+    } else if (isMaster(e.kind)) this.masterWarning(e.kind, e.attack?.name ?? '', windup, loud, at, t);
+    else if (e.kind === 'wolf') this.one('growl', 1, at, 0.75);
     else if (KINDS_WITH_BLADES.includes(e.kind)) synth.shot(fx, 'chime', midi(12), { gain: 0.24 * loud, rate: 1.5, pan: at.pan });
     else if (e.kind === 'archer') synth.tone(omens, t, windup, 160, 330, 0.12 * loud, 'sawtooth', windup * 0.5, at.pan);
     else if (e.kind === 'wraith') synth.tone(omens, t, windup, 880, 1318, 0.14 * loud, 'sine', windup * 0.6, at.pan);
@@ -794,6 +841,57 @@ export class Sound {
     synth.swell(omens, t, seconds, huge ? 300 : 700, huge ? 1300 : 3400, 2.2, 0.95 * loud, at.pan);
   }
 
+  /** One short phrase on the instrument that a master will fight to. */
+  private greet(id: ManualId, t: number) {
+    const { synth, fx } = this;
+    const say = (voice: 'suona' | 'xiao' | 'fiddle', gain: number) => synth.line(fx, voice, t, [{ at: 0, dur: 0.16, midi: midi(8) }, { at: 0.16, dur: 0.55, midi: midi(10) }], gain);
+    if (id === 'leisandan') say('suona', 0.2);
+    else if (id === 'kuzhu') say('xiao', 0.12);
+    else if (id === 'yanjiu') this.pluck([8, 10, 12], t, 0.07, 0.24, 'pipa');
+    else if (id === 'liuwuxian') this.pluck([8, 10], t, 0.3, 0.2, 'float');
+    else say('fiddle', 0.24);
+  }
+
+  /** What tells one master's blow from another's before it falls. */
+  private masterWarning(id: ManualId, name: string, windup: number, loud: number, at: Spot, t: number) {
+    const { synth, fx } = this;
+    if (id === 'leisandan') this.one('culm', 3, at, 0.55 * loud, { rate: name === 'load' ? 0.75 : 0.6, wet: 0.12 });
+    else if (id === 'kuzhu') this.one('broom', 2, at, 0.32, { rate: 0.75 / windup });
+    else if (id === 'yanjiu') {
+      // Two blades out of their sheaths. Before a leap they ring upwards.
+      const steps = name === 'leap' ? [13, 15, 17] : name.startsWith('slash') ? [15] : [13, 13];
+      steps.forEach((n, i) => synth.shot(fx, 'chime', midi(n), { at: t + i * 0.09, gain: 0.2 * loud, rate: 1.5, pan: at.pan }));
+    } else if (id === 'liuwuxian') {
+      // He listens. The long draw is one low string, pulled.
+      if (name === 'draw') synth.shot(fx, 'qin', midi(0), { gain: 0.6 * loud, glide: -5, pan: at.pan, wet: 0.3 });
+      else synth.shot(fx, 'float', midi(name === 'note' ? 13 : 10), { gain: 0.2 * loud, pan: at.pan, wet: 0.3 });
+    } else this.one('brush', 2, at, 0.36, { rate: 0.75 / windup, wet: 0.15 });
+  }
+
+  private masterStrike(id: ManualId, name: string, s: Strike, at: Spot) {
+    const round = s.shape === 'circle';
+    if (round) this.one('boom', 1, at, s.heavy ? 0.9 : 0.45, { rate: s.heavy ? 0.9 : 1.3, wet: 0.15 });
+    if (id === 'leisandan') {
+      if (!round) this.one('sweep', 2, at, 0.6, { rate: 0.7 });
+      this.one('wood', 3, at, 0.7, { rate: 0.6, wet: 0.12 });
+    } else if (id === 'kuzhu') {
+      this.one('broom', 2, at, 0.75, { rate: 1.15, wet: 0.15 });
+      this.one('sweep', 2, at, 0.4, { rate: name === 'gust' ? 0.75 : 1.05 });
+    } else if (id === 'yanjiu') {
+      this.one('swish', 3, at, 0.6, { rate: 1.15 });
+      // The other hand is never far behind.
+      this.one('swish', 3, at, 0.45, { at: this.ctx!.currentTime + 0.05, rate: 1.35 });
+      if (name === 'cord') this.one('steel', 2, at, 0.14, { rate: 1.6, wet: 0.2 });
+    } else if (id === 'liuwuxian') {
+      this.one('sweep', 1, at, 0.4, { rate: 1.45 });
+      this.one('steel', 2, at, name === 'draw' ? 0.26 : 0.12, { rate: 1.2, wet: 0.45 });
+      if (name === 'hush') this.synth.shot(this.fx, 'zhong', midi(3), { gain: 0.5 * at.gain, pan: at.pan, wet: 0.5 });
+    } else {
+      this.one('brush', 2, at, 0.85, { rate: name === 'heng' ? 1 : 1.5, wet: 0.2 });
+      this.one('sweep', 2, at, 0.35, { rate: 0.85 });
+    }
+  }
+
   private strike(s: Strike, w: World) {
     const at = this.hear(w, s.x, s.z);
     if (s.kind === 'lightning') {
@@ -808,7 +906,12 @@ export class Sound {
       this.dip(0.6, 0.2);
       return;
     }
-    const kind = w.enemies.find((e) => e.id === s.owner)?.kind;
+    const by = w.enemies.find((e) => e.id === s.owner);
+    const kind = by?.kind;
+    if (kind && isMaster(kind)) {
+      this.masterStrike(kind, by!.attack?.name ?? '', s, at);
+      return;
+    }
     if (kind && this.lampStrike(kind, s, at)) return;
     if (s.owner === -2 || (kind && w.region.id === 'inkstone')) {
       this.inkStrike(kind, w.enemies.find((e) => e.id === s.owner)?.attack?.name ?? '', s, at);
@@ -1158,8 +1261,7 @@ export class Sound {
       this.howl ??= this.weather('bandpass', 560, 11);
       this.nextIce = now + 8;
     }
-    if (id === 'valley') synth.want('rustle', 0, 1);
-    else this.nextWatch = now + 30 + Math.random() * 20;
+    if (id !== 'valley') this.nextWatch = now + 30 + Math.random() * 20;
     if (id !== 'farbank') return;
     synth.want('temple');
     for (const [name, n] of [['plank', 3], ['lamp', 2], ['creak', 2], ['cricket', 3], ['frog', 2], ['owl', 1], ['ember', 2], ['iron', 1], ['flutter', 2], ['snuff', 1], ['hollow', 1], ['fall', 3]] as [string, number][]) synth.want(name, ...Array.from({ length: n }, (_, i) => i));
@@ -1185,7 +1287,7 @@ export class Sound {
     if (p.state === 'move' && p.grounded && flat > 0.6) {
       // The same stride as the walk that is drawn, which has two steps in it.
       const pace = clamp((flat - 4.2) / 3.6, 0, 1);
-      this.stride += (2 * dt * flat) / stride(flat);
+      this.stride += (2 * dt * flat) / bound(flat);
       if (this.stride >= 1) {
         this.stride %= 1;
         this.footstep(w, lerp(0.13, 0.22, pace));
@@ -1426,10 +1528,11 @@ export class Sound {
     }
     if (p.hp < REALMS[p.realm].hp * 0.3) heat += 0.3;
     return {
-      mood: p.state === 'dead' ? 'still' : w.boss ? 'boss' : w.tribulation ? 'storm' : w.inCombat ? 'fight' : 'calm',
+      mood: p.state === 'dead' ? 'still' : w.duel ? (w.duel.won < 0 ? 'duel' : 'still') : w.boss ? 'boss' : w.tribulation ? 'storm' : w.inCombat ? 'fight' : 'calm',
       place: this.place(w),
       heat: Math.min(1, heat),
-      phase: w.boss?.phase ?? 0,
+      phase: w.duel ? Number(w.duel.enemy.hp < w.duel.enemy.maxHp / 2) : w.boss?.phase ?? 0,
+      master: w.duel?.master.id as ManualId | undefined,
       storm: w.tribulation ? w.tribulation.t / w.tribulation.dur : 0,
       whole: w.fallen.has(w.region.id),
       region: w.region.id,

@@ -286,6 +286,16 @@ const BAKES: Record<string, Bake> = {
     }
     return d;
   },
+  /** A bamboo broom across a stone path, with what lies on it. */
+  broom: (r, v) => {
+    const d = blank(r, 0.62);
+    hiss(d, r, 0.55, 1.2, 0.8, (k) => (1500 + v * 250) * (1 + 1.3 * Math.sin(Math.PI * k)), swell(0.3, 1.5));
+    for (let i = 0; i < 34; i++) {
+      const k = Math.random();
+      hiss(d, r, 0.012 + Math.random() * 0.02, 1.3 * Math.sin(Math.PI * Math.min(1, k * 1.2)), 2, () => 1700 + Math.random() * 3300, decay(3), 0.02 + k * 0.5);
+    }
+    return d;
+  },
   chime: (r, m) => {
     const d = blank(r, 1.6);
     const f = hz(m);
