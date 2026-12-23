@@ -101,6 +101,45 @@ on the south side, and the Unlit Tower, where the last region's boss is the lamp
 4. Enemies and boss. Done with first-guess numbers: snuffer, moth, husk and the Last Lamplighter. phish left the choice of
    enemies to Claude on 2026-12-23. Balance still waits for a person's hands.
 
+## The third region: the Inkstone
+
+*Proposed by Claude on 2026-12-23. phish has not chosen it yet.*
+
+**Premise.** The gorge's river comes down from a black lake in the mountains: the painter's inkstone, where every line in
+the scroll was wet once. The last stick of ink stands in the middle of it. The painter left long ago, but a light still
+burns in the studio, and somebody is grinding ink.
+
+**How it follows.** The abbot rubbed out, the lamplighter stopped. The third one copies. He has traced every stroke the
+painter made and has never drawn one of his own, and what fades below is what he copied until it wore through.
+
+**Why it feels different.** A winter night with a full moon, blue and white with a black lake. The valley is climbed and the
+gorge is crossed. This one is a bowl: climbed slowly on one side and then slid down, very fast.
+
+**Flight is not a shortcut.** The wind above the snow throws a sword down, so it only skims a few metres over the ground.
+It cannot cross a crack or climb a wall. When the boss falls the storm ends, and the whole region can be flown over.
+
+| Realm | Gained at | New movement | New technique | Opens |
+|---|---|---|---|---|
+| 7. Wild Goose | Shoulder Shrine | ride the sword downhill, gather speed and leap from it | to be decided | the crack before the studio |
+| 8. First Line | Studio Shrine | see the painter's sketch, and stand on what was drawn but never inked | to be decided | the sketched stairs up the ink stick |
+
+**Enemies**
+
+| Enemy | Idea |
+|---|---|
+| Draft | A swordsman of outlines. A blade passes through him, except while he strikes |
+| Blot | Rises from the lake, and splits in two when cut. A burst washes both away |
+| Seal bearer | Slow and huge, stamps square red marks that stay hot for a while |
+| The Copyist (boss) | Fights with the player's own moves: first the valley's, then the gorge's. In the last phase he draws a stroke of his own for the first time |
+
+**The way through.** Landing, wayhouse, lake shore, the long slope to the Shoulder Shrine, down it and over the crack to the
+painter's terrace, and up to the flat top of the ink stick, where the Copyist waits.
+
+**Order of work**
+
+1. Land and light. Done as a rough, with a first person to talk to. No way there for players yet.
+2. Once phish has kept or changed the idea: the two realms, then enemies, then the boss, then the boat from the gorge.
+
 ## Risks
 
 | Risk | Answer |

@@ -3,7 +3,7 @@ import { dist2, fbm, lerp, makeRng, smooth } from './math';
 /** What a region is made of, and everything placed by hand in the first one. In metres. North is -z. */
 
 export interface Region {
-  id: 'valley' | 'farbank';
+  id: 'valley' | 'farbank' | 'inkstone';
   name: string;
   /** Shown under the name on arrival. */
   motto: string;

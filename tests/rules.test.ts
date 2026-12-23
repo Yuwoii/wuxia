@@ -103,22 +103,22 @@ describe('fighting', () => {
   it('breaks a held guard when heavy', () => expect(blow(() => ({ guard: true }), true)).toBe(30));
 });
 
-describe('the far bank', () => {
-  /** Follows a path on foot, without a jump, and returns how close it came to the end. */
-  const walk = (w: World, path: [number, number][]) => {
-    const p = w.player;
-    put(w, path[0][0], path[0][1]);
-    for (const [x, z] of path.slice(1)) {
-      for (let t = 0; t < 40 && Math.hypot(x - p.x, z - p.z) > 1.5; t += TICK) {
-        const d = Math.hypot(x - p.x, z - p.z);
-        only(w);
-        w.step({ ...idleInput(), mx: (x - p.x) / d, mz: (z - p.z) / d, sprint: true });
-      }
+/** Follows a path on foot, without a jump, and returns how close it came to the end. */
+const walk = (w: World, path: [number, number][]) => {
+  const p = w.player;
+  put(w, path[0][0], path[0][1]);
+  for (const [x, z] of path.slice(1)) {
+    for (let t = 0; t < 40 && Math.hypot(x - p.x, z - p.z) > 1.5; t += TICK) {
+      const d = Math.hypot(x - p.x, z - p.z);
+      only(w);
+      w.step({ ...idleInput(), mx: (x - p.x) / d, mz: (z - p.z) / d, sprint: true });
     }
-    const [x, z] = path[path.length - 1];
-    return Math.hypot(x - p.x, z - p.z);
-  };
+  }
+  const [x, z] = path[path.length - 1];
+  return Math.hypot(x - p.x, z - p.z);
+};
 
+describe('the far bank', () => {
   it('can be walked from the landing to the tower and over both bridges by anyone', () => {
     const w = start({ region: 'farbank' });
     const [river, terraces, heights, south] = w.region.paths;
@@ -172,6 +172,34 @@ describe('the far bank', () => {
     expect(new World(1, w.toSave()).region.id).toBe('farbank');
     w.travel('valley');
     expect(w.player.z).toBeCloseTo(192, 0);
+  });
+});
+
+describe('the Inkstone', () => {
+  const w = start({ region: 'inkstone', realm: 1 });
+
+  it('can be walked from the landing to the shoulder, to the lake, and along the terrace', () => {
+    for (const path of w.region.paths) expect(walk(w, path), `from ${path[0]}`).toBeLessThan(2);
+  });
+
+  it('stands everything on dry ground', () => {
+    for (const s of [...w.region.npcs, ...w.region.props, ...w.region.shrines, ...w.region.herbs]) expect(w.floor(s.x, s.z, 90), `${'kind' in s ? s.kind : s.id} at ${s.x}`).toBeGreaterThan(0.4);
+  });
+
+  it('parts the shoulder from the terrace by a crack too wide to leap', () => {
+    const p = w.player;
+    for (const [x, z] of [[150, -100], [130, -92], [176, -112]]) {
+      put(w, x, z);
+      expect(p.y).toBeGreaterThan(30);
+      let fell = false;
+      run(w, 9, (t) => {
+        fell ||= p.y < 5;
+        // Until the fall, there must be no footing beyond.
+        if (!fell && p.grounded) expect(p.x * 0.67 + (p.z + 10) * 0.74, `from ${x},${z}`).toBeGreaterThan(0);
+        return { mx: -0.6, mz: -0.8, sprint: true, jump: Math.floor(t * 60) % 14 === 0, jumpHeld: true };
+      });
+      expect(fell, `from ${x},${z}`).toBe(true);
+    }
   });
 });
 

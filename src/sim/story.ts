@@ -89,6 +89,8 @@ export function objective(w: World): Objective | null {
     const dark = (w.region.beacons ?? []).filter((b) => !w.litBeacons.has(b.id) && w.player.realm >= (need[b.id] ?? 0)).sort((a, b) => a.id - b.id)[0];
     return dark ? { text: dark.id === 3 ? 'Step from lamp to lamp, up to the Bell Beacon' : dark.id === 4 ? 'Paint your way up to the Tower Beacon' : `Light the ${dark.name} and paint back the sky`, x: dark.x, y: w.beaconBase(dark) + 3, z: dark.z } : w.fallen.has('farbank') ? null : { text: 'Face the one who let the tower go dark', x: w.region.arena!.x, y: w.region.arena!.top, z: w.region.arena!.z };
   }
+  // Nothing to do there yet.
+  if (w.region.id === 'inkstone') return null;
   if (w.bossDown) {
     const { ferry } = w.region;
     return w.litBeacons.size ? null : { text: 'Take the ferry to the far bank', x: ferry.x, y: w.terrain.height(ferry.x, ferry.z), z: ferry.z };

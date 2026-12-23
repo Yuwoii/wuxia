@@ -10,6 +10,8 @@ export interface Mood {
   skyTop: [number, number, number];
   cloud: [number, number, number];
   sunInk: [number, number, number];
+  /** Light around the sun. Without it, a warm share of the sun's own colour. */
+  sunGlow?: [number, number, number];
   sunAt: [number, number, number];
   sunSize: number;
   sunLight: string;
@@ -51,12 +53,18 @@ export const MOODS: Record<Region['id'], Mood> = {
     grass: '#a39463', moss: '#7d7a55', dry: '#c99a58', rock: '#8a807a', earth: '#b8a383', sand: '#b3a48c', cap: '#d8bd86', tufts: ['#9a8450', '#c78f4a'], needles: '#4b5247',
     blossom: ['#a32a18', '#d1542a', '#e5933f'], shallow: [0.36, 0.33, 0.33], deep: [0.075, 0.1, 0.145], margin: [0.42, 0.36, 0.35], dusk: true,
   },
+  inkstone: {
+    mist: '#53678c', haze: [0.0032, 0.0023], skyTop: [0.03, 0.045, 0.1], cloud: [0.14, 0.18, 0.27], sunInk: [0.93, 0.92, 0.84], sunGlow: [0.16, 0.2, 0.28],
+    sunAt: [-0.5, 0.42, -0.76], sunSize: 0.07, sunLight: '#c6d8ff', sunPower: 2.1, sunFrom: [-66, 80, -56], skyLight: '#9db2d8', groundLight: '#3f4c6c', skyPower: 1.3,
+    grass: '#d3dbe6', moss: '#bccadb', dry: '#e4e8ec', rock: '#5d6470', earth: '#a3adbd', sand: '#7f8a9c', cap: '#dde4ee', tufts: ['#77787a', '#a3947a'], needles: '#2f4146',
+    blossom: ['#a3161c', '#cf3436', '#e8787a'], shallow: [0.05, 0.055, 0.075], deep: [0.006, 0.007, 0.012], margin: [0.3, 0.34, 0.44], dusk: true,
+  },
 };
 
 const vec = () => ({ value: new THREE.Vector3() });
 /** What the sky and the water take from the mood. */
 export const moodUniforms = {
-  uSkyTop: vec(), uCloud: vec(), uSunInk: vec(), uSunAt: vec(), uSunSize: { value: 0.064 }, uShallow: vec(), uDeep: vec(),
+  uSkyTop: vec(), uCloud: vec(), uSunInk: vec(), uSunGlow: vec(), uSunAt: vec(), uSunSize: { value: 0.064 }, uShallow: vec(), uDeep: vec(),
   /** 0..1, how much of the sky is painted. The rest is bare paper. */
   uPainted: { value: 1 },
 };
@@ -66,6 +74,7 @@ export function setMood(m: Mood, mist: THREE.Color) {
   moodUniforms.uSkyTop.value.set(...m.skyTop);
   moodUniforms.uCloud.value.set(...m.cloud);
   moodUniforms.uSunInk.value.set(...m.sunInk);
+  moodUniforms.uSunGlow.value.set(...(m.sunGlow ?? ([m.sunInk[0] * 0.226, m.sunInk[1] * 0.667, m.sunInk[2] * 0.286] as const)));
   moodUniforms.uSunAt.value.set(...m.sunAt).normalize();
   moodUniforms.uSunSize.value = m.sunSize;
   moodUniforms.uShallow.value.set(...m.shallow);

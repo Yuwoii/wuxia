@@ -5,7 +5,8 @@ import type { Shot, Strike } from '../sim/types';
 import type { World } from '../sim/world';
 import { swordGeometry } from './figure';
 import { GOLD, INK, inkMaterial, PAPER, shared, VERMILION } from './ink';
-import { FALL, glowTexture } from './scenery';
+import { glowTexture } from './marks';
+import { FALL } from './scenery';
 import { limb, paint } from './shapes';
 
 const rand = makeRng(99);
@@ -523,14 +524,15 @@ export class Effects {
     const p = this.w.player;
     this.leafWait -= dt;
     if (this.leafWait > 0) return;
-    this.leafWait = 0.22;
+    const winter = this.w.region.id === 'inkstone';
+    this.leafWait = winter ? 0.03 : 0.22;
     if (FALL && this.w.region.id === 'valley' && Math.hypot(p.x - FALL.x, p.z - FALL.z) < 130) {
       // Spray where the waterfall strikes the lake.
       for (let i = 0; i < 2; i++) this.drops.add({ x: FALL.x - 1 + spread(1.5), y: 0.6, z: FALL.z + spread(FALL.width * 0.6), vx: -1 - rand(), vy: 1 + rand() * 1.6, vz: spread(1.4), size: 3 + rand() * 2, grow: 1.4, life: 1.8, color: PAPER, alpha: 0.5, kind: 1, drag: 0.8, spin: spread(0.4) });
     }
     const deep = this.w.forest(p.x, p.z);
-    const color = this.w.tribulation ? INK : p.y > 100 ? PAPER : deep > 0.4 ? new THREE.Color('#7f9468') : new THREE.Color('#dd9a90');
-    this.drops.add({ x: p.x + spread(16), y: p.y + 3 + rand() * 7, z: p.z + spread(16), vx: 1.2 + rand(), vy: -0.6, vz: 0.8, size: 0.16 + rand() * 0.08, life: 5.5, fall: 0.22, drag: 0.25, color, alpha: 0.85, kind: 2, spin: 1 + rand() * 2 });
+    const color = this.w.tribulation ? INK : winter || p.y > 100 ? PAPER : deep > 0.4 ? new THREE.Color('#7f9468') : new THREE.Color('#dd9a90');
+    this.drops.add({ x: p.x + spread(16), y: p.y + 3 + rand() * 7, z: p.z + spread(16), vx: 1.2 + rand(), vy: -0.6, vz: 0.8, size: (winter ? 0.09 : 0.16) + rand() * 0.08, life: 5.5, fall: winter ? 0.5 : 0.22, drag: 0.25, color, alpha: 0.85, kind: 2, spin: 1 + rand() * 2 });
     if (this.w.canBreakThrough && !this.w.tribulation) this.drops.add({ x: p.x + spread(0.6), y: p.y + rand() * 1.5, z: p.z + spread(0.6), vy: 1.2, size: 0.14, life: 1.1, color: GOLD, drag: 0.5 });
   }
 

@@ -12,8 +12,11 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   once the abbot has fallen. It has five beacons, three shrines, two realms, three enemies and a boss.
   Open it with `game.load({ realm: 3, region: 'farbank' })` on the test page.
 
+- A third region, the Inkstone, exists only as rough land, and players cannot get there. phish has not chosen it yet. Open it
+  with `game.load({ realm: 3, region: 'inkstone', bossDown: true })`. Its realms, enemies, boss and low sky are only planned.
+
 ## Regions
-- `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge.
+- `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge, `src/sim/inkstone.ts` the Inkstone.
 - `World.land` has the ground, the solids and the bamboo of the current region. `World.travel(id)` changes it.
   `main.ts` answers the `travel` event with a new `Stage`.
 - In the gorge a realm ends by beacons lit, not by essence (`Shrine.beacons`, `World.fullness`), so nobody can get stuck.
@@ -21,7 +24,8 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   lays a bridge and leans it towards a rock near the line of sight, `PAINT` has its numbers.
 - The Bell Beacon needs Echo Step and the Tower Beacon needs Open Hand. A small `Beacon.r` over the terraces and
   `Region.ceiling` keep flight from passing over both. The tests check it, so rerun them after moving any rock or beacon.
-- `src/view/mood.ts` holds each region's light and colours, and `src/view/gorge.ts` what only the gorge has.
+- `src/view/mood.ts` holds each region's light and colours, `src/view/gorge.ts` what only the gorge has, and
+  `src/view/winter.ts` what only the Inkstone has. `snow: true` on a material whitens whatever faces up.
 - A boss fight is `Region.arena` plus its kind in `ENEMIES`. `World.fallen` holds the regions whose boss is beaten.
 - Regression check for the valley: `npm run playtest 1 steady` must still say 9.0m, 67 kills, 3 deaths,
   unless rules or balance were changed on purpose.
@@ -39,6 +43,6 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - `npm run playtest 3 steady` reports times and deaths. Use `novice`, `steady` or `master`, and `-v` for a trace.
 - `npx tsx tools/gorge.ts 3 steady` plays the gorge from the landing to its boss. Steady and master bots win at the first
   try in about 7 minutes, novices in 1 to 4 tries.
-- `npx tsx tools/tour.ts spots [low]` photographs sixteen places in the valley, and `gorge` thirteen in the gorge, and says what each costs to draw.
+- `npx tsx tools/tour.ts spots [low]` photographs sixteen places in the valley, and `gorge` thirteen in the gorge, `inkstone` nine in the Inkstone, and says what each costs to draw.
 - `dist/index.html?test` exposes `window.game` with `load`, `play`, `skip` and `frame`. `tools/shots.ts` opens it in
   Chromium. Add `&low` for the phone settings.

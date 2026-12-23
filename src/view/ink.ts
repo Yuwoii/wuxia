@@ -99,6 +99,8 @@ export interface InkOptions {
   wash?: number;
   /** Little upright touches of the brush on level ground, for grass seen from afar. */
   dabs?: boolean;
+  /** Snow lies on whatever faces up. */
+  snow?: boolean;
   emissive?: THREE.ColorRepresentation;
 }
 
@@ -136,6 +138,11 @@ export function inkMaterial(o: InkOptions = {}) {
         gl_Position = projectionMatrix * mvPosition;`);
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>\nvarying vec3 vWorld;\nvarying vec3 vWorldNormal;\nuniform sampler2D uNoise;\n${MIST_GLSL}`)
+      .replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
+        ${o.snow ? `{
+          float drift = texture2D(uNoise, vWorld.xz * 0.11 + vWorld.y * 0.05).g - 0.5;
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.72, 0.78, 0.88), smoothstep(0.42, 0.62, normalize(vWorldNormal).y + drift * 0.5));
+        }` : ''}`)
       .replace('#include <opaque_fragment>', /* glsl */ `
         vec3 n = normalize(vWorldNormal);
         float flatness = clamp(n.y, 0.0, 1.0);
@@ -162,7 +169,7 @@ export function inkMaterial(o: InkOptions = {}) {
         outgoingLight = mistOver(outgoingLight, vWorld, cameraPosition);
         #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => `ink${wind}|${strokes}|${wash}|${o.dabs ?? false}`;
+  m.customProgramCacheKey = () => `ink${wind}|${strokes}|${wash}|${o.dabs ?? false}|${o.snow ?? false}`;
   return m;
 }
 

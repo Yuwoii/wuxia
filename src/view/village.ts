@@ -152,7 +152,7 @@ const MAKERS: Record<PropKind, (lit: boolean) => Parts> = {
 };
 
 /** One mesh for everything, so that a whole village costs one draw call. */
-export function villageProps(t: Terrain, props: Prop[], lit: boolean) {
+export function villageProps(t: Terrain, props: Prop[], lit: boolean, snow = false) {
   const made = new Map<PropKind, THREE.BufferGeometry>();
   const parts: Parts = [];
   for (const p of props) {
@@ -160,7 +160,7 @@ export function villageProps(t: Terrain, props: Prop[], lit: boolean) {
     if (!g) made.set(p.kind, (g = join(MAKERS[p.kind](lit))));
     parts.push(g.clone().rotateY(p.yaw).translate(p.x, t.height(p.x, p.z) - 0.02, p.z));
   }
-  const mesh = new THREE.Mesh(join(parts), inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.26 }));
+  const mesh = new THREE.Mesh(join(parts), inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.26, snow }));
   mesh.castShadow = mesh.receiveShadow = true;
   return mesh;
 }
