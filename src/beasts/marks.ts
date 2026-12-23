@@ -22,7 +22,7 @@ export const COAT = {
   sunk: { hp: 0.005, blow: 0.0028, most: 150 },
   /** What each mark in the coat gives, by its kind. */
   each: { fang: 0.008, hide: 0.007, shadow: 0.009, breath: 0.01, roam: 0.014 },
-  /** From this tier on every grade paints a mark, not only every level, or a coat would take hours to change. */
+  /** From this tier on every grade leaves a mark, not only every level, or a coat would take hours to change. */
   everyGradeFrom: 11,
 };
 

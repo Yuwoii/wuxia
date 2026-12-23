@@ -22,16 +22,20 @@ Three sentences a player needs, and no more:
 
 ## Who you are
 
-*phish chose a real world with the legend of a sword snake on 2026-12-23. It is no longer a painted scroll. This part, and the paragraph on human form, still tell the old story and will be written again once [`LORE.md`](LORE.md) has the new one.*
+The world and its story stand in [`LORE.md`](LORE.md) (a draft, phish has not judged it yet). Here is what it means for a beast.
 
-You wake in a crate on a porter's back. The tag says *glue stock*. The order is sixty years old: the house that sent it has shut its gate, and nobody told the porters. Young Tao feels the crate breathing, and for the first time in his life puts down a load.
-The human story begins with a man who picks one up. This one begins with **the load that was put down**. The nameless porter is about too, always one step behind you, and you meet at dinner.
+**The snake** hatched from the last egg on the peak, which the White had kept cold for seven hundred years. A trapper sold the hatchling as soup, and you wake up in a crate on its way to the cook. Young Tao feels the crate breathing, and for the first time in his life puts down a load.
+You are an ordinary little snake. Whose child you are gives **no bonus and no special form**, and nobody tells you before the ending. Some older snakes know a story and stop halfway.
 
-**Why you climb.** Beasts have no outline, so the white rubbed them out first. The birds went before anybody noticed. Each region is silent until its boss falls. Then you hear them again, frogs, crows, wild geese, **and see none**. A voice is only one coat of ink. So you go on:
-on the blank sheet (tier 5) they leave tracks, from the soot (7) they get shadows, with the glue (8) those shadows no longer fade at dawn, at the inkstone (9) they come to drink and have bodies. The word on the peak is a track that they can follow home.
+The human story begins with a man who picks a load up. This one begins with **the load that was put down**. The nameless porter is about too, always one step behind you, and you meet at dinner.
 
-**The ending.** Same peak, same word, no brush: this time nobody's hair is taken. Tao dots one eye with his thumb, the beast sees the strokes lying on the peak, runs them, and leaves the word as a **track**. Writing was first made from the tracks of birds and beasts. The second eye waits for tier 20.
-There is no fox seductress and no White Snake.
+**Why you climb.** The beasts stopped speaking to people long ago, and since the White came they are silent among each other too. Each region is quiet until its boss falls. Then some of the voices come back: frogs, crows, wild geese. Fox, tiger, spider and bird climb for the same reason. Their old ones knew the great snake of the peak, and remember what people have forgotten.
+
+**The ending** (tier 10). The same way and the same gifts as for people. The scratches in the rock under the sword are a riddle to them and a track to you: the last thing that your parent wrote. The last blow strikes true, and the skin that it cuts is empty, because you have shed.
+The dragon in the sky is **the old snake**, which finishes its own shedding. You do not become one there: the first dragon forms wait at tier 18.
+For the other four beasts this last scene still has to be written, since only the snake reads that track as its parent's.
+
+There is no fox seductress and no White Snake of the lake.
 
 **Why a beast is in each chapter** (tiers 3 to 9) stands in [`kept.csv`](data/beasts/kept.csv). For example: the monks who sweep the peak sweep *your* tracks, and a collector has put his seal on *your* hide.
 
@@ -47,9 +51,9 @@ There is no fox seductress and no White Snake.
 | **Qi** | Use skills, venom, fire and song | +1% skill damage | Skills cost 25% less qi |
 | **Roam** | Find new ground, heights, waters and inscriptions, and hunt far from your last fight | +1.4% qi regained | Each kill restores 3% of your health |
 
-- **A level paints the mark of what you did most.** Always, so the hide tells the truth. Each kind of deed has a weight ([`events.csv`](data/beasts/events.csv)), since a bite is quick and a new shore is rare.
-- **The coat** is your last 50 marks, painted where you can see them. Older ones sink in: +0.5% health and +0.28% damage each, whatever their kind, up to 150 of them. Two patterns can be closed at once, never three. **That is the beast's build,** and it follows you when you change how you fight.
-- **From tier 11 every grade paints a mark,** or changing your mind would take hours up there. At the very top each further level's worth of fighting still paints one.
+- **A level leaves the mark of what you did most.** Always, so the hide tells the truth. Each kind of deed has a weight ([`events.csv`](data/beasts/events.csv)), since a bite is quick and a new shore is rare.
+- **The coat** is your last 50 marks, shown where you can see them. Older ones sink in: +0.5% health and +0.28% damage each, whatever their kind, up to 150 of them. Two patterns can be closed at once, never three. **That is the beast's build,** and it follows you when you change how you fight.
+- **From tier 11 every grade leaves a mark,** or changing your mind would take hours up there. At the very top each further level's worth of fighting still leaves one.
 - **Marks build the coat and nothing else.** Forms ask for one thing you do, never for marks. So nobody plays badly to get a form.
 
 ## Evolution
@@ -158,10 +162,6 @@ The same as data is in [`trail_skills.csv`](data/beasts/trail_skills.csv). Where
 - **Your body makes them yours.** A leap counts as your dodge and a settle as your stillness. So a spider's leap leaves a thread, a tiger in a stance gains strokes, and a snake keeps its coils while it throws. The same Quaking Toad Drop is a different tool in five bodies.
 - **T spends a full bar of intent,** filled as for people. The blow at a kneeling enemy is called Last Stroke for both, and is something else.
 - **After the ending trails cross.** Two finished ones meet in a skill that neither holds: **Still Heart Counter** (Mantis and White Crane, tier 11), **River Overturning Torrent** (Golden Toad and Carp, tier 12), **Wave Treading Step** (Carp and White Crane, tier 13), **Three Strikes of Darkness** (Moth and Cicada, tier 14), **Moving Mountain Charge** (Quill Boar and Ant, tier 15), **Echoing Valley Stance** (Golden Toad and Cicada, tier 16).
-
-**Numbers.** 1x is one basic cut, 10 damage. A skill deals about 2.2 times its qi, damage and half the balance damage added, and less if it does something else as well. All of them are starting values from paper: nobody has played one.
-
-**Numbers.** 1x is one basic cut, 10 damage. A skill deals about 2.2 times its qi, damage and half the balance damage added, and less if it does something else as well. All of them are starting values from paper: nobody has played one.
 
 **Numbers.** 1x is one basic cut, 10 damage. A skill deals about 2.2 times its qi, damage and half the balance damage added, and less if it does something else as well. All of them are starting values from paper: nobody has played one.
 
@@ -307,7 +307,7 @@ Every enemy has one place where he believes you are, and a thin line shows it. T
 | IV | **Horned Yellow Steed** | Tiger Shadow Fox, Ice River Fox | Carry Young Tao's load to the Bamboo Shrine without being hit | **Dash 6 m** through enemies: **Knockdown**. **Recast** to **Dash** back. Attacks from behind miss you, except attacks on all sides<br>Charge: **Single target + AoE**, 6 m line. **Damage 2.5x**. **AoE damage 1.2x**. **Balance damage 4x**. **AoE balance damage 2x** |
 | IV | **Grey Hill Fox** | Skull Fox, Fire Pearl Fox, Tiger Shadow Fox, Ice River Fox | Sleep once at the milestone where the road began | Tap Guard to set a mound. Tap Guard again within **20 m** to **Blink** to it and leave a **Decoy** at your spot |
 | V | **Nine-Tailed Fox** | Winged Drought Fox, Horned Yellow Steed | Trick 9 different kinds of enemy with Decoys | Bite 1 enemy to hit up to 9 others with your tails, 1 tail each. Each kill returns 1 lost tail<br>Nine Tails: **Multi-target**, 3 m radius, 9 enemies. **Damage 0.6x**. **Balance damage 0.6x** (per tail) |
-| V | **Celestial Fox** | Shadowless Fox, Winged Drought Fox, Grey Hill Fox | Stand behind 1 fox painted by the Copyist until he cuts it | Point at a lamp, rock or enemy to make it a **Decoy** for 1 enemy. Attacking it costs him balance<br>False Fox: **Single target**, 22 m range. **Balance damage 4x** |
+| V | **Celestial Fox** | Shadowless Fox, Winged Drought Fox, Grey Hill Fox | Stand behind 1 fox copied by Mo Lin until he cuts it | Point at a lamp, rock or enemy to make it a **Decoy** for 1 enemy. Attacking it costs him balance<br>False Fox: **Single target**, 22 m range. **Balance damage 4x** |
 | V | **Tailless Fox** | Grey Hill Fox, Horned Yellow Steed, Shadowless Fox | Make 1 boss miss you 5 times in one fight without Decoys | Sit still for **0.5 s** in front of an enemy. His next attack hits **2 m** behind you, and you strike back<br>Answer: **Single target**, the attacker. **Damage 1.8x**. **Balance damage 2.6x** |
 
 ### Tiger
@@ -317,13 +317,13 @@ The strongest single blow in the game and the weakest claws. A gaze is a fan on 
 | | Form | From | Condition | New in the hand |
 |---|---|---|---|---|
 | I | **Tiger Cub** | the first form | You begin in this form | Keep Guard pressed to stalk. Gain **1 Stroke** per **0.6 s** outside enemies' view, up to 3. Strike to pounce: **Leap 6 m**. Each Stroke adds **33%** of full damage<br>Pounce: **Single target**, 6 m range. **Damage 9.3x**. **Balance damage 8x** (with 3 Strokes) |
-| II | **Third-Born Tiger** | Tiger Cub | Defeat 3 ink wolves without resting | Kill with a pounce to act again at once and gain **1 Stroke**<br>Pounce: **Single target + AoE**, 3 m radius. **Damage 7.6x**. **AoE damage 1.5x**. **Balance damage 8x**. **AoE balance damage 1.6x** (with 3 Strokes) |
+| II | **Third-Born Tiger** | Tiger Cub | Defeat 3 pale wolves without resting | Kill with a pounce to act again at once and gain **1 Stroke**<br>Pounce: **Single target + AoE**, 3 m radius. **Damage 7.6x**. **AoE damage 1.5x**. **Balance damage 8x**. **AoE balance damage 1.6x** (with 3 Strokes) |
 | II | **Bamboo Leopard** | Tiger Cub | Pounce on 1 enemy from a bamboo stem | Cling to stems, walls and eaves for **4 s**. Gain **1 Stroke** per **0.6 s** above an enemy, even in his view<br>Pounce: **Single target**, 6 m range. **Damage 8.7x**. **Balance damage 8x** (with 3 Strokes) |
 | II | **Iron-Tailed Tiger** | Tiger Cub | Walk through the gate of Ferry Village | Use pounce, hip throw and tail strike in turn within **4 s**. Each hits with all your Strokes and spends 1<br>Pounce: **Single target**, 6 m range. **Damage 8.3x**. **Balance damage 8.4x** (with 3 Strokes) |
 | III | **Ghost General Tiger** | Third-Born Tiger, Bamboo Leopard | Defeat 1 White Sleeve Gang bandit and stay beside it for 5 s | Kill a common human with a pounce to raise his ghost, up to 3. Send a ghost **14 m** ahead as a **Decoy** for **3 s**<br>Pounce: **Single target**, 6 m range. **Damage 6.6x**. **Balance damage 8x** (with 3 Strokes) |
 | III | **Dog-Faced Tiger** | Third-Born Tiger, Bamboo Leopard, Iron-Tailed Tiger | Stand 5 s facing 1 enemy without being hit, then pounce on it | Sit in front of enemies. They ignore you until you strike. Gain **1 Stroke** per **0.6 s** in their view<br>Pounce: **Single target**, 6 m range. **Damage 6.3x**. **Balance damage 6.2x** (with 3 Strokes) |
 | III | **Mountain Warden Tiger** | Bamboo Leopard, Iron-Tailed Tiger | Leave claw marks at 3 shrines | Claw a tree or post to claim territory within **14 m**. Inside, gain **1 Stroke** per **0.45 s** and **Leap** back to the mark<br>Pounce: **Single target**, 6 m range. **Damage 8.1x**. **Balance damage 8x** (with 3 Strokes) |
-| III | **Righteous Tiger** | Iron-Tailed Tiger, Third-Born Tiger | Carry 1 defeated ink wolf to Aunt Qiu's doorstep | Press Guard on a pounced enemy to spare him: he leaves the fight. Once per fight, a spared enemy takes a fatal hit for you<br>Pounce: **Single target**, 6 m range. **Damage 6.9x**. **Balance damage 8x** (with 3 Strokes) |
+| III | **Righteous Tiger** | Iron-Tailed Tiger, Third-Born Tiger | Carry 1 defeated pale wolf to Aunt Qiu's doorstep | Press Guard on a pounced enemy to spare him: he leaves the fight. Once per fight, a spared enemy takes a fatal hit for you<br>Pounce: **Single target**, 6 m range. **Damage 6.9x**. **Balance damage 8x** (with 3 Strokes) |
 | IV | **Winged Fiend Tiger** | Ghost General Tiger, Dog-Faced Tiger | Defeat 1 boss after dropping below 33% health in the same fight | Pounce on an enemy with more health % than you to add **1 Stroke**<br>Pounce: **Single target + AoE**, 3 m radius. **Damage 9.2x**. **AoE damage 2.7x**. **Balance damage 8x**. **AoE balance damage 2.4x** (with 3 Strokes) |
 | IV | **Iron Tusk Tiger** | Dog-Faced Tiger, Mountain Warden Tiger | Pounce on 1 attacking stone guardian 3 times in one fight | Pounce through walls, trees and enemies. You are **Unstoppable**, and each one you break adds **1 Stroke** to the next pounce<br>Pounce: **Single target + AoE**, 3 m radius. **Damage 11x**. **AoE damage 3.2x**. **Balance damage 10x**. **AoE balance damage 3x** (with 3 Strokes) |
 | IV | **Tiger-Slaying Beast** | Mountain Warden Tiger, Righteous Tiger, Ghost General Tiger | Defeat 1 stone guardian before touching any weaker enemy near it | Walk toward the strongest enemy while he looks at you to gain **1 Stroke** per **2 m**<br>Pounce: **Single target**, 6 m range. **Damage 8.1x**. **Balance damage 8x** (with 3 Strokes) |
@@ -348,10 +348,10 @@ Threads need no aiming, their ends are where your body was. Turns show as bands 
 | III | **White Coin Spider** | Earth Gate Spider, Great Net Spider, Leaping Tiger Spider | Hang under Uncle Dao's bridge for 10 s while he counts the planks | Dodge to leave a coin on the ground, a wall or an enemy, up to 3. Dodge toward one to **Blink** there<br>Squeeze: **Multi-target**, all enemies with your Coil. **Damage 3.8x**. **Balance damage 4.6x** (with 5 Coil) |
 | IV | **Tiger Binding Sea Spider** | White Silk Mountain Spider, Water Walking Spider | Defeat 1 seal bearer within 8 m of where it woke | Your **Squeeze** also applies **Pull 4 m** toward the other end of the thread. Bosses too<br>Squeeze: **Multi-target**, all enemies with your Coil. **Damage 6x**. **Balance damage 7x** (with 5 Coil) |
 | IV | **Seven-String Spider** | Cinnabar Tiger Spider, White Coin Spider, White Silk Mountain Spider | Win 1 duel against Zither Ghost Liu Wuxian | Strike to pluck a thread: short threads cut, long threads send a wave. Pluck 3 different lengths in a row to **Squeeze**<br>Pluck, short thread: **AoE**, 4 m line. **AoE damage 1x**. **Balance damage 0.6x**. Pluck, long thread: **AoE**, 10 m line. **AoE damage 1x**. **Balance damage 0.6x**. Squeeze: **Single target + AoE**, 3 m radius. **Damage 6.5x**. **AoE damage 4.6x**. **Balance damage 4.6x**. **AoE balance damage 3.2x** (with 5 Coil) |
-| IV | **Sword Silk Spider** | Cinnabar Tiger Spider, Water Walking Spider | Defeat 1 diving paper moth with a thread | Dodge to leave a sharp thread. The faster an enemy runs through it, the more damage he takes<br>Sharp Thread: **Multi-target**, enemies who cross it. **Damage 0.2x**. **Balance damage 0.1x** (per 1 m/s of their speed). Squeeze: **Single target + AoE**, 3 m radius. **Damage 3.3x**. **AoE damage 1.3x**. **Balance damage 4.6x**. **AoE balance damage 1.8x** (with 5 Coil) |
+| IV | **Sword Silk Spider** | Cinnabar Tiger Spider, Water Walking Spider | Defeat 1 diving lamp moth with a thread | Dodge to leave a sharp thread. The faster an enemy runs through it, the more damage he takes<br>Sharp Thread: **Multi-target**, enemies who cross it. **Damage 0.2x**. **Balance damage 0.1x** (per 1 m/s of their speed). Squeeze: **Single target + AoE**, 3 m radius. **Damage 3.3x**. **AoE damage 1.3x**. **Balance damage 4.6x**. **AoE balance damage 1.8x** (with 5 Coil) |
 | IV | **Grey Guest Spider** | White Silk Mountain Spider, Water Walking Spider, Cinnabar Tiger Spider, White Coin Spider | Spare 5 kneeling enemies | Dodge to leave 1 thread that cannot be cut. An enemy who crosses it gets **2 Coil**. Light enemies **Kneel** at **33%** health<br>Squeeze: **Multi-target**, all enemies with your Coil. **Damage 4.8x**. **Balance damage 4.6x** (with 5 Coil) |
 | V | **Dragon Fighting Spider** | Tiger Binding Sea Spider, Sword Silk Spider | Deflect 3 lightning bolts in 1 storm | Hang on 2 threads. Draw back for **up to 1.1 s**, then **Leap** at an enemy and apply **2 Coil**. Threads in your path come along<br>Sling Leap: **Single target + AoE**, 3 m radius. **Damage 7.1x**. **AoE damage 2.8x**. **Balance damage 4.6x**. **AoE balance damage 1.8x** (at full draw) |
-| V | **Eight Trigram Spider** | Tiger Binding Sea Spider, Seven-String Spider, Grey Guest Spider | Walk all 7 sketched lines up to the ink stick | Surround enemies with 3 threads to close a ring. Up to **3 enemies** inside get the highest **Coil** among them<br>Squeeze: **Single target + AoE**, 3 m radius. **Damage 5.3x**. **AoE damage 4.2x**. **Balance damage 4.6x**. **AoE balance damage 3.7x** (with 5 Coil) |
+| V | **Eight Trigram Spider** | Tiger Binding Sea Spider, Seven-String Spider, Grey Guest Spider | Walk all 7 ice threads up to the Black Rock | Surround enemies with 3 threads to close a ring. Up to **3 enemies** inside get the highest **Coil** among them<br>Squeeze: **Single target + AoE**, 3 m radius. **Damage 5.3x**. **AoE damage 4.2x**. **Balance damage 4.6x**. **AoE balance damage 3.7x** (with 5 Coil) |
 | V | **Hundred Joys Spider** | Grey Guest Spider, Seven-String Spider, Sword Silk Spider | Return to Aunt Qiu's stall after the end of the story | **Leap** onto an enemy's hat, shoulder or sleeve and cling. Press Strike as he attacks to **Interrupt**. Elites: **Delay 0.25 s**<br>Squeeze: **Multi-target**, all enemies with your Coil. **Damage 3.7x**. **Balance damage 4.6x** (with 5 Coil) |
 
 ### Bird
@@ -366,14 +366,14 @@ A few wing-beats, given back by any perch. Enemies who are looked down on for to
 | II | **Rain Calling Dove** | Tile Sparrow | Sing from the roof of the Wild Ferry inn | Keep Strike pressed to call twice: mark enemies within **7 m**, then **Interrupt** attacks that would land within **0.25 s**<br>Second Call: **AoE**, 7 m radius. **Balance damage 2.6x**. Dive: **Single target**, where you land. **Damage 3.6x**. **Balance damage 3x** (from full height) |
 | III | **Ghost Owl** | Iron Claw Harrier, Black Swallow | Defeat 5 enemies who have not seen you | Call to reveal all enemies within **9 m**. An enemy who turns his head cannot guard against your dive<br>Dive: **Single target**, where you land. **Damage 5.2x**. **Balance damage 3x** (from full height) |
 | III | **Sparrow Clam** | Black Swallow, Rain Calling Dove | Fall from the high bridge into the gorge's river and sink | Rise on a bubble, then press Guard to dive in your shell. You are **Invincible** until your qi runs out. Opening the shell hits enemies around you<br>Shell Snap: **AoE**, 2 m radius. **AoE damage 3x**. **Balance damage 2x**. Dive: **Single target**, where you land. **Damage 4.2x**. **Balance damage 3x** (from full height) |
-| III | **Star Bridge Magpie** | Rain Calling Dove, Black Swallow, Iron Claw Harrier | Cross the gorge on the backs of your ink birds | **Hold** Jump for **0.5 s** in the air to build a nest, up to 2. Each nest is a perch<br>Dive: **Single target**, where you land. **Damage 5.2x**. **Balance damage 3x** (from full height) |
+| III | **Star Bridge Magpie** | Rain Calling Dove, Black Swallow, Iron Claw Harrier | Cross the gorge on the backs of your mist birds | **Hold** Jump for **0.5 s** in the air to build a nest, up to 2. Each nest is a perch<br>Dive: **Single target**, where you land. **Damage 5.2x**. **Balance damage 3x** (from full height) |
 | III | **One-Legged Bifang** | Iron Claw Harrier, Rain Calling Dove | Fly through the fires of 3 beacons | Fly through a flame. For **12 s**, each wing-beat drops a fire, **1 m radius**, that lasts **3 s** and causes **Burn**<br>Dive: **Single target + AoE**, 3 m radius. **Damage 2.9x**. **AoE damage 1.7x**. **Balance damage 3x**. **AoE balance damage 1.8x** (from full height) |
 | IV | **Paired Wing Bird** | Ghost Owl, Star Bridge Magpie | Defeat 2 enemies in 1 pass | Dive on an enemy while your other half dives from the opposite side. He can guard against only 1 of you<br>Dive: **Single target**, where you land. **Damage 5.2x**. **Balance damage 4x** (from full height) |
 | IV | **White-Beaked Jingwei** | Star Bridge Magpie, Sparrow Clam | Drop 1 pebble into the black lake | Strike in the air to drop a stone. Stones on the ground **Stun 0.5 s**. 7 stones make a perch<br>Stone Drop: **Single target + AoE**, 3 m radius. **Damage 3.5x**. **AoE damage 1x**. **Balance damage 3x**. **AoE balance damage 0.9x** (from full height) |
 | IV | **Mirage Clam** | Sparrow Clam, One-Legged Bifang | Fall into the black lake of the Inkstone | Breathe a pavilion of mist for **10 s**, with floors at **3 m** and **6 m**. Enemies inside attack a **Decoy** and hit others at **70%**<br>Dive: **Single target**, where you land. **Damage 4.6x**. **Balance damage 3x** (from full height) |
 | IV | **Double-Pupil Rooster** | One-Legged Bifang, Ghost Owl, Star Bridge Magpie, Sparrow Clam | Make 1 guardian Kneel from the front | Shoot all your feathers. For **10 s** you cannot glide, run **10 m**/s and your ground combo deals **2x damage**<br>Feather Fan: **AoE**, 7 m cone. **AoE damage 3x**. **Balance damage 3x** |
 | V | **Marsh Quail** | White-Beaked Jingwei, Double-Pupil Rooster | Wear your first skin and defeat 1 boss of your own rank | Fly between enemies without spending wing-beats, **up to 3 m** high. Enemies who attack you hit each other at **60%**<br>Dive: **Single target**, where you land. **Damage 2.9x**. **Balance damage 2.2x** (from full height) |
-| V | **Great Peng** | Mirage Clam, Paired Wing Bird | Glide from the ink stick to the southern landing without a wing-beat | Every wing-beat hits all enemies below you. You do not need to dive<br>Wing-beat: **AoE**, 5 m radius, below you. **AoE damage 1.8x**. **Balance damage 1.6x** (every 0.55 s) |
+| V | **Great Peng** | Mirage Clam, Paired Wing Bird | Glide from the Black Rock to the southern landing without a wing-beat | Every wing-beat hits all enemies below you. You do not need to dive<br>Wing-beat: **AoE**, 5 m radius, below you. **AoE damage 1.8x**. **Balance damage 1.6x** (every 0.55 s) |
 | V | **Five-Coloured Phoenix** | Double-Pupil Rooster, Paired Wing Bird, White-Beaked Jingwei, Mirage Clam | Sing beside each of the 3 who were spared | Use Strike, dodge, Guard, call and perch to light 5 plumes. Then sing: **Interrupt**<br>Phoenix Song: **Single target + AoE**, 12 m radius. **Damage 11x**. **AoE damage 7.5x**. **Balance damage 9x**. **AoE balance damage 6.3x** (with 5 plumes) |
 
 **Look, trait, price and a line of lore for each are in [`forms.csv`](data/beasts/forms.csv).** The price matters: Torch Dragon, for example, can never use a herb.
@@ -386,11 +386,11 @@ A few wing-beats, given back by any perch. Enemies who are looked down on for to
 | 2 | First Shedding | Evolution: viper, python or grass snake. You keep the trait of your old form. Your old skin takes 1 lightning bolt in each storm. First trails: Mantis Style and Golden Toad Style |
 | 3 | Awakened Spirit | Evolution: the first colours. Coat patterns: 20 marks of one kind among your last 50 complete a pattern |
 | 4 | Spirit Beast | First growth. Trust: a dog shows how much the people of a region trust you. People kneel to you from tier 2 on. Trail: Carp Style |
-| 5 | Spirit Markings | Evolution, and the first great forms. The blank sheet opens. Trail: White Crane Style |
+| 5 | Spirit Markings | Evolution, and the first great forms. The sleeping court on the peak opens. Trail: White Crane Style |
 | 6 | Human Form | Second growth. You can take human form if you ask someone who trusts you. Trail: Quill Boar Style |
-| 7 | Night Eyes | Evolution. The land of soot opens. Trail: Moth Style |
+| 7 | Night Eyes | Evolution. The lamp loft of the Unlit Tower opens. Trail: Moth Style |
 | 8 | Inner Core | Third growth. Trail: Cicada Style |
-| 9 | Demon General | Evolution: your body for the ending. You meet a rival who has followed your tracks since tier 5. The inkstone opens. Trail: Ant Style |
+| 9 | Demon General | Evolution: your body for the ending. You meet a rival who has followed your tracks since tier 5. The Black Rock in the lake opens. Trail: Ant Style |
 | 10 | Heavenly Eye | Your Heavenly Eye opens, and you can read the word on the peak. The ending |
 | 11 | Bloodline Awakening | You can wear 1 more trait of your choice. Two finished trails join in a new skill, and 1 more with each tier up to 16. From here every grade leaves a mark |
 | 12 | Mountain Guardian | Evolution. Regions you return to have 2 changes at once |
@@ -401,9 +401,9 @@ A few wing-beats, given back by any perch. Enemies who are looked down on for to
 | 17 | Demon Emperor | Duels that end with the first clean strike |
 | 18 | True Body | The last evolution, and the only legends. Your finisher shows your form at its full size |
 | 19 | World Breaking | You choose your own last fight: 3 rules, 1 boss and 1 place |
-| 20 | Divine Beast | You complete the last change and become a divine beast |
+| 20 | Divine Beast | You leave your track on the stone of the peak, where people write a name |
 
-The demon with your own bare outline comes when [`FATE.md`](FATE.md) sends it, as for people.
+The demon in your own shape comes when [`FATE.md`](FATE.md) sends it, as for people.
 
 **Growths** fill the tiers between two evolutions. They come with the tier, change the starter's main move by one rule, and can be seen on the body. If a later form gives that move up, **the growth follows what replaced it**.
 
@@ -428,12 +428,12 @@ The gates open at the same ranks as for people, and each starter passes them in 
 **Trust.** Every region is afraid of you until it has seen you do two good things: free it, let a kneeling enemy go, leave a herb on a doorstep. There is no meter. **There is a dog:** it barks, then watches, then sleeps against you. Fear changes where people stand, never what you can reach.
 Killing somebody who has surrendered starts the count again. (An enemy who has only lost balance is an enemy.)
 
-**Human form.** You cannot see your own outline, so somebody else has to draw it. From tier 6 you stand up in front of a person who trusts you and ask what they see. Tao sees a porter, Sister Lan an apprentice who has not slept. You look like whoever they took you for, and your shadow stays a beast's.
+**Human form** is one more skin. From tier 6 a beast that has shed often enough can put a human one on for a while and take it off again. First somebody has to trust you with a name. **One thing always gives you away:** your eyes, or your shadow, which stays a beast's.
 
 - It lets you sit at the table, walk among people and through human camps. **It opens nothing that stays shut otherwise,** and nobody ever demands it.
-- There is no fighting in it. The first blow, given or taken, washes it off, with no bonus.
+- There is no fighting in it. The first blow, given or taken, tears it off, with no bonus.
 - Never asking is as good a life. The village puts a bowl on a stone for you, and it heals the same.
-- *Somebody in this world took an outline and cannot get out.* That story is free to write.
+- *Somebody in this world put on a human skin and cannot get out.* That story is free to write.
 
 **Sects.** No house of the sword takes a beast. The beggars take anybody, and it brings them only disadvantages, as always.
 
@@ -444,7 +444,7 @@ Heaven needs its own entry for beasts in the birth rules, since they choose no b
 
 ## Beasts and people together
 
-**Last stage of the roadmap.** Until then keep only the cheap habits: marks, skins, traits and deeds belong to the hero, never to the world. Ideas that wait for it: a large beast carries a person, a small one lies round their neck, a friend answers the question of human form, a friend dots the eye.
+**Last stage of the roadmap.** Until then keep only the cheap habits: marks, skins, traits and deeds belong to the hero, never to the world. Ideas that wait for it: a large beast carries a person, a small one lies round their neck, a friend answers the question of human form.
 
 ## Balance
 
@@ -534,7 +534,7 @@ Fox and tiger may share a four-legged skeleton and its walking, not their attack
 4. Is +5, +10 and +15% felt at all? If not, make a form's own move stronger, not the whole.
 5. Is hiding strong enough against a boss, and too strong against camps? The shadow way has to be tested first.
 6. Tier names and a few titles are drafts. No native reader has checked the Chinese, which stands only in the column `Han`.
-7. What tier 20 means for a beast in the new story.
+7. The scene at tier 20, when a beast leaves its track on the stone instead of a name.
 8. Can a bot measure trails? The balance model does not know them yet. Until then each skill's worth follows from its price, about 2.2 times the qi in damage and half the balance, as for people.
 9. Sources named in the papers, not found again by a second reader yet: Tiger Binding Sea Spider (《廣東通志》), Sword Silk Spider (《本草綱目》), Dragon Fighting Spider (《畿輔通志》 and 《仕隱齋涉筆》). Check them before anything is quoted.
 10. The novel that phish named is very likely *Becoming the Doomsday Serpent*. We took its pace, small steps with a choice at each, and none of its forms or names: no white snake that grows horns, no crystal, no crown, no prince.

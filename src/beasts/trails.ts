@@ -96,7 +96,7 @@ export const TRAILS: Trail[] = [
     ['Leap over the Dragon Gate', 'leap through', 0, 'Leap 12 m through a gate of water. For 8 s each skill also sends out a wave: AoE, 6 m line, 2x damage', 'The waves apply Burn', 'The gate falls on the enemy behind it for 4x damage'],
     ['Upstream Heart', 'habit', 0, 'Dodge toward an enemy to restore 3 qi', 'After 2 such dodges in a row, your next strike deals 2x damage', 'Dodging sideways around him restores 1.5 qi'],
   ]),
-  trail('boar', '豪彘', 'Quill Boar Style', 6, 'Make enemies pay for touching you', 'Broken quills in the door of the wayhouse above the black lake', 'Charge through 9 paper walls without slowing down, and stop before the tenth', [
+  trail('boar', '豪彘', 'Quill Boar Style', 6, 'Make enemies pay for touching you', 'Broken quills in the door of the wayhouse above the black lake', 'Charge through 9 paper screens without slowing down, and stop before the tenth', [
     ['Seven Quill Volley', 'throw', 14, 'Fire 7 quills that stick in enemies. The next heavy attack on an enemy sets his quills off for the balance damage', 'Recast to call the quills back through all enemies for the same damage', 'Quills apply 2 Bleed', 'Things that stay in an enemy'],
     ['Wall Breaking Charge', 'leap', 24, 'Dash 9 m. Light attacks cannot stop you. Enemies you push into a wall take Knockdown', 'You can turn once during the Dash', 'Recast to stop. The enemy takes Knockback 6 m'],
     ['Mud Armour Roll', 'settle', 24, 'Cover yourself in mud for 10 s. The next 3 hits deal no damage', 'Each hit deals 1x AoE damage back, 3 m radius', 'Also removes Burn and Venom from you'],
@@ -117,7 +117,7 @@ export const TRAILS: Trail[] = [
     ['Ten Thousand Cicadas Cry', 'rear up', 0, 'Hit all enemies around you. For 4 s, Interrupt the next attack of each', 'Each Interrupt restores 5 qi', 'Enemies who do not attack in these 4 s take 4x damage'],
     ['Cicada Shell Body', 'habit', 0, 'Once every 10 s, a hit cannot Interrupt your skill', 'That skill ends 2x as fast', 'You end that skill 2 m behind the attacker'],
   ]),
-  trail('ant', '蟻', 'Ant Style', 9, 'Overcome one large enemy with many small bites', 'A line of dots on the ink stick that turns out to be tracks', 'Lead a line of ink ants to a crumb while Mo Lin\'s mill turns, and bring half of them through', [
+  trail('ant', '蟻', 'Ant Style', 9, 'Overcome one large enemy with many small bites', 'A line of dots on the Black Rock that turns out to be tracks', 'Lead a line of ants to a crumb while Mo Lin\'s mill turns, and bring half of them through', [
     ['Ant Swarm Bite', 'throw', 14, 'Send ants at 1 enemy. They deal their damage after 6 s. Each attack he makes removes 20% of them', 'Ants removed this way restore 1 qi each time', 'Ants removed this way go to the next enemy within 4 m'],
     ['Rising Hill Stance', 'settle', 24, 'Raise a hill, 2 m high, for 6 s. Enemies on it take Launch', 'Recast to collapse it: Knockdown', 'Leaps from the hill go 2x as far', 'Ground that rises'],
     ['Mountain Lifting Throw', 'sweep', 38, 'Lift the enemy, rock or bell in front of you and throw it up to 12 m', 'It rolls on for 6 m and hits everything in its way', 'It breaks: 50% AoE damage, 6 m radius', 'Things that can be lifted'],
