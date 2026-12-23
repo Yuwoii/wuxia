@@ -310,6 +310,8 @@ class Bolt {
   }
 }
 
+const SNOW = new THREE.Color('#c9d6ea');
+
 /** Turns simulation events into ink. */
 export class Effects {
   readonly group = new THREE.Group();
@@ -414,6 +416,12 @@ export class Effects {
           this.splat(e.x, e.y, e.z, e.heavy ? 6 : 3, VERMILION, 4, 0.26);
           if (e.killed) this.mist(e.x, e.y - 0.4, e.z, 7, INK, 1.4, 2);
           this.shake = Math.max(this.shake, e.killed ? 0.32 : e.heavy ? 0.26 : 0.1);
+          break;
+        }
+        case 'launch': this.mist(p.x, p.y, p.z, 9, SNOW, 0.6, 3 + e.speed * 0.08); break;
+        case 'pass': {
+          const foe = w.enemies.find((x) => x.id === e.enemy);
+          if (foe) this.mist(foe.x, foe.y + 1.1, foe.z, 4, PAPER, 0.6, 1.2);
           break;
         }
         case 'hurt':
@@ -525,14 +533,15 @@ export class Effects {
     this.leafWait -= dt;
     if (this.leafWait > 0) return;
     const winter = this.w.region.id === 'inkstone';
-    this.leafWait = winter ? 0.03 : 0.22;
+    const gale = this.w.windy ? 5 : 0;
+    this.leafWait = winter ? (gale ? 0.03 : 0.12) : 0.22;
     if (FALL && this.w.region.id === 'valley' && Math.hypot(p.x - FALL.x, p.z - FALL.z) < 130) {
       // Spray where the waterfall strikes the lake.
       for (let i = 0; i < 2; i++) this.drops.add({ x: FALL.x - 1 + spread(1.5), y: 0.6, z: FALL.z + spread(FALL.width * 0.6), vx: -1 - rand(), vy: 1 + rand() * 1.6, vz: spread(1.4), size: 3 + rand() * 2, grow: 1.4, life: 1.8, color: PAPER, alpha: 0.5, kind: 1, drag: 0.8, spin: spread(0.4) });
     }
     const deep = this.w.forest(p.x, p.z);
     const color = this.w.tribulation ? INK : winter || p.y > 100 ? PAPER : deep > 0.4 ? new THREE.Color('#7f9468') : new THREE.Color('#dd9a90');
-    this.drops.add({ x: p.x + spread(16), y: p.y + 3 + rand() * 7, z: p.z + spread(16), vx: 1.2 + rand(), vy: -0.6, vz: 0.8, size: (winter ? 0.09 : 0.16) + rand() * 0.08, life: 5.5, fall: winter ? 0.5 : 0.22, drag: 0.25, color, alpha: 0.85, kind: 2, spin: 1 + rand() * 2 });
+    this.drops.add({ x: p.x + spread(16) - gale * 1.5, y: p.y + 3 + rand() * 7, z: p.z + spread(16), vx: 1.2 + rand() + gale, vy: -0.6, vz: 0.8, size: (winter ? 0.09 : 0.16) + rand() * 0.08, life: 5.5, fall: winter ? 0.5 : 0.22, drag: 0.25, color, alpha: 0.85, kind: 2, spin: 1 + rand() * 2 });
     if (this.w.canBreakThrough && !this.w.tribulation) this.drops.add({ x: p.x + spread(0.6), y: p.y + rand() * 1.5, z: p.z + spread(0.6), vy: 1.2, size: 0.14, life: 1.1, color: GOLD, drag: 0.5 });
   }
 
@@ -540,6 +549,16 @@ export class Effects {
     const p = this.w.player;
     this.ambient(dt);
     if (p.state === 'fly' && Math.hypot(p.vx, p.vz) > 14) this.drops.add({ x: p.x + spread(0.5), y: p.y, z: p.z + spread(0.5), size: 0.8, grow: 1.6, life: 0.7, color: PAPER, alpha: 0.4, kind: 1 });
+    const speed = Math.hypot(p.vx, p.vz);
+    if (p.state === 'ride' && p.grounded && speed > 5) {
+      // Snow or water thrown up to both sides of the blade.
+      const n = clamp(speed / 14, 0.4, 2.4);
+      for (let i = 0; i < 2; i++) if (rand() < n / 2) {
+        const side = i ? 1 : -1;
+        const [ax, az] = [Math.cos(p.yaw) * side, -Math.sin(p.yaw) * side];
+        this.drops.add({ x: p.x + ax * 0.3 - (p.vx / speed) * 0.9, y: p.y + 0.12, z: p.z + az * 0.3 - (p.vz / speed) * 0.9, vx: ax * (1.5 + rand() * 2.5) + p.vx * 0.25, vy: 1 + rand() * speed * 0.09, vz: az * (1.5 + rand() * 2.5) + p.vz * 0.25, size: 0.16 + rand() * 0.22, grow: 1.1, life: 0.35 + rand() * 0.35, fall: 6, drag: 1.4, color: SNOW, alpha: 0.5, kind: 1, spin: spread(0.6) });
+      }
+    }
     if (p.state === 'plunge') this.drops.add({ x: p.x + spread(0.3), y: p.y + 1.5, z: p.z + spread(0.3), size: 0.5, life: 0.35, alpha: 0.7 });
     if (p.sprinting && p.grounded && !p.onWater && rand() < dt * 9) this.mist(p.x, p.y, p.z, 1, PAPER, 0.7, 0.5);
     this.painted.update();
@@ -563,6 +582,7 @@ export class Effects {
       let o = this.shots.get(s.id);
       if (!o) {
         o = this.models[s.kind]();
+        if (s.kind === 'crescent' && !s.friendly) ((o as THREE.Mesh).material as THREE.MeshBasicMaterial).color.copy(VERMILION);
         this.shots.set(s.id, o);
         this.group.add(o);
       }
