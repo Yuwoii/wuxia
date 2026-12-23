@@ -14,7 +14,7 @@ export const TIERS: { han: string; name: string; says: string }[] = [
   { han: '鐵身', name: 'Iron Body', says: 'Your muscles and bones are as hard as iron. A wooden staff breaks when it hits you.' },
   { han: '金身', name: 'Golden Body', says: 'Your skin shines like bronze in the sun, and ordinary blades no longer cut it.' },
   { han: '靈脈', name: 'Spirit Vein', says: 'Your meridians open, and qi flows through your body for the first time.' },
-  { han: '靈丹', name: 'Spirit Core', says: 'The qi in your belly condenses into a core. Your mortal training is complete.' },
+  { han: '結丹', name: 'Spirit Core', says: 'The qi in your belly condenses into a core. Your mortal training is complete.' },
   { han: '宗師', name: 'Grandmaster', says: 'Your name is known in every teahouse, and schools send students to learn from you.' },
   { han: '大宗師', name: 'Great Grandmaster', says: 'You could found a school of your own. Few people alive can last ten moves against you.' },
   { han: '武尊', name: 'Martial Lord', says: 'Your qi leaves the body and strikes from a distance. Sect leaders bow when you enter.' },
