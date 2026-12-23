@@ -25,7 +25,7 @@ export interface Master {
 export const MASTERS: Master[] = [
   {
     id: 'leisandan', name: 'Lei Three-Loads', han: '雷三擔', school: 'Shoulder-Pole Brotherhood', schoolHan: '扁擔會', region: 'valley',
-    place: 'the fields east of the road, near (38, 84), asleep against a load of salt', arms: 'a carrying pole of old mulberry',
+    place: 'the fields east of the road, near (52, 98), asleep against a load of salt', arms: 'a carrying pole of old mulberry',
     manual: 'Three Loads, One Shoulder', manualHan: '一肩三擔', twist: 'Five Linked Strokes: the last cut sweeps all the way round',
     look: 'broad, sixty, one shoulder lower than the other, straw sandals, a towel round the neck',
     greeting: ['You put your pole down, I hear. For a sword. A sword carries nothing. Try eating off a sword.', 'Show me it was worth it. If you win, there is a book. If I win, you take the salt to market.'],
@@ -33,7 +33,7 @@ export const MASTERS: Master[] = [
   },
   {
     id: 'kuzhu', name: 'Sister Kuzhu', han: '苦竹師太', school: 'Temple of the Left Blank', schoolHan: '留白寺', region: 'valley',
-    place: 'the bamboo forest, near (-118, 44), sweeping a path that leads nowhere', arms: 'a bamboo broom',
+    place: 'the bamboo forest, near (-116, 40), sweeping a path that leads nowhere', arms: 'a bamboo broom',
     manual: 'Sweeping Leaves', manualHan: '掃葉譜', twist: 'Returning Tip: a deflected blow also throws back everyone behind the one who struck',
     look: 'small, straight, grey robe with a patched sleeve, shaved head, seventy',
     greeting: ['Every day I sweep the path, and every day it is covered again. People take that for a complaint.', 'I left the temple when the abbot swept away the path as well. Raise your sword. I will only be sweeping.'],
@@ -41,7 +41,7 @@ export const MASTERS: Master[] = [
   },
   {
     id: 'yanjiu', name: 'Swallow Nine', han: '燕九娘', school: 'no school, and several warrants', schoolHan: '無門無派', region: 'farbank',
-    place: 'the south end of the high bridge, near (-60, 46)', arms: 'a pair of short blades on a red cord',
+    place: 'the cliff top west of the high bridge, near (-92, 34)', arms: 'a pair of short blades on a red cord',
     manual: 'The Swallow Skims Three Times', manualHan: '燕子三抄水', twist: 'Dragonfly Touches the Water: up to three heads in a row, each leap higher',
     look: 'thirty, sleeves tied back with red cord, one earring, always sitting on something not meant for it',
     greeting: ['Uncle Knife says nobody runs on his handrail. I say, define nobody.', 'I stole this book from a man who stole it from the palace. I would love to see somebody do it properly.'],

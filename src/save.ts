@@ -26,5 +26,5 @@ export function loadGame(): Save | null {
   return s?.version === 1 ? s : null;
 }
 export const saveGame = (s: Save) => write(GAME, s);
-export const loadSettings = (): Settings => ({ volume: 0.8, speed: 1, invert: false, quality: 'auto', ...read<Partial<Settings>>(PREFS) });
+export const loadSettings = (): Settings => ({ volume: 0.8, speed: 1, invert: false, numbers: true, quality: 'auto', ...read<Partial<Settings>>(PREFS) });
 export const saveSettings = (s: Settings) => write(PREFS, s);

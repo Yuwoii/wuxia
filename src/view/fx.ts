@@ -572,6 +572,24 @@ export class Effects {
           this.mist(e.x, e.y, e.z, 16, PAPER, 1.8, 6);
           this.shake = Math.max(this.shake, 0.35);
           break;
+        case 'sweep': {
+          this.ring(p.x, p.y + 0.9, p.z, 4.8, 0.45, INK);
+          this.ring(p.x, p.y + 1, p.z, 3.4, 0.35, VERMILION);
+          this.shake = Math.max(this.shake, 0.2);
+          break;
+        }
+        case 'leaves':
+          for (let i = 0; i < 46; i++) {
+            const [a, v] = [e.yaw + spread(0.55), 6 + rand() * 12];
+            this.drops.add({ x: e.x + spread(0.8), y: p.y + 0.3 + rand() * 1.6, z: e.z + spread(0.8), vx: Math.sin(a) * v, vy: rand() * 2.5, vz: Math.cos(a) * v, size: 0.16 + rand() * 0.12, life: 1.4, fall: 1.2, drag: 1.6, color: i % 3 ? new THREE.Color('#6d7a3f') : GOLD, kind: 2 });
+          }
+          this.mist(e.x, p.y + 0.5, e.z, 10, PAPER, 1.4, 5);
+          break;
+        case 'duel': case 'duelLost': case 'duelWon': {
+          const at = w.masters.find((n) => n.id === e.id);
+          if (at) this.mist(at.x, w.floor(at.x, at.z, p.y + 3) + 0.4, at.z, 12, PAPER, 1.3, 2.4);
+          break;
+        }
         case 'cast': if (e.technique === 3) this.mist(p.x, p.y + 1.5, p.z, 10, GOLD, 0.8, 2); break;
         case 'heal': for (let i = 0; i < 14; i++) this.drops.add({ x: p.x + spread(0.6), y: p.y + rand(), z: p.z + spread(0.6), vy: 1 + rand() * 1.6, size: 0.14, life: 0.9, color: new THREE.Color('#5fa562'), drag: 1 }); break;
         case 'herb': case 'lotus':
@@ -579,6 +597,15 @@ export class Effects {
           break;
         case 'strike': this.land(e.strike, eye); break;
         case 'stagger': { const at = w.enemies.find((x) => x.id === e.enemy); if (at) this.ring(at.x, at.y + 1, at.z, 1.8, 0.45, VERMILION); break; }
+        case 'rankUp':
+          if (e.step !== 'tier') {
+            const level = e.step === 'level';
+            this.ring(p.x, p.y + 0.2, p.z, level ? 4.5 : 2.4, level ? 0.8 : 0.5, level ? GOLD : INK);
+            for (let i = 0; i < (level ? 26 : 9); i++) this.drops.add({ x: p.x + spread(0.7), y: p.y + rand() * 1.2, z: p.z + spread(0.7), vx: spread(1), vy: 2 + rand() * (level ? 4 : 2), vz: spread(1), size: 0.16, life: 1, color: rand() < 0.7 ? GOLD : VERMILION, drag: 1.4 });
+            if (level) this.flash = Math.max(this.flash, 0.18);
+            break;
+          }
+        // falls through
         case 'breakthrough':
           this.flash = 1;
           this.shake = 0.8;

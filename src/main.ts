@@ -214,6 +214,19 @@ const pause = () => {
   mark();
 };
 ui.onPause = controls.onPause = pause;
+controls.onLadder = () => {
+  pause();
+  if (mode === 'pause') ui.ladder(true);
+};
+ui.onRepaint = () => {
+  // The new picture soaks through a blank sheet.
+  sheet = 1;
+  sheetGoal = 0;
+  stage.cut();
+  ui.handleEvents();
+  sound.play(stage.w.events, stage.w);
+  mark();
+};
 ui.onResume = () => {
   mode = 'play';
   controls.enabled = true;
@@ -262,7 +275,9 @@ function tick() {
   ui.handleEvents();
   sound.play(w.events, w);
   for (const e of w.events) {
-    if (e.type === 'rest' || e.type === 'breakthrough' || e.type === 'lotus' || e.type === 'bossDown') mark();
+    if (e.type === 'duel') view.lock = stage.w.duel?.enemy ?? null;
+    if (e.type === 'duelWon') mark();
+    if (e.type === 'rest' || e.type === 'breakthrough' || (e.type === 'rankUp' && e.step !== 'grade') || e.type === 'lotus' || e.type === 'bossDown') mark();
     if (e.type === 'died') sheetGoal = 1;
     if (e.type === 'respawn') {
       stage.cut();

@@ -11,7 +11,7 @@ export type ManualId = 'leisandan' | 'kuzhu' | 'yanjiu' | 'liuwuxian' | 'lubushu
 
 /** Where they are found, and which way they look. */
 const PLACES: Record<ManualId, [x: number, z: number, yaw: number]> = {
-  leisandan: [32, 88, -1.2], kuzhu: [-112, 42, 1.4], yanjiu: [-60, 46, 2.8], liuwuxian: [16, 98, 2.8], lubushu: [106, -177, -0.8],
+  leisandan: [52, 98, -1.6], kuzhu: [-116, 40, 1.4], yanjiu: [-92, 34, 1.9], liuwuxian: [16, 98, 2.8], lubushu: [106, -177, -0.8],
 };
 
 export interface Duel {
@@ -52,6 +52,7 @@ export function meetMaster(w: World, npc: Npc) {
   // A master meets every guest at the guest's own height.
   e.hp = e.maxHp = Math.round(ENEMIES[kind].hp * w.realm.power);
   e.tier = (w.realm.hp / 100 - 1) / TIER.damage;
+  e.rank = w.player.rank;
   e.yaw = Math.atan2(w.player.x - e.x, w.player.z - e.z);
   e.state = 'chase';
   e.alert = true;

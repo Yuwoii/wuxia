@@ -63,9 +63,10 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
   const p = w.player;
   if (p.state === 'dodge' && p.t < DODGE.safe && !lightning) castShadow(w, by);
   if (p.state === 'dead' || p.safeTime > 0 || (p.state === 'dodge' && p.t < DODGE.safe) || UNTOUCHED.includes(p.state)) return 'missed';
+  if (!lightning) damage *= w.bonus.hurt;
   const facing = lightning || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, fromX, fromZ))) < 1.5;
   if (p.state === 'guard' && facing) {
-    if (p.guardAge < GUARD.deflect) {
+    if (p.guardAge < GUARD.deflect + w.bonus.deflect) {
       p.qi = Math.min(w.realm.qi, p.qi + 12);
       p.safeTime = 0.12;
       w.gainIntent(INTENT.deflect);
@@ -75,6 +76,7 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       if (by && by.state !== 'dead') {
         by.poise += 55;
         if (by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
+        if (w.bonus.riposte) w.hitEnemy(by, w.bonus.riposte, 0, false);
         if (w.manuals.has('kuzhu')) sweepLeaves(w, by);
       }
       return 'deflected';
@@ -97,6 +99,10 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
   w.emit({ type: 'hurt', damage });
   if (w.duel && p.hp <= 0) loseDuel(w);
   w.freeze = Math.max(w.freeze, 0.05);
+  if (p.hp <= 0 && w.bonus.cling && !p.clung) {
+    p.clung = true;
+    p.hp = 1;
+  }
   if (p.hp <= 0) {
     p.hp = 0;
     enter(p, 'dead');
@@ -122,8 +128,8 @@ export function cut(w: World, range: number, arc: number, damage: number, poise:
     const d = dist2(p.x, p.z, e.x, e.z);
     if (d > range + def.radius || e.y > p.y + 2.6 || e.y + def.height < p.y - 0.8) continue;
     if (d > 0.9 && Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, e.x, e.z))) > arc / 2) continue;
-    w.hitEnemy(e, damage, poise, heavy);
-    p.qi = Math.min(w.realm.qi, p.qi + 4);
+    w.hitEnemy(e, damage * w.bonus.blade, poise, heavy);
+    p.qi = Math.min(w.realm.qi, p.qi + 4 * w.bonus.sip);
     struck.push(e);
   }
   return struck;
@@ -133,16 +139,16 @@ function castTechnique(w: World) {
   const p = w.player;
   const tech = TECHNIQUES[p.technique - 1];
   if (p.technique === 1) {
-    w.addShot({
+    for (const off of w.bonus.crescents > 1 ? [-0.3, 0, 0.3] : [0]) w.addShot({
       kind: 'crescent', x: p.x + Math.sin(p.yaw), y: p.y + 1.1, z: p.z + Math.cos(p.yaw),
-      vx: Math.sin(p.yaw) * 27, vy: 0, vz: Math.cos(p.yaw) * 27, friendly: true, damage: tech.damage, poise: tech.poise, radius: 1.3, life: 0.75,
+      vx: Math.sin(p.yaw + off) * 27, vy: 0, vz: Math.cos(p.yaw + off) * 27, friendly: true, damage: tech.damage * w.bonus.art, poise: tech.poise, radius: 1.3, life: 0.75,
     });
   } else if (p.technique === 2) {
     w.emit({ type: 'ripple', x: p.x, y: p.y, z: p.z });
     for (const e of [...w.enemies]) {
       const d = dist2(p.x, p.z, e.x, e.z);
       if (e.state === 'dead' || d > 7.5 || Math.abs(e.y - p.y) > 4) continue;
-      w.hitEnemy(e, tech.damage, tech.poise, true);
+      w.hitEnemy(e, tech.damage * w.bonus.art, tech.poise, true);
       const push = REEL[e.kind] ? 3 : 11;
       e.vx += ((e.x - p.x) / (d || 1)) * push;
       e.vz += ((e.z - p.z) / (d || 1)) * push;
@@ -156,7 +162,7 @@ function castTechnique(w: World) {
       const x = (e ? e.x : p.x + Math.sin(p.yaw) * 7) + Math.sin(a) * spread;
       const z = (e ? e.z : p.z + Math.cos(p.yaw) * 7) + Math.cos(a) * spread;
       const y = (e ? e.y : p.y) + 13 + i * 2.6;
-      w.addShot({ kind: 'sword', x, y, z, vx: 0, vy: -34, vz: 0, friendly: true, damage: tech.damage, poise: tech.poise, radius: 0.9, life: 2.5 });
+      w.addShot({ kind: 'sword', x, y, z, vx: 0, vy: -34, vz: 0, friendly: true, damage: tech.damage * w.bonus.art, poise: tech.poise, radius: 0.9, life: 2.5 });
     }
   }
 }
@@ -237,7 +243,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     w.trodden.clear();
     p.ground = p.y;
   }
-  p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6);
+  p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6 * w.bonus.breath);
 
   const wish = Math.min(1, Math.hypot(input.mx, input.mz));
   const wishYaw = wish > 0.05 ? Math.atan2(input.mx, input.mz) : p.yaw;
@@ -327,9 +333,9 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     } else startCut(w, wishYaw, 0);
   } else if (input.technique > 0 && (free || canCancel)) {
     if (input.technique <= p.realm) {
-      const tech = TECHNIQUES[input.technique - 1];
-      if (p.qi >= tech.cost) {
-        p.qi -= tech.cost;
+      const cost = w.techniqueCost(input.technique);
+      if (p.qi >= cost) {
+        p.qi -= cost;
         p.technique = input.technique;
         const target = aimTarget(w, 20, wishYaw);
         p.yaw = target ? yawTo(p.x, p.z, target.x, target.z) : wishYaw;
@@ -404,7 +410,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
         p.done = true;
         const round = p.combo === COMBO.length - 1 && w.manuals.has('leisandan') ? MANUAL.sweep : null;
         if (round) w.emit({ type: 'sweep' });
-        cut(w, c.range + (round?.range ?? 0), round?.arc ?? c.arc, c.damage * (round?.share ?? 1), c.poise, p.combo >= 2);
+        cut(w, c.range + (round?.range ?? 0), round?.arc ?? c.arc, c.damage * (p.combo >= 3 ? w.bonus.finisher : 1) * (round?.share ?? 1), c.poise, p.combo >= 2);
       }
       if (p.done && p.wantAttack > 0 && p.t > c.time * 0.62 && p.combo < COMBO.length - 1) {
         p.wantAttack = 0;

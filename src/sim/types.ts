@@ -1,4 +1,6 @@
 import type { EnemyKind, Region } from './level';
+import type { Step } from './cultivation';
+import type { Vessels } from './meridians';
 import type { Attack, StrikeShape } from './tuning';
 
 export interface Input {
@@ -51,6 +53,12 @@ export interface Player {
   qi: number;
   realm: number;
   essence: number;
+  /** Place on the ladder, 0 to 599, and what has been gathered towards the next. */
+  rank: number;
+  insight: number;
+  vessels: Vessels;
+  /** A fatal blow has been survived since the last rest. */
+  clung: boolean;
   herbs: number;
   combo: number;
   technique: number;
@@ -106,6 +114,8 @@ export interface Enemy {
   kind: EnemyKind;
   /** Later regions have tougher enemies. */
   tier: number;
+  /** Place on the ladder. Damage both ways follows the difference to the player's. */
+  rank: number;
   maxHp: number;
   x: number; y: number; z: number;
   vx: number; vy: number; vz: number;
@@ -171,7 +181,7 @@ export interface Painted {
 
 export type GameEvent =
   | { type: 'swing'; combo: number }
-  | { type: 'hit'; x: number; y: number; z: number; damage: number; heavy: boolean; enemy: number; killed: boolean }
+  | { type: 'hit'; x: number; y: number; z: number; damage: number; /** Damage in the might of the ladder. */ shown: number; heavy: boolean; enemy: number; killed: boolean }
   | { type: 'pass'; enemy: number }
   | { type: 'shadow'; x: number; y: number; z: number; yaw: number; enemy: number }
   | { type: 'flash'; x: number; y: number; z: number; toX: number; toY: number; toZ: number }
@@ -194,8 +204,10 @@ export type GameEvent =
   | { type: 'alert'; enemy: number }
   | { type: 'stagger'; enemy: number }
   | { type: 'rest'; shrine: number }
-  | { type: 'tribulation' } | { type: 'tribulationFailed' }
+  | { type: 'tribulation'; gate: boolean } | { type: 'tribulationFailed' }
   | { type: 'breakthrough'; realm: number }
+  | { type: 'insight'; amount: number } | { type: 'rankUp'; rank: number; step: Step } | { type: 'gate' }
+  | { type: 'repaint'; depth: number | null } | { type: 'deeper'; depth: number }
   | { type: 'fly'; on: boolean } | { type: 'ride'; on: boolean } | { type: 'launch'; speed: number }
   | { type: 'echo'; x: number; y: number; z: number; toX: number; toY: number; toZ: number } | { type: 'echoed' }
   | { type: 'paint'; bridge: Painted } | { type: 'faded'; bridge: Painted }
@@ -226,4 +238,12 @@ export interface Save {
   manuals?: string[];
   /** Inscriptions that have been read. */
   read?: string[];
+  /** The ladder. Missing in saves from before there was one. */
+  rank?: number;
+  insight?: number;
+  vessels?: Vessels;
+  /** Levels deep that beaten regions are painted, or null for as they were. */
+  depth?: number | null;
+  /** The deepest level at which each region's boss was beaten. */
+  deepest?: Partial<Record<Region['id'], number>>;
 }

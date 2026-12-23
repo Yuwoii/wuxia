@@ -1,5 +1,7 @@
 import { FORMS, MOVES, REALM_LORE, TECHNIQUE_HAN } from './lore/names';
 import { ALL_STONES, STONES, type Stone } from './lore/stones';
+import { MASTERS } from './lore/masters';
+import type { ManualId } from './sim/duels';
 import { PLACES } from './lore/names';
 import { REGIONS } from './sim/regions';
 import { ECHO, INTENT, LINE, PAINT, REALMS, RIDE, RISE, TECHNIQUES, TREAD, WALL } from './sim/tuning';
@@ -73,6 +75,16 @@ export function showJournal(root: HTMLElement, w: World, open: (s: Stone) => voi
     list.append(row);
   }
 
+  // Manuals that were won, and what people say of the masters who still hold theirs.
+  const books = el('div', 'books');
+  for (const m of MASTERS) {
+    const mine = w.manuals.has(m.id as ManualId);
+    if (!mine && m.region !== w.region.id) continue;
+    const row = el('div', mine ? 'mine' : '');
+    row.append(el('span', 'zh', mine ? m.manualHan : '？'), el('span', '', mine ? `${m.manual}, from ${m.name}. ${m.twist}.` : `They say a master of the sword is at ${m.place.replace(/,? near \([^)]*\)/, '')}.`));
+    books.append(row);
+  }
+
   const found = el('div', 'found');
   for (const [id, stones] of Object.entries(STONES) as [keyof typeof STONES, Stone[]][]) {
     const read = stones.filter((s) => w.read.has(s.id));
@@ -89,5 +101,5 @@ export function showJournal(root: HTMLElement, w: World, open: (s: Stone) => voi
     if (!read.length) row.append(el('p', '', 'Nothing read here yet. Look for stones by the road.'));
     found.append(head, row);
   }
-  root.replaceChildren(art, el('h3', '', 'Forms'), list, el('h3', '', `Inscriptions, ${w.read.size} of ${ALL_STONES.length}`), found);
+  root.replaceChildren(art, el('h3', '', 'Forms'), list, el('h3', '', 'Manuals'), books, el('h3', '', `Inscriptions, ${w.read.size} of ${ALL_STONES.length}`), found);
 }

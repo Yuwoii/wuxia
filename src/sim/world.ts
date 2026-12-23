@@ -3,8 +3,10 @@ import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from '.
 import { REGIONS } from './regions';
 import { Land } from './terrain';
 import { isMaster, mastersOf, stepDuel, winDuel, type Duel, type ManualId, type MasterNpc } from './duels';
-import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INTENT, LINE, PAINT, REALMS, SHADOW, SPARED, TICK, TIER, TRIBULATION } from './tuning';
+import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
+import { atGate, edge, might, need as insightNeed, RANKS, stepInto, TOP, worth } from './cultivation';
+import { bonus, combine, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, type Bonus } from './meridians';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
 import { castShadow } from './arts';
 import { stepEnemy } from './enemies';
@@ -20,6 +22,8 @@ export interface Tribulation {
   next: number;
   shrine: number;
   count: number;
+  /** It guards the next tier of the ladder, and not a realm. */
+  gate: boolean;
 }
 
 export interface Boss {
@@ -91,13 +95,21 @@ export class World {
   /** How often each person has been spoken to. */
   readonly talked = new Map<string, number>();
   private nextId = 1;
+  /** Levels deep that beaten regions are painted, or null for as they were. */
+  depth: number | null = null;
+  readonly deepest: Partial<Record<Region['id'], number>> = {};
+  /** The boss of a deeper painting comes back once for every rest. */
+  private rematch = false;
+  /** Everything besides the vessels that makes the player stronger, such as birth or a pill, adds itself here. */
+  readonly gifts: (() => Partial<Bonus>)[] = [];
+  private stats!: { realm: Realm; bonus: Bonus };
 
   constructor(seed = 1, save?: Save) {
     this.rng = makeRng(seed);
     this.land = Land.of(REGIONS[save?.region ?? 'valley']);
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
-      hp: 0, qi: 0, realm: 0, essence: 0, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
+      hp: 0, qi: 0, realm: 0, essence: 0, rank: 0, insight: 0, vessels: noVessels(), clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
       wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
@@ -108,6 +120,12 @@ export class World {
       this.bossDown = save.bossDown;
       this.met = save.met;
       this.time = save.time;
+      const p = this.player;
+      p.rank = clamp(Math.floor(save.rank ?? Math.max(RANKING.realm[p.realm], RANKING.floor[save.region ?? 'valley'])), 0, TOP);
+      p.insight = Math.max(0, save.insight ?? 0);
+      p.vessels = sound(save.vessels, p.rank);
+      this.depth = save.depth ?? null;
+      Object.assign(this.deepest, save.deepest);
       for (const id of save.fallen ?? []) this.fallen.add(id);
       for (const id of save.lotuses) this.takenLotuses.add(id);
       for (const id of save.beacons ?? []) this.litBeacons.add(id);
@@ -162,7 +180,7 @@ export class World {
   gainIntent(n: number) {
     const p = this.player;
     if (p.realm < INTENT.realm || p.intent >= INTENT.full || p.state === 'art') return;
-    p.intent = Math.min(INTENT.full, p.intent + n);
+    p.intent = Math.min(INTENT.full, p.intent + n * this.bonus.intent);
     if (p.intent >= INTENT.full) this.emit({ type: 'intentFull' });
   }
 
@@ -176,8 +194,133 @@ export class World {
     return !!this.region.wind && !this.fallen.has(this.region.id);
   }
 
+  /** The current realm, with what the vessels add to it. */
   get realm() {
-    return REALMS[this.player.realm];
+    return this.stats.realm;
+  }
+
+  get bonus() {
+    return this.stats.bonus;
+  }
+
+  /** Works out again what realm, vessels and gifts give. Call it after a gift has changed. */
+  measure() {
+    const b = combine(bonus(this.player.vessels), ...this.gifts.map((g) => g()));
+    const r = REALMS[this.player.realm];
+    this.stats = { bonus: b, realm: { ...r, hp: Math.round(r.hp * b.hp), qi: Math.round(r.qi * b.qi) } };
+  }
+
+  /** Vessels that the realms have opened so far. */
+  get openVessels() {
+    return Math.min(VESSEL_COUNT, this.player.realm + 1);
+  }
+
+  /** Points that can still be put into vessels. */
+  get points() {
+    return pointsAt(this.player.rank) - spent(this.player.vessels);
+  }
+
+  /** Puts points into a vessel, as many as there are and fit. */
+  fill(vessel: number, n = 1) {
+    const v = this.player.vessels;
+    if (vessel >= this.openVessels) return;
+    v[vessel] += Math.max(0, Math.min(n, this.points, VESSEL_MAX - v[vessel]));
+    this.measure();
+  }
+
+  /** Spreads what is left evenly over the open vessels. */
+  fillEvenly() {
+    const v = this.player.vessels;
+    for (let n = this.points; n > 0; n--) {
+      let least = 0;
+      for (let i = 1; i < this.openVessels; i++) if (v[i] < v[least]) least = i;
+      if (v[least] >= VESSEL_MAX) break;
+      v[least]++;
+    }
+    this.measure();
+  }
+
+  empty() {
+    this.player.vessels = noVessels();
+    this.measure();
+    this.player.hp = Math.min(this.player.hp, this.realm.hp);
+    this.player.qi = Math.min(this.player.qi, this.realm.qi);
+  }
+
+  techniqueCost(technique: number) {
+    return TECHNIQUES[technique - 1].cost * this.bonus.cost;
+  }
+
+  /** Damage of an enemy's blow, by how far its rank is from the player's. */
+  force(e: Enemy, damage: number) {
+    return damage * edge(e.rank, this.player.rank);
+  }
+
+  /** How many levels deep this region is painted now, or null when it is as the story left it. */
+  get deep() {
+    return this.fallen.has(this.region.id) ? this.depth : null;
+  }
+
+  get deepestAllowed() {
+    return Math.min(RANKS / 3 - 1, Math.floor(this.player.rank / 3) + RANKING.reach);
+  }
+
+  /** Has the region painted anew, that many levels deep. */
+  repaint(depth: number | null) {
+    if (!this.fallen.has(this.region.id) || this.inCombat || this.crossing || this.player.state === 'dead') return false;
+    this.depth = depth === null ? null : clamp(Math.floor(depth), 0, this.deepestAllowed);
+    this.placeAtShrine();
+    // This happens between two steps, so what the last one said is over.
+    this.events = [];
+    this.emit({ type: 'repaint', depth: this.depth });
+    return true;
+  }
+
+  /** The rank of a foe that stands here. On the way through the story nobody is painted above the player. */
+  private rankAt(kind: EnemyKind, x: number, z: number) {
+    const { arena, spawn, id } = this.region;
+    const boss = kind === arena?.boss;
+    const way = arena ? dist2(spawn.x, spawn.z, arena.x, arena.z) : 1;
+    const share = boss ? 1 : arena ? clamp(1 - dist2(x, z, arena.x, arena.z) / way, 0, 1) : 0;
+    if (this.deep !== null) return Math.min(TOP, this.deep * 3 + (boss ? 3 : Math.floor(share * 2.99)));
+    // A boss of the story rises to meet whoever comes, so that no lead on the ladder spoils the fight.
+    if (boss) return this.player.rank;
+    const [from, to] = RANKING.span[id];
+    return Math.min(this.player.rank, Math.round(from + (to - from) * share));
+  }
+
+  /** What a deed teaches, as `base` foes of this rank. It carries the player up the ladder as far as the next gate. */
+  gainInsight(base: number, rank = this.player.rank) {
+    const p = this.player;
+    if (base <= 0 || p.rank >= TOP) return;
+    const amount = base * worth(rank) * this.bonus.insight * (rank > p.rank ? this.bonus.bold : 1);
+    const before = p.insight;
+    p.insight += amount;
+    this.emit({ type: 'insight', amount });
+    if (atGate(p.rank) && before < insightNeed(p.rank) && this.gateReady) this.emit({ type: 'gate' });
+    this.climb();
+  }
+
+  private climb() {
+    const p = this.player;
+    while (p.rank < TOP && !atGate(p.rank) && p.insight >= insightNeed(p.rank)) {
+      p.insight -= insightNeed(p.rank);
+      p.rank++;
+      this.emit({ type: 'rankUp', rank: p.rank, step: stepInto(p.rank) });
+      if (this.gateReady) this.emit({ type: 'gate' });
+    }
+  }
+
+  /** The next tier can be broken into at any shrine. */
+  get gateReady() {
+    const p = this.player;
+    return atGate(p.rank) && p.insight >= insightNeed(p.rank);
+  }
+
+  /** 0..1, how close the next rank is. */
+  get rankFill() {
+    const p = this.player;
+    return p.rank >= TOP ? 1 : Math.min(1, p.insight / insightNeed(p.rank));
   }
 
   get inCombat() {
@@ -205,6 +348,7 @@ export class World {
     return {
       version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
       lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read], manuals: [...this.manuals],
+      rank: p.rank, insight: p.insight, vessels: [...p.vessels], depth: this.depth, deepest: { ...this.deepest },
     };
   }
 
@@ -360,7 +504,7 @@ export class World {
     const tier = this.region.id !== 'valley' || kind === 'abbot' || kind === 'shade' ? 0 : x > 60 && z < 80 ? 2 : z < -5 ? 1 : 0;
     const maxHp = Math.round(ENEMIES[kind].hp * (1 + tier * TIER.hp));
     const e: Enemy = {
-      id: this.id(), kind, tier, maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
+      id: this.id(), kind, tier, rank: this.rankAt(kind, x, z), maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
       state: 'idle', t: 0, hp: maxHp, poise: 0, attack: null, windup: 0, rest: 1, strafe: this.rng() < 0.5 ? 1 : -1, alert: false, dash: 0,
     };
     this.enemies.push(e);
@@ -380,6 +524,7 @@ export class World {
 
   /** Puts the player at the last shrine and brings back enemies and herbs. */
   placeAtShrine() {
+    this.duel = null;
     const p = this.player;
     const { shrines, spawn } = this.region;
     const s = shrines[this.shrine];
@@ -404,6 +549,10 @@ export class World {
 
   refresh() {
     const p = this.player;
+    this.measure();
+    this.rematch = true;
+    p.clung = false;
+    if (p.realm >= INTENT.realm) p.intent = Math.max(p.intent, INTENT.full * this.bonus.ready);
     p.hp = this.realm.hp;
     p.qi = this.realm.qi;
     this.takenHerbs.clear();
@@ -431,7 +580,8 @@ export class World {
       return;
     }
     const def = ENEMIES[e.kind];
-    const dealt = Math.round(damage * this.realm.power * (e.state === 'stagger' || e.state === 'lifted' ? 1.35 : 1) * (0.92 + this.rng() * 0.16));
+    const down = e.state === 'stagger' || e.state === 'lifted';
+    const dealt = Math.max(1, Math.round(damage * this.realm.power * edge(this.player.rank, e.rank) * (down ? 1.35 * this.bonus.kneeling : 1) * (0.92 + this.rng() * 0.16)));
     e.hp -= dealt;
     e.alert = true;
     e.poise += poise;
@@ -439,7 +589,7 @@ export class World {
     this.gainIntent(INTENT.hit);
     const killed = e.hp <= 0;
     if (killed && e === this.duel?.enemy) winDuel(this);
-    this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, heavy, enemy: e.id, killed });
+    this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, shown: dealt * might(e.rank), heavy, enemy: e.id, killed });
     this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
     if (killed) {
       e.state = 'dead';
@@ -447,6 +597,10 @@ export class World {
       e.attack = null;
       this.dropStrikes(e.id);
       this.gainEssence(def.essence);
+      const boss = e === this.boss?.enemy;
+      if (this.bonus.mend && this.player.state !== 'dead') this.player.hp = Math.min(this.realm.hp, this.player.hp + this.realm.hp * this.bonus.mend);
+      if (boss) this.gainInsight(INSIGHT.boss * this.bonus.boss * (this.deep !== null && this.deep > (this.deepest[this.region.id] ?? -1) ? INSIGHT.first : 1), e.rank);
+      else this.gainInsight(def.essence || INSIGHT.shade, e.rank);
       if (e === this.boss?.enemy) this.winBoss();
       // Ink that is cut runs in two.
       if (e.kind === 'blot') for (const side of [-1, 1]) {
@@ -526,7 +680,10 @@ export class World {
       const first = !this.read.has(near.stone.id);
       this.read.add(near.stone.id);
       this.emit({ type: 'read', id: near.stone.id, first });
-      if (first) this.gainEssence(ESSENCE.stone);
+      if (first) {
+        this.gainEssence(ESSENCE.stone);
+        this.gainInsight(INSIGHT.stone);
+      }
       return;
     }
     if (this.inCombat) {
@@ -542,6 +699,7 @@ export class World {
       const { id, x, z } = near.beacon;
       this.litBeacons.add(id);
       this.emit({ type: 'beacon', id, x, y: this.beaconBase(near.beacon) + 4, z });
+      this.gainInsight(INSIGHT.beacon);
       if (this.canBreakThrough) this.emit({ type: 'full' });
       return;
     }
@@ -554,8 +712,11 @@ export class World {
     this.emit({ type: 'rest', shrine: near.id });
     if (this.canBreakThrough && near.id === this.goalShrine) {
       const dur = TRIBULATION.seconds[p.realm];
-      this.tribulation = { t: 0, dur, next: 2.2, shrine: near.id, count: 0 };
-      this.emit({ type: 'tribulation' });
+      this.tribulation = { t: 0, dur, next: 2.2, shrine: near.id, count: 0, gate: false };
+      this.emit({ type: 'tribulation', gate: false });
+    } else if (this.gateReady) {
+      this.tribulation = { t: 0, dur: TRIBULATION.gate, next: 2.2, shrine: near.id, count: 0, gate: true };
+      this.emit({ type: 'tribulation', gate: true });
     } else if (this.canBreakThrough && this.goalShrine >= 0) {
       this.emit({ type: 'notice', text: `You are ready. Break through at the ${this.region.shrines[this.goalShrine].name}.` });
     }
@@ -708,7 +869,7 @@ export class World {
       p.z = s.z + ((p.z - s.z) / d) * radius;
     }
     if (tr.t >= tr.next && tr.t < tr.dur - TRIBULATION.warn) {
-      const [slow, fast] = TRIBULATION.gap[p.realm];
+      const [slow, fast] = TRIBULATION.gap[tr.gate ? Math.min(2, Math.floor(p.rank / 150)) : p.realm];
       tr.next = tr.t + slow + (fast - slow) * (tr.t / tr.dur);
       tr.count++;
       const bolt = (x: number, z: number, warn = TRIBULATION.warn, r = TRIBULATION.strikeRadius) => {
@@ -735,11 +896,20 @@ export class World {
     if (tr.t >= tr.dur) {
       this.tribulation = null;
       this.strikes = [];
-      p.realm++;
-      p.essence = 0;
+      if (tr.gate) {
+        p.insight -= insightNeed(p.rank);
+        p.rank++;
+        this.emit({ type: 'rankUp', rank: p.rank, step: 'tier' });
+        this.climb();
+      } else {
+        p.realm++;
+        p.essence = 0;
+        this.measure();
+        this.emit({ type: 'breakthrough', realm: p.realm });
+        this.gainInsight(INSIGHT.realm);
+      }
       p.hp = this.realm.hp;
       p.qi = this.realm.qi;
-      this.emit({ type: 'breakthrough', realm: p.realm });
     }
   }
 
@@ -755,7 +925,7 @@ export class World {
     if (!a) return;
     if (!this.boss) {
       const here = dist2(p.x, p.z, a.x, a.z) < a.r - 4 && Math.abs(p.y - a.top) < 6 && this.litBeacons.size >= (a.beacons ?? 0);
-      if (here && !this.fallen.has(this.region.id) && p.state !== 'dead') {
+      if (here && (!this.fallen.has(this.region.id) || (this.deep !== null && this.rematch)) && p.state !== 'dead') {
         const enemy = this.spawn(a.boss, a.from.x, a.from.z, a.top + 2);
         enemy.alert = true;
         enemy.rest = 2.4;
@@ -803,6 +973,12 @@ export class World {
     }
     this.strikes = [];
     this.boss = null;
+    this.rematch = false;
+    const { deep } = this;
+    if (deep !== null && deep > (this.deepest[this.region.id] ?? -1)) {
+      this.deepest[this.region.id] = deep;
+      this.emit({ type: 'deeper', depth: deep });
+    }
     this.fallen.add(this.region.id);
     this.freeze = 0.35;
     this.emit({ type: 'bossDown' });
@@ -823,6 +999,7 @@ export class World {
         this.takenLotuses.add(l.id);
         this.emit({ type: 'lotus', id: l.id });
         this.gainEssence(ESSENCE.lotus);
+        this.gainInsight(INSIGHT.lotus);
       }
     }
   }

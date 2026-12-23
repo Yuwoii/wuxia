@@ -784,4 +784,10 @@ export const OUTFITS: Record<string, Outfit> = {
   copyist: { robe: '#d5dbe3', trim: '#4a5468', sash: '#3a4256', skin: '#e2d9cd', hair: '#1b1b21', inner: '#f2f3f4', hat: 'scholar', hairStyle: 'long', beard: '#25252c', weapon: 'longbrush', skirt: 0.92, sleeve: 0.95, stain: '#12131a', soak: 1, trousers: '#4a5468' },
   porter: { robe: '#8c7f62', trim: '#5b5141', sash: '#5f6b70', skin: '#c4976f', hair: '#1f1c20', hat: 'scarf', scarf: '#5f6b70', hairStyle: 'short', trousers: '#5d5a52', skirt: 0.3, sleeve: 0 },
   weaver: { robe: '#5d7391', trim: '#efe7d6', sash: '#c98a6a', skin: '#dfbe9b', hair: '#4a4542', hairStyle: 'knot', ribbon: '#c98a6a', skirt: 0.9, sleeve: 0.45, collar: '#c98a6a', waves: { thread: '#efe7d6', near: '#2f4a72', far: '#44608a' } },
+  // Hidden masters.
+  leisandan: { robe: '#7a6a52', trim: '#4a4034', sash: '#5b6b74', skin: '#a97a55', hair: '#8c877e', inner: '#cbbd9d', hairStyle: 'short', beard: '#a8a297', trousers: '#5a5346', weapon: 'staff', skirt: 0.36, sleeve: 0, bulk: 1.22 },
+  kuzhu: { robe: '#8f908a', trim: '#6d6e69', sash: '#5f5a50', skin: '#cda67f', hair: '#cda67f', hairStyle: 'bald', weapon: 'staff', skirt: 0.9, sleeve: 0.6, beads: '#4a3a2c' },
+  yanjiu: { robe: '#2f3440', trim: '#c9341f', sash: '#c9341f', skin: '#d9b08a', hair: '#17171c', hairStyle: 'long', ribbon: '#c9341f', trousers: '#2a2c34', weapon: 'sword', skirt: 0.42, sleeve: 0.08 },
+  liuwuxian: { robe: '#d8d6cc', trim: '#8fa3a8', sash: '#6f8a92', skin: '#dcb893', hair: '#1f1c20', hairStyle: 'long', weapon: 'sword', skirt: 0.92, sleeve: 0.9, inky: true },
+  lubushu: { robe: '#3a3c46', trim: '#e6dcc6', sash: '#8a7558', skin: '#cda67f', hair: '#efece2', hairStyle: 'knot', beard: '#efece2', weapon: 'longbrush', skirt: 0.92, sleeve: 0.95, inky: true, stain: '#1c1b20' },
 };

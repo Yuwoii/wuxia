@@ -299,6 +299,8 @@ const MOVES: Record<string, [string, string]> = {
   lance: ['coil', 'stab'], wheel: ['furlPole', 'wheel'], toll: ['hush', 'toll'], lamps: ['call', 'fall'],
   stamp: ['hoist', 'stamp'], shove: ['wind', 'sweep'], echo: ['vanish', 'appear'], stroke: ['consider', 'stroke'],
   cut: ['cutCopy', 'cutBlow'], cut1: ['cut1Copy', 'cut1Blow'], cut2: ['cut2Copy', 'cut2Blow'], crescent: ['crescentCopy', 'crescentBlow'], ripple: ['rippleCopy', 'rippleBlow'],
+  load: ['coil', 'stab'], drop: ['heave', 'crash'], brush: ['wind', 'sweep'], brush2: ['wind', 'sweep'], gust: ['wind', 'sweep'], leaves: ['wind', 'sweep'], slash2: ['raise', 'chop'], cord: ['coil', 'stab'],
+  leap: ['raise', 'chop'], note: ['raise', 'chop'], draw: ['coil', 'stab'], hush: ['heave', 'crash'], heng: ['coil', 'stab'], pie: ['wind', 'sweep'], na: ['wind', 'sweep'],
   slam: ['heave', 'crash'], rain: ['heave', 'crash'], cross: ['heave', 'crash'], spit: ['gather', 'cast'], swirl: ['furl', 'unfurl'],
 };
 
@@ -308,7 +310,7 @@ const OWN: Partial<Record<Enemy['kind'], Record<string, [string, string]>>> = {
   lastlamp: { sweep: MOVES.reap }, copyist: { rain: ['rainCopy', 'rainBlow'] },
 };
 /** How those end who do not fall down. */
-const ENDS: Partial<Record<Enemy['kind'], string>> = { lastlamp: 'kneel', copyist: 'sit' };
+const ENDS: Partial<Record<Enemy['kind'], string>> = { lastlamp: 'kneel', copyist: 'sit', leisandan: 'kneel', kuzhu: 'kneel', yanjiu: 'kneel', liuwuxian: 'kneel', lubushu: 'kneel' };
 
 /** A low desk with one sheet on it, and one line on the sheet. */
 function deskGeometry() {
@@ -490,9 +492,9 @@ export class Actors {
 
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
-    for (const n of w.region.npcs) {
+    for (const n of [...w.region.npcs, ...w.masters]) {
       const figure = new Figure(n.look ?? n.id, OUTFITS[n.look ?? n.id]);
-      figure.group.position.set(n.x, w.floor(n.x, n.z, 20), n.z);
+      figure.group.position.set(n.x, w.floor(n.x, n.z, 99), n.z);
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
       this.people.push({ figure, id: n.look ?? n.id, yaw: n.yaw, met: 9 });
@@ -536,7 +538,8 @@ export class Actors {
     for (const n of this.people) {
       const g = n.figure.group;
       const d = Math.hypot(g.position.x - p.x, g.position.z - p.z);
-      g.visible = d < 90;
+      // Whoever crosses swords is drawn as the one who fights.
+      g.visible = d < 90 && n.id !== this.w.duel?.master.id;
       if (!g.visible) continue;
       const want = d < 6 ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
       g.rotation.y = dampAngle(g.rotation.y, want, 3, dt);

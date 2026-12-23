@@ -291,13 +291,13 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     ],
   },
   abbot: {
-    name: 'The Pale Abbot', hp: 13800, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 700, sight: 80, keep: 3.4, rest: [0.45, 1],
+    name: 'The Pale Abbot', hp: 4600, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 320, sight: 80, keep: 3.4, rest: [0.45, 1],
     attacks: [
-      atk({ name: 'sweep', size: 5.6, spread: 3, windup: 0.62, recover: 0.5, damage: 37, max: 5.2, weight: 2 }),
-      atk({ name: 'thrust', shape: 'line', size: 13, spread: 2, windup: 0.75, recover: 0.6, damage: 46, min: 4, max: 13, dash: 22, weight: 2 }),
-      atk({ name: 'slam', shape: 'circle', size: 7, windup: 1, recover: 0.9, damage: 58, max: 7, heavy: true }),
-      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 37, min: 5, max: 60 }),
-      atk({ name: 'cross', shape: 'line', size: 0, windup: 0.9, recover: 0.9, damage: 42, max: 60 }),
+      atk({ name: 'sweep', size: 5.6, spread: 3, windup: 0.62, recover: 0.5, damage: 22, max: 5.2, weight: 2 }),
+      atk({ name: 'thrust', shape: 'line', size: 13, spread: 2, windup: 0.75, recover: 0.6, damage: 27, min: 4, max: 13, dash: 22, weight: 2 }),
+      atk({ name: 'slam', shape: 'circle', size: 7, windup: 1, recover: 0.9, damage: 34, max: 7, heavy: true }),
+      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 22, min: 5, max: 60 }),
+      atk({ name: 'cross', shape: 'line', size: 0, windup: 0.9, recover: 0.9, damage: 25, max: 60 }),
     ],
   },
 };
@@ -327,6 +327,8 @@ export const TIER = { hp: 0.5, damage: 0.35 };
 export const TRIBULATION = {
   radius: 15,
   seconds: [16, 20, 24, 24, 24, 24, 24],
+  /** The shorter storm before a new tier of the ladder. */
+  gate: 13,
   /** Seconds between strikes at the start and at the end. */
   gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.86, 0.5], [0.86, 0.5], [0.92, 0.55], [0.92, 0.55]] as [number, number][],
   damageShare: 0.24,
@@ -337,3 +339,17 @@ export const TRIBULATION = {
 export const BOSS_PHASES = [0.66, 0.33];
 export const ESSENCE = { lotus: 20, stone: 6 };
 export const DEATH_ESSENCE_LOSS = 0.15;
+
+/**
+ * The ladder in the world. `span` is the rank of the first and the last foes of a region on the way through the story.
+ * `floor` is the rank of a player who comes there from an old save, and `realm` the same for each realm.
+ */
+export const RANKING = {
+  span: { valley: [0, 45], farbank: [48, 78], inkstone: [78, 105] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
+  floor: { valley: 0, farbank: 48, inkstone: 78 } as Record<'valley' | 'farbank' | 'inkstone', number>,
+  realm: [0, 8, 18, 32, 56, 66, 88, 98],
+  /** How many levels above the player a region may be painted. */
+  reach: 10,
+};
+/** Insight, in worth of a foe of the same rank. Common foes give as much as their essence. */
+export const INSIGHT = { boss: 300, first: 2, shade: 8, lotus: 60, stone: 40, beacon: 60, realm: 150 };

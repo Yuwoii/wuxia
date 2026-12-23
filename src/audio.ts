@@ -450,6 +450,14 @@ export class Sound {
             else synth.swell(fx, t + 0.4, 4.2, 900, 170, 0.8, 0.4);
           }
           break;
+        case 'rankUp':
+          if (e.step === 'tier') this.triumph(t, Math.max(4, w.player.realm), w.region.id);
+          else if (e.step === 'level') {
+            this.pluck([3, 5, 8, 10, 13], t, 0.06, 0.24);
+            synth.shot(fx, 'bell', 0, { at: t + 0.24, gain: 0.26, rate: 1.2, wet: 0.4 });
+          } else this.pluck([8, 10, 13], t, 0.06, 0.13, 'chime');
+          break;
+        case 'gate': case 'repaint': synth.shot(fx, 'bell', 0, { gain: 0.35, rate: 0.85, wet: 0.45 }); break;
         case 'breakthrough': this.triumph(t, e.realm, w.region.id); break;
         case 'bossDown':
           // The heaviest stroke in the game, whatever follows it.
