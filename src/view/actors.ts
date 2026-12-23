@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clamp, dampAngle, lerp, smooth } from '../sim/math';
+import { clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
 import { COMBO, DODGE, ENEMIES, HEAL, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import type { World } from '../sim/world';
@@ -7,6 +7,8 @@ import { Figure, OUTFITS, swordGeometry } from './figure';
 import { inkMaterial } from './ink';
 import * as P from './poses';
 import { Wolf } from './wolf';
+
+const stroke = new Float32Array(P.COUNT);
 
 export class PlayerActor {
   readonly figure = new Figure('player', OUTFITS.player);
@@ -19,6 +21,10 @@ export class PlayerActor {
   private held: 'hand' | 'board' | 'float' = 'hand';
   private settle = 1;
   hover = 0;
+  /** How far the body is tipped forward on the way to a lamp. */
+  private tilt = 0;
+  private stroke = 9;
+  private lastBridge = -1;
 
   constructor() {
     this.sword = new THREE.Mesh(swordGeometry(), inkMaterial({ vertexColors: true, wash: 0.05, emissive: '#1a1c20' }));
@@ -38,7 +44,7 @@ export class PlayerActor {
     const o = f.target;
     const speed = Math.hypot(p.vx, p.vz);
     const turnBefore = this.yaw;
-    this.yaw = dampAngle(this.yaw, p.yaw, p.state === 'attack' ? 40 : 18, dt);
+    this.yaw = dampAngle(this.yaw, p.yaw, p.state === 'attack' || p.state === 'echo' ? 40 : 18, dt);
     const turning = clamp((this.yaw - turnBefore) / Math.max(dt, 0.001), -5, 5);
     let action: string = p.state;
     let blend = 0.1;
@@ -48,7 +54,12 @@ export class PlayerActor {
     this.lastJumps = p.jumps;
     this.flipTime += dt;
     const flip = this.flipTime / 0.5;
-    f.flip = flip < 1 && !p.grounded ? (1 - Math.pow(1 - flip, 2)) * Math.PI * 2 : 0;
+    const way = p.state === 'echo' ? w.echo : null;
+    // Head first, however steep the way.
+    const tilt = way ? Math.atan2(Math.hypot(way.to.x - way.x, way.to.z - way.z), way.to.y - way.y) : 0;
+    this.tilt = damp(this.tilt, tilt, way ? 26 : 10, dt);
+    if (this.tilt < 0.002) this.tilt = 0;
+    f.flip = this.tilt + (flip < 1 && !p.grounded ? (1 - Math.pow(1 - flip, 2)) * Math.PI * 2 : 0);
     const play = (name: string, length: number, fade: number) => {
       P.sample(o, P.CLIPS[name], clamp(p.t / length, 0, 1));
       action = name;
@@ -66,6 +77,7 @@ export class PlayerActor {
       case 'plunge': o.set(P.PLUNGE_POSE); blend = 0.12; plant = false; break;
       case 'land': o.set(P.LAND_POSE); blend = 0.05; break;
       case 'meditate': o.set(P.LOTUS_POSE); o[P.at.chestX] += Math.sin(time * 1.3) * 0.015; blend = 0.5; plant = false; break;
+      case 'echo': o.set(P.ECHO_POSE); blend = 0.09; plant = false; break;
       case 'sink': o.set(P.SINK_POSE); blend = 0.2; plant = false; break;
       case 'fly':
         o.set(P.FLY_POSE);
@@ -93,6 +105,7 @@ export class PlayerActor {
           breathe(o, time, 1);
         }
     }
+    this.brush(p, w, dt, speed);
     const fast = clamp((speed - 4.2) / 3.6, 0, 1);
     this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.035 * fast : p.state === 'fly' ? -turning * 0.12 : 0) - this.lean) * Math.min(1, dt * 8);
     o[P.at.roll] += this.lean;
@@ -103,7 +116,25 @@ export class PlayerActor {
     f.group.rotation.set(0, this.yaw, 0);
     this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : 'hand', dt, time);
     f.update(dt, time, action, blend, plant);
-    f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);
+    f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'echo' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);
+  }
+
+  /** Painting a bridge is a stroke of the arms and chest, while the legs go on with what they do. */
+  private brush(p: Player, w: World, dt: number, speed: number) {
+    const bridge = w.painted[w.painted.length - 1];
+    this.stroke += dt;
+    if (bridge && bridge.id !== this.lastBridge) {
+      this.lastBridge = bridge.id;
+      this.stroke = 0;
+    }
+    if (p.state !== 'move') this.stroke = 9;
+    const t = this.stroke / 0.62;
+    if (t >= 1) return;
+    P.sample(stroke, P.CLIPS.paint, t);
+    const k = smooth(0, 0.1, t) * smooth(1, 0.62, t);
+    const legs = p.grounded ? k * smooth(1.5, 0.3, speed) : 0;
+    const o = this.figure.target;
+    for (let c = P.at.x; c < P.COUNT; c++) o[c] = lerp(o[c], stroke[c], c >= P.at.chestX && c < P.at.rfx ? k : legs);
   }
 
   /** In the hand, underfoot, or hanging in the air behind someone who meditates. */
