@@ -136,7 +136,7 @@ export const FARBANK: Region = {
   lotuses: [], herbs: [],
   npcs: [
     {
-      id: 'lamplighter', look: 'elder', name: 'Old Sung, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,
+      id: 'lamplighter', name: 'Old Sung, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,
       talks: [
         ['You came over the water. Nobody has come over the water since there was water.', 'Stay in the light after the bell. What the lamps do not touch is not always there in the morning.'],
         ['Ten thousand lamps. I light the first, and my daughter lights the last, up in the tower.', 'She has not lit it for nine nights.'],
@@ -144,14 +144,14 @@ export const FARBANK: Region = {
       ],
     },
     {
-      id: 'tea', look: 'cook', name: 'Mother Ha, tea seller', x: -56, z: riverAt(-56) - 36.4, yaw: 0,
+      id: 'tea', name: 'Mother Ha, tea seller', x: -56, z: riverAt(-56) - 36.4, yaw: 0,
       talks: [
         ['Chestnut or barley? Barley, for you. You look as if you have been struck by lightning.', 'Three times? Then two cups.'],
         ['There were four bridges when I was a girl. I remember walking on the fourth. Nobody else does.'],
       ],
     },
     {
-      id: 'bridgekeeper', look: 'watchman', name: 'Dao, bridge keeper', x: 45, z: riverAt(45) - 30, yaw: -1.2,
+      id: 'bridgekeeper', name: 'Dao, bridge keeper', x: 45, z: riverAt(45) - 30, yaw: -1.2,
       talks: [
         ['The terraces are the only way up on foot. The bridges start at the top.', 'Hold the rope. It is older than the town, and in a worse temper.'],
         ['I oil the planks and count them. One hundred and six. Tell me if you count fewer.'],

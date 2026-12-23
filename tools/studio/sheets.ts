@@ -11,6 +11,13 @@ const cut = [0.03, 0.07, 0.1, 0.13, 0.17, 0.22, 0.3, 0.4];
 const SHEETS: Record<string, [columns: number, shots: Shot[], size?: number]> = {
   cast: [5, cast.flatMap((who) => [{ who, t: 0.5 }]).concat(cast.map((who) => ({ who, t: 0.5, view: Math.PI - 0.5 }))), 400],
   close: [4, [0, 0.8, 1.6, 3.14].map((view) => ({ who: 'player', view, t: 0.5 })).concat([0, 0.8, 1.6, 3.14].map((view) => ({ who: 'player', view, t: 0.5, zoom: 3, height: 1.5 })) as never), 480],
+  gorge: [4, ['lamplighter', 'tea', 'bridgekeeper'].flatMap((who) => [
+    { who, t: 0.5, region: 'farbank' as const, zoom: 0.85 }, { who, t: 0.5, view: 2.5, region: 'farbank' as const, zoom: 0.85 }, { who, t: 0.5, view: 0.3, zoom: 2.6, height: 1.5, region: 'farbank' as const }, { who, t: 0.5 },
+  ]), 400],
+  gorgefoes: [5, [
+    ...['snuffer', 'lastlamp'].flatMap((who): Shot[] => [{ who, zoom: 0.55 }, { who, view: 2.5, zoom: 0.55 }, { who, fight: true, zoom: 0.55 }, { who, speed: 2.6, t: 0.3, view: 1.4, zoom: 0.55 }, { who, zoom: 2.4, height: who === 'snuffer' ? 1.9 : 2, view: 0.4 }]),
+    ...([['moth', [0.02, 0.12, 0.24, 0.34, 0.5]], ['husk', [0.1, 0.5, 0.9, 1.3, 1.7]]] as const).flatMap(([who, list]) => list.map((t, i): Shot => ({ who, t, speed: i > 2 ? 5 : 0, view: [0.5, 0.1, 2.6, 1.2, 0.7][i], height: 1.4 }))),
+  ].map((s) => ({ ...s, region: 'farbank' as const })), 400],
   cuts: [8, [0, 1].flatMap((what) => [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what, view, zoom: 0.75 }, cut)))],
   spin: [8, [0.7, Math.PI - 0.35].flatMap((view) => times({ who: 'player', state: 'attack', what: 2, view, zoom: 0.75 }, [0.04, 0.09, 0.14, 0.19, 0.24, 0.32, 0.45, 0.62]))],
   casts: [6, [1, 2, 3].flatMap((what) => times({ who: 'player', state: 'cast', what, zoom: 0.75 }, [0.06, 0.12, 0.18, 0.26, 0.36, 0.5]))],

@@ -5,8 +5,10 @@ import type { Enemy, Player } from '../../src/sim/types';
 import type { World } from '../../src/sim/world';
 import { PersonActor, PlayerActor, WolfActor } from '../../src/view/actors';
 import { Figure, OUTFITS } from '../../src/view/figure';
-import { STAND } from '../../src/view/poses';
-import { InkPass, inkMaterial, PAPER } from '../../src/view/ink';
+import { at, gait, STAND, stride } from '../../src/view/poses';
+import { FOES, Husk, Moth } from '../../src/view/gorgefolk';
+import { InkPass, inkMaterial, PAPER, shared } from '../../src/view/ink';
+import { MOODS, setMood } from '../../src/view/mood';
 
 /** Draws characters alone on paper, stepping the real actors, so that poses can be judged on a sheet. */
 
@@ -27,7 +29,22 @@ sun.shadow.normalBias = 0.03;
 Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 30 });
 const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 40).rotateX(-Math.PI / 2), inkMaterial({ color: '#d8cfb8' }));
 ground.receiveShadow = true;
-scene.add(sun, new THREE.HemisphereLight('#f2ecdf', '#8d8f8a', 1.55), ground);
+const sky = new THREE.HemisphereLight();
+scene.add(sun, sky, ground);
+
+/** The light of one region. */
+function light(region: 'valley' | 'farbank') {
+  const m = MOODS[region];
+  setMood(m, shared.uMist.value);
+  sun.color.set(m.sunLight);
+  sun.intensity = m.sunPower;
+  sky.color.set(m.skyLight);
+  sky.groundColor.set(m.groundLight);
+  sky.intensity = m.skyPower;
+  scene.background = region === 'valley' ? PAPER : new THREE.Color(m.mist);
+  ground.material.color.set(region === 'valley' ? '#d8cfb8' : m.earth);
+  pass.uniforms.uMargin.value.setRGB(...m.margin);
+}
 
 export interface Shot {
   who: string;
@@ -44,6 +61,7 @@ export interface Shot {
   lift?: number;
   vy?: number;
   fight?: boolean;
+  region?: 'valley' | 'farbank';
   label?: string;
 }
 
@@ -83,11 +101,32 @@ function stage(s: Shot): { group: THREE.Object3D; tall: number } {
     run(steps);
     return { group: a.figure.group, tall: 1.8 };
   }
+  if (s.who === 'moth' || s.who === 'husk') {
+    const c = s.who === 'moth' ? new Moth() : new Husk();
+    c.group.position.y = 1.5;
+    // Flown past the camera, so that whatever hangs from it trails.
+    const long = 80 + steps;
+    for (let i = 0; i < long; i++) {
+      c.group.position.z = (i - long + 1) * TICK * speed;
+      c.update(TICK, i * TICK, Math.min(1, speed / 5));
+    }
+    return { group: c.group, tall: 2.4 };
+  }
   if (!(s.who in ENEMIES)) {
-    const f = new Figure(s.who, OUTFITS[s.who]);
-    f.target.set(STAND[s.who]);
+    const foe = FOES[s.who];
+    const f = new Figure(s.who, foe?.outfit ?? OUTFITS[s.who], foe?.scale ?? 1);
+    f.target.set(foe ? (s.fight ? foe.ready : foe.stand) : STAND[s.who]);
+    if (speed) {
+      for (let i = 0; i < 60 + steps; i++) {
+        gait(f.target, ((i * TICK * speed) / f.scale / stride(speed / f.scale)) % 1, speed / f.scale, 'armed');
+        if (foe) for (let c = at.chestX; c < at.rfx; c++) f.target[c] = foe.ready[c];
+        f.group.position.z = (i - 59 - steps) * TICK * speed;
+        f.update(TICK, i * TICK, 'walk', 0.1, true);
+      }
+      return { group: f.group, tall: 1.8 * f.scale };
+    }
     for (let i = 0; i < 60; i++) f.update(TICK, i * TICK, 'stand', 0.2, true);
-    return { group: f.group, tall: 1.8 };
+    return { group: f.group, tall: 1.8 * f.scale };
   }
   const kind = s.who as EnemyKind;
   const def = ENEMIES[kind];
@@ -131,6 +170,7 @@ function sheet(shots: Shot[], columns: number, size = 300) {
   c.font = '14px sans-serif';
   c.fillStyle = '#222';
   shots.forEach((s, i) => {
+    light(s.region ?? 'valley');
     const { group, tall } = stage(s);
     scene.add(group);
     const a = s.view ?? 0.6;
