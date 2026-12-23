@@ -17,6 +17,17 @@ Get these right before anything else. Everything a player praised hangs on them.
 
 Let the rules move the body, not root motion: a clip is fitted to the time of the form, never the form to the clip.
 
+## Who moves the body
+
+The rules say how fast and which way. **Unreal's own character movement carries the body**: it knows floors, steps, slopes and walls, and will be needed for playing with friends. That fits the recorded runs as long as:
+
+- The velocity along the ground is the one from the tables below. Unreal's own acceleration, friction and braking would give a different start, stop and lunge, so replace them, for example by overriding `CalcVelocity` in a movement component of our own.
+- Gravity, jump speeds and the longest fall are ours too, as is the time after a ledge in which a jump still counts.
+- Clocks of the fight (remembered buttons, forms, guard, blows, freezes) run in the fixed steps of the next section. `damp` gives the same velocity at any frame rate, so the movement itself may follow the frame.
+- During a freeze the body stands still and keeps its velocity.
+
+Places then differ by a little, which the checks allow for. The flash and the Last Stroke set the place directly. This is a plan and has not been tried in Unreal; if a run cannot be met this way, correct this page.
+
 ## Units and axes
 
 The browser game has y up, metres and radians. Yaw 0 looks along +z and grows towards +x. Into Unreal: `X = z × 100`, `Y = x × 100`, `Z = y × 100`, yaw in degrees = yaw × 57.29578. Nothing has to be mirrored.
