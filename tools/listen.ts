@@ -100,11 +100,31 @@ const SCENES: Scene[] = [
     }) as Scene['each'],
   },
   {
+    name: 'gorge-beacons', seconds: 75, realm: 3, region: 'farbank',
+    // Lights all five from one place, 12 seconds apart, and then flies.
+    each: ((w, t) => {
+      const p = w.player;
+      const b = w.region.beacons![1];
+      p.x = b.x - 3; p.z = b.z; p.y = w.terrain.height(p.x, p.z);
+      if (t > 66) p.state = 'fly';
+      const n = Math.floor(t / 12);
+      if (n > 4 || t < n * 12 + 1 || w.litBeacons.size > n) return [];
+      w.litBeacons.add([1, 0, 2, 3, 4][n]);
+      return [{ type: 'beacon', id: b.id, x: b.x, y: p.y + 4, z: b.z }];
+    }) as Scene['each'],
+  },
+  {
     name: 'gorge-travel', seconds: 45, realm: 3,
     // Ten seconds of the village, the crossing, and the landing.
-    each: ((w, t) => {
-      if (t < 10 || w.region.id === 'farbank') return [];
+    each: ((w, t, first) => {
       w.events = [];
+      if (first) w.crossing = null;
+      if (t < 10 || w.region.id === 'farbank') return [];
+      if (!w.crossing) {
+        w.crossing = { to: 'farbank', left: 2.2 };
+        return [{ type: 'depart', to: 'farbank' }];
+      }
+      if (t < 12.2) return [];
       w.travel('farbank');
       return w.events;
     }) as Scene['each'],
