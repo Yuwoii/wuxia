@@ -190,6 +190,8 @@ export interface Enemy {
   /** Why he begs, for whoever decides what comes of it. */
   why?: string;
   gone?: boolean;
+  /** Which way the host's foe faces, for the copy of it in a guest's world. */
+  face?: number;
 }
 
 /** A coming hit, drawn on the ground until it lands. */
@@ -219,6 +221,8 @@ export interface Shot {
   radius: number;
   life: number;
   hit: number[];
+  /** Thrown by a friend, whose own machine says whom it hits. */
+  ghost?: boolean;
   /** A Crescent of the player's that a way may change: on its way out, coming back, or resting. */
   way?: 'out' | 'back' | 'rest';
   every?: number;

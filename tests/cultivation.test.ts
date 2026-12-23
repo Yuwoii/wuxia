@@ -490,7 +490,7 @@ describe('ways', () => {
     expect(b.seen.some((e) => e.type === 'stagger')).toBe(true);
     const c = missed('decoy');
     c.w.player.x += 8;
-    expect(c.w.seenBy(c.e).x).not.toBe(c.w.player.x);
+    expect(c.w.seenBy(c.e)!.x).not.toBe(c.w.player.x);
     run(c.w, 700);
     expect(c.w.seenBy(c.e)).toBe(c.w.player);
   });

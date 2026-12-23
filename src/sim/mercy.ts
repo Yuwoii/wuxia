@@ -74,6 +74,7 @@ export function spare(w: World, e: Enemy, by: Player) {
   if (!kneels(e)) return;
   e.leaving = true;
   e.t = 0;
+  if (w.guest) w.party!.tell({ k: 'spare', e: e.id });
   learn(w, e);
   w.emit({ type: 'spared', enemy: e.id, by, text: THANKS[e.id % THANKS.length] });
 }

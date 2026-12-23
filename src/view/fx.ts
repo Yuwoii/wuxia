@@ -435,42 +435,58 @@ export class Effects {
     s.start(seconds, color);
   }
 
+  /** The strokes of one cut, by whoever makes it. */
+  private swing(p: { x: number; y: number; z: number; yaw: number }, combo: number) {
+    if (combo === 4) {
+      // A flat stroke and an upright one, along the blade, from where the thrust ends.
+      const on = 1.7;
+      this.thrusts.forEach((s, i) => {
+        s.mesh.position.set(p.x + Math.sin(p.yaw) * on, p.y + 1.1, p.z + Math.cos(p.yaw) * on);
+        s.mesh.rotation.set(0, p.yaw, (i * Math.PI) / 2, 'YXZ');
+        s.start(0.42, INK, 1, COMBO[combo].hit - 0.05);
+      });
+      return;
+    }
+    if (combo === 3) {
+      // Two half rings, one after the other, make the whole turn.
+      for (const half of [0, 1]) {
+        const s = this.free(this.cuts);
+        s.mesh.position.set(p.x + Math.sin(p.yaw), p.y + 1.35, p.z + Math.cos(p.yaw));
+        s.mesh.rotation.set(0.06, p.yaw + Math.PI * half + 0.4, half ? 0.12 : -0.12, 'YXZ');
+        s.mesh.scale.setScalar(1.15);
+        s.start(0.4, INK, 1, 0.12 + half * 0.09);
+      }
+      return;
+    }
+    const s = this.free(this.cuts);
+    const tilt = [[-0.42, 0.12], [-0.3, -0.1], [0.05, 0]][combo];
+    s.mesh.position.set(p.x, p.y + [1.15, 1.2, 1][combo], p.z);
+    s.mesh.rotation.set(tilt[1], p.yaw, tilt[0], 'YXZ');
+    s.mesh.scale.setScalar(combo === 2 ? 1.22 : 1);
+    // The brush follows the hand: right to left, back again, then round.
+    s.start(combo === 2 ? 0.52 : 0.36, INK, combo === 1 ? -1 : 1);
+  }
+
+  /** What friends do is seen, though no event tells of it. */
+  private friends() {
+    for (const f of this.w.party?.friends.values() ?? []) {
+      const h = f.hero;
+      const now = `${h.state} ${h.combo}`;
+      if (this.doing.get(f.id) === now) continue;
+      this.doing.set(f.id, now);
+      if (h.state === 'attack') this.swing(h, clamp(Math.floor(h.combo), 0, COMBO.length - 1));
+      if (h.state === 'dodge') this.mist(h.x, h.y + 0.5, h.z, 6, INK, 0.8, 1);
+    }
+  }
+  private readonly doing = new Map<number, string>();
+
   handleEvents(eye: THREE.Vector3) {
+    this.friends();
     const w = this.w;
     const p = w.player;
     for (const e of w.events) {
       switch (e.type) {
-        case 'swing': {
-          if (e.combo === 4) {
-            // A flat stroke and an upright one, along the blade, from where the thrust ends.
-            const on = 1.7;
-            this.thrusts.forEach((s, i) => {
-              s.mesh.position.set(p.x + Math.sin(p.yaw) * on, p.y + 1.1, p.z + Math.cos(p.yaw) * on);
-              s.mesh.rotation.set(0, p.yaw, (i * Math.PI) / 2, 'YXZ');
-              s.start(0.42, INK, 1, COMBO[e.combo].hit - 0.05);
-            });
-            break;
-          }
-          if (e.combo === 3) {
-            // Two half rings, one after the other, make the whole turn.
-            for (const half of [0, 1]) {
-              const s = this.free(this.cuts);
-              s.mesh.position.set(p.x + Math.sin(p.yaw), p.y + 1.35, p.z + Math.cos(p.yaw));
-              s.mesh.rotation.set(0.06, p.yaw + Math.PI * half + 0.4, half ? 0.12 : -0.12, 'YXZ');
-              s.mesh.scale.setScalar(1.15);
-              s.start(0.4, INK, 1, 0.12 + half * 0.09);
-            }
-            break;
-          }
-          const s = this.free(this.cuts);
-          const tilt = [[-0.42, 0.12], [-0.3, -0.1], [0.05, 0]][e.combo];
-          s.mesh.position.set(p.x, p.y + [1.15, 1.2, 1][e.combo], p.z);
-          s.mesh.rotation.set(tilt[1], p.yaw, tilt[0], 'YXZ');
-          s.mesh.scale.setScalar(e.combo === 2 ? 1.22 : 1);
-          // The brush follows the hand: right to left, back again, then round.
-          s.start(e.combo === 2 ? 0.52 : 0.36, INK, e.combo === 1 ? -1 : 1);
-          break;
-        }
+        case 'swing': this.swing(p, e.combo); break;
         case 'hit': {
           this.splat(e.x, e.y, e.z, e.killed ? 26 : e.heavy ? 14 : 8, INK, e.killed ? 5 : 3.6, e.killed ? 0.5 : 0.36, e.killed ? 5 : 3.4);
           this.splat(e.x, e.y, e.z, e.heavy ? 6 : 3, VERMILION, 3, 0.26, 4);

@@ -2,6 +2,9 @@ import './style.css';
 import * as THREE from 'three';
 import { Sound } from './audio';
 import { Controls } from './input';
+import { findHost, pageRoad, tabRoad } from './net/roads';
+import { Roster } from './net/roster';
+import { goHome, Party, readPacket, visit } from './sim/party';
 import { loadGame, loadSettings, saveGame, saveSettings } from './save';
 import { Bot, SKILLS } from './sim/bot';
 import { GorgeBot } from './sim/gorgebot';
@@ -190,7 +193,8 @@ function resize() {
 }
 
 const mark = () => {
-  saveGame(stage.w.toSave());
+  // A guest takes home only what is their own.
+  saveGame(stage.w.guest ? goHome(saved, stage.w.toSave()) : stage.w.toSave());
   sinceSave = 0;
 };
 
@@ -266,6 +270,7 @@ function tick() {
   const { w, view, effects } = stage;
   stage.remember();
   let input = bot ? bot.think() : controls.read(view.yaw, w.player.state === 'fly' ? view.pitch + 0.2 : view.pitch, w.player.state === 'fly');
+  if (mode === 'pause') input = { ...idleInput(), yaw: view.yaw };
   if (ui.talking) {
     if (input.interact || input.attack || input.jump) ui.advance();
     input = { ...idleInput(), yaw: view.yaw };
@@ -301,11 +306,13 @@ function tick() {
 }
 
 function frame(dt: number) {
-  if (mode === 'pause') return;
+  // The world does not wait among friends.
+  const live = mode === 'play' || (mode === 'pause' && !!stage.w.party);
+  if (mode === 'pause' && !live) return;
   time += dt;
-  if (mode === 'play') {
+  if (live) {
     const [lx, ly] = controls.look();
-    stage.view.turn(lx, ly);
+    if (mode === 'play') stage.view.turn(lx, ly);
     owed = Math.min(owed + dt, 0.1);
     while (owed >= TICK) {
       tick();
@@ -322,8 +329,9 @@ function frame(dt: number) {
   sheet = damp(sheet, sheetGoal, sheetGoal ? 1.5 : 1.7, dt);
   if (sheet < 0.004) sheet = 0;
   pass.uniforms.uBlank.value = sheet;
-  stage.draw(dt, time, mode === 'play' ? owed / TICK : 1);
+  stage.draw(dt, time, live ? owed / TICK : 1);
   if (mode === 'play') ui.update(dt, stage.view.camera, stage.view.lock, stage.view);
+  roster.update(stage.w);
 }
 
 // Lower the resolution when frames run late, and raise it again when there is room.
@@ -347,6 +355,45 @@ function loop(now: number) {
   frame(dt);
 }
 
+// Friends. Rough for now: a page that was opened for it offers to host or to visit.
+const roster = new Roster(root);
+const choices = document.createElement('div');
+choices.className = 'friends';
+choices.innerHTML = '<input maxlength="16" aria-label="Your name" placeholder="Your name"><button class="host">Invite friends in</button><button class="visit">Visit a friend</button><small role="status"></small>';
+
+async function together(host: boolean) {
+  const says = (t: string) => (choices.querySelector('small')!.textContent = t);
+  const name = choices.querySelector('input')!.value.trim() || (host ? 'Host' : 'Friend');
+  choices.querySelectorAll('button').forEach((b) => (b.disabled = true));
+  says(host ? 'Opening your painting' : 'Looking for a painting');
+  sound.start();
+  const link = query.has('tabs') ? tabRoad() : await pageRoad();
+  const found = link && (host || (await findHost(link, 25)));
+  const at = typeof found === 'string' ? readPacket(found)?.place : null;
+  if (!link || (!host && !at)) {
+    link?.close();
+    choices.querySelectorAll('button').forEach((b) => (b.disabled = false));
+    says(link ? 'Nobody has opened a painting here yet. Your friend has to press "Invite friends in" first.' : 'This page cannot reach anyone.');
+    return;
+  }
+  const party = new Party(host ? 'host' : 'guest', host ? 1 : 2 + Math.floor(Math.random() * 900), name, link);
+  if (at) {
+    party.place = at;
+    stage.dispose();
+    stage = new Stage(new World(Date.now() & 0xffff, visit(saved, at)));
+    ui.setWorld(stage.w);
+    resize();
+  }
+  party.join(stage.w);
+  ui.open();
+  ui.onBegin(false);
+}
+if (query.has('tabs') || (window as { friendsTest?: boolean }).friendsTest) {
+  root.querySelector('.title .choices')!.after(choices);
+  choices.querySelector<HTMLElement>('.host')!.onclick = () => void together(true);
+  choices.querySelector<HTMLElement>('.visit')!.onclick = () => void together(false);
+}
+
 applySettings();
 if (query.has('test')) {
   // Tests and screenshots step the clock themselves.
@@ -365,6 +412,7 @@ if (query.has('test')) {
         controls.enabled = true;
         sheet = sheetGoal = 0;
       },
+      together,
       play(skill: string) { bot = skill ? new { valley: Bot, farbank: GorgeBot, inkstone: InkBot }[stage.w.region.id](stage.w, SKILLS[skill]) : null; },
       /** Runs up to this many seconds without drawing, or until the check says stop. */
       skip(seconds: number, until?: (w: World) => boolean) {
