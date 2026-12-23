@@ -671,3 +671,6 @@ Object.assign(CLIPS, {
     [1, from({ mid: 1, pitch: -1.5, chest: [-0.4, 0.1, 0.1], head: [-0.6, 0.2, 0], R: [-0.58, 1.46, -0.28], B: [-0.7, 0.5, -0.6], L: [0.54, 1.52, -0.26], C: [1, 0.4, -0.4], fR: [-0.18, 0.16, 0.2, 0.8, 0.14], fL: [0.16, 0.26, 0.2, 0.7, 0.3] })],
   ],
 } satisfies Record<string, Clip>);
+
+/** Fist in palm, with a slight bow: how people of the rivers and lakes greet each other. */
+export const SALUTE = from({ chest: [0.2, 0, 0], head: [0.3, 0, 0], R: [-0.02, 1.2, 0.34], B: [0.9, 0.2, 0.3], L: [0.035, 1.21, 0.355], C: [-0.7, 0.7, 0.2], fR: [-0.08, 0.02, 0.2], fL: [0.08, -0.02, 0.25] });

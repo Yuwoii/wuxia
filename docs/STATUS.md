@@ -31,6 +31,9 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - When frames run late, `adapt` in `main.ts` lowers the resolution first. `effort()` then thins the grass and drops the reflection.
 - On an RTX 4060 at 1080p a frame takes 3 to 5 ms, and 60 fps allows 16.7.
 - The words on the gates are in `GATES` in `src/lore/names.ts`.
+- `src/view/craft.ts` has the lattices, doors, roof ornaments, lions, incense burners and the stone beacon, `trees.ts` the plum,
+  maple, ginkgo and persimmon. Both take a `fine` flag and make lighter shapes for phones. None of it is solid.
+- Anything see-through that is laid over grass must not write alpha, or blades get black roots. `keepMask` in `ink.ts` sees to it.
 
 ## Regions
 - `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge, `src/sim/inkstone.ts` the Inkstone.
@@ -44,7 +47,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - `src/view/mood.ts` holds each region's light and colours, `src/view/gorge.ts` what only the gorge has, and
   `src/view/winter.ts` what only the Inkstone has. `snow: true` on a material whitens whatever faces up.
 - A boss fight is `Region.arena` plus its kind in `ENEMIES`. `World.fallen` holds the regions whose boss is beaten.
-- Regression check for the valley: `npm run playtest 1 steady` must still say 9.0m, 67 kills, 3 deaths,
+- Regression check for the valley: `npm run playtest 1 steady` must still say 7.2m, 66 kills, 0 deaths,
   unless rules or balance were changed on purpose.
 
 ## Next

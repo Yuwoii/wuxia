@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
-import { COMBO, DODGE, ENEMIES, HEAL, REEL, TECHNIQUES } from '../sim/tuning';
+import { AIR, ART, COMBO, DODGE, ENEMIES, FINISH, FLASH, HEAL, REEL, RISE, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import { solid, type World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
@@ -14,8 +14,8 @@ import { Wolf } from './wolf';
 const stroke = new Float32Array(P.COUNT);
 /** Seconds to put the sword up after a fight. */
 const FLOWER = 0.95;
-/** The great art, and when the sword leaves the hand. */
-const ART = { time: 2.6, thrown: 0.96 };
+/** When the sword leaves the hand in the great art. */
+const THROWN = 0.96;
 
 /** The tassel on the hilt swings by its own weight. */
 class Tassel {
@@ -99,7 +99,7 @@ export class PlayerActor {
     const o = f.target;
     const speed = Math.hypot(p.vx, p.vz);
     const turnBefore = this.yaw;
-    this.yaw = dampAngle(this.yaw, p.yaw, p.state === 'attack' || p.state === 'echo' ? 40 : 18, dt);
+    this.yaw = dampAngle(this.yaw, p.yaw, p.state === 'attack' || p.state === 'echo' || p.state === 'flash' ? 40 : 18, dt);
     const turning = clamp((this.yaw - turnBefore) / Math.max(dt, 0.001), -5, 5);
     let action: string = p.state;
     let blend = 0.1;
@@ -128,7 +128,7 @@ export class PlayerActor {
     let aside = 0;
     let ahead = 0;
     const { side = 0 } = p as { side?: number };
-    switch (p.state as Player['state'] | 'flash' | 'finish' | 'rise' | 'air' | 'art' | 'wall') {
+    switch (p.state as Player['state'] | 'wall') {
       case 'attack':
         play(`cut${p.combo}`, COMBO[p.combo].time, 0.075);
         // Cuts in the air have nothing to stand on: one knee up, the other leg trailing.
@@ -139,10 +139,10 @@ export class PlayerActor {
       case 'hurt': play('hurt', 0.32, 0.04); break;
       case 'dead': play('dead', 0.9, 0.1); plant = false; break;
       case 'dodge': play('dodge', DODGE.time, 0.07); break;
-      case 'flash': play('flash', 0.34, 0.04); break;
-      case 'finish': play('finish', 1.25, 0.09); break;
-      case 'rise': play('rise', 0.5, 0.05); plant = false; break;
-      case 'air': play(`air${Math.min(p.combo, 2)}`, 0.34, 0.06); plant = false; break;
+      case 'flash': play('flash', FLASH.time, 0.04); break;
+      case 'finish': play('finish', FINISH.time, 0.09); break;
+      case 'rise': play('rise', RISE.time, 0.05); plant = false; break;
+      case 'air': play(`air${Math.min(p.combo, 2)}`, AIR.time, 0.06); plant = false; break;
       case 'art': play('art', ART.time, 0.14); break;
       case 'wall': {
         // The same run, with the wall for a floor.
@@ -226,7 +226,7 @@ export class PlayerActor {
     // On the sword the body goes with the slope.
     this.slope = damp(this.slope, riding && speed > 3 ? clamp(-Math.atan2(p.vy, speed), -0.6, 0.6) * 0.8 : 0, 9, dt);
     f.group.rotation.set(this.slope, this.yaw, 0, 'YXZ');
-    this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : action === 'art' && p.t > ART.thrown ? 'sky' : 'hand', dt, time);
+    this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : action === 'art' && p.t > THROWN ? 'sky' : 'hand', dt, time);
     f.update(dt, time, action, blend, plant);
     this.tassel.update(dt, this.held === 'hand' || this.held === 'float');
     f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'echo' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);
@@ -321,7 +321,7 @@ function deskGeometry() {
 }
 
 /** Thrown up into the air by a blow. */
-const lifted = (e: Enemy) => (e.state as string) === 'lifted';
+const lifted = (e: Enemy) => e.state === 'lifted';
 
 export class PersonActor {
   readonly figure: Figure;
@@ -486,7 +486,7 @@ export class Actors {
   readonly group = new THREE.Group();
   readonly player = new PlayerActor();
   private readonly enemies = new Map<number, EnemyActor>();
-  private readonly people: { figure: Figure; id: string; yaw: number }[] = [];
+  private readonly people: { figure: Figure; id: string; yaw: number; met: number }[] = [];
 
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
@@ -495,7 +495,7 @@ export class Actors {
       figure.group.position.set(n.x, w.floor(n.x, n.z, 20), n.z);
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
-      this.people.push({ figure, id: n.look ?? n.id, yaw: n.yaw });
+      this.people.push({ figure, id: n.look ?? n.id, yaw: n.yaw, met: 9 });
     }
   }
 
@@ -523,7 +523,8 @@ export class Actors {
         this.group.add(bodyOf(a).group);
       }
       if (a instanceof PersonActor) a.figure.distant = d > 45;
-      a.update(e, dt, time);
+      // They slow down with the world, and the hero does not.
+      a.update(e, dt * this.w.pace, time);
     }
     for (const [id, a] of this.enemies) {
       if (seen.has(id)) continue;
@@ -544,7 +545,11 @@ export class Actors {
       o.set(P.STAND[n.id] ?? P.RELAX);
       breathe(o, time + n.yaw * 3, 1);
       o[P.at.headX] += Math.sin(time * 0.9 + n.yaw * 3) * 0.05;
-      n.figure.update(dt, time, 'stand', 0.2, true);
+      // Whoever has a hand free greets a guest, once each visit.
+      n.met = d > 9 ? -1 : n.met < 0 ? (d < 4.5 ? 0 : -1) : n.met + dt;
+      const greets = n.met >= 0.35 && n.met < 1.7 && !OUTFITS[n.id].weapon;
+      if (greets) o.set(P.SALUTE);
+      n.figure.update(dt, time, greets ? 'salute' : 'stand', 0.3, true);
     }
   }
 }

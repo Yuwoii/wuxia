@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clamp, damp, dampAngle, yawTo } from '../sim/math';
+import { angleDelta, clamp, damp, dampAngle, yawTo } from '../sim/math';
 
 import type { Enemy } from '../sim/types';
 import type { World } from '../sim/world';
@@ -15,6 +15,9 @@ export class ChaseCamera {
   private room = 6;
   private readonly focus = new THREE.Vector3();
   private kick = 0;
+  /** How far a great moment has taken the camera over, and where to. */
+  private taken = 0;
+  private readonly shot = { yaw: 0, pitch: 0, room: 5 };
   private idle = 0;
 
   constructor(private readonly w: World) {}
@@ -76,12 +79,21 @@ export class ChaseCamera {
     this.focus.z = damp(this.focus.z, z, 22, dt);
     this.focus.y = damp(this.focus.y, y + lift, p.grounded ? 12 : 16, dt);
 
-    const cp = Math.cos(this.pitch);
-    const dx = -Math.sin(this.yaw) * cp;
-    const dy = -Math.sin(this.pitch);
-    const dz = -Math.cos(this.yaw) * cp;
-    let free = this.distance;
-    for (let s = 0.5; s <= this.distance; s += 0.3) {
+    // The player keeps the reins: these shots only lean away from the chosen view and come back to it.
+    const finish = p.state === 'finish' && p.t < 1.05;
+    const art = p.state === 'art';
+    this.taken = damp(this.taken, finish || art ? 1 : 0, finish ? 13 : art ? 5 : 6, dt);
+    if (finish) Object.assign(this.shot, { yaw: p.yaw + 2.15 - p.t * 0.35, pitch: 0.03, room: 3.7 + p.t * 0.6 });
+    else if (art) Object.assign(this.shot, p.t < 1.4 ? { yaw: p.yaw + Math.PI * 0.72 - p.t * 0.45, pitch: 0.32, room: 5 } : { yaw: p.yaw + 0.25, pitch: -0.24, room: 13 });
+    const yaw = this.yaw + angleDelta(this.yaw, this.shot.yaw) * this.taken;
+    const pitch = this.pitch + (this.shot.pitch - this.pitch) * this.taken;
+    const wanted = this.distance + (this.shot.room - this.distance) * this.taken;
+    const cp = Math.cos(pitch);
+    const dx = -Math.sin(yaw) * cp;
+    const dy = -Math.sin(pitch);
+    const dz = -Math.cos(yaw) * cp;
+    let free = wanted;
+    for (let s = 0.5; s <= wanted; s += 0.3) {
       const cx = this.focus.x + dx * s;
       const cy = this.focus.y + dy * s;
       const cz = this.focus.z + dz * s;
@@ -101,7 +113,7 @@ export class ChaseCamera {
     c.position.y += Math.sin(time * 83 + 1) * s;
     c.lookAt(this.focus.x - dx * 4, this.focus.y - dy * 4 + 0.15, this.focus.z - dz * 4);
     c.rotateZ(Math.sin(time * 59) * s * 0.1);
-    this.kick = damp(this.kick, fly ? clamp((speed - 12) / 22, 0, 1) * 15 : p.sprinting ? 5 : 0, 4, dt);
+    this.kick = damp(this.kick, this.w.pace < 1 && !finish && !art ? -7 : fly ? clamp((speed - 12) / 22, 0, 1) * 15 : p.sprinting ? 5 : 0, 4, dt);
     const base = c.aspect < 1 ? 72 : 58;
     if (Math.abs(c.fov - base - this.kick) > 0.05) {
       c.fov = base + this.kick;

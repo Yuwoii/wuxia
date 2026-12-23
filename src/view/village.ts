@@ -23,7 +23,7 @@ function cloth(w: number, h: number, x: number, y: number, z: number, color: str
   return paint(g, color, (_x, py) => 0.86 + (py - y + h) * 0.1);
 }
 
-const MAKERS: Record<PropKind, (lit: boolean) => Parts> = {
+const MAKERS: Record<PropKind, (lit: boolean, variant: number) => Parts> = {
   well() {
     const out: Parts = [];
     for (let i = 0; i < 12; i++) {
@@ -35,13 +35,22 @@ const MAKERS: Record<PropKind, (lit: boolean) => Parts> = {
     out.push(bar(v(-1.15, 2.2, 0), v(1.15, 2.2, 0), 0.08), bar(v(0.1, 2.2, 0), v(0.1, 1.25, 0), 0.018, '#b5a27a', 3), drum(0.13, 0.17, 0.26, 0.1, 1, 0, PALE, 8));
     return out;
   },
-  stall() {
+  /** Its awning is dyed indigo, oiled against the rain, or thatched. */
+  stall(_lit, variant) {
     const out: Parts = [paint(box(2.5, 0.1, 1, 0, 0.95, 0.35), PALE), paint(box(2.4, 0.8, 0.08, 0, 0.5, 0.8), WOOD, (x) => 0.85 + 0.2 * Math.abs(Math.sin(x * 9)))];
     for (const x of [-1.2, 1.2]) for (const z of [-0.8, 0.8]) out.push(bar(v(x, 0, z), v(x, z > 0 ? 2.15 : 2.55, z), 0.05));
-    for (let i = 0; i < 6; i++) {
-      const g = new THREE.PlaneGeometry(0.48, 2.1, 1, 3).rotateX(-Math.PI / 2 + 0.24).translate(-1.2 + i * 0.48, 2.42, 0.05);
-      out.push(paint(g, i % 2 ? '#e2d6ba' : '#b5452f'));
-      out.push(paint(new THREE.PlaneGeometry(0.48, 0.24).translate(-1.2 + i * 0.48, 2.05, 1.08), i % 2 ? '#e2d6ba' : '#b5452f', () => 0.9));
+    const color = ['#3f5570', '#b08d55', '#b39c66'][variant];
+    const sheet = new THREE.PlaneGeometry(2.9, 2.2, 8, 5).rotateX(-Math.PI / 2 + 0.24).translate(0, 2.42, 0.05);
+    if (variant < 2) {
+      // Cloth sags between its poles, and its edge hangs over the counter.
+      const p = sheet.attributes.position;
+      for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) - 0.13 * Math.cos((p.getX(i) / 1.45) * 1.5) * Math.cos(((p.getZ(i) - 0.05) / 1.1) * 1.5));
+      sheet.computeVertexNormals();
+      out.push(paint(sheet, color, (x) => 0.92 + 0.1 * Math.sin(x * 4.4)));
+      for (let i = 0; i < 6; i++) out.push(paint(new THREE.PlaneGeometry(0.46, 0.26).translate(-1.2 + i * 0.48, 2.04, 1.13), color, () => 0.82 + (i % 2) * 0.08));
+    } else {
+      out.push(paint(sheet, '#8d7747'));
+      for (let row = 0; row < 4; row++) for (let i = 0; i < 12; i++) out.push(paint(box(0.25, 0.07, 0.66, -1.38 + i * 0.25, 0, 0).rotateX(0.3 + Math.sin(i * 5 + row) * 0.03).translate(0, 2.72 - row * 0.13, -0.82 + row * 0.54), color, () => 0.82 + ((i * 7 + row * 3) % 5) * 0.07));
     }
     for (let i = 0; i < 3; i++) {
       out.push(drum(0.2, 0.26, 0.14, -0.8 + i * 0.75, 1, 0.35, '#c7b48a', 9));
@@ -153,11 +162,14 @@ const MAKERS: Record<PropKind, (lit: boolean) => Parts> = {
 
 /** One mesh for everything, so that a whole village costs one draw call. */
 export function villageProps(t: Terrain, props: Prop[], lit: boolean, snow = false) {
-  const made = new Map<PropKind, THREE.BufferGeometry>();
+  const made = new Map<string, THREE.BufferGeometry>();
   const parts: Parts = [];
+  let stalls = 0;
   for (const p of props) {
-    let g = made.get(p.kind);
-    if (!g) made.set(p.kind, (g = join(MAKERS[p.kind](lit))));
+    const variant = p.kind === 'stall' ? stalls++ % 3 : 0;
+    const key = p.kind + variant;
+    let g = made.get(key);
+    if (!g) made.set(key, (g = join(MAKERS[p.kind](lit, variant))));
     parts.push(g.clone().rotateY(p.yaw).translate(p.x, t.height(p.x, p.z) - 0.02, p.z));
   }
   const mesh = new THREE.Mesh(join(parts), inkMaterial({ vertexColors: true, side: THREE.DoubleSide, wash: 0.26, snow }));

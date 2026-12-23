@@ -14,7 +14,7 @@ import { Interface } from './ui';
 import { Actors } from './view/actors';
 import { ChaseCamera } from './view/camera';
 import { Effects } from './view/fx';
-import { InkPass, shared } from './view/ink';
+import { InkPass, keepMask, shared } from './view/ink';
 import { MOODS, setMood, type Mood } from './view/mood';
 import { Scenery } from './view/scenery';
 import { Signs } from './view/signs';
@@ -72,7 +72,7 @@ class Stage {
     this.scenery = new Scenery(w, fine ? 1 : 0.4);
     this.signs = new Signs(w);
     this.actors = new Actors(w);
-    this.effects = new Effects(w);
+    this.effects = new Effects(w, () => this.actors.player.figure.mesh);
     this.view = new ChaseCamera(w);
     const size = fine ? 2048 : 1024;
     const reach = fine ? 42 : 28;
@@ -82,6 +82,7 @@ class Stage {
     this.sun.shadow.normalBias = 0.06;
     Object.assign(this.sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 260 });
     this.scene.add(this.sky, this.sun, this.sun.target, this.scenery.group, this.signs.group, this.actors.group, this.effects.group);
+    if (fine) keepMask(this.scene);
     this.cut();
   }
 
@@ -132,6 +133,9 @@ class Stage {
     const ahead = fine ? 16 : 9;
     this.sun.target.position.set(Math.round((x + Math.sin(f) * ahead) / step) * step, Math.round(y / step) * step, Math.round((z + Math.cos(f) * ahead) / step) * step);
     this.sun.position.copy(this.sun.target.position).add(this.from);
+    pass.uniforms.uSlow.value = damp(pass.uniforms.uSlow.value, this.w.pace < 1 && p.state !== 'art' ? 1 : 0, this.w.pace < 1 ? 22 : 7, dt);
+    pass.uniforms.uDark.value = this.effects.great.dark;
+    pass.uniforms.uSlash.value = this.effects.slash;
     pass.uniforms.uFlash.value = Math.min(0.85, this.effects.flash * 0.6);
     const low = 1 - p.hp / this.w.realm.hp;
     pass.uniforms.uHurt.value = Math.max(0, low - 0.55) * 1.8 + (p.state === 'hurt' ? 0.35 : 0);
@@ -183,11 +187,11 @@ const mark = () => {
   sinceSave = 0;
 };
 
-ui.onBegin = (fresh) => {
+ui.onBegin = (fresh, from) => {
   sound.start();
   if (fresh) {
     stage.dispose();
-    stage = new Stage(new World(Date.now() & 0xffff));
+    stage = new Stage(new World(Date.now() & 0xffff, from));
     ui.setWorld(stage.w);
     resize();
     sheet = 1;

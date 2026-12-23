@@ -67,8 +67,8 @@ export const COMBO: Cut[] = [
 export const SHADOW = { window: 0.2, slow: 1.2, pace: 0.18, wait: 2.5, open: 1.4, qi: 15 };
 export const FLASH = { time: 0.36, travel: 0.13, hit: 0.16, reach: 9, damage: 34, poise: 60 };
 /** Rising Dragon: strike held this long. Only enemies with less poise than `most` leave the ground. */
-export const RISE = { realm: 1, hold: 0.24, time: 0.5, hit: 0.14, up: 10.5, lift: 11.5, damage: 16, poise: 30, range: 3.4, arc: 2.4, most: 75 };
-export const AIR = { cuts: 3, time: 0.34, hit: 0.1, damage: 13, poise: 8, range: 4, arc: 3, up: 3, lift: 4, fall: 0.4 };
+export const RISE = { realm: 1, hold: 0.24, time: 0.5, hit: 0.14, up: 10.5, lift: 9.4, damage: 16, poise: 30, range: 3.4, arc: 2.4, most: 75 };
+export const AIR = { cuts: 3, time: 0.34, hit: 0.1, damage: 13, poise: 8, range: 4, arc: 3, up: 3, lift: 2.7, fall: 0.4 };
 /** Last Stroke, on an enemy that has lost all poise. `wait` keeps it rare on common enemies. */
 export const FINISH = { time: 1.25, from: 0.42, hit: 0.5, reach: 4.2, damage: 95, wait: 8, pace: 0.12 };
 /** Springing off a head. */

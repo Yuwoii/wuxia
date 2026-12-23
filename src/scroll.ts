@@ -1,8 +1,8 @@
-import { FORMS, REALM_LORE, TECHNIQUE_HAN } from './lore/names';
+import { FORMS, MOVES, REALM_LORE, TECHNIQUE_HAN } from './lore/names';
 import { ALL_STONES, STONES, type Stone } from './lore/stones';
 import { PLACES } from './lore/names';
 import { REGIONS } from './sim/regions';
-import { ECHO, LINE, PAINT, REALMS, RIDE, TECHNIQUES } from './sim/tuning';
+import { ECHO, INTENT, LINE, PAINT, REALMS, RIDE, RISE, TECHNIQUES, TREAD } from './sim/tuning';
 import type { World } from './sim/world';
 
 /** What the player reads: a card for one inscription, and the journal in the pause menu. */
@@ -44,9 +44,9 @@ export function showStone(card: HTMLElement, s: Stone, hint: string) {
 
 /** Every form of the sword known so far, with the realm that brings it. */
 function forms(realm: number): { han: string; name: string }[] {
-  const first = [FORMS.combo, FORMS.dodge, FORMS.guard, FORMS.deflect];
+  const first = [MOVES.five, FORMS.dodge, MOVES.shadow, FORMS.guard, FORMS.deflect, MOVES.last];
   const later: [number, { han: string; name: string }][] = [
-    [1, FORMS.plunge],
+    [1, FORMS.plunge], [RISE.realm, MOVES.rising], [TREAD.realm, MOVES.dragonfly], [INTENT.realm, MOVES.thousand],
     ...TECHNIQUES.map((t, i): [number, { han: string; name: string }] => [i + 1, { han: TECHNIQUE_HAN[i], name: t.name }]),
     [3, FORMS.fly], [ECHO.realm, FORMS.echo], [PAINT.realm, FORMS.paint], [RIDE.realm, FORMS.ride], [LINE.realm, FORMS.line],
   ];

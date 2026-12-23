@@ -3,6 +3,7 @@ import { Bot, SKILLS } from '../src/sim/bot';
 import { GorgeBot } from '../src/sim/gorgebot';
 import { InkBot } from '../src/sim/inkbot';
 import { BUILDINGS, HERBS, LOTUSES, MESAS, PEAK, SHRINES, SPAWNS, STAIRS } from '../src/sim/level';
+import { CHAPTERS } from '../src/sim/regions';
 import { objective } from '../src/sim/story';
 import { REALMS, TICK } from '../src/sim/tuning';
 import { idleInput, type Input, type Save } from '../src/sim/types';
@@ -324,6 +325,19 @@ describe('the end of the Inkstone', () => {
       expect(w.fallen.has('inkstone')).toBe(true);
     }
   }, 60000);
+});
+
+describe('a start at a later region', () => {
+  it('has the realm that the way there gives, and something to do', () => {
+    for (const c of CHAPTERS) {
+      const w = new World(1, c);
+      expect(w.region.id).toBe(c.region);
+      expect(w.player.realm).toBe(REALMS.length > c.realm ? c.realm : -1);
+      expect(w.fallen.has(w.region.id)).toBe(false);
+      expect(objective(w)).toBeTruthy();
+      expect(w.canBreakThrough).toBe(false);
+    }
+  });
 });
 
 describe('the two powers of the gorge', () => {

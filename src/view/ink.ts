@@ -177,6 +177,23 @@ export function inkMaterial(o: InkOptions = {}) {
   return m;
 }
 
+/**
+ * Light and smoke laid over the scene must leave its alpha alone, because the line pass reads there where grass is.
+ * Otherwise every blade under a pool of lamplight gets a black root.
+ */
+export function keepMask(root: THREE.Object3D) {
+  root.traverse((o) => {
+    for (const m of [(o as THREE.Mesh).material ?? []].flat()) {
+      if (!m.transparent || m.depthWrite || (m.blending !== THREE.AdditiveBlending && m.blending !== THREE.NormalBlending)) continue;
+      m.blendSrc = THREE.SrcAlphaFactor;
+      m.blendDst = m.blending === THREE.AdditiveBlending ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor;
+      m.blendSrcAlpha = THREE.ZeroFactor;
+      m.blendDstAlpha = THREE.OneFactor;
+      m.blending = THREE.CustomBlending;
+    }
+  });
+}
+
 const quadVertex = /* glsl */ `
   varying vec2 vUv;
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
@@ -216,16 +233,22 @@ export class InkPass {
       /** Tone of the margin, which is dimmer in the evening. */
       uMargin: { value: new THREE.Color(1, 1, 1) },
       uGlow: { value: 1.5 },
+      /** Slowed time drains every colour but red. */
+      uSlow: { value: 0 },
+      /** The night that the great art brings. */
+      uDark: { value: 0 },
+      /** From 1 to 0 after a finishing cut, which splits the picture itself. */
+      uSlash: { value: 0 },
     };
     this.sheet = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
       new THREE.ShaderMaterial({
         uniforms: this.uniforms, vertexShader: quadVertex, depthTest: false, depthWrite: false, defines: fine ? { FINE: 1 } : {},
-        fragmentShader: /* glsl */ `
-          varying vec2 vUv;
+        fragmentShader: `varying vec2 vUv; vec2 cutUv;
+` + /* glsl */ `
           uniform sampler2D tColor, tDepth, uNoise, tVeil, tGlow;
           uniform vec2 uSize;
-          uniform float uNear, uFar, uLine, uTime, uHurt, uBlank, uFlash, uGlow;
+          uniform float uNear, uFar, uLine, uTime, uHurt, uBlank, uFlash, uGlow, uSlow, uDark, uSlash;
           uniform vec3 uMargin;
           float depthAt(vec2 uv) {
             float z = texture2D(tDepth, uv).x * 2.0 - 1.0;
@@ -259,12 +282,18 @@ export class InkPass {
           }
           #endif
           void main() {
+            // A finishing cut runs across the sheet, and the two halves slip along it.
+            vec2 blade = normalize(vec2(1.0, 0.42));
+            float off = dot(vUv - vec2(0.5, 0.5), vec2(-blade.y, blade.x) * vec2(1.0, uSize.y / uSize.x));
+            float slip = uSlash * uSlash;
+            cutUv = vUv + blade * sign(off) * slip * 0.022;
+            float gap = uSlash > 0.0 ? smoothstep(1.0, 0.55, abs(off) / (0.0005 + slip * 0.011 * (0.55 + 0.9 * texture2D(uNoise, vUv * vec2(3.0, 0.4)).g))) : 0.0;
             vec2 px = 1.0 / uSize;
             float aspect = uSize.x / uSize.y;
-            vec2 sheet = vec2(vUv.x * aspect, vUv.y);
+            vec2 sheet = vec2(cutUv.x * aspect, cutUv.y);
             // A brush is never quite straight.
             vec2 wobble = (texture2D(uNoise, sheet * 2.3).rg - 0.5) * 2.4 * uLine;
-            vec2 at = vUv + wobble * px;
+            vec2 at = cutUv + wobble * px;
             float w = uLine * (0.75 + texture2D(uNoise, sheet * 1.1).a * 1.1);
             float c = depthAt(at);
             float l = depthAt(at + vec2(-px.x, 0.0) * w), r = depthAt(at + vec2(px.x, 0.0) * w);
@@ -273,29 +302,29 @@ export class InkPass {
             float bend = (abs(l + r - 2.0 * c) + abs(u + d - 2.0 * c)) / c;
             float edge = smoothstep(0.018, 0.085, bend) * exp(-c * 0.0085);
             edge *= step(c, uFar * 0.9);
-            vec4 painted = texture2D(tColor, vUv);
+            vec4 painted = texture2D(tColor, cutUv);
             vec3 color = painted.rgb;
             float dry = smoothstep(0.2, 0.42, texture2D(uNoise, sheet * 3.7).g);
             #ifdef FINE
-              float here = depthAt(vUv);
+              float here = depthAt(cutUv);
               // Grass has no alpha, and asks for no lines.
               vec2 o = px * w;
               float firm = min(min(painted.a, texture2D(tColor, at).a), min(min(texture2D(tColor, at + vec2(o.x, 0.0)).a, texture2D(tColor, at - vec2(o.x, 0.0)).a), min(texture2D(tColor, at + vec2(0.0, o.y)).a, texture2D(tColor, at - vec2(0.0, o.y)).a)));
-              edge *= firm;
-              float pool = pooling(vUv, here, fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584))))) * (0.25 + 0.75 * painted.a) * exp(-here * 0.014) * step(here, uFar * 0.9);
+              edge *= smoothstep(0.7, 1.0, firm);
+              float pool = pooling(cutUv, here, fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584))))) * (0.25 + 0.75 * painted.a) * exp(-here * 0.014) * step(here, uFar * 0.9);
               color *= mix(vec3(1.0), vec3(0.3, 0.32, 0.38), clamp(pool * (0.9 + 0.4 * dry), 0.0, 0.7));
             #endif
             color = mix(color, vec3(0.012, 0.011, 0.016), edge * (0.55 + 0.4 * dry));
             #ifdef FINE
-              vec4 veil = veilAt(vUv, here);
+              vec4 veil = veilAt(cutUv, here);
               color = color * veil.a + veil.rgb;
-              color += texture2D(tGlow, vUv).rgb * uGlow;
+              color += texture2D(tGlow, cutUv).rgb * uGlow;
             #endif
             // Paper grain, and a sheet that is lighter towards its margin.
             float grain = texture2D(uNoise, sheet * 5.0).b - 0.5;
             float fibre = texture2D(uNoise, sheet * vec2(1.3, 9.0)).g - 0.5;
             color *= 1.0 + grain * 0.10 + fibre * 0.05;
-            vec2 m = abs(vUv - 0.5) * 2.0;
+            vec2 m = abs(cutUv - 0.5) * 2.0;
             float margin = pow(max(m.x, m.y), 5.0) * 0.6 + pow(length(m) * 0.72, 5.0) * 0.6;
             float torn = texture2D(uNoise, sheet * 0.9).r;
             vec3 paper = vec3(0.855, 0.79, 0.665) * (1.0 + grain * 0.08);
@@ -308,6 +337,14 @@ export class InkPass {
             #endif
             color = mix(color, paper * uMargin, clamp(margin * (0.25 + torn * 0.55), 0.0, 0.62));
             color = mix(color, vec3(0.58, 0.035, 0.012), clamp(uHurt * margin * 1.5, 0.0, 0.8));
+            float gray = dot(color, vec3(0.3, 0.59, 0.11));
+            float red = smoothstep(0.05, 0.2, color.r - max(color.g, color.b) * 1.5);
+            color = mix(color, mix(vec3(gray) * vec3(0.94, 0.97, 1.04), color * 1.25, red), uSlow);
+            color *= 1.0 - uSlow * 0.5 * smoothstep(0.35, 0.95, length((vUv - 0.5) * vec2(1.25, 1.1)) + (torn - 0.5) * 0.3);
+            // In the dark only what shines by itself keeps its light.
+            float lit = smoothstep(0.42, 0.8, color.r) * smoothstep(0.0, 0.22, color.r - color.b);
+            color = mix(color, mix(color * vec3(0.16, 0.19, 0.3), color * 1.15, lit), uDark);
+            color = mix(color, vec3(0.008, 0.008, 0.012), gap);
             color = mix(color, vec3(1.0, 0.98, 0.92), uFlash);
             float soak = texture2D(uNoise, sheet * 0.55).r * 0.75 + texture2D(uNoise, sheet * 2.1).g * 0.25;
             float bare = smoothstep(soak - 0.06, soak + 0.06, uBlank * 1.3 - 0.12);

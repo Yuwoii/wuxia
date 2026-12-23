@@ -2,10 +2,11 @@ import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
 import { objective } from './sim/story';
-import { ECHO, ENEMIES, LINE, PAINT, REALMS, RIDE, TECHNIQUES } from './sim/tuning';
-import type { Enemy } from './sim/types';
+import { ECHO, ENEMIES, INTENT, LINE, PAINT, REALMS, REEL, RIDE, RISE, TECHNIQUES } from './sim/tuning';
+import { CHAPTERS } from './sim/regions';
+import type { Enemy, Save } from './sim/types';
 import type { World } from './sim/world';
-import { FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/names';
+import { CRIES, FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/names';
 import { ALL_STONES, type Stone } from './lore/stones';
 import { showJournal, showStone, yong } from './scroll';
 import './view/brush';
@@ -15,7 +16,7 @@ const html = /* html */ `
 <div class="hud off">
   <div class="self"><div class="seal"><span></span></div>
     <div class="bars"><div class="realm"><span><span class="name"></span> <span class="zh rh"></span></span><span class="herbs"></span></div>
-      <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div></div></div>
+      <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div><div class="bar intent" hidden><i class="now"></i></div></div></div>
   <div class="goal"></div><div class="pin"></div><div class="lamp" hidden></div>
   <div class="top" hidden><span></span> <i class="zh"></i><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
   <div class="foes"></div>
@@ -25,20 +26,22 @@ const html = /* html */ `
   <button class="act" data-press="interact"></button>
   <button class="lockon" data-press="lock" aria-label="Lock on to an enemy"></button>
   <div class="pad">
-    <button class="atk" data-press="attack">Strike</button><button class="jmp" data-press="jump" data-hold="jump">Jump</button>
+    <button class="atk" data-press="attack" data-hold="attack">Strike</button><button class="jmp" data-press="jump" data-hold="jump">Jump</button>
     <button class="ddg" data-press="dodge">Dodge</button><button class="grd" data-press="" data-hold="guard">Guard</button>
     <button class="hea" data-press="heal">Herb</button><button class="fly" data-press="fly">Fly</button>
     <button class="t1" data-press="tech1">Cres-<br>cent</button><button class="t2" data-press="tech2">Ripple</button><button class="t3" data-press="tech3">Sword<br>Rain</button>
-    <button class="ech" data-press="echo" hidden>Echo<br>Step</button><button class="pnt" data-press="paint" hidden>Paint</button>
+    <button class="ech" data-press="echo" hidden>Echo<br>Step</button><button class="pnt" data-press="paint" hidden>Paint</button><button class="art" data-press="art" aria-label="Loose your sword intent" hidden>劍意</button>
   </div>
   <button class="menu" aria-label="Pause">❚❚</button>
 </div>
+<div class="stamp" aria-hidden="true"></div>
 <div class="words" role="status"></div>
 <div class="talk"></div>
 <div class="stone"></div>
 <div class="sheet title on"><div class="brush zh" lang="zh-Hant" aria-hidden="true"><b>${TITLE.han}</b><i>${TITLE.scroll}</i></div><div><h1>The Unpainted Peak</h1>
   <p>The mountain is a painting, and its painter stopped before the summit. Climb it anyway.</p>
-  <div class="choices"><button class="begin"></button><button class="second fresh">New game</button></div></div></div>
+  <div class="choices"><button class="begin"></button><button class="second fresh">New game</button></div>
+  <div class="chapters"><span>Or start at</span><button data-chapter="1">Lantern Gorge <i class="zh">萬燈峽</i></button><button data-chapter="2">The Inkstone <i class="zh">硯池</i></button></div></div></div>
 <div class="sheet pause"><div class="panel"><h2>Paused</h2>
   <label>Sound <input type="range" class="volume" min="0" max="1" step="0.05"></label>
   <label>Camera speed <input type="range" class="speed" min="0.3" max="2.2" step="0.1"></label>
@@ -66,12 +69,13 @@ interface Lesson {
 }
 
 /** By the time anyone reaches the gorge, the rest is long learned. */
-const GORGE_LESSONS = ['heal', 'echo', 'paint', 'ride', 'line'];
+const GORGE_LESSONS = ['heal', 'echo', 'paint', 'ride', 'line', 'shadow', 'finish', 'rise', 'art'];
 
 const near = (w: World, r: number) => w.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, w.player.x, w.player.z) < r);
 
 export class Interface {
-  onBegin = (_fresh: boolean) => {};
+  /** With a save, the game starts from it. */
+  onBegin = (_fresh: boolean, _from?: Save) => {};
   onResume = () => {};
   onPause = () => {};
   onSettings = () => {};
@@ -91,12 +95,16 @@ export class Interface {
   private readonly v = new THREE.Vector3();
   private readonly lessons: Lesson[] = [
     { id: 'move', when: (w) => w.time > 0.5 && w.player.realm === 0, done: (w) => w.time > 6 && Math.hypot(w.player.vx, w.player.vz) > 3, keys: '<kbd>W A S D</kbd> to run, and the mouse to look round', touch: 'Drag on the left to run, and on the right to look round' },
-    { id: 'strike', when: (w) => near(w, 14), done: () => this.did.has('swing'), keys: '<kbd>Left click</kbd> to strike. Three in a row ends in a heavy cut', touch: 'Tap <b>Strike</b>. Three in a row ends in a heavy cut' },
+    { id: 'strike', when: (w) => near(w, 14), done: () => this.did.has('swing'), keys: '<kbd>Left click</kbd> to strike. Five in a row are the Five Linked Strokes', touch: 'Tap <b>Strike</b>. Five in a row are the Five Linked Strokes' },
     { id: 'dodge', when: (w) => w.strikes.length > 0 && near(w, 9), done: () => this.did.has('dodge'), keys: 'Red ink shows where a blow will land. <kbd>Shift</kbd> to dodge out of it', touch: 'Red ink shows where a blow will land. Tap <b>Dodge</b> to get out of it' },
     { id: 'guard', when: (w) => this.learned.has('dodge') && near(w, 8), done: () => this.did.has('deflect') || this.did.has('block'), keys: '<kbd>Right click</kbd> to guard. Raise it at the last moment and the blow is thrown back', touch: 'Hold <b>Guard</b>. Raise it at the last moment and the blow is thrown back' },
+    { id: 'finish', when: (w) => w.enemies.some((e) => e.state === 'stagger' && e.t < 0.3 && (REEL[e.kind] || w.player.finishWait <= 0) && dist2(e.x, e.z, w.player.x, w.player.z) < 5), done: () => this.did.has('finish'), keys: 'It is on its knees. <kbd>Left click</kbd> now for the Last Stroke', touch: 'It is on its knees. <b>Strike</b> now for the Last Stroke' },
+    { id: 'shadow', when: (w) => this.learned.has('dodge') && w.strikes.length > 0 && near(w, 8), done: () => this.did.has('flash'), keys: 'Dodge at the very last moment and time slows. Then <kbd>Left click</kbd> to flash behind the attacker', touch: 'Dodge at the very last moment and time slows. Then <b>Strike</b> to flash behind the attacker' },
+    { id: 'art', when: (w) => w.player.intent >= INTENT.full && near(w, 20), done: () => this.did.has('art'), keys: 'Your sword intent is full. <kbd>T</kbd> lets it all loose', touch: 'Your sword intent is full. Tap <b>劍意</b> to let it all loose' },
     { id: 'heal', when: (w) => w.player.hp < w.realm.hp * 0.55 && w.player.herbs > 0, done: () => this.did.has('heal'), keys: '<kbd>Q</kbd> to eat a herb', touch: 'Tap <b>Herb</b> to heal' },
     { id: 'leap', when: (w) => w.player.realm >= 1 && !w.tribulation, done: () => this.did.has('second'), keys: '<kbd>Space</kbd> to leap, and again in the air. Hold it to go higher', touch: '<b>Jump</b>, and again in the air. Hold it to go higher' },
     { id: 'crescent', when: (w) => w.player.realm >= 1 && near(w, 18), done: () => this.did.has('cast'), keys: '<kbd>1</kbd> for Crescent, a cut that flies. It costs qi, and every hit gives some back', touch: '<b>Crescent</b> is a cut that flies. It costs qi, and every hit gives some back' },
+    { id: 'rise', when: (w) => w.player.realm >= RISE.realm && near(w, 7), done: () => this.did.has('lifted'), keys: 'Hold <kbd>Left click</kbd> to throw an enemy up and rise after it. Strike again in the air', touch: 'Hold <b>Strike</b> to throw an enemy up and rise after it. Strike again in the air' },
     { id: 'plunge', when: (w) => w.player.realm >= 1 && !w.player.grounded && near(w, 16), done: () => this.did.has('plunge'), keys: '<kbd>Left click</kbd> in the air to plunge', touch: '<b>Strike</b> in the air to plunge' },
     { id: 'water', when: (w) => w.player.realm >= 2 && !w.tribulation, done: (w) => w.player.onWater, keys: 'Keep running and the water holds you', touch: 'Keep running and the water holds you' },
     { id: 'fly', when: (w) => w.player.realm >= 3 && !w.tribulation && !w.boss, done: () => this.did.has('fly'), keys: '<kbd>F</kbd> to step onto your sword. Look where you want to go. <kbd>Space</kbd> rises and <kbd>C</kbd> sinks', touch: 'Tap <b>Fly</b>. Look where you want to go. Hold <b>Jump</b> to rise and <b>Guard</b> to sink' },
@@ -128,6 +136,13 @@ export class Interface {
         b.textContent = 'Erase your save and start over?';
       }
     };
+    for (const b of this.root.querySelectorAll<HTMLElement>('[data-chapter]')) b.onclick = () => {
+      if (!this.canContinue || b.dataset.sure) this.begin(true, CHAPTERS[Number(b.dataset.chapter)]);
+      else {
+        b.dataset.sure = '1';
+        b.textContent = 'Replace your save?';
+      }
+    };
     this.$('.talk').onclick = () => this.advance();
     this.$('.stone').onclick = () => this.advance();
     this.$('.open').onclick = () => this.journal(true);
@@ -155,10 +170,10 @@ export class Interface {
     return this.root.querySelector<HTMLElement>(s)!;
   }
 
-  private begin(fresh: boolean) {
+  private begin(fresh: boolean, from?: Save) {
     this.$('.title').classList.remove('on');
     this.$('.hud').classList.remove('off');
-    this.onBegin(fresh);
+    this.onBegin(fresh, from);
   }
 
   private titleButtons() {
@@ -278,6 +293,15 @@ export class Interface {
           break;
         }
         case 'died': this.words('', 'The ink runs', '', 2.4, '墨散'); break;
+        case 'finished': {
+          const s = this.$('.stamp');
+          s.textContent = CRIES[Math.floor(this.w.time * 7) % CRIES.length].han;
+          s.style.setProperty('--n', String(s.textContent.length));
+          s.classList.remove('on');
+          void s.offsetWidth;
+          s.classList.add('on');
+          break;
+        }
         case 'noQi': {
           const q = this.$('.qi');
           q.classList.add('short');
@@ -302,6 +326,10 @@ export class Interface {
     set('.hp .now', p.hp / w.realm.hp);
     set('.hp .lag', p.hp / w.realm.hp);
     set('.qi .now', p.qi / w.realm.qi);
+    const full = p.intent >= INTENT.full;
+    this.$('.intent').hidden = p.realm < INTENT.realm;
+    this.$('.intent').classList.toggle('full', full);
+    set('.intent .now', p.intent / INTENT.full);
     const text = (sel: string, t: string) => {
       const el = this.$(sel);
       if (el.textContent !== t) el.textContent = t;
@@ -350,14 +378,18 @@ export class Interface {
       if (pin.textContent !== label) pin.textContent = label;
     }
 
+    // The one that a Last Stroke would take.
+    const kneels = w.enemies.filter((e) => e.state === 'stagger' && (REEL[e.kind] || p.finishWait <= 0) && dist2(e.x, e.z, p.x, p.z) < 7).sort((a, b) => dist2(a.x, a.z, p.x, p.z) - dist2(b.x, b.z, p.x, p.z))[0];
+    this.$('.hud').classList.toggle('scene', p.state === 'finish' || p.state === 'art');
     let n = 0;
     for (const e of w.enemies) {
       if (n >= this.foes.length) break;
-      if (e === boss || e.state === 'dead' || !(e.alert || e.hp < e.maxHp || e === lock) || dist2(e.x, e.z, p.x, p.z) > 26) continue;
+      if ((e === boss && e !== kneels) || e.state === 'dead' || !(e.alert || e.hp < e.maxHp || e === lock) || dist2(e.x, e.z, p.x, p.z) > 26) continue;
       const f = this.foes[n];
       if (!this.place(f.el, e.x, e.y + heightOf(e) + 0.45, e.z, camera)) continue;
       f.el.hidden = false;
       f.el.classList.toggle('lock', e === lock);
+      f.el.classList.toggle('kneels', e === kneels);
       f.bar.style.transform = `scaleX(${Math.max(0, e.hp / e.maxHp)})`;
       f.poise.style.transform = `scaleX(${Math.min(1, e.poise / ENEMIES[e.kind].poise)})`;
       n++;
@@ -387,6 +419,7 @@ export class Interface {
     ring.hidden = !lamp || !this.place(ring, lamp.x, lamp.y, lamp.z, camera);
 
     if (this.controls.touch) {
+      this.$('.art').hidden = !full;
       this.$('.ech').hidden = !lamp;
       this.$('.pnt').hidden = !paints;
       text('.pnt', brush);
@@ -403,6 +436,7 @@ export class Interface {
       const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < t.cost ? 'no' : ''}"><kbd>${i + 1}</kbd><br><i class="zh">${TECHNIQUE_HAN[i]}</i>${t.name}</div>`);
       parts.unshift(`<div class="${p.herbs ? '' : 'no'}"><kbd>Q</kbd><br>Herb</div>`);
       if (flies || rides) parts.push(`<div><kbd>F</kbd><br>${sword}</div>`);
+      if (full) parts.push('<div class="ready"><kbd>T</kbd><br>劍意</div>');
       if (lamp) parts.push('<div><kbd>R</kbd><br>Echo Step</div>');
       if (paints) parts.push(`<div class="${p.qi < PAINT.cost ? 'no' : ''}"><kbd>G</kbd><br>${brush}</div>`);
       const joined = parts.join('');
