@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ARTS_FOLDER, artsTables, floorOf, lessons, pace, STATES, stepsOf, STYLES, worth } from '../tools/artsdata';
+import { bold, TERMS } from '../tools/terms';
 
 const words = (s: string) => s.split(/\s+/).length;
 const skills = STYLES.flatMap((s) => s.skills.map((k) => ({ ...k, style: s.id })));
@@ -32,8 +33,23 @@ describe('the martial arts', () => {
     for (const s of STYLES) expect(words(s.rule), `${s.id}: ${s.rule}`).toBeLessThanOrEqual(30);
     for (const k of skills) {
       expect(words(k.title), k.title).toBeLessThanOrEqual(5);
-      expect(words(k.does), k.title).toBeLessThanOrEqual(26);
+      expect(words(k.does), k.title).toBeLessThanOrEqual(30);
     }
+  });
+
+  // phish, 2026-12-23: "be concise", "measureable things like 2x damage", "same words for similar things like dash".
+  it('uses the fixed terms and digits in every rule', () => {
+    const rules = STYLES.flatMap((s) => [s.answer, s.rule, s.price, ...s.cuts, s.air.does, s.footwork.does, s.inner.does, s.whole.does, ...s.meetings.map((m) => m.does), ...s.finishers.map((f) => f.does), ...s.skills.flatMap((k) => [k.does, k.home, k.turns[0].does, k.turns[1].does])]);
+    for (const r of rules) {
+      expect(r).not.toMatch(/\b(teleport|thr[eo]wn? back|hurl|fling|flung|numb|stagger|burning ground|bleeding|tied|topple|trip up|rush|lunges|provoke|lure|protected|breath|layers? of frost|metres|seconds|half|third of)\b(?! (enemy|hit|time))/i);
+      expect(r).not.toMatch(/\b(two|three|four|five|six|seven|eight|nine|ten|twelve|twenty) \w/i);
+      expect(r, 'an unfilled number').not.toContain('{');
+    }
+    expect(new Set(TERMS.map((t) => t.term)).size).toBe(TERMS.length);
+  });
+
+  it('marks a term together with its number', () => {
+    expect(bold('Dash 5 m back. 2.6x damage and Knockback 3 m. Root 1.5 s.')).toBe('**Dash 5 m** back. **2.6x** damage and **Knockback 3 m**. **Root 1.5 s**.');
   });
 
   // phish, 2026-12-23: the first texts read like a machine's. docs/WRITING.md has the rules, this catches the commonest slips.

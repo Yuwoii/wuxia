@@ -4,19 +4,19 @@
  "han": "永字門",
  "hand": "sword",
  "about": "An old sword house of the valley. Its students begin with one character, yong, because its eight strokes hold every cut a sword can make. The school lies in ruins now and Elder Wen is its last teacher.",
- "answer": "Deflects the blow and carries on with the sword combo at the next cut.",
- "rule": "Deflecting, dodging or using a skill does not break your five-cut combo. Strike again within one second and the next cut follows.",
- "price": "If you wait longer than one second or take a wound, the combo starts over.",
- "loop": "Cut twice, deflect the enemy's answer, land the third cut and use Waning Moon Slash. Cuts four and five then hit while the enemy is still recovering.",
+ "answer": "Deflect, then continue your combo with the next cut.",
+ "rule": "Deflecting, dodging and skills do not reset your 5-cut combo. Attack within 1 s to continue with the next cut.",
+ "price": "Waiting longer than 1 s or taking damage resets the combo.",
+ "loop": "Cut 2 times, deflect the enemy's attack, land cut 3 and use Waning Moon Slash. Cuts 4 and 5 then hit while the enemy recovers.",
  "door": {
   "tier": 1,
   "who": "Elder Wen, last master of the House of Yong",
   "where": "The ruined sword school in Ferry Village",
-  "trial": "Strike the training post five times. Elder Wen throws a pine cone between two of your cuts. Deflect it and finish the combo."
+  "trial": "Hit the training post 5 times. Between 2 of the cuts, deflect a pine cone and finish the combo."
  },
  "cuts": [
-  "Butterfly Among Flowers: a full turning cut around you, 18 damage and 18 balance.",
-  "Immortal Points the Way: a straight thrust of five metres, 34 damage and 40 balance."
+  "Cut 4, Butterfly Among Flowers: 1.8x damage and 1.8x balance damage to all enemies around you.",
+  "Cut 5, Immortal Points the Way: 5 m thrust. 3.4x damage and 4x balance damage."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Waning Moon Slash",
    "han": "殘月斬",
    "verb": "send",
-   "does": "A crescent of sword qi flies twenty metres and cuts everyone in its path.",
-   "home": "Your next cut carries you to the last enemy it hit, up to nine metres.",
+   "does": "Send out a crescent of sword qi that flies 20 m through all enemies. {d} damage.",
+   "home": "Your next cut lets you Dash up to 9 m to the last enemy hit.",
    "when": "Use it on enemies out of reach.",
    "kind": "line",
    "use": "tap",
@@ -40,11 +40,11 @@
    "turns": [
     {
      "title": "Returning Moon",
-     "does": "The crescent turns at the end of its flight and cuts again for half damage."
+     "does": "The crescent flies back and deals 50% damage."
     },
     {
      "title": "Full Moon",
-     "does": "A slower, wider crescent that passes through walls and destroys arrows."
+     "does": "Slower and wider. Passes through walls and destroys arrows."
     }
    ],
    "clips": 1,
@@ -55,8 +55,8 @@
    "title": "Rippling Water Sword",
    "han": "漣漪劍",
    "verb": "open",
-   "does": "Strike the ground with the sword tip. A ring of qi shakes and throws back everyone within seven metres.",
-   "home": "Your next cut pulls the enemies it threw back in front of your blade.",
+   "does": "Strike the ground. {d} damage, {b} balance damage and Knockback to all enemies within 7 m.",
+   "home": "Your next cut applies Pull and brings those enemies in front of you.",
    "when": "Use it when you are surrounded.",
    "kind": "circle",
    "use": "tap",
@@ -71,11 +71,11 @@
    "turns": [
     {
      "title": "Rain on Still Water",
-     "does": "Every enemy the ring hits sends out a small ring as well."
+     "does": "Each enemy hit sends out a small ring too."
     },
     {
      "title": "Double Ripple",
-     "does": "A second ring follows, twice as wide and half as strong."
+     "does": "A second ring follows with 2x the radius and 50% damage."
     }
    ],
    "clips": 1,
@@ -86,7 +86,7 @@
    "title": "Sword Rain",
    "han": "劍雨",
    "verb": "pour",
-   "does": "Eight swords of qi fall on enemies within twenty metres. At most four hit the same target.",
+   "does": "8 swords fall on enemies within 20 m, up to 4 on the same target. {d} damage in total.",
    "home": "Swords still in the air turn toward the enemy your next cut hits.",
    "when": "Use it on scattered enemies or a large one standing still.",
    "kind": "field",
@@ -102,11 +102,11 @@
    "turns": [
     {
      "title": "Hanging Swords",
-     "does": "The swords float above you. Each cut or deflect sends one at your target."
+     "does": "The 8 swords hover above you. Each cut or deflect fires 1."
     },
     {
      "title": "Sword Grave",
-     "does": "The swords stay in the ground for six seconds. Waning Moon Slash or Rippling Water Sword launches them again."
+     "does": "The swords stay in the ground for 6 s. Waning Moon Slash and Rippling Water Sword fire them again."
     }
    ],
    "clips": 1,
@@ -117,8 +117,8 @@
    "title": "Meridian Sealing Finger",
    "han": "封脈指",
    "verb": "stop",
-   "does": "Strike a pressure point in the arm. The attack stops and the arm is numb for two seconds. Great enemies are only delayed, never twice running.",
-   "home": "After it stops an attack, your next cut deals double balance damage.",
+   "does": "Strike a pressure point. {d} damage, Interrupt, and the enemy cannot attack for 2 s. Elites: Delay only, never twice in a row.",
+   "home": "If you Interrupt an attack, your next cut deals 2x balance damage.",
    "when": "Use it up close when an enemy raises a weapon.",
    "kind": "strike",
    "use": "tap",
@@ -133,11 +133,11 @@
    "turns": [
     {
      "title": "Slip Behind",
-     "does": "You pass under the numb arm and stand behind the enemy."
+     "does": "Dash behind the target."
     },
     {
      "title": "Linked Meridians",
-     "does": "The numbness spreads to the nearest enemy within three metres."
+     "does": "Also hits the nearest enemy within 3 m."
     }
    ],
    "clips": 2,
@@ -148,8 +148,8 @@
    "title": "Rein at the Cliff",
    "han": "懸崖勒馬",
    "verb": "leave",
-   "does": "Leap back five metres right after a cut lands and slash across the place you left.",
-   "home": "If an attack hits the place you left, your combo jumps to the fifth cut.",
+   "does": "After a cut lands, Dash 5 m back and slash the spot you left. {d} damage.",
+   "home": "If an attack hits the spot you left, your combo skips to cut 5.",
    "when": "Use it when the ground under you is about to be struck.",
    "kind": "strike",
    "use": "tap",
@@ -164,11 +164,11 @@
    "turns": [
     {
      "title": "Circling Horse",
-     "does": "Choose a direction and you circle the enemy, ending at the shoulder."
+     "does": "Choose a direction to Dash around the enemy."
     },
     {
      "title": "Short Rein",
-     "does": "You leap back only two metres. An enemy who lunges after you takes double balance damage."
+     "does": "Dash 2 m back instead. Enemies who follow take 2x balance damage."
     }
    ],
    "clips": 2,
@@ -179,8 +179,8 @@
    "title": "Shadow Tracing Sword",
    "han": "描影劍",
    "verb": "repeat",
-   "does": "A sword shadow repeats your last skill from the place you cast it, weaker and for half the qi. Each cast can be repeated once.",
-   "home": "If you last landed cut four or five, it repeats that cut for eight qi.",
+   "does": "A shadow repeats your last skill from where you cast it, at reduced damage. Costs 50% of its qi. Once per cast.",
+   "home": "If cut 4 or 5 landed last, the shadow repeats that cut for 8 qi.",
    "when": "Use it when your last skill was cast from a better position.",
    "kind": "call",
    "use": "tap",
@@ -195,11 +195,11 @@
    "turns": [
     {
      "title": "Patient Shadow",
-     "does": "The shadow waits up to ten seconds and strikes when you deflect an attack."
+     "does": "The shadow waits up to 10 s and attacks when you deflect."
     },
     {
      "title": "Shadow at the Back",
-     "does": "The shadow strikes from behind the enemy, toward you."
+     "does": "The shadow attacks from behind the enemy."
     }
    ],
    "clips": 1,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "ripple",
-  "does": "In the air you dive with the sword. The higher you start, the wider the ring."
+  "does": "Dive to the ground. The ring grows with the height of your fall."
  },
  "finishers": [
   {
    "id": "thousand",
    "title": "Ten Thousand Swords Descend",
    "han": "萬劍齊落",
-   "does": "Ten thousand swords rise behind you and fall in six waves on everyone within twenty-two metres. The last wave is one giant sword.",
+   "does": "6 waves of swords hit all enemies within 22 m. {d} damage and {b} balance damage in total.",
    "time": 2.6,
    "damage": 224,
    "poise": 176,
@@ -227,7 +227,7 @@
    "id": "wild",
    "title": "Wild Cursive Sword",
    "han": "狂草劍",
-   "does": "For six seconds your combo never ends and every cut reaches eight metres. You can still be hurt.",
+   "does": "For 6 s your combo loops without end and every cut reaches 8 m. {d} damage in total. You are not Invincible.",
    "time": 6,
    "damage": 170,
    "poise": 130,
@@ -239,34 +239,34 @@
  "footwork": {
   "title": "Returning Swallow Step",
   "han": "燕回步",
-  "does": "Dodge again at the end of a dodge to spring back where you started. You are not protected on the way back."
+  "does": "Press Dodge again at the end of a dodge to Dash back to where you started. You are not Invincible on the way back."
  },
  "inner": {
   "title": "Scar Reading Art",
   "han": "讀傷訣",
-  "does": "The attack that last wounded you flashes red at the right moment when it comes again. Deflect or dodge it and you recover a third of the health it took."
+  "does": "The attack that last hurt you flashes red when to react. Deflect or dodge it to heal 33% of the damage it dealt."
  },
  "whole": {
   "title": "Eight Strokes of Yong",
   "han": "永字八法",
-  "does": "Your cuts leave sword marks in the air. If you deflected, dodged or used skills twice during a combo, the fifth cut makes all marks strike again for a third of their damage."
+  "does": "Your cuts leave marks in the air. If you deflected, dodged or used skills 2 times in a combo, cut 5 triggers all marks for 33% damage."
  },
  "meetings": [
   {
    "with": "wudang",
    "title": "Moon in the Clouds",
-   "does": "Waning Moon Slash enters the wheel of Cloud Hands, circles once and flies where you look, together with everything the wheel caught."
+   "does": "Waning Moon Slash that enters Cloud Hands circles once and flies where you aim, together with everything caught."
   },
   {
-   "with": "Tied",
+   "with": "Tether",
    "title": "Swinging Chain",
-   "does": "Throw back one of two tied enemies with Rippling Water Sword and the other swings around on the bond, hitting everyone in the circle."
+   "does": "Knockback on 1 of 2 enemies joined by a Tether swings the other around. It hits everyone in the circle."
   }
  ],
- "one": "Deflects and skills keep the combo alive inside a boss's chain, so the final thrust lands during recovery.",
- "many": "Rippling Water Sword throws enemies out, the next cut pulls them together and cut four hits them all.",
- "weak": "Enemies who hold a raised weapon until your combo runs out, and attacks from three sides at once.",
- "foe": "A master of the House deflects between two of your cuts and carries on with the next cut of the combo. Count to five. Deflect the fifth cut three times and you may learn Meridian Sealing Finger.",
+ "one": "Deflects and skills keep your combo alive while a boss attacks, so cut 5 lands while it recovers.",
+ "many": "Rippling Water Sword applies Knockback, your next cut applies Pull, and cut 4 hits them all.",
+ "weak": "Enemies who wait with a raised weapon until your combo resets, and attacks from 3 sides at once.",
+ "foe": "A master of the House deflects between 2 of your cuts and continues the combo. Count to 5. Deflect cut 5 3 times to learn Meridian Sealing Finger.",
  "calls": [
   "Intent",
   "Interrupt",

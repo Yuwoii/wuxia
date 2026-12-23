@@ -1,6 +1,6 @@
 # The martial arts
 
-*First full design, 2026-12-23. Names and texts rewritten the same evening, after phish found them "very ai": see [names](arts/papers/names.md) and [WRITING.md](WRITING.md). For the Unreal game, nothing of it is built or played. phish on the skills: "not bad". Twelve styles by six designers, 69 faults found by three critics (a player, a rules breaker, a builder), then repaired.
+*First full design, 2026-12-23. Names rewritten the same evening and skill texts once more with fixed terms and numbers, as phish asked, after phish found them "very ai": see [names](arts/papers/names.md) and [WRITING.md](WRITING.md). For the Unreal game, nothing of it is built or played. phish on the skills: "not bad". Twelve styles by six designers, 69 faults found by three critics (a player, a rules breaker, a builder), then repaired.
 Every number is arithmetic. The styles themselves are data in [`data/arts`](data/arts/README.md); long papers are in [`arts/papers`](arts/papers), and where they differ, this page and the data win.*
 
 phish: "make it possible to learn different kinda skills ... different finisher moves, different 1,2,3 button skills etc, drunken fighter iconic wuxia styles like wudang, or tang poison arts ... wudang finisher (press t sword intent) or tang theme, or fire clan theme or demon theme
@@ -13,18 +13,18 @@ If two styles ever answer an attack the same way, one of them goes.
 
 | Tier | Hours | Style | Hand | What it does when a blow comes | T |
 |---|---|---|---|---|---|
-| 1 | 0 | **House of Yong** | sword | Deflects the blow and carries on with the sword combo at the next cut. | Ten Thousand Swords Descend · Wild Cursive Sword |
-| 2 | 0.3 | **Wudang Sect** | sword | Lets the blow slide past, keeps its force and leaves the enemy open. | Sword Intent · Yin Yang Millstone |
-| 3 | 0.9 | **Drunken Immortal Sect** | empty | Falls under the blow, trips the attacker and kicks from the ground. | Zhang Guolao Rides Backward · Iron Crutch Leaves His Body |
-| 4 | 2.3 | **Crimson Flame Hall** | blade | Swings a white-hot blade into the attack and beats it back. | Fire Tree, Silver Flowers · Eight Trigrams Furnace |
-| 6 | 6.4 | **Tang Clan** | hidden | Plants poison needles in the attacker's arm, so attacking makes the poison bite. | Rain of Ten Thousand Needles · Seven Steps to the Grave |
-| 7 | 8.9 | **Blood Demon Cult** | blade | Attacks through the blow and feels nothing, then must kill the attacker before the wound opens. | Blood Debt, Paid in Blood · Heart Blood Demon Blade |
-| 8 | 11.7 | **Vajra Temple** | empty | Stands still and lets the weapon break on an iron body. | Great Bell of Nirvana · Immovable Vajra King |
-| 10 | 18.0 | **Iron Spear Escort Agency** | long | Levels the spear so the attacker runs onto the point. | Pear Blossom Storm · Overlord Lifts the Cauldron |
-| 12 | 25.2 | **Broken String Valley** | strings | Sends sound waves ahead so that two meet in the attacker as the blow falls. | Heavenly Demon Zither · Song Without Sound |
-| 13 | 29.0 | **Five Thunder Sect** | sword | Dodges at the last moment so lightning hits the attacker who followed. | Seven Star Heavenly Tribulation · Sword from the Ninth Heaven |
-| 15 | 37.2 | **Cold Moon Palace** | sword | Waits without moving and cuts first in the last instant. | Three Steps Under the Moon · Ice Dragon Breaks the Lake |
-| 17 | 46.0 | **Thousand Threads Sect** | hidden | Stands still while the wooden puppet draws the blow. | Hands of the Puppet God · Hundred Ghosts Parade |
+| 1 | 0 | **House of Yong** | sword | Deflect, then continue your combo with the next cut. | Ten Thousand Swords Descend · Wild Cursive Sword |
+| 2 | 0.3 | **Wudang Sect** | sword | Deflect, store the force and release it in one palm strike. | Sword Intent · Yin Yang Millstone |
+| 3 | 0.9 | **Drunken Immortal Sect** | empty | Fall under the attack, then kick from the ground. | Zhang Guolao Rides Backward · Iron Crutch Leaves His Body |
+| 4 | 2.3 | **Crimson Flame Hall** | blade | Swing a white-hot blade into the attack and cancel it. | Fire Tree, Silver Flowers · Eight Trigrams Furnace |
+| 6 | 6.4 | **Tang Clan** | hidden | Let the enemy attack, so your poison triggers. | Rain of Ten Thousand Needles · Seven Steps to the Grave |
+| 7 | 8.9 | **Blood Demon Cult** | blade | Attack through the hit and take the damage 8 s later. | Blood Debt, Paid in Blood · Heart Blood Demon Blade |
+| 8 | 11.7 | **Vajra Temple** | empty | Stand still and let the weapon break on you. | Great Bell of Nirvana · Immovable Vajra King |
+| 10 | 18.0 | **Iron Spear Escort Agency** | long | Let the enemy run onto your spear point. | Pear Blossom Storm · Overlord Lifts the Cauldron |
+| 12 | 25.2 | **Broken String Valley** | strings | Send sound waves ahead so 2 hit the attacker at once. | Heavenly Demon Zither · Song Without Sound |
+| 13 | 29.0 | **Five Thunder Sect** | sword | Dodge late, so lightning hits whoever attacked you. | Seven Star Heavenly Tribulation · Sword from the Ninth Heaven |
+| 15 | 37.2 | **Cold Moon Palace** | sword | Stand still, then cut just before the attack lands. | Three Steps Under the Moon · Ice Dragon Breaks the Lake |
+| 17 | 46.0 | **Thousand Threads Sect** | hidden | Stand still, and the enemy attacks your puppet. | Hands of the Puppet God · Hundred Ghosts Parade |
 
 *Hours at a steady pace, by `data/pace.csv`. Everything phish named is open by tier 7. Five styles open only on the further climb.*
 
@@ -122,7 +122,7 @@ A skill is always written as "from this place, in this direction, by this hand".
 
 ## The twelve
 
-**Bold** is what the small build has. Home lines, the two variants of each skill and the use from the air are in the data.
+**Bold** is what the small build has. 1x is one basic cut: 10 damage or 10 balance damage. The bold words have one fixed meaning each, listed in [WRITING.md](WRITING.md#fixed-terms). Stance bonuses, the two variants of each skill and the use from the air are in the data.
 
 ### House of Yong 永字門
 
@@ -130,23 +130,23 @@ An old sword house of the valley. Its students begin with one character, yong, b
 
 *Teacher: Elder Wen, last master of the House of Yong. The ruined sword school in Ferry Village.*
 
-> Deflecting, dodging or using a skill does not break your five-cut combo. Strike again within one second and the next cut follows.
+> Deflecting, dodging and skills do not reset your 5-cut combo. Attack within 1 s to continue with the next cut.
 
-**The price:** If you wait longer than one second or take a wound, the combo starts over.
+**The price:** Waiting longer than 1 s or taking damage resets the combo.
 
-| | |
-|---|---|
-| **Waning Moon Slash** | A crescent of sword qi flies twenty metres and cuts everyone in its path. |
-| **Rippling Water Sword** | Strike the ground with the sword tip. A ring of qi shakes and throws back everyone within seven metres. |
-| **Sword Rain** | Eight swords of qi fall on enemies within twenty metres. At most four hit the same target. |
-| Meridian Sealing Finger | Strike a pressure point in the arm. The attack stops and the arm is numb for two seconds. Great enemies are only delayed, never twice running. |
-| Rein at the Cliff | Leap back five metres right after a cut lands and slash across the place you left. |
-| Shadow Tracing Sword | A sword shadow repeats your last skill from the place you cast it, weaker and for half the qi. Each cast can be repeated once. |
-| T: **Ten Thousand Swords Descend** | Ten thousand swords rise behind you and fall in six waves on everyone within twenty-two metres. The last wave is one giant sword. |
-| T: Wild Cursive Sword | For six seconds your combo never ends and every cut reaches eight metres. You can still be hurt. |
-| Footwork: Returning Swallow Step | Dodge again at the end of a dodge to spring back where you started. You are not protected on the way back. |
-| Inner art: Scar Reading Art | The attack that last wounded you flashes red at the right moment when it comes again. Deflect or dodge it and you recover a third of the health it took. |
-| Mastery: Eight Strokes of Yong | Your cuts leave sword marks in the air. If you deflected, dodged or used skills twice during a combo, the fifth cut makes all marks strike again for a third of their damage. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Waning Moon Slash** | Send out a crescent of sword qi that flies 20 m through all enemies. **2x** damage. | 2x / 1.8x / 14 |
+| **Rippling Water Sword** | Strike the ground. **2.6x** damage, **6x** balance damage and **Knockback** to all enemies within 7 m. | 2.6x / 6x / 24 |
+| **Sword Rain** | 8 swords fall on enemies within 20 m, up to 4 on the same target. **5.2x** damage in total. | 5.2x / 5.6x / 38 |
+| Meridian Sealing Finger | Strike a pressure point. **1.3x** damage, **Interrupt**, and the enemy cannot attack for 2 s. Elites: **Delay** only, never twice in a row. | 1.3x / 2.8x / 12 |
+| Rein at the Cliff | After a cut lands, **Dash 5 m** back and slash the spot you left. **2.2x** damage. | 2.2x / 2.4x / 14 |
+| Shadow Tracing Sword | A shadow repeats your last skill from where you cast it, at reduced damage. Costs 50% of its qi. Once per cast. | 1.6x / 3.6x / 12 |
+| T: **Ten Thousand Swords Descend** | 6 waves of swords hit all enemies within 22 m. **22x** damage and **18x** balance damage in total. | 22x / 18x |
+| T: Wild Cursive Sword | For 6 s your combo loops without end and every cut reaches 8 m. **17x** damage in total. You are not **Invincible**. | 17x / 13x |
+| Footwork: Returning Swallow Step | Press Dodge again at the end of a dodge to **Dash** back to where you started. You are not **Invincible** on the way back. | |
+| Inner art: Scar Reading Art | The attack that last hurt you flashes red when to react. Deflect or dodge it to heal 33% of the damage it dealt. | |
+| Mastery: Eight Strokes of Yong | Your cuts leave marks in the air. If you deflected, dodged or used skills 2 times in a combo, cut 5 triggers all marks for 33% damage. | |
 
 ### Wudang Sect 武當派
 
@@ -154,23 +154,23 @@ Daoist swordsmen of a mountain above the clouds, counted among the great orthodo
 
 *Teacher: Daoist Yunchi of the Wudang Sect, who came down the mountain to buy salt. The salt seller's shop in Ferry Village. The mountain itself opens later.*
 
-> A well-timed deflect stores one force and leaves the enemy open. Heavy attacks store three. At three, your next strike is Open Palm and releases them all.
+> A timed deflect stores 1 Force and leaves the enemy open. Heavy attacks store 3. At 3 Force your next attack is Open Palm and spends all Force.
 
-**The price:** Your deflect deals no balance damage. Taking a wound loses all stored force.
+**The price:** Your deflect deals no balance damage. Taking damage removes all Force.
 
-| | |
-|---|---|
-| **Taiji Push** | A close palm strike with no windup. The enemy flies six metres, and anyone they hit takes the same damage. |
-| Sticky Sword | Your sword sticks to the enemy's weapon for four seconds. Stay close and keep walking to steer their attacks. Standing still or cutting breaks it. |
-| Silk Reeling Thrust | A long spiral thrust. Press again when the thread tightens to pull the enemy off balance. Heavy enemies pull you to them instead. |
-| Cloud Hands | Hold and walk to spin a wheel of qi that catches arrows. Release to throw them where you look and fling light enemies away. |
-| **Opening the Gate** | Lower your guard to provoke up to three idle enemies. Each attacks with a quick light strike, two at a time. |
-| **Needle in Cotton** | A light touch. After four seconds it strikes from within for half the balance the enemy lost since, up to forty. |
-| T: **Sword Intent** | Your sword stays in its sheath. For three seconds sword intent cuts everyone you look at, and anyone who attacks you is cut first. Then all the wounds open at once. |
-| T: Yin Yang Millstone | Seize one enemy and spin. Everyone within ten metres is lifted into the whirl and thrown where you look. A boss is swung around once and loses most of its balance. |
-| Footwork: Cloud Ladder Step | Dodge just before a blow lands and its wind carries you up to seven metres in any direction, even over heads. Without a blow it is a normal dodge. |
-| Inner art: Turtle Breathing | Stand still in a fight and recover three qi per second until you move or are hurt. Guarding and deflecting do not interrupt it. |
-| Mastery: Taiji Domain | While you hold stored force, walk without running, attacking or guarding. Every attack and arrow slides past you for one force each, and the attacker is left open. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Taiji Push** | Instant palm strike. **1.6x** damage, **4.4x** balance damage and **Knockback 6 m**. Enemies hit by the target take the same damage. | 1.6x / 4.4x / 16 |
+| Sticky Sword | For 4 s your sword sticks to the enemy. Stay close and keep walking to **Redirect** its attacks. Standing still or cutting ends it. | 1.2x / 3.6x / 12 |
+| Silk Reeling Thrust | 8 m thrust that hooks the enemy. **Recast** when the thread is tight to **Pull** it to you. **2x** damage, **5x** balance damage. Heavy enemies pull you instead. | 2x / 5x / 18 |
+| Cloud Hands | **Hold** to walk with a wheel that catches arrows. Release to fire them where you aim. Light enemies within 4 m take **2.4x** damage and **Knockback**. | 2.4x / 3.6x / 22 |
+| **Opening the Gate** | **Taunt up to 3** idle enemies within 9 m. Each uses a quick light attack, 2 at a time. | 0x / 0x / 4 |
+| **Needle in Cotton** | Mark an enemy. After 4 s it takes **1.6x** damage and loses again 50% of the balance it lost in that time, up to **4x** balance damage. | 1.6x / 5.6x / 20 |
+| T: **Sword Intent** | For 3 s everyone you look at is cut, and attackers are cut first. Then all cuts hit at once. **22x** damage and **15x** balance damage. | 22x / 15x |
+| T: Yin Yang Millstone | **Pull** all enemies within 10 m into a spin and throw them where you aim. **11x** damage and **24x** balance damage. Bosses are swung once. | 11x / 24x |
+| Footwork: Cloud Ladder Step | Dodge just before a hit to **Dash up to 7 m** in any direction, even over enemies. Otherwise a normal dodge. | |
+| Inner art: Turtle Breathing | Stand still in combat to regain 3 qi per second until you move or take damage. Guarding and deflecting do not end it. | |
+| Mastery: Taiji Domain | Walk with stored Force without running, attacking or guarding. Each attack or arrow misses, costs 1 Force and leaves the attacker open. | |
 
 ### Drunken Immortal Sect 醉仙門
 
@@ -178,23 +178,23 @@ An unorthodox sect whose disciples fight as if drunk. Each form of their fist ar
 
 *Teacher: Drunken Immortal Du Jiu, last of a troupe of eight, who performs all Eight Immortals alone. The river stage of Lantern Town, in the gorge.*
 
-> Dodge makes you fall. For one second swings and arrows miss you and charging enemies trip over you. Every button gets you up with a different attack.
+> Dodge makes you fall. For 1 s swings and arrows miss you, and charging enemies suffer **Knockdown**. Each button gets you up with a different attack.
 
-**The price:** You can deflect but not block. Stomps, and any hit after that first second, deal half again as much damage while you are down.
+**The price:** You can deflect but not block. On the ground you take **1.5x** damage from stomps, and from every hit after 1 s.
 
-| | |
-|---|---|
-| **Jade Mountain Collapses** | Sway backward out of reach of swings, then release to crash down on the enemy. The longer you sway, the harder you hit. |
-| **Drunken God's Toast** | Force a cup of wine on the enemy. Push left or right, and their next attack swings that way into whoever stands there. |
-| **Lan Caihe's Flying Boot** | Kick your boot sixteen metres. It ruins an archer's aim and bounces back. Stand under it to kick it again for free, twice at most. |
-| Fish Drum Palms | Two light slaps, each delaying the enemy's attack by a third of a second. Press again in rhythm for a heavy palm. |
-| Cao Guojiu Takes His Seat | Sit on a nearby enemy and drink, up to three times. Each drink makes your next fall shake the ground three metres wider. |
-| Lü Dongbin Borrows a Sword | Stumble into the enemy, take their weapon and make one wide cut. They are unarmed for two seconds. A great enemy's next attack is delayed. |
-| T: **Zhang Guolao Rides Backward** | Unfold a paper donkey, spit wine on it and ride it backward. It charges three times through everyone and kicks the last enemy into the distance. |
-| T: Iron Crutch Leaves His Body | You pass out, and your soul fights on for six seconds, untouchable. Attacks on your sleeping body miss and hit other enemies. |
-| Footwork: Drunken Shoulder Step | Fall toward a close enemy to grab their neck and swing behind them. Under a great enemy you roll between the legs. |
-| Inner art: Drunkard's Bones | When a blow throws you, push in the direction you fly and press Dodge to roll and stand up at once. You still take the wound. |
-| Mastery: Feast of the Eight Immortals | Each attack that misses or trips over you summons one of the Eight Immortals as an outline. With all eight present, your next fall crashes down on everyone within ten metres. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Jade Mountain Collapses** | **Hold** to sway back out of reach. Release to crash onto the enemy. Up to **3.6x** damage and **6.6x** balance damage, more the longer you **Hold**. | 3.6x / 6.6x / 22 |
+| **Drunken God's Toast** | Force a drink on the enemy. **Redirect** its next attack to the left or right, into whoever stands there. | 0.6x / 2x / 14 |
+| **Lan Caihe's Flying Boot** | Kick your boot 16 m. **1.2x** damage and **Interrupt** on archers. Stand under it when it bounces back to kick again for 0 qi, up to 2 times. | 1.2x / 1.4x / 10 |
+| Fish Drum Palms | 2 slaps, each with **Delay 0.3 s**. **Recast** in rhythm for a heavy palm. **2.6x** damage and **3.8x** balance damage in total. | 2.6x / 3.8x / 16 |
+| Cao Guojiu Takes His Seat | Sit on an enemy to **Root** it. **Hold** to drink, up to 3 times. Each drink adds 3 m of radius to your next fall. Up to **7x** balance damage. | 1.4x / 7x / 12 |
+| Lü Dongbin Borrows a Sword | Take the enemy's weapon and slash once. **2.6x** damage and **Disarm 2 s**. Elites: **Delay** the next attack. | 2.6x / 2.8x / 18 |
+| T: **Zhang Guolao Rides Backward** | Ride a paper donkey through all enemies 3 times. **17x** damage and **15x** balance damage in total. The last hit applies **Knockback**. | 17x / 15x |
+| T: Iron Crutch Leaves His Body | You pass out and your soul fights for 6 s, **Invincible**. Attacks on your body hit other enemies. The final kick deals **5x** damage and **14x** balance damage. | 5x / 14x |
+| Footwork: Drunken Shoulder Step | Fall toward a close enemy to **Dash** behind it. Against elites you roll between the legs. | |
+| Inner art: Drunkard's Bones | When an attack throws you, push the way you fly and press Dodge to stand up at once. You still take the damage. | |
+| Mastery: Feast of the Eight Immortals | Each attack that misses you on the ground, or enemy that trips, summons 1 Immortal. At 8, your next fall hits all enemies within 10 m. | |
 
 ### Crimson Flame Hall 赤焰堂
 
@@ -202,23 +202,23 @@ The gunpowder hall of the Zhu clan, who claim descent from Zhu Rong, the god of 
 
 *Teacher: Fire Crow Zhu Yan, master of the kilns. The kilns of the gorge.*
 
-> Landing cuts heats your blade from dark to red to white. Swing a white blade into an attack to beat it back and spend the heat. Guarding cools it.
+> Cuts heat your blade: dark, red, white. Swing a white blade into an attack to cancel it. This uses all heat. Guarding also removes the heat.
 
-**The price:** Standing still in your own fire burns you. Moving, cutting and dodging through it is safe.
+**The price:** Standing still in your own fire hurts you. Moving, cutting and dodging through it does not.
 
-| | |
-|---|---|
-| **Molten Iron Shower** | Throw molten iron and strike it with your blade. It sprays six metres wide and burns for four seconds. |
-| Fire Dragon Trail | Hold and run to pour gunpowder behind you, up to twelve metres. Release to send fire racing back along it. |
-| **Fire Dragon's Breath** | Breathe a seven-metre cone of flame across the blade. Light enemies stumble, and fires on the ground slide five metres forward. |
-| Heaven Shaking Bomb | Set down an iron bomb with a three-second fuse. Press again beside it to kick it eight metres. Fire sets it off early. |
-| **Rocket Step Slash** | An explosion at your heels throws you nine metres, blade first. The blast hits whoever stood behind you. |
-| Fire Rat | A spinning firework runs between the feet of up to five enemies. A light enemy's attack is interrupted. |
-| T: **Fire Tree, Silver Flowers** | Launch a ladle of molten iron into the sky. It opens into a tree of fire thirty metres high and falls on everyone, reaching first for Burning enemies. |
-| T: Eight Trigrams Furnace | A dome of fire nine metres wide traps everyone for six seconds, and your blade stays white. When you break it open, the blast shatters the balance of all inside. |
-| Footwork: Flame Crossing Step | Dodge through any fire without harm and put it out. Your next cut sets its target Burning, and your blade does not cool for two seconds. |
-| Inner art: Blazing Heart Art | For one second after an enemy dies or a strong enemy stands back up, your next strike leaps to the nearest enemy within eight metres and starts at the third cut. |
-| Mastery: Heaven Burning Festival | Beat back three attacks in one fight and all your fires explode into the sky. For six seconds, beating back an attack costs no heat. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Molten Iron Shower** | Spray molten iron 8 m forward, 6 m wide. **2.8x** damage and **Burn**. The ground burns for 4 s. | 2.8x / 3x / 24 |
+| Fire Dragon Trail | **Hold** and run to lay up to 12 m of gunpowder. Release to light it. **2.8x** damage and **Burn**. | 2.8x / 1.6x / 16 |
+| **Fire Dragon's Breath** | Breathe a 7 m cone of fire. **2.2x** damage and **Burn**. **Interrupt** on light enemies. Fires on the ground move 5 m forward. | 2.2x / 2x / 14 |
+| Heaven Shaking Bomb | Place a bomb that explodes after 3 s. **3.8x** damage and **8.6x** balance damage within 4.5 m. **Recast** to kick it 8 m. Fire sets it off early. | 3.8x / 8.6x / 30 |
+| **Rocket Step Slash** | **Dash 9 m** in any direction, blade first. **2.6x** damage. The blast hits enemies behind you. | 2.6x / 3.4x / 18 |
+| Fire Rat | A firework runs through up to 5 enemies within 14 m. **2.4x** damage in total and **Burn**. **Interrupt** on light enemies. | 2.4x / 2.6x / 20 |
+| T: **Fire Tree, Silver Flowers** | A 30 m tree of molten iron falls on all enemies, burning ones first. **20x** damage and **14x** balance damage. | 20x / 14x |
+| T: Eight Trigrams Furnace | A 9 m dome traps all enemies for 6 s and your blade stays white. Then it explodes for **9x** damage and **19x** balance damage. | 9x / 19x |
+| Footwork: Flame Crossing Step | Dodge through fire without damage and put it out. Your next cut applies **Burn** and your blade does not cool for 2 s. | |
+| Inner art: Blazing Heart Art | For 1 s after an enemy dies or an elite stands up again, your next cut can **Dash up to 8 m** and starts at cut 3. | |
+| Mastery: Heaven Burning Festival | Cancel 3 attacks in one fight to set off all your fires as fireworks. For 6 s cancelling attacks uses no heat. | |
 
 ### Tang Clan 唐門
 
@@ -226,23 +226,23 @@ The most feared family in the martial world, masters of hidden weapons and poiso
 
 *Teacher: Thousand Hands Tang Shiyi, who sells paint, medicine and poison from the same shelf. Her paint shop on the stairs of Lantern Town.*
 
-> Strikes throw needles that add Venom, two against a raised weapon. When the enemy attacks, Venom hurts them and gives you qi. Black and White together ruin the attack.
+> Attacks throw needles: 1 stack of **Venom**, or 2 against a raised weapon. Each enemy attack triggers the stacks and gives you qi. Black and White together **Interrupt** it.
 
-**The price:** Needles deal less than half damage and give no qi. Venom does little to enemies who never attack.
+**The price:** Needles deal less than **0.5x** damage and give no qi. **Venom** does little to enemies who do not attack.
 
-| | |
-|---|---|
-| **Plum Blossom Needles** | Throw five needles with Black Venom. Within four metres they add three Venom. Farther away they spread out and add one. |
-| **White Bone Powder** | Throw a ball of poison powder. The cloud lasts five seconds, adds White Venom to enemies inside and hides you from archers. |
-| **Tomb Guardian Crossbow** | Set up a hidden crossbow for twelve seconds. It fires three White Venom bolts at the next enemy within six metres who raises a weapon. |
-| Yin Yang Poison Hand | Push left for Black, right for White. Your next three hits with any weapon add one Venom of that colour. |
-| Shadow Biting Sand | Throw Black sand at the enemy's shadow. Half a second after their Venom next triggers, up to five of it hit everyone within three metres. |
-| Bowing Crossbow | Hold to bow. Release to fire a White Venom bolt from a crossbow on your back. The closer the enemy, the farther they fly. |
-| T: Rain of Ten Thousand Needles | A wall of a hundred medicine drawers opens behind you and fires every needle inside. Everyone in front of you receives Black and White Venom, and their next two attacks are ruined. |
-| T: **Seven Steps to the Grave** | Touch the enemy with one finger and walk away. Each of their next seven steps or attacks hurts more than the last. The seventh hurts most. |
-| Footwork: Swallow Through the Curtain | Dodge away to glide seven metres while facing the enemy. Dodge toward them to slide under their arm and leave a needle, two Venom if the weapon was raised. |
-| Inner art: Hundred Poisons Body | When you use a herb, poison drips at your feet. For ten seconds anyone who steps there receives three Venom. |
-| Mastery: Myriad Poison Garden | Ruin three attacks in one fight and poison flowers cover the ground for twelve seconds, black near you and white farther out. Your needles add the colour the target stands in. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Plum Blossom Needles** | Throw 5 needles. **2.8x** damage in total. Within 4 m: 3 stacks of Black **Venom**. Farther away, up to 12 m: 1 stack. | 2.8x / 1.2x / 14 |
+| **White Bone Powder** | Throw a cloud that lasts 5 s. Adds White **Venom** to enemies inside and hides you from archers. **2.4x** damage in total. | 2.4x / 1.6x / 20 |
+| **Tomb Guardian Crossbow** | Place a crossbow for 12 s. It fires 3 bolts at the next enemy within 6 m that raises a weapon. **4.1x** damage and White **Venom**. | 4.1x / 2.4x / 22 |
+| Yin Yang Poison Hand | Choose Black (left) or White (right). Your next 3 hits with any weapon add 1 stack of that **Venom** each. | 1.5x / 1.2x / 10 |
+| Shadow Biting Sand | Mark an enemy within 10 m. The next time its **Venom** triggers, up to 5 stacks trigger again after 0.5 s and hit all enemies within 3 m. | 2.5x / 2x / 16 |
+| Bowing Crossbow | **Hold** to bow, release to fire a bolt at close range. **2.9x** damage, White **Venom** and **Knockback**. Closer enemies fly farther. | 2.9x / 2.6x / 18 |
+| T: Rain of Ten Thousand Needles | Fire needles at all enemies in front of you. **19x** damage, Black and White **Venom**. **Interrupt** their next 2 attacks. | 19x / 11x |
+| T: **Seven Steps to the Grave** | Mark an enemy. Each of its next 7 steps or attacks hurts more than the last. **22x** damage in total. | 22x / 8x |
+| Footwork: Swallow Through the Curtain | Dodge away to **Dash 7 m**, still facing the enemy. Dodge toward it to pass and add 1 stack of **Venom**, 2 if its weapon is raised. | |
+| Inner art: Hundred Poisons Body | Using a herb leaves poison at your feet for 10 s. Enemies who step in it get 3 stacks of **Venom**. | |
+| Mastery: Myriad Poison Garden | **Interrupt 3** attacks with **Venom** in one fight to cover the ground in poison for 12 s, Black near you and White farther out. Needles add the colour the target stands in. | |
 
 ### Blood Demon Cult 血魔教
 
@@ -250,23 +250,23 @@ A demonic cult that burns its own blood for power. The orthodox sects joined for
 
 *Teacher: Blood Hand Huan, a survivor of the cult. Learning from him adds 8 karma once. The back room of a pawnshop in Lantern Town.*
 
-> Attack into a light blow to delay the wound for eight seconds. Each delayed wound lengthens your blade. Defeat the attacker in time and the wound never opens.
+> Attack into a light attack to delay its damage by 8 s as a Wound. Wounds lengthen your blade. Kill the attacker or make it **Kneel** to remove the Wound.
 
-**The price:** Heavy attacks always hurt at once. A clean deflect removes only your oldest delayed wound. Herbs remove none.
+**The price:** Heavy attacks always hurt at once. A deflect removes only the oldest Wound. Herbs remove none.
 
-| | |
-|---|---|
-| **Blood Hunt** | Dash through everyone in the way and cut the last enemy who wounded you, or else the nearest one. Costs 5% health. |
-| **Demon Grasp** | Grab an enemy for two seconds. They hit you once, lightly, while you keep cutting. A great enemy is held for one second. |
-| Blood Blade Wave | Cut your palm and throw a wave of blood. Everyone hit gets four counts of Bleeding. Costs 4% health. |
-| Wound Transfer Palm | Strike the enemy's chest and give them your delayed wounds, up to 10% of your health. The wounds open on them when the time ends. |
-| **Blood Fed Blade** | Hold to feed your blade 2% health at a time, up to five times. Release for a heavy cleave. |
-| Heart Demon Drum | Your heartbeat shakes everyone near you, and your delayed wounds wait six seconds longer. Each wound can be delayed again once. |
-| T: Blood Debt, Paid in Blood | You walk, and nobody can escape. You cut down every enemy who wounded you in this fight, one step and one cut each, oldest wound first. The last cut sweeps everyone else. |
-| T: **Heart Blood Demon Blade** | Draw a giant blade from your heart and strike one enemy. It costs 20% health, or nothing if they fall. A great enemy only has to kneel. |
-| Footwork: Blood Shadow Step | You can dodge a second time without a pause. It costs 4% health and never slows time. |
-| Inner art: Blood Burning Art | Hold T to use a finisher from 70 Intent. Each missing point costs 1% health, but never your last 5%. |
-| Mastery: Asura Descends | Once per fight your fifth delayed wound turns the world red. For eight seconds every light hit becomes a delayed wound. Defeat everyone who hit you and all wounds vanish. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Blood Hunt** | **Dash up to 12 m** through all enemies to the last one who wounded you, or else the nearest. **2.6x** damage. Costs 5% health. | 2.6x / 2.8x / 8 |
+| **Demon Grasp** | Grab an enemy and **Root** it for 2 s (elites 1 s). It hits you once, lightly, while you keep cutting. **3.6x** balance damage. | 0x / 3.6x / 6 |
+| Blood Blade Wave | Throw a 9 m wave of blood. **1.8x** damage and 4 stacks of **Bleed**. Costs 4% health. | 1.8x / 1x / 10 |
+| Wound Transfer Palm | Palm strike. **2x** damage. Move Wounds worth up to 10% of your health to the enemy. They open when their 8 s end. | 2x / 2x / 24 |
+| **Blood Fed Blade** | **Hold** to charge, up to 5 times, for 2% health each. Release for a heavy cut with up to **6.2x** damage and **4.8x** balance damage. | 6.2x / 4.8x / 10 |
+| Heart Demon Drum | All your Wounds open 6 s later, once per Wound. **5.4x** balance damage to enemies within 3 m. | 0.6x / 5.4x / 18 |
+| T: Blood Debt, Paid in Blood | Hit each enemy who wounded you in this fight once, oldest Wound first. The last cut hits everyone else. **21x** damage and **17x** balance damage. Nobody can escape. | 21x / 17x |
+| T: **Heart Blood Demon Blade** | One cut on one enemy. **31x** damage and **13x** balance damage. Costs 20% health, or 0 if the target dies. Elites only have to **Kneel**. | 31x / 13x |
+| Footwork: Blood Shadow Step | Dodge a second time without a pause. Costs 4% health and never slows time. | |
+| Inner art: Blood Burning Art | **Hold** T to use a finisher from 70 Intent on. Each missing point costs 1% health. Never uses your last 5%. | |
+| Mastery: Asura Descends | Once per fight, your 5th Wound turns every light hit into a Wound for 8 s. Kill everyone who hit you or make them **Kneel** to remove all Wounds. | |
 
 ### Vajra Temple 金剛寺
 
@@ -274,23 +274,23 @@ Warrior monks who temper their bodies until blades break on their skin. Their en
 
 *Teacher: Iron Arhat Juehai, who carries the temple bell on his back. The empty bell tower on the terrace below the peak, at night.*
 
-> Stand still to build Golden Bell Shield in four layers. A light attack breaks one, a heavy attack all four, and the shock hits everyone near. Stepping drops the shield.
+> Stand still to build up to 4 Bell Layers. A light attack breaks 1, a heavy attack all 4, without damage. Hits deal balance damage nearby. Stepping removes them.
 
-**The price:** Guarding builds layers faster but cannot deflect, and it cancels the shock. Your cuts no longer carry you to the enemy.
+**The price:** Guarding builds layers faster but cannot deflect and stops the balance damage. Your cuts no longer move you to the enemy.
 
-| | |
-|---|---|
-| **Bell of Summoning** | Strike your chest like a bell. Light enemies within fourteen metres come and attack together. A great enemy answers with their quickest attack. |
-| **Bell Ram Charge** | Charge five metres head first. Light attacks do not stop you, and light enemies are carried along. |
-| Iron Arm Lock | Catch the next attack under your arm, hold the weapon and its owner, then headbutt. |
-| **Thousand Pound Drop** | The ground sinks around you for seven seconds, four metres wide. Light enemies slide toward you and nobody can charge through. |
-| Lion's Roar | Hold to breathe in and release to roar. The roar reaches nine metres, stops missiles and knocks enemies off balance. |
-| Golden Bell Prison | Drop a golden bell over one enemy. For three seconds they cannot attack and your cuts shake them. A great enemy loses one attack. |
-| T: Great Bell of Nirvana | A bell as large as a hall covers the battlefield and rings once. Everyone inside kneels. A boss loses most of its balance. |
-| T: **Immovable Vajra King** | Stand still with half-closed eyes for four seconds. Everyone must attack you. Their weapons break, they kneel, and a boss staggers. Then the shock hits those who are left. |
-| Footwork: Rooted Mountain Step | Dodge is a two-metre slide, safe only at the start. It costs one layer of your shield instead of all four. |
-| Inner art: Horse Stance Foundation | Stand still for one second and the next wound cannot throw you or interrupt your attack. You still take the damage. |
-| Mastery: Indestructible Golden Body | Let four attacks in a row break on you without stepping or guarding. A great golden bell surrounds you until you step, and each of your cuts sends out a shock ten metres wide. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Bell of Summoning** | **Taunt** all light enemies within 14 m. They attack together. Elites answer with their fastest attack. | 0x / 1x / 10 |
+| **Bell Ram Charge** | **Dash 5 m** forward, **Unstoppable** against light attacks. **2.2x** damage and **2.6x** balance damage. Light enemies are carried along. | 2.2x / 2.6x / 16 |
+| Iron Arm Lock | Catch the next light attack. **Root** the enemy, then headbutt for **2.8x** damage and **4.6x** balance damage. | 2.8x / 4.6x / 18 |
+| **Thousand Pound Drop** | For 7 s the ground within 4 m applies **Pull** to light enemies and stops all charges. **5.2x** balance damage. | 1.4x / 5.2x / 26 |
+| Lion's Roar | **Hold** to breathe in, release to roar 9 m forward. **2.4x** damage, **5.6x** balance damage, stops arrows. | 2.4x / 5.6x / 22 |
+| Golden Bell Prison | Drop a bell on an enemy within 10 m. It cannot attack for 3 s, and your cuts deal up to **7.6x** balance damage. Elites lose 1 attack. | 1.4x / 7.6x / 28 |
+| T: Great Bell of Nirvana | A giant bell rings over the battlefield. **7x** damage and **36x** balance damage. All enemies **Kneel**. Bosses lose most of their balance. | 7x / 36x |
+| T: **Immovable Vajra King** | Stand still for 4 s and **Taunt** all enemies. You take no damage, and attackers **Kneel**. Up to **40x** balance damage. Bosses: **Interrupt** only. | 0x / 40x |
+| Footwork: Rooted Mountain Step | Dodge is a 2 m slide, **Invincible** only at the start. It costs 1 Bell Layer instead of all. | |
+| Inner art: Horse Stance Foundation | Stand still for 1 s to be **Unstoppable** against the next hit. You still take the damage. | |
+| Mastery: Indestructible Golden Body | Let 4 attacks in a row break on you without stepping or guarding. Until you step, each cut hits all enemies within 10 m. | |
 
 ### Iron Spear Escort Agency 鐵槍鏢局
 
@@ -298,23 +298,23 @@ Armed escorts who carry salt, silver and secrets along the roads. Their spear ar
 
 *Teacher: Iron Shoulder Lei Shan, chief escort. The fields east of the valley road.*
 
-> Hold Guard to level your spear, five metres long. Enemies who step onto the point are stopped. The faster they come, the more balance they lose.
+> **Hold** Guard to level your spear, 5 m long. It stops enemies who touch the point. Faster enemies take more balance damage.
 
-**The price:** You cannot guard during a thrust. Within two metres only the shaft hits, for half damage.
+**The price:** You cannot guard during a thrust. Within 2 m you deal 50% damage.
 
-| | |
-|---|---|
-| **Dragon Piercing Thrust** | A straight thrust of seven metres through everyone in line. Enemies hit by the last metre take double balance damage. |
-| Coiling Dragon Circle | Circle the enemy's weapon with your point and push the attack aside. Press again within a second to thrust. |
-| **Returning Horse Spear** | Hold to turn and run, drawing the nearest enemy after you. Release to thrust back over your shoulder, driven deeper by their speed. |
-| Lift the Mountain | Lift a light enemy on the spear and throw them six metres in the direction you choose. A great enemy loses balance. |
-| Dragon Crosses the River | Plant the spear and vault over the enemy, above any attack on the ground. Both feet hit their back. |
-| **Sweeping a Thousand Armies** | Sweep the spear in a circle five metres wide. Light enemies fall, and the rest are pushed back to spear length. |
-| T: **Pear Blossom Storm** | Your spear point draws a wall of blossoms that blocks everything for three seconds as you walk. Then the wall closes into one thrust, fifteen metres long. |
-| T: Overlord Lifts the Cauldron | Bend the spear under the largest enemy nearby, lift them off the ground and throw them over your shoulder onto everyone behind you. It works on bosses. |
-| Footwork: Dragon Draws In | Dodge back and the spear point stays for half a second, stopping whoever follows. Dodge forward and your next cut deals full damage up close. |
-| Inner art: Twin Dragon Force | After you deflect or block, your next cut also hits the enemy directly behind you for full damage. |
-| Mastery: One Man Holds the Pass | Stop three enemies on the point without a wound or a step back. For ten seconds light enemies dare not come within eight metres of your front, and every charge breaks. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Dragon Piercing Thrust** | 7 m thrust through all enemies in a line. **2.4x** damage. Enemies hit by the last metre take **2x** balance damage. | 2.4x / 2.4x / 16 |
+| Coiling Dragon Circle | Push an enemy's attack aside so it misses. **Recast** within 1 s to thrust. **2x** damage and **3.4x** balance damage. | 2x / 3.4x / 14 |
+| **Returning Horse Spear** | **Hold** to turn and run with the nearest enemy behind you. Release to thrust backward. **4x** damage, more the faster the enemy follows. | 4x / 3.4x / 20 |
+| Lift the Mountain | Throw a light enemy 6 m in the direction you choose. **2.8x** damage. Elites take **4.8x** balance damage instead. | 2.8x / 4.8x / 24 |
+| Dragon Crosses the River | **Leap** over the enemy and kick it in the back. **2.4x** damage and **4.8x** balance damage. Ground attacks miss you. | 2.4x / 4.8x / 22 |
+| **Sweeping a Thousand Armies** | Sweep all enemies within 5 m. **2x** damage and **5.6x** balance damage. Light enemies suffer **Knockdown**, others **Knockback** to spear range. | 2x / 5.6x / 26 |
+| T: **Pear Blossom Storm** | For 3 s your spear blocks everything in front while you walk. Then a 15 m thrust. **21x** damage and **16x** balance damage. | 21x / 16x |
+| T: Overlord Lifts the Cauldron | Throw the largest enemy nearby, even a boss, onto everyone behind you. **18x** damage and **23x** balance damage. | 18x / 23x |
+| Footwork: Dragon Draws In | Dodge back: your point stays for 0.5 s and stops whoever follows. Dodge forward: your next cut deals full damage up close. | |
+| Inner art: Twin Dragon Force | After you deflect or block, your next cut also hits the enemy directly behind you for full damage. | |
+| Mastery: One Man Holds the Pass | Stop 3 enemies on your point without taking damage or stepping back. For 10 s light enemies stay 8 m away from your front and all charges fail. | |
 
 ### Broken String Valley 斷弦谷
 
@@ -322,23 +322,23 @@ A hidden valley of musicians who kill with sound. They play for no patron and ta
 
 *Teacher: Zither Ghost Liu Wuxian, a blind master. The Bell Cliff in the gorge, beside the Bell Shrine.*
 
-> Your cuts send out sound waves that travel as fast as you run. Two waves hitting an enemy together shake them and interrupt a light enemy's attack.
+> Your cuts send out Waves that move as fast as you run. If 2 Waves hit an enemy at the same time, they deal balance damage and **Interrupt** light enemies.
 
-**The price:** A single wave deals little damage and arrives late. Blocking with the zither lets half the damage through.
+**The price:** 1 Wave alone deals little damage. Blocking lets 50% of the damage through.
 
-| | |
-|---|---|
-| **Dragon's Low Song** | A deep note sends a broad wave twelve metres at half your running speed. Overtake it and strike the enemy as it arrives. |
-| String of Severed Souls | Whip a string across everyone within three and a half metres. It adds two counts of Bleeding and sends out no wave. |
-| **Silence the Strings** | All your waves stop for up to three seconds while you move. Press again to release them. |
-| Soul Shaking Chime | Hang a stone chime on an enemy. Each hit they take sends out a wave. It breaks after six waves or ten seconds. |
-| **Wild Geese Descend** | Ride your newest wave up to eight metres, low over the ground, and land with a kick. |
-| Demon Luring Melody | Bend the note. Enemies hit by your newest wave are pulled three metres in the direction you choose. Great enemies only sway. |
-| T: Heavenly Demon Zither | Seven giant strings stretch across the battlefield. You walk and pluck them one by one, and each throws everyone standing on it into the air. The seventh breaks. |
-| T: **Song Without Sound** | All sound stops. Then the last twelve waves that hit your target return from every side and strike together. |
-| Footwork: Step on the Note | Every dodge sends out a wave from the place you leave. Dodge into an enemy and play a note, and both waves hit together. |
-| Inner art: Listening to the Wind | An enemy about to strike you sends out a visible wave, even from behind. It reaches your feet as the blow lands. |
-| Mastery: High Mountain, Flowing Water | Make two waves meet in enemies five times without taking a wound. For twelve seconds your waves turn around at their limit and come back. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Dragon's Low Song** | Send out a wide, slow Wave, 12 m at 50% of your running speed. **1.4x** damage. Overtake it and hit the enemy as it arrives. | 1.4x / 3.2x / 16 |
+| String of Severed Souls | Whip a string at all enemies within 3.5 m. **2.2x** damage and 2 stacks of **Bleed**. Sends no Wave. | 2.2x / 1.6x / 14 |
+| **Silence the Strings** | Stop all your Waves for up to 3 s. **Recast** to release them. | 1.8x / 2.2x / 12 |
+| Soul Shaking Chime | Hang a chime on an enemy within 6 m. Each hit it takes sends out a Wave. Lasts 6 Waves or 10 s. **3x** damage in total. | 3x / 3.4x / 22 |
+| **Wild Geese Descend** | **Dash up to 8 m** on your newest Wave and land with a kick. **2x** damage and **3.8x** balance damage. | 2x / 3.8x / 18 |
+| Demon Luring Melody | Enemies hit by your newest Wave move 3 m in the direction you choose. **5.6x** balance damage. Does not move elites. | 1x / 5.6x / 20 |
+| T: Heavenly Demon Zither | 7 strings cross the battlefield. You pluck them one by one, and each applies **Launch** to everyone on it. **20x** damage and **16x** balance damage in total. | 20x / 16x |
+| T: **Song Without Sound** | The last 12 Waves that hit the target come back and hit it at once. **24x** damage and **12x** balance damage. | 24x / 12x |
+| Footwork: Step on the Note | Each dodge sends out a Wave from where you started. Dodge into an enemy and attack to make 2 Waves meet. | |
+| Inner art: Listening to the Wind | Enemies about to hit you send out a visible Wave, even from behind. It reaches you when the attack lands. | |
+| Mastery: High Mountain, Flowing Water | Make 2 Waves meet 5 times without taking damage. For 12 s your Waves turn around at the end and come back. | |
 
 ### Five Thunder Sect 五雷門
 
@@ -346,23 +346,23 @@ Daoist exorcists who command five kinds of lightning with talismans. Villages se
 
 *Teacher: Thunder Daoist Shen, struck by lightning eleven times. The highest rock above the terrace.*
 
-> Dodge an attack at the last moment and lightning strikes the place you left 0.7 seconds later. If you come back too soon it hits you.
+> Dodge out of an attack at the last moment. After 0.7 s lightning strikes where you stood. If you return too soon, it hits you.
 
-**The price:** Your own lightning can hurt you in any stance. Your deflect deals only half balance damage.
+**The price:** Your own lightning can hurt you in any stance. Your deflect deals 50% balance damage.
 
-| | |
-|---|---|
-| **Thunder Talisman** | Throw a talisman at your feet or six metres away. Lightning strikes the spot after 1.2 seconds. |
-| **Lightning Seal** | Step in and slap a talisman on the enemy, leaving them Charged. The next bolt within six metres jumps to them. |
-| Seven Star Steps | Press up to three times to step and leave a star each time. Then lightning runs along the stars and the lines between them. |
-| **Five Thunders, Obey!** | Strike the ground with your command seal. Every waiting bolt falls at once, and enemies near you are shaken. |
-| Palm Thunder | A bolt shoots straight from your palm. If another of your bolts is due within a second, it deals double damage. |
-| Thunder Pool | A ring of lightning, five metres wide, lasts eight seconds. Enemies who step out are struck, twice at most. You can cross freely. |
-| T: **Seven Star Heavenly Tribulation** | Time slows and you take seven steps, leaving a star under each. Then seven heavenly bolts follow your path. They do not hurt you. |
-| T: Sword from the Ninth Heaven | Throw your sword into the clouds and fight with the scabbard. Three seconds later it falls in a pillar of lightning on the last enemy you hit. |
-| Footwork: Lightning Turn Step | You can change direction once halfway through a dodge. Lightning still strikes the place where you started. |
-| Inner art: Thunder Drawing Body | An enemy whose attack you deflect becomes Charged. If you deflect lightning, the nearest enemy becomes Charged. |
-| Mastery: Lord of the Thunder Court | Once per fight, the seventh bolt that hits an enemy turns day into night. For ten seconds every cut that lands calls a small bolt. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Thunder Talisman** | Mark your position, or a spot 6 m away. Lightning strikes it after 1.2 s. **2.2x** damage and **2.4x** balance damage. | 2.2x / 2.4x / 14 |
+| **Lightning Seal** | Hit an enemy up to 3.5 m away. **1.2x** damage and **Charged**. The next bolt within 6 m jumps to it. | 1.2x / 1.4x / 10 |
+| Seven Star Steps | **Dash** and leave a star. **Recast up to 2** times. Then lightning hits everyone on the line between the stars. **4x** damage and **5x** balance damage. | 4x / 5x / 24 |
+| **Five Thunders, Obey!** | All your waiting bolts strike now. **4.8x** balance damage to enemies within 3.5 m. | 0.6x / 4.8x / 16 |
+| Palm Thunder | Shoot a 10 m bolt from your palm. **3.6x** damage if another bolt of yours is due within 1 s, otherwise 50% of that. | 3.6x / 3x / 20 |
+| Thunder Pool | Ring of lightning with 5 m radius for 8 s. Enemies who leave it are hit, up to 2 times each. **4x** damage in total. You can cross it. | 4x / 2.2x / 26 |
+| T: **Seven Star Heavenly Tribulation** | Time slows while you take 7 steps. Then 7 bolts follow your path. **21x** damage and **15x** balance damage in total. They do not hurt you. | 21x / 15x |
+| T: Sword from the Ninth Heaven | Throw your sword into the sky and fight with the scabbard. After 3 s it lands on the last enemy you hit. **23x** damage and **20x** balance damage. | 23x / 20x |
+| Footwork: Lightning Turn Step | Change direction once in the middle of a dodge. Lightning still strikes where you started. | |
+| Inner art: Thunder Drawing Body | Enemies whose attack you deflect become **Charged**. If you deflect lightning, the nearest enemy becomes **Charged**. | |
+| Mastery: Lord of the Thunder Court | Once per fight, the 7th bolt that hits an enemy starts a storm. For 10 s each cut that lands calls a small bolt. | |
 
 ### Cold Moon Palace 寒月宮
 
@@ -370,23 +370,23 @@ A palace in the far snow whose disciples train on thin ice and rarely speak. The
 
 *Teacher: Frost Matriarch Yin, who now keeps the wayhouse. The frozen pool behind the wayhouse.*
 
-> Stand still to cover enemies facing you with Frost. Strike just before a blow lands and your cut hits first and shatters all their Frost.
+> Stand still to add **Frost** to enemies who face you. Attack just before you are hit for a Counter Cut: it lands first and shatters all **Frost**.
 
-**The price:** Enemies gain no Frost while you walk. Only your first cut after standing still has this power. A wound melts all the Frost you laid.
+**The price:** No **Frost** builds while you walk. Only your first cut after standing still can be a Counter Cut. Taking damage removes all **Frost**.
 
-| | |
-|---|---|
-| **Moonlight Draw** | Hold to ready your sword, even while walking. Release to cut in a line, up to ten metres after a full second. |
-| **Frozen Lake** | Freeze the ground five metres wide for eight seconds. Enemies who run, leap or lunge on it slip and fall. Walking is safe. |
-| Ice Vein Slash | Draw a thin line through everyone within fourteen metres. The next hit within four seconds splits it open and deals its damage again. |
-| Icicle Execution | Icicles grow above four enemies for ten seconds. A slam, a hard landing or a heavy attack drops them. Longer growth deals more damage. |
-| **Black Ice Wall** | Raise a wall of ice two metres wide. It stops one attack or arrow. Cut it yourself to send the pieces eight metres forward. |
-| Frost Soul Palm | Freeze the enemy to the ground, or to another enemy, for two seconds. |
-| T: Three Steps Under the Moon | You take three slow steps over sixteen metres. Nobody sees you draw. Everyone you pass falls behind you, and all Frost shatters. |
-| T: **Ice Dragon Breaks the Lake** | The ground cracks and a dragon of ice leaps through your target and shatters. The pieces cover everyone within twelve metres in Frost. |
-| Footwork: Snow Without Footprints | Dodge without a direction to glide half a step out of the blow. You still count as standing still, and the attacker gains one layer of Frost. |
-| Inner art: Nine Winters Art | Qi beyond your full bar is stored, up to the cost of one skill. A third of it is kept, and it is used when a skill would fail for lack of qi. |
-| Mastery: Black Ice Domain | Stand still for three seconds and black ice covers fifteen metres for ten seconds. Reflections show each attack half a second early, and a last-moment cut hits everyone on the ice. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Moonlight Draw** | **Hold** to aim, even while walking. Release to **Dash up to 10 m** and cut all enemies in a line. Full range after 1 s. **3.6x** damage. | 3.6x / 3x / 18 |
+| **Frozen Lake** | Freeze the ground within 5 m for 8 s. Enemies who run, leap or lunge suffer **Knockdown**. **6.6x** balance damage. | 0.8x / 6.6x / 22 |
+| Ice Vein Slash | Mark all enemies in a 14 m line. The next hit on each within 4 s deals its damage 2x. **2.2x** damage in total. | 2.2x / 1.8x / 12 |
+| Icicle Execution | Icicles grow over 4 enemies within 10 m for 10 s. A slam, landing or heavy attack drops them. Up to **3.4x** damage, more the longer they grow. | 3.4x / 3x / 26 |
+| **Black Ice Wall** | Raise a 2 m wide wall that blocks 1 attack or arrow. Cut it to send shards 8 m forward. **1.4x** damage and **4.2x** balance damage. | 1.4x / 4.2x / 16 |
+| Frost Soul Palm | Freeze an enemy to the ground: **Root 2 s**. Or freeze it to another enemy: **Tether 2 s**. **5.6x** balance damage. | 1.2x / 5.6x / 20 |
+| T: Three Steps Under the Moon | Walk 3 steps over 16 m. Everyone you pass takes **19x** damage and **15x** balance damage, and all **Frost** shatters. | 19x / 15x |
+| T: **Ice Dragon Breaks the Lake** | An ice dragon bursts through the target. **20x** damage and **15x** balance damage. Adds **Frost** to all enemies within 12 m. | 20x / 15x |
+| Footwork: Snow Without Footprints | Dodge without a direction to slide 1.5 m out of the attack. You count as standing still, and the attacker gets 1 stack of **Frost**. | |
+| Inner art: Nine Winters Art | 33% of the qi you gain above your maximum is stored, up to the cost of 1 skill. It is used when you lack qi. | |
+| Mastery: Black Ice Domain | Stand still for 3 s to freeze the ground within 15 m for 10 s. You see attacks 0.5 s early, and a Counter Cut hits everyone on the ice. | |
 
 ### Thousand Threads Sect 千絲門
 
@@ -394,20 +394,20 @@ Puppet masters of the Yan family, hated by orthodox and demonic sects alike. The
 
 *Teacher: Ghost Hand Yan and a silent partner. One of the two is a puppet. The river stage of Lantern Town at night.*
 
-> Stand still and your puppet drops behind the enemy, repeats your last cuts and draws their attack. When you move, it folds onto your back.
+> Stand still to drop your puppet behind the enemy. It repeats your last cuts and applies **Taunt**. It returns to you when you move.
 
-**The price:** Your own cuts deal half damage. Three hits or one heavy attack break the puppet until you land five cuts alone.
+**The price:** Your own cuts deal 50% damage. 3 hits or 1 heavy attack break the puppet. Land 5 cuts to repair it.
 
-| | |
-|---|---|
-| **Shadow Swap** | Your puppet appears and you trade places with it, both cutting through the enemy between you. Nothing can hurt you on the way. |
-| **Flying Corpse Throw** | Throw the puppet nine metres through everyone in the way. It stays for a second behind the last enemy it hits. |
-| Dead Man's Embrace | The puppet grabs an enemy from behind, three seconds if light and half that if heavy. A boss's next light attack is interrupted, never twice running. |
-| **Thousand Blade Sleeves** | Hold to wind the puppet up while you walk. Release and it spins with blades in its sleeves, four metres around. |
-| Scattered Limbs | The puppet bursts into three pieces that fly up to six metres. Press again to call them back, and they hit again on the way. |
-| Living Puppet Art | Attach threads to a kneeling enemy. For six seconds they repeat your cuts as a second puppet. A boss hurts itself until it stands up. |
-| T: Hands of the Puppet God | Two giant hands reach out of the sky, seize the enemy by threads and make them dance. Then they let go. |
-| T: **Hundred Ghosts Parade** | Twelve puppets drop among your enemies. For six seconds they repeat every cut and draw every attack, then all twelve strike together. |
-| Footwork: Ghost Without Breath | Dodging sideways or away does not count as moving, so the enemy keeps watching the puppet. |
-| Inner art: Corpse Stillness Art | Stand still for one second and every archer aiming at you holds back one shot, once per fight for each archer. |
-| Mastery: Substitute Death | Once between rests, a blow that would kill you hits a puppet instead. Your body falls to pieces, and you step out from where the puppet stood. |
+| | | Damage / balance / qi |
+|---|---|---|
+| **Shadow Swap** | **Blink up to 10 m** to trade places with your puppet. Both of you cut the enemy between you. **1.6x** damage. **Invincible** during the **Blink**. | 1.6x / 2x / 12 |
+| **Flying Corpse Throw** | Throw the puppet 9 m through all enemies. **1.8x** damage. It stays behind the last one for 1 s. | 1.8x / 2.4x / 16 |
+| Dead Man's Embrace | The puppet grabs an enemy within 9 m. **Root 3 s**, heavy enemies 1.5 s. **4x** balance damage. Bosses: **Interrupt 1** light attack, never twice in a row. | 1.6x / 4x / 20 |
+| **Thousand Blade Sleeves** | **Hold** to wind up while walking. Release and the puppet spins with blades. **2.2x** damage and **4.4x** balance damage within 4 m. | 2.2x / 4.4x / 24 |
+| Scattered Limbs | The puppet splits into 3 pieces that fly up to 6 m. **Recast** to call them back. **3.6x** damage and **4.6x** balance damage in total. | 3.6x / 4.6x / 28 |
+| Living Puppet Art | Control an enemy who has to **Kneel** for 6 s. It repeats your cuts against other enemies. **3.6x** damage. Bosses hit themselves until they get up. | 3.6x / 0x / 22 |
+| T: Hands of the Puppet God | 2 giant hands grab an enemy, control it for 3 steps and drop it. **18x** damage and **15x** balance damage. | 18x / 15x |
+| T: **Hundred Ghosts Parade** | 12 puppets drop among the enemies. For 6 s they **Taunt** and repeat every cut, then attack together. **21x** damage and **13x** balance damage in total. | 21x / 13x |
+| Footwork: Ghost Without Breath | Dodging sideways or back does not count as moving. The enemy keeps attacking the puppet. | |
+| Inner art: Corpse Stillness Art | Stand still for 1 s and each archer aiming at you skips 1 shot. Once per archer in each fight. | |
+| Mastery: Substitute Death | Once between rests, a hit that would kill you destroys a puppet instead. You **Blink** to where your puppet stood. | |
