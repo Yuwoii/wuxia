@@ -29,6 +29,8 @@ export const REALMS: Realm[] = [
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
 export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
+/** 神行, the swift step: `more` over the usual run, after `gather` seconds. From it a strike opens with the long third form. */
+export const SWIFT = { more: 0.5, gather: 0.55, lose: 0.3, ready: 0.8, form: 2 };
 /** `weave`: how long a guard raised out of a cut keeps the sword from the next one. `carry`: how long after a deflection the forms go on. */
 export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7, weave: 0.22, carry: 0.6 };
 /** Seconds the player can stand on water before sinking. */

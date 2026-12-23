@@ -1,6 +1,6 @@
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
-  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, MANUAL, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK, TRIBULATION,
+  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, MANUAL, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, SWIFT, TECHNIQUES, TICK, TRIBULATION,
 } from './tuning';
 import { castShadow, startArt, startRise, stepArt, UNTOUCHED } from './arts';
 import { startWall, stepWall } from './wall';
@@ -338,7 +338,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       enter(p, 'plunge');
       p.vy = -PLUNGE.speed;
       w.emit({ type: 'plunge' });
-    } else startCut(w, wishYaw, p.carry > 0 ? p.next : 0);
+    } else startCut(w, wishYaw, p.carry > 0 ? p.next : p.swift >= SWIFT.ready ? SWIFT.form : 0);
   } else if (input.technique > 0 && (free || canCancel)) {
     if (input.technique <= p.realm) {
       const cost = w.techniqueCost(input.technique);
@@ -386,6 +386,15 @@ export function stepPlayer(w: World, input: Input, dt: number) {
 
   if (p.state === 'move' && startWall(w, input)) return;
 
+  // In the air the pace neither gathers nor goes, so a leap keeps what the run gave it.
+  if (p.state !== 'move') p.swift = Math.max(0, p.swift - dt / SWIFT.lose);
+  else if (p.grounded) {
+    const on = !!input.swift && input.sprint && wish > 0.5;
+    const before = p.swift;
+    p.swift = clamp(p.swift + (on ? dt / SWIFT.gather : -dt / SWIFT.lose), 0, 1);
+    if (before < SWIFT.ready && p.swift >= SWIFT.ready) w.emit({ type: 'swift' });
+  }
+
   let wantX = 0;
   let wantZ = 0;
   let grip = p.grounded ? 12 : 3.2;
@@ -393,11 +402,11 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   switch (p.state) {
     case 'move':
     case 'land': {
-      const speed = input.sprint ? w.realm.run : w.realm.walk;
+      const speed = input.sprint ? w.realm.run * (1 + SWIFT.more * p.swift) : w.realm.walk;
       p.sprinting = input.sprint && wish > 0.3;
       wantX = input.mx * speed;
       wantZ = input.mz * speed;
-      if (wish > 0.05) p.yaw = dampAngle(p.yaw, wishYaw, p.grounded ? 14 : 6, dt);
+      if (wish > 0.05) p.yaw = dampAngle(p.yaw, wishYaw, p.grounded ? 14 - 5 * p.swift : 6, dt);
       if (p.state === 'land') {
         wantX *= 0.35;
         wantZ *= 0.35;

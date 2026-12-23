@@ -34,6 +34,7 @@ export const FORMS = {
   plunge: { han: '高峰墜石', name: 'Stone Falls from the High Peak' },
   guard: { han: '藏鋒', name: 'Hidden Tip' },
   deflect: { han: '回鋒', name: 'Returning Tip' },
+  swift: { han: '神行', name: 'Swift as a Spirit' },
   dodge: { han: '留白', name: 'Leave It Blank' },
   crescent: { han: '殘月', name: 'Crescent' },
   ripple: { han: '漣漪', name: 'Ripple' },
