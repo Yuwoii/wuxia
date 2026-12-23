@@ -14,19 +14,17 @@ export interface Realm {
   power: number;
   walk: number;
   run: number;
-  /** Essence needed for the next breakthrough. */
-  need: number;
 }
 
 export const REALMS: Realm[] = [
-  { name: 'Dust', seal: '塵', hp: 100, qi: 40, power: 1, walk: 4.6, run: 8, need: 130 },
-  { name: 'Cloud Step', seal: '雲', hp: 135, qi: 70, power: 1.35, walk: 4.8, run: 8.8, need: 220 },
-  { name: 'Still Water', seal: '水', hp: 175, qi: 95, power: 1.75, walk: 5, run: 9.6, need: 300 },
-  { name: 'Sword Heart', seal: '劍', hp: 225, qi: 125, power: 2.2, walk: 5, run: 10, need: Infinity },
-  { name: 'Echo Step', seal: '影', hp: 270, qi: 145, power: 2.65, walk: 5, run: 10.4, need: Infinity },
-  { name: 'Open Hand', seal: '撒', hp: 320, qi: 170, power: 3.1, walk: 5, run: 10.8, need: Infinity },
-  { name: 'Wild Goose', seal: '鴻', hp: 370, qi: 190, power: 3.6, walk: 5, run: 11, need: Infinity },
-  { name: 'First Line', seal: '一', hp: 425, qi: 215, power: 4.1, walk: 5, run: 11.2, need: Infinity },
+  { name: 'Dust', seal: '塵', hp: 100, qi: 40, power: 1, walk: 4.6, run: 8 },
+  { name: 'Cloud Step', seal: '雲', hp: 135, qi: 70, power: 1.35, walk: 4.8, run: 8.8 },
+  { name: 'Still Water', seal: '水', hp: 175, qi: 95, power: 1.75, walk: 5, run: 9.6 },
+  { name: 'Sword Heart', seal: '劍', hp: 225, qi: 125, power: 2.2, walk: 5, run: 10 },
+  { name: 'Echo Step', seal: '影', hp: 270, qi: 145, power: 2.65, walk: 5, run: 10.4 },
+  { name: 'Open Hand', seal: '撒', hp: 320, qi: 170, power: 3.1, walk: 5, run: 10.8 },
+  { name: 'Wild Goose', seal: '鴻', hp: 370, qi: 190, power: 3.6, walk: 5, run: 11 },
+  { name: 'First Line', seal: '一', hp: 425, qi: 215, power: 4.1, walk: 5, run: 11.2 },
 ];
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
@@ -344,12 +342,12 @@ export const TRIBULATION = {
 };
 
 export const BOSS_PHASES = [0.66, 0.33];
-export const ESSENCE = { lotus: 20, stone: 6 };
-export const DEATH_ESSENCE_LOSS = 0.15;
+/** 精氣: essence is no count to fill. For some seconds of fighting it makes foes teach `share` as much, and it goes out with a death. */
+export const GLOW = { share: 1.5, lotus: 60, stone: 15, foe: 15, most: 90, strong: ['guardian', 'snuffer', 'sealer'] as EnemyKind[] };
 
 /**
  * The ladder in the world. `span` is the rank of the first and the last foes of a region on the way through the story.
- * `floor` is the rank of a player who comes there from an old save, and `realm` the same for each realm.
+ * `floor` is the rank of a player who comes there from an old save, and `realm` the rank at which each realm can be broken into.
  */
 export const RANKING = {
   span: { valley: [0, 18], farbank: [24, 40], inkstone: [49, 58] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,

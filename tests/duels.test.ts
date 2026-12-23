@@ -78,7 +78,7 @@ describe('hidden masters', () => {
 
   it('take no life and no essence from a guest who loses', () => {
     const { w, p } = visit('leisandan');
-    p.essence = 50;
+    p.insight = 0.5;
     ask(w);
     ask(w);
     p.hp = 1;
@@ -87,7 +87,7 @@ describe('hidden masters', () => {
     expect(run(w, 0.3)).toContain('duelLost');
     expect(p.state).not.toBe('dead');
     expect(p.hp).toBeGreaterThan(w.realm.hp * 0.4);
-    expect(p.essence).toBe(50);
+    expect(p.insight).toBe(0.5);
     expect(w.manuals.size).toBe(0);
     expect(w.duel).toBeNull();
   });

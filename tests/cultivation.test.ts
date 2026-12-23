@@ -64,7 +64,7 @@ describe('climbing', () => {
   });
 
   it('stops at the gate of a tier, keeps what comes in, and goes on after the storm', () => {
-    const w = start({ rank: 29, shrine: 0 });
+    const w = start({ rank: 29, shrine: 0, realm: 3 });
     w.gainInsight(need(29) / worth(29) + 200);
     expect(atGate(w.player.rank)).toBe(true);
     expect(w.gateReady).toBe(true);
@@ -72,12 +72,11 @@ describe('climbing', () => {
     w.enemies = [];
     w.step({ ...idleInput(), interact: true });
     expect(w.tribulation?.gate).toBe(true);
-    w.player.realm = 0;
     for (let t = 0; t < 20 && w.tribulation; t += TICK) {
       w.player.hp = w.realm.hp;
       w.step(idleInput());
     }
-    expect(w.player.realm).toBe(0);
+    expect(w.player.realm).toBe(3);
     expect(w.player.rank).toBeGreaterThan(30);
     expect(w.player.insight).toBeLessThan(kept);
   });
@@ -128,7 +127,10 @@ describe('might in a fight', () => {
   });
 
   it('never sets a foe above the player in the story', () => {
-    for (const c of CHAPTERS) for (const rank of [0, 40, 300]) for (const e of start({ ...c, rank }).enemies) expect(e.rank).toBeLessThanOrEqual(rank);
+    for (const c of CHAPTERS) for (const rank of [0, 40, 300]) {
+      const w = start({ ...c, rank });
+      for (const e of w.enemies) expect(e.rank).toBeLessThanOrEqual(w.player.rank);
+    }
   });
 
   it('leaves speed and jumps alone', () => {

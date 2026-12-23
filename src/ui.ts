@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
 import { objective } from './sim/story';
-import { ECHO, ENEMIES, INTENT, LINE, PAINT, REALMS, REEL, RIDE, RISE, TECHNIQUES, WALL } from './sim/tuning';
+import { ECHO, ENEMIES, GLOW, INTENT, LINE, PAINT, REALMS, REEL, RIDE, RISE, TECHNIQUES, WALL } from './sim/tuning';
 import { offersDuel } from './sim/duels';
 import { CHAPTERS } from './sim/regions';
 import type { Enemy, Save } from './sim/types';
@@ -15,7 +15,7 @@ import { CRIES, FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/na
 import { ALL_STONES, type Stone } from './lore/stones';
 import { rankHan, rankName, showLadder } from './cultivation';
 import { TIERS, WORDS } from './lore/ranks';
-import { count, place, shown } from './sim/cultivation';
+import { count, place, shown, TOP } from './sim/cultivation';
 import { showJournal, showStone, yong } from './scroll';
 import './view/brush';
 import { heightOf } from './view/actors';
@@ -25,7 +25,7 @@ const html = /* html */ `
   <div class="self"><div class="seal"><span></span></div>
     <div class="bars"><div class="realm"><span><span class="name"></span> <span class="zh rh"></span></span><span class="herbs"></span></div>
       <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div><div class="bar intent" hidden><i class="now"></i></div>
-      <button class="rank" data-press="ladder" aria-label="Cultivation"><span></span><b hidden></b><div class="bar climb"><i class="now"></i></div></button></div></div>
+      <button class="rank" data-press="ladder" aria-label="Cultivation"><span></span><b hidden></b><div class="bar climb"><i class="now"></i></div><em></em></button></div></div>
   <div class="numbers" aria-hidden="true"></div><div class="climbed" role="status"></div>
   <div class="goal"></div><div class="pin"></div><div class="lamp" hidden></div>
   <div class="top" hidden><span></span> <i class="zh"></i><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
@@ -347,8 +347,8 @@ export class Interface {
         case 'notice': this.say(e.text); break;
         case 'yield': if (e.text) this.say(e.text); break;
         case 'spared': this.say(e.text); break;
-        case 'lotus': this.say(Number.isFinite(this.w.need) ? 'A spirit lotus. Its essence joins yours.' : 'A spirit lotus. You keep it for its scent.'); break;
-        case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : 'Your essence is full', `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
+        case 'lotus': this.say('A spirit lotus. While its essence burns in you, every fight teaches half as much again.'); break;
+        case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : `You are ready for ${REALMS[this.w.player.realm + 1]?.name ?? 'more'}`, `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
         case 'rest': this.say('You rest. The mountain stirs again behind you.'); break;
         case 'tribulation':
           if (e.gate) this.words('破', TRIALS[this.w.tribulation!.trial].name, TRIALS[this.w.tribulation!.trial].hint, 4, '', TRIALS[this.w.tribulation!.trial].han);
@@ -448,8 +448,15 @@ export class Interface {
     seal.classList.toggle('full', w.canBreakThrough);
 
     text('.rank span', rankName(p.rank));
-    set('.climb .now', w.rankFill);
-    this.$('.rank').classList.toggle('gate', w.gateReady);
+    // One bar for the way forward: to the next breakthrough, with a notch for every rank on the way.
+    const { from, to, realm, share } = w.ahead;
+    set('.climb .now', share);
+    this.$('.climb').style.setProperty('--steps', String(Math.max(1, to - from)));
+    this.$('.rank').classList.toggle('glow', p.glow > 0);
+    const tier = TIERS[place(Math.min(TOP, to)).tier];
+    const next = realm ? `${REALMS[p.realm + 1]?.name ?? ''} ${REALM_LORE[p.realm + 1]?.han ?? ''}` : `${tier.name} ${tier.han}`;
+    text('.rank em', p.glow > 0 ? `Essence 精氣: fights teach ×${GLOW.share}` : share < 1 ? `Next: ${next}` : `Ready for ${next}`);
+    this.$('.rank').classList.toggle('gate', w.gateReady || w.canBreakThrough);
     this.$('.rank b').hidden = !(w.points || w.waysWaiting);
     text('.rank b', w.waysWaiting ? '道' : String(w.points));
     if (this.climbedLeft > 0 && (this.climbedLeft -= dt) <= 0) this.$('.climbed').classList.remove('on');

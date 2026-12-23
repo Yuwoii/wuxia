@@ -93,7 +93,7 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       w.gainIntent(INTENT.deflect);
       w.freeze = 0.09;
       w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8 });
-      if (lightning) w.gainEssence(1);
+      if (lightning) w.gainInsight(2);
       if (lightning && w.tribulation?.gate) w.tribulation.t += TRIBULATION.deflected;
       if (by && by.state !== 'dead') {
         w.shake(by, 55);

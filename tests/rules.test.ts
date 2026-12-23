@@ -5,7 +5,8 @@ import { InkBot } from '../src/sim/inkbot';
 import { BUILDINGS, HERBS, LOTUSES, MESAS, PEAK, SHRINES, SPAWNS, STAIRS } from '../src/sim/level';
 import { CHAPTERS } from '../src/sim/regions';
 import { objective } from '../src/sim/story';
-import { REALMS, TICK } from '../src/sim/tuning';
+import { need } from '../src/sim/cultivation';
+import { GLOW, RANKING, REALMS, TICK } from '../src/sim/tuning';
 import { idleInput, type Input, type Save } from '../src/sim/types';
 import { World } from '../src/sim/world';
 
@@ -81,14 +82,14 @@ describe('places open in order', () => {
 });
 
 describe('fighting', () => {
-  it('kills a bandit with cuts and grants its essence', () => {
+  it('kills a bandit with cuts and learns from it', () => {
     const w = start();
     put(w, -20, 121);
     const foe = w.spawn('bandit', w.player.x, w.player.z + 1.6);
     only(w, foe);
     run(w, 6, () => ({ attack: true }));
     expect(foe.hp).toBeLessThanOrEqual(0);
-    expect(w.player.essence).toBeGreaterThan(0);
+    expect(w.player.insight + w.player.rank).toBeGreaterThan(0);
   });
 
   const blow = (input: (left: number) => Partial<Input>, heavy = false) => {
@@ -672,13 +673,44 @@ describe('scenery', () => {
 });
 
 describe('progress', () => {
-  it('needs a full realm for the tribulation', () => {
-    for (const essence of [REALMS[0].need - 1, REALMS[0].need]) {
-      const w = start({ essence, shrine: 0 });
+  it('opens a realm by rank alone, so that fighting is enough', () => {
+    for (const [realm, shrine] of [[0, 0], [1, 1], [2, 2]]) for (const short of [1, 0]) {
+      const w = start({ realm, shrine, rank: RANKING.realm[realm + 1] - short });
       only(w);
       run(w, 0.1, () => ({ interact: true }));
-      expect(!!w.tribulation).toBe(essence === REALMS[0].need);
+      expect(!!w.tribulation && !w.tribulation.gate).toBe(!short);
     }
+  });
+
+  it('says so once when the last fight for a realm is won', () => {
+    const w = start({ realm: 0, shrine: 0, rank: RANKING.realm[1] - 1 });
+    expect(w.ahead.realm).toBe(true);
+    expect(w.ahead.share).toBeLessThan(1);
+    w.gainInsight(need(w.player.rank));
+    expect(w.events.filter((e) => e.type === 'full')).toHaveLength(1);
+    expect(w.ahead.share).toBe(1);
+  });
+
+  it('teaches more while essence burns, and only fights use it up', () => {
+    const learned = (glow: number) => {
+      const w = start({ realm: 1, rank: 10 });
+      only(w);
+      w.player.glow = glow;
+      const foe = w.spawn('bandit', w.player.x + 2, w.player.z);
+      w.hitEnemy(foe, 9999, 0, false);
+      const e = w.events.find((o) => o.type === 'insight');
+      return e?.type === 'insight' ? e.amount : 0;
+    };
+    expect(learned(9)).toBeCloseTo(learned(0) * GLOW.share, 5);
+    const w = start();
+    only(w);
+    w.gainEssence(500);
+    run(w, 1, () => ({}));
+    expect(w.player.glow).toBe(GLOW.most);
+    const foe = w.spawn('guardian', w.player.x, w.player.z - 9);
+    foe.alert = true;
+    run(w, 1, () => ({}));
+    expect(w.player.glow).toBeLessThan(GLOW.most - 0.9);
   });
 
   it('survives a save', () => {

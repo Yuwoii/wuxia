@@ -4,7 +4,7 @@ import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from '.
 import { REGIONS } from './regions';
 import { Land } from './terrain';
 import { isMaster, mastersOf, stepDuel, winDuel, type Duel, type ManualId, type MasterNpc } from './duels';
-import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, STEADY, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
+import { AIR, ART, BOSS_PHASES, ECHO, ENEMIES, GLOW, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, STEADY, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { atGate, edge, might, need as insightNeed, PER_TIER, place, RANKS, lesson, levelEffort, stepInto, TOP } from './cultivation';
 import { soundWays, WAY, WAYS, type WayId, wayOpen } from './ways';
@@ -131,19 +131,18 @@ export class World {
     this.land = Land.of(REGIONS[save?.region ?? 'valley']);
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
-      hp: 0, qi: 0, realm: 0, essence: 0, rank: 0, insight: 0, vessels: noVessels(), circuit: [], ways: WAYS.map(() => -1), charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, weave: 0, next: 0, carry: 0, sprinting: false,
+      hp: 0, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: noVessels(), circuit: [], ways: WAYS.map(() => -1), charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, weave: 0, next: 0, carry: 0, sprinting: false,
       wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
       this.player.realm = clamp(save.realm, 0, REALMS.length - 1);
-      this.player.essence = save.essence;
       this.player.herbs = save.herbs;
       this.shrine = save.shrine;
       this.bossDown = save.bossDown;
       this.met = save.met;
       this.time = save.time;
       const p = this.player;
-      p.rank = clamp(Math.floor(save.rank ?? Math.max(RANKING.realm[p.realm], RANKING.floor[save.region ?? 'valley'])), 0, TOP);
+      p.rank = clamp(Math.floor(Math.max(RANKING.realm[p.realm], save.rank ?? RANKING.floor[save.region ?? 'valley'])), 0, TOP);
       this.arrivedAs = place(p.rank).tier;
       p.insight = Math.max(0, save.insight ?? 0);
       p.vessels = sound(save.vessels, p.rank);
@@ -212,9 +211,20 @@ export class World {
     if (p.intent >= INTENT.full) this.emit({ type: 'intentFull' });
   }
 
-  /** Essence that ends this realm here. */
-  get need() {
-    return this.region.shrines[this.goalShrine]?.essence ?? this.realm.need;
+  /** The rank at which this realm can end, or Infinity where rank is not what it takes. */
+  get ripe() {
+    const s = this.region.shrines[this.goalShrine];
+    return !s || s.beacons ? Infinity : RANKING.realm[this.player.realm + 1];
+  }
+
+  /** The next breakthrough of either kind: its rank, whether it is one of the realm, and 0..1 of the way there. */
+  get ahead() {
+    const { rank, realm } = this.player;
+    const tier = Math.floor(rank / PER_TIER) * PER_TIER;
+    const to = Math.min(this.ripe, tier + PER_TIER, TOP);
+    const from = Math.max(tier, rank >= RANKING.realm[realm] ? RANKING.realm[realm] : 0);
+    const share = this.canBreakThrough || to <= rank ? 1 : Math.min(1, (rank - from + this.rankFill) / (to - from));
+    return { from, to, realm: to === this.ripe || this.canBreakThrough, share };
   }
 
   /** The wind blows over the Inkstone until its boss is beaten. */
@@ -326,7 +336,7 @@ export class World {
 
   /** What foes of this painting teach beyond their rank. */
   get teaches() {
-    return this.deep === null ? 1 : (twistOf(this.twist)?.teach ?? 1) * (this.fresh ? FRESH.bonus : 1);
+    return (this.player.glow > 0 ? GLOW.share : 1) * (this.deep === null ? 1 : (twistOf(this.twist)?.teach ?? 1) * (this.fresh ? FRESH.bonus : 1));
   }
 
   /** By night, a foe that has not seen the player yet. */
@@ -366,12 +376,14 @@ export class World {
 
   private climb() {
     const p = this.player;
+    const ready = this.canBreakThrough;
     while (p.rank < TOP && !atGate(p.rank) && p.insight >= insightNeed(p.rank)) {
       p.insight -= insightNeed(p.rank);
       p.rank++;
       this.emit({ type: 'rankUp', rank: p.rank, step: stepInto(p.rank) });
       if (this.gateReady) this.emit({ type: 'gate' });
     }
+    if (!ready && this.canBreakThrough) this.emit({ type: 'full' });
   }
 
   /** The next tier can be broken into at any shrine. */
@@ -409,7 +421,7 @@ export class World {
   toSave(): Save {
     const p = this.player;
     return {
-      version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
+      version: 1, realm: p.realm, herbs: p.herbs, shrine: this.shrine,
       lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read], manuals: [...this.manuals],
       rank: p.rank, insight: p.insight, vessels: [...p.vessels], circuit: [...p.circuit], ways: [...p.ways], depth: this.depth, twist: this.twist, recent: [...this.recent], fresh: this.fresh, deepest: { ...this.deepest },
     };
@@ -632,13 +644,11 @@ export class World {
     for (const s of this.region.spawns) this.spawn(this.rule === 'guests' ? (GUESTS[s.kind] ?? s.kind) : s.kind, s.x, s.z);
   }
 
-  gainEssence(amount: number) {
+  /** Essence burns for this many more seconds of fighting. */
+  gainEssence(seconds: number) {
     const p = this.player;
-    const { need } = this;
-    if (amount <= 0 || !Number.isFinite(need) || p.essence >= need) return;
-    p.essence = Math.min(need, p.essence + amount);
-    this.emit({ type: 'essence', amount });
-    if (p.essence >= need) this.emit({ type: 'full' });
+    p.glow = Math.min(GLOW.most, Math.max(0, p.glow) + seconds);
+    this.emit({ type: 'essence', amount: seconds });
   }
 
   /** Takes balance from a foe. One that already kneels has none to lose, and so gets up again. */
@@ -675,7 +685,7 @@ export class World {
       e.t = 0;
       e.attack = null;
       this.dropStrikes(e.id);
-      this.gainEssence(def.essence);
+      if (GLOW.strong.includes(e.kind)) this.gainEssence(GLOW.foe);
       const boss = e === this.boss?.enemy;
       if (this.bonus.mend && this.player.state !== 'dead') this.player.hp = Math.min(this.realm.hp, this.player.hp + this.realm.hp * this.bonus.mend);
       // A boss is a mark reached, not a field to harvest: the first win at a new depth pays by what a level there takes.
@@ -771,14 +781,15 @@ export class World {
   }
 
   get canBreakThrough() {
-    return this.fullness >= 1 && (Number.isFinite(this.need) || this.goalShrine >= 0);
+    return this.goalShrine >= 0 && this.fullness >= 1;
   }
 
-  /** 0..1, how close the realm is to its end: by essence, or by beacons where a shrine asks for them. */
+  /** 0..1, how close the realm is to its end: by rank, or by beacons where a shrine asks for them. */
   get fullness() {
     const asks = this.region.shrines[this.goalShrine]?.beacons;
     if (asks) return Math.min(1, this.litBeacons.size / asks);
-    return Number.isFinite(this.need) ? Math.min(1, this.player.essence / this.need) : 1;
+    const from = RANKING.realm[this.player.realm];
+    return Number.isFinite(this.ripe) ? clamp((this.player.rank - from + this.rankFill) / (this.ripe - from), 0, this.player.rank >= this.ripe ? 1 : 0.99) : 1;
   }
 
   interact() {
@@ -797,7 +808,7 @@ export class World {
       this.read.add(near.stone.id);
       this.emit({ type: 'read', id: near.stone.id, first });
       if (first) {
-        this.gainEssence(ESSENCE.stone);
+        this.gainEssence(GLOW.stone);
         this.gainInsight(INSIGHT.stone);
       }
       return;
@@ -881,6 +892,7 @@ export class World {
     this.stepStrikes(pace);
     this.stepShots(pace);
     if (this.tribulation) this.stepTribulation(this.tribulation);
+    if (this.player.glow > 0 && this.inCombat) this.player.glow -= TICK;
     this.stepThunder();
     this.stepBoss();
     stepDuel(this, TICK);
@@ -890,7 +902,7 @@ export class World {
 
   private respawn() {
     const p = this.player;
-    if (Number.isFinite(this.need) && p.essence < this.need) p.essence = Math.floor(p.essence * (1 - DEATH_ESSENCE_LOSS));
+    p.glow = 0;
     p.herbs = Math.max(p.herbs, 4);
     this.placeAtShrine();
     this.emit({ type: 'respawn' });
@@ -1095,7 +1107,6 @@ export class World {
         this.climb();
       } else {
         p.realm++;
-        p.essence = 0;
         this.measure();
         this.emit({ type: 'breakthrough', realm: p.realm });
         this.gainInsight(INSIGHT.realm);
@@ -1199,7 +1210,7 @@ export class World {
       if (!this.takenLotuses.has(l.id) && dist2(p.x, p.z, l.x, l.z) < 2 && Math.abs(p.y - (l.y ?? this.terrain.height(l.x, l.z))) < 2.5) {
         this.takenLotuses.add(l.id);
         this.emit({ type: 'lotus', id: l.id });
-        this.gainEssence(ESSENCE.lotus);
+        this.gainEssence(GLOW.lotus);
         this.gainInsight(INSIGHT.lotus);
       }
     }

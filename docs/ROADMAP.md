@@ -115,7 +115,7 @@ to claim it: 0.2 checks, 0.1 saves, 0.3 effects, 0.4 memory of choices, the ward
 | 0.5 | **Texture leak.** `Stage.dispose` in `main.ts` leaves about 10 textures behind on each journey | S | Long sessions on phones |
 | 0.6 | **One calendar of unlocks**, 20 tiers, all systems in one table | S | The climb thread is writing it. See [The climb at a glance](#the-climb-at-a-glance) |
 | 0.7 | **A first phone reading.** Frame time, heat and load on phish's phone | S | On the phone setting and without foes, the valley reaches 282 draw calls and the gorge 469,000 triangles. We would aim for 200 and 400,000 |
-| 0.8 | **Fit the last tier to the new ending.** The story ends around tier 10, but the name is signed (落款) at tier 20 | S | The lore and climb threads are working it out. `LORE.md` keeps signing for the very end, and `gateReady` checks only rank and insight, so nothing holds it back |
+| 0.8 | **Hold back the last tier.** The gate into tier 20, 落款, waits for a saved flag that the story is over | S | The climb thread adds it together with the ending, so that nobody is stuck before that. The ending is written in `LORE.md`, How it ends |
 
 *Done when* old saves load, a pull request that breaks a bot turns red, and ten journeys leave no more textures than one.
 
@@ -301,7 +301,7 @@ What this edition stands on, and what the next one waits for.
 | Research on other games | Solid, built into this page | |
 | Calendar over 20 tiers | Being written by the climb thread, then a critic | Replace [The climb at a glance](#the-climb-at-a-glance) with a link |
 | Birth, karma, sects, pills | Second draft, critics to come | Fix stages 2 to 5, their sizes and their order |
-| Where the story ends | Decided by phish: around tier 10 | The calendar and `LORE.md` will show how |
+| Where the story ends | Decided by phish: around tier 10. How it ends is Claude's draft in `LORE.md`, with the words in `src/lore/ending.ts` | Phish's reading of it. Nothing is built yet |
 | phish's first long play | Waiting | Balance, phone budget, and whether stage 1 is done |
 
 ## A heavenly idea
