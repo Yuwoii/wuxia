@@ -4,19 +4,19 @@
  "han": "金剛寺",
  "hand": "empty",
  "about": "Warrior monks who temper their bodies until blades break on their skin. Their enemies curse them as bald donkeys. When the temple's great bell was taken down, one monk lifted it onto his back, and he has carried it ever since.",
- "answer": "Stands still and lets the weapon break on an iron body.",
- "rule": "Stand still to build Golden Bell Shield in four layers. A light attack breaks one, a heavy attack all four, and the shock hits everyone near. Stepping drops the shield.",
- "price": "Guarding builds layers faster but cannot deflect, and it cancels the shock. Your cuts no longer carry you to the enemy.",
- "loop": "Call the enemies, stand firm and trade blows while the shield takes theirs. Guard to build the last layers before a heavy attack, then let go just before it lands.",
+ "answer": "Stand still and let the weapon break on you.",
+ "rule": "Stand still to build up to 4 Bell Layers. A light attack breaks 1, a heavy attack all 4, without damage. Hits deal balance damage nearby. Stepping removes them.",
+ "price": "Guarding builds layers faster but cannot deflect and stops the balance damage. Your cuts no longer move you to the enemy.",
+ "loop": "Taunt the enemies, stand still and attack while your layers take their hits. Guard to build layers before a heavy attack, then let go just before it lands.",
  "door": {
   "tier": 8,
   "who": "Iron Arhat Juehai, who carries the temple bell on his back",
   "where": "The empty bell tower on the terrace below the peak, at night",
-  "trial": "Take the place of the bell. Stand through six swings of the bell ram, the last a heavy one. Stepping or guarding starts it over."
+  "trial": "Stand still for 6 hits of the bell ram. The last one is heavy. Stepping or guarding restarts the trial."
  },
  "cuts": [
-  "Cut 4, Arhat Sweeps the Hall: you turn at the waist and hit everyone around you.",
-  "Cut 5, One Inch Vajra Fist: a short punch that spends one shield layer and hits everyone within five metres behind the target."
+  "Cut 4, Arhat Sweeps the Hall: hits all enemies around you.",
+  "Cut 5, One Inch Vajra Fist: uses 1 Bell Layer and also hits all enemies up to 5 m behind the target."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Bell of Summoning",
    "han": "聚僧鐘",
    "verb": "call",
-   "does": "Strike your chest like a bell. Light enemies within fourteen metres come and attack together. A great enemy answers with their quickest attack.",
-   "home": "It adds one layer, and no layer fades while they come.",
+   "does": "Taunt all light enemies within 14 m. They attack together. Elites answer with their fastest attack.",
+   "home": "+1 Bell Layer. No layer fades while they come.",
    "when": "Use it on enemies who circle or shoot from far away.",
    "kind": "call",
    "use": "tap",
@@ -40,11 +40,11 @@
    "turns": [
     {
      "title": "Alarm Bell",
-     "does": "They run to you and all attack at the same moment."
+     "does": "They all attack at the same moment."
     },
     {
      "title": "Evening Bell",
-     "does": "They come slowly, and their attacks start half a second late."
+     "does": "They come slowly. Delay 0.5 s on their attacks."
     }
    ],
    "clips": 1,
@@ -55,8 +55,8 @@
    "title": "Bell Ram Charge",
    "han": "撞鐘勢",
    "verb": "ram",
-   "does": "Charge five metres head first. Light attacks do not stop you, and light enemies are carried along.",
-   "home": "It counts as standing still, so you keep your shield.",
+   "does": "Dash 5 m forward, Unstoppable against light attacks. {d} damage and {b} balance damage. Light enemies are carried along.",
+   "home": "Counts as standing still. You keep your Bell Layers.",
    "when": "Use it to change position without losing your shield.",
    "kind": "line",
    "use": "tap",
@@ -71,11 +71,11 @@
    "turns": [
     {
      "title": "Returning Ram",
-     "does": "You swing back to where you started, through anyone who followed."
+     "does": "Dash back to where you started and hit everyone behind you."
     },
     {
      "title": "Wall Breaker",
-     "does": "An enemy driven into a wall or another enemy takes double balance damage."
+     "does": "2x balance damage to enemies who hit a wall or another enemy."
     }
    ],
    "clips": 2,
@@ -86,8 +86,8 @@
    "title": "Iron Arm Lock",
    "han": "鐵臂鎖",
    "verb": "clamp",
-   "does": "Catch the next attack under your arm, hold the weapon and its owner, then headbutt.",
-   "home": "The caught attack breaks no layer, and your free hand can keep striking.",
+   "does": "Catch the next light attack. Root the enemy, then headbutt for {d} damage and {b} balance damage.",
+   "home": "The caught attack breaks no Bell Layer, and you can keep attacking.",
    "when": "Use it when one light attack is on its way.",
    "kind": "self",
    "use": "tap",
@@ -98,15 +98,15 @@
    "damage": 28,
    "poise": 46,
    "asks": "a blow within 0.7 s",
-   "state": "Tied",
+   "state": "Root",
    "turns": [
     {
      "title": "Human Shield",
-     "does": "While you hold the enemy, the next attack aimed at you hits them."
+     "does": "The next attack aimed at you hits the caught enemy."
     },
     {
      "title": "Hurl the Demon",
-     "does": "Choose a direction and swing the enemy into the others."
+     "does": "Throw the enemy into others in the direction you choose."
     }
    ],
    "clips": 2,
@@ -117,8 +117,8 @@
    "title": "Thousand Pound Drop",
    "han": "千斤墜",
    "verb": "sink",
-   "does": "The ground sinks around you for seven seconds, four metres wide. Light enemies slide toward you and nobody can charge through.",
-   "home": "Inside it your shield builds at full speed even while you attack.",
+   "does": "For 7 s the ground within 4 m applies Pull to light enemies and stops all charges. {b} balance damage.",
+   "home": "Bell Layers build at full speed even while you attack.",
    "when": "Use it where you want to hold your ground.",
    "kind": "field",
    "use": "tap",
@@ -137,7 +137,7 @@
     },
     {
      "title": "Demon Sealing Well",
-     "does": "Half as wide and twice as deep. Great enemies cannot leave until they have hit you."
+     "does": "50% radius. Elites are trapped until they hit you."
     }
    ],
    "clips": 1,
@@ -148,8 +148,8 @@
    "title": "Lion's Roar",
    "han": "獅子吼",
    "verb": "shout",
-   "does": "Hold to breathe in and release to roar. The roar reaches nine metres, stops missiles and knocks enemies off balance.",
-   "home": "Attacks can break on your shield while you breathe in. Each adds two metres to the roar.",
+   "does": "Hold to breathe in, release to roar 9 m forward. {d} damage, {b} balance damage, stops arrows.",
+   "home": "Attacks can break on your layers while you Hold. Each adds 2 m of range.",
    "when": "Use it on enemies in front of you or against arrows.",
    "kind": "line",
    "use": "hold",
@@ -164,11 +164,11 @@
    "turns": [
     {
      "title": "Devouring Breath",
-     "does": "Breathing in pulls enemies three metres closer. The roar is shorter."
+     "does": "Hold applies Pull 3 m. The roar is shorter."
     },
     {
      "title": "Demon Breaking Roar",
-     "does": "Release just as an enemy raises a weapon to interrupt the attack."
+     "does": "Release as an enemy raises its weapon to Interrupt the attack."
     }
    ],
    "clips": 2,
@@ -179,8 +179,8 @@
    "title": "Golden Bell Prison",
    "han": "金鐘鎮魔",
    "verb": "cover",
-   "does": "Drop a golden bell over one enemy. For three seconds they cannot attack and your cuts shake them. A great enemy loses one attack.",
-   "home": "Attacks that break on your shield also ring the bell over them.",
+   "does": "Drop a bell on an enemy within 10 m. It cannot attack for 3 s, and your cuts deal up to {b} balance damage. Elites lose 1 attack.",
+   "home": "Attacks that break on you also hit the enemy in the bell.",
    "when": "Use it to take one enemy out of the fight.",
    "kind": "mark",
    "use": "tap",
@@ -191,15 +191,15 @@
    "damage": 14,
    "poise": 76,
    "asks": "cuts on the bell for the full balance",
-   "state": "Tied",
+   "state": "Root",
    "turns": [
     {
      "title": "Twin Prison",
-     "does": "The bell catches a second enemy, and the two hit each other inside."
+     "does": "Traps a second enemy. They hit each other."
     },
     {
      "title": "Guardian Bell",
-     "does": "Drop it over yourself or a friend. It takes three hits and then bursts outward."
+     "does": "Drop it on yourself or a friend. Blocks 3 hits, then explodes."
     }
    ],
    "clips": 1,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "shout",
-  "does": "In the air you roar at the ground. It holds you up and knocks down everyone below."
+  "does": "Roar at the ground. You stay in the air and enemies below suffer Knockdown."
  },
  "finishers": [
   {
    "id": "greatbell",
    "title": "Great Bell of Nirvana",
    "han": "涅槃大鐘",
-   "does": "A bell as large as a hall covers the battlefield and rings once. Everyone inside kneels. A boss loses most of its balance.",
+   "does": "A giant bell rings over the battlefield. {d} damage and {b} balance damage. All enemies Kneel. Bosses lose most of their balance.",
    "time": 3.4,
    "damage": 70,
    "poise": 360,
@@ -227,7 +227,7 @@
    "id": "rooster",
    "title": "Immovable Vajra King",
    "han": "不動金剛",
-   "does": "Stand still with half-closed eyes for four seconds. Everyone must attack you. Their weapons break, they kneel, and a boss staggers. Then the shock hits those who are left.",
+   "does": "Stand still for 4 s and Taunt all enemies. You take no damage, and attackers Kneel. Up to {b} balance damage. Bosses: Interrupt only.",
    "time": 4,
    "damage": 0,
    "poise": 400,
@@ -239,34 +239,34 @@
  "footwork": {
   "title": "Rooted Mountain Step",
   "han": "沉山步",
-  "does": "Dodge is a two-metre slide, safe only at the start. It costs one layer of your shield instead of all four."
+  "does": "Dodge is a 2 m slide, Invincible only at the start. It costs 1 Bell Layer instead of all."
  },
  "inner": {
   "title": "Horse Stance Foundation",
   "han": "馬步樁",
-  "does": "Stand still for one second and the next wound cannot throw you or interrupt your attack. You still take the damage."
+  "does": "Stand still for 1 s to be Unstoppable against the next hit. You still take the damage."
  },
  "whole": {
   "title": "Indestructible Golden Body",
   "han": "金剛不壞",
-  "does": "Let four attacks in a row break on you without stepping or guarding. A great golden bell surrounds you until you step, and each of your cuts sends out a shock ten metres wide."
+  "does": "Let 4 attacks in a row break on you without stepping or guarding. Until you step, each cut hits all enemies within 10 m."
  },
  "meetings": [
   {
    "with": "thunder",
    "title": "Thunder Strikes the Bell",
-   "does": "Call lightning on your own full shield. It does not hurt you. It spends all four layers and jumps to every enemy the shock reaches."
+   "does": "Call lightning on your own 4 Bell Layers. It costs all 4, deals no damage to you and jumps to all enemies in reach."
   },
   {
    "with": "zither",
    "title": "Echoing Chime",
-   "does": "If an attack breaks on you while one of your zither notes is in the air, you send out that note again."
+   "does": "If an attack breaks on you while your zither wave is in the air, you send out the same wave again."
   }
  ],
- "one": "Your shield builds between a boss's chains, and each attack that breaks on it costs the boss balance. Heavy attacks test whether you dare to let go of Guard.",
- "many": "Bell of Summoning makes everyone attack at once, and each broken attack shakes the whole group.",
- "weak": "Hooks and pulls that move your feet, poison, enemies who stay away, and fast chains that break four layers in two seconds.",
- "foe": "Juehai stands behind four visible shield layers and your cuts bounce back on you. Only your fifth cut and your skills break a layer. He is open when he steps forward for his heavy palm. Deflect his charge three times and you may learn Bell Ram Charge.",
+ "one": "Layers build between a boss's attacks, and each attack that breaks on you costs it balance.",
+ "many": "Bell of Summoning makes everyone attack at once. Each attack that breaks on you hurts the whole group.",
+ "weak": "Hooks and Pulls that move your feet, poison, enemies who stay away, and fast attacks that break 4 layers in 2 s.",
+ "foe": "Juehai stands behind 4 Bell Layers, and your cuts hurt you. Only cut 5 and skills break a layer. Attack when he steps forward for his heavy palm. Deflect his charge 3 times to learn Bell Ram Charge.",
  "calls": [
   "Provoke",
   "Intent",

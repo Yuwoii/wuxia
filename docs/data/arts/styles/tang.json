@@ -4,19 +4,19 @@
  "han": "唐門",
  "hand": "hidden",
  "about": "The most feared family in the martial world, masters of hidden weapons and poison. They sell medicine by day. Nobody outside the family knows how the poisons are made, and guests are warned never to drink their tea.",
- "answer": "Plants poison needles in the attacker's arm, so attacking makes the poison bite.",
- "rule": "Strikes throw needles that add Venom, two against a raised weapon. When the enemy attacks, Venom hurts them and gives you qi. Black and White together ruin the attack.",
- "price": "Needles deal less than half damage and give no qi. Venom does little to enemies who never attack.",
- "loop": "Stay in reach to bait an attack. Throw a needle at the raised weapon, add the other colour and slip away as the blow falls. Then step back in.",
+ "answer": "Let the enemy attack, so your poison triggers.",
+ "rule": "Attacks throw needles: 1 stack of Venom, or 2 against a raised weapon. Each enemy attack triggers the stacks and gives you qi. Black and White together Interrupt it.",
+ "price": "Needles deal less than 0.5x damage and give no qi. Venom does little to enemies who do not attack.",
+ "loop": "Stay in reach to draw an attack. Throw a needle at the raised weapon, add the other colour and dodge the attack. Then step back in.",
  "door": {
   "tier": 6,
   "who": "Thousand Hands Tang Shiyi, who sells paint, medicine and poison from the same shelf",
   "where": "Her paint shop on the stairs of Lantern Town",
-  "trial": "Hit Tang Shiyi's arm with three needles while she raises it to strike you. Needles thrown too early do not count."
+  "trial": "Hit Tang Shiyi 3 times while she raises her arm. Early needles do not count."
  },
  "cuts": [
-  "Cut 4, Needle Under the Sleeve: you turn and hop back three metres while throwing two needles.",
-  "Cut 5, Driving the Nail: you step in low and drive the needles deeper with the knife handle, adding one Venom."
+  "Cut 4, Needle Under the Sleeve: Dash 3 m back and throw 2 needles.",
+  "Cut 5, Driving the Nail: low strike that adds 1 stack of Venom."
  ],
  "skills": [
   {
@@ -24,8 +24,8 @@
    "title": "Plum Blossom Needles",
    "han": "梅花針",
    "verb": "pierce",
-   "does": "Throw five needles with Black Venom. Within four metres they add three Venom. Farther away they spread out and add one.",
-   "home": "Against a raised weapon all five needles hit from any distance.",
+   "does": "Throw 5 needles. {d} damage in total. Within 4 m: 3 stacks of Black Venom. Farther away, up to 12 m: 1 stack.",
+   "home": "Against a raised weapon all 5 needles hit at any range.",
    "when": "Use it up close when an enemy raises a weapon.",
    "kind": "line",
    "use": "tap",
@@ -40,11 +40,11 @@
    "turns": [
     {
      "title": "Scattered Petals",
-     "does": "The needles seek up to five enemies and add one Venom to each."
+     "does": "Hits up to 5 enemies with 1 stack each."
     },
     {
      "title": "Sleeve Pin",
-     "does": "Within two metres the needles pin the enemy's arm. They are Tied for a second and a half."
+     "does": "Within 2 m: Root 1.5 s."
     }
    ],
    "clips": 1,
@@ -55,8 +55,8 @@
    "title": "White Bone Powder",
    "han": "白骨散",
    "verb": "cloud",
-   "does": "Throw a ball of poison powder. The cloud lasts five seconds, adds White Venom to enemies inside and hides you from archers.",
-   "home": "Needles you throw through the cloud carry White Venom too.",
+   "does": "Throw a cloud that lasts 5 s. Adds White Venom to enemies inside and hides you from archers. {d} damage in total.",
+   "home": "Needles thrown through the cloud also add White Venom.",
    "when": "Use it on a group or against archers.",
    "kind": "field",
    "use": "tap",
@@ -71,11 +71,11 @@
    "turns": [
     {
      "title": "Clinging Powder",
-     "does": "The cloud follows the first enemy who enters and poisons everyone near them."
+     "does": "The cloud follows the first enemy that enters."
     },
     {
      "title": "Sealed Powder",
-     "does": "The ball waits on the ground. Hit it with a needle to release all its Venom at once."
+     "does": "No cloud. The ball waits on the ground, and a needle releases all its Venom at once."
     }
    ],
    "clips": 1,
@@ -86,8 +86,8 @@
    "title": "Tomb Guardian Crossbow",
    "han": "守陵弩",
    "verb": "set",
-   "does": "Set up a hidden crossbow for twelve seconds. It fires three White Venom bolts at the next enemy within six metres who raises a weapon.",
-   "home": "Hit it with a needle and it fires at once.",
+   "does": "Place a crossbow for 12 s. It fires 3 bolts at the next enemy within 6 m that raises a weapon. {d} damage and White Venom.",
+   "home": "Hit it with a needle to fire it at once.",
    "when": "Use it where you expect the next fight.",
    "kind": "call",
    "use": "tap",
@@ -102,11 +102,11 @@
    "turns": [
     {
      "title": "Twin Crossbows",
-     "does": "You can place two crossbows with two bolts each."
+     "does": "Place 2 crossbows with 2 bolts each."
     },
     {
      "title": "Coffin Nail",
-     "does": "It waits for a heavy attack and fires all bolts as one, for triple balance damage."
+     "does": "Waits for a heavy attack. All bolts hit at once for 3x balance damage."
     }
    ],
    "clips": 1,
@@ -117,8 +117,8 @@
    "title": "Yin Yang Poison Hand",
    "han": "陰陽毒手",
    "verb": "dip",
-   "does": "Push left for Black, right for White. Your next three hits with any weapon add one Venom of that colour.",
-   "home": "Your fifth cut also adds Venom without using a charge.",
+   "does": "Choose Black (left) or White (right). Your next 3 hits with any weapon add 1 stack of that Venom each.",
+   "home": "Cut 5 also adds 1 stack and uses no charge.",
    "when": "Use it when an enemy carries only one colour.",
    "kind": "self",
    "use": "direction",
@@ -133,11 +133,11 @@
    "turns": [
     {
      "title": "One Drop",
-     "does": "Only one hit, but against a raised weapon it adds both Black and White."
+     "does": "1 hit only. Against a raised weapon it adds Black and White."
     },
     {
      "title": "Poison Body",
-     "does": "Drink the poison. For six seconds anyone who hits you receives two Venom of that colour."
+     "does": "For 6 s anyone who hits you gets 2 stacks."
     }
    ],
    "clips": 2,
@@ -148,8 +148,8 @@
    "title": "Shadow Biting Sand",
    "han": "射影沙",
    "verb": "spread",
-   "does": "Throw Black sand at the enemy's shadow. Half a second after their Venom next triggers, up to five of it hit everyone within three metres.",
-   "home": "The second hit also gives you qi.",
+   "does": "Mark an enemy within 10 m. The next time its Venom triggers, up to 5 stacks trigger again after 0.5 s and hit all enemies within 3 m.",
+   "home": "The second trigger also gives qi.",
    "when": "Use it on a heavily poisoned enemy with others nearby.",
    "kind": "mark",
    "use": "tap",
@@ -164,11 +164,11 @@
    "turns": [
     {
      "title": "Lingering Sand",
-     "does": "It works for three triggers, but only the enemies nearby take the second hit."
+     "does": "Lasts for 3 triggers, but only hits the enemies nearby."
     },
     {
      "title": "Shared Poison",
-     "does": "If the target's attack is ruined, the nearest enemy's next attack is ruined too."
+     "does": "If the target's attack is stopped by Venom, also Interrupt the next attack of the nearest enemy."
     }
    ],
    "clips": 1,
@@ -179,8 +179,8 @@
    "title": "Bowing Crossbow",
    "han": "低頭弩",
    "verb": "bow",
-   "does": "Hold to bow. Release to fire a White Venom bolt from a crossbow on your back. The closer the enemy, the farther they fly.",
-   "home": "Release at the last moment and the enemy's attack passes over your head.",
+   "does": "Hold to bow, release to fire a bolt at close range. {d} damage, White Venom and Knockback. Closer enemies fly farther.",
+   "home": "Release at the last moment and the enemy's attack misses you.",
    "when": "Use it on an enemy right in front of you when you need space.",
    "kind": "strike",
    "use": "hold",
@@ -195,11 +195,11 @@
    "turns": [
     {
      "title": "Deep Bow",
-     "does": "A full bow fires a bolt through everyone in a line without knockback."
+     "does": "At full Hold the bolt hits everyone in a line. No Knockback."
     },
     {
      "title": "Venom Burst",
-     "does": "Spends all Venom in the target. Each point takes twelve balance."
+     "does": "Uses all Venom on the target: 1.2x balance damage per stack."
     }
    ],
    "clips": 2,
@@ -208,14 +208,14 @@
  ],
  "air": {
   "skill": "plum",
-  "does": "In the air the five needles fall in a ring, one into each raised weapon below you."
+  "does": "The 5 needles fall in a ring, 1 into each raised weapon below you."
  },
  "finishers": [
   {
    "id": "drawers",
    "title": "Rain of Ten Thousand Needles",
    "han": "滿天花雨",
-   "does": "A wall of a hundred medicine drawers opens behind you and fires every needle inside. Everyone in front of you receives Black and White Venom, and their next two attacks are ruined.",
+   "does": "Fire needles at all enemies in front of you. {d} damage, Black and White Venom. Interrupt their next 2 attacks.",
    "time": 2.4,
    "damage": 186,
    "poise": 110,
@@ -227,7 +227,7 @@
    "id": "seven",
    "title": "Seven Steps to the Grave",
    "han": "七步斷魂",
-   "does": "Touch the enemy with one finger and walk away. Each of their next seven steps or attacks hurts more than the last. The seventh hurts most.",
+   "does": "Mark an enemy. Each of its next 7 steps or attacks hurts more than the last. {d} damage in total.",
    "time": 1.5,
    "damage": 215,
    "poise": 80,
@@ -239,34 +239,34 @@
  "footwork": {
   "title": "Swallow Through the Curtain",
   "han": "燕子穿簾",
-  "does": "Dodge away to glide seven metres while facing the enemy. Dodge toward them to slide under their arm and leave a needle, two Venom if the weapon was raised."
+  "does": "Dodge away to Dash 7 m, still facing the enemy. Dodge toward it to pass and add 1 stack of Venom, 2 if its weapon is raised."
  },
  "inner": {
   "title": "Hundred Poisons Body",
   "han": "百毒體",
-  "does": "When you use a herb, poison drips at your feet. For ten seconds anyone who steps there receives three Venom."
+  "does": "Using a herb leaves poison at your feet for 10 s. Enemies who step in it get 3 stacks of Venom."
  },
  "whole": {
   "title": "Myriad Poison Garden",
   "han": "萬毒園",
-  "does": "Ruin three attacks in one fight and poison flowers cover the ground for twelve seconds, black near you and white farther out. Your needles add the colour the target stands in."
+  "does": "Interrupt 3 attacks with Venom in one fight to cover the ground in poison for 12 s, Black near you and White farther out. Needles add the colour the target stands in."
  },
  "meetings": [
   {
    "with": "fire",
    "title": "Powder Flash",
-   "does": "White Bone Powder explodes when it touches your fire. All Venom inside the cloud triggers at once."
+   "does": "Fire makes White Bone Powder explode. All Venom inside the cloud triggers at once."
   },
   {
    "with": "yong",
    "title": "Poison Sword Rain",
-   "does": "Use Yin Yang Poison Hand, then Sword Rain. Every sword adds one Venom of that colour. The whole rain spends the charge."
+   "does": "Use Yin Yang Poison Hand, then Sword Rain: each sword adds 1 stack. Uses all charges."
   }
  ],
- "one": "A boss attacks often, so the Venom keeps triggering. Save the second colour for the attack you fear most.",
- "many": "Poison each enemy, throw Shadow Biting Sand on the most poisoned one, and the first attack hurts the whole group.",
+ "one": "A boss attacks often, so Venom keeps triggering. Save the second colour for its most dangerous attack.",
+ "many": "Poison each enemy and use Shadow Biting Sand on the one with the most Venom. Its next attack hurts the whole group.",
  "weak": "Patient enemies who rarely attack, a rush by several at once, and fire near your powder.",
- "foe": "Tang Shiyi stands still and throws only while your arm is raised. Once her needles are in you, your own attacks hurt you, so attack rarely. Deflect the bolt from her back three times and you may learn Bowing Crossbow.",
+ "foe": "Tang Shiyi throws only while your arm is raised. With her Venom in you, your own attacks hurt you, so attack rarely. Deflect the bolt from her back 3 times to learn Bowing Crossbow.",
  "calls": [
   "Intent",
   "Status",
