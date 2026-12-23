@@ -1,0 +1,9 @@
+Name,Han,Title,From,FromHan,Tier,After,Gives,Text,Lines
+"paper","素紙","The Blank Sheet","Abbot Suchen","素塵上人",5,"a rematch in the valley, painted at the fifth tier or deeper","hp=1.06","+6% health","You hit harder than last time. The mountain is also darker than last time. I believe those are the same thing.
+I have one sheet of paper. I kept it blank for forty years, and I was proud of it. Take it. It is time somebody spoiled it."
+"soot","燈煙","Nine Nights of Soot","Song Wan","宋晚",7,"a rematch in the gorge, painted at the seventh tier or deeper","qi=1.1","+10% qi","I slept first. Then I swept the tower. This is what nine dark nights leave in a lamp bowl.
+It is only dust until something holds it. My father says that about families. He said it to me, this time."
+"stone","舊硯","The Worn Inkstone","Mo Lin","莫臨",9,"a rematch on the ink stick, painted at the ninth tier or deeper","insight=1.08","+8% insight","Again you did something I had not seen. I wrote none of it down. I am quite pleased about that.
+I ground ink on this for everybody's pictures but mine. There is a hollow in it, the shape of other people. It still holds water. Use it."
+"brush","扁擔","Your Carrying Pole","Young Tao","小陶",10,"the storm of Nine Turns, with the other three in hand","blade=1.05 art=1.05","+5% blade and techniques","I said a month, perhaps two. It split under a load of salt, so I cut the good half down and tied on some goat. The goat did not mind. He minded a little.
+It is still your pole. It is only for carrying something else now."

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "playtest": "tsx tools/playtest.ts",
-    "controls": "tsx tools/controls.ts"
+    "controls": "tsx tools/controls.ts",
+    "export": "tsx tools/export.ts && tsx tools/fatedata.ts"
   },
   "dependencies": {
     "three": "^0.188.0"

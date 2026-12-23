@@ -107,7 +107,7 @@ export const SECT_LORE: Record<'yong' | 'sleeves' | 'borrowed' | 'beggars', Sect
     exposed: 'Two men who failed the trial honestly are waiting at the shrine. They want to know how you passed it.', settled: 'They bow, and mean it. Nobody asks about your entrance again.', expelled: 'Elder Wen closes the book. "I was the one who said, wait. I will not say it twice."',
     member: '"One word, eight strokes. Go and practise the first."',
     rumour: 'An old man in the village is the last of a house of swordsmen. He will talk about anything else first.',
-    art: 'One Word', artHan: '永字訣', good: 'Eight kinds of blow are the eight strokes of 永. Four different ones in a row, and your next technique is free. All eight, and everyone near you kneels', bad: 'Kill two who have knelt to you, and you are out', refuses: '"You have too much on you, child. Put some of it down first."',
+    art: 'One Word', artHan: '永字訣', good: 'Eight kinds of blow are the eight strokes of one word. Four different ones in a row, and your next technique is free. All eight, and everyone near you kneels', bad: 'Kill two who have knelt to you, and you are out', refuses: '"You have too much on you, child. Put some of it down first."',
   },
   sleeves: {
     han: '白袖幫', name: 'White Sleeves', who: 'Third Aunt Meng of the White Sleeves',

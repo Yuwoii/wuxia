@@ -8,14 +8,15 @@ import { InkBot } from '../src/sim/inkbot';
 import { dist2 } from '../src/sim/math';
 import { CHAPTERS } from '../src/sim/regions';
 import { type Enemy, idleInput, type Input } from '../src/sim/types';
+import { SWORDS } from '../src/sim/gear';
 import { WAYS } from '../src/sim/ways';
 import { World } from '../src/sim/world';
 
 const seeds = Number(process.argv[2] ?? 12);
 type Drive = (w: World, i: Input, step: number) => void;
 
-function fight(scene: 'boss' | 'wave', seed: number, ways: number[], drive: Drive, vessels = Array(8).fill(12), circuit: number[] = []) {
-  const w = new World(seed, { ...CHAPTERS[2], realm: 7, shrine: 1, fallen: ['valley', 'farbank', 'inkstone'], rank: 299, depth: 99, ways, vessels, circuit });
+function fight(scene: 'boss' | 'wave', seed: number, ways: number[], drive: Drive, vessels = Array(8).fill(12), circuit: number[] = [], sword = 'pole') {
+  const w = new World(seed, { ...CHAPTERS[2], realm: 7, shrine: 1, fallen: ['valley', 'farbank', 'inkstone'], rank: 299, depth: 99, ways, vessels, circuit, sword, earned: SWORDS.map((g) => g.id) });
   const { arena } = w.region;
   const p = w.player;
   w.enemies = [];
@@ -74,6 +75,10 @@ for (const scene of ['boss', 'wave'] as const) {
     console.log(` ${way.move}`);
     [-1, 0, 1, 2].forEach((n) => line(n < 0 ? 'none' : way.options[n].name, run((s) => fight(scene, s, WAYS.map((_, k) => (k === i ? n : -1)), HABITS[i]))));
   });
+}
+for (const scene of ['boss', 'wave'] as const) {
+  console.log(`\nSwords, ${scene}`);
+  for (const g of SWORDS) line(g.name, run((s) => fight(scene, s, [-1, -1, -1, -1], () => {}, undefined, undefined, g.id)));
 }
 console.log('\nPlayers that must not win against the Copyist');
 line('taps guard', run((s) => fight('boss', s, [-1, -1, -1, 2], (w, i, k) => {

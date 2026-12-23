@@ -1,6 +1,8 @@
 # Fate: who the hero is
 
-*Third draft, 2026-12-23. Six designers and three critics wrote the papers in `docs/design/`. Where they disagree, this page wins.
+*For the rebuild in Unreal every rule and number is in `docs/data/fate/`, with what bots measured. ■ is built in the browser version, which serves to test them.*
+
+*Fourth draft, 2026-12-23. Six designers and three critics wrote the papers in `docs/design/`. Where they disagree, this page wins.
 ■ is built. Numbers live in `src/sim/fate.ts` and beside it, words in `src/lore/fate.ts`.*
 
 **One sentence.** Everything you do is noticed, by heaven, by people, or by yourself, and each of them comes to collect.

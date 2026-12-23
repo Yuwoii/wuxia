@@ -335,7 +335,7 @@ function tick() {
   if (w.fate.offer !== shown) card();
   for (const e of w.events) {
     if (e.type === 'duel') view.lock = stage.w.duel?.enemy ?? null;
-    if (e.type === 'duelWon' || e.type === 'treasure' || e.type === 'stroke' || e.type === 'sect' || e.type === 'demon' || e.type === 'path') mark();
+    if (e.type === 'duelWon' || e.type === 'treasure' || e.type === 'earned' || e.type === 'stroke' || e.type === 'sect' || e.type === 'demon' || e.type === 'path') mark();
     if (e.type === 'whole') turn();
     if (e.type === 'rest' || e.type === 'breakthrough' || (e.type === 'rankUp' && e.step !== 'grade') || e.type === 'lotus' || e.type === 'bossDown') mark();
     if (e.type === 'died') sheetGoal = 1;

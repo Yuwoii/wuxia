@@ -73,32 +73,49 @@ Three named sets of ways, circuit, sword and robe can be kept, so that changing 
 With 200 points every hero would end the same. So the great knot at 25 works only for vessels on the circuit: one place from tier 3, two from 6, three from 14.
 That leaves 56 ends. A vessel that fills up takes a free place by itself, so nobody has to know the rule to profit from it.
 
-## Swords and robes
+## Swords and robes 行裝
 
-Found once, by a deed that stands in the book from the start. No drops, no doubles, no chance. Each has one trait that changes play. All follow the
-player's tier, so an early favourite never dies. Looks are apart: twelve dyes, hair, cut of robe, tassel, five inks for the aura.
+Earned once, by a deed that stands in the list from the start. No drops, no doubles, no chance. Each has one trait that changes play. All follow the player's rank, so an early
+favourite never dies. Deeds count from the first minute; the choice of a sword opens with tier 5 and of a robe with tier 9.
+
+■ Built as rules (`src/sim/gear.ts`), with a plain screen to choose and no models: phish is weighing a rebuild in Unity (2026-12-23), so nothing is drawn for the browser until that is settled.
 
 | Sword | Trait | Deed |
 |---|---|---|
-| Pole-knife | A broken balance stays broken longer | the start |
+| ■ 挑刀 Pole-knife | Foes kneel a fifth longer | the start |
+| ■ 闊山 Broad Mountain | Slower, heavier, shakes foes more | five strong foes to their knees without a rest |
+| ■ 白鷺 Heron | A third harder from the air, softer from the ground | eight walls, heads or stems without landing |
+| ■ 無鋒 No Edge At All | Balance instead of blood | one boss to its knees four times in a fight |
+| ■ 斷劍 Broken Sword | Short, more time to deflect (never over 0.28 s), and that wounds | seven blows thrown back in a row unhurt |
 | Twin Leaves | Every second cut is a pair | beat the first master |
-| Broad Mountain | Slow, breaks guard | break five guardians' balance without a rest |
 | Willow | Long reach, weak close by | cross the valley on roofs, walls and heads, without flying |
 | Lamp-iron | Carries fire from any lamp to the next foe | light every beacon of the gorge |
-| Blunt | Balance instead of blood | beat a strong foe at No Edge |
 | Brush-sword | Cuts leave a line that cuts again | throw back three of the Copyist's own strokes in one fight |
-| Heron | Strong from the air | the sword race of the gorge |
-| Broken Sword | Short, with more time to deflect, never over 0.28 s | beat a master with thrown-back blows alone |
 | Unfinished Sword | Borrows the trait of any other | the end of the hanging scroll |
 
 | Robe | Trait | Deed |
 |---|---|---|
-| Porter's Jacket | Drinking a herb is not interrupted | the start |
+| ■ 短褐 Porter's Jacket | A blow does not stop a herb | the start |
+| ■ 長袖 Long Sleeves | A dodge cuts short what follows a technique | all three techniques in one fight |
+| ■ 素衣 Undyed Robe | Blocking is paid in sword intent before qi | beat a boss without herbs |
 | Sweeper's Grey | A dodge through burning ground puts it out | beat Sister Kuzhu with three thrown-back blows |
-| Rope-Runner | After a wall or a head, the next plunge is twice as wide | eight walls or heads without landing |
-| Long Sleeves | A dodge cuts short what follows a technique | use all three techniques in one fight |
+| Rope-Runner | After a wall or a head, the next plunge is twice as wide | in the gorge, cross it by rope and wall alone |
 | Paper Robe | Hold Jump to glide | reach a marked stone from the terrace of the lake |
-| Undyed Robe | Guard is paid in sword intent, not qi | beat a boss without herbs |
+
+`npx tsx tools/builds.ts` with steady bots, 10 fights each: against the Copyist the five swords take 31 to 37 s, against six foes 15 to 17 s. Bots hardly fight from the air, so Heron looks weaker than it is.
+
+### Looks 衣冠
+
+Looks never give strength, and wearing a robe for its trait never forces its look. All of it is free from the first minute, except for three things that show a deed. Written so that any engine can draw it:
+
+- **Cloth**: robe, trim and sash each take one of twelve dyes: indigo 靛, madder 茜, gardenia 梔, walnut 胡桃, ink 墨, undyed 素, tea 茶, moss 苔, plum 梅, sky-after-rain 天青, cinnabar 朱, frost 霜.
+- **Cut**: short jacket, travelling robe, wide court robe, layered winter robe. **Pattern**: none, waves, clouds, bamboo, cranes, mountains, each in the thread's own dye.
+- **Hair**: knot, half up, long, short, braid, and white or grey besides the natural colours. **On the head**: nothing, straw hat, crown pin, ribbon, veil.
+- **Sword**: shape comes from the sword, but the tassel, the scabbard and the tint of the blade are free.
+- **Trail and aura**: one of the five inks (clear, pale, heavy, thick, scorched). Higher tiers make it denser, never larger, so friends can still see the foe.
+- **Shown deeds**: a cord on the hilt for each master beaten, a mark on the brow after the ending, a red seal on the sleeve for whoever has signed.
+- Face, build and voice belong to the start of a new game and can be changed at any mirror for nothing.
+- **For beasts** (a path of its own): the same twelve dyes for scale, fur and horn, and the same five inks, so that one wardrobe serves both.
 
 ## The hanging scroll 立軸
 
@@ -140,7 +157,7 @@ No paid chances, no waiting timers, no daily chores, no loss on death, no secret
 1. ■ Four ways, circuit, guards against abuse.
 2. ~~Rematches with a treasure, and the ending at tier 10~~ Built: `src/sim/ending.ts`. The hero runs the eight strokes of 永 over the peak under lightning, and three old selves come
    back in outline in between. Bots need 2:30 to 3:00 (`tools/ending.ts`). The treasures give 5 to 10% each. Signing at tier 20 is still to come.
-3. First five swords, three robes, looks.
+3. ■ First five swords and three robes, as rules. Looks and models wait for the choice of engine.
 4. The hanging scroll.
 5. Two twists at once, three bosses in a row, the later ways.
 6. The fourth region, high water, the last fight and the signature.

@@ -1,0 +1,20 @@
+Name,IntoTier,Han,Title,Hint,Shapes,InTurns,GapStart,GapEnd,Hot,ShrinksTo,BoltShare
+"Gate2",2,"初雷","First Thunder","It strikes where you stand. A bolt that is thrown back shortens the storm.","chase",false,1.1,0.75,false,1,0.22
+"Gate3",3,"合圍","The Circle Closes","The storm draws in. Hold the middle.","chase ring",false,1.2,0.85,false,0.6,0.233
+"Gate4",4,"焦土","Scorched Ground","Struck ground burns once more. Do not go back.","chase",false,1.05,0.75,true,1,0.246
+"Gate5",5,"雷牆","Wall of Thunder","A wall comes across. Find the gap in it.","wall",false,1.75,1.35,false,1,0.259
+"Gate6",6,"盤龍","Coiled Dragon","It uncoils from the middle. Run with it.","spiral chase",false,1.5,1.1,false,1,0.272
+"Gate7",7,"棋局","The Chessboard","Half the board is struck, then the other half.","tiles",false,1.6,1.25,false,1,0.285
+"Gate8",8,"回聲","The Echo","It strikes where you were. Keep moving, and never back.","echo chase",false,0.75,0.5,false,1,0.298
+"Gate9",9,"收網","Drawing the Net","Rings close on the middle. Each has one gap.","closing",false,1.9,1.5,false,1,0.311
+"Gate10",10,"九轉","Nine Turns","Everything you have met, one after the other.","chase ring wall spiral tiles echo closing line chase",true,1.45,1.2,false,1,0.324
+"Gate11",11,"對影","Facing Your Shadow","What strikes you also strikes across from you.","mirror line",false,1.05,0.75,false,1,0.337
+"Gate12",12,"石門","The Stone Gate","Walls, in a place that grows smaller.","wall chase",false,1.5,1.15,false,0.7,0.35
+"Gate13",13,"龍尾","The Dragon's Tail","It uncoils, and the ground stays hot behind it.","spiral",false,1.7,1.35,true,1,0.363
+"Gate14",14,"亂局","The Board Overturned","The board, and a storm that looks for you.","tiles echo",false,1.3,1,false,1,0.376
+"Gate15",15,"天羅","Net of Heaven","Rings and lines. The gap is never where it was.","closing line",false,1.6,1.25,false,1,0.389
+"Gate16",16,"海嘯","The Tide","Wall after wall, and lines between them.","wall wall line",false,1.35,1,false,1,0.402
+"Gate17",17,"雙龍","Twin Dragons","Coil and echo. Do not let them meet on you.","spiral echo mirror",false,1.2,0.9,false,1,0.415
+"Gate18",18,"方寸","One Square Inch","Very little ground is left.","chase ring echo",false,1,0.75,false,0.45,0.428
+"Gate19",19,"紙背","Through the Paper","The board, burning twice.","tiles mirror",false,1.6,1.3,true,1,0.441
+"Gate20",20,"百川","A Hundred Rivers","All of it returns, and faster.","wall echo spiral mirror tiles chase closing line",true,1.2,0.9,false,1,0.454

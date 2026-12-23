@@ -1,5 +1,5 @@
 /**
- * Writes birth, karma, ways, houses, storms and the heart demon as tables for another engine: npx tsx tools/fatedata.ts, into docs/data/fate/.
+ * Writes birth, karma, ways, houses, storms and the heart demon as tables for another engine: npm run export, into docs/data/fate/.
  * The form is that of `tools/export.ts`: one CSV for each DataTable, and checks.json for what a rebuild has to reach. docs/data/fate/README.md says what
  * each means. The game stays the source, and a test compares the two.
  */
@@ -9,7 +9,6 @@ import { BOUT, type Habit, readHabits } from '../src/sim/bouts';
 import { ARTS, BEGGAR, CHIME, DEMONS, ENVY_FOR, FATE, type Birth, type Deed, GIFTS, KARMA, PATH_OF, PATHS, RIVAL, STORM, STROKES, YIN } from '../src/sim/fate';
 import { MERCY } from '../src/sim/mercy';
 import { type Path, SECTS, type SectId } from '../src/sim/sects';
-import { ENEMIES } from '../src/sim/tuning';
 import { World } from '../src/sim/world';
 
 type Row = { Name: string } & Record<string, string | number | boolean>;
@@ -97,11 +96,13 @@ write('sects', Object.values(SECTS).map((s) => {
   return { Name: s.id, Region: s.region, Keeper: s.npc, Way: s.path ?? '', TrialRule: rule, TrialNeed: need, TrialSeconds: seconds, TrialFoes: foes.join(' '), Bribe: s.bribe, MostKarma: s.most ?? -1, MostKills: s.mercy ?? -1, Exposes: s.id !== 'beggars' };
 }));
 write('strokes', STROKES.map((s, i) => ({ Name: s, Order: i + 1 })));
-write('demon_attacks', ENEMIES.demon.attacks.map((a) => ({
-  Name: a.name, Shape: a.shape, Size: a.size, Spread: a.spread, Windup: a.windup, Recover: a.recover, Damage: a.damage, MinRange: a.min, MaxRange: a.max, Weight: a.weight, Dash: a.dash ?? 0, Shot: a.shot ?? 0, Next: a.next ?? '',
-})));
 
-const words = (from: string, o: object): Row[] => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [{ Name: `${from}.${k}`, Text: v }] : words(`${from}.${k}`, v as object)));
+// What is all Chinese has a column of its own, since screens show English and keep Chinese for the landscape and a few great moments.
+const words = (from: string, o: object): Row[] => Object.entries(o).flatMap(([k, v]) => {
+  if (typeof v !== 'string') return words(`${from}.${k}`, v as object);
+  const han = /^\p{Script=Han}+$/u.test(v);
+  return [{ Name: `${from}.${k}`, Text: han ? '' : v, Han: han ? v : '' }];
+});
 write('texts', [...words('Pulse', PULSE), ...words('Envy', ENVY), ...words('Deeds', DEEDS), ...words('Rivals', RIVALS), ...words('Demon', DEMON), ...words('Terms', TERMS), ...words('People', FATE_PEOPLE), ...words('Sect', SECT_LORE)]);
 
 /** What a rebuild has to reach. Every line is played in the real rules. */

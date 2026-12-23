@@ -5,6 +5,7 @@ import type { Step } from './cultivation';
 import type { Vessels } from './meridians';
 import type { TwistId } from './twists';
 import type { TreasureId } from './ending';
+import type { GearId, RobeId, SwordId, Tally } from './gear';
 import type { Attack, StrikeShape } from './tuning';
 
 export interface Input {
@@ -71,6 +72,11 @@ export interface Player {
   ways: number[];
   /** What the three who were spared gave, and the friend. */
   treasures: TreasureId[];
+  /** Swords and robes that were earned, the ones in use, and what counts towards the next. */
+  earned: GearId[];
+  sword: SwordId;
+  robe: RobeId;
+  tally: Tally;
   /** Seconds that the fifth stroke has been held back. */
   charge: number;
   /** The cut that a dodge has kept, and for how long. */
@@ -293,7 +299,7 @@ export type GameEvent =
   | { type: 'bout'; kind: 'trial' | 'rival' | 'demon' } | { type: 'demon'; how: 'owned' | 'struck' } | { type: 'envy'; what: 'cloud' | 'breaks' | 'called' | 'done' | 'clean' }
   | { type: 'frost'; x: number; y: number; z: number; r: number; great: boolean } | { type: 'frozen'; x: number; y: number; z: number; /** 0 for the player. */ enemy: number }
   | { type: 'chime'; x: number; y: number; z: number; notes: number } | { type: 'yong'; x: number; y: number; z: number }
-  | { type: 'treasure'; id: TreasureId } | { type: 'write'; stroke: number } | { type: 'stroke'; n: number } | { type: 'oldSelf'; n: number; down: boolean } | { type: 'whole' } | { type: 'dinner' }
+  | { type: 'earned'; id: GearId } | { type: 'treasure'; id: TreasureId } | { type: 'write'; stroke: number } | { type: 'stroke'; n: number } | { type: 'oldSelf'; n: number; down: boolean } | { type: 'whole' } | { type: 'dinner' }
   | { type: 'died' } | { type: 'respawn' };
 
 export interface Save {
@@ -334,6 +340,9 @@ export interface Save {
   fate?: Partial<FateSave>;
   /** The four treasures, and how far the end of the story has got. */
   treasures?: string[];
+  earned?: string[];
+  sword?: string;
+  robe?: string;
   written?: number;
   faced?: number;
   finished?: boolean;

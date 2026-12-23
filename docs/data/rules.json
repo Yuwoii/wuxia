@@ -1,0 +1,784 @@
+{
+ "ladder": {
+  "perTier": 10,
+  "leap": 3,
+  "level": 4,
+  "start": 100,
+  "first": 70,
+  "last": 700,
+  "rise": [
+   0.55,
+   1.45
+  ]
+ },
+ "vessels": {
+  "max": 25,
+  "knots": [
+   10,
+   25
+  ],
+  "circuitFromTier": [
+   3,
+   6,
+   14
+  ],
+  "giftLimit": {
+   "factor": 1.6,
+   "insight": 2
+  },
+  "plain": {
+   "hp": 1,
+   "mend": 0,
+   "cling": false,
+   "blade": 1,
+   "finisher": 1,
+   "kneeling": 1,
+   "art": 1,
+   "cost": 1,
+   "crescents": 1,
+   "hurt": 1,
+   "deflect": 0,
+   "riposte": 0,
+   "qi": 1,
+   "sip": 1,
+   "breath": 1,
+   "insight": 1,
+   "poise": 1,
+   "kneel": 1,
+   "topple": false,
+   "intent": 1,
+   "ready": 0,
+   "keep": 0,
+   "flash": 1,
+   "shadow": 0,
+   "shadowWait": 1
+  }
+ },
+ "ways": {
+  "held": {
+   "at": 0.265,
+   "most": 0.8,
+   "damage": 0.5,
+   "poise": 40
+  },
+  "chain": 0.8,
+  "tide": {
+   "reach": 8,
+   "pull": 13,
+   "heavy": 3
+  },
+  "burst": {
+   "size": 3.5,
+   "damage": 20,
+   "poise": 40
+  },
+  "broken": 60,
+  "decoy": {
+   "time": 2,
+   "reach": 12
+  },
+  "back": {
+   "life": 0.9,
+   "share": 0.5
+  },
+  "stay": {
+   "life": 3,
+   "every": 0.5,
+   "damage": 5,
+   "poise": 6
+  },
+  "broad": {
+   "speed": 14,
+   "radius": 2.6,
+   "life": 1.5,
+   "time": 0.62
+  },
+  "blade": 0.5,
+  "walk": {
+   "speed": 0.8,
+   "window": 0.04
+  },
+  "mountain": {
+   "leak": 0.5,
+   "cost": 1.4,
+   "wait": 10
+  }
+ },
+ "gear": {
+  "swordsFromTier": 5,
+  "robesFromTier": 9,
+  "intentForQi": 0.5
+ },
+ "trials": {
+  "hot": 0.55
+ },
+ "twists": {
+  "fresh": {
+   "bonus": 1.25,
+   "kept": 3
+  },
+  "guests": {
+   "bandit": "draft",
+   "archer": "husk",
+   "wolf": "moth",
+   "guardian": "sealer",
+   "moth": "wolf",
+   "husk": "archer",
+   "snuffer": "guardian",
+   "draft": "bandit",
+   "blot": "snuffer",
+   "sealer": "guardian"
+  },
+  "thunder": {
+   "every": 4,
+   "damage": 45,
+   "poise": 60
+  },
+  "edgeless": {
+   "share": 0.15,
+   "poise": 2.2
+  },
+  "breath": {
+   "qi": 25,
+   "hp": 0.1
+  },
+  "night": {
+   "sight": 0.4,
+   "damage": 4
+  }
+ },
+ "ending": {
+  "tier": 10,
+  "scale": 0.42,
+  "reach": 2.4,
+  "selves": [
+   2,
+   4,
+   6
+  ],
+  "health": 0.3,
+  "help": 0.35,
+  "gap": [
+   1.9,
+   1.15
+  ],
+  "pause": 3.2,
+  "lockedRank": 569,
+  "strokes": [
+   {
+    "points": [
+     [
+      45,
+      8
+     ],
+     [
+      58,
+      21
+     ]
+    ],
+    "metres": 7.721606050557085,
+    "line": "The dot. A stone lets go of the mountain."
+   },
+   {
+    "points": [
+     [
+      35,
+      37
+     ],
+     [
+      57,
+      30
+     ]
+    ],
+    "metres": 9.696452959716765,
+    "line": "The level stroke. A thousand li of cloud fall into line."
+   },
+   {
+    "points": [
+     [
+      55,
+      31
+     ],
+     [
+      55,
+      83
+     ]
+    ],
+    "metres": 21.840000000000003,
+    "line": "The upright. The water stands still to look."
+   },
+   {
+    "points": [
+     [
+      55,
+      82
+     ],
+     [
+      50,
+      93
+     ],
+     [
+      34,
+      83
+     ]
+    ],
+    "metres": 12.999423459837265,
+    "line": "The hook. The old sword leaps."
+   },
+   {
+    "points": [
+     [
+      10,
+      54
+     ],
+     [
+      43,
+      47
+     ]
+    ],
+    "metres": 14.16838734648372,
+    "line": "The rising stroke. Every lamp in the gorge leans the same way."
+   },
+   {
+    "points": [
+     [
+      43,
+      46
+     ],
+     [
+      27,
+      73
+     ],
+     [
+      6,
+      88
+     ]
+    ],
+    "metres": 24.0205078907129,
+    "line": "The long sweep. Let go."
+   },
+   {
+    "points": [
+     [
+      83,
+      33
+     ],
+     [
+      62,
+      51
+     ]
+    ],
+    "metres": 11.61662601618902,
+    "line": "The short sweep. A goose, and then the print of a goose."
+   },
+   {
+    "points": [
+     [
+      59,
+      52
+     ],
+     [
+      73,
+      76
+     ],
+     [
+      95,
+      81
+     ]
+    ],
+    "metres": 21.14528485618775,
+    "line": "The last press. The brush opens."
+   }
+  ],
+  "oldSelves": [
+   {
+    "boss": "abbot",
+    "line": "\"It was clean before you came.\"",
+    "helper": "Suchen steps between. \"It was empty. I have looked the word up.\""
+   },
+   {
+    "boss": "lastlamp",
+    "line": "\"If I sit down, who will hold it up?\"",
+    "helper": "Song Wan takes the pole out of her own hands. \"Sit down.\""
+   },
+   {
+    "boss": "copyist",
+    "line": "\"Show me how it ends, and I will do it for you.\"",
+    "helper": "Mo Lin turns his own page over. The back is blank. \"Nobody knows how it ends. It is wonderful.\""
+   }
+  ],
+  "finished": {
+   "seal": "永",
+   "han": "畫成",
+   "title": "The picture is finished",
+   "text": "Nobody cheers. It is very late, and everyone is hungry."
+  },
+  "dinner": [
+   {
+    "who": "Aunt Qiu",
+    "han": "邱嬸",
+    "line": "Sit, all of you. Two coppers each. Not you. You owe me three tiles."
+   },
+   {
+    "who": "Elder Wen",
+    "han": "文老",
+    "line": "Three cups this year. He says the lower corner wants more white. I said, sit down, Suchen, and eat."
+   },
+   {
+    "who": "Abbot Suchen",
+    "han": "素塵上人",
+    "line": "With chilli, please."
+   },
+   {
+    "who": "Old Song",
+    "han": "宋掌燈",
+    "line": "She slept until noon. I lit all ten thousand myself. My back is broken. Look how well she looks."
+   },
+   {
+    "who": "Mo Lin",
+    "han": "莫臨",
+    "line": "I have drawn the noodles. They do not look like anybody's noodles."
+   },
+   {
+    "who": "Old Bao",
+    "han": "老鮑",
+    "line": "A river with two sides. I rowed over and back tonight for no reason at all."
+   },
+   {
+    "who": "Young Tao",
+    "han": "小陶",
+    "line": "You see? I said it would be a very large dinner."
+   }
+  ],
+  "last": {
+   "han": "無款",
+   "title": "Unsigned",
+   "text": "In the corner of the scroll there is one blank space, about as wide as a name. Everyone has seen it. Nobody has said a word."
+  }
+ },
+ "tuning": {
+  "AIR": {
+   "cuts": 3,
+   "time": 0.34,
+   "hit": 0.1,
+   "damage": 13,
+   "poise": 8,
+   "range": 4,
+   "arc": 3,
+   "up": 3,
+   "lift": 2.7,
+   "fall": 0.4
+  },
+  "ART": {
+   "time": 2.6,
+   "from": 1.5,
+   "waves": 6,
+   "gap": 0.12,
+   "last": 2.35,
+   "reach": 22,
+   "damage": 24,
+   "poise": 22,
+   "end": 80,
+   "pace": 0.12
+  },
+  "BAMBOO": {
+   "reach": 1.9,
+   "top": 6.4,
+   "climb": 6,
+   "curve": 1.6,
+   "lean": 6.5,
+   "draw": 0.5,
+   "quick": 0.12,
+   "most": 1.1,
+   "up": 9.5,
+   "out": 14,
+   "least": 4,
+   "far": 13,
+   "cone": 0.75
+  },
+  "BOSS_PHASES": [
+   0.66,
+   0.33
+  ],
+  "COMBO": [
+   {
+    "time": 0.42,
+    "hit": 0.13,
+    "damage": 10,
+    "range": 2.9,
+    "arc": 2.2,
+    "lunge": 5,
+    "poise": 10
+   },
+   {
+    "time": 0.42,
+    "hit": 0.12,
+    "damage": 11,
+    "range": 2.9,
+    "arc": 2.4,
+    "lunge": 5,
+    "poise": 10
+   },
+   {
+    "time": 0.66,
+    "hit": 0.24,
+    "damage": 16,
+    "range": 3.5,
+    "arc": 2.9,
+    "lunge": 9,
+    "poise": 16
+   },
+   {
+    "time": 0.62,
+    "hit": 0.27,
+    "damage": 18,
+    "range": 3.6,
+    "arc": 5.6,
+    "lunge": 9,
+    "poise": 18,
+    "from": 0.08
+   },
+   {
+    "time": 0.86,
+    "hit": 0.36,
+    "damage": 34,
+    "range": 5.4,
+    "arc": 1.1,
+    "lunge": 21,
+    "poise": 40,
+    "from": 0.27
+   }
+  ],
+  "DODGE": {
+   "time": 0.42,
+   "speed": 14.5,
+   "safe": 0.3,
+   "cooldown": 0.28
+  },
+  "DUEL": {
+   "leave": 26,
+   "hold": 15,
+   "mercy": 0.5,
+   "bow": 2.6
+  },
+  "ECHO": {
+   "realm": 4,
+   "reach": 52,
+   "speed": 85,
+   "cone": 0.7,
+   "wait": 0.35
+  },
+  "FINISH": {
+   "time": 1.25,
+   "from": 0.42,
+   "hit": 0.5,
+   "reach": 4.2,
+   "damage": 95,
+   "wait": 8,
+   "pace": 0.12
+  },
+  "FLASH": {
+   "time": 0.36,
+   "travel": 0.13,
+   "hit": 0.16,
+   "reach": 9,
+   "damage": 34,
+   "poise": 60
+  },
+  "FLIGHT": {
+   "cruise": 21,
+   "fast": 34
+  },
+  "FLOAT": 1.5,
+  "GLOW": {
+   "share": 1.5,
+   "lotus": 60,
+   "stone": 15,
+   "foe": 15,
+   "most": 90,
+   "strong": [
+    "guardian",
+    "snuffer",
+    "sealer"
+   ]
+  },
+  "GRAVITY": 25,
+  "GUARD": {
+   "deflect": 0.2,
+   "ease": 0.1,
+   "most": 0.28,
+   "rest": 0.35,
+   "leak": 0.25,
+   "qiPerDamage": 0.7,
+   "weave": 0.22,
+   "carry": 0.6
+  },
+  "HEAL": {
+   "share": 0.4,
+   "time": 0.7
+  },
+  "INSIGHT": {
+   "boss": 60,
+   "story": 300,
+   "first": 0.12,
+   "shade": 8,
+   "lotus": 60,
+   "stone": 40,
+   "beacon": 60,
+   "realm": 150
+  },
+  "INTENT": {
+   "realm": 1,
+   "full": 100,
+   "hit": 1.5,
+   "deflect": 9,
+   "shadow": 16,
+   "finish": 12
+  },
+  "JUMP": {
+   "mortal": 8.4,
+   "leap": 13.6,
+   "second": 12.4,
+   "buffer": 0.14,
+   "coyote": 0.12
+  },
+  "LINE": {
+   "realm": 7,
+   "cost": 20,
+   "reach": 7,
+   "cone": 1.1,
+   "life": 13
+  },
+  "MANUAL": {
+   "sweep": {
+    "arc": 6.3,
+    "range": 1,
+    "share": 1.25
+   },
+   "leaves": {
+    "reach": 8,
+    "damage": 22,
+    "poise": 45,
+    "push": 12
+   },
+   "swallow": {
+    "heads": 3,
+    "more": 0.12,
+    "seek": 11
+   },
+   "wind": {
+    "away": 0.9,
+    "share": 1.9
+   },
+   "grave": {
+    "reach": 6
+   }
+  },
+  "PAINT": {
+   "realm": 5,
+   "cost": 22,
+   "length": 24,
+   "reach": 29,
+   "width": 2.8,
+   "pace": 60,
+   "life": 8,
+   "wait": 0.5,
+   "rise": 0.36,
+   "aimRise": 0.55,
+   "cone": 0.5,
+   "most": 3
+  },
+  "PLAYER_RADIUS": 0.45,
+  "PLUNGE": {
+   "speed": 30,
+   "radius": 4,
+   "damage": 26,
+   "poise": 40,
+   "recover": 0.38
+  },
+  "RANKING": {
+   "span": {
+    "valley": [
+     0,
+     18
+    ],
+    "farbank": [
+     24,
+     40
+    ],
+    "inkstone": [
+     49,
+     58
+    ]
+   },
+   "floor": {
+    "valley": 0,
+    "farbank": 24,
+    "inkstone": 49
+   },
+   "realm": [
+    0,
+    7,
+    15,
+    20,
+    34,
+    41,
+    53,
+    57
+   ],
+   "reach": 10
+  },
+  "RIDE": {
+   "realm": 6,
+   "pull": 25,
+   "drag": 0.0052,
+   "rub": 1.2,
+   "push": 11,
+   "cruise": 16,
+   "brake": 20,
+   "turn": 1.7,
+   "jump": 11,
+   "gravity": 18,
+   "most": 52,
+   "ram": 17,
+   "damage": 30,
+   "poise": 60
+  },
+  "RISE": {
+   "realm": 1,
+   "hold": 0.24,
+   "time": 0.5,
+   "hit": 0.14,
+   "up": 10.5,
+   "lift": 9.4,
+   "damage": 16,
+   "poise": 30,
+   "range": 3.4,
+   "arc": 2.4,
+   "most": 75
+  },
+  "SHADOW": {
+   "window": 0.2,
+   "slow": 1.2,
+   "pace": 0.18,
+   "wait": 2.5,
+   "open": 1.4,
+   "qi": 15
+  },
+  "SPARED": [
+   "lastlamp",
+   "copyist"
+  ],
+  "STEADY": {
+   "time": 4,
+   "share": 0.5
+  },
+  "SWIFT": {
+   "more": 0.5,
+   "gather": 0.55,
+   "lose": 0.3,
+   "ready": 0.8,
+   "form": 2
+  },
+  "TECHNIQUES": [
+   {
+    "name": "Crescent",
+    "cost": 14,
+    "time": 0.42,
+    "at": 0.16,
+    "damage": 20,
+    "poise": 18
+   },
+   {
+    "name": "Ripple",
+    "cost": 24,
+    "time": 0.6,
+    "at": 0.26,
+    "damage": 26,
+    "poise": 60
+   },
+   {
+    "name": "Sword Rain",
+    "cost": 38,
+    "time": 0.7,
+    "at": 0.3,
+    "damage": 13,
+    "poise": 14
+   }
+  ],
+  "TICK": 0.016666666666666666,
+  "TIER": {
+   "hp": 0.5,
+   "damage": 0.35
+  },
+  "TREAD": {
+   "realm": 1,
+   "poise": 30
+  },
+  "TRIBULATION": {
+   "radius": 15,
+   "seconds": [
+    16,
+    20,
+    24,
+    24,
+    24,
+    24,
+    24
+   ],
+   "gate": 13,
+   "deflected": 1.2,
+   "gap": [
+    [
+     1.15,
+     0.72
+    ],
+    [
+     0.95,
+     0.56
+    ],
+    [
+     0.82,
+     0.46
+    ],
+    [
+     0.86,
+     0.5
+    ],
+    [
+     0.86,
+     0.5
+    ],
+    [
+     0.92,
+     0.55
+    ],
+    [
+     0.92,
+     0.55
+    ]
+   ],
+   "damageShare": 0.24,
+   "strikeRadius": 2.7,
+   "warn": 0.95
+  },
+  "WALL": {
+   "realm": 1,
+   "reach": 0.85,
+   "near": 0.6,
+   "up": 0.8,
+   "along": 3,
+   "sag": 6.5,
+   "pace": 1.08,
+   "time": 0.95,
+   "climb": 9.5,
+   "tire": 13,
+   "timeUp": 0.5,
+   "kick": 11,
+   "away": 8.5,
+   "over": 8,
+   "spare": 1.2,
+   "most": 3
+  }
+ }
+}

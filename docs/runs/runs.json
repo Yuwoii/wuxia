@@ -1,0 +1,1016 @@
+{
+ "tick": 0.016666666666666666,
+ "seed": 1,
+ "guardTicksBeforeBlow": {
+  "1": "deflect",
+  "2": "deflect",
+  "3": "deflect",
+  "4": "deflect",
+  "5": "deflect",
+  "6": "deflect",
+  "7": "deflect",
+  "8": "deflect",
+  "9": "deflect",
+  "10": "deflect",
+  "11": "deflect",
+  "12": "deflect",
+  "13": "deflect",
+  "14": "block",
+  "15": "block",
+  "16": "block",
+  "17": "block",
+  "18": "block",
+  "19": "block",
+  "20": "block",
+  "21": "block",
+  "22": "block",
+  "23": "block",
+  "24": "block"
+ },
+ "runs": [
+  {
+   "name": "run-and-stop",
+   "about": "Runs ahead for 1 s, lets go, walks for 1 s, lets go.",
+   "realm": 0,
+   "seconds": 3,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "mz": 1,
+     "sprint": true
+    },
+    {
+     "tick": 60
+    },
+    {
+     "tick": 90,
+     "mz": 1
+    },
+    {
+     "tick": 150
+    }
+   ]
+  },
+  {
+   "name": "turn",
+   "about": "Runs ahead for 0.8 s, then to the right, then straight back.",
+   "realm": 0,
+   "seconds": 2.4,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "mz": 1,
+     "sprint": true
+    },
+    {
+     "tick": 48,
+     "mx": 1,
+     "sprint": true
+    },
+    {
+     "tick": 96,
+     "mz": -1,
+     "sprint": true
+    }
+   ]
+  },
+  {
+   "name": "swift-step",
+   "about": "Runs, gathers the swift step from 0.5 s to 2 s, and strikes out of it.",
+   "realm": 0,
+   "seconds": 3,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "mz": 1,
+     "sprint": true,
+     "swift": false,
+     "attack": false
+    },
+    {
+     "tick": 30,
+     "mz": 1,
+     "sprint": true,
+     "swift": true,
+     "attack": false
+    },
+    {
+     "tick": 114,
+     "mz": 1,
+     "sprint": true,
+     "swift": true,
+     "attack": true
+    },
+    {
+     "tick": 115,
+     "mz": 1,
+     "sprint": true,
+     "swift": true,
+     "attack": false
+    },
+    {
+     "tick": 120
+    }
+   ]
+  },
+  {
+   "name": "jump-tapped",
+   "about": "Realm 0. Jumps from a run and lets go of the button at once.",
+   "realm": 0,
+   "seconds": 1.5,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "mz": 1,
+     "sprint": true,
+     "jump": false
+    },
+    {
+     "tick": 30,
+     "mz": 1,
+     "sprint": true,
+     "jump": true
+    },
+    {
+     "tick": 31,
+     "mz": 1,
+     "sprint": true,
+     "jump": false
+    }
+   ]
+  },
+  {
+   "name": "jump-held",
+   "about": "Realm 0. The same with the button held.",
+   "realm": 0,
+   "seconds": 1.5,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "mz": 1,
+     "sprint": true,
+     "jump": false,
+     "jumpHeld": false
+    },
+    {
+     "tick": 30,
+     "mz": 1,
+     "sprint": true,
+     "jump": true,
+     "jumpHeld": true
+    },
+    {
+     "tick": 31,
+     "mz": 1,
+     "sprint": true,
+     "jump": false,
+     "jumpHeld": true
+    }
+   ]
+  },
+  {
+   "name": "leap-twice",
+   "about": "Realm 1. A leap, and a second one from the air.",
+   "realm": 1,
+   "seconds": 3,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "mz": 1,
+     "sprint": true,
+     "jump": false,
+     "jumpHeld": false
+    },
+    {
+     "tick": 30,
+     "mz": 1,
+     "sprint": true,
+     "jump": true,
+     "jumpHeld": true
+    },
+    {
+     "tick": 31,
+     "mz": 1,
+     "sprint": true,
+     "jump": false,
+     "jumpHeld": true
+    },
+    {
+     "tick": 60,
+     "mz": 1,
+     "sprint": true,
+     "jump": true,
+     "jumpHeld": true
+    },
+    {
+     "tick": 61,
+     "mz": 1,
+     "sprint": true,
+     "jump": false,
+     "jumpHeld": true
+    }
+   ]
+  },
+  {
+   "name": "dodge",
+   "about": "Dodges ahead from a stand, and presses again at 0.5 s, which is too early, and at 0.9 s.",
+   "realm": 0,
+   "seconds": 1.8,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "mz": 1,
+     "dodge": false
+    },
+    {
+     "tick": 6,
+     "mz": 1,
+     "dodge": true
+    },
+    {
+     "tick": 7,
+     "mz": 1,
+     "dodge": false
+    },
+    {
+     "tick": 30,
+     "mz": 1,
+     "dodge": true
+    },
+    {
+     "tick": 31,
+     "mz": 1,
+     "dodge": false
+    },
+    {
+     "tick": 54,
+     "mz": 1,
+     "dodge": true
+    },
+    {
+     "tick": 55,
+     "mz": 1,
+     "dodge": false
+    }
+   ]
+  },
+  {
+   "name": "five-forms",
+   "about": "All five forms on empty air. Strike is pressed every 0.1 s.",
+   "realm": 0,
+   "seconds": 3.6,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "attack": false
+    },
+    {
+     "tick": 6,
+     "attack": true
+    },
+    {
+     "tick": 7,
+     "attack": false
+    },
+    {
+     "tick": 12,
+     "attack": true
+    },
+    {
+     "tick": 13,
+     "attack": false
+    },
+    {
+     "tick": 18,
+     "attack": true
+    },
+    {
+     "tick": 19,
+     "attack": false
+    },
+    {
+     "tick": 24,
+     "attack": true
+    },
+    {
+     "tick": 25,
+     "attack": false
+    },
+    {
+     "tick": 30,
+     "attack": true
+    },
+    {
+     "tick": 31,
+     "attack": false
+    },
+    {
+     "tick": 36,
+     "attack": true
+    },
+    {
+     "tick": 37,
+     "attack": false
+    },
+    {
+     "tick": 42,
+     "attack": true
+    },
+    {
+     "tick": 43,
+     "attack": false
+    },
+    {
+     "tick": 48,
+     "attack": true
+    },
+    {
+     "tick": 49,
+     "attack": false
+    },
+    {
+     "tick": 54,
+     "attack": true
+    },
+    {
+     "tick": 55,
+     "attack": false
+    },
+    {
+     "tick": 60,
+     "attack": true
+    },
+    {
+     "tick": 61,
+     "attack": false
+    },
+    {
+     "tick": 66,
+     "attack": true
+    },
+    {
+     "tick": 67,
+     "attack": false
+    },
+    {
+     "tick": 72,
+     "attack": true
+    },
+    {
+     "tick": 73,
+     "attack": false
+    },
+    {
+     "tick": 78,
+     "attack": true
+    },
+    {
+     "tick": 79,
+     "attack": false
+    },
+    {
+     "tick": 84,
+     "attack": true
+    },
+    {
+     "tick": 85,
+     "attack": false
+    },
+    {
+     "tick": 90,
+     "attack": true
+    },
+    {
+     "tick": 91,
+     "attack": false
+    },
+    {
+     "tick": 96,
+     "attack": true
+    },
+    {
+     "tick": 97,
+     "attack": false
+    },
+    {
+     "tick": 102,
+     "attack": true
+    },
+    {
+     "tick": 103,
+     "attack": false
+    },
+    {
+     "tick": 108,
+     "attack": true
+    },
+    {
+     "tick": 109,
+     "attack": false
+    },
+    {
+     "tick": 114,
+     "attack": true
+    },
+    {
+     "tick": 115,
+     "attack": false
+    },
+    {
+     "tick": 120,
+     "attack": true
+    },
+    {
+     "tick": 121,
+     "attack": false
+    },
+    {
+     "tick": 126,
+     "attack": true
+    },
+    {
+     "tick": 127,
+     "attack": false
+    },
+    {
+     "tick": 132,
+     "attack": true
+    },
+    {
+     "tick": 133,
+     "attack": false
+    },
+    {
+     "tick": 138,
+     "attack": true
+    },
+    {
+     "tick": 139,
+     "attack": false
+    },
+    {
+     "tick": 144,
+     "attack": true
+    },
+    {
+     "tick": 145,
+     "attack": false
+    },
+    {
+     "tick": 150,
+     "attack": true
+    },
+    {
+     "tick": 151,
+     "attack": false
+    },
+    {
+     "tick": 156,
+     "attack": true
+    },
+    {
+     "tick": 157,
+     "attack": false
+    },
+    {
+     "tick": 162,
+     "attack": true
+    },
+    {
+     "tick": 163,
+     "attack": false
+    }
+   ]
+  },
+  {
+   "name": "one-form",
+   "about": "A single press of Strike.",
+   "realm": 0,
+   "seconds": 1,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "attack": false
+    },
+    {
+     "tick": 6,
+     "attack": true
+    },
+    {
+     "tick": 7,
+     "attack": false
+    }
+   ]
+  },
+  {
+   "name": "cut-into-dodge",
+   "about": "A cut that has landed gives way to a dodge at once. One that has not does not.",
+   "realm": 0,
+   "seconds": 1.4,
+   "bandit": null,
+   "inputs": [
+    {
+     "tick": 0,
+     "attack": false,
+     "dodge": false
+    },
+    {
+     "tick": 6,
+     "attack": true,
+     "dodge": false
+    },
+    {
+     "tick": 7,
+     "attack": false,
+     "dodge": false
+    },
+    {
+     "tick": 9,
+     "attack": false,
+     "dodge": true
+    },
+    {
+     "tick": 10,
+     "attack": false,
+     "dodge": false
+    },
+    {
+     "tick": 18,
+     "attack": false,
+     "dodge": true
+    },
+    {
+     "tick": 19,
+     "attack": false,
+     "dodge": false
+    }
+   ]
+  },
+  {
+   "name": "forms-on-bandit",
+   "about": "All five forms on a bandit with 400 health.",
+   "realm": 0,
+   "seconds": 3.2,
+   "bandit": {
+    "z": 2,
+    "hp": 400
+   },
+   "inputs": [
+    {
+     "tick": 0,
+     "attack": false
+    },
+    {
+     "tick": 6,
+     "attack": true
+    },
+    {
+     "tick": 7,
+     "attack": false
+    },
+    {
+     "tick": 12,
+     "attack": true
+    },
+    {
+     "tick": 13,
+     "attack": false
+    },
+    {
+     "tick": 18,
+     "attack": true
+    },
+    {
+     "tick": 19,
+     "attack": false
+    },
+    {
+     "tick": 24,
+     "attack": true
+    },
+    {
+     "tick": 25,
+     "attack": false
+    },
+    {
+     "tick": 30,
+     "attack": true
+    },
+    {
+     "tick": 31,
+     "attack": false
+    },
+    {
+     "tick": 36,
+     "attack": true
+    },
+    {
+     "tick": 37,
+     "attack": false
+    },
+    {
+     "tick": 42,
+     "attack": true
+    },
+    {
+     "tick": 43,
+     "attack": false
+    },
+    {
+     "tick": 48,
+     "attack": true
+    },
+    {
+     "tick": 49,
+     "attack": false
+    },
+    {
+     "tick": 54,
+     "attack": true
+    },
+    {
+     "tick": 55,
+     "attack": false
+    },
+    {
+     "tick": 60,
+     "attack": true
+    },
+    {
+     "tick": 61,
+     "attack": false
+    },
+    {
+     "tick": 66,
+     "attack": true
+    },
+    {
+     "tick": 67,
+     "attack": false
+    },
+    {
+     "tick": 72,
+     "attack": true
+    },
+    {
+     "tick": 73,
+     "attack": false
+    },
+    {
+     "tick": 78,
+     "attack": true
+    },
+    {
+     "tick": 79,
+     "attack": false
+    },
+    {
+     "tick": 84,
+     "attack": true
+    },
+    {
+     "tick": 85,
+     "attack": false
+    },
+    {
+     "tick": 90,
+     "attack": true
+    },
+    {
+     "tick": 91,
+     "attack": false
+    },
+    {
+     "tick": 96,
+     "attack": true
+    },
+    {
+     "tick": 97,
+     "attack": false
+    },
+    {
+     "tick": 102,
+     "attack": true
+    },
+    {
+     "tick": 103,
+     "attack": false
+    },
+    {
+     "tick": 108,
+     "attack": true
+    },
+    {
+     "tick": 109,
+     "attack": false
+    },
+    {
+     "tick": 114,
+     "attack": true
+    },
+    {
+     "tick": 115,
+     "attack": false
+    },
+    {
+     "tick": 120,
+     "attack": true
+    },
+    {
+     "tick": 121,
+     "attack": false
+    },
+    {
+     "tick": 126,
+     "attack": true
+    },
+    {
+     "tick": 127,
+     "attack": false
+    },
+    {
+     "tick": 132,
+     "attack": true
+    },
+    {
+     "tick": 133,
+     "attack": false
+    },
+    {
+     "tick": 138,
+     "attack": true
+    },
+    {
+     "tick": 139,
+     "attack": false
+    },
+    {
+     "tick": 144,
+     "attack": true
+    },
+    {
+     "tick": 145,
+     "attack": false
+    },
+    {
+     "tick": 150,
+     "attack": true
+    },
+    {
+     "tick": 151,
+     "attack": false
+    }
+   ]
+  },
+  {
+   "name": "bandit-alone",
+   "about": "A bandit comes from 9 m away and fights someone who does nothing.",
+   "realm": 0,
+   "seconds": 12,
+   "bandit": {
+    "z": 9
+   },
+   "inputs": [
+    {
+     "tick": 0
+    }
+   ]
+  },
+  {
+   "name": "deflect",
+   "about": "Guard goes up 0.1 s before each blow of the bandit.",
+   "realm": 0,
+   "seconds": 9,
+   "bandit": {
+    "z": 2,
+    "hp": 400
+   },
+   "inputs": [
+    {
+     "tick": 0,
+     "guard": false
+    },
+    {
+     "tick": 87,
+     "guard": true
+    },
+    {
+     "tick": 130,
+     "guard": false
+    },
+    {
+     "tick": 210,
+     "guard": true
+    },
+    {
+     "tick": 253,
+     "guard": false
+    },
+    {
+     "tick": 333,
+     "guard": true
+    },
+    {
+     "tick": 376,
+     "guard": false
+    },
+    {
+     "tick": 497,
+     "guard": true
+    }
+   ]
+  },
+  {
+   "name": "block",
+   "about": "Guard goes up 0.4 s before each blow, so it only blocks.",
+   "realm": 0,
+   "seconds": 9,
+   "bandit": {
+    "z": 2,
+    "hp": 400
+   },
+   "inputs": [
+    {
+     "tick": 0,
+     "guard": false
+    },
+    {
+     "tick": 69,
+     "guard": true
+    },
+    {
+     "tick": 106,
+     "guard": false
+    },
+    {
+     "tick": 244,
+     "guard": true
+    },
+    {
+     "tick": 281,
+     "guard": false
+    },
+    {
+     "tick": 408,
+     "guard": true
+    },
+    {
+     "tick": 445,
+     "guard": false
+    }
+   ]
+  },
+  {
+   "name": "ink-shadow",
+   "about": "Dodges to the side 0.1 s before the blow, and strikes: the world slows, and the strike flashes to the bandit.",
+   "realm": 0,
+   "seconds": 5,
+   "bandit": {
+    "z": 2,
+    "hp": 400
+   },
+   "inputs": [
+    {
+     "tick": 0,
+     "mx": 0,
+     "dodge": false,
+     "attack": false
+    },
+    {
+     "tick": 88,
+     "mx": 1,
+     "dodge": true,
+     "attack": false
+    },
+    {
+     "tick": 89,
+     "mx": 0,
+     "dodge": false,
+     "attack": false
+    },
+    {
+     "tick": 108,
+     "mx": 0,
+     "dodge": false,
+     "attack": true
+    },
+    {
+     "tick": 109,
+     "mx": 0,
+     "dodge": false,
+     "attack": false
+    },
+    {
+     "tick": 273,
+     "mx": 1,
+     "dodge": true,
+     "attack": false
+    },
+    {
+     "tick": 274,
+     "mx": 0,
+     "dodge": false,
+     "attack": false
+    },
+    {
+     "tick": 293,
+     "mx": 0,
+     "dodge": false,
+     "attack": true
+    },
+    {
+     "tick": 294,
+     "mx": 0,
+     "dodge": false,
+     "attack": false
+    }
+   ]
+  },
+  {
+   "name": "last-stroke",
+   "about": "Deflects until the bandit loses balance, then strikes: the Last Stroke.",
+   "realm": 0,
+   "seconds": 9,
+   "bandit": {
+    "z": 2,
+    "hp": 400
+   },
+   "inputs": [
+    {
+     "tick": 0,
+     "guard": false,
+     "attack": false
+    },
+    {
+     "tick": 87,
+     "guard": true,
+     "attack": false
+    },
+    {
+     "tick": 130,
+     "guard": false,
+     "attack": false
+    },
+    {
+     "tick": 131,
+     "guard": false,
+     "attack": true
+    },
+    {
+     "tick": 163,
+     "guard": false,
+     "attack": false
+    },
+    {
+     "tick": 304,
+     "guard": true,
+     "attack": false
+    },
+    {
+     "tick": 347,
+     "guard": false,
+     "attack": false
+    },
+    {
+     "tick": 348,
+     "guard": false,
+     "attack": true
+    },
+    {
+     "tick": 373,
+     "guard": false,
+     "attack": false
+    },
+    {
+     "tick": 402,
+     "guard": false,
+     "attack": true
+    },
+    {
+     "tick": 465,
+     "guard": false,
+     "attack": false
+    },
+    {
+     "tick": 468,
+     "guard": false,
+     "attack": true
+    },
+    {
+     "tick": 529,
+     "guard": false,
+     "attack": false
+    }
+   ]
+  }
+ ]
+}

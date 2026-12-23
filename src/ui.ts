@@ -13,13 +13,14 @@ import type { World } from './sim/world';
 import { MASTERS } from './lore/masters';
 import { CRIES, FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/names';
 import { DINNER, FINISHED, GIFTS, LAST, OLD_SELVES, STROKES as WORD } from './lore/ending';
+import { pieceOf, robesOpen, SWORDS, swordsOpen } from './sim/gear';
 import { strokeLength, TREASURE_TEXT } from './sim/ending';
 import { ALL_STONES, type Stone } from './lore/stones';
 import { rankHan, rankName, showLadder } from './cultivation';
 import { TIERS, WORDS } from './lore/ranks';
 import { count, place, shown, TOP } from './sim/cultivation';
 import { showFate, showOffer } from './fate';
-import { ENVY, DEMON, SECT_LORE, TERMS, WAY_LORE } from './lore/fate';
+import { ENVY, DEMON, SECT_LORE, WAY_LORE } from './lore/fate';
 import { CHIME, STROKES, YIN } from './sim/fate';
 import { showJournal, showStone, yong } from './scroll';
 import './view/brush';
@@ -72,7 +73,7 @@ const html = /* html */ `
   <div class="row"><button class="go resume">Continue</button><button class="second mount">Cultivation</button><button class="second kismet">Fate</button><button class="second open">Journal</button></div></div>
   <div class="panel ladder" hidden><h2>Cultivation <span class="zh">${WORDS.ladder}</span></h2><div class="rungs"></div><div class="row"><button class="go down">Back</button></div></div>
   <div class="panel journal" hidden><h2>Journal <span class="zh">行卷</span></h2><div class="pages"></div><div class="row"><button class="go close">Back</button></div></div>
-  <div class="panel ladder fate" hidden><h2>Fate <span class="zh">${TERMS.fate}</span></h2><div class="lines"></div><div class="row"><button class="go back">Back</button></div></div></div>
+  <div class="panel ladder fate" hidden><h2>Fate</h2><div class="lines"></div><div class="row"><button class="go back">Back</button></div></div></div>
 <div class="sheet offer"><div class="panel ladder"></div></div>`;
 
 export interface Settings {
@@ -406,6 +407,12 @@ export class Interface {
       switch (e.type) {
         case 'jump': if (e.second) this.did.add('second'); break;
         case 'talk': this.speak(e.name, e.han, e.lines); break;
+        case 'earned': {
+          const g = pieceOf(e.id);
+          const open = (SWORDS.some((s) => s.id === e.id) ? swordsOpen : robesOpen)(this.w.player.rank);
+          this.say(`${g.name} ${g.han} is yours. ${open ? `${g.trait}.` : 'It waits in the cultivation screen for a higher tier.'}`);
+          break;
+        }
         case 'treasure': {
           const g = GIFTS.find((o) => o.id === e.id)!;
           this.speak(g.from, g.fromHan, g.lines, () => this.words('', g.name, `${TREASURE_TEXT[g.id]}, for good`, 6, g.han));
@@ -542,7 +549,7 @@ export class Interface {
     const cold = blood === 'yin' ? f.cold / 100 : 0;
     const el = this.$('.blood');
     const written = f.sect === 'yong' ? STROKES.map((s) => (f.strokes.has(s) ? '●' : '○')).join('') : '';
-    const marks = [f.cloud || f.storm ? '嫉' : '', blood === 'chime' ? '宮商角徵羽'.slice(0, f.notes).padEnd(CHIME.most, '・') : '', written, f.hand ? '借' : '', f.free ? '永' : ''].filter(Boolean).join(' ');
+    const marks = [f.cloud || f.storm ? 'Envied' : '', blood === 'chime' ? '●'.repeat(f.notes).padEnd(CHIME.most, '○') : '', written, f.hand ? 'Borrowed hand' : '', f.free ? 'Free technique' : ''].filter(Boolean).join(' ');
     el.hidden = blood !== 'yin' && !marks;
     el.classList.toggle('great', cold * 100 >= YIN.great);
     (el.firstElementChild as HTMLElement).hidden = blood !== 'yin';
@@ -622,13 +629,13 @@ export class Interface {
     } else if (w.fate.storm) {
       top.className = 'top storm';
       text('.top span', 'Heaven is jealous');
-      text('.top i.zh', TERMS.envy);
+      text('.top i.zh', '');
       set('.top .now', w.fate.storm.left / w.fate.storm.of);
       set('.top .lag', 0);
     } else if (trial) {
       top.className = 'top storm';
       text('.top span', `${trial.count} of ${trial.rule.need}`);
-      text('.top i.zh', TERMS.sect);
+      text('.top i.zh', '');
       set('.top .now', 1 - trial.t / trial.rule.seconds);
       set('.top .lag', 0);
     }

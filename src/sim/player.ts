@@ -1,3 +1,4 @@
+import { GEAR, swing, swordOf, wears } from './gear';
 import { VAULT, vault, watchLeap } from './vault';
 import { catchStem, stepStem, toStem } from './bamboo';
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
@@ -110,8 +111,12 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
     }
     if (!heavy || mountain) {
       const cost = damage * GUARD.qiPerDamage * (mountain ? WAY.mountain.cost : 1);
-      if (p.qi >= cost) {
-        p.qi -= cost;
+      // The undyed robe pays as far as there is intent.
+      const paid = wears(p, 'undyed') ? Math.min(p.intent, cost * GEAR.intent) : 0;
+      const rest = cost - paid / GEAR.intent;
+      if (p.qi >= rest) {
+        p.intent -= paid;
+        p.qi -= rest;
         p.hp -= damage * (mountain ? WAY.mountain.leak : GUARD.leak);
         w.emit({ type: 'block' });
         const away = yawTo(fromX, fromZ, p.x, p.z);
@@ -139,6 +144,10 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
     w.emit({ type: 'died' });
     return 'hurt';
   }
+  if (p.state === 'heal' && wears(p, 'jacket')) {
+    p.safeTime = 0.55;
+    return 'hurt';
+  }
   const away = yawTo(fromX, fromZ, p.x, p.z);
   p.vx = Math.sin(away) * (heavy ? 9 : 5);
   p.vz = Math.cos(away) * (heavy ? 9 : 5);
@@ -151,6 +160,8 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
 export function cut(w: World, range: number, arc: number, damage: number, poise: number, heavy: boolean) {
   const p = w.player;
   const struck: Enemy[] = [];
+  range *= swordOf(p)?.range ?? 1;
+  damage *= swing(p);
   for (const e of [...w.enemies]) {
     if (e.state === 'dead') continue;
     const def = ENEMIES[e.kind];
@@ -354,7 +365,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   if (p.state === 'attack' && startRise(w)) return;
 
   // Starting something new, most urgent first. A dodge also cancels a cut that has landed.
-  if (p.wantDodge > 0 && p.dodgeWait <= 0 && (free || canCancel || p.state === 'meditate')) {
+  if (p.wantDodge > 0 && p.dodgeWait <= 0 && (free || canCancel || p.state === 'meditate' || (p.state === 'cast' && p.done && wears(p, 'sleeves')))) {
     p.wantDodge = 0;
     p.fromX = p.x;
     p.fromZ = p.z;
@@ -489,6 +500,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     }
     case 'attack': {
       const c = COMBO[p.combo];
+      p.t -= dt * (1 - 1 / (swordOf(p)?.time ?? 1));
       // 蓄勢: the point waits as long as Strike stays down.
       if (p.combo === COMBO.length - 1 && !p.done && input.attackHeld && p.t >= WAY.held.at && p.charge < WAY.held.most && w.follows('held')) {
         p.t = WAY.held.at;
