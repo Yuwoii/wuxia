@@ -4,6 +4,8 @@ import { Sound } from './audio';
 import { Controls } from './input';
 import { loadGame, loadSettings, saveGame, saveSettings } from './save';
 import { Bot, SKILLS } from './sim/bot';
+import { GorgeBot } from './sim/gorgebot';
+import { InkBot } from './sim/inkbot';
 import { angleDelta, damp, lerp } from './sim/math';
 import { TICK } from './sim/tuning';
 import { idleInput, type Save } from './sim/types';
@@ -319,7 +321,7 @@ if (query.has('test')) {
         controls.enabled = true;
         sheet = sheetGoal = 0;
       },
-      play(skill: string) { bot = skill ? new Bot(stage.w, SKILLS[skill]) : null; },
+      play(skill: string) { bot = skill ? new { valley: Bot, farbank: GorgeBot, inkstone: InkBot }[stage.w.region.id](stage.w, SKILLS[skill]) : null; },
       /** Runs up to this many seconds without drawing, or until the check says stop. */
       skip(seconds: number, until?: (w: World) => boolean) {
         for (let i = 0; i < seconds / TICK; i++) {

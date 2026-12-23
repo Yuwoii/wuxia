@@ -12,8 +12,9 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   once the abbot has fallen. It has five beacons, three shrines, two realms, three enemies and a boss.
   Open it with `game.load({ realm: 3, region: 'farbank' })` on the test page.
 
-- A third region, the Inkstone, exists only as rough land, and players cannot get there. phish has not chosen it yet. Open it
-  with `game.load({ realm: 3, region: 'inkstone', bossDown: true })`. Its realms, enemies, boss and low sky are only planned.
+- The third region, the Inkstone, opens by an ice boat at the gorge landing (`Region.onward`) once the last lamplighter has
+  fallen. Two realms, five kinds of enemies and a boss. Open it with
+  `game.load({ realm: 5, region: 'inkstone', bossDown: true })`.
 
 ## Regions
 - `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge, `src/sim/inkstone.ts` the Inkstone.
@@ -31,6 +32,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
   unless rules or balance were changed on purpose.
 
 ## Next
+0. The second pass on combat and movement, see PLAN.md.
 1. Fix what the first real playtest turns up. Balance waits for that too: 12 of 12 bot runs finish, in 7 to 12
    minutes, which a person will not match.
 2. The gorge has its ferry, its beacons and the sky they paint. Its realms, enemies and boss are in. Their numbers are first guesses, checked
@@ -43,6 +45,7 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 - `npm run playtest 3 steady` reports times and deaths. Use `novice`, `steady` or `master`, and `-v` for a trace.
 - `npx tsx tools/gorge.ts 3 steady` plays the gorge from the landing to its boss. Steady and master bots win at the first
   try in about 7 minutes, novices in 1 to 4 tries.
+- `npx tsx tools/gorge.ts 3 steady ink` plays the Inkstone. Steady and master bots take about 6 minutes, novices 3 to 6 tries at the boss.
 - `npx tsx tools/tour.ts spots [low]` photographs sixteen places in the valley, and `gorge` thirteen in the gorge, `inkstone` nine in the Inkstone, and says what each costs to draw.
 - `dist/index.html?test` exposes `window.game` with `load`, `play`, `skip` and `frame`. `tools/shots.ts` opens it in
   Chromium. Add `&low` for the phone settings.
