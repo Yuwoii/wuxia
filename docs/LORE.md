@@ -198,6 +198,31 @@ For the beast path, whose rules belong to its own thread.
 Manners: hands meet as fist and palm (抱拳), right fist in left palm. Elders are named by surname and age: 文老, 殷婆婆.
 A guest taps the table to thank for tea. Debts are repaid. Nobody strikes a person who is eating.
 
+## Where the martial schools come from (draft, not yet seen by phish)
+
+(From memory, the full text is still to be checked:) the 《公羊傳》 sorts what a book reports into what was seen, what was heard, and what was passed on by hearsay (所見, 所聞, 所傳聞). The painter painted all three, and it shows. Schools that were **seen** have wear on their steps. Schools that
+were **heard of** have one person and a reputation. Schools from **hearsay** stand far off in pale wash, look exactly as everybody imagines them, and are proud of it. That is how Wudang stands in an unsigned scroll: it is the Wudang of the tales, never a claim about the real mountain or its people.
+
+| On the screen | Teacher | Place | Painted from |
+|---|---|---|---|
+| House of Yong 永字門 | Elder Wen 文老 | Ferry Village | seen |
+| Pole and Spear 扁擔會 | Lei Three-Loads 雷三擔 | the fields. The pole came first, somebody put iron on it | seen |
+| Fire Clan 祝家窯 | Zhu Half-Brick 祝半磚, kiln master. 祝 as in 祝融, god of fire | the kilns of the gorge | seen |
+| Winter Chart 消寒門 (frost) | Grandmother Yin 殷婆婆. Nine strokes to a character, so the frost counts to nine | the wayhouse | seen |
+| Drunken Fist 醉拳 | Du Nine-Tenths 杜九分, "the last tenth is where the fist is". 杜 as in 杜康, who made the first wine | under a table at Aunt Qiu's | heard |
+| Zither 聞鐘崖 | Liu No-String 柳無弦 | the Bell Cliff | heard |
+| Judge's Brush 臨池院 | Lu Writes-Nothing 陸不書. Strikes points, as if dotting a page | the pine by the crack | heard |
+| Demon Art 血書 | Master Huan 還先生, "pay back". He left Master Jie (借, "borrow") because he would borrow from nobody but himself | wherever Borrowed Ink has been | heard |
+| Wudang 武當 | Daoist Late Cloud 遲雲道人 | a pale peak, there on clear days. The hall has a front and no back: nobody had told the painter | hearsay |
+| Tang Clan 唐門 | Eleventh Aunt Tang 唐十一姑. Medicine and poison stand on one shelf | behind Sister Lan's supplier | hearsay |
+| Iron Body 負鐘寺, Temple of the Carried Bell | Brother Blunt 釋鈍 | under the bell | hearsay |
+| Thunder Rites 雷法 | Shen Does-Not-Duck 申不避, struck eleven times. 申 is the old drawing of lightning | the highest bare rock | hearsay |
+
+String puppets 懸絲傀儡, if there is room: the Yan Troupe 偃家班, after 偃師, who showed King Mu a man he had built (《列子・湯問》).
+Sister Kuzhu and Swallow Nine belong to no school. They teach what fits every style: an inner art and a way of moving.
+
+Limits: no real person, abbey or lineage is named as a teacher, and Shaolin is not used. Thunder rites are a living religion: no real talisman or invocation is copied. Copying scripture in one's own blood was an act of devotion, so the Demon Art never uses scripture.
+
 ## Birth, ways and doors
 Words in `src/lore/fate.ts`, rules in `FATE.md`.
 - **Three ways, three tips of the brush.** Orthodox 正道 writes with the upright tip 中鋒, unorthodox 旁門 with the slanted tip 偏鋒, demonic 魔道 is the ruined stroke 敗筆.
