@@ -1,5 +1,5 @@
 import { PEAK, type Npc } from './level';
-import { dist2 } from './math';
+import { ECHO, PAINT } from './tuning';
 import type { World } from './world';
 
 /** What people say, by realm. */
@@ -66,7 +66,7 @@ export function talk(w: World, npc: Npc) {
     w.emit({ type: 'talk', name: npc.name, lines: npc.talks[Math.min(n, npc.talks.length - 1)] });
     return;
   }
-  w.emit({ type: 'talk', name: npc.name, lines: w.bossDown ? AFTER[npc.id] : LINES[npc.id][w.player.realm] });
+  w.emit({ type: 'talk', name: npc.name, lines: w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)] });
 }
 
 export interface Objective {
@@ -78,11 +78,17 @@ export interface Objective {
 
 export function objective(w: World): Objective | null {
   if (w.region.id === 'farbank') {
-    // The nearest dark beacon, until the whole sky is back.
-    const dark = (w.region.beacons ?? []).filter((b) => !w.litBeacons.has(b.id)).sort((a, b) => dist2(a.x, a.z, w.player.x, w.player.z) - dist2(b.x, b.z, w.player.x, w.player.z))[0];
-    return dark ? { text: `Light the ${dark.name} and paint back the sky`, x: dark.x, y: w.terrain.height(dark.x, dark.z) + 3, z: dark.z } : null;
+    const shrine = w.region.shrines[w.goalShrine];
+    if (shrine && w.canBreakThrough) return { text: `Meditate at the ${shrine.name} to break through`, x: shrine.x, y: shrine.level, z: shrine.z };
+    // The first dark beacon, in the order of the road, that this realm can get to, until the whole sky is back.
+    const need = { 3: ECHO.realm, 4: PAINT.realm } as Record<number, number>;
+    const dark = (w.region.beacons ?? []).filter((b) => !w.litBeacons.has(b.id) && w.player.realm >= (need[b.id] ?? 0)).sort((a, b) => a.id - b.id)[0];
+    return dark ? { text: dark.id === 3 ? 'Step from lamp to lamp, up to the Bell Beacon' : dark.id === 4 ? 'Paint your way up to the Tower Beacon' : `Light the ${dark.name} and paint back the sky`, x: dark.x, y: w.beaconBase(dark) + 3, z: dark.z } : null;
   }
-  if (w.bossDown) return null;
+  if (w.bossDown) {
+    const { ferry } = w.region;
+    return w.litBeacons.size ? null : { text: 'Take the ferry to the far bank', x: ferry.x, y: w.terrain.height(ferry.x, ferry.z), z: ferry.z };
+  }
   if (!w.met && w.player.realm === 0) return { text: 'Speak with Elder Wen in the village', x: 3.5, y: 4, z: 172 };
   const goal = w.region.shrines[w.goalShrine];
   if (!goal) return { text: 'Fly to the unpainted peak', x: PEAK.x, y: PEAK.top, z: PEAK.z };

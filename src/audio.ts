@@ -597,7 +597,7 @@ export class Sound {
     let blaze = 0;
     for (const b of w.region.beacons ?? []) {
       if (!w.litBeacons.has(b.id)) continue;
-      const near = 1 / (1 + (Math.hypot(b.x - p.x, b.z - p.z, w.terrain.height(b.x, b.z) + 4 - p.y) / 8) ** 2);
+      const near = 1 / (1 + (Math.hypot(b.x - p.x, b.z - p.z, w.beaconBase(b) + 4 - p.y) / 8) ** 2);
       if (near > blaze) {
         blaze = near;
         this.fireSide.pan.setTargetAtTime(this.hear(w, b.x, b.z).pan, now, 0.1);

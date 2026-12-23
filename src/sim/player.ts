@@ -1,7 +1,8 @@
-import { angleDelta, clamp, damp, dampAngle, dist2, yawTo } from './math';
+import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
-  COMBO, DODGE, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, JUMP, PLAYER_RADIUS, PLUNGE, TECHNIQUES, TICK,
+  COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, JUMP, PAINT, PLAYER_RADIUS, PLUNGE, TECHNIQUES, TICK,
 } from './tuning';
+import type { Lamp } from './level';
 import type { Enemy, Input, Player, PlayerState } from './types';
 import { WATER, type World } from './world';
 
@@ -195,6 +196,8 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.wantDodge -= dt;
   p.coyote -= dt;
   p.dodgeWait -= dt;
+  p.echoWait -= dt;
+  p.paintWait -= dt;
   p.safeTime -= dt;
   p.guardAge += dt;
   p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6);
@@ -202,6 +205,20 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   const wish = Math.min(1, Math.hypot(input.mx, input.mz));
   const wishYaw = wish > 0.05 ? Math.atan2(input.mx, input.mz) : p.yaw;
   const free = p.state === 'move' || p.state === 'guard' || p.state === 'fly' || p.state === 'land';
+
+  if (p.state === 'echo') {
+    stepEcho(w);
+    return;
+  }
+  const canCancel = p.state === 'attack' && p.done;
+  if (input.echo && p.realm >= ECHO.realm && p.echoWait <= 0 && (free || canCancel)) {
+    const to = w.echoTarget(input.yaw, input.pitch);
+    if (to) {
+      startEcho(w, to);
+      return;
+    }
+    w.emit({ type: 'notice', text: 'No lamp in sight that way.' });
+  }
 
   if (p.state === 'fly') {
     if (!canFly(w) || input.fly) {
@@ -216,7 +233,6 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   }
 
   // Starting something new, most urgent first. A dodge also cancels a cut that has landed.
-  const canCancel = p.state === 'attack' && p.done;
   if (p.wantDodge > 0 && p.dodgeWait <= 0 && (free || canCancel || p.state === 'meditate')) {
     p.wantDodge = 0;
     p.yaw = wishYaw;
@@ -260,6 +276,14 @@ export function stepPlayer(w: World, input: Input, dt: number) {
         w.emit({ type: 'cast', technique: p.technique });
       } else w.emit({ type: 'noQi' });
     }
+  } else if (input.paint && p.realm >= PAINT.realm && (free || canCancel) && p.paintWait <= 0 && !w.boss && !w.tribulation) {
+    if (p.qi >= PAINT.cost) {
+      p.qi -= PAINT.cost;
+      p.paintWait = PAINT.wait;
+      p.yaw = input.yaw;
+      p.vy = Math.max(0, p.vy);
+      w.paint(input.yaw, input.pitch);
+    } else w.emit({ type: 'noQi' });
   } else if (input.heal && free && p.herbs > 0 && p.hp < w.realm.hp && p.grounded) {
     p.herbs--;
     enter(p, 'heal');
@@ -380,6 +404,42 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   settle(w, wish);
 }
 
+function startEcho(w: World, to: Lamp) {
+  const p = w.player;
+  if (p.state === 'fly') w.emit({ type: 'fly', on: false });
+  w.echo = { x: p.x, y: p.y, z: p.z, to, seconds: clamp(Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) / ECHO.speed, 0.14, 0.6) };
+  p.yaw = yawTo(p.x, p.z, to.x, to.z);
+  p.grounded = p.onWater = false;
+  enter(p, 'echo');
+  w.emit({ type: 'echo', x: p.x, y: p.y, z: p.z, toX: to.x, toY: to.y, toZ: to.z });
+}
+
+/** Nothing stands in the way, or the lamp would not have been in sight. */
+function stepEcho(w: World) {
+  const p = w.player;
+  const { echo } = w;
+  if (!echo) {
+    enter(p, 'move');
+    return;
+  }
+  const k = Math.min(1, p.t / echo.seconds);
+  p.x = lerp(echo.x, echo.to.x, k);
+  p.y = lerp(echo.y, echo.to.y, k);
+  p.z = lerp(echo.z, echo.to.z, k);
+  p.vx = p.vy = p.vz = 0;
+  p.safeTime = 0.3;
+  if (k < 1) return;
+  // Come out of the light rising a little, with a jump in hand and time to look for the next lamp.
+  w.echo = null;
+  p.vx = Math.sin(p.yaw) * 7;
+  p.vz = Math.cos(p.yaw) * 7;
+  p.vy = 5;
+  p.jumps = 1;
+  p.echoWait = ECHO.wait;
+  enter(p, 'move');
+  w.emit({ type: 'echoed' });
+}
+
 function startCut(w: World, yaw: number, combo: number) {
   const p = w.player;
   const target = aimTarget(w, 5.5, yaw);
@@ -462,7 +522,7 @@ function stepFlight(w: World, input: Input, wish: number, dt: number) {
   move(w, dt);
   p.x = clamp(p.x, -262, 262);
   p.z = clamp(p.z, -262, 236);
-  p.y = Math.min(p.y, 175);
+  p.y = Math.min(p.y, w.region.ceiling ?? 175);
   const ground = Math.max(WATER, w.floor(p.x, p.z, p.y));
   if (p.y < ground + 0.35) {
     p.y = ground + 0.35;

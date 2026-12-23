@@ -13,6 +13,9 @@ const frames = (p: Page, n: number) => p.evaluate(`(()=>{for(let i=0;i<${n};i++)
 
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: FLAGS });
 
+/** Before a lamp on the south side, with both powers of the gorge. */
+const GORGE = `(()=>{game.load({realm:5,region:'farbank'});const w=game.w,p=w.player,l=w.region.lamps[0];p.x=l.x+4;p.z=l.z-24;p.y=w.floor(p.x,p.z,60);p.yaw=Math.atan2(l.x-p.x,l.z-p.z);game.skip(.1)})()`;
+
 async function touch() {
   const c = await browser.newContext({ viewport: { width: 720, height: 340 }, hasTouch: true, isMobile: true });
   const p = await c.newPage();
@@ -57,6 +60,12 @@ async function touch() {
   check('touch: Jump', !(await press('.jmp')).g);
   await frames(p, 20);
   check('touch: Fly', (await press('.fly')).s === 'fly');
+  await p.evaluate(GORGE);
+  await frames(p, 2);
+  const inked = () => p.evaluate('game.w.painted.length') as Promise<number>;
+  await press('.pnt');
+  check('touch: Paint', (await inked()) === 1);
+  check('touch: Echo Step', (await press('.ech')).s === 'echo');
   await c.close();
 }
 
@@ -107,6 +116,14 @@ async function keys() {
   check('keys: Esc pauses', await p.locator('.pause.on').count());
   await p.locator('.resume').click();
   check('pause: Continue goes on', !(await p.locator('.pause.on').count()));
+  await p.evaluate(GORGE);
+  await frames(p, 2);
+  await p.keyboard.press('KeyG');
+  await frames(p, 1);
+  check('keys: G paints a bridge', (await p.evaluate('game.w.painted.length')) === 1);
+  await p.keyboard.press('KeyR');
+  await frames(p, 1);
+  check('keys: R steps to a lamp', (await state(p)).s === 'echo');
   await c.close();
 }
 

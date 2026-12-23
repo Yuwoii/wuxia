@@ -1,11 +1,11 @@
 import { clamp } from './sim/math';
 import { idleInput, type Input } from './sim/types';
 
-type Press = 'jump' | 'attack' | 'dodge' | 'heal' | 'interact' | 'fly' | 'tech1' | 'tech2' | 'tech3' | 'lock' | 'pause';
+type Press = 'jump' | 'attack' | 'dodge' | 'heal' | 'interact' | 'fly' | 'echo' | 'paint' | 'tech1' | 'tech2' | 'tech3' | 'lock' | 'pause';
 type Hold = 'guard' | 'jump' | 'fast';
 
 const KEYS: Record<string, Press> = {
-  Space: 'jump', KeyJ: 'attack', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyQ: 'heal', KeyE: 'interact', KeyF: 'fly',
+  Space: 'jump', KeyJ: 'attack', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyQ: 'heal', KeyE: 'interact', KeyF: 'fly', KeyR: 'echo', KeyG: 'paint',
   Digit1: 'tech1', Digit2: 'tech2', Digit3: 'tech3', Tab: 'lock', Escape: 'pause', KeyP: 'pause',
 };
 const HOLDS: Record<string, Hold> = { Space: 'jump', KeyK: 'guard', KeyC: 'guard', ShiftLeft: 'fast', ShiftRight: 'fast' };
@@ -200,7 +200,7 @@ export class Controls {
     const dead = (v: number) => (Math.abs(v) < 0.16 ? 0 : v);
     this.lookX += dead(g.axes[2]) * 0.045;
     this.lookY += dead(g.axes[3]) * 0.03;
-    const map: (Press | null)[] = ['jump', 'dodge', 'attack', 'interact', null, 'fly', 'tech1', 'tech2', null, 'pause', null, 'lock', 'heal', null, 'tech3'];
+    const map: (Press | null)[] = ['jump', 'dodge', 'attack', 'interact', null, 'fly', 'tech1', 'tech2', null, 'pause', null, 'lock', 'heal', 'paint', 'tech3', 'echo'];
     g.buttons.forEach((b, k) => {
       const p = map[k];
       if (b.pressed && !this.padBefore[k] && p) this.press(p);
@@ -247,6 +247,8 @@ export class Controls {
     i.heal = this.pressed.has('heal');
     i.interact = this.pressed.has('interact');
     i.fly = this.pressed.has('fly');
+    i.echo = this.pressed.has('echo');
+    i.paint = this.pressed.has('paint');
     i.technique = this.pressed.has('tech1') ? 1 : this.pressed.has('tech2') ? 2 : this.pressed.has('tech3') ? 3 : 0;
     this.pressed.clear();
     return i;

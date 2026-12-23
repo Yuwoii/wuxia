@@ -19,17 +19,19 @@ export interface Input {
   heal: boolean;
   interact: boolean;
   fly: boolean;
+  echo: boolean;
+  paint: boolean;
   /** 0 for none, else the technique number. */
   technique: number;
 }
 
 export const idleInput = (): Input => ({
   mx: 0, mz: 0, yaw: 0, pitch: 0, sprint: false, guard: false, jumpHeld: false,
-  jump: false, attack: false, dodge: false, heal: false, interact: false, fly: false, technique: 0,
+  jump: false, attack: false, dodge: false, heal: false, interact: false, fly: false, echo: false, paint: false, technique: 0,
 });
 
 export type PlayerState =
-  | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'meditate' | 'sink' | 'dead';
+  | 'move' | 'attack' | 'dodge' | 'guard' | 'plunge' | 'land' | 'cast' | 'heal' | 'hurt' | 'fly' | 'echo' | 'meditate' | 'sink' | 'dead';
 
 export interface Player {
   x: number; y: number; z: number;
@@ -59,6 +61,9 @@ export interface Player {
   /** Seconds left before still water stops holding the player up. */
   float: number;
   dodgeWait: number;
+  /** Seconds until the next step to a lamp, and the next painted bridge. */
+  echoWait: number;
+  paintWait: number;
   /** Seconds left in which nothing can hurt. */
   safeTime: number;
   /** The current cut or technique has already taken effect. */
@@ -120,6 +125,15 @@ export interface Shot {
   hit: number[];
 }
 
+/** A bridge of ink, straight from a to b. It can be stood on and never stops anyone. */
+export interface Painted {
+  id: number;
+  ax: number; ay: number; az: number;
+  bx: number; by: number; bz: number;
+  length: number;
+  t: number;
+}
+
 export type GameEvent =
   | { type: 'swing'; combo: number }
   | { type: 'hit'; x: number; y: number; z: number; damage: number; heavy: boolean; enemy: number; killed: boolean }
@@ -140,6 +154,8 @@ export type GameEvent =
   | { type: 'tribulation' } | { type: 'tribulationFailed' }
   | { type: 'breakthrough'; realm: number }
   | { type: 'fly'; on: boolean }
+  | { type: 'echo'; x: number; y: number; z: number; toX: number; toY: number; toZ: number } | { type: 'echoed' }
+  | { type: 'paint'; bridge: Painted } | { type: 'faded'; bridge: Painted }
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; lines: string[] }
   | { type: 'notice'; text: string }

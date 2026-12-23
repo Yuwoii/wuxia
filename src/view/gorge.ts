@@ -185,6 +185,7 @@ export class Gorge {
     this.group.add(t);
 
     this.addBeacons(wood);
+    this.addPerches(wood);
     const rng = makeRng(71);
     const count = Math.round(lerp(46, 90, detail));
     for (let i = 0; i < count; i++) this.boats.push({ x: -250 + rng() * 500, side: (rng() - 0.5) * 26, pace: 0.55 + rng() * 0.45 });
@@ -200,7 +201,7 @@ export class Gorge {
 
   /** Great stone lamps. Each one lit sends up a column of light and brings back a piece of sky. */
   private addBeacons(wood: THREE.Material) {
-    const { region, terrain, litBeacons } = this.w;
+    const { region, litBeacons } = this.w;
     const stone: THREE.BufferGeometry[] = [
       paint(new THREE.CylinderGeometry(1.5, 1.8, 0.5, 8).translate(0, 0.2, 0), '#8a847a'),
       paint(new THREE.CylinderGeometry(0.42, 0.62, 2.3, 8).translate(0, 1.55, 0), '#9a9388'),
@@ -218,7 +219,7 @@ export class Gorge {
       fragmentShader: `varying vec2 vUv; uniform sampler2D uNoise; uniform float uTime; void main() { float n = texture2D(uNoise, vec2(vUv.x * 2.0, vUv.y * 0.9 - uTime * 0.05)).g; gl_FragColor = vec4(vec3(1.0, 0.6, 0.25) * smoothstep(0.35, 0.8, n) * pow(1.0 - vUv.y, 1.4) * 0.3, 1.0); }`,
     });
     for (const b of region.beacons ?? []) {
-      const y = terrain.height(b.x, b.z);
+      const y = this.w.beaconBase(b);
       const mesh = new THREE.Mesh(body, wood);
       mesh.castShadow = mesh.receiveShadow = true;
       const lit = new THREE.Group();
@@ -231,6 +232,27 @@ export class Gorge {
       this.group.add(all);
       this.fires.push({ id: b.id, lit, glow: litBeacons.has(b.id) ? 1 : 0 });
     }
+  }
+
+  /** Lamps on crooked posts at the edge of a rock, large enough to be seen from the next one. */
+  private addPerches(wood: THREE.Material) {
+    const list = this.w.region.lamps ?? [];
+    const post = join([
+      paint(limb(v(0, -4.2, 0), v(0.15, -1, 0), 0.16, 0.12, 6), '#5b2f26'),
+      paint(limb(v(0.15, -1, 0), v(-0.1, 1.5, 0), 0.12, 0.09, 6), '#5b2f26'),
+      paint(limb(v(-0.1, 1.5, 0), v(1.1, 1.75, 0), 0.09, 0.05, 5), '#5b2f26'),
+      paint(limb(v(1, 1.72, 0), v(1, 0.9, 0), 0.02, 0.02, 3), '#2a2422'),
+    ]).translate(-1, 0, 0);
+    const posts = new THREE.InstancedMesh(post, wood, list.length);
+    const bulbs = new THREE.InstancedMesh(lampGeometry().scale(2.3, 2.3, 2.3), inkMaterial({ vertexColors: true, wash: 0.05 }), list.length);
+    const halo = new Glows(list.length, 6, [1, 0.6, 0.22]);
+    list.forEach((l, i) => {
+      posts.setMatrixAt(i, this.o.matrix.makeRotationY(i * 2.1).setPosition(l.x, l.y, l.z));
+      bulbs.setMatrixAt(i, this.o.matrix.makeTranslation(l.x, l.y, l.z));
+      halo.set(i, l.x, l.y, l.z);
+    });
+    posts.frustumCulled = bulbs.frustumCulled = false;
+    this.group.add(posts, bulbs, halo.points);
   }
 
   /** Lamplight on the ground, laid over it as warm washes. */

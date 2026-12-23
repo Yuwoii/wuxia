@@ -25,6 +25,14 @@ export interface Region {
   shape(x: number, z: number, path: number): number;
   /** Set where the sky is still blank paper. Each one lit paints the sky around it, and swords fly only there. */
   beacons?: Beacon[];
+  /** Lamps that Echo Step can reach. */
+  lamps?: Lamp[];
+  /** Rocks in climbing order, each too high and too far to leap to from the one before. */
+  piers?: Mesa[];
+  /** Solid but not drawn as rock, for buildings with a look of their own. */
+  walls?: Mesa[];
+  /** How high a sword can climb. */
+  ceiling?: number;
   /** Where the ferry waits. */
   ferry: { x: number; z: number; to: Region['id'] };
   /** 0..1, how deep in the bamboo a place is. */
@@ -38,6 +46,16 @@ export interface Beacon {
   z: number;
   /** How far its sky reaches. */
   r: number;
+  /** Set when it stands on a rock. */
+  top?: number;
+}
+
+export interface Lamp {
+  x: number;
+  y: number;
+  z: number;
+  /** The beacon this lamp leads up to. */
+  way?: 'bell';
 }
 
 /** A bridge or a platform: a level rectangle that can be walked over and under. */
@@ -102,6 +120,8 @@ export interface Shrine {
   name: string;
   /** The realm that ends here. Without it, the shrine is only a place to rest. */
   realm?: number;
+  /** How many beacons must burn before the realm can end, in place of essence. */
+  beacons?: number;
   /** The character cut into the stone. */
   seal: string;
   x: number;

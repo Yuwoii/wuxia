@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
 import { objective } from './sim/story';
-import { ENEMIES, REALMS, TECHNIQUES } from './sim/tuning';
+import { ECHO, ENEMIES, PAINT, REALMS, TECHNIQUES } from './sim/tuning';
 import type { Enemy } from './sim/types';
 import type { World } from './sim/world';
 import { heightOf } from './view/actors';
@@ -12,7 +12,7 @@ const html = /* html */ `
   <div class="self"><div class="seal"><span></span></div>
     <div class="bars"><div class="realm"><span class="name"></span><span class="herbs"></span></div>
       <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div></div></div>
-  <div class="goal"></div><div class="pin"></div>
+  <div class="goal"></div><div class="pin"></div><div class="lamp" hidden></div>
   <div class="top" hidden><span></span><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
   <div class="foes"></div>
   <div class="tip" role="status"></div>
@@ -25,6 +25,7 @@ const html = /* html */ `
     <button class="ddg" data-press="dodge">Dodge</button><button class="grd" data-press="" data-hold="guard">Guard</button>
     <button class="hea" data-press="heal">Herb</button><button class="fly" data-press="fly">Fly</button>
     <button class="t1" data-press="tech1">Cres-<br>cent</button><button class="t2" data-press="tech2">Ripple</button><button class="t3" data-press="tech3">Sword<br>Rain</button>
+    <button class="ech" data-press="echo" hidden>Echo<br>Step</button><button class="pnt" data-press="paint" hidden>Paint</button>
   </div>
   <button class="menu" aria-label="Pause">❚❚</button>
 </div>
@@ -40,7 +41,7 @@ const html = /* html */ `
   <label>Picture <select class="quality"><option value="auto">Automatic</option><option value="low">Fast</option><option value="high">Fine</option></select></label>
   <div class="list"><kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look</span><kbd>Left click</kbd><span>Strike</span><kbd>Right click</kbd><span>Guard, or C</span>
     <kbd>Shift</kbd><span>Dodge, or fly fast</span><kbd>Space</kbd><span>Jump, or fly up</span><kbd>Q</kbd><span>Eat a herb</span><kbd>E</kbd><span>Talk, meditate</span>
-    <kbd>1 2 3</kbd><span>Techniques</span><kbd>Tab</kbd><span>Lock on</span><kbd>F</kbd><span>Fly</span><kbd>Esc</kbd><span>Pause</span></div>
+    <kbd>1 2 3</kbd><span>Techniques</span><kbd>Tab</kbd><span>Lock on</span><kbd>F</kbd><span>Fly</span><kbd>R</kbd><span>Step to a lamp</span><kbd>G</kbd><span>Paint a bridge</span><kbd>Esc</kbd><span>Pause</span></div>
   <div class="row"><button class="go resume">Continue</button></div></div></div>`;
 
 export interface Settings {
@@ -57,6 +58,9 @@ interface Lesson {
   keys: string;
   touch: string;
 }
+
+/** By the time anyone reaches the gorge, the rest is long learned. */
+const GORGE_LESSONS = ['strike', 'dodge', 'guard', 'heal', 'echo', 'paint'];
 
 const near = (w: World, r: number) => w.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, w.player.x, w.player.z) < r);
 
@@ -87,7 +91,10 @@ export class Interface {
     { id: 'plunge', when: (w) => w.player.realm >= 1 && !w.player.grounded && near(w, 16), done: () => this.did.has('plunge'), keys: '<kbd>Left click</kbd> in the air to plunge', touch: '<b>Strike</b> in the air to plunge' },
     { id: 'water', when: (w) => w.player.realm >= 2 && !w.tribulation, done: (w) => w.player.onWater, keys: 'Keep running and the water holds you', touch: 'Keep running and the water holds you' },
     { id: 'fly', when: (w) => w.player.realm >= 3 && !w.tribulation && !w.boss, done: () => this.did.has('fly'), keys: '<kbd>F</kbd> to step onto your sword. Look where you want to go. <kbd>Space</kbd> rises and <kbd>C</kbd> sinks', touch: 'Tap <b>Fly</b>. Look where you want to go. Hold <b>Jump</b> to rise and <b>Guard</b> to sink' },
+    { id: 'echo', when: (w) => w.player.realm >= ECHO.realm && !w.tribulation && this.lampInReach, done: () => this.did.has('echo'), keys: 'Look towards a lamp, and <kbd>R</kbd> to step through the air to it', touch: 'Look towards a lamp, and tap <b>Echo Step</b> to go to it through the air' },
+    { id: 'paint', when: (w) => w.player.realm >= PAINT.realm && !w.tribulation, done: () => this.did.has('paint'), keys: '<kbd>G</kbd> to paint a bridge where you look. It lasts a few seconds', touch: 'Tap <b>Paint</b> for a bridge where you look. It lasts a few seconds' },
   ];
+  private lampInReach = false;
   private readonly did = new Set<string>();
 
   constructor(root: HTMLElement, private readonly controls: Controls, private readonly settings: Settings, private w: World, private canContinue: boolean) {
@@ -208,12 +215,12 @@ export class Interface {
         case 'talk': this.speaker = e.name; this.lines = [...e.lines]; this.showLine(); break;
         case 'notice': this.say(e.text); break;
         case 'lotus': this.say(Number.isFinite(this.w.realm.need) ? 'A spirit lotus. Its essence joins yours.' : 'A spirit lotus. You keep it for its scent.'); break;
-        case 'full': this.words('', 'Your essence is full', `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
+        case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : 'Your essence is full', `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
         case 'rest': this.say('You rest. The mountain stirs again behind you.'); break;
         case 'tribulation': this.words('劫', 'Tribulation', 'The sky objects. Keep moving.', 3); break;
         case 'tribulationFailed': this.say('The storm breaks you. Sit again when you are ready.'); break;
         case 'breakthrough': {
-          const gifts = ['', 'Leap to the rooftops, and cut from afar with Crescent', 'Run on water, and break a circle of foes with Ripple', 'Ride your sword into the sky, and call down Sword Rain'];
+          const gifts = ['', 'Leap to the rooftops, and cut from afar with Crescent', 'Run on water, and break a circle of foes with Ripple', 'Ride your sword into the sky, and call down Sword Rain', 'Step through the air to any lamp you can see', 'Paint a bridge of ink, and cross before it runs'];
           this.words(REALMS[e.realm].seal, REALMS[e.realm].name, gifts[e.realm], 6);
           break;
         }
@@ -244,7 +251,7 @@ export class Interface {
     return true;
   }
 
-  update(dt: number, camera: THREE.Camera, lock: Enemy | null) {
+  update(dt: number, camera: THREE.Camera, lock: Enemy | null, look = { yaw: 0, pitch: 0 }) {
     const { w } = this;
     const p = w.player;
     const set = (sel: string, share: number) => (this.$(sel).style.transform = `scaleX(${Math.max(0, Math.min(1, share)).toFixed(3)})`);
@@ -259,7 +266,7 @@ export class Interface {
     text('.realm .name', w.realm.name);
     text('.realm .herbs', `Herbs ${p.herbs}`);
     const seal = this.$('.seal');
-    seal.style.setProperty('--fill', String(Number.isFinite(w.realm.need) ? p.essence / w.realm.need : 1));
+    seal.style.setProperty('--fill', String(w.fullness));
     seal.classList.toggle('full', w.canBreakThrough);
 
     // Boss and storm share the place at the top.
@@ -321,7 +328,16 @@ export class Interface {
       if (act.textContent !== label) act.textContent = label;
     }
 
+    const lamp = this.talking || p.state === 'echo' || p.state === 'dead' ? null : w.echoTarget(look.yaw, look.pitch);
+    const paints = p.realm >= PAINT.realm && !w.boss && !w.tribulation;
+    this.lampInReach = !!lamp;
+    const ring = this.$('.lamp');
+    ring.hidden = !lamp || !this.place(ring, lamp.x, lamp.y, lamp.z, camera);
+
     if (this.controls.touch) {
+      this.$('.ech').hidden = !lamp;
+      this.$('.pnt').hidden = !paints;
+      this.$('.pnt').classList.toggle('no', p.qi < PAINT.cost);
       for (let i = 0; i < 3; i++) {
         const b = this.$(`.t${i + 1}`);
         b.hidden = p.realm <= i;
@@ -333,6 +349,8 @@ export class Interface {
       const parts = TECHNIQUES.slice(0, p.realm).map((t, i) => `<div class="${p.qi < t.cost ? 'no' : ''}"><kbd>${i + 1}</kbd><br>${t.name}</div>`);
       parts.unshift(`<div class="${p.herbs ? '' : 'no'}"><kbd>Q</kbd><br>Herb</div>`);
       if (p.realm >= 3 && !w.boss && w.hasSky(p.x, p.z)) parts.push('<div><kbd>F</kbd><br>Fly</div>');
+      if (lamp) parts.push('<div><kbd>R</kbd><br>Echo Step</div>');
+      if (paints) parts.push(`<div class="${p.qi < PAINT.cost ? 'no' : ''}"><kbd>G</kbd><br>Paint</div>`);
       const joined = parts.join('');
       const keys = this.$('.keys');
       if (keys.dataset.now !== joined) {
@@ -361,7 +379,7 @@ export class Interface {
       }
     }
     if (!this.lesson && !this.talking) {
-      this.lesson = this.lessons.find((l) => !this.learned.has(l.id) && l.when(this.w)) ?? null;
+      this.lesson = this.lessons.find((l) => !this.learned.has(l.id) && (GORGE_LESSONS.includes(l.id) || this.w.region.id === 'valley') && l.when(this.w)) ?? null;
       this.lessonAge = 0;
     }
     if (this.lesson) {

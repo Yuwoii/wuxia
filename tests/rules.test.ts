@@ -129,7 +129,7 @@ describe('the far bank', () => {
 
   it('keeps people, lamps and shrines on dry ground', () => {
     const w = start({ region: 'farbank' });
-    for (const s of [...w.region.npcs, ...w.region.props, ...w.region.shrines]) expect(w.terrain.height(s.x, s.z), `${'kind' in s ? s.kind : s.id} at ${s.x}`).toBeGreaterThan(0.4);
+    for (const s of [...w.region.npcs, ...w.region.props, ...w.region.shrines, ...w.region.herbs]) expect(w.terrain.height(s.x, s.z), `${'kind' in s ? s.kind : s.id} at ${s.x}`).toBeGreaterThan(0.4);
   });
 
   it('lets a sword fly only under a lit beacon', () => {
@@ -149,11 +149,11 @@ describe('the far bank', () => {
   });
 
   it('is reached by a ferry that runs once the peak is painted', () => {
-    const w = start({ realm: 3, bossDown: true });
+    const w = start({ realm: 3 });
     const { ferry } = w.region;
     put(w, ferry.x, ferry.z);
     expect(w.nearby()?.kind).not.toBe('ferry');
-    w.ferryRuns = true;
+    w.bossDown = true;
     w.step({ ...idleInput(), interact: true });
     run(w, 3, () => ({}));
     expect(w.region.id).toBe('farbank');
@@ -171,6 +171,242 @@ describe('the far bank', () => {
     w.travel('valley');
     expect(w.player.z).toBeCloseTo(192, 0);
   });
+});
+
+describe('the two powers of the gorge', () => {
+  const gorge = (realm: number, beacons: number[] = []) => start({ region: 'farbank', realm, beacons, bossDown: true });
+  const look = (w: World, to: { x: number; y: number; z: number }) => {
+    const p = w.player;
+    return { yaw: Math.atan2(to.x - p.x, to.z - p.z), pitch: Math.atan2(to.y - p.y - 1.4, Math.hypot(to.x - p.x, to.z - p.z)) };
+  };
+  const rock = (w: World, x: number, z: number) => w.region.mesas.find((m) => Math.hypot(m.x - x, m.z - z) < 1)!;
+  const [quay, terrace, height, bell, tower] = [0, 1, 2, 3, 4];
+
+  it('steps through the air to a lamp only from Echo Step on', () => {
+    for (const realm of [3, 4]) {
+      const w = gorge(realm);
+      const lamp = w.region.lamps![0];
+      put(w, lamp.x + 4, lamp.z - 24, w.terrain.height(lamp.x + 4, lamp.z - 24) + 0.2);
+      w.step({ ...idleInput(), ...look(w, lamp), echo: true });
+      run(w, 0.5, () => ({}));
+      const off = Math.hypot(lamp.x - w.player.x, lamp.z - w.player.z);
+      if (realm === 4) expect(off).toBeLessThan(5);
+      else expect(off).toBeGreaterThan(20);
+    }
+  });
+
+  it('finds no lamp behind the eyes, too far off or behind rock', () => {
+    const w = gorge(4);
+    const lamp = w.region.lamps![0];
+    put(w, lamp.x + 4, lamp.z - 24, w.terrain.height(lamp.x + 4, lamp.z - 24) + 0.2);
+    const eyes = look(w, lamp);
+    expect(w.echoTarget(eyes.yaw, eyes.pitch)).toMatchObject({ x: lamp.x, z: lamp.z });
+    expect(w.echoTarget(eyes.yaw + Math.PI, eyes.pitch)?.x).not.toBe(lamp.x);
+    w.player.z -= 60;
+    expect(w.echoTarget(eyes.yaw, eyes.pitch)?.x).not.toBe(lamp.x);
+    // From the foot of its own rock the lamp is out of sight.
+    const m = rock(w, 38, 150);
+    const high = w.region.lamps!.find((l) => Math.hypot(l.x - m.x, l.z - m.z) < m.r)!;
+    Object.assign(w.player, { x: m.x * 2 - high.x + (m.x - high.x), y: high.y - 30, z: m.z * 2 - high.z + (m.z - high.z) });
+    const up = look(w, high);
+    expect(w.echoTarget(up.yaw, up.pitch)?.x).not.toBe(high.x);
+  });
+
+  it('paints a bridge that carries for a few seconds, from Open Hand on', () => {
+    for (const realm of [4, 5]) {
+      const w = gorge(realm);
+      const at = w.region.mesas.find((x) => x.top === 33)!;
+      put(w, at.x + at.r - 1, at.z, at.top + 0.2);
+      const qi = w.player.qi;
+      w.step({ ...idleInput(), yaw: Math.PI / 2, pitch: -0.2, paint: true });
+      run(w, 1.2, () => ({ mx: 1, sprint: true }));
+      if (realm === 5) {
+        expect(w.player.y).toBeGreaterThan(31);
+        expect(w.player.x).toBeGreaterThan(at.x + at.r + 5);
+        expect(w.player.qi).toBeLessThan(qi - 10);
+      }
+      let lowest = 99;
+      run(w, 10, () => ((lowest = Math.min(lowest, w.player.y)), {}));
+      expect(w.painted.length).toBe(0);
+      expect(lowest).toBeLessThan(20);
+    }
+  });
+
+  it('brings a painted bridge down on the rock it is aimed at', () => {
+    const w = gorge(5);
+    const [a, b] = w.region.piers!;
+    const yaw = Math.atan2(b.x - a.x, b.z - a.z);
+    put(w, a.x, a.z, a.top + 0.2);
+    w.step({ ...idleInput(), yaw: yaw + 0.2, pitch: -0.4, paint: true });
+    run(w, 5, () => {
+      const d = Math.hypot(b.x - w.player.x, b.z - w.player.z);
+      return d < 2 ? {} : { mx: (b.x - w.player.x) / d, mz: (b.z - w.player.z) / d };
+    });
+    expect(w.player.y).toBeCloseTo(b.top, 1);
+  });
+
+  it('breaks through at the Lantern Shrine under three beacons, and at the Bell Shrine under four', () => {
+    for (const [realm, shrine, need] of [[3, 0, 3], [4, 1, 4]] as const) {
+      for (const lit of [need - 1, need]) {
+        const w = start({ region: 'farbank', realm, shrine, beacons: [0, 1, 2, 3, 4].slice(0, lit) });
+        w.step({ ...idleInput(), interact: true });
+        expect(!!w.tribulation, `realm ${realm} with ${lit} lit`).toBe(lit === need);
+        if (!w.tribulation) continue;
+        for (let t = 0; t < 30 && w.tribulation; t += TICK) {
+          w.player.hp = w.realm.hp;
+          w.step(idleInput());
+        }
+        expect(w.player.realm).toBe(realm + 1);
+      }
+    }
+  });
+
+  /** Jumps, dodges and glides at a rock from everywhere around it, and returns the greatest height it stood at there. */
+  const storm = (realm: number, beacons: number[], t: { x: number; z: number; r: number; top: number }, tops: [number, number, number][]) => {
+    const w = gorge(realm, beacons);
+    let best = -99;
+    const p = w.player;
+    const go = (seconds: number, fly: boolean) => {
+      for (let s = 0; s < seconds; s += TICK) {
+        const d = Math.hypot(t.x - p.x, t.z - p.z) || 1;
+        const k = Math.floor(s * 60);
+        const flying = p.state === 'fly';
+        w.step({ ...idleInput(), mx: (t.x - p.x) / d, mz: (t.z - p.z) / d, yaw: Math.atan2(t.x - p.x, t.z - p.z), pitch: 0, sprint: true, fly: fly && k === 1, jump: !flying && k % 27 === 5, dodge: !flying && k % 27 === 20, jumpHeld: true });
+        if (p.grounded && Math.hypot(t.x - p.x, t.z - p.z) < t.r) best = Math.max(best, p.y);
+      }
+    };
+    for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * 6.283;
+      const x = t.x + Math.sin(a) * (t.r + 9);
+      const z = t.z + Math.cos(a) * (t.r + 9);
+      put(w, x, z, w.terrain.height(x, z) + 0.2);
+      go(5, false);
+    }
+    for (const [x, z, y] of tops) {
+      put(w, x, z, y + 0.3);
+      go(6, false);
+    }
+    for (const id of beacons) {
+      const b = w.region.beacons![id];
+      for (const wait of [0, 2, 7]) {
+        put(w, b.x + 3, b.z, w.beaconBase(b) + 0.3);
+        w.step({ ...idleInput(), fly: true });
+        run(w, wait, () => ({ jumpHeld: true }));
+        go(14, p.state !== 'fly');
+      }
+    }
+    return best;
+  };
+
+  it('keeps the Bell Beacon from anyone who cannot step to a lamp', () => {
+    const w = gorge(3);
+    const b = w.region.beacons![bell];
+    const top = rock(w, b.x, b.z) ?? w.region.mesas.find((m) => Math.hypot(m.x - b.x, m.z - b.z) < m.r)!;
+    expect(storm(3, [quay, terrace, height], top, [])).toBeLessThan(top.top - 5);
+  });
+
+  it('keeps the Tower Beacon from anyone who cannot paint a bridge', () => {
+    const w = gorge(4);
+    const b = w.region.beacons![tower];
+    const top = w.region.mesas.find((m) => Math.hypot(m.x - b.x, m.z - b.z) < m.r)!;
+    const steps = w.region.piers!;
+    // Echo Step reaches the other heights, so they count as places to leap from.
+    const heights = w.region.mesas.filter((m) => m.top > 60 && m.z < -100 && m !== top).map((m): [number, number, number] => [m.x, m.z, m.top]);
+    for (const [i, m] of [...steps, top].entries()) {
+      if (!i) continue;
+      const from = steps[i - 1];
+      const d = Math.hypot(m.x - from.x, m.z - from.z);
+      const edge: [number, number, number] = [from.x - ((m.x - from.x) / d) * (from.r - 1), from.z - ((m.z - from.z) / d) * (from.r - 1), from.top];
+      expect(storm(4, i === 1 ? [] : [quay, terrace, height, bell], m, [edge, ...heights]), `step ${i}`).toBeLessThan(m.top - 0.5);
+    }
+  }, 60000);
+
+  it('can be finished from the landing to the last beacon', () => {
+    const w = gorge(3);
+    w.shrine = -1;
+    const p = w.player;
+    let round = 0;
+    const to = (x: number, z: number, near = 1.5, seconds = 60) => {
+      for (let t = 0; t < seconds && Math.hypot(x - p.x, z - p.z) > near; t += TICK) {
+        const d = Math.hypot(x - p.x, z - p.z);
+        // Round a post or a stone that is in the way.
+        if (t > 0.5 && Math.hypot(p.vx, p.vz) < 1) round = 40;
+        const a = Math.atan2(x - p.x, z - p.z) + (round-- > 0 ? 1.4 : 0);
+        w.step({ ...idleInput(), mx: Math.sin(a), mz: Math.cos(a), sprint: d > 4 });
+      }
+      expect(Math.hypot(x - p.x, z - p.z), `walk to ${Math.round(x)}, ${Math.round(z)} from ${Math.round(p.x)}, ${Math.round(p.y)}, ${Math.round(p.z)}`).toBeLessThan(near + 0.1);
+    };
+    const use = () => {
+      run(w, 0.4, () => ({}));
+      w.step({ ...idleInput(), interact: true });
+    };
+    const light = (id: number) => {
+      const b = w.region.beacons![id];
+      to(b.x, b.z, 3);
+      use();
+      expect(w.litBeacons.has(id), b.name).toBe(true);
+    };
+    const sit = (id: number) => {
+      const s = w.region.shrines[id];
+      to(s.x, s.z + 3);
+      use();
+      const { realm } = p;
+      for (let t = 0; t < 32 && p.realm === realm; t += TICK) {
+        p.hp = w.realm.hp;
+        w.step(idleInput());
+      }
+      expect(p.realm).toBe(realm + 1);
+      run(w, 1, () => ({}));
+    };
+    const [river, terraces, heights, south] = w.region.paths;
+    const walk = (path: [number, number][]) => path.forEach(([x, z]) => to(x, z));
+    walk(river);
+    light(quay);
+    to(...river[river.length - 1]);
+    walk(terraces.slice(0, 4));
+    light(terrace);
+    to(...heights[0]);
+    walk(heights);
+    light(height);
+    // Back to town by the way up, and over the bridge once the storm is past.
+    to(...heights[4]);
+    walk([...heights].reverse());
+    walk(terraces.slice(0, 3).reverse());
+    walk([...river].slice(4).reverse());
+    sit(0);
+    walk(river.slice(4));
+    walk(terraces.slice(0, 4));
+    walk(heights);
+    to(-64, 21);
+    walk(south.slice(1, 4));
+    for (const lamp of w.region.lamps!.filter((l) => l.way === 'bell')) {
+      const m = w.region.mesas.find((x) => Math.hypot(x.x - lamp.x, x.z - lamp.z) < x.r)!;
+      for (let t = 0; t < 6 && !w.echoTargets().includes(lamp); t += TICK) {
+        const d = Math.hypot(lamp.x - p.x, lamp.z - p.z);
+        w.step({ ...idleInput(), mx: (lamp.x - p.x) / d / 2, mz: (lamp.z - p.z) / d / 2 });
+      }
+      w.step({ ...idleInput(), ...look(w, lamp), echo: true });
+      run(w, 1.6, () => ({}));
+      expect(p.y, `stands on the rock at ${m.x}`).toBeCloseTo(m.top, 0);
+    }
+    light(bell);
+    const b = w.region.shrines[1];
+    to(b.x + 9, b.z + 9);
+    sit(1);
+    // Up to the tower, one painted bridge after another.
+    walk([[40, 88], [66, 56], [66, 29], [66, 18], [66, -90], [92, -84]]);
+    walk(terraces.slice(3));
+    const top = w.region.mesas.find((m) => Math.hypot(m.x - w.region.beacons![tower].x, m.z - w.region.beacons![tower].z) < m.r)!;
+    for (const m of [...w.region.piers!, top]) {
+      const d = Math.hypot(m.x - p.x, m.z - p.z);
+      if (d > m.r + 22) to(m.x + ((p.x - m.x) / d) * (m.r + 22), m.z + ((p.z - m.z) / d) * (m.r + 22));
+      w.step({ ...idleInput(), yaw: Math.atan2(m.x - p.x, m.z - p.z), pitch: -0.2, paint: true });
+      to(m.x, m.z, m.r - 1.5, 5);
+      expect(p.y).toBeCloseTo(m.top, 0);
+    }
+    light(tower);
+    expect(w.litBeacons.size).toBe(5);
+  }, 60000);
 });
 
 describe('scenery', () => {

@@ -277,7 +277,7 @@ function frame(dt: number) {
   if (sheet < 0.004) sheet = 0;
   pass.uniforms.uBlank.value = sheet;
   stage.draw(dt, time, mode === 'play' ? owed / TICK : 1);
-  if (mode === 'play') ui.update(dt, stage.view.camera, stage.view.lock);
+  if (mode === 'play') ui.update(dt, stage.view.camera, stage.view.lock, stage.view);
 }
 
 // Lower the resolution when frames run late, and raise it again when there is room.
@@ -334,8 +334,8 @@ if (query.has('test')) {
         stage.cut();
         if (foe) view.yaw = Math.atan2(foe.x - w.player.x, foe.z - w.player.z) + 0.35;
         stage.storm = w.tribulation ? 1 : 0;
-        ui.update(6, view.camera, null);
-        ui.update(6, view.camera, null);
+        ui.update(6, view.camera, null, view);
+        ui.update(6, view.camera, null, view);
       },
       frame,
     },

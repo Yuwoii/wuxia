@@ -127,8 +127,9 @@ const solidsOf = (r: Region): Solid[] => [
   ...r.mesas.map(mesaSolid),
   ...r.buildings.map(buildingSolid),
   ...r.props.flatMap((p) => (p.r ? [mesaSolid({ x: p.x, z: p.z, r: p.r, top: r.terrace + (p.h ?? 1) })] : [])),
+  ...(r.walls ?? []).map(mesaSolid),
   ...r.decks.map(deckSolid),
-  ...(r.beacons ?? []).map((b) => mesaSolid({ x: b.x, z: b.z, r: 1.5, top: r.shape(b.x, b.z, pathDistance(r.paths, b.x, b.z)) + 5 })),
+  ...(r.beacons ?? []).map((b) => mesaSolid({ x: b.x, z: b.z, r: 1.5, top: (b.top ?? r.shape(b.x, b.z, pathDistance(r.paths, b.x, b.z))) + 5 })),
 ];
 
 export interface Bamboo {

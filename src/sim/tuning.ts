@@ -23,6 +23,8 @@ export const REALMS: Realm[] = [
   { name: 'Cloud Step', seal: '雲', hp: 135, qi: 70, power: 1.35, walk: 4.8, run: 8.8, need: 220 },
   { name: 'Still Water', seal: '水', hp: 175, qi: 95, power: 1.75, walk: 5, run: 9.6, need: 300 },
   { name: 'Sword Heart', seal: '劍', hp: 225, qi: 125, power: 2.2, walk: 5, run: 10, need: Infinity },
+  { name: 'Echo Step', seal: '影', hp: 270, qi: 145, power: 2.65, walk: 5, run: 10.4, need: Infinity },
+  { name: 'Open Hand', seal: '畫', hp: 320, qi: 170, power: 3.1, walk: 5, run: 10.8, need: Infinity },
 ];
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
@@ -31,6 +33,10 @@ export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7 };
 /** Seconds the player can stand on water before sinking. */
 export const FLOAT = 1.5;
 export const FLIGHT = { cruise: 21, fast: 34 };
+/** Stepping through the air to a lamp. */
+export const ECHO = { realm: 4, reach: 52, speed: 85, cone: 0.7, wait: 0.35 };
+/** A bridge of ink. `rise` is the steepest it can be drawn, up or down, per metre. */
+export const PAINT = { realm: 5, cost: 22, length: 24, reach: 29, width: 2.8, pace: 60, life: 8, wait: 0.5, rise: 0.36, aimRise: 0.55, cone: 0.5, most: 3 };
 export const HEAL = { share: 0.4, time: 0.7 };
 
 export interface Cut {
@@ -153,9 +159,9 @@ export const TIER = { hp: 0.5, damage: 0.35 };
 
 export const TRIBULATION = {
   radius: 15,
-  seconds: [16, 20, 24],
+  seconds: [16, 20, 24, 24, 24],
   /** Seconds between strikes at the start and at the end. */
-  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46]] as [number, number][],
+  gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.82, 0.46], [0.82, 0.46]] as [number, number][],
   damageShare: 0.24,
   strikeRadius: 2.7,
   warn: 0.95,

@@ -719,10 +719,15 @@ export class Scenery {
         const a = rng() * 6.28;
         const r = m.r * (stair ? 0.82 : 0.35 + rng() * 0.5);
         const s = 0.55 + rng() * (stair ? 0.4 : 0.75);
-        pines[i % 3].add(m.x + Math.cos(a) * r, m.top, m.z + Math.sin(a) * r, rng() * 6.28, s);
+        const turn = rng() * 6.28;
+        const x = m.x + Math.cos(a) * r;
+        const z = m.z + Math.sin(a) * r;
+        // Leave room to land, and to see the next lamp or rock.
+        if (region.piers?.includes(m) || region.lamps?.some((l) => dist2(x, z, l.x, l.z) < (l.way ? 9 : 5))) continue;
+        pines[i % 3].add(x, m.top, z, turn, s);
       }
     }
-    const plumAt: [number, number][] = !valley ? [[-37, TOWN.z + 4], [-21, TOWN.z - 14], [-66, TOWN.z + 8], [2, TOWN.z + 6], [-2, 110], [14, 98]] : [[-6, 176], [9, 160], [-22, 188], [26, 190], [-80, 40], [-98, 44], [-80, 58], [ISLAND.x - 9, ISLAND.z - 6], [ISLAND.x + 6, ISLAND.z + 10], [-36, 128]];
+    const plumAt: [number, number][] = !valley ? [[-37, TOWN.z + 4], [-21, TOWN.z - 14], [-66, TOWN.z + 8], [2, TOWN.z + 6], [17, 113], [14, 98]] : [[-6, 176], [9, 160], [-22, 188], [26, 190], [-80, 40], [-98, 44], [-80, 58], [ISLAND.x - 9, ISLAND.z - 6], [ISLAND.x + 6, ISLAND.z + 10], [-36, 128]];
     plumAt.forEach(([x, z], i) => plums[i % 2].add(x, t.height(x, z), z, i * 1.9, 1 + (i % 3) * 0.18));
     if (valley) plums[0].add(-31, 50.5, -121, 1, 1.1);
     // Tall reeds in the shallows, and grass on the cliff tops.

@@ -4,18 +4,23 @@ Milestones 1 to 3 are playable from a new game to the end of the boss. Milestone
 hands on a real device: frame rate and combat feel cannot be judged on the cloud machine.
 
 ## Works
-- All four realms, three shrines and tribulations, gated terrain, saves in the browser.
+- The valley: four realms, three shrines and tribulations, gated terrain, saves in the browser.
 - Bandit, archer, wolf, guardian, wraith, shade, and the Pale Abbot in three phases.
 - Ink look, animated figures, music and sound, keyboard and mouse, touch, gamepad.
 
-- The second region, Lantern Gorge, exists as land, town, bridges, light and people. Players cannot reach it yet.
+- The second region, Lantern Gorge, exists as land, town, bridges, light and people. The ferry in the village goes there
+  once the abbot has fallen. It has five beacons, two shrines and two realms, but no enemies and no boss yet.
   Open it with `game.load({ realm: 3, region: 'farbank' })` on the test page.
 
 ## Regions
 - `src/sim/level.ts` defines what a region is and holds the valley. `src/sim/farbank.ts` holds the gorge.
 - `World.land` has the ground, the solids and the bamboo of the current region. `World.travel(id)` changes it.
   `main.ts` answers the `travel` event with a new `Stage`.
-- `FERRY_RUNS` in `src/sim/regions.ts` keeps players out of the gorge until phish has seen the design.
+- In the gorge a realm ends by beacons lit, not by essence (`Shrine.beacons`, `World.fullness`), so nobody can get stuck.
+- Echo Step: `World.echoTarget` finds the lamp near the line of sight, `ECHO` has its numbers. Open Hand: `World.paint`
+  lays a bridge and leans it towards a rock near the line of sight, `PAINT` has its numbers.
+- The Bell Beacon needs Echo Step and the Tower Beacon needs Open Hand. A small `Beacon.r` over the terraces and
+  `Region.ceiling` keep flight from passing over both. The tests check it, so rerun them after moving any rock or beacon.
 - `src/view/mood.ts` holds each region's light and colours, and `src/view/gorge.ts` what only the gorge has.
 - Regression check for the valley: `npm run playtest 1 steady` must still say 9.0m, 67 kills, 3 deaths,
   unless rules or balance were changed on purpose.
@@ -23,7 +28,8 @@ hands on a real device: frame rate and combat feel cannot be judged on the cloud
 ## Next
 1. Fix what the first real playtest turns up. Balance waits for that too: 12 of 12 bot runs finish, in 7 to 12
    minutes, which a person will not match.
-2. The gorge has its ferry, its beacons and the sky they paint. Next are its two realms, then enemies and boss (see PLAN).
+2. The gorge has its ferry, its beacons and the sky they paint. Its two realms are in. Next are enemies and boss (see PLAN),
+   once phish has said how fighting in the valley feels.
 3. More to find in the valley: side paths and an optional duel.
 
 ## Checking a change

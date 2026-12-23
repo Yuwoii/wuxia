@@ -1,5 +1,5 @@
 import { clamp, dist2, fbm, lerp, noise, smooth } from './math';
-import type { Building, Deck, Mesa, Path, Prop, Region } from './level';
+import type { Building, Deck, Lamp, Mesa, Path, Prop, Region } from './level';
 
 /** Lantern Gorge, on the far bank: evening, autumn, and a river running east between two cliffs. */
 
@@ -8,7 +8,7 @@ const QUAY = 3;
 export const riverAt = (x: number) => Math.sin(x / 78) * 26 + Math.sin(x / 31 + 2) * 5;
 /** The town stands where the north bank is widest. */
 export const TOWN = { x: -30, z: riverAt(-30) - 44 };
-export const TOWER = { x: 188, z: -150, r: 22, top: 74 };
+export const TOWER = { x: 188, z: -150, r: 22, top: 67 };
 /** Height of the ground above each cliff. */
 const NORTH = 31;
 const SOUTH = 36;
@@ -52,6 +52,20 @@ function shape(x: number, z: number, path: number) {
   return h;
 }
 
+/** The way up to the tower: rocks that only a painted bridge can join. */
+const PIERS: Mesa[] = [
+  { x: 128, z: -150, r: 4.5, top: 40 },
+  { x: 134, z: -177, r: 4.5, top: 49 },
+  { x: 161, z: -185, r: 5, top: 58 },
+];
+/** And up to the Bell Beacon: each is one step from the last, for whoever can step to a lamp. */
+const BELL_WAY: Mesa[] = [
+  { x: -10, z: 128, r: 5, top: 52 },
+  { x: -34, z: 142, r: 9, top: 74 },
+  { x: 2, z: 160, r: 5.5, top: 86 },
+  { x: 38, z: 150, r: 12, top: 96 },
+];
+
 const PINNACLES: Mesa[] = [
   // Pillars left standing in the river.
   { x: -128, z: riverAt(-128) + 6, r: 6, top: 25 },
@@ -67,11 +81,22 @@ const PINNACLES: Mesa[] = [
   { x: 92, z: -164, r: 11, top: 70 },
   { x: -176, z: 96, r: 10, top: 78 },
   { x: -112, z: 132, r: 13, top: 90 },
-  { x: -34, z: 142, r: 9, top: 74 },
-  { x: 38, z: 150, r: 12, top: 96 },
   { x: 108, z: 142, r: 9, top: 80 },
   { x: 176, z: 116, r: 12, top: 88 },
+  ...BELL_WAY,
+  ...PIERS,
   { x: TOWER.x, z: TOWER.z, r: TOWER.r, top: TOWER.top },
+];
+
+/** A lamp at the edge of a rock, on the side of whoever comes from (x, z). */
+function perch(m: Mesa, x: number, z: number, way?: Lamp['way']): Lamp {
+  const d = dist2(m.x, m.z, x, z);
+  return { x: m.x + ((x - m.x) / d) * (m.r - 1.5), y: m.top + 4, z: m.z + ((z - m.z) / d) * (m.r - 1.5), way };
+}
+
+const LAMPS: Lamp[] = [
+  ...BELL_WAY.map((m, i) => perch(m, i ? BELL_WAY[i - 1].x : 6, i ? BELL_WAY[i - 1].z : 104, 'bell')),
+  ...PINNACLES.filter((m) => !BELL_WAY.includes(m) && !PIERS.includes(m) && m.x !== TOWER.x).map((m) => perch(m, m.x * 0.8, m.z < -100 ? -90 : m.z > 90 ? 90 : m.z - 30)),
 ];
 
 /** A bridge between two points at the same height. */
@@ -121,19 +146,21 @@ export const FARBANK: Region = {
   spawn: { x: -204, z: riverAt(-204) - 27, yaw: Math.PI / 2 },
   paths: PATHS, mesas: PINNACLES, stairs: [], decks: [...BRIDGES, ...QUAYS],
   shrines: [
-    { id: 0, name: 'Lantern Shrine', seal: '燈', x: TOWN.x, z: TOWN.z - 10, level: QUAY },
-    { id: 1, name: 'Bell Shrine', seal: '鐘', x: 6, z: 104, level: SOUTH },
+    { id: 0, name: 'Lantern Shrine', realm: 3, beacons: 3, seal: '燈', x: TOWN.x, z: TOWN.z - 10, level: QUAY },
+    { id: 1, name: 'Bell Shrine', realm: 4, beacons: 4, seal: '鐘', x: 6, z: 104, level: SOUTH },
   ],
   beacons: [
     { id: 0, name: 'Quay Beacon', x: 24, z: riverAt(24) - 31, r: 78 },
-    { id: 1, name: 'Terrace Beacon', x: 98, z: -80, r: 80 },
+    { id: 1, name: 'Terrace Beacon', x: 98, z: -80, r: 34 },
     { id: 2, name: 'Height Beacon', x: -56, z: -126, r: 84 },
-    { id: 3, name: 'Bell Beacon', x: -8, z: 88, r: 86 },
-    { id: 4, name: 'Tower Beacon', x: 146, z: -122, r: 84 },
+    { id: 3, name: 'Bell Beacon', x: 41, z: 153, r: 86, top: 96 },
+    { id: 4, name: 'Tower Beacon', x: 173, z: -158, r: 84, top: TOWER.top },
   ],
+  lamps: LAMPS, piers: PIERS, walls: [{ x: TOWER.x, z: TOWER.z, r: 9.5, top: TOWER.top + 46 }], ceiling: 110,
   ferry: { x: -206, z: riverAt(-206) - 25, to: 'valley' },
   buildings: BUILDINGS, props: PROPS, spawns: [],
-  lotuses: [], herbs: [],
+  lotuses: [],
+  herbs: ([[-150, riverAt(-150) - 31], [-84, riverAt(-84) - 33], [78, -24], [100, -62], [40, -106], [-30, -116], [-52, 58], [20, 98], [-22, 118], [118, -124]] as const).map(([x, z], i) => ({ id: 100 + i, x, z })),
   npcs: [
     {
       id: 'lamplighter', name: 'Old Sung, lamplighter', x: -25, z: riverAt(-25) - 36, yaw: 0.3,

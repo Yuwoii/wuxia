@@ -71,7 +71,7 @@ Each one ends with something playable, a green build, and a push.
 
 ## The second region: the Far Bank
 
-*A proposal by Claude. phish has not seen or approved it yet.*
+*Proposed by Claude, and kept by phish as the second area on 2026-12-23.*
 
 **Premise.** When the abbot falls, the far bank of the river is back, and it belongs to another scroll.
 It is evening there, and it is autumn. The people of Lantern Gorge light ten thousand lamps every night, because
@@ -86,8 +86,8 @@ earns it back in a new shape.
 
 | Realm | Gained at | New movement | New technique | Opens |
 |---|---|---|---|---|
-| 5. Echo Step | Lantern Shrine | a step through to a lamp in sight | to be decided | upper terraces, far side |
-| 6. Open Hand | Bell Shrine | paint a bridge of ink that lasts a few seconds | to be decided | the gaps before the Unlit Tower |
+| 5. Echo Step | Lantern Shrine, under three beacons | a step through to a lamp in sight | to be decided | the rocks up to the Bell Beacon |
+| 6. Open Hand | Bell Shrine, under four | paint a bridge of ink that lasts a few seconds | to be decided | the gaps before the Unlit Tower |
 
 **The way through.** Ferry landing, Lantern Town on the north quay, rice terraces, high bridges, the bell cliff
 on the south side, and the Unlit Tower, where the last region's boss is the lamplighter who stopped.
@@ -95,8 +95,9 @@ on the south side, and the Unlit Tower, where the last region's boss is the lamp
 **Order of work**
 
 1. The game can hold more than one region. The first one must play tick for tick as before.
-2. Land, river, town, terraces, bridges and light, with people but no enemies. Hidden from players until step 4.
+2. Land, river, town, terraces, bridges and light, with people but no enemies. 
 3. Beacons and sky that is painted back. Then the two realms.
+   Done: lamps in `LAMPS`, painted bridges in `World.painted`, and tests that nobody gets up without them.
 4. Enemies, boss and balance, once combat in the first region has been judged by a person.
 
 ## Risks

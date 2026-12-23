@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PaintedBridges } from './painted';
 import { clamp, makeRng, smooth } from '../sim/math';
 import type { Shot, Strike } from '../sim/types';
 import type { World } from '../sim/world';
@@ -312,6 +313,7 @@ class Bolt {
 export class Effects {
   readonly group = new THREE.Group();
   readonly drops = new Drops();
+  private readonly painted: PaintedBridges;
   shake = 0;
   flash = 0;
   private readonly cuts: Sweep[] = [];
@@ -324,7 +326,8 @@ export class Effects {
   private leafWait = 0;
 
   constructor(private readonly w: World) {
-    this.group.add(this.drops.mesh);
+    this.painted = new PaintedBridges(w);
+    this.group.add(this.drops.mesh, this.painted.group);
     const pool = (list: Sweep[], n: number, g: THREE.BufferGeometry) => {
       for (let i = 0; i < n; i++) {
         const s = new Sweep(g);
@@ -455,6 +458,25 @@ export class Effects {
           for (let i = 0; i < 5; i++) this.ring(e.x, e.y - 3.8 + i * 0.4, e.z, 6 + i * 7, 1 + i * 0.3, i % 2 ? INK : GOLD);
           for (let i = 0; i < 80; i++) this.drops.add({ x: e.x + spread(1), y: e.y, z: e.z + spread(1), vx: spread(4), vy: 5 + rand() * 12, vz: spread(4), size: 0.2, life: 2.4, color: rand() < 0.7 ? GOLD : VERMILION, drag: 0.9 });
           break;
+        case 'echo': {
+          this.mist(e.x, e.y + 1, e.z, 12, INK, 1.1, 1.4);
+          this.ring(e.x, e.y + 0.6, e.z, 1.6, 0.4, GOLD);
+          const n = Math.round(Math.hypot(e.toX - e.x, e.toY - e.y, e.toZ - e.z) * 1.4);
+          for (let i = 0; i < n; i++) {
+            const k = i / n;
+            this.drops.add({ x: e.x + (e.toX - e.x) * k + spread(0.25), y: e.y + 1 + (e.toY - e.y - 1) * k + spread(0.25), z: e.z + (e.toZ - e.z) * k + spread(0.25), vy: 0.3, size: i % 3 ? 0.2 : 0.55, life: 0.4 + k * 0.7, color: i % 3 ? GOLD : INK, alpha: 0.85, drag: 1 });
+          }
+          break;
+        }
+        case 'echoed': this.ring(p.x, p.y, p.z, 2.4, 0.5, GOLD); this.splat(p.x, p.y + 0.8, p.z, 16, GOLD, 5, 0.22); this.flash = Math.max(this.flash, 0.1); break;
+        case 'paint': this.splat(p.x + Math.sin(p.yaw), p.y + 0.4, p.z + Math.cos(p.yaw), 12, INK, 4, 0.4); break;
+        case 'faded':
+          for (let i = 0; i < 40; i++) {
+            const k = rand();
+            const b = e.bridge;
+            this.drops.add({ x: b.ax + (b.bx - b.ax) * k + spread(1), y: b.ay + (b.by - b.ay) * k, z: b.az + (b.bz - b.az) * k + spread(1), size: 0.2 + rand() * 0.35, fall: 9, life: 0.9 + rand() * 0.5, color: INK, alpha: 0.9 });
+          }
+          break;
         case 'bossPhase': this.shake = 0.9; this.flash = 0.5; break;
         case 'bossDown':
           this.flash = 1;
@@ -509,7 +531,7 @@ export class Effects {
     const deep = this.w.forest(p.x, p.z);
     const color = this.w.tribulation ? INK : p.y > 100 ? PAPER : deep > 0.4 ? new THREE.Color('#7f9468') : new THREE.Color('#dd9a90');
     this.drops.add({ x: p.x + spread(16), y: p.y + 3 + rand() * 7, z: p.z + spread(16), vx: 1.2 + rand(), vy: -0.6, vz: 0.8, size: 0.16 + rand() * 0.08, life: 5.5, fall: 0.22, drag: 0.25, color, alpha: 0.85, kind: 2, spin: 1 + rand() * 2 });
-    if (this.w.realm.need <= p.essence && !this.w.tribulation) this.drops.add({ x: p.x + spread(0.6), y: p.y + rand() * 1.5, z: p.z + spread(0.6), vy: 1.2, size: 0.14, life: 1.1, color: GOLD, drag: 0.5 });
+    if (this.w.canBreakThrough && !this.w.tribulation) this.drops.add({ x: p.x + spread(0.6), y: p.y + rand() * 1.5, z: p.z + spread(0.6), vy: 1.2, size: 0.14, life: 1.1, color: GOLD, drag: 0.5 });
   }
 
   update(dt: number) {
@@ -518,6 +540,7 @@ export class Effects {
     if (p.state === 'fly' && Math.hypot(p.vx, p.vz) > 14) this.drops.add({ x: p.x + spread(0.5), y: p.y, z: p.z + spread(0.5), size: 0.8, grow: 1.6, life: 0.7, color: PAPER, alpha: 0.4, kind: 1 });
     if (p.state === 'plunge') this.drops.add({ x: p.x + spread(0.3), y: p.y + 1.5, z: p.z + spread(0.3), size: 0.5, life: 0.35, alpha: 0.7 });
     if (p.sprinting && p.grounded && !p.onWater && rand() < dt * 9) this.mist(p.x, p.y, p.z, 1, PAPER, 0.7, 0.5);
+    this.painted.update();
     this.drops.update(dt);
     for (const s of [...this.cuts, ...this.rings, ...this.foeCuts]) s.update(dt);
     for (const b of this.bolts) b.update(dt);

@@ -1,9 +1,9 @@
-import { clamp, dist2, makeRng, type Rng } from './math';
-import { PEAK, type Beacon, type EnemyKind, type Npc, type Region } from './level';
-import { FERRY_RUNS, REGIONS } from './regions';
+import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
+import { PEAK, type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
+import { REGIONS } from './regions';
 import { Land } from './terrain';
-import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ENEMIES, ESSENCE, REALMS, TICK, TIER, TRIBULATION } from './tuning';
-import type { Enemy, GameEvent, Input, Player, Save, Shot, Strike } from './types';
+import { BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, PAINT, REALMS, TICK, TIER, TRIBULATION } from './tuning';
+import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
 import { stepEnemy } from './enemies';
 import { talk } from './story';
@@ -36,6 +36,10 @@ export class World {
   events: GameEvent[] = [];
   tribulation: Tribulation | null = null;
   boss: Boss | null = null;
+  /** Bridges of ink that have not run yet. */
+  painted: Painted[] = [];
+  /** The way through the air while stepping to a lamp. */
+  echo: { x: number; y: number; z: number; to: Lamp; seconds: number } | null = null;
   bossDown = false;
   met = false;
   /** The last shrine rested at, or -1 for the village. */
@@ -45,7 +49,6 @@ export class World {
   freeze = 0;
   /** Seconds until the ferry lands on the other side. */
   crossing: { to: Region['id']; left: number } | null = null;
-  ferryRuns = FERRY_RUNS;
   readonly litBeacons = new Set<number>();
   readonly takenLotuses = new Set<number>();
   readonly takenHerbs = new Set<number>();
@@ -61,7 +64,7 @@ export class World {
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
       hp: 0, qi: 0, realm: 0, essence: 0, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
-      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, safeTime: 0, done: false,
+      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
       this.player.realm = clamp(save.realm, 0, REALMS.length - 1);
@@ -138,6 +141,98 @@ export class World {
       const top = s.topAt(x, z);
       if (top !== undefined && top > best && top <= y + 0.6) best = top;
     }
+    for (const b of this.painted) {
+      const top = this.paintedTop(b, x, z);
+      if (top !== undefined && top > best && top <= y + 0.6) best = top;
+    }
+    return best;
+  }
+
+  /** How much of a painted bridge is there: 0..1 as the brush crosses, and 1 until it runs. */
+  drawn(b: Painted) {
+    return Math.min(1, (b.t * PAINT.pace) / b.length);
+  }
+
+  private paintedTop(b: Painted, x: number, z: number) {
+    const dx = (b.bx - b.ax) / b.length;
+    const dz = (b.bz - b.az) / b.length;
+    const along = (x - b.ax) * dx + (z - b.az) * dz;
+    const across = (x - b.ax) * dz - (z - b.az) * dx;
+    if (along < 0 || along > b.length * this.drawn(b) || Math.abs(across) > PAINT.width / 2) return undefined;
+    return b.ay + ((b.by - b.ay) * along) / b.length;
+  }
+
+  /** Draws a bridge from the player's feet, to a rock near the line of sight if there is one, else straight on. */
+  paint(yaw: number, pitch: number) {
+    const p = this.player;
+    let aim = yaw;
+    let length: number = PAINT.length;
+    let rise = clamp(Math.tan(clamp(pitch + 0.2, -1.2, 1.2)), -PAINT.rise, PAINT.rise) * length;
+    let best = Infinity;
+    for (const m of this.region.mesas) {
+      const d = dist2(p.x, p.z, m.x, m.z);
+      const reach = d - m.r + 1;
+      const off = Math.abs(angleDelta(yaw, yawTo(p.x, p.z, m.x, m.z)));
+      const score = off * 30 + reach;
+      if (reach < 3 || reach > PAINT.reach || off > PAINT.cone || Math.abs(m.top - p.y) > reach * PAINT.aimRise || score >= best) continue;
+      best = score;
+      aim = yawTo(p.x, p.z, m.x, m.z);
+      length = reach;
+      rise = m.top - p.y;
+    }
+    const back = 0.7;
+    const ax = p.x - Math.sin(aim) * back;
+    const az = p.z - Math.cos(aim) * back;
+    const bridge: Painted = {
+      id: this.id(), ax, ay: p.y, az, bx: p.x + Math.sin(aim) * length, by: p.y + rise, bz: p.z + Math.cos(aim) * length, length: length + back, t: 0,
+    };
+    this.painted.push(bridge);
+    if (this.painted.length > PAINT.most) this.fade(this.painted[0]);
+    this.emit({ type: 'paint', bridge });
+  }
+
+  private fade(bridge: Painted) {
+    this.painted = this.painted.filter((b) => b !== bridge);
+    this.emit({ type: 'faded', bridge });
+  }
+
+  /** Ground level under a beacon. */
+  beaconBase(b: Beacon) {
+    return b.top ?? this.terrain.height(b.x, b.z);
+  }
+
+  /** Every lamp in reach and in sight. A lit beacon counts as one. */
+  echoTargets(): Lamp[] {
+    const p = this.player;
+    const fires = (this.region.beacons ?? []).filter((b) => this.litBeacons.has(b.id)).map((b) => ({ x: b.x, y: this.beaconBase(b) + 5.6, z: b.z }));
+    return [...(this.region.lamps ?? []), ...fires].filter((l) => {
+      const d = Math.hypot(l.x - p.x, l.y - p.y - 1.4, l.z - p.z);
+      if (d < 5 || d > ECHO.reach) return false;
+      for (let s = 1; s < d - 1; s += 1) {
+        const k = s / d;
+        const y = p.y + 1.4 + (l.y - p.y - 1.4) * k;
+        if (this.blocked(p.x + (l.x - p.x) * k, p.z + (l.z - p.z) * k, y - 0.6, 0.6) || this.terrain.height(p.x + (l.x - p.x) * k, p.z + (l.z - p.z) * k) > y) return false;
+      }
+      return true;
+    });
+  }
+
+  /** The lamp nearest to where the eyes point, if Echo Step could go there now. */
+  echoTarget(yaw: number, pitch: number): Lamp | null {
+    const p = this.player;
+    if (p.realm < ECHO.realm || this.boss || this.tribulation) return null;
+    let best: Lamp | null = null;
+    let score = Infinity;
+    for (const l of this.echoTargets()) {
+      const flat = dist2(p.x, p.z, l.x, l.z);
+      const side = Math.abs(angleDelta(yaw, yawTo(p.x, p.z, l.x, l.z)));
+      // The camera looks down from behind, so height counts for less than direction.
+      const lift = Math.abs(Math.atan2(l.y - p.y - 1.4, flat) - pitch - 0.15) * 0.45;
+      const off = Math.hypot(side, lift);
+      if (side > ECHO.cone || off + flat * 0.003 >= score) continue;
+      score = off + flat * 0.003;
+      best = l;
+    }
     return best;
   }
 
@@ -188,6 +283,8 @@ export class World {
     p.t = 0;
     p.grounded = true;
     p.safeTime = 1;
+    this.painted = [];
+    this.echo = null;
     this.safe = { x: p.x, y: p.y, z: p.z };
     this.tribulation = null;
     this.boss = null;
@@ -263,9 +360,9 @@ export class World {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
     }
     for (const npc of this.region.npcs) if (dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
-    for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && p.y < this.terrain.height(beacon.x, beacon.z) + 3) return { kind: 'beacon', beacon };
+    for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && Math.abs(p.y - this.beaconBase(beacon)) < 3) return { kind: 'beacon', beacon };
     const { ferry } = this.region;
-    if (this.ferryRuns && this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
+    if (this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
     return null;
   }
 
@@ -275,7 +372,14 @@ export class World {
   }
 
   get canBreakThrough() {
-    return this.player.essence >= this.realm.need;
+    return this.fullness >= 1 && (Number.isFinite(this.realm.need) || this.goalShrine >= 0);
+  }
+
+  /** 0..1, how close the realm is to its end: by essence, or by beacons where a shrine asks for them. */
+  get fullness() {
+    const asks = this.region.shrines[this.goalShrine]?.beacons;
+    if (asks) return Math.min(1, this.litBeacons.size / asks);
+    return Number.isFinite(this.realm.need) ? this.player.essence / this.realm.need : 1;
   }
 
   interact() {
@@ -297,7 +401,8 @@ export class World {
     if (near.kind === 'beacon') {
       const { id, x, z } = near.beacon;
       this.litBeacons.add(id);
-      this.emit({ type: 'beacon', id, x, y: this.terrain.height(x, z) + 4, z });
+      this.emit({ type: 'beacon', id, x, y: this.beaconBase(near.beacon) + 4, z });
+      if (this.canBreakThrough) this.emit({ type: 'full' });
       return;
     }
     const p = this.player;
@@ -312,7 +417,7 @@ export class World {
       this.tribulation = { t: 0, dur, next: 2.2, shrine: near.id, count: 0 };
       this.emit({ type: 'tribulation' });
     } else if (this.canBreakThrough && this.goalShrine >= 0) {
-      this.emit({ type: 'notice', text: `Your essence is full. Break through at the ${this.region.shrines[this.goalShrine].name}.` });
+      this.emit({ type: 'notice', text: `You are ready. Break through at the ${this.region.shrines[this.goalShrine].name}.` });
     }
   }
 
@@ -334,6 +439,7 @@ export class World {
       return;
     }
     stepPlayer(this, input, TICK);
+    for (const b of [...this.painted]) if ((b.t += TICK) > PAINT.life) this.fade(b);
     for (const e of this.enemies) {
       if (e.state === 'dead') {
         e.t += TICK;

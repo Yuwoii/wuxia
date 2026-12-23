@@ -80,6 +80,10 @@ kbd { font: 600 13px/1 ui-sans-serif, system-ui, sans-serif; background: var(--i
 .pad .t1 { right: 4px; bottom: 166px; width: 52px; height: 52px; }
 .pad .t2 { right: 64px; bottom: 142px; width: 52px; height: 52px; }
 .pad .t3 { right: 122px; bottom: 122px; width: 52px; height: 52px; }
+.pad .ech { right: 180px; bottom: 122px; width: 60px; height: 60px; background: rgb(214 128 52 / .85); }
+.pad .pnt { right: 210px; bottom: 62px; width: 54px; height: 54px; }
+.lamp { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 3px solid #ffd08a; box-shadow: 0 0 0 2px rgb(28 27 32 / .55), inset 0 0 0 2px rgb(28 27 32 / .4); }
+.lamp[hidden] { display: none; }
 .act { position: absolute; left: 50%; bottom: calc(15% + env(safe-area-inset-bottom)); transform: translateX(-50%); border: 0; background: var(--ink); color: var(--paper) !important; padding: 11px 22px; border-radius: 5px 14px 6px 12px; font-size: 17px !important; pointer-events: auto; display: none; touch-action: none; }
 .act.on { display: block; }
 .lockon { position: absolute; right: calc(14px + env(safe-area-inset-right)); top: calc(66px + env(safe-area-inset-top)); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(239 231 214 / .7); pointer-events: auto; display: none; touch-action: none; }
