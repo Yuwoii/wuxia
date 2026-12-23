@@ -42,7 +42,7 @@ export class ChaseCamera {
     const p = this.w.player;
     let best = Infinity;
     for (const e of this.w.enemies) {
-      if (e.state === 'dead') continue;
+      if (e.state === 'dead' || e.state === 'yield') continue;
       const d = Math.hypot(e.x - p.x, e.z - p.z);
       const off = Math.abs(((yawTo(p.x, p.z, e.x, e.z) - this.yaw + Math.PI * 5) % (Math.PI * 2)) - Math.PI);
       const score = d + off * 9;
@@ -67,7 +67,7 @@ export class ChaseCamera {
     if (this.lock) {
       const e = this.lock;
       const d = Math.hypot(e.x - x, e.z - z);
-      if (e.state === 'dead' || d > 34) this.lock = null;
+      if (e.state === 'dead' || e.state === 'yield' || d > 34) this.lock = null;
       else {
         this.yaw = dampAngle(this.yaw, yawTo(x, z, e.x, e.z), 5.5, dt);
         this.pitch = damp(this.pitch, clamp(-0.2 + (e.y - y) * 0.03, -0.6, 0.3), 3, dt);
@@ -77,9 +77,14 @@ export class ChaseCamera {
       const side = Math.sin(Math.atan2(p.vx, p.vz) - this.yaw);
       this.yaw += side * dt * (p.state === 'ride' ? 1.7 : 0.95);
     }
+    if (p.state === 'wall' && p.side && !this.lock && this.idle > 0.25) {
+      // Round behind the run and a little off the wall, or the eaves come between.
+      const out = angleDelta(p.yaw, yawTo(0, 0, -p.wallX, -p.wallZ)) * 0.22;
+      this.yaw = dampAngle(this.yaw, p.yaw + out, 3.5, dt);
+    }
     const fly = p.state === 'fly' || p.state === 'ride';
     const boss = this.w.boss ? 1.6 : 0;
-    this.distance = damp(this.distance, (fly ? 8.5 : 5.4) + boss + (this.lock ? 0.9 : 0) + clamp(speed - 8, 0, 20) * 0.07, 3, dt);
+    this.distance = damp(this.distance, (fly ? 8.5 : 5.4) + boss + (this.lock ? 0.9 : 0) + clamp(speed - 8, 0, 20) * 0.07 - p.swift * 0.5, 3, dt);
     const lift = 1.55;
     this.focus.x = damp(this.focus.x, x, 22, dt);
     this.focus.z = damp(this.focus.z, z, 22, dt);
@@ -102,12 +107,14 @@ export class ChaseCamera {
     const dz = -Math.cos(yaw) * cp;
     const wall = p.state === 'wall' && p.side ? 2.1 : 0;
     this.off.set(damp(this.off.x, p.wallX * wall, wall ? 7 : 3, dt), damp(this.off.y, p.wallZ * wall, wall ? 7 : 3, dt));
+    // Tiles and horns stand up from a roof, so a wall runner needs more room over it.
+    const over = p.state === 'wall' ? 0.6 : 0;
     let free = wanted;
     for (let s = 0.5; s <= wanted; s += 0.3) {
       const cx = this.focus.x + this.off.x + dx * s;
       const cy = this.focus.y + dy * s;
       const cz = this.focus.z + this.off.y + dz * s;
-      if (cy < Math.max(0.25, this.w.terrain.height(cx, cz) + 0.3) || this.w.blocked(cx, cz, cy - 0.7, 0.9)) {
+      if (cy < Math.max(0.25, this.w.terrain.height(cx, cz) + 0.3) || this.w.blocked(cx, cz, cy - 0.7 - over, 0.9 + over)) {
         free = Math.max(0.9, s - 0.35);
         break;
       }
@@ -125,7 +132,7 @@ export class ChaseCamera {
     const along = p.state === 'wall' && p.side ? p.side * Math.cos(angleDelta(this.yaw, p.yaw)) * 0.11 : 0;
     this.lean = damp(this.lean, along, 5, dt);
     c.rotateZ(Math.sin(time * 59) * s * 0.1 + this.lean);
-    this.kick = damp(this.kick, this.w.pace < 1 && !finish && !art ? -7 : fly ? clamp((speed - 12) / 22, 0, 1) * 15 : p.sprinting ? 5 : 0, 4, dt);
+    this.kick = damp(this.kick, this.w.pace < 1 && !finish && !art ? -7 : fly ? clamp((speed - 12) / 22, 0, 1) * 15 : p.sprinting ? 5 + p.swift * 9 : 0, 4, dt);
     const base = c.aspect < 1 ? 72 : 58;
     if (Math.abs(c.fov - base - this.kick) > 0.05) {
       c.fov = base + this.kick;

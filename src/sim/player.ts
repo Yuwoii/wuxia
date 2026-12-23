@@ -1,11 +1,14 @@
+import { catchStem, stepStem, toStem } from './bamboo';
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
-  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK,
+  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, MANUAL, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, SWIFT, TECHNIQUES, TICK, TRIBULATION,
 } from './tuning';
 import { castShadow, startArt, startRise, stepArt, UNTOUCHED } from './arts';
 import { startWall, stepWall } from './wall';
+import { loseDuel } from './duels';
 import type { Lamp } from './level';
 import type { Enemy, Input, Player, PlayerState } from './types';
+import { WAY } from './ways';
 import { WATER, type World } from './world';
 
 const STEEP = 1.25;
@@ -32,7 +35,8 @@ export function aimTarget(w: World, range: number, yaw: number): Enemy | null {
   for (const e of w.enemies) {
     if (e.state === 'dead') continue;
     const d = dist2(p.x, p.z, e.x, e.z) - ENEMIES[e.kind].radius;
-    if (d > range || Math.abs(e.y - p.y) > 4) continue;
+    // The hand does not look for those who have given up.
+    if (e.state === 'yield' || d > range || Math.abs(e.y - p.y) > 4) continue;
     const score = d + Math.abs(angleDelta(yaw, yawTo(p.x, p.z, e.x, e.z))) * 2.2;
     if (score < bestScore) {
       best = e;
@@ -40,6 +44,34 @@ export function aimTarget(w: World, range: number, yaw: number): Enemy | null {
     }
   }
   return best;
+}
+
+/** 掃葉譜: the blow that was turned aside goes on, and sweeps away everyone behind the one who struck. */
+function sweepLeaves(w: World, by: Enemy) {
+  const p = w.player;
+  const yaw = yawTo(p.x, p.z, by.x, by.z);
+  w.emit({ type: 'leaves', x: by.x, z: by.z, yaw });
+  for (const e of [...w.enemies]) {
+    const d = dist2(by.x, by.z, e.x, e.z);
+    if (e === by || e.state === 'dead' || d > MANUAL.leaves.reach || Math.abs(e.y - by.y) > 3 || Math.abs(angleDelta(yaw, yawTo(p.x, p.z, e.x, e.z))) > 1.1) continue;
+    w.hitEnemy(e, MANUAL.leaves.damage, MANUAL.leaves.poise, true);
+    e.vx += Math.sin(yaw) * MANUAL.leaves.push;
+    e.vz += Math.cos(yaw) * MANUAL.leaves.push;
+  }
+}
+
+/** 引潮: the third stroke pulls everyone in front towards the blade. */
+function drawTide(w: World) {
+  const p = w.player;
+  const { reach, pull, heavy } = WAY.tide;
+  for (const e of w.enemies) {
+    const d = dist2(p.x, p.z, e.x, e.z);
+    if (e.state === 'dead' || e.state === 'yield' || d < 2 || d > reach || Math.abs(e.y - p.y) > 3 || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, e.x, e.z))) > 1.2) continue;
+    const speed = Math.min(d * 3, REEL[e.kind] ? heavy : pull);
+    e.vx = ((p.x - e.x) / d) * speed;
+    e.vz = ((p.z - e.z) / d) * speed;
+    if (e.state === 'idle') e.alert = true;
+  }
 }
 
 export type HitResult = 'missed' | 'deflected' | 'blocked' | 'hurt';
@@ -50,26 +82,35 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
   if (p.state === 'dead' || p.safeTime > 0 || (p.state === 'dodge' && p.t < DODGE.safe) || UNTOUCHED.includes(p.state)) return 'missed';
   if (!lightning) damage *= w.bonus.hurt;
   const facing = lightning || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, fromX, fromZ))) < 1.5;
+  const mountain = heavy && !lightning && w.follows('mountain');
   if (p.state === 'guard' && facing) {
-    if (p.guardAge < GUARD.deflect + w.bonus.deflect) {
+    if (p.guardAge < Math.min(GUARD.most, GUARD.deflect + w.bonus.deflect) - (w.follows('walk') ? WAY.walk.window : 0) + p.ease) {
+      p.guardRest = GUARD.rest;
+      if (w.follows('blade')) p.quick = WAY.blade;
       p.qi = Math.min(w.realm.qi, p.qi + 12);
       p.safeTime = 0.12;
+      p.weave = 0;
+      p.carry = GUARD.carry;
       w.gainIntent(INTENT.deflect);
       w.freeze = 0.09;
       w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8 });
-      if (lightning) w.gainEssence(1);
+      if (lightning) w.gainInsight(2);
+      if (lightning && w.tribulation?.gate) w.tribulation.t += TRIBULATION.deflected;
       if (by && by.state !== 'dead') {
-        by.poise += 55;
-        if (by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
+        w.shake(by, 55);
+        const floored = mountain && p.mountainWait <= 0;
+        if (floored) p.mountainWait = WAY.mountain.wait;
+        if (floored || by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
         if (w.bonus.riposte) w.hitEnemy(by, w.bonus.riposte, 0, false);
+        if (w.manuals.has('kuzhu')) sweepLeaves(w, by);
       }
       return 'deflected';
     }
-    if (!heavy) {
-      const cost = damage * GUARD.qiPerDamage;
+    if (!heavy || mountain) {
+      const cost = damage * GUARD.qiPerDamage * (mountain ? WAY.mountain.cost : 1);
       if (p.qi >= cost) {
         p.qi -= cost;
-        p.hp -= damage * GUARD.leak;
+        p.hp -= damage * (mountain ? WAY.mountain.leak : GUARD.leak);
         w.emit({ type: 'block' });
         const away = yawTo(fromX, fromZ, p.x, p.z);
         p.vx += Math.sin(away) * 4;
@@ -78,8 +119,10 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       }
     }
   }
+  if (w.duel && w.duel.won >= 0) return 'missed';
   p.hp -= damage;
   w.emit({ type: 'hurt', damage });
+  if (w.duel && p.hp <= 0) loseDuel(w);
   w.freeze = Math.max(w.freeze, 0.05);
   if (p.hp <= 0 && w.bonus.cling && !p.clung) {
     p.clung = true;
@@ -121,9 +164,11 @@ function castTechnique(w: World) {
   const p = w.player;
   const tech = TECHNIQUES[p.technique - 1];
   if (p.technique === 1) {
+    const broad = w.follows('broad');
     for (const off of w.bonus.crescents > 1 ? [-0.3, 0, 0.3] : [0]) w.addShot({
+      ...(off ? {} : { way: 'out' as const }),
       kind: 'crescent', x: p.x + Math.sin(p.yaw), y: p.y + 1.1, z: p.z + Math.cos(p.yaw),
-      vx: Math.sin(p.yaw + off) * 27, vy: 0, vz: Math.cos(p.yaw + off) * 27, friendly: true, damage: tech.damage * w.bonus.art, poise: tech.poise, radius: 1.3, life: 0.75,
+      vx: Math.sin(p.yaw + off) * (broad && !off ? WAY.broad.speed : 27), vy: 0, vz: Math.cos(p.yaw + off) * (broad && !off ? WAY.broad.speed : 27), friendly: true, damage: tech.damage * w.bonus.art * (off ? 0.25 : 1), poise: tech.poise * (off ? 0.25 : 1), radius: broad && !off ? WAY.broad.radius : 1.3, life: broad && !off ? WAY.broad.life : 0.75,
     });
   } else if (p.technique === 2) {
     w.emit({ type: 'ripple', x: p.x, y: p.y, z: p.z });
@@ -216,15 +261,27 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.paintWait -= dt;
   p.safeTime -= dt;
   p.guardAge += dt;
+  if (p.state !== 'guard') p.guardRest += dt;
+  p.chainFor -= dt;
+  p.quick -= dt;
+  p.mountainWait -= dt;
+  p.weave -= dt;
+  p.carry -= dt;
+  const raise = input.guard && !p.guarding;
+  p.guarding = input.guard;
+  p.ease = input.ease ? GUARD.ease : 0;
   p.flash -= dt;
   p.shadowWait -= dt;
   p.finishWait -= dt;
   p.held = input.attackHeld ? p.held + dt : 0;
   if (p.grounded) {
-    p.air = p.walls = 0;
+    p.air = p.walls = p.heads = p.glide = 0;
+    p.flung = false;
+    p.stem = p.bough = -1;
+    w.trodden.clear();
     p.ground = p.y;
   }
-  p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6 * w.bonus.breath);
+  p.qi = Math.min(w.realm.qi, p.qi + dt * (w.rule === 'breath' ? 0 : 1.6) * w.bonus.breath);
 
   const wish = Math.min(1, Math.hypot(input.mx, input.mz));
   const wishYaw = wish > 0.05 ? Math.atan2(input.mx, input.mz) : p.yaw;
@@ -269,6 +326,11 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   }
 
   if (p.state === 'wall' && stepWall(w, input, dt)) return;
+  if (p.state === 'stem') {
+    stepStem(w, p, input, dt);
+    return;
+  }
+  if (catchStem(w, p, input)) return;
   if (stepArt(w)) return;
   if (startArt(w, input, free || canCancel, wishYaw)) return;
   if (p.state === 'attack' && startRise(w)) return;
@@ -279,6 +341,10 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     p.fromX = p.x;
     p.fromZ = p.z;
     p.yaw = wishYaw;
+    if (p.state === 'attack' && w.follows('chain')) {
+      p.chain = (p.combo + 1) % COMBO.length;
+      p.chainFor = DODGE.time + WAY.chain;
+    }
     enter(p, 'dodge');
     p.vy = Math.max(p.vy, 0);
     w.emit({ type: 'dodge' });
@@ -305,13 +371,18 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     if (wish > 0.05) p.yaw = wishYaw;
     enter(p, 'move');
     w.emit({ type: 'jump', second });
-  } else if (p.wantAttack > 0 && free) {
+  } else if (p.wantAttack > 0 && free && p.weave <= 0) {
     p.wantAttack = 0;
     if (!p.grounded && p.y - w.floor(p.x, p.z, p.y) > 1.6) {
       enter(p, 'plunge');
       p.vy = -PLUNGE.speed;
       w.emit({ type: 'plunge' });
-    } else startCut(w, wishYaw, 0);
+    } else {
+      const next = p.carry > 0 ? p.next : 0;
+      const from = p.quick > 0 ? Math.max(2, next) : p.carry <= 0 && p.swift >= SWIFT.ready ? SWIFT.form : p.carry <= 0 && p.chainFor > 0 ? p.chain : next;
+      p.quick = p.chainFor = 0;
+      startCut(w, wishYaw, from);
+    }
   } else if (input.technique > 0 && (free || canCancel)) {
     if (input.technique <= p.realm) {
       const cost = w.techniqueCost(input.technique);
@@ -340,19 +411,35 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       p.vy = Math.max(0, p.vy);
       w.paint(input.yaw, input.pitch);
     } else w.emit({ type: 'noQi' });
-  } else if (input.heal && free && p.herbs > 0 && p.hp < w.realm.hp && p.grounded) {
+  } else if (input.heal && w.rule !== 'breath' && free && p.herbs > 0 && p.hp < w.realm.hp && p.grounded) {
     p.herbs--;
     enter(p, 'heal');
   } else if (input.interact && free && p.grounded) {
     w.interact();
-  } else if (p.state === 'move' && input.guard && p.grounded) {
+  } else if ((p.state === 'move' ? input.guard : p.state === 'attack' && raise) && (p.grounded || w.follows('walk'))) {
+    // Out of a cut, the forms go on after a deflection from where they were.
+    const cut = p.state === 'attack';
+    p.weave = cut ? GUARD.weave : 0;
+    p.next = cut ? (p.combo + (p.done ? 1 : 0)) % COMBO.length : 0;
+    p.carry = 0;
     enter(p, 'guard');
-    p.guardAge = 0;
+    // Too soon after the last time it only blocks.
+    p.guardAge = p.guardRest >= GUARD.rest ? 0 : 9;
+    p.guardRest = 0;
     const target = aimTarget(w, 12, wishYaw);
     if (target) p.yaw = yawTo(p.x, p.z, target.x, target.z);
   }
 
   if (p.state === 'move' && startWall(w, input)) return;
+
+  // In the air the pace neither gathers nor goes, so a leap keeps what the run gave it.
+  if (p.state !== 'move') p.swift = Math.max(0, p.swift - dt / SWIFT.lose);
+  else if (p.grounded) {
+    const on = !!input.swift && input.sprint && wish > 0.5;
+    const before = p.swift;
+    p.swift = clamp(p.swift + (on ? dt / SWIFT.gather : -dt / SWIFT.lose), 0, 1);
+    if (before < SWIFT.ready && p.swift >= SWIFT.ready) w.emit({ type: 'swift' });
+  }
 
   let wantX = 0;
   let wantZ = 0;
@@ -361,11 +448,11 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   switch (p.state) {
     case 'move':
     case 'land': {
-      const speed = input.sprint ? w.realm.run : w.realm.walk;
+      const speed = input.sprint ? w.realm.run * (1 + SWIFT.more * p.swift) : w.realm.walk;
       p.sprinting = input.sprint && wish > 0.3;
       wantX = input.mx * speed;
       wantZ = input.mz * speed;
-      if (wish > 0.05) p.yaw = dampAngle(p.yaw, wishYaw, p.grounded ? 14 : 6, dt);
+      if (wish > 0.05) p.yaw = dampAngle(p.yaw, wishYaw, p.grounded ? 14 - 5 * p.swift : 6, dt);
       if (p.state === 'land') {
         wantX *= 0.35;
         wantZ *= 0.35;
@@ -374,8 +461,9 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       break;
     }
     case 'guard': {
-      wantX = input.mx * 2;
-      wantZ = input.mz * 2;
+      const speed = w.follows('walk') ? w.realm.walk * WAY.walk.speed : 2;
+      wantX = input.mx * speed;
+      wantZ = input.mz * speed;
       const target = aimTarget(w, 12, p.yaw);
       if (target) p.yaw = dampAngle(p.yaw, yawTo(p.x, p.z, target.x, target.z), 10, dt);
       if (!input.guard && p.t > 0.12) enter(p, 'move');
@@ -383,13 +471,24 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     }
     case 'attack': {
       const c = COMBO[p.combo];
+      // 蓄勢: the point waits as long as Strike stays down.
+      if (p.combo === COMBO.length - 1 && !p.done && input.attackHeld && p.t >= WAY.held.at && p.charge < WAY.held.most && w.follows('held')) {
+        p.t = WAY.held.at;
+        p.charge = Math.min(WAY.held.most, p.charge + dt);
+        const target = aimTarget(w, 5.5, p.yaw);
+        if (target) p.yaw = dampAngle(p.yaw, yawTo(p.x, p.z, target.x, target.z), 10, dt);
+      }
+      const held = p.charge / WAY.held.most;
       const push = p.t < c.hit + 0.05 && p.t >= (c.from ?? 0) ? c.lunge : 0;
       wantX = Math.sin(p.yaw) * push;
       wantZ = Math.cos(p.yaw) * push;
       grip = 18;
       if (!p.done && p.t >= c.hit) {
         p.done = true;
-        cut(w, c.range, c.arc, c.damage * (p.combo >= 3 ? w.bonus.finisher : 1), c.poise, p.combo >= 2);
+        const round = p.combo === COMBO.length - 1 && w.manuals.has('leisandan') ? MANUAL.sweep : null;
+        if (round) w.emit({ type: 'sweep' });
+        if (p.combo === 2 && w.follows('tide')) drawTide(w);
+        cut(w, c.range + (round?.range ?? 0), round?.arc ?? c.arc, c.damage * (p.combo >= 3 ? w.bonus.finisher : 1) * (round?.share ?? 1) * (1 + WAY.held.damage * held), c.poise + WAY.held.poise * held, p.combo >= 2);
       }
       if (p.done && p.wantAttack > 0 && p.t > c.time * 0.62 && p.combo < COMBO.length - 1) {
         p.wantAttack = 0;
@@ -414,7 +513,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
         p.done = true;
         castTechnique(w);
       }
-      if (p.t >= tech.time) enter(p, 'move');
+      if (p.t >= (p.technique === 1 && w.follows('broad') ? WAY.broad.time : tech.time)) enter(p, 'move');
       break;
     }
     case 'heal':
@@ -453,6 +552,15 @@ export function stepPlayer(w: World, input: Input, dt: number) {
 
   p.vx = damp(p.vx, wantX, grip, dt);
   p.vz = damp(p.vz, wantZ, grip, dt);
+  const head = p.glide && p.state === 'move' ? w.enemies.find((e) => e.id === p.glide && e.state !== 'dead') : null;
+  if (head) {
+    // Carried so as to come down on it.
+    const drop = Math.max(0, p.y - head.y - ENEMIES[head.kind].height);
+    const left = Math.max(0.12, (p.vy + Math.sqrt(p.vy * p.vy + 2 * GRAVITY * drop)) / GRAVITY);
+    p.vx = clamp((head.x - p.x) / left, -14, 14);
+    p.vz = clamp((head.z - p.z) / left, -14, 14);
+  } else p.glide = 0;
+  toStem(w, p);
   if (!p.grounded && p.state !== 'plunge') p.vy = Math.max(-38, p.vy - GRAVITY * (p.state === 'air' ? AIR.fall : 1) * (p.vy > 0 && !input.jumpHeld && p.state !== 'rise' && p.state !== 'air' ? 1.35 : 1) * dt);
   if (p.state === 'plunge') {
     p.vx *= 0.9;
@@ -504,6 +612,7 @@ function startCut(w: World, yaw: number, combo: number) {
   const target = aimTarget(w, 5.5, yaw);
   p.yaw = target ? yawTo(p.x, p.z, target.x, target.z) : yaw;
   p.combo = combo;
+  p.charge = 0;
   enter(p, 'attack');
   w.emit({ type: 'swing', combo });
 }

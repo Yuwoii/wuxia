@@ -78,6 +78,15 @@ const MOVES_SHEET: string[] = [
   `{type:'talk',name:'Rong, night watchman',han:'',lines:[]}`, `{type:'read',id:'',first:false}`, `{type:'read',id:'',first:true}`,
   `{type:'finish',enemy:1}`, `{type:'finished',enemy:1,x:0,y:0,z:0}`, `{type:'art'}`, ...[0, 5].map((n) => `{type:'artWave',n:${n}}`), `{type:'artEnd'}`, `{type:'bossDown'}`,
 ];
+const DUEL_SHEET: string[] = [
+  windup('leisandan', 'sweep', 0.7), blow('leisandan', 'arc', 4.4), windup('leisandan', 'load', 0.85), blow('leisandan', 'line', 7), windup('leisandan', 'drop', 1.1, true), blow('leisandan', 'circle', 4.6, true),
+  windup('kuzhu', 'brush', 0.5), blow('kuzhu', 'arc', 3.8), windup('kuzhu', 'gust', 0.85), blow('kuzhu', 'line', 14), windup('kuzhu', 'leaves', 0.95), blow('kuzhu', 'circle', 5),
+  windup('yanjiu', 'slash', 0.45), blow('yanjiu', 'arc', 3), windup('yanjiu', 'leap', 0.8), blow('yanjiu', 'circle', 2.8), windup('yanjiu', 'cord', 0.65), blow('yanjiu', 'line', 9.5),
+  windup('liuwuxian', 'note', 0.5), blow('liuwuxian', 'arc', 3.6), windup('liuwuxian', 'draw', 1.1), blow('liuwuxian', 'line', 12), windup('liuwuxian', 'hush', 1.15, true), blow('liuwuxian', 'circle', 5.5, true),
+  windup('lubushu', 'heng', 0.85), blow('lubushu', 'line', 15), windup('lubushu', 'pie', 0.65), blow('lubushu', 'arc', 4.8), windup('lubushu', 'leap', 0.95), blow('lubushu', 'circle', 3.4),
+  ...['Lei Three-Loads', 'Sister Kuzhu', 'Swallow Nine', 'Liu No-String', 'Lu Writes-Nothing'].map((name) => `{type:'talk',name:'${name}',han:'',lines:[]}`),
+  `{type:'hit',by:'kuzhu',enemy:1,heavy:true,killed:true,x:0,y:0,z:0,damage:20}`, `{type:'sweep'}`, `{type:'leaves',x:0,z:0,yaw:0}`, `{type:'duel',id:'kuzhu'}`, `{type:'duelWon',id:'kuzhu',first:false}`, `{type:'duelLost',id:'kuzhu'}`,
+];
 const sheet = (list: string[]) => `(w, t, first) => {
   const list = [${list.join(',')}];
   const p = w.player;
@@ -88,7 +97,7 @@ const sheet = (list: string[]) => `(w, t, first) => {
   const e = list[window.sheetNext++];
   if (e.by) Object.assign(foe, { kind: e.by, windup: e.wait, attack: { name: e.name ?? foe.attack?.name, heavy: e.heavy } });
   if (e.type === 'strike') e.strike = { size: 3, ...e.strike, x: p.x + 1, y: p.y, z: p.z };
-  if (e.type === 'hit') { e.x = p.x + 2; e.z = p.z; }
+  if (e.type === 'hit' || e.type === 'leaves') { e.x = p.x + 2; e.z = p.z; }
   return [e];
 }` as unknown as Scene['each'];
 
@@ -107,10 +116,53 @@ const copyist = (phase: number) => `(w) => {
   if (!w.boss) { w.enemies = []; const enemy = w.spawn('copyist', 2, -17, 86); enemy.alert = true; w.boss = { enemy, phase: ${phase}, floor: 13 }; }
 }` as unknown as Scene['each'];
 
+/** A master stands before the player: at ease, in earnest from 30 seconds, beaten at 46, and the book at 48.6. */
+const duel = (name: string, id: string) => `(w, t, first) => {
+  const p = w.player; const m = w.masters.find((o) => o.id === '${id}');
+  if (first) { window.done = 0; w.enemies = []; p.x = m.x + 3; p.z = m.z; p.y = w.floor(p.x, p.z, 200); w.talked.set('${id}', 1); return []; }
+  if (t > 4 && !window.done) { window.done = 1; w.events = []; w.interact(); if (!w.duel) console.error('no duel ${name}'); return w.events; }
+  if (!w.duel) return [];
+  const { enemy } = w.duel;
+  if (t > 30) enemy.hp = enemy.maxHp / 4;
+  if (t > 46 && window.done === 1) { window.done = 2; w.duel.won = 0; return []; }
+  if (t > 48.6) { w.duel = null; w.enemies = []; return [{ type: 'duelWon', id: '${id}', first: true }]; }
+  return [];
+}` as unknown as Scene['each'];
+
 const SCENES: Scene[] = [
+  { name: 'duel-events', seconds: DUEL_SHEET.length * 2.5 + 5, dry: true, each: sheet(DUEL_SHEET) },
+  { name: 'duel-lei', seconds: 58, each: duel('lei', 'leisandan') },
+  { name: 'duel-kuzhu', seconds: 58, each: duel('kuzhu', 'kuzhu') },
+  { name: 'duel-yan', seconds: 58, region: 'farbank', each: duel('yan', 'yanjiu') },
+  { name: 'duel-liu', seconds: 58, region: 'farbank', each: duel('liu', 'liuwuxian') },
+  { name: 'duel-lu', seconds: 58, region: 'inkstone', each: duel('lu', 'lubushu') },
   { name: 'events', seconds: SHEET.length * 2.5 + 3, dry: true, each: sheet(SHEET) },
   { name: 'gorge-events', seconds: GORGE_SHEET.length * 2.5 + 3, dry: true, region: 'farbank', each: sheet(GORGE_SHEET) },
   { name: 'ink-events', seconds: INK_SHEET.length * 2.5 + 3, dry: true, region: 'inkstone', each: sheet(INK_SHEET) },
+  {
+    name: 'moves-wall', seconds: 14,
+    // A run along a wall on the left, one straight up, and a kick away from each.
+    each: ((w, t, first) => {
+      const p = w.player;
+      const state = window as unknown as { done: number };
+      if (first) state.done = 0;
+      const due = (n: number, at: number) => state.done === n && t >= at && ++state.done > 0;
+      w.enemies = [];
+      if (due(0, 3)) {
+        Object.assign(p, { state: 'wall', side: 1 });
+        return [{ type: 'wall', side: 1 }];
+      }
+      if (due(2, 8)) {
+        Object.assign(p, { state: 'wall', side: 0 });
+        return [{ type: 'wall', side: 0 }];
+      }
+      if (due(1, 3.95) || due(3, 8.5)) {
+        p.state = 'move';
+        p.grounded = false;
+        return [{ type: 'jump', second: true }];
+      }
+    }) as Scene['each'],
+  },
   { name: 'moves-events', seconds: MOVES_SHEET.length * 2.5 + 5, dry: true, each: sheet(MOVES_SHEET) },
   {
     name: 'moves-duel', seconds: 45, realm: 3,
@@ -184,7 +236,7 @@ const SCENES: Scene[] = [
       for (const e of w.enemies) { e.x = w.player.x + 5; e.z = w.player.z + 3; e.alert = t > 8 && t < 45; }
     }) as Scene['each'],
   },
-  { name: 'storm', seconds: 24, each: ((w, t) => { w.enemies = []; w.tribulation = t < 20 ? { t, dur: 20, next: 99, shrine: 0, count: 0, gate: false } : null; }) as Scene['each'] },
+  { name: 'storm', seconds: 24, each: ((w, t) => { w.enemies = []; w.tribulation = t < 20 ? { t, dur: 20, next: 99, shrine: 0, count: 0, gate: false, trial: 0, trail: [] } : null; }) as Scene['each'] },
   { name: 'boss1', seconds: 50, realm: 3, each: boss(0) },
   { name: 'boss2', seconds: 50, realm: 3, each: boss(1) },
   { name: 'boss3', seconds: 50, realm: 3, each: boss(2) },
@@ -338,6 +390,19 @@ const SCENES: Scene[] = [
       return w.events;
     }) as Scene['each'],
   },
+  {
+    name: 'play-duel', seconds: 100, realm: 2, bot: 'steady',
+    // A whole duel with Lei Three-Loads, fought out by a bot, and the book if it wins.
+    each: ((w, _t, first) => {
+      if (first) {
+        const m = w.masters.find((o) => o.id === 'leisandan')!;
+        Object.assign(w.player, { x: m.x, z: m.z - 2, y: w.floor(m.x, m.z - 2, 60) });
+        w.talked.set('leisandan', 1);
+        w.interact();
+      }
+      return w.events;
+    }) as Scene['each'],
+  },
   { name: 'play-start', seconds: 120, bot: 'steady' },
   { name: 'play-stairs', seconds: 90, realm: 1, shrine: 0, bot: 'steady' },
   { name: 'play-boss', seconds: 120, realm: 3, shrine: 2, bot: 'steady' },
@@ -348,11 +413,12 @@ await server.listen();
 const base = `http://localhost:${(server.httpServer!.address() as { port: number }).port}`;
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 mkdirSync(folder, { recursive: true });
-for (const [name, list] of [['events', SHEET], ['gorge-events', GORGE_SHEET], ['ink-events', INK_SHEET], ['moves-events', MOVES_SHEET]] as const)
+for (const [name, list] of [['events', SHEET], ['gorge-events', GORGE_SHEET], ['ink-events', INK_SHEET], ['moves-events', MOVES_SHEET], ['duel-events', DUEL_SHEET]] as const)
   if (name.includes(only)) writeFileSync(`${folder}/${name}.txt`, list.map((s, i) => `${(i * 2.5 + 0.3).toFixed(1)} ${s.replace(/type:|[{}']/g, '')}`).join('\n'));
 
 async function render(s: Scene) {
   const page = await browser.newPage();
+  page.on('console', (m) => m.type() === 'error' && console.log('error', m.text()));
   page.on('pageerror', (e) => console.log('pageerror', e.message));
   // tsx leaves calls to __name in the functions it hands over.
   await page.route('**/listen', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><script>var __name = (f) => f</script>' }));

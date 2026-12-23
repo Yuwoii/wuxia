@@ -1,16 +1,21 @@
+import { TRIALS } from './sim/trials';
+import { twistOf } from './sim/twists';
+import { WAYS } from './sim/ways';
 import * as THREE from 'three';
 import type { Controls } from './input';
 import { dist2 } from './sim/math';
 import { objective } from './sim/story';
-import { ECHO, ENEMIES, INTENT, LINE, PAINT, REALMS, REEL, RIDE, RISE, TECHNIQUES, WALL } from './sim/tuning';
+import { ECHO, ENEMIES, GLOW, INTENT, LINE, PAINT, REALMS, REEL, RIDE, RISE, TECHNIQUES, WALL } from './sim/tuning';
+import { offersDuel } from './sim/duels';
 import { CHAPTERS } from './sim/regions';
 import type { Enemy, Save } from './sim/types';
 import type { World } from './sim/world';
+import { MASTERS } from './lore/masters';
 import { CRIES, FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/names';
 import { ALL_STONES, type Stone } from './lore/stones';
 import { rankHan, rankName, showLadder } from './cultivation';
 import { TIERS, WORDS } from './lore/ranks';
-import { count, place, shown } from './sim/cultivation';
+import { count, place, shown, TOP } from './sim/cultivation';
 import { showJournal, showStone, yong } from './scroll';
 import './view/brush';
 import { heightOf } from './view/actors';
@@ -20,7 +25,7 @@ const html = /* html */ `
   <div class="self"><div class="seal"><span></span></div>
     <div class="bars"><div class="realm"><span><span class="name"></span> <span class="zh rh"></span></span><span class="herbs"></span></div>
       <div class="bar hp"><i class="lag"></i><i class="now"></i></div><div class="bar qi"><i class="now"></i></div><div class="bar intent" hidden><i class="now"></i></div>
-      <button class="rank" data-press="ladder" aria-label="Cultivation"><span></span><b hidden></b><div class="bar climb"><i class="now"></i></div></button></div></div>
+      <button class="rank" data-press="ladder" aria-label="Cultivation"><span></span><b hidden></b><div class="bar climb"><i class="now"></i></div><em></em></button></div></div>
   <div class="numbers" aria-hidden="true"></div><div class="climbed" role="status"></div>
   <div class="goal"></div><div class="pin"></div><div class="lamp" hidden></div>
   <div class="top" hidden><span></span> <i class="zh"></i><div class="bar"><i class="lag"></i><i class="now"></i></div></div>
@@ -51,6 +56,7 @@ const html = /* html */ `
   <label>Sound <input type="range" class="volume" min="0" max="1" step="0.05"></label>
   <label>Camera speed <input type="range" class="speed" min="0.3" max="2.2" step="0.1"></label>
   <label>Invert up and down <input type="checkbox" class="invert"></label>
+  <label>More time to deflect <input type="checkbox" class="ease"></label>
   <label>Damage numbers <input type="checkbox" class="numbers-on"></label>
   <label>Picture <select class="quality"><option value="auto">Automatic</option><option value="low">Fast</option><option value="high">Fine</option></select></label>
   <div class="list"><kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look</span><kbd>Left click</kbd><span>Strike</span><kbd>Right click</kbd><span>Guard, or C</span>
@@ -64,6 +70,8 @@ export interface Settings {
   volume: number;
   speed: number;
   invert: boolean;
+  /** More time to deflect. On from the start where fingers cover the screen. */
+  ease: boolean;
   /** Damage numbers over enemies. */
   numbers: boolean;
   quality: 'auto' | 'low' | 'high';
@@ -109,9 +117,11 @@ export class Interface {
   private climbedLeft = 0;
   private readonly lessons: Lesson[] = [
     { id: 'move', when: (w) => w.time > 0.5 && w.player.realm === 0, done: (w) => w.time > 6 && Math.hypot(w.player.vx, w.player.vz) > 3, keys: '<kbd>W A S D</kbd> to run, and the mouse to look round', touch: 'Drag on the left to run, and on the right to look round' },
+    { id: 'swift', when: (w) => this.learned.has('move') && !w.inCombat && w.player.sprinting, done: () => this.did.has('swift'), keys: 'Hold <kbd>Shift</kbd>, or tap <kbd>W</kbd> twice, to run like the wind 神行. Strike out of it for a long lunge', touch: 'Push the stick out past its ring to run like the wind 神行. <b>Strike</b> out of it for a long lunge' },
+    { id: 'stem', when: (w) => this.learned.has('swift') && !w.inCombat && w.forest(w.player.x, w.player.z) > 0.6, done: () => this.did.has('fling'), keys: 'Leap beside a bamboo and press <kbd>Space</kbd> again to catch it. Hold it, let it bend, let go. Keep <kbd>Space</kbd> down in the air to catch the next one', touch: 'Leap beside a bamboo and tap <b>Jump</b> again to catch it. Hold it, let it bend, let go. Keep holding in the air to catch the next one' },
     { id: 'strike', when: (w) => near(w, 14), done: () => this.did.has('swing'), keys: '<kbd>Left click</kbd> to strike. Five in a row are the Five Linked Strokes', touch: 'Tap <b>Strike</b>. Five in a row are the Five Linked Strokes' },
     { id: 'dodge', when: (w) => w.strikes.length > 0 && near(w, 9), done: () => this.did.has('dodge'), keys: 'Red ink shows where a blow will land. <kbd>Shift</kbd> to dodge out of it', touch: 'Red ink shows where a blow will land. Tap <b>Dodge</b> to get out of it' },
-    { id: 'guard', when: (w) => this.learned.has('dodge') && near(w, 8), done: () => this.did.has('deflect') || this.did.has('block'), keys: '<kbd>Right click</kbd> to guard. Raise it at the last moment and the blow is thrown back', touch: 'Hold <b>Guard</b>. Raise it at the last moment and the blow is thrown back' },
+    { id: 'guard', when: (w) => this.learned.has('dodge') && near(w, 8), done: () => this.did.has('deflect') || this.did.has('block'), keys: '<kbd>Right click</kbd> to guard. Raise it at the last moment, even in the middle of a cut, and the blow is thrown back', touch: 'Hold <b>Guard</b>. Raise it at the last moment, even in the middle of a cut, and the blow is thrown back' },
     { id: 'finish', when: (w) => w.enemies.some((e) => e.state === 'stagger' && e.t < 0.3 && (REEL[e.kind] || w.player.finishWait <= 0) && dist2(e.x, e.z, w.player.x, w.player.z) < 5), done: () => this.did.has('finish'), keys: 'It is on its knees. <kbd>Left click</kbd> now for the Last Stroke', touch: 'It is on its knees. <b>Strike</b> now for the Last Stroke' },
     { id: 'shadow', when: (w) => this.learned.has('dodge') && w.strikes.length > 0 && near(w, 8), done: () => this.did.has('flash'), keys: 'Dodge at the very last moment and time slows. Then <kbd>Left click</kbd> to flash behind the attacker', touch: 'Dodge at the very last moment and time slows. Then <b>Strike</b> to flash behind the attacker' },
     { id: 'art', when: (w) => w.player.intent >= INTENT.full && near(w, 20), done: () => this.did.has('art'), keys: 'Your sword intent is full. <kbd>T</kbd> lets it all loose', touch: 'Your sword intent is full. Tap <b>劍意</b> to let it all loose' },
@@ -188,6 +198,7 @@ export class Interface {
     bind('.volume', 'volume', (e) => Number(e.value));
     bind('.speed', 'speed', (e) => Number(e.value));
     bind('.invert', 'invert', (e) => e.checked);
+    bind('.ease', 'ease', (e) => e.checked);
     bind('.numbers-on', 'numbers', (e) => e.checked);
     bind('.quality', 'quality', (e) => e.value as Settings['quality']);
     this.device();
@@ -340,11 +351,13 @@ export class Interface {
         case 'talk': this.speaker = e.name; this.speakerHan = e.han; this.lines = [...e.lines]; this.showLine(); break;
         case 'read': this.read(ALL_STONES.find((s) => s.id === e.id)!); break;
         case 'notice': this.say(e.text); break;
-        case 'lotus': this.say(Number.isFinite(this.w.need) ? 'A spirit lotus. Its essence joins yours.' : 'A spirit lotus. You keep it for its scent.'); break;
-        case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : 'Your essence is full', `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
+        case 'yield': if (e.text) this.say(e.text); break;
+        case 'spared': this.say(e.text); break;
+        case 'lotus': this.say('A spirit lotus. While its essence burns in you, every fight teaches half as much again.'); break;
+        case 'full': this.words('', this.w.region.beacons ? 'The lamps know you' : `You are ready for ${REALMS[this.w.player.realm + 1]?.name ?? 'more'}`, `Meditate at the ${this.w.region.shrines[this.w.goalShrine]?.name ?? 'shrine'} to break through`, 4); break;
         case 'rest': this.say('You rest. The mountain stirs again behind you.'); break;
         case 'tribulation':
-          if (e.gate) this.words('破', `The gate of ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'The storm tests what you have become. Keep moving.', 3, '', WORDS.storm);
+          if (e.gate) this.words('破', TRIALS[this.w.tribulation!.trial].name, TRIALS[this.w.tribulation!.trial].hint, 4, '', TRIALS[this.w.tribulation!.trial].han);
           else this.words('劫', 'Tribulation', 'The sky objects. Keep moving.', 3);
           break;
         case 'hit': this.number(e.x, e.y, e.z, e.shown, e.heavy || e.killed); break;
@@ -352,18 +365,33 @@ export class Interface {
           if (e.step === 'tier') {
             const { tier } = place(e.rank);
             this.$('.climbed').classList.remove('on');
-            this.words('', TIERS[tier].name, `${TIERS[tier].says} Might ${count(shown(e.rank - 1))} to ${count(shown(e.rank))}.`, 6, TIERS[tier].han, `第${'一二三四五六七八九十'[tier] ?? (tier === 19 ? '二十' : `十${'一二三四五六七八九'[tier - 10]}`)}階`);
+            this.words('', TIERS[tier].name, `${TIERS[tier].says} Might ${count(shown(e.rank - 1))} to ${count(shown(e.rank))}.${WAYS.some((x) => x.tier === tier) ? ` A way opens for your ${WAYS.find((x) => x.tier === tier)!.move}.` : ''}`, 6, TIERS[tier].han, `第${'一二三四五六七八九十'[tier] ?? (tier === 19 ? '二十' : `十${'一二三四五六七八九'[tier - 10]}`)}階`);
           } else this.climb(e.rank, e.step === 'level');
           break;
         case 'gate': this.words('', `You stand before ${TIERS[place(this.w.player.rank + 1).tier].name}`, 'Sit at any shrine to break through. Nothing you gather is lost', 4, WORDS.storm); break;
-        case 'repaint': this.words('', e.depth === null ? 'As it was' : `Repainted at ${TIERS[place(e.depth * 3).tier].name} ${place(e.depth * 3).level + 1}`, e.depth === null ? '' : 'Its foes are stronger, and teach more', 4, WORDS.repaint); break;
-        case 'deeper': this.say('The deepest you have won here. It counts double.'); break;
+        case 'repaint': this.words('', e.depth === null ? 'As it was' : `Repainted at ${TIERS[place(e.depth * 3).tier].name} ${place(e.depth * 3).level + 1}`, e.depth === null ? '' : twistOf(e.twist) ? `${twistOf(e.twist)!.name}. ${twistOf(e.twist)!.rule}.` : 'Its foes are stronger, and teach more', e.twist ? 6 : 4, twistOf(e.twist)?.han ?? WORDS.repaint); break;
+        case 'deeper': this.say('The deepest you have won here. The mark is worth an eighth of a level.'); break;
         case 'tribulationFailed': this.say('The storm breaks you. Sit again when you are ready.'); break;
         case 'breakthrough': {
           const gifts = ['', 'Leap to the rooftops, and cut from afar with Crescent', 'Run on water, and break a circle of foes with Ripple', 'Ride your sword into the sky, and call down Sword Rain', 'Step through the air to any lamp you can see', 'Paint a bridge of ink, and cross before it runs', 'Ride your sword downhill, and leap from it at full speed', 'See what the painter only sketched. Ink it, and stand on it'];
           const lore = REALM_LORE[e.realm];
           this.words(REALMS[e.realm].seal, REALMS[e.realm].name, gifts[e.realm], 7, '', `${lore.han}　永字第${'一二三四五六七八'[e.realm]}筆・${lore.stroke}`);
           this.$('.words big').insertAdjacentHTML('afterend', yong(e.realm + 1));
+          break;
+        }
+        case 'duel': {
+          const m = MASTERS.find((o) => o.id === e.id)!;
+          this.words('', m.name, m.duel[0], 2.4, m.han, `${m.schoolHan}・請教`);
+          break;
+        }
+        case 'duelWon': {
+          const m = MASTERS.find((o) => o.id === e.id)!;
+          this.words(e.first ? '秘笈' : '', e.first ? m.manual : m.name, e.first ? `${m.twist}. It is yours, and in your journal.` : m.duel[1], e.first ? 8 : 4, e.first ? m.manualHan : m.han);
+          break;
+        }
+        case 'duelLost': {
+          const m = MASTERS.find((o) => o.id === e.id)!;
+          this.words('', m.name, m.duel[2], 4, m.han, '承讓');
           break;
         }
         case 'bossStart': this.words('', arena.name, arena.opening, 5, FOES[arena.boss]); break;
@@ -426,10 +454,17 @@ export class Interface {
     seal.classList.toggle('full', w.canBreakThrough);
 
     text('.rank span', rankName(p.rank));
-    set('.climb .now', w.rankFill);
-    this.$('.rank').classList.toggle('gate', w.gateReady);
-    this.$('.rank b').hidden = !w.points;
-    text('.rank b', String(w.points));
+    // One bar for the way forward: to the next breakthrough, with a notch for every rank on the way.
+    const { from, to, realm, share } = w.ahead;
+    set('.climb .now', share);
+    this.$('.climb').style.setProperty('--steps', String(Math.max(1, to - from)));
+    this.$('.rank').classList.toggle('glow', p.glow > 0);
+    const tier = TIERS[place(Math.min(TOP, to)).tier];
+    const next = realm ? `${REALMS[p.realm + 1]?.name ?? ''} ${REALM_LORE[p.realm + 1]?.han ?? ''}` : `${tier.name} ${tier.han}`;
+    text('.rank em', p.glow > 0 ? `Essence 精氣: fights teach ×${GLOW.share}` : share < 1 ? `Next: ${next}` : `Ready for ${next}`);
+    this.$('.rank').classList.toggle('gate', w.gateReady || w.canBreakThrough);
+    this.$('.rank b').hidden = !(w.points || w.waysWaiting);
+    text('.rank b', w.waysWaiting ? '道' : String(w.points));
     if (this.climbedLeft > 0 && (this.climbedLeft -= dt) <= 0) this.$('.climbed').classList.remove('on');
     for (const n of this.numbers) {
       n.left -= dt;
@@ -439,11 +474,11 @@ export class Interface {
 
     // Boss and storm share the place at the top.
     const top = this.$('.top');
-    const boss = w.boss?.enemy;
+    const boss = w.boss?.enemy ?? w.duel?.enemy;
     top.hidden = !boss && !w.tribulation;
     if (boss) {
       top.className = 'top';
-      text('.top span', w.region.arena?.name ?? '');
+      text('.top span', w.duel ? w.duel.master.name : w.region.arena?.name ?? '');
       text('.top i.zh', FOES[boss.kind]);
       set('.top .now', boss.hp / boss.maxHp);
       set('.top .lag', boss.hp / boss.maxHp);
@@ -455,7 +490,7 @@ export class Interface {
       set('.top .lag', 0);
     }
 
-    const goal = w.boss || w.tribulation ? null : objective(w);
+    const goal = w.boss || w.duel || w.tribulation ? null : objective(w);
     text('.goal', goal?.text ?? '');
     const pin = this.$('.pin');
     const d = goal ? Math.hypot(goal.x - p.x, goal.z - p.z) : 0;
@@ -497,7 +532,7 @@ export class Interface {
     act.classList.toggle('on', !!at);
     this.$('.hud').classList.toggle('asking', !!at);
     if (at) {
-      const what = at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
+      const what = at.kind === 'npc' && offersDuel(w, at.npc.id) ? `Cross swords with ${at.npc.name}` : at.kind === 'npc' ? `Talk to ${at.npc.name}` : at.kind === 'mercy' ? 'Spare them' : at.kind === 'beacon' ? `Light the ${at.beacon.name}` : at.kind === 'ferry' ? 'Take the ferry' : at.kind === 'stone' ? `Read: ${at.stone.title}` : (w.canBreakThrough && at.id === w.goalShrine) || w.gateReady ? 'Meditate and break through' : 'Meditate and rest';
       const label = this.controls.touch ? what : `E  ${what}`;
       if (act.textContent !== label) act.textContent = label;
     }

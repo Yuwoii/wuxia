@@ -14,24 +14,31 @@ export interface Realm {
   power: number;
   walk: number;
   run: number;
-  /** Essence needed for the next breakthrough. */
-  need: number;
 }
 
 export const REALMS: Realm[] = [
-  { name: 'Dust', seal: '塵', hp: 100, qi: 40, power: 1, walk: 4.6, run: 8, need: 130 },
-  { name: 'Cloud Step', seal: '雲', hp: 135, qi: 70, power: 1.35, walk: 4.8, run: 8.8, need: 220 },
-  { name: 'Still Water', seal: '水', hp: 175, qi: 95, power: 1.75, walk: 5, run: 9.6, need: 300 },
-  { name: 'Sword Heart', seal: '劍', hp: 225, qi: 125, power: 2.2, walk: 5, run: 10, need: Infinity },
-  { name: 'Echo Step', seal: '影', hp: 270, qi: 145, power: 2.65, walk: 5, run: 10.4, need: Infinity },
-  { name: 'Open Hand', seal: '撒', hp: 320, qi: 170, power: 3.1, walk: 5, run: 10.8, need: Infinity },
-  { name: 'Wild Goose', seal: '鴻', hp: 370, qi: 190, power: 3.6, walk: 5, run: 11, need: Infinity },
-  { name: 'First Line', seal: '一', hp: 425, qi: 215, power: 4.1, walk: 5, run: 11.2, need: Infinity },
+  { name: 'Dust', seal: '塵', hp: 100, qi: 40, power: 1, walk: 4.6, run: 8 },
+  { name: 'Cloud Step', seal: '雲', hp: 135, qi: 70, power: 1.35, walk: 4.8, run: 8.8 },
+  { name: 'Still Water', seal: '水', hp: 175, qi: 95, power: 1.75, walk: 5, run: 9.6 },
+  { name: 'Sword Heart', seal: '劍', hp: 225, qi: 125, power: 2.2, walk: 5, run: 10 },
+  { name: 'Echo Step', seal: '影', hp: 270, qi: 145, power: 2.65, walk: 5, run: 10.4 },
+  { name: 'Open Hand', seal: '撒', hp: 320, qi: 170, power: 3.1, walk: 5, run: 10.8 },
+  { name: 'Wild Goose', seal: '鴻', hp: 370, qi: 190, power: 3.6, walk: 5, run: 11 },
+  { name: 'First Line', seal: '一', hp: 425, qi: 215, power: 4.1, walk: 5, run: 11.2 },
 ];
 
 export const JUMP = { mortal: 8.4, leap: 13.6, second: 12.4, buffer: 0.14, coyote: 0.12 };
 export const DODGE = { time: 0.42, speed: 14.5, safe: 0.3, cooldown: 0.28 };
-export const GUARD = { deflect: 0.2, leak: 0.25, qiPerDamage: 0.7 };
+/** 神行, the swift step: `more` over the usual run, after `gather` seconds. From it a strike opens with the long third form. */
+export const SWIFT = { more: 0.5, gather: 0.55, lose: 0.3, ready: 0.8, form: 2 };
+/** Bamboo as a bow. `top` is how high on a stem the hands go, `lean` how far its tip is pulled, `far` how far off the next stem may be. */
+export const BAMBOO = { reach: 1.9, top: 6.4, climb: 6, curve: 1.6, lean: 6.5, draw: 0.5, quick: 0.12, most: 1.1, up: 9.5, out: 14, least: 4, far: 13, cone: 0.75 };
+/** Blows are thrown back only by a guard that had been down for `rest` seconds, so that tapping it does nothing. A blow thrown back frees it at once.
+ *  `most`: the longest that the moment for it may become, before `ease`, which the settings add. `weave`: how long a guard raised out of a cut keeps the sword from the next one.
+ *  `carry`: how long after a deflection the forms go on. */
+export const GUARD = { deflect: 0.2, ease: 0.1, most: 0.28, rest: 0.35, leak: 0.25, qiPerDamage: 0.7, weave: 0.22, carry: 0.6 };
+/** After kneeling, bosses and masters keep their balance better for a while: seconds, and the share that still counts. */
+export const STEADY = { time: 4, share: 0.5 };
 /** Seconds the player can stand on water before sinking. */
 export const FLOAT = 1.5;
 export const FLIGHT = { cruise: 21, fast: 34 };
@@ -246,6 +253,50 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
       atk({ name: 'stroke', shape: 'line', size: 44, spread: 5, windup: 1.35, recover: 1.5, damage: 52, max: 60, weight: 3, heavy: true, phase: 2 }),
     ],
   },
+  // Hidden masters. Health is for the first realm: a duel gives them as much more as the player is stronger.
+  leisandan: {
+    name: 'Lei Three-Loads', hp: 1850, speed: 4.6, radius: 0.55, height: 1.85, essence: 0, poise: 290, sight: 60, keep: 2.8, rest: [0.6, 1.2],
+    attacks: [
+      atk({ name: 'sweep', size: 4.4, spread: 3, windup: 0.7, recover: 0.7, damage: 19, max: 4.2, weight: 2 }),
+      atk({ name: 'load', shape: 'line', size: 7, spread: 1.6, windup: 0.85, recover: 0.8, damage: 23, min: 2.5, max: 7.5, dash: 15, weight: 2 }),
+      atk({ name: 'drop', shape: 'circle', size: 4.6, windup: 1.1, recover: 1.1, damage: 32, max: 4.6, heavy: true }),
+    ],
+  },
+  kuzhu: {
+    name: 'Sister Kuzhu', hp: 1700, speed: 5, radius: 0.45, height: 1.6, essence: 0, poise: 240, sight: 60, keep: 2.8, rest: [0.6, 1.2],
+    attacks: [
+      atk({ name: 'brush', size: 3.8, spread: 2.4, windup: 0.5, recover: 0.12, damage: 17, max: 3.8, weight: 3, next: 'brush2' }),
+      atk({ name: 'brush2', size: 4.2, spread: 2.6, windup: 0.4, recover: 0.75, damage: 19, max: 0, weight: 0, dash: 7 }),
+      atk({ name: 'gust', shape: 'line', size: 14, spread: 3, windup: 0.85, recover: 0.7, damage: 24, min: 4, max: 15, weight: 2 }),
+      atk({ name: 'leaves', shape: 'circle', size: 5, windup: 0.95, recover: 0.9, damage: 26, max: 5 }),
+    ],
+  },
+  yanjiu: {
+    name: 'Swallow Nine', hp: 1600, speed: 6.6, radius: 0.45, height: 1.7, essence: 0, poise: 200, sight: 60, keep: 2.6, rest: [0.35, 0.9],
+    attacks: [
+      atk({ name: 'slash', size: 3, spread: 2, windup: 0.45, recover: 0.1, damage: 15, max: 3.2, weight: 3, dash: 6, next: 'slash2' }),
+      atk({ name: 'slash2', size: 3.2, spread: 2.2, windup: 0.32, recover: 0.7, damage: 15, max: 0, weight: 0, dash: 6 }),
+      atk({ name: 'leap', shape: 'circle', size: 2.8, windup: 0.8, recover: 0.65, damage: 24, min: 4, max: 13, weight: 3 }),
+      atk({ name: 'cord', shape: 'line', size: 9.5, spread: 1, windup: 0.65, recover: 0.6, damage: 20, min: 3.5, max: 9.5, weight: 2 }),
+    ],
+  },
+  liuwuxian: {
+    name: 'Liu No-String', hp: 1550, speed: 4, radius: 0.45, height: 1.8, essence: 0, poise: 220, sight: 60, keep: 5, rest: [0.7, 1.5],
+    attacks: [
+      atk({ name: 'note', size: 3.6, spread: 2, windup: 0.5, recover: 0.6, damage: 19, max: 3.6, weight: 2 }),
+      atk({ name: 'draw', shape: 'line', size: 12, spread: 1.8, windup: 1.1, recover: 1, damage: 36, min: 3, max: 13, dash: 40, weight: 3 }),
+      atk({ name: 'hush', shape: 'circle', size: 5.5, windup: 1.15, recover: 1, damage: 32, max: 5.5, heavy: true }),
+    ],
+  },
+  lubushu: {
+    name: 'Lu Writes-Nothing', hp: 1800, speed: 4.8, radius: 0.45, height: 1.8, essence: 0, poise: 290, sight: 60, keep: 3.4, rest: [0.5, 1.1],
+    attacks: [
+      atk({ name: 'heng', shape: 'line', size: 15, spread: 2.2, windup: 0.85, recover: 0.8, damage: 23, min: 3.5, max: 16, weight: 2 }),
+      atk({ name: 'pie', size: 4.8, spread: 2.2, windup: 0.65, recover: 0.12, damage: 17, max: 4.8, weight: 3, next: 'na' }),
+      atk({ name: 'na', size: 5.4, spread: 2.6, windup: 0.45, recover: 0.9, damage: 19, max: 0, weight: 0, dash: 9 }),
+      atk({ name: 'leap', shape: 'circle', size: 3.4, windup: 0.95, recover: 0.8, damage: 25, min: 4, max: 14, weight: 2 }),
+    ],
+  },
   abbot: {
     name: 'The Pale Abbot', hp: 4600, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 320, sight: 80, keep: 3.4, rest: [0.45, 1],
     attacks: [
@@ -259,7 +310,22 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
 };
 
 /** Seconds on the knees after losing all poise, where it is not the usual 0.9. */
-export const REEL: Partial<Record<EnemyKind, number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8 };
+/** Duels with hidden masters. `leave` is how far a guest may back off, `hold` how far a master can be driven, `mercy` the share of health after a defeat, `bow` the seconds before the book changes hands. */
+export const DUEL = { leave: 26, hold: 15, mercy: 0.5, bow: 2.6 };
+/** What the manuals add to the moves they are about. */
+export const MANUAL = {
+  /** The fifth cut goes all the way round. */
+  sweep: { arc: 6.3, range: 1, share: 1.25 },
+  /** A deflected blow goes on through whoever stands behind the one who struck. */
+  leaves: { reach: 8, damage: 22, poise: 45, push: 12 },
+  /** Heads in a row, each leap higher, and the next one is found without looking. */
+  swallow: { heads: 3, more: 0.12, seek: 11 },
+  /** The slow moment for those who look away. */
+  wind: { away: 0.9, share: 1.9 },
+  /** The Last Stroke as a line of ink. */
+  grave: { reach: 6 },
+};
+export const REEL: Partial<Record<EnemyKind, number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8, leisandan: 1.7, kuzhu: 1.7, yanjiu: 1.7, liuwuxian: 1.7, lubushu: 1.7 };
 /** Bosses who do not die, and stay where they were beaten. */
 export const SPARED: EnemyKind[] = ['lastlamp', 'copyist'];
 /** Added per tier. */
@@ -270,6 +336,8 @@ export const TRIBULATION = {
   seconds: [16, 20, 24, 24, 24, 24, 24],
   /** The shorter storm before a new tier of the ladder. */
   gate: 13,
+  /** Seconds that a bolt thrown back takes off it. */
+  deflected: 1.2,
   /** Seconds between strikes at the start and at the end. */
   gap: [[1.15, 0.72], [0.95, 0.56], [0.82, 0.46], [0.86, 0.5], [0.86, 0.5], [0.92, 0.55], [0.92, 0.55]] as [number, number][],
   damageShare: 0.24,
@@ -278,19 +346,19 @@ export const TRIBULATION = {
 };
 
 export const BOSS_PHASES = [0.66, 0.33];
-export const ESSENCE = { lotus: 20, stone: 6 };
-export const DEATH_ESSENCE_LOSS = 0.15;
+/** 精氣: essence is no count to fill. For some seconds of fighting it makes foes teach `share` as much, and it goes out with a death. */
+export const GLOW = { share: 1.5, lotus: 60, stone: 15, foe: 15, most: 90, strong: ['guardian', 'snuffer', 'sealer'] as EnemyKind[] };
 
 /**
  * The ladder in the world. `span` is the rank of the first and the last foes of a region on the way through the story.
- * `floor` is the rank of a player who comes there from an old save, and `realm` the same for each realm.
+ * `floor` is the rank of a player who comes there from an old save, and `realm` the rank at which each realm can be broken into.
  */
 export const RANKING = {
-  span: { valley: [0, 45], farbank: [48, 78], inkstone: [78, 105] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
-  floor: { valley: 0, farbank: 48, inkstone: 78 } as Record<'valley' | 'farbank' | 'inkstone', number>,
-  realm: [0, 8, 18, 32, 56, 66, 88, 98],
+  span: { valley: [0, 18], farbank: [24, 40], inkstone: [49, 58] } as Record<'valley' | 'farbank' | 'inkstone', [number, number]>,
+  floor: { valley: 0, farbank: 24, inkstone: 49 } as Record<'valley' | 'farbank' | 'inkstone', number>,
+  realm: [0, 7, 15, 20, 34, 41, 53, 57],
   /** How many levels above the player a region may be painted. */
   reach: 10,
 };
 /** Insight, in worth of a foe of the same rank. Common foes give as much as their essence. */
-export const INSIGHT = { boss: 300, first: 2, shade: 8, lotus: 60, stone: 40, beacon: 60, realm: 150 };
+export const INSIGHT = { boss: 60, story: 300, first: 0.12, shade: 8, lotus: 60, stone: 40, beacon: 60, realm: 150 };

@@ -1,6 +1,8 @@
+import { giveUp, outgrown, stepYield } from './mercy';
 import { angleDelta, damp, dampAngle, dist2, yawTo } from './math';
 import { ENEMIES, GRAVITY, REEL, TIER, type Attack } from './tuning';
 import type { Enemy } from './types';
+import { NIGHT } from './twists';
 import { WATER, type World } from './world';
 
 /** Only this many may wind up a close attack at once, so groups stay fair. */
@@ -13,9 +15,12 @@ function choose(w: World, e: Enemy, d: number): Attack | null {
   return null;
 }
 
+/** A master stops playing once half beaten. */
+const earnest = (w: World, e: Enemy) => e === w.duel?.enemy && e.hp < e.maxHp / 2;
+
 function begin(w: World, e: Enemy, a: Attack) {
-  const p = w.player;
-  const hurry = e === w.boss?.enemy ? [1, 0.88, 0.76][w.boss?.phase ?? 0] : 1;
+  const p = w.seenBy(e);
+  const hurry = e === w.boss?.enemy ? [1, 0.88, 0.76][w.boss?.phase ?? 0] : earnest(w, e) ? 0.85 : 1;
   e.state = 'windup';
   e.t = 0;
   e.attack = a;
@@ -117,10 +122,11 @@ function walk(w: World, e: Enemy, dt: number) {
 
 export function stepEnemy(w: World, e: Enemy, dt: number) {
   const def = ENEMIES[e.kind];
-  const p = w.player;
+  const p = w.seenBy(e);
   const d = dist2(e.x, e.z, p.x, p.z);
   const reachable = Math.abs(p.y - e.y) < (def.attacks.some((a) => a.shot) ? 9 : 4.5) && p.state !== 'fly' && p.state !== 'dead';
   e.t += dt;
+  e.steady -= dt;
   e.poise = Math.max(0, e.poise - dt * def.poise * 0.09);
   let wantX = 0;
   let wantZ = 0;
@@ -135,7 +141,11 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         wantX = Math.sin(yaw) * def.speed * 0.45;
         wantZ = Math.cos(yaw) * def.speed * 0.45;
       }
-      if (reachable && (e.alert || d < def.sight * (p.sprinting ? 1 : 0.75))) {
+      if (reachable && (e.alert || d < def.sight * (p.sprinting ? 1 : 0.75) * (w.rule === 'night' && !w.boss ? NIGHT.sight : 1))) {
+        if (outgrown(w, e)) {
+          giveUp(w, e);
+          break;
+        }
         e.state = 'chase';
         e.t = 0;
         e.alert = true;
@@ -225,7 +235,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
       const next = e.t >= a.recover && def.attacks.find((o) => o.name === a.next);
       if (next) begin(w, e, next);
       else if (e.t >= a.recover) {
-        const hurry = e === w.boss?.enemy ? 1 - (w.boss?.phase ?? 0) * 0.25 : 1;
+        const hurry = e === w.boss?.enemy ? 1 - (w.boss?.phase ?? 0) * 0.25 : earnest(w, e) ? 0.6 : 1;
         e.state = 'chase';
         e.t = 0;
         e.attack = null;
@@ -234,7 +244,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
       break;
     }
     case 'stagger':
-      if (e.t > (REEL[e.kind] ?? 0.9)) {
+      if (e.t > (REEL[e.kind] ?? 0.9) * w.bonus.kneel) {
         e.state = 'chase';
         e.t = 0;
         e.rest = 0.5;
@@ -247,6 +257,9 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         e.state = 'stagger';
         e.t = 0;
       }
+      break;
+    case 'yield':
+      [wantX, wantZ] = stepYield(w, e, dt);
       break;
     case 'dead':
       return;

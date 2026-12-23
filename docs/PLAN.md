@@ -1,5 +1,7 @@
 # The Unpainted Peak: plan
 
+*The order of work has moved to [ROADMAP.md](ROADMAP.md). This page keeps the first plan and the design of each region and move.*
+
 A third-person wuxia cultivation adventure that plays in a browser, on a phone or a computer.
 
 **Premise.** The mountain is a painting, and its painter stopped before the summit. You are a porter
@@ -18,7 +20,7 @@ Each breakthrough opens ground the player could already see but not reach.
 | 3. Still Water | Cliff Shrine | run on water | Ripple (area burst) | lake, island |
 | 4. Sword Heart | Island Shrine | fly on the sword | Sword Rain | floating rocks, the peak |
 
-**Core loop.** Fight and explore for essence, fill the realm, meditate at a shrine, survive the
+**Core loop.** Fight for insight (essence only quickens it), ripen the realm, meditate at a shrine, survive the
 lightning tribulation, use the new movement to reach the next place.
 
 **Combat.** Three-hit combo, plunge attack, dodge with invulnerability, guard that deflects when

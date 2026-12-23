@@ -1,0 +1,100 @@
+import { MASTERS } from '../lore/masters';
+import { HAILS, PLEAS, THANKS } from '../lore/mercy';
+import { TIERS } from '../lore/ranks';
+import { place, PER_TIER } from './cultivation';
+import type { EnemyKind } from './level';
+import { angleDelta, dampAngle, dist2, yawTo } from './math';
+import { ENEMIES } from './tuning';
+import type { Enemy } from './types';
+import type { World } from './world';
+
+/** Those who know when they are beaten: people kneel, and beasts run. Paper, stone and ink do not know it. */
+const KNEEL: EnemyKind[] = ['bandit', 'archer'];
+const RUN: EnemyKind[] = ['wolf', 'moth'];
+
+export const MERCY = {
+  /** How far a runaway gets before it is gone, and the seconds it has at most. */
+  gone: 34, time: 9,
+  /** Someone left on the knees gets up again when nobody is this near. */
+  alone: 24,
+  /** From here the spared are within reach. */
+  reach: 3,
+  /** Seconds from the word of mercy to the first step away. */
+  rise: 0.7,
+};
+
+export const kneels = (e: Enemy) => e.state === 'yield' && !e.leaving;
+
+/** Whether a foe is a whole tier below the player, and would rather not. */
+export const outgrown = (w: World, e: Enemy) =>
+  !w.boss && !w.tribulation && !w.duel && (KNEEL.includes(e.kind) || RUN.includes(e.kind)) && e.rank <= w.player.rank - PER_TIER;
+
+/** Ends the fight for one foe, who kneels or runs. */
+export function giveUp(w: World, e: Enemy) {
+  if (e.state === 'dead' || e.state === 'yield') return;
+  e.state = 'yield';
+  e.t = 0;
+  e.alert = false;
+  e.attack = null;
+  e.leap = undefined;
+  e.dash = e.poise = 0;
+  e.leaving = !KNEEL.includes(e.kind);
+  w.dropStrikes(e.id);
+  w.emit({ type: 'yield', enemy: e.id, text: e.leaving ? '' : PLEAS[e.id % PLEAS.length] });
+}
+
+/** Lets a kneeling foe go. It teaches as much as a victory. */
+export function spare(w: World, e: Enemy) {
+  if (!kneels(e)) return;
+  e.leaving = true;
+  e.t = 0;
+  w.gainInsight(ENEMIES[e.kind].essence * w.teaches * e.tough ** 0.75, e.rank);
+  w.emit({ type: 'spared', enemy: e.id, text: THANKS[e.id % THANKS.length] });
+}
+
+/** The nearest one on the knees within reach. */
+export function begging(w: World): Enemy | null {
+  const p = w.player;
+  let best: Enemy | null = null;
+  for (const e of w.enemies) {
+    if (!kneels(e) || Math.abs(e.y - p.y) > 2) continue;
+    const d = dist2(e.x, e.z, p.x, p.z);
+    if (d < MERCY.reach && (!best || d < dist2(best.x, best.z, p.x, p.z))) best = e;
+  }
+  return best;
+}
+
+/** How one who has given up wants to move. */
+export function stepYield(w: World, e: Enemy, dt: number): [number, number] {
+  const p = w.player;
+  const to = yawTo(e.x, e.z, p.x, p.z);
+  if (!e.leaving) {
+    e.yaw = dampAngle(e.yaw, to, 6, dt);
+    if (dist2(e.x, e.z, p.x, p.z) > MERCY.alone) e.state = 'idle';
+    return [0, 0];
+  }
+  const wait = KNEEL.includes(e.kind) ? MERCY.rise : 0.15;
+  if (e.t < wait) return [0, 0];
+  // Straight away from the player, or along whatever stands in the way.
+  const away = to + Math.PI;
+  const open = [0, 0.7, -0.7, 1.4, -1.4].find((a) => !w.blocked(e.x + Math.sin(away + a) * 2, e.z + Math.cos(away + a) * 2, e.y, 1)) ?? 0;
+  e.yaw += angleDelta(e.yaw, away + open) * Math.min(1, dt * 8);
+  if (e.t > MERCY.time || dist2(e.x, e.z, p.x, p.z) > MERCY.gone) e.gone = true;
+  const speed = Math.max(6.5, ENEMIES[e.kind].speed * 1.25);
+  return [Math.sin(e.yaw) * speed, Math.cos(e.yaw) * speed];
+}
+
+const tierOf = (rank: number) => place(rank).tier;
+
+/** Whether someone has yet to see the tier that the player has reached. */
+export const amazed = (w: World, id: string) => !MASTERS.some((m) => m.id === id) && tierOf(w.player.rank) > (w.hailed.get(id) ?? w.arrivedAs);
+
+/** The first thing said to someone who has come up a tier, once for each who says it. */
+export function hail(w: World, id: string): string[] {
+  if (!amazed(w, id)) return [];
+  const tier = tierOf(w.player.rank);
+  w.hailed.set(id, tier);
+  const lines = HAILS[Math.min(HAILS.length - 1, Math.floor(tier / 5))];
+  const at = [...id].reduce((n, c) => n + c.charCodeAt(0), tier) % lines.length;
+  return [lines[at].replace('{tier}', TIERS[tier].name)];
+}

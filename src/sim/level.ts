@@ -155,10 +155,8 @@ export interface Shrine {
   name: string;
   /** The realm that ends here. Without it, the shrine is only a place to rest. */
   realm?: number;
-  /** How many beacons must burn before the realm can end, in place of essence. */
+  /** How many beacons must burn before the realm can end, in place of a rank. */
   beacons?: number;
-  /** How much essence the realm needs, where the realm itself does not say. */
-  essence?: number;
   /** The character cut into the stone. */
   seal: string;
   x: number;
@@ -268,7 +266,8 @@ function scatterPinnacles(): Mesa[] {
 export const PINNACLES = scatterPinnacles();
 export const MESAS: Mesa[] = [...STAIRS, ...FLOATING, PEAK, ...PINNACLES];
 
-export type EnemyKind = 'bandit' | 'archer' | 'wolf' | 'guardian' | 'wraith' | 'shade' | 'abbot' | 'snuffer' | 'moth' | 'husk' | 'lastlamp' | 'draft' | 'blot' | 'droplet' | 'sealer' | 'copyist';
+export type EnemyKind = 'bandit' | 'archer' | 'wolf' | 'guardian' | 'wraith' | 'shade' | 'abbot' | 'snuffer' | 'moth' | 'husk' | 'lastlamp' | 'draft' | 'blot' | 'droplet' | 'sealer' | 'copyist'
+  | 'leisandan' | 'kuzhu' | 'yanjiu' | 'liuwuxian' | 'lubushu';
 
 export interface Spawn {
   kind: EnemyKind;

@@ -30,7 +30,7 @@ export interface Outfit {
   /** Cloth over the mouth. */
   mask?: string;
   /** What the hands hold: a weapon or a tool. */
-  weapon?: 'sabre' | 'bow' | 'staff' | 'brush' | 'lamp' | 'coldlamp' | 'tray' | 'snuffer' | 'sword' | 'longbrush' | 'seal';
+  weapon?: 'sabre' | 'bow' | 'staff' | 'brush' | 'lamp' | 'coldlamp' | 'tray' | 'snuffer' | 'sword' | 'longbrush' | 'seal' | 'pole' | 'broom' | 'swallows' | 'qinsword' | 'drybrush';
   /** Drawn in charcoal, with nothing between the lines. */
   sketch?: boolean;
   apron?: string;
@@ -62,6 +62,19 @@ export interface Outfit {
   /** The hem hangs in rags. */
   torn?: boolean;
   beads?: string;
+  /** Colour of the brows, and whether they hang down to the cheekbones. */
+  brow?: string;
+  longBrows?: boolean;
+  /** A towel round the neck, with its ends on the chest. */
+  towel?: string;
+  /** Cloth sewn over a hole in the left sleeve. */
+  patch?: string;
+  /** Cord that ties the sleeves back, crossed behind the shoulders. */
+  cords?: string;
+  /** A ring in the left ear only. */
+  earring?: string;
+  /** Cloth tied over the eyes. */
+  blindfold?: string;
   shawl?: string;
 }
 
@@ -288,7 +301,8 @@ function person(o: Outfit) {
   if (!o.blank) {
     const old = !!o.beard;
     for (const s of [-1, 1]) {
-      stroke([[s * 0.014, 0.6], [s * 0.04, 0.635], [s * 0.068, 0.615]], (v) => 0.013 * (1 - v * 0.75), old ? o.beard! : '#1c191b');
+      stroke([[s * 0.014, 0.6], [s * 0.04, 0.635], [s * 0.068, 0.615]], (v) => 0.013 * (1 - v * 0.75), o.brow ?? (old ? o.beard! : '#1c191b'));
+      if (o.longBrows) t.sheet({ rows: 6, cols: 4, closed: true, color: o.brow ?? '#efece2', tie: ID.head, point: tube([[0, s * 0.052, HEAD.y + 0.172, 0.104, 0.01, 0.008], [0.4, s * 0.088, HEAD.y + 0.14, 0.094, 0.009, 0.008], [1, s * 0.094, HEAD.y + 0.045, 0.086, 0.002, 0.002]]) });
       // A long eye: lash line above, iris below.
       stroke([[s * 0.017, 0.5], [s * 0.038, 0.525], [s * 0.062, 0.522]], (v) => 0.004 + Math.sin(v * 3.14) * 0.007, '#191618', 0.0035);
       if (!old) stroke([[s * 0.031, 0.488], [s * 0.038, 0.49], [s * 0.045, 0.488]], (v) => Math.sin(v * 3.14) * 0.019, '#2b2220');
@@ -296,6 +310,38 @@ function person(o: Outfit) {
     }
     t.solid(new THREE.ConeGeometry(0.014, 0.05, 4).rotateY(0.785).scale(0.8, 1, 1.1).rotateX(-0.16).translate(0, HEAD.y + 0.112, 0.109), o.skin, ID.head, () => 0.93);
     if (!o.mask) stroke([[-0.021, 0.212], [0, 0.206], [0.021, 0.212]], (v) => 0.003 + Math.sin(v * 3.14) * 0.005, '#8a4a3c');
+  }
+  if (o.blindfold) {
+    t.sheet({
+      rows: 3, cols: 20, closed: true, color: o.blindfold, tie: ID.head,
+      point: (v, u) => headAt(0.44 + v * 0.2, -u * 6.283, 0.013 + Math.sin(v * 3.14) * 0.003),
+      shade: (v, u) => 0.95 + Math.sin(v * 9 + u * 25) * 0.05,
+    });
+    for (const s of [-1, 1]) t.sheet({ rows: 6, cols: 1, color: o.blindfold, tie: (v) => [[ID.head, 1 - v * 0.6], [ID.hair0, v * 0.6]], shade: (v) => 1 - v * 0.1,
+      point: (v, u) => [s * (0.015 + v * 0.055) + (u - 0.5) * 0.04, 1.68 - v * (s > 0 ? 0.34 : 0.26), -0.135 - Math.sin(v * 2.4) * 0.055] });
+  }
+  if (o.earring) t.solid(new THREE.TorusGeometry(0.017, 0.004, 5, 12).rotateY(Math.PI / 2).translate(0.097, HEAD.y + 0.088, 0.004), o.earring, ID.head);
+  if (o.towel) {
+    // A roll about the neck, then two flat ends.
+    t.sheet({ rows: 18, cols: 7, closed: true, color: o.towel, tie: ID.spine, shade: (v, u) => 0.93 + Math.sin(v * 40 + u * 6) * 0.08,
+      point: (v, u) => {
+        const a = lerp(0.42, Math.PI * 2 - 0.42, v);
+        const k = 0.1 + Math.cos(u * 6.283) * 0.026;
+        return [Math.sin(a) * k * 1.12 * b, 1.475 - Math.max(0, Math.cos(a)) * 0.035 + Math.sin(u * 6.283) * 0.026, Math.cos(a) * k * b];
+      } });
+    for (const s of [-1, 1]) t.sheet({ rows: 7, cols: 2, color: (v) => (v > 0.8 && v < 0.93 ? new THREE.Color(o.sash) : new THREE.Color(o.towel)), tie: ID.spine,
+      point: (v, u) => { const y = 1.45 - v * (s > 0 ? 0.3 : 0.24); const [w, d] = torso(y); const x = s * (0.05 + v * 0.03) + (u - 0.5) * 0.075; return [x, y, d * b * Math.sqrt(Math.max(0.1, 1 - (x / (w * b)) ** 2)) + 0.03]; } });
+  }
+  if (o.cords) {
+    for (const s of [-1, 1]) {
+      t.sheet({ rows: 14, cols: 5, closed: true, color: o.cords, tie: ID.spine,
+        // From the top of one shoulder across the back to the other armpit.
+        point: (v, u) => { const p = body(Math.PI - s * lerp(-1.15, 1.25, v), lerp(1.42, 1.2, v), 0.014); return [p[0] + Math.sin(u * 6.283) * 0.008, p[1] + Math.cos(u * 6.283) * 0.008, p[2]]; } });
+      t.sheet({ rows: 10, cols: 5, closed: true, color: o.cords, tie: ID.spine,
+        // Over the front of the shoulder.
+        point: (v, u) => { const p = body(s * lerp(1.95, 1.05, v), 1.2 + Math.sin(v * 3.14) * 0.03 + v * 0.22, 0.02); return [p[0] + Math.sin(u * 6.283) * 0.008, p[1] + Math.cos(u * 6.283) * 0.008, p[2]]; } });
+    }
+    for (const s of [-1, 1]) t.solid(new THREE.TorusGeometry(0.03, 0.007, 4, 9).scale(1.4, 0.8, 1).rotateZ(s * 0.4).translate(s * 0.035, 1.315, -0.14), o.cords, ID.spine);
   }
   if (o.mask) {
     t.sheet({
@@ -539,6 +585,9 @@ function person(o: Outfit) {
       },
       tie: (_v, u) => { const loose = sleeve * 0.93 * Math.max(0, -Math.cos(u * 6.283)); return [[fore, 1 - loose], [flap, loose]]; },
     });
+    if (o.patch && !R) t.sheet({ rows: 4, cols: 5, color: o.patch, shade: (v, u) => (v < 0.2 || v > 0.8 || u < 0.15 || u > 0.85 ? 0.7 : 1),
+      point: (v, u) => { const p = path(0.36 + v * 0.17, 0.12 + u * 0.26); return [x + (p[0] - x) * 1.07, p[1], p[2] * 1.07]; }, tie: arm });
+    if (o.cords) t.sheet({ rows: 2, cols: 9, closed: true, color: o.cords, point: tube([[0, x, 1.03, 0, 0.056 * b, 0.058 * b], [0.5, x, 1.018, 0, 0.061 * b, 0.063 * b], [1, x, 1.005, 0, 0.056 * b, 0.058 * b]]), tie: fore });
     if (sleeve < 0.2) t.sheet({ rows: 4, cols: 8, closed: true, color: o.trim, tie: fore, shade: (v) => 0.85 + Math.sin(v * 20) * 0.15,
       point: tube([[0, x, 1.03, 0, 0.051 * b, 0.053 * b], [1, x, wrist + 0.03, 0, 0.04 * b, 0.042 * b]]) });
     t.sheet({ rows: 1, cols: 7, closed: true, color: o.skin, point: tube([[0, x, 0.99, 0, 0.033, 0.035], [1, x, wrist - 0.01, 0, 0.026, 0.03]]), tie: fore });
@@ -618,6 +667,73 @@ function arm(t: Tailor, kind: Outfit['weapon']) {
       put(new THREE.CylinderGeometry(0.02, 0.026, 1.8, 6).rotateX(Math.PI / 2).translate(0, 0, -0.13), '#5b4a3a', (_x, _y, z) => 0.9 + Math.sin(z * 21) * 0.1);
       put(boulder(1, 4, 0.5).scale(0.05, 0.05, 0.07).translate(0, 0.01, 0.78), '#5b4a3a');
       break;
+    case 'pole': {
+      // Flat mulberry wood, bent a little by the loads of forty years, with a peg at each end to hold the ropes.
+      const g = new THREE.BoxGeometry(0.028, 0.062, 2, 1, 1, 12).translate(0, 0, 0.35);
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const k = p.getZ(i) - 0.35;
+        p.setY(i, p.getY(i) * (1 - k * k * 0.42) - k * k * 0.06);
+      }
+      g.computeVertexNormals();
+      put(g, '#7a4f2e', (_x, _y, z) => 0.92 + Math.sin(z * 37) * 0.1);
+      for (const z of [-0.6, 1.3]) {
+        put(new THREE.CylinderGeometry(0.01, 0.01, 0.1, 5).translate(0, -0.03, z), '#4a2f1e');
+        put(new THREE.CylinderGeometry(0.038, 0.038, 0.05, 7).rotateX(Math.PI / 2).translate(0, -0.048, z - Math.sign(z) * 0.045), '#c8b48a');
+      }
+      put(new THREE.CylinderGeometry(0.034, 0.034, 0.22, 7).rotateX(Math.PI / 2).scale(0.8, 1.1, 1).translate(0, 0, 0.35), '#5b6b72');
+      break;
+    }
+    case 'broom': {
+      put(new THREE.CylinderGeometry(0.016, 0.018, 1.45, 7).rotateX(Math.PI / 2).translate(0, 0, 0.12), '#a99a5c', (_x, _y, z) => (Math.abs(((z + 9) % 0.24) - 0.12) < 0.014 ? 0.65 : 1));
+      // Bamboo twigs, bound twice, that spread flat.
+      for (let i = 0; i < 26; i++) {
+        const a = (i / 25 - 0.5) * 2;
+        const lift = Math.sin(i * 2.4) * 0.03;
+        put(limb(V(a * 0.02, lift * 0.4, 0.76), V(lift * 1.4, a * 0.2, 1.24 - a * a * 0.07 + Math.sin(i * 5.1) * 0.03), 0.009, 0.003, 3), i % 3 ? '#8b7442' : '#6d5a34');
+      }
+      for (const z of [0.8, 0.9]) put(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 8).rotateX(Math.PI / 2).scale(1, 1 + (z - 0.8) * 4, 1).translate(0, 0, z), '#4b4233');
+      break;
+    }
+    case 'swallows': {
+      for (const side of [-1, 1]) {
+        const [bone, at] = side < 0 ? [ID.handR, REST.handR] : [ID.handL, REST.handL];
+        const lay = (g: THREE.BufferGeometry, color: string) => t.solid(g.translate(...(at as Vec)).translate(0, -0.035, 0), color, bone);
+        const g = new THREE.BoxGeometry(0.01, 0.046, 0.46, 1, 1, 7).translate(0, 0, 0.32);
+        const p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          // Bent back like a wing.
+          const k = (p.getZ(i) - 0.09) / 0.46;
+          p.setY(i, p.getY(i) * (k > 0.99 ? 0.08 : 0.9 + Math.sin(k * 3) * 0.25) + k * k * 0.1);
+        }
+        g.computeVertexNormals();
+        lay(g, '#d3d9d8');
+        lay(new THREE.TorusGeometry(0.05, 0.009, 5, 9, Math.PI).rotateY(Math.PI / 2).translate(0, 0, 0.075), '#b08a3c');
+        lay(new THREE.CylinderGeometry(0.015, 0.015, 0.15, 6).rotateX(Math.PI / 2), '#8f2a1f');
+        lay(new THREE.TorusGeometry(0.022, 0.006, 4, 9).rotateY(Math.PI / 2).translate(0, 0, -0.095), '#b08a3c');
+      }
+      // One cord from ring to ring, which hangs in a bow between the hands.
+      const [a, c] = [REST.handR, REST.handL];
+      t.sheet({ rows: 18, cols: 4, closed: true, color: '#c9341f', tie: (v) => [[ID.handR, 1 - v], [ID.handL, v]],
+        point: (v, u) => [lerp(a[0], c[0], v) + Math.sin(u * 6.283) * 0.007, a[1] - 0.035 - Math.sin(v * 3.14) * 0.32 + Math.cos(u * 6.283) * 0.007, a[2] - 0.1 + Math.cos(u * 6.283) * 0.005] });
+      break;
+    }
+    case 'qinsword': {
+      put(new THREE.BoxGeometry(0.01, 0.036, 0.92).translate(0, 0, 0.55), '#dbe0e2');
+      put(new THREE.CylinderGeometry(0.013, 0.015, 0.2, 6).rotateX(Math.PI / 2), '#231f22');
+      put(new THREE.SphereGeometry(0.019, 6, 5).translate(0, 0, -0.105), '#e6dcc6');
+      // The zither, held by its head. It is hollow, and runs back from the left hand.
+      const [x, y, z] = REST.handL;
+      const wide = table([[0, 0.088], [0.12, 0.1], [0.2, 0.1], [0.3, 0.078], [0.4, 0.094], [0.72, 0.088], [0.8, 0.07], [0.9, 0.078], [1, 0.074]]);
+      const lay = (g: THREE.BufferGeometry, color: string) => t.solid(g.translate(x, y - 0.035, z), color, ID.handL);
+      t.sheet({ rows: 24, cols: 12, closed: true, color: '#4b231b', tie: ID.handL, shade: (v, u) => 0.95 + Math.sin(v * 70 + u * 4) * 0.06,
+        point: (v, u) => { const a = u * 6.283; const end = v === 0 || v === 1 ? 0.02 : 1; const [c, q] = [Math.cos(a), Math.sin(a)]; return [x + q * 0.034 * end, y - 0.035 + Math.sign(c) * Math.pow(Math.abs(c), 0.45) * wide(v)[0] * end, z + 0.06 - v * 1.16]; } });
+      // Thirteen marks of shell, the bridge, and no strings.
+      for (let i = 0; i < 13; i++) lay(new THREE.SphereGeometry(i === 6 ? 0.009 : 0.006, 5, 4).scale(0.5, 1, 1).translate(0.031, 0.055, -0.12 - i * 0.072), '#efe7d6');
+      lay(new THREE.BoxGeometry(0.02, 0.17, 0.016).translate(0.034, 0, -0.03), '#1d1618');
+      lay(new THREE.CylinderGeometry(0.008, 0.02, 0.2, 5).translate(0.02, -0.16, -0.02), '#6f8f93');
+      break;
+    }
     case 'lamp':
     case 'coldlamp': {
       // A tall pole, with a paper lamp that hangs clear of it in front.
@@ -679,10 +795,14 @@ function arm(t: Tailor, kind: Outfit['weapon']) {
       break;
     }
     case 'brush':
+    case 'drybrush':
       put(new THREE.CylinderGeometry(0.03, 0.026, 1.7, 8).rotateX(Math.PI / 2).translate(0, 0, 0.32), '#4a3226');
+      if (kind === 'drybrush') put(new THREE.CylinderGeometry(0.026, 0.022, 0.52, 8).rotateX(Math.PI / 2).translate(0, 0, -0.76), '#4a3226');
       for (const z of [-0.5, 1.05, 1.18]) put(new THREE.CylinderGeometry(0.04, 0.04, 0.045, 9).rotateX(Math.PI / 2).translate(0, 0, z), '#b08a3c');
       put(new THREE.LatheGeometry([[0.035, 0], [0.085, 0.1], [0.1, 0.22], [0.08, 0.36]].map(([r, y]) => new THREE.Vector2(r, y)), 11).rotateX(Math.PI / 2).translate(0, 0, 1.2), '#efe7d6');
-      put(new THREE.LatheGeometry([[0.08, 0.36], [0.05, 0.48], [0.018, 0.58], [0.001, 0.68]].map(([r, y]) => new THREE.Vector2(r, y)), 11).rotateX(Math.PI / 2).translate(0, 0, 1.2), '#17161a');
+      put(new THREE.LatheGeometry([[0.08, 0.36], [0.05, 0.48], [0.018, 0.58], [0.001, 0.68]].map(([r, y]) => new THREE.Vector2(r, y)), 11).rotateX(Math.PI / 2).translate(0, 0, 1.2), kind === 'brush' ? '#17161a' : '#d8cdb4');
+      // Never wet: the hairs stand apart.
+      if (kind === 'drybrush') for (let i = 0; i < 11; i++) put(limb(V(Math.sin(i * 0.571) * 0.07, Math.cos(i * 0.571) * 0.07, 1.5), V(Math.sin(i * 0.571) * (0.07 + (i % 3) * 0.018), Math.cos(i * 0.571) * (0.07 + (i % 3) * 0.018), 1.74 + (i % 4) * 0.03), 0.012, 0.002, 3), '#c9bd9f');
       break;
     case 'bow': {
       const [hx, hy] = REST.handL;
@@ -782,6 +902,12 @@ export const OUTFITS: Record<string, Outfit> = {
   sealer: { robe: '#4d525f', trim: '#dfe7f1', sash: '', skin: '', hair: '', stone: true, weapon: 'seal' },
   // He has traced every stroke and drawn none, and the ink has climbed up his sleeves.
   copyist: { robe: '#d5dbe3', trim: '#4a5468', sash: '#3a4256', skin: '#e2d9cd', hair: '#1b1b21', inner: '#f2f3f4', hat: 'scholar', hairStyle: 'long', beard: '#25252c', weapon: 'longbrush', skirt: 0.92, sleeve: 0.95, stain: '#12131a', soak: 1, trousers: '#4a5468' },
+  // The hidden masters, as src/lore/masters.ts describes them.
+  leisandan: { robe: '#8a6f4d', trim: '#5a4632', sash: '#4c6470', skin: '#b07f58', hair: '#8b867d', inner: '#cdbf9f', hairStyle: 'knot', beard: '#b9b4a8', trousers: '#6a604f', boots: '#c0a266', weapon: 'pole', skirt: 0.34, sleeve: 0.04, bulk: 1.24, towel: '#ebe5d6' },
+  kuzhu: { robe: '#8d8f8c', trim: '#6b6d6c', sash: '#5c5a57', skin: '#d6b08c', hair: '#d9d6cc', inner: '#e4dfd2', hairStyle: 'bald', brow: '#bdb9b0', beads: '#5b3a28', trousers: '#77756f', boots: '#55524d', weapon: 'broom', skirt: 0.84, sleeve: 0.6, bulk: 0.95, patch: '#a88a5c' },
+  yanjiu: { robe: '#2f3d3f', trim: '#c9341f', sash: '#c9341f', skin: '#d9ae86', hair: '#17151a', inner: '#efe7d6', hairStyle: 'knot', ribbon: '#c9341f', trousers: '#23282c', boots: '#1d1a1c', weapon: 'swallows', skirt: 0.46, sleeve: 0, sleeves: '#efe7d6', bulk: 0.96, cords: '#c9341f', earring: '#e0b64a', jade: '#d98a3a' },
+  liuwuxian: { robe: '#dfe3df', trim: '#7d9298', sash: '#5f767d', skin: '#dcbd9d', hair: '#201e24', inner: '#f2efe6', hairStyle: 'long', blindfold: '#f6f3ea', trousers: '#aab4b4', weapon: 'qinsword', skirt: 0.92, sleeve: 0.85, stain: '#8fa5ab', collar: '#5f767d' },
+  lubushu: { robe: '#4f5a6b', trim: '#e6dcc6', sash: '#23262e', skin: '#cfa681', hair: '#e6e3da', inner: '#efe7d6', hat: 'scholar', hairStyle: 'short', beard: '#eeebe2', brow: '#f2f0e8', longBrows: true, trousers: '#6d6f74', weapon: 'drybrush', skirt: 0.92, sleeve: 0.95, bulk: 0.88, inky: true },
   porter: { robe: '#8c7f62', trim: '#5b5141', sash: '#5f6b70', skin: '#c4976f', hair: '#1f1c20', hat: 'scarf', scarf: '#5f6b70', hairStyle: 'short', trousers: '#5d5a52', skirt: 0.3, sleeve: 0 },
   weaver: { robe: '#5d7391', trim: '#efe7d6', sash: '#c98a6a', skin: '#dfbe9b', hair: '#4a4542', hairStyle: 'knot', ribbon: '#c98a6a', skirt: 0.9, sleeve: 0.45, collar: '#c98a6a', waves: { thread: '#efe7d6', near: '#2f4a72', far: '#44608a' } },
 };

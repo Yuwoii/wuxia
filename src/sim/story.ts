@@ -1,3 +1,5 @@
+import { isMaster, meetMaster } from './duels';
+import { hail } from './mercy';
 import { STICK } from './inkstone';
 import { PEAK, type Npc } from './level';
 import { ECHO, PAINT } from './tuning';
@@ -62,18 +64,23 @@ const AFTER: Record<string, string[]> = {
 };
 
 export function talk(w: World, npc: Npc) {
+  if (isMaster(npc.id)) {
+    meetMaster(w, npc);
+    return;
+  }
   if (npc.id === 'elder') w.met = true;
+  const first = hail(w, npc.id);
   if (npc.after && w.fallen.has(w.region.id)) {
-    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: npc.after });
+    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...npc.after] });
     return;
   }
   if (npc.talks) {
     const n = w.talked.get(npc.id) ?? 0;
     w.talked.set(npc.id, n + 1);
-    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: npc.talks[Math.min(n, npc.talks.length - 1)] });
+    w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...npc.talks[Math.min(n, npc.talks.length - 1)]] });
     return;
   }
-  w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)] });
+  w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: [...first, ...(w.bossDown ? AFTER[npc.id] : LINES[npc.id][Math.min(3, w.player.realm)])] });
 }
 
 export interface Objective {
@@ -104,7 +111,7 @@ export function objective(w: World): Objective | null {
     if (shrine) {
       const at = { x: shrine.x, y: shrine.level, z: shrine.z };
       if (w.canBreakThrough) return { text: `Meditate at the ${shrine.name} to break through`, ...at };
-      return { text: shrine.id === 0 ? 'Gather essence on the way up the long slope' : 'Ride down from the shoulder, leap the crack, and gather essence at the studio', ...at };
+      return { text: shrine.id === 0 ? 'Fight your way up the long slope' : 'Ride down from the shoulder, leap the crack, and fight at the studio', ...at };
     }
     const first = w.region.sketch![0];
     return w.player.y > 45 ? { text: 'Follow the sketched line up to the light on the ink stick', x: STICK.x, y: STICK.top, z: STICK.z } : { text: 'Ink the sketched line at the edge of the terrace', x: first.ax, y: first.ay, z: first.az };
@@ -119,9 +126,9 @@ export function objective(w: World): Objective | null {
   const at = { x: goal.x, y: goal.top ?? goal.level, z: goal.z };
   if (w.canBreakThrough) return { text: `Meditate at the ${goal.name} to break through`, ...at };
   const how = [
-    'Gather essence in the bamboo forest',
-    'Gather essence and climb the Stairs',
-    'Gather essence and cross the lake',
+    'Fight your way through the bamboo forest',
+    'Fight your way up the Stairs',
+    'Cross the lake, and fight what waits there',
   ][w.player.realm];
   return { text: how, ...at };
 }

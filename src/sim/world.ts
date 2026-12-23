@@ -1,11 +1,16 @@
+import { begging, spare } from './mercy';
 import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
 import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
-import { Land } from './terrain';
-import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
+import { type Bamboo, Land } from './terrain';
+import { isMaster, mastersOf, stepDuel, winDuel, type Duel, type ManualId, type MasterNpc } from './duels';
+import { AIR, ART, BOSS_PHASES, ECHO, ENEMIES, GLOW, FINISH, INSIGHT, INTENT, LINE, PAINT, RANKING, REALMS, REEL, STEADY, type Realm, SHADOW, SPARED, TECHNIQUES, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
-import { atGate, edge, might, need as insightNeed, RANKS, stepInto, TOP, worth } from './cultivation';
-import { bonus, combine, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, type Bonus } from './meridians';
+import { atGate, edge, might, need as insightNeed, PER_TIER, place, RANKS, lesson, levelEffort, stepInto, TOP } from './cultivation';
+import { soundWays, WAY, WAYS, type WayId, wayOpen } from './ways';
+import { stepTrial, trialRadius, TRIALS } from './trials';
+import { BREATH, EDGELESS, FRESH, GUESTS, NATIVE, THUNDER, twistOf, type TwistId } from './twists';
+import { bonus, circuitPlaces, combine, soundCircuit, noVessels, pointsAt, sound, spent, VESSEL_COUNT, VESSEL_MAX, type Bonus } from './meridians';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
 import { castShadow } from './arts';
 import { stepEnemy } from './enemies';
@@ -23,6 +28,9 @@ export interface Tribulation {
   count: number;
   /** It guards the next tier of the ladder, and not a realm. */
   gate: boolean;
+  /** Which of the TRIALS it is, and where the player has been lately. */
+  trial: number;
+  trail: { x: number; z: number }[];
 }
 
 export interface Boss {
@@ -34,14 +42,14 @@ export interface Boss {
 
 /** A draft is only outlines, except around the moment he strikes and while he reels. */
 export function solid(e: Enemy) {
-  if (e.kind !== 'draft') return true;
+  if (!e.outline) return true;
   if (e.state === 'windup') return e.t > e.windup * 0.5;
   if (e.state === 'recover') return e.t < e.attack!.recover * 0.7;
   return e.state === 'stagger' || e.state === 'lifted' || e.state === 'dead';
 }
 
 /** The buttons that count once, on the tick when they go down, and that nothing else remembers. */
-const PRESSES = ['heal', 'interact', 'fly', 'echo', 'paint', 'art'] as const;
+const PRESSES = ['heal', 'interact', 'fly', 'echo', 'paint', 'art', 'guard'] as const;
 
 export class World {
   land: Land;
@@ -61,12 +69,20 @@ export class World {
   /** The path of a flash or a Last Stroke. */
   way: { x: number; y: number; z: number; to: { x: number; y: number; z: number } } | null = null;
   /** The sketched way has led up to the boss once, and its ink stays from the next try on. */
+  private known: MasterNpc[] | null = null;
   private climbed = false;
   /** The way through the air while stepping to a lamp. */
   echo: { x: number; y: number; z: number; to: Lamp; seconds: number } | null = null;
   /** Regions whose boss is beaten. */
   readonly fallen = new Set<Region['id']>();
   met = false;
+  /** Crossing swords with a hidden master, who is one of `masters` the rest of the time. */
+  duel: Duel | null = null;
+  readonly manuals = new Set<ManualId>();
+  /** Whose heads were trodden on since the player last stood on the ground. */
+  readonly trodden = new Set<number>();
+  /** Which way the player looks. */
+  look = 0;
   /** The last shrine rested at, or -1 for the village. */
   shrine = -1;
   time = 0;
@@ -85,12 +101,27 @@ export class World {
   readonly rammed = new Map<number, number>();
   /** How often each person has been spoken to. */
   readonly talked = new Map<string, number>();
+  /** The tier that each person has last wished the player well for, and the tier that the player came with. */
+  readonly hailed = new Map<string, number>();
+  arrivedAs = 0;
   private nextId = 1;
   /** Levels deep that beaten regions are painted, or null for as they were. */
   depth: number | null = null;
+  /** The rule that the repainted regions follow. */
+  twist: TwistId | null = null;
+  recent: string[] = [];
+  /** This painting is not one of the last few. */
+  fresh = false;
+  /** Where an Ink Shadow was left, to burst or to be fought. */
+  burst: { x: number; y: number; z: number } | null = null;
+  decoy: { x: number; y: number; z: number; left: number } | null = null;
+  /** The Last Stroke under way was begun unseen. */
+  sneaking = false;
+  private thunder = THUNDER.every;
   readonly deepest: Partial<Record<Region['id'], number>> = {};
   /** The boss of a deeper painting comes back once for every rest. */
   private rematch = false;
+  private toppling = false;
   /** Everything besides the vessels that makes the player stronger, such as birth or a pill, adds itself here. */
   readonly gifts: (() => Partial<Bonus>)[] = [];
   private stats!: { realm: Realm; bonus: Bonus };
@@ -100,26 +131,32 @@ export class World {
     this.land = Land.of(REGIONS[save?.region ?? 'valley']);
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
-      hp: 0, qi: 0, realm: 0, essence: 0, rank: 0, insight: 0, vessels: noVessels(), clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
-      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
+      hp: 0, qi: 0, realm: 0, glow: 0, rank: 0, insight: 0, vessels: noVessels(), circuit: [], ways: WAYS.map(() => -1), charge: 0, chain: 0, chainFor: 0, quick: 0, mountainWait: 0, guardRest: 9, clung: false, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, guarding: false, ease: 0, weave: 0, next: 0, carry: 0, swift: 0, stem: -1, hold: 0, bendX: 0, bendZ: 0, flung: false, bough: -1, sprinting: false,
+      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
       this.player.realm = clamp(save.realm, 0, REALMS.length - 1);
-      this.player.essence = save.essence;
       this.player.herbs = save.herbs;
       this.shrine = save.shrine;
       this.bossDown = save.bossDown;
       this.met = save.met;
       this.time = save.time;
       const p = this.player;
-      p.rank = clamp(Math.floor(save.rank ?? Math.max(RANKING.realm[p.realm], RANKING.floor[save.region ?? 'valley'])), 0, TOP);
+      p.rank = clamp(Math.floor(Math.max(RANKING.realm[p.realm], save.rank ?? RANKING.floor[save.region ?? 'valley'])), 0, TOP);
+      this.arrivedAs = place(p.rank).tier;
       p.insight = Math.max(0, save.insight ?? 0);
       p.vessels = sound(save.vessels, p.rank);
+      p.circuit = soundCircuit(save.circuit, p.vessels, p.rank);
+      p.ways = soundWays(save.ways, p.rank);
       this.depth = save.depth ?? null;
+      this.twist = twistOf(save.twist ?? null)?.id ?? null;
+      this.fresh = save.fresh === true;
+      this.recent = Array.isArray(save.recent) ? save.recent.slice(-FRESH.kept) : [];
       Object.assign(this.deepest, save.deepest);
       for (const id of save.fallen ?? []) this.fallen.add(id);
       for (const id of save.lotuses) this.takenLotuses.add(id);
       for (const id of save.beacons ?? []) this.litBeacons.add(id);
+      for (const id of save.manuals ?? []) if (isMaster(id)) this.manuals.add(id);
       for (const s of ALL_STONES) if (save.read?.includes(s.id)) this.read.add(s.id);
     }
     this.placeAtShrine();
@@ -127,6 +164,10 @@ export class World {
 
   get region(): Region {
     return this.land.region;
+  }
+
+  get masters() {
+    return (this.known ??= mastersOf(this.region.id));
   }
 
   get terrain() {
@@ -170,9 +211,20 @@ export class World {
     if (p.intent >= INTENT.full) this.emit({ type: 'intentFull' });
   }
 
-  /** Essence that ends this realm here. */
-  get need() {
-    return this.region.shrines[this.goalShrine]?.essence ?? this.realm.need;
+  /** The rank at which this realm can end, or Infinity where rank is not what it takes. */
+  get ripe() {
+    const s = this.region.shrines[this.goalShrine];
+    return !s || s.beacons ? Infinity : RANKING.realm[this.player.realm + 1];
+  }
+
+  /** The next breakthrough of either kind: its rank, whether it is one of the realm, and 0..1 of the way there. */
+  get ahead() {
+    const { rank, realm } = this.player;
+    const tier = Math.floor(rank / PER_TIER) * PER_TIER;
+    const to = Math.min(this.ripe, tier + PER_TIER, TOP);
+    const from = Math.max(tier, rank >= RANKING.realm[realm] ? RANKING.realm[realm] : 0);
+    const share = this.canBreakThrough || to <= rank ? 1 : Math.min(1, (rank - from + this.rankFill) / (to - from));
+    return { from, to, realm: to === this.ripe || this.canBreakThrough, share };
   }
 
   /** The wind blows over the Inkstone until its boss is beaten. */
@@ -191,7 +243,7 @@ export class World {
 
   /** Works out again what realm, vessels and gifts give. Call it after a gift has changed. */
   measure() {
-    const b = combine(bonus(this.player.vessels), ...this.gifts.map((g) => g()));
+    const b = combine(bonus(this.player.vessels, this.player.circuit), ...this.gifts.map((g) => g()));
     const r = REALMS[this.player.realm];
     this.stats = { bonus: b, realm: { ...r, hp: Math.round(r.hp * b.hp), qi: Math.round(r.qi * b.qi) } };
   }
@@ -209,13 +261,15 @@ export class World {
   /** Puts points into a vessel, as many as there are and fit. */
   fill(vessel: number, n = 1) {
     const v = this.player.vessels;
-    if (vessel >= this.openVessels) return;
+    if (vessel >= this.openVessels || this.inCombat) return;
     v[vessel] += Math.max(0, Math.min(n, this.points, VESSEL_MAX - v[vessel]));
+    this.relink();
     this.measure();
   }
 
   /** Spreads what is left evenly over the open vessels. */
   fillEvenly() {
+    if (this.inCombat) return;
     const v = this.player.vessels;
     for (let n = this.points; n > 0; n--) {
       let least = 0;
@@ -223,11 +277,14 @@ export class World {
       if (v[least] >= VESSEL_MAX) break;
       v[least]++;
     }
+    this.relink();
     this.measure();
   }
 
   empty() {
+    if (this.inCombat) return;
     this.player.vessels = noVessels();
+    this.relink();
     this.measure();
     this.player.hp = Math.min(this.player.hp, this.realm.hp);
     this.player.qi = Math.min(this.player.qi, this.realm.qi);
@@ -239,7 +296,7 @@ export class World {
 
   /** Damage of an enemy's blow, by how far its rank is from the player's. */
   force(e: Enemy, damage: number) {
-    return damage * edge(e.rank, this.player.rank);
+    return damage * e.brawn * edge(e.rank, this.player.rank);
   }
 
   /** How many levels deep this region is painted now, or null when it is as the story left it. */
@@ -252,14 +309,44 @@ export class World {
   }
 
   /** Has the region painted anew, that many levels deep. */
-  repaint(depth: number | null) {
+  repaint(depth: number | null, twist: TwistId | null = null) {
     if (!this.fallen.has(this.region.id) || this.inCombat || this.crossing || this.player.state === 'dead') return false;
     this.depth = depth === null ? null : clamp(Math.floor(depth), 0, this.deepestAllowed);
+    this.twist = depth === null || !this.knows(twist) ? null : twist;
+    const now = `${this.region.id} ${this.twist ?? 'plain'}`;
+    this.fresh = depth !== null && !this.recent.includes(now);
+    if (depth !== null) this.recent = [...this.recent.filter((r) => r !== now), now].slice(-FRESH.kept);
     this.placeAtShrine();
     // This happens between two steps, so what the last one said is over.
     this.events = [];
-    this.emit({ type: 'repaint', depth: this.depth });
+    this.emit({ type: 'repaint', depth: this.depth, twist: this.twist, fresh: this.fresh });
     return true;
+  }
+
+  /** Twists are learned tier by tier. */
+  knows(id: TwistId | null) {
+    const t = twistOf(id);
+    return !!t && this.player.rank >= t.tier * PER_TIER;
+  }
+
+  /** The rule in force here and now, or null. */
+  get rule(): TwistId | null {
+    return this.deep === null ? null : this.twist;
+  }
+
+  /** What foes of this painting teach beyond their rank. */
+  get teaches() {
+    return (this.player.glow > 0 ? GLOW.share : 1) * (this.deep === null ? 1 : (twistOf(this.twist)?.teach ?? 1) * (this.fresh ? FRESH.bonus : 1));
+  }
+
+  /** By night, a foe that has not seen the player yet. */
+  unseen(e: Enemy) {
+    return this.rule === 'night' && !e.alert && e.state === 'idle' && !this.boss;
+  }
+
+  /** Can a Last Stroke take this one? */
+  kneels(e: Enemy) {
+    return e.state === 'stagger' || this.unseen(e);
   }
 
   /** The rank of a foe that stands here. On the way through the story nobody is painted above the player. */
@@ -268,7 +355,7 @@ export class World {
     const boss = kind === arena?.boss;
     const way = arena ? dist2(spawn.x, spawn.z, arena.x, arena.z) : 1;
     const share = boss ? 1 : arena ? clamp(1 - dist2(x, z, arena.x, arena.z) / way, 0, 1) : 0;
-    if (this.deep !== null) return Math.min(TOP, this.deep * 3 + (boss ? 3 : Math.floor(share * 2.99)));
+    if (this.deep !== null) return Math.min(TOP, this.deep * 3 + (boss ? 2 : Math.floor(share * 2.99)));
     // A boss of the story rises to meet whoever comes, so that no lead on the ladder spoils the fight.
     if (boss) return this.player.rank;
     const [from, to] = RANKING.span[id];
@@ -279,7 +366,7 @@ export class World {
   gainInsight(base: number, rank = this.player.rank) {
     const p = this.player;
     if (base <= 0 || p.rank >= TOP) return;
-    const amount = base * worth(rank) * this.bonus.insight * (rank > p.rank ? this.bonus.bold : 1);
+    const amount = base * lesson(rank, p.rank) * this.bonus.insight;
     const before = p.insight;
     p.insight += amount;
     this.emit({ type: 'insight', amount });
@@ -289,12 +376,14 @@ export class World {
 
   private climb() {
     const p = this.player;
+    const ready = this.canBreakThrough;
     while (p.rank < TOP && !atGate(p.rank) && p.insight >= insightNeed(p.rank)) {
       p.insight -= insightNeed(p.rank);
       p.rank++;
       this.emit({ type: 'rankUp', rank: p.rank, step: stepInto(p.rank) });
       if (this.gateReady) this.emit({ type: 'gate' });
     }
+    if (!ready && this.canBreakThrough) this.emit({ type: 'full' });
   }
 
   /** The next tier can be broken into at any shrine. */
@@ -310,11 +399,21 @@ export class World {
   }
 
   get inCombat() {
-    return !!this.tribulation || !!this.boss || this.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, this.player.x, this.player.z) < 22);
+    return !!this.tribulation || !!this.boss || !!this.duel || this.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, this.player.x, this.player.z) < 22);
   }
 
   get bamboo() {
     return this.grove.stems;
+  }
+
+  stemNear(x: number, z: number, r: number, not = -1) {
+    let best: Bamboo | null = null;
+    for (const s of this.grove.around(x, z, r)) if (s !== this.bamboo[not] && (!best || dist2(x, z, s.x, s.z) < dist2(x, z, best.x, best.z))) best = s;
+    return best;
+  }
+
+  stemsAround(x: number, z: number, r: number) {
+    return this.grove.around(x, z, r);
   }
 
   forest(x: number, z: number) {
@@ -332,9 +431,9 @@ export class World {
   toSave(): Save {
     const p = this.player;
     return {
-      version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
-      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read],
-      rank: p.rank, insight: p.insight, vessels: [...p.vessels], depth: this.depth, deepest: { ...this.deepest },
+      version: 1, realm: p.realm, herbs: p.herbs, shrine: this.shrine,
+      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read], manuals: [...this.manuals],
+      rank: p.rank, insight: p.insight, vessels: [...p.vessels], circuit: [...p.circuit], ways: [...p.ways], depth: this.depth, twist: this.twist, recent: [...this.recent], fresh: this.fresh, deepest: { ...this.deepest },
     };
   }
 
@@ -485,12 +584,18 @@ export class World {
   }
 
   spawn(kind: EnemyKind, x: number, z: number, y = 200): Enemy {
+    const deep = this.deep !== null;
+    const native = REALMS[NATIVE[kind] ?? this.player.realm];
+    const now = REALMS[this.player.realm];
+    const plain = kind === this.region.arena?.boss || isMaster(kind);
     const ground = kind === 'wraith' ? Math.max(WATER, this.floor(x, z, y)) : this.floor(x, z, y);
     // The gorge has numbers of its own, so nothing there needs a tier.
     const tier = this.region.id !== 'valley' || kind === 'abbot' || kind === 'shade' ? 0 : x > 60 && z < 80 ? 2 : z < -5 ? 1 : 0;
-    const maxHp = Math.round(ENEMIES[kind].hp * (1 + tier * TIER.hp));
+    // Whoever had to be brought up to the player's realm holds longer, and teaches as much more.
+    const tough = deep ? Math.max(1, now.power / native.power) : 1;
+    const maxHp = Math.round(ENEMIES[kind].hp * (1 + tier * TIER.hp) * tough);
     const e: Enemy = {
-      id: this.id(), kind, tier, rank: this.rankAt(kind, x, z), maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
+      id: this.id(), kind, tier, rank: this.rankAt(kind, x, z), steady: 0, outline: kind === 'draft' || (this.rule === 'outline' && !plain), tough, brawn: deep ? Math.max(1, now.hp / native.hp) : 1, maxHp, x, y: ground, z, vx: 0, vy: 0, vz: 0, yaw: this.rng() * 6, homeX: x, homeY: ground, homeZ: z,
       state: 'idle', t: 0, hp: maxHp, poise: 0, attack: null, windup: 0, rest: 1, strafe: this.rng() < 0.5 ? 1 : -1, alert: false, dash: 0,
     };
     this.enemies.push(e);
@@ -510,6 +615,7 @@ export class World {
 
   /** Puts the player at the last shrine and brings back enemies and herbs. */
   placeAtShrine() {
+    this.duel = null;
     const p = this.player;
     const { shrines, spawn } = this.region;
     const s = shrines[this.shrine];
@@ -542,23 +648,29 @@ export class World {
     p.qi = this.realm.qi;
     this.takenHerbs.clear();
     this.enemies = [];
+    this.burst = this.decoy = null;
     this.strikes = [];
     this.shots = [];
-    for (const s of this.region.spawns) this.spawn(s.kind, s.x, s.z);
+    for (const s of this.region.spawns) this.spawn(this.rule === 'guests' ? (GUESTS[s.kind] ?? s.kind) : s.kind, s.x, s.z);
   }
 
-  gainEssence(amount: number) {
+  /** Essence burns for this many more seconds of fighting. */
+  gainEssence(seconds: number) {
     const p = this.player;
-    const { need } = this;
-    if (amount <= 0 || !Number.isFinite(need) || p.essence >= need) return;
-    p.essence = Math.min(need, p.essence + amount);
-    this.emit({ type: 'essence', amount });
-    if (p.essence >= need) this.emit({ type: 'full' });
+    p.glow = Math.min(GLOW.most, Math.max(0, p.glow) + seconds);
+    this.emit({ type: 'essence', amount: seconds });
   }
 
-  /** `sure` also hits those that a blade would pass through. */
-  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false) {
-    if (e.state === 'dead') return;
+  /** Takes balance from a foe. One that already kneels has none to lose, and so gets up again. */
+  shake(e: Enemy, poise: number) {
+    if (e.state === 'stagger') return;
+    e.poise += poise * (e.steady > 0 ? STEADY.share : 1);
+  }
+
+  /** `sure` also hits those that a blade would pass through. `quiet` is for what goes on by itself: it neither stops the world nor feeds the player. */
+  hitEnemy(e: Enemy, damage: number, poise: number, heavy: boolean, sure = false, quiet = false) {
+    // In the middle of a fight the blade goes round those who have given up.
+    if (e.state === 'dead' || (e.state === 'yield' && this.inCombat)) return;
     if (!sure && !solid(e)) {
       e.alert = true;
       this.emit({ type: 'pass', enemy: e.id });
@@ -566,48 +678,82 @@ export class World {
     }
     const def = ENEMIES[e.kind];
     const down = e.state === 'stagger' || e.state === 'lifted';
-    const dealt = Math.max(1, Math.round(damage * this.realm.power * edge(this.player.rank, e.rank) * (down ? 1.35 * this.bonus.kneeling : 1) * (0.92 + this.rng() * 0.16)));
+    const dealt = Math.max(1, Math.round(damage * this.realm.power * edge(this.player.rank, e.rank) * (down ? 1.35 * this.bonus.kneeling : this.rule === 'edgeless' && !sure ? EDGELESS.share : 1) * (0.92 + this.rng() * 0.16)));
+    // Whoever has thrown down the sword does not stand a cut.
+    if (e.state === 'yield') e.hp = Math.min(e.hp, dealt);
     e.hp -= dealt;
     e.alert = true;
-    e.poise += poise;
+    this.shake(e, poise * this.bonus.poise * (this.rule === 'edgeless' ? EDGELESS.poise : 1));
     if (e.state === 'lifted') e.vy = Math.max(e.vy, AIR.lift);
-    this.gainIntent(INTENT.hit);
+    if (!quiet) this.gainIntent(INTENT.hit);
     const killed = e.hp <= 0;
+    if (killed && e === this.duel?.enemy) winDuel(this);
     this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, shown: dealt * might(e.rank), heavy, enemy: e.id, killed });
-    this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
+    if (!quiet || killed) this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
     if (killed) {
       e.state = 'dead';
       e.t = 0;
       e.attack = null;
       this.dropStrikes(e.id);
-      this.gainEssence(def.essence);
+      if (GLOW.strong.includes(e.kind)) this.gainEssence(GLOW.foe);
       const boss = e === this.boss?.enemy;
       if (this.bonus.mend && this.player.state !== 'dead') this.player.hp = Math.min(this.realm.hp, this.player.hp + this.realm.hp * this.bonus.mend);
-      if (boss) this.gainInsight(INSIGHT.boss * this.bonus.boss * (this.deep !== null && this.deep > (this.deepest[this.region.id] ?? -1) ? INSIGHT.first : 1), e.rank);
-      else this.gainInsight(def.essence || INSIGHT.shade, e.rank);
+      // A boss is a mark reached, not a field to harvest: the first win at a new depth pays by what a level there takes.
+      const mark = this.deep !== null && this.deep > (this.deepest[this.region.id] ?? -1) ? INSIGHT.first * levelEffort(e.rank) : 0;
+      if (boss) this.gainInsight(this.deep === null ? INSIGHT.story : (INSIGHT.boss + mark) * this.teaches, e.rank);
+      else this.gainInsight((def.essence || INSIGHT.shade) * this.teaches * e.tough ** 0.75, e.rank);
+      this.afterFall(e, boss);
       if (e === this.boss?.enemy) this.winBoss();
-      // Ink that is cut runs in two.
-      if (e.kind === 'blot') for (const side of [-1, 1]) {
-        const at = [e.x + Math.cos(e.yaw) * side * 1.3, e.z - Math.sin(e.yaw) * side * 1.3] as const;
-        const half = this.spawn('droplet', ...(this.blocked(...at, e.y, 1) ? ([e.x, e.z] as const) : at), e.y + 1);
-        half.alert = true;
-        half.yaw = e.yaw;
-        half.rest = 1.1;
-      }
+      if (e.kind === 'blot') this.split(e);
     } else if (e.poise >= def.poise && e.state !== 'lifted') {
       this.stagger(e);
     }
   }
 
+  /** What the rule of this painting does with one who fell. */
+  private afterFall(e: Enemy, boss: boolean) {
+    const p = this.player;
+    if (this.rule === 'breath' && e.kind !== 'droplet') {
+      p.qi = Math.min(this.realm.qi, p.qi + BREATH.qi);
+      if (p.state !== 'dead') p.hp = Math.min(this.realm.hp, p.hp + this.realm.hp * BREATH.hp);
+    }
+    if (boss || isMaster(e.kind)) return;
+    if (this.rule === 'seals') for (const warn of [1.1, 2.2]) this.addStrike({ shape: 'circle', x: e.x, y: e.y, z: e.z, yaw: 0, size: 3.4, spread: 0, warn, damage: this.force(e, 14), heavy: false, owner: -2, kind: 'blade' });
+    if (this.rule === 'splash' && e.kind !== 'blot' && e.kind !== 'droplet' && e.kind !== 'wraith') this.split(e);
+  }
+
+  /** Ink that is cut runs in two. */
+  private split(e: Enemy) {
+    for (const side of [-1, 1]) {
+      const at = [e.x + Math.cos(e.yaw) * side * 1.3, e.z - Math.sin(e.yaw) * side * 1.3] as const;
+      const half = this.spawn('droplet', ...(this.blocked(...at, e.y, 1) ? ([e.x, e.z] as const) : at), e.y + 1);
+      half.alert = true;
+      half.yaw = e.yaw;
+      half.rest = 1.1;
+    }
+  }
+
   stagger(e: Enemy) {
+    const upright = e.state !== 'stagger' && e.state !== 'lifted';
     e.state = 'stagger';
     e.leap = undefined;
     e.t = 0;
     e.poise = 0;
+    if (e === this.boss?.enemy || isMaster(e.kind)) e.steady = STEADY.time;
     e.attack = null;
     e.dash = 0;
     this.dropStrikes(e.id);
     this.emit({ type: 'stagger', enemy: e.id });
+    if (this.bonus.topple && upright && !this.toppling) {
+      this.toppling = true;
+      const near = this.enemies.filter((o) => o !== e && o.state !== 'dead' && o.state !== 'stagger' && o.state !== 'lifted' && o.state !== 'yield' && !REEL[o.kind] && !isMaster(o.kind) && dist2(o.x, o.z, e.x, e.z) < 5);
+      for (const o of near.sort((a, b) => dist2(a.x, a.z, e.x, e.z) - dist2(b.x, b.z, e.x, e.z)).slice(0, 3)) {
+        this.stagger(o);
+        // They are up again in half the time.
+        o.t = 0.45 * this.bonus.kneel;
+      }
+      this.toppling = false;
+    }
   }
 
   dropStrikes(owner: number) {
@@ -622,12 +768,14 @@ export class World {
   }
 
   /** Called by the player when interacting. Returns what the button would do. */
-  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | null {
+  nearby(): { kind: 'shrine'; id: number } | { kind: 'npc'; npc: Npc } | { kind: 'mercy'; enemy: Enemy } | { kind: 'beacon'; beacon: Beacon } | { kind: 'ferry'; to: Region['id'] } | { kind: 'stone'; stone: Stone } | null {
     const p = this.player;
     for (const s of this.region.shrines) {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
     }
-    for (const npc of this.region.npcs) if (dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
+    for (const npc of [...this.region.npcs, ...this.masters]) if (npc.id !== this.duel?.master.id && dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
+    const enemy = begging(this);
+    if (enemy) return { kind: 'mercy', enemy };
     for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && Math.abs(p.y - this.beaconBase(beacon)) < 3) return { kind: 'beacon', beacon };
     const { ferry } = this.region;
     if (this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
@@ -643,14 +791,15 @@ export class World {
   }
 
   get canBreakThrough() {
-    return this.fullness >= 1 && (Number.isFinite(this.need) || this.goalShrine >= 0);
+    return this.goalShrine >= 0 && this.fullness >= 1;
   }
 
-  /** 0..1, how close the realm is to its end: by essence, or by beacons where a shrine asks for them. */
+  /** 0..1, how close the realm is to its end: by rank, or by beacons where a shrine asks for them. */
   get fullness() {
     const asks = this.region.shrines[this.goalShrine]?.beacons;
     if (asks) return Math.min(1, this.litBeacons.size / asks);
-    return Number.isFinite(this.need) ? Math.min(1, this.player.essence / this.need) : 1;
+    const from = RANKING.realm[this.player.realm];
+    return Number.isFinite(this.ripe) ? clamp((this.player.rank - from + this.rankFill) / (this.ripe - from), 0, this.player.rank >= this.ripe ? 1 : 0.99) : 1;
   }
 
   interact() {
@@ -660,12 +809,16 @@ export class World {
       talk(this, near.npc);
       return;
     }
+    if (near.kind === 'mercy') {
+      spare(this, near.enemy);
+      return;
+    }
     if (near.kind === 'stone') {
       const first = !this.read.has(near.stone.id);
       this.read.add(near.stone.id);
       this.emit({ type: 'read', id: near.stone.id, first });
       if (first) {
-        this.gainEssence(ESSENCE.stone);
+        this.gainEssence(GLOW.stone);
         this.gainInsight(INSIGHT.stone);
       }
       return;
@@ -696,10 +849,10 @@ export class World {
     this.emit({ type: 'rest', shrine: near.id });
     if (this.canBreakThrough && near.id === this.goalShrine) {
       const dur = TRIBULATION.seconds[p.realm];
-      this.tribulation = { t: 0, dur, next: 2.2, shrine: near.id, count: 0, gate: false };
+      this.tribulation = { t: 0, dur, next: 2.2, shrine: near.id, count: 0, gate: false, trial: 0, trail: [] };
       this.emit({ type: 'tribulation', gate: false });
     } else if (this.gateReady) {
-      this.tribulation = { t: 0, dur: TRIBULATION.gate, next: 2.2, shrine: near.id, count: 0, gate: true };
+      this.tribulation = { t: 0, dur: TRIBULATION.gate, next: 2.2, shrine: near.id, count: 0, gate: true, trial: Math.min(TRIALS.length - 1, Math.floor(p.rank / PER_TIER)), trail: [] };
       this.emit({ type: 'tribulation', gate: true });
     } else if (this.canBreakThrough && this.goalShrine >= 0) {
       this.emit({ type: 'notice', text: `You are ready. Break through at the ${this.region.shrines[this.goalShrine].name}.` });
@@ -729,7 +882,10 @@ export class World {
       }
       return;
     }
+    this.look = input.yaw;
     this.slow -= TICK;
+    if (this.burst && this.slow <= 0) this.burstInk(this.burst);
+    if (this.decoy && (this.decoy.left -= TICK * this.pace) <= 0) this.decoy = null;
     stepPlayer(this, input, TICK);
     const pace = TICK * this.pace;
     for (const b of [...this.painted]) if ((b.t += TICK) > (b.life ?? PAINT.life)) this.fade(b);
@@ -738,21 +894,25 @@ export class World {
         e.t += TICK;
         continue;
       }
-      if (this.tribulation) continue;
+      // Nobody comes between two who cross swords.
+      if (this.tribulation || (this.duel && e !== this.duel.enemy)) continue;
       if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, pace);
     }
-    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5 || SPARED.includes(e.kind));
+    this.enemies = this.enemies.filter((e) => !e.gone && (e.state !== 'dead' || e.t < 2.5 || e === this.duel?.enemy || SPARED.includes(e.kind)));
     this.stepStrikes(pace);
     this.stepShots(pace);
     if (this.tribulation) this.stepTribulation(this.tribulation);
+    if (this.player.glow > 0 && this.inCombat) this.player.glow -= TICK;
+    this.stepThunder();
     this.stepBoss();
+    stepDuel(this, TICK);
     this.pickUp();
     if (this.player.state === 'dead' && this.player.t > 2.6) this.respawn();
   }
 
   private respawn() {
     const p = this.player;
-    if (Number.isFinite(this.need) && p.essence < this.need) p.essence = Math.floor(p.essence * (1 - DEATH_ESSENCE_LOSS));
+    p.glow = 0;
     p.herbs = Math.max(p.herbs, 4);
     this.placeAtShrine();
     this.emit({ type: 'respawn' });
@@ -791,9 +951,67 @@ export class World {
     this.strikes = this.strikes.filter((s) => s.t < s.warn);
     for (const s of landed) {
       this.emit({ type: 'strike', strike: s });
+      if (s.kind === 'lightning' && this.rule === 'thunder' && !this.tribulation) {
+        for (const e of [...this.enemies]) if (e.state !== 'dead' && this.strikeCovers(s, e.x, e.y, e.z, ENEMIES[e.kind].radius)) this.hitEnemy(e, THUNDER.damage, THUNDER.poise, true, true);
+      }
       if (this.strikeCovers(s, p.x, p.y, p.z, 0.35)) damagePlayer(this, s.damage, s.x, s.z, s.heavy, this.enemies.find((e) => e.id === s.owner), s.kind === 'lightning');
       // The dodge itself carries the player out of most blows.
       else if (p.state === 'dodge' && s.damage > 0 && this.strikeCovers(s, p.fromX, p.y, p.fromZ, 0.35)) castShadow(this, this.enemies.find((e) => e.id === s.owner));
+    }
+  }
+
+  /** Has the player settled on this way? */
+  follows(id: WayId) {
+    return this.player.ways.some((n, i) => n >= 0 && WAYS[i].options[n].id === id);
+  }
+
+  /** Settles on a way, or on none with -1. */
+  chooseWay(i: number, option: number) {
+    if (this.inCombat || !wayOpen(i, this.player.rank)) return;
+    this.player.ways[i] = option;
+  }
+
+  /** Ways that are open and still wait for a choice. */
+  get waysWaiting() {
+    return this.player.ways.filter((n, i) => n < 0 && wayOpen(i, this.player.rank)).length;
+  }
+
+  /** Puts a full vessel on the circuit or takes it off. With no place left, the oldest makes room. */
+  link(vessel: number) {
+    const p = this.player;
+    const places = circuitPlaces(p.rank);
+    if (this.inCombat || p.vessels[vessel] < VESSEL_MAX || !places) return;
+    p.circuit = p.circuit.includes(vessel) ? p.circuit.filter((i) => i !== vessel) : [...p.circuit, vessel].slice(-places);
+    this.measure();
+  }
+
+  /** After points have moved: only full vessels stay on, and one that is full takes a free place. */
+  private relink() {
+    const p = this.player;
+    p.circuit = p.circuit.filter((i) => p.vessels[i] >= VESSEL_MAX);
+    for (const [i, n] of p.vessels.entries()) if (n >= VESSEL_MAX && !p.circuit.includes(i) && p.circuit.length < circuitPlaces(p.rank)) p.circuit.push(i);
+  }
+
+  /** Whom a foe takes for the player: common ones are fooled by a shadow that was left behind. */
+  seenBy(e: Enemy): Player {
+    const { decoy, player } = this;
+    if (!decoy || e === this.boss?.enemy || isMaster(e.kind) || dist2(e.x, e.z, decoy.x, decoy.z) > WAY.decoy.reach) return player;
+    return { ...player, x: decoy.x, y: decoy.y, z: decoy.z };
+  }
+
+  private burstInk(at: { x: number; y: number; z: number }) {
+    this.burst = null;
+    this.emit({ type: 'inkburst', ...at });
+    for (const e of [...this.enemies]) if (dist2(e.x, e.z, at.x, at.z) < WAY.burst.size + ENEMIES[e.kind].radius && Math.abs(e.y - at.y) < 3) this.hitEnemy(e, WAY.burst.damage * this.bonus.flash, WAY.burst.poise, true, false, true);
+  }
+
+  /** A Crescent whose flight is over may turn back or come to rest. */
+  private turnShot(s: Shot) {
+    if (s.way !== 'out') return;
+    if (this.follows('back')) Object.assign(s, { way: 'back', life: WAY.back.life, hit: [], damage: s.damage * WAY.back.share, poise: s.poise * WAY.back.share });
+    else if (this.follows('stay')) {
+      for (const o of this.shots) if (o.way === 'rest') o.life = 0;
+      Object.assign(s, { way: 'rest', life: WAY.stay.life, vx: 0, vz: 0, every: 0, damage: WAY.stay.damage * this.bonus.art, poise: WAY.stay.poise });
     }
   }
 
@@ -805,13 +1023,25 @@ export class World {
       s.x += s.vx * dt;
       s.y += s.vy * dt;
       s.z += s.vz * dt;
+      if (s.way === 'back') {
+        const yaw = yawTo(s.x, s.z, p.x, p.z);
+        [s.vx, s.vz] = [Math.sin(yaw) * 27, Math.cos(yaw) * 27];
+        if (dist2(s.x, s.z, p.x, p.z) < 1) s.life = 0;
+      }
+      if (s.way === 'rest' && (s.every! -= dt) <= 0) {
+        s.every = WAY.stay.every;
+        s.hit = [];
+      }
+      const broad = s.way === 'out' && s.radius >= WAY.broad.radius;
+      if (broad) for (const o of this.shots) if (!o.friendly && dist2(o.x, o.z, s.x, s.z) < s.radius && Math.abs(o.y - s.y) < 2) o.life = 0;
       if (s.friendly) {
-        for (const e of this.enemies) {
+        for (const e of [...this.enemies]) {
           if (e.state === 'dead' || s.hit.includes(e.id)) continue;
           const def = ENEMIES[e.kind];
           if (dist2(e.x, e.z, s.x, s.z) < s.radius + def.radius && s.y > e.y - 0.8 && s.y < e.y + def.height + 0.8) {
             s.hit.push(e.id);
-            this.hitEnemy(e, s.damage, s.poise, false);
+            this.hitEnemy(e, s.damage, s.poise, false, false, s.way === 'rest');
+            if (s.way === 'out' && this.follows('stay')) this.turnShot(s);
             if (s.kind === 'arrow') s.life = 0;
           }
         }
@@ -826,7 +1056,8 @@ export class World {
           s.life = 2;
         } else if (result !== 'missed') s.life = 0;
       }
-      if (s.life > 0 && s.kind !== 'sword' && this.floor(s.x, s.z, s.y + 30) > s.y + 0.1 && this.blocked(s.x, s.z, s.y - 0.4, 0.2)) s.life = 0;
+      if (s.life <= 0) this.turnShot(s);
+      if (s.life > 0 && s.kind !== 'sword' && !broad && this.floor(s.x, s.z, s.y + 30) > s.y + 0.1 && this.blocked(s.x, s.z, s.y - 0.4, 0.2)) s.life = 0;
       if (s.kind === 'sword' && s.y < this.floor(s.x, s.z, s.y + 1)) s.life = 0;
     }
     this.shots = this.shots.filter((s) => s.life > 0);
@@ -843,14 +1074,16 @@ export class World {
     tr.t += TICK;
     const s = this.region.shrines[tr.shrine];
     // The storm keeps you near the shrine.
-    const radius = Math.min(TRIBULATION.radius, s.top !== undefined ? 13.5 : 15);
+    const full = Math.min(TRIBULATION.radius, s.top !== undefined ? 13.5 : 15);
+    const radius = tr.gate ? trialRadius(tr, full) : full;
     const d = dist2(p.x, p.z, s.x, s.z);
     if (d > radius) {
       p.x = s.x + ((p.x - s.x) / d) * radius;
       p.z = s.z + ((p.z - s.z) / d) * radius;
     }
-    if (tr.t >= tr.next && tr.t < tr.dur - TRIBULATION.warn) {
-      const [slow, fast] = TRIBULATION.gap[tr.gate ? Math.min(2, Math.floor(p.rank / 150)) : p.realm];
+    if (tr.gate) stepTrial(this, tr, radius);
+    else if (tr.t >= tr.next && tr.t < tr.dur - TRIBULATION.warn) {
+      const [slow, fast] = TRIBULATION.gap[p.realm];
       tr.next = tr.t + slow + (fast - slow) * (tr.t / tr.dur);
       tr.count++;
       const bolt = (x: number, z: number, warn = TRIBULATION.warn, r = TRIBULATION.strikeRadius) => {
@@ -884,7 +1117,6 @@ export class World {
         this.climb();
       } else {
         p.realm++;
-        p.essence = 0;
         this.measure();
         this.emit({ type: 'breakthrough', realm: p.realm });
         this.gainInsight(INSIGHT.realm);
@@ -892,6 +1124,15 @@ export class World {
       p.hp = this.realm.hp;
       p.qi = this.realm.qi;
     }
+  }
+
+  /** Lightning that walks with every fight, aimed at the player for the foes to be led under. */
+  private stepThunder() {
+    const p = this.player;
+    if (this.rule !== 'thunder' || this.tribulation || this.duel || !this.inCombat || p.state === 'dead') return;
+    if ((this.thunder -= TICK) > 0) return;
+    this.thunder = THUNDER.every;
+    this.addStrike({ shape: 'circle', x: p.x, y: this.floor(p.x, p.z, p.y + 1), z: p.z, yaw: 0, size: 3.2, spread: 0, warn: 1.25, damage: Math.round(this.realm.hp * 0.16), heavy: false, owner: 0, kind: 'lightning' });
   }
 
   /** The boss and whoever came to help: they keep to the arena and never lose interest. */
@@ -979,7 +1220,7 @@ export class World {
       if (!this.takenLotuses.has(l.id) && dist2(p.x, p.z, l.x, l.z) < 2 && Math.abs(p.y - (l.y ?? this.terrain.height(l.x, l.z))) < 2.5) {
         this.takenLotuses.add(l.id);
         this.emit({ type: 'lotus', id: l.id });
-        this.gainEssence(ESSENCE.lotus);
+        this.gainEssence(GLOW.lotus);
         this.gainInsight(INSIGHT.lotus);
       }
     }

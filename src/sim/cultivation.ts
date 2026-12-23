@@ -16,12 +16,12 @@ export const LADDER = {
   /** How much of that comes at once, at the breakthrough into the tier. */
   leap: 3,
   /** How much more a level gives than a grade. */
-  level: 1.6,
+  level: 4,
   /** What a newcomer's might is shown as. */
   start: 100,
   /** Insight for the first step of all, and for a step in the last tier, in worth of foes at the same rank. */
-  first: 20,
-  last: 1300,
+  first: 70,
+  last: 700,
   /** Steps grow dearer through a tier, and are cheap again after a breakthrough. */
   rise: [0.55, 1.45] as [number, number],
 };
@@ -63,6 +63,8 @@ export const edge = (a: number, b: number) => Math.exp(logs[whole(a)] - logs[who
 
 /** What insight from a foe of this rank counts for. It grows with the root of might, so weak foes soon teach little. */
 export const worth = (rank: number) => Math.exp(logs[whole(rank)] / 2);
+/** The same for a player of rank `own`: whoever is weaker teaches less still, so that nobody gains by staying shallow. */
+export const lesson = (rank: number, own: number) => worth(rank) * Math.min(1, Math.sqrt(edge(rank, own)));
 
 /** How many foes' worth of insight a step takes, as the sum of their base values. */
 export function effort(rank: number) {
@@ -70,8 +72,13 @@ export function effort(rank: number) {
   const base = LADDER.first * (LADDER.last / LADDER.first) ** (tier / (TIER_COUNT - 1));
   const [from, to] = LADDER.rise;
   const within = (rank % PER_TIER) / (PER_TIER - 1);
-  return (base * (from + (to - from) * within)) / (tier === 0 ? 1 : LADDER.rise[0] + 0.45);
+  return (base * (from + (to - from) * within));
 }
+/** What a whole level takes, in the same measure. */
+export const levelEffort = (rank: number) => {
+  const from = whole(rank) - (whole(rank) % GRADE_COUNT);
+  return effort(from) + effort(from + 1) + effort(from + 2);
+};
 /** Insight needed to go from this rank to the next. */
 export const need = (rank: number) => (rank >= TOP ? Infinity : Math.max(1, Math.round(effort(rank) * worth(rank))));
 

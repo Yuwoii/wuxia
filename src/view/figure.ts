@@ -53,6 +53,8 @@ export class Figure {
   readonly material: THREE.MeshToonMaterial;
   /** Extra turn of the whole body, for somersaults. */
   flip = 0;
+  /** 0..1, how close the elbows are held to the ribs. */
+  tuck = 0;
   /** Too far away for anyone to see cloth move. */
   distant = false;
   /** 0..1, how far a bow is drawn. Negative hides the arrow. */
@@ -208,7 +210,7 @@ export class Figure {
         aim.lerp(rightAim, p[at.two]).normalize();
       }
       start.set(side * REST.armL[0], REST.armL[1] - REST.spine[1], 0).applyQuaternion(chestQ).add(chestAt);
-      pole.set(side * 0.7, -0.55, -0.6).applyQuaternion(chestQ);
+      pole.set(side * (0.7 - this.tuck * 0.5), -0.55, -0.6).applyQuaternion(chestQ);
       bend(LENGTH.upper, LENGTH.fore, 1);
       turn(b[`arm${name}`], upperQ, chestQ);
       turn(b[`fore${name}`], lowerQ, upperQ);

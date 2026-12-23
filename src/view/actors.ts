@@ -1,12 +1,14 @@
 import * as THREE from 'three';
-import { clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
-import { AIR, ART, COMBO, DODGE, ENEMIES, FINISH, FLASH, HEAL, REEL, RISE, TECHNIQUES } from '../sim/tuning';
+import { angleDelta, clamp, damp, dampAngle, lerp, smooth } from '../sim/math';
+import { AIR, ART, BAMBOO, COMBO, DODGE, ENEMIES, FINISH, FLASH, HEAL, REEL, RISE, TECHNIQUES } from '../sim/tuning';
 import type { Enemy, Player } from '../sim/types';
 import { solid, type World } from '../sim/world';
 import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
-import { Blot } from './inkfolk';
+import { Blot, charcoalMaterial } from './inkfolk';
 import { inkMaterial } from './ink';
+import { amazed, kneels } from '../sim/mercy';
+import { MASTER_ENDS, MASTER_MOVES, MASTER_SCALE, YIELD } from './masters';
 import { box, join, paint } from './shapes';
 import * as P from './poses';
 import { Wolf } from './wolf';
@@ -14,6 +16,8 @@ import { Wolf } from './wolf';
 const stroke = new Float32Array(P.COUNT);
 /** Seconds to put the sword up after a fight. */
 const FLOWER = 0.95;
+/** Seconds to pull up from a run. */
+const HALT = 0.55;
 /** When the sword leaves the hand in the great art. */
 const THROWN = 0.96;
 
@@ -69,6 +73,12 @@ export class PlayerActor {
   private whirls = false;
   private fought = false;
   private flower = 9;
+  private halt = 9;
+  private ran = 0;
+  /** Speed a moment ago. */
+  private pace = 0;
+  /** 0..1, pushing off. */
+  private brace = 0;
   yaw = Math.PI;
   private lean = 0;
   private held: 'hand' | 'board' | 'float' | 'sky' = 'hand';
@@ -128,6 +138,14 @@ export class PlayerActor {
     let aside = 0;
     let ahead = 0;
     const { side } = p;
+    const slower = speed < this.pace - dt * 8;
+    if (this.ran > 0.3 && slower && speed < 4 && !w.inCombat) {
+      this.halt = this.ran = 0;
+    }
+    this.halt += dt;
+    // Pulling up from a run, until he moves off again.
+    const stopping = this.halt < HALT && (slower || speed < 0.6);
+
     switch (p.state) {
       case 'attack':
         play(`cut${p.combo}`, COMBO[p.combo].time, 0.075);
@@ -144,16 +162,35 @@ export class PlayerActor {
       case 'rise': play('rise', RISE.time, 0.05); plant = false; break;
       case 'air': play(`air${Math.min(p.combo, 2)}`, AIR.time, 0.06); plant = false; break;
       case 'art': play('art', ART.time, 0.14); break;
+      case 'stem': {
+        // Hanging from the stem with both hands, knees drawn up as it bends, and then stretched for the throw.
+        const pull = clamp(p.t / BAMBOO.draw, 0, 1);
+        o.set(P.FALL);
+        for (const [hand, s] of [[P.at.rx, -1], [P.at.lx, 1]] as const) {
+          o[hand] = s * 0.07;
+          o[hand + 1] = s > 0 ? 1.78 : 1.6;
+          o[hand + 2] = 0.34;
+        }
+        o[P.at.pitch] = -0.35 - pull * 0.5;
+        o[P.at.rfx + 1] = 0.25 + pull * 0.3;
+        o[P.at.rfx + 2] = 0.35 + pull * 0.2;
+        o[P.at.lfx + 1] = 0.12 + pull * 0.2;
+        o[P.at.lfx + 2] = 0.2;
+        action = 'stem';
+        blend = 0.12;
+        plant = false;
+        break;
+      }
       case 'wall': {
         // The same run, with the wall for a floor.
         const pace = Math.max(6, Math.hypot(speed, p.vy));
-        this.phase = (this.phase + (dt * pace) / P.stride(pace)) % 1;
-        P.gait(o, this.phase, pace, 'armed');
+        this.phase = (this.phase + (dt * pace) / P.bound(pace)) % 1;
+        P.run(o, this.phase, pace);
         if (side) {
           o[P.at.roll] = side * 1.05;
           o[P.at.headZ] = -side * 0.5;
           o[P.at.up] = 0.3;
-          aside = side * 0.4;
+          aside = side * 0.5;
         } else {
           o[P.at.pitch] = -1.25;
           o[P.at.up] = 0.2;
@@ -192,9 +229,19 @@ export class PlayerActor {
             o[P.at.turn] = smooth(-0.1, 1.1, flip) * Math.PI * 2;
             action = 'whirl';
           }
+        } else if (stopping) {
+          P.sample(o, P.CLIPS.halt, this.halt / HALT);
+          action = 'halt';
+          blend = 0.1;
         } else if (speed > 0.6) {
-          this.phase = (this.phase + (dt * speed) / P.stride(speed)) % 1;
-          P.gait(o, this.phase, speed, 'armed');
+          this.phase = (this.phase + (dt * speed) / P.bound(speed)) % 1;
+          P.run(o, this.phase, speed);
+          // Into a start or a new way with the whole body, low and leaning.
+          const push = clamp((speed - this.pace) / Math.max(dt, 0.001) / 40, 0, 1);
+          this.brace = damp(this.brace, Math.max(push, smooth(1.2, 2.6, Math.abs(angleDelta(this.yaw, p.yaw)))), 14, dt);
+          o[P.at.y] -= this.brace * 0.09;
+          o[P.at.z] += this.brace * 0.05;
+          o[P.at.chestX] += this.brace * 0.24;
           action = 'run';
           blend = 0.13;
         } else {
@@ -213,9 +260,12 @@ export class PlayerActor {
         }
     }
     if (w.inCombat) this.fought = true;
+    // How long he has been at a run, which decides whether he has to pull up.
+    this.ran = p.state === 'move' && p.grounded && speed > 0.6 ? (speed > 4 ? this.ran + dt : this.ran) : 0;
+    this.pace = speed;
     this.brush(p, w, dt, speed);
     const fast = clamp((speed - 4.2) / 3.6, 0, 1);
-    this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.035 * fast : p.state === 'fly' ? -turning * 0.12 : p.state === 'ride' ? -turning * 0.2 : 0) - this.lean) * Math.min(1, dt * 8);
+    this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.055 * fast : p.state === 'fly' ? -turning * 0.12 : p.state === 'ride' ? -turning * 0.2 : 0) - this.lean) * Math.min(1, dt * 8);
     o[P.at.roll] += this.lean;
 
     const riding = p.state === 'ride';
@@ -227,6 +277,7 @@ export class PlayerActor {
     this.slope = damp(this.slope, riding && speed > 3 ? clamp(-Math.atan2(p.vy, speed), -0.6, 0.6) * 0.8 : 0, 9, dt);
     f.group.rotation.set(this.slope, this.yaw, 0, 'YXZ');
     this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : action === 'art' && p.t > THROWN ? 'sky' : 'hand', dt, time);
+    f.tuck = damp(f.tuck, action === 'run' ? smooth(2.2, 4.4, speed) : 0, 12, dt);
     f.update(dt, time, action, blend, plant);
     this.tassel.update(dt, this.held === 'hand' || this.held === 'float');
     f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'echo' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);
@@ -320,17 +371,35 @@ function deskGeometry() {
   return join(parts);
 }
 
+/** One metre of red cord with a short blade at its far end, thin because the length is stretched to nine. */
+function dartGeometry() {
+  return join([
+    paint(new THREE.CylinderGeometry(0.012, 0.012, 0.94, 5).rotateX(Math.PI / 2).translate(0, 0, 0.47), '#c9341f'),
+    paint(new THREE.ConeGeometry(0.06, 0.06, 4).rotateX(Math.PI / 2).scale(0.3, 1, 1).translate(0, 0, 0.97), '#d3d9d8'),
+  ]);
+}
+
+/** She sweeps while she waits, and while she talks. */
+function sweeping(o: Float32Array, time: number) {
+  const k = Math.sin(time * 1.7);
+  o[P.at.bx] += k * 0.42;
+  o[P.at.rx] += k * 0.05;
+  o[P.at.chestY] += k * 0.16;
+  o[P.at.by] += Math.max(0, Math.cos(time * 1.7)) * 0.1;
+}
+
 /** Thrown up into the air by a blow. */
 const lifted = (e: Enemy) => e.state === 'lifted';
 
 export class PersonActor {
   readonly figure: Figure;
   private desk: THREE.Mesh | null = null;
+  private dart: THREE.Mesh | null = null;
   private phase = Math.random() * 6;
   private flash = 0;
 
-  constructor(readonly kind: Enemy['kind']) {
-    this.figure = new Figure(kind, OUTFITS[kind], SCALE[kind] ?? 1);
+  constructor(readonly kind: Enemy['kind'], outline = false) {
+    this.figure = new Figure(kind, outline ? { ...OUTFITS[kind], sketch: true } : OUTFITS[kind], SCALE[kind] ?? MASTER_SCALE[kind] ?? 1);
   }
 
   hit() {
@@ -352,16 +421,16 @@ export class PersonActor {
       blend = fade;
     };
     f.draw = -1;
-    const moves = OWN[e.kind]?.[attack] ?? MOVES[attack] ?? MOVES.slash;
-    const ends = ENDS[e.kind];
+    const moves = MASTER_MOVES[e.kind]?.[attack] ?? OWN[e.kind]?.[attack] ?? MOVES[attack] ?? MOVES.slash;
+    const ends = MASTER_ENDS[e.kind] ?? ENDS[e.kind];
     if (e.state === 'windup') {
       const k = e.t / e.windup;
       play(moves[0], k, 0.16);
       if (attack === 'shoot') f.draw = smooth(0.28, 0.7, k);
     } else if (e.state === 'recover') {
       // A cut that runs on into the next keeps its own pace.
-      const { recover } = e.attack!;
-      play(moves[1], e.t / (attack.startsWith('cut') ? Math.max(recover, 0.45) : recover), 0.05);
+      const { recover, next } = e.attack!;
+      play(moves[1], e.t / (next ? Math.max(recover, 0.45) : recover), 0.05);
     } else if (e.state === 'stagger') {
       play('reel', e.t / (REEL[e.kind] ?? 0.9), 0.06);
       if (f.hangs) [o[P.at.bx], o[P.at.by], o[P.at.bz]] = [-0.35, 0.9, 0.3];
@@ -369,8 +438,10 @@ export class PersonActor {
       play('lifted', e.t / 0.6, 0.08);
       o[P.at.turn] = e.t * 1.7;
       plant = false;
+    } else if (kneels(e)) {
+      play('kneel', e.t / 0.9, 0.18);
     } else if (e.state === 'dead') {
-      if (ends) play(ends, e.t / 1.6, 0.2);
+      if (ends) play(ends, e.t / (e.kind in MASTER_ENDS ? YIELD : 1.6), 0.2);
       else play('dead', e.t / 0.9, 0.08);
       plant = false;
     } else if (speed > 0.4 && !ghost) {
@@ -395,6 +466,7 @@ export class PersonActor {
       action = e.alert ? 'ready' : 'stand';
       blend = 0.25;
       breathe(o, time + e.id * 1.7, 1.3);
+      if (e.kind === 'kuzhu') sweeping(o, time);
       if (ghost) {
         // Drifting forward, the ghost leans and lets its arms trail.
         const k = clamp(speed / 5, 0, 1);
@@ -410,7 +482,7 @@ export class PersonActor {
     if (e.state === 'dead' && !ends) f.group.position.y -= Math.max(0, e.t - 1.4) * 0.8 * f.scale;
     this.flash = Math.max(0, this.flash - dt * 7);
     f.material.emissive.setRGB(this.flash * 0.55, this.flash * 0.1, this.flash * 0.05);
-    if (e.kind === 'draft') {
+    if (e.outline) {
       // Filled in for as long as he can be cut.
       f.solid.value = damp(f.solid.value, solid(e) ? 1 : 0, 22, dt);
       f.mesh.castShadow = f.solid.value > 0.5;
@@ -421,9 +493,24 @@ export class PersonActor {
       this.desk.scale.setScalar(Math.max(0.001, smooth(0.9, 1.7, e.t)));
     }
     f.update(dt, time, action, blend, plant);
+    if (e.kind === 'yanjiu') this.fling(e);
+  }
+
+  /** The blade that flies out on its cord and is pulled home. */
+  private fling(e: Enemy) {
+    const out = e.state === 'recover' && e.attack?.name === 'cord' ? smooth(0, 0.12, e.t) * smooth(0.36, 0.22, e.t) : 0;
+    if (out > 0 && !this.dart) this.figure.group.add((this.dart = new THREE.Mesh(dartGeometry(), inkMaterial({ vertexColors: true, wash: 0.1 }))));
+    if (!this.dart) return;
+    this.dart.visible = out > 0.02;
+    // The blade is drawn at the end of a cord one metre long, which is then stretched.
+    const s = this.figure.scale;
+    this.dart.position.set(-0.04, 1.2, 0.8).multiplyScalar(s);
+    this.dart.scale.set(1, 1, Math.max(0.01, out * (e.attack?.size ?? 9) - 0.8 * s));
   }
 
   dispose() {
+    this.dart?.geometry.dispose();
+    (this.dart?.material as THREE.Material | undefined)?.dispose();
     this.desk?.geometry.dispose();
     (this.desk?.material as THREE.Material | undefined)?.dispose();
     this.figure.dispose();
@@ -477,25 +564,44 @@ export class CreatureActor {
 }
 
 type EnemyActor = PersonActor | WolfActor | CreatureActor;
-export const actorFor = (kind: Enemy['kind']): EnemyActor =>
-  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' || kind === 'blot' || kind === 'droplet' ? new CreatureActor(kind) : new PersonActor(kind);
+export const actorFor = (kind: Enemy['kind'], outline = false): EnemyActor =>
+  kind === 'wolf' ? new WolfActor() : kind === 'moth' || kind === 'husk' || kind === 'blot' || kind === 'droplet' ? new CreatureActor(kind) : new PersonActor(kind, outline);
 export const bodyOf = (a: EnemyActor) => (a instanceof WolfActor ? a.wolf : a instanceof CreatureActor ? a.body : a.figure);
+
+/** Beasts and blots under the outline rule: the same body, drawn in charcoal until it can be cut. */
+class Sketch {
+  private readonly full = { value: 0 };
+  private readonly line = charcoalMaterial(this.full);
+  constructor(private readonly body: { mesh: THREE.SkinnedMesh; material: THREE.Material }) {
+    body.mesh.material = this.line;
+  }
+  update(e: Enemy, dt: number) {
+    this.full.value = damp(this.full.value, solid(e) ? 1 : 0, 22, dt);
+    const there = this.full.value > 0.97;
+    this.body.mesh.material = there ? this.body.material : this.line;
+    this.body.mesh.castShadow = this.full.value > 0.5;
+  }
+  dispose() {
+    this.line.dispose();
+  }
+}
 
 /** Every living thing on screen, kept in step with the simulation. */
 export class Actors {
   readonly group = new THREE.Group();
   readonly player = new PlayerActor();
   private readonly enemies = new Map<number, EnemyActor>();
-  private readonly people: { figure: Figure; id: string; yaw: number; met: number }[] = [];
+  private readonly sketches = new Map<number, Sketch>();
+  private readonly people: { figure: Figure; id: string; name: string; yaw: number; met: number }[] = [];
 
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
-    for (const n of w.region.npcs) {
-      const figure = new Figure(n.look ?? n.id, OUTFITS[n.look ?? n.id]);
-      figure.group.position.set(n.x, w.floor(n.x, n.z, 20), n.z);
+    for (const n of [...w.region.npcs, ...w.masters]) {
+      const figure = new Figure(n.look ?? n.id, OUTFITS[n.look ?? n.id], MASTER_SCALE[n.id] ?? 1);
+      figure.group.position.set(n.x, w.floor(n.x, n.z, 99), n.z);
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
-      this.people.push({ figure, id: n.look ?? n.id, yaw: n.yaw, met: 9 });
+      this.people.push({ figure, id: n.look ?? n.id, name: n.id, yaw: n.yaw, met: 9 });
     }
   }
 
@@ -518,13 +624,15 @@ export class Actors {
       seen.add(e.id);
       let a = this.enemies.get(e.id);
       if (!a) {
-        a = actorFor(e.kind);
+        a = actorFor(e.kind, e.outline);
+        if (e.outline && !(a instanceof PersonActor)) this.sketches.set(e.id, new Sketch(bodyOf(a)));
         this.enemies.set(e.id, a);
         this.group.add(bodyOf(a).group);
       }
       if (a instanceof PersonActor) a.figure.distant = d > 45;
       // They slow down with the world, and the hero does not.
       a.update(e, dt * this.w.pace, time);
+      this.sketches.get(e.id)?.update(e, dt);
     }
     for (const [id, a] of this.enemies) {
       if (seen.has(id)) continue;
@@ -532,23 +640,35 @@ export class Actors {
       this.group.remove(g.group);
       (a instanceof PersonActor ? a : g).dispose();
       this.enemies.delete(id);
+      this.sketches.get(id)?.dispose();
+      this.sketches.delete(id);
     }
     for (const n of this.people) {
       const g = n.figure.group;
       const d = Math.hypot(g.position.x - p.x, g.position.z - p.z);
-      g.visible = d < 90;
+      // Whoever crosses swords is drawn as the one who fights.
+      g.visible = d < 90 && n.id !== this.w.duel?.master.id;
       if (!g.visible) continue;
-      const want = d < 6 ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
+      const want = d < 6 || (d < 13 && amazed(this.w, n.name)) ? Math.atan2(p.x - g.position.x, p.z - g.position.z) : n.yaw;
       g.rotation.y = dampAngle(g.rotation.y, want, 3, dt);
       n.figure.distant = d > 45;
       const o = n.figure.target;
       o.set(P.STAND[n.id] ?? P.RELAX);
       breathe(o, time + n.yaw * 3, 1);
+      if (n.id === 'kuzhu') sweeping(o, time);
       o[P.at.headX] += Math.sin(time * 0.9 + n.yaw * 3) * 0.05;
       // Whoever has a hand free greets a guest, once each visit.
       n.met = d > 9 ? -1 : n.met < 0 ? (d < 4.5 ? 0 : -1) : n.met + dt;
-      const greets = n.met >= 0.35 && n.met < 1.7 && !OUTFITS[n.id].weapon;
+      // Someone who has come up a tier is seen from farther off, and is bowed to for longer.
+      const awe = d < 13 && !OUTFITS[n.id].weapon && amazed(this.w, n.name);
+      const greets = awe || (n.met >= 0.35 && n.met < 1.7 && !OUTFITS[n.id].weapon);
       if (greets) o.set(P.SALUTE);
+      if (awe) {
+        // Down over the joined hands, and slowly up again.
+        const k = 0.5 + 0.5 * Math.sin(time * 1.5 + n.yaw * 3);
+        o[P.at.chestX] += 0.25 + k * 0.4;
+        o[P.at.headX] += 0.15 + k * 0.2;
+      }
       n.figure.update(dt, time, greets ? 'salute' : 'stand', 0.3, true);
     }
   }
