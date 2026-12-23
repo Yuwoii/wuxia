@@ -16,7 +16,8 @@ the CSV files. Ranks count from 0. In `checks.json`, `place` counts everything f
 | File | One row is |
 |---|---|
 | `ranks.csv` | one of 600 ranks: its names, might, and the insight it takes to leave it (`Need`, -1 at the top) |
-| `journey.csv` | a chapter between tier 3 and the ending. **Written by hand, a plan full of guesses**, read by `tools/journey.ts` and not by a game. See `docs/JOURNEY.md` |
+| `pace.csv` | how many minutes a tier is meant to take in Unreal, and what is new in it. A plan too, by hand |
+| `journey.csv` | a place or chapter on the way to the ending. **Written by hand, a plan full of guesses**, read by `tools/journey.ts` and not by a game. See `docs/JOURNEY.md` |
 | `tiers.csv`, `realms.csv` | a tier of the ladder; a realm, with health, qi, power, speeds and the rank that opens it |
 | `vessels.csv` | one of eight vessels: what one point, ten, 25, and 25 on the circuit give |
 | `ways.csv` | one of twelve options, three for each of four moves. Its numbers are in `rules.json` under `ways` |
