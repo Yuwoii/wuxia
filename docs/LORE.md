@@ -6,6 +6,23 @@ How to write names and texts: [WRITING.md](WRITING.md).
 
 This is what the world is, why it is that way, and how to add to it. The texts themselves live in `src/lore/`.
 
+## The title
+
+**Jiansheng: Path to Eternity**, 《劍聖：永恆之路》. phish on 2026-12-23: "jiansheng: path to eternity working title for now". It replaces *The Unpainted Peak* 未竟峰,
+which phish does not like. The browser game is on hold and keeps the old name.
+
+- **劍聖 jiànshèng** is the sword saint, the usual word for the greatest swordsman of an age. **劍蛇 jiànshé** is the sword snake. phish wants the play on the
+  two, because a novel about a snake is what started this game.
+- **How well it works.** In pinyin only *-ng* separates them. In speech the tone differs too: *shèng* falls and *shé* rises. So it is a near miss that somebody
+  can mishear or miswrite, and not a pun that a Chinese player hears at once. The game has to show the second word once for the joke to land.
+- **Sword snakes are real.** 劍蛇 is the Chinese name of *Sibynophis*, a genus of small snakes without venom. The Chinese species is 黑頭劍蛇.
+- **永恆之路** begins with 永, the character that all sword practice in this world comes from, and tier 20 is 永恆至尊, Eternal Sovereign. So the path to eternity is
+  the climb and the one word at the same time.
+- **On a logo:** 劍聖 large and 永恆之路 small. Traditional characters, as everywhere. On screens the title is in English letters.
+- 劍聖 and 永恆之路 are ordinary words. One quick search found no game with the whole title. That is no trademark check, which a release needs.
+
+*Open:* how much of the painted scroll below stays under this title. phish is being asked. Until then it stands as it is.
+
 ## The idea: the world is a painted scroll
 
 Everything Chinese in the game grows from one root: the world is a painted handscroll, 《萬里無款圖》,
