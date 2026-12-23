@@ -14,6 +14,8 @@ import { MOODS, moodUniforms, type Mood } from './mood';
 import { Meadow } from './meadow';
 import { Mirror } from './mirror';
 import { boulder, box, column, join, limb, paint } from './shapes';
+import { doubleDoor, incenseBurner, lattice, LATTICES, lion, roofTrim } from './craft';
+import { ginkgoGeometry, mapleGeometry, persimmonGeometry, plumGeometry } from './trees';
 import { villageProps } from './village';
 import { Winter } from './winter';
 
@@ -394,46 +396,18 @@ function pineGeometry(seed: number, full: boolean, needles: string) {
   return join(parts);
 }
 
-function plumGeometry(seed: number, [dark, middle, pale]: Mood['blossom'], thick: number) {
-  const rng = makeRng(seed);
-  const parts: THREE.BufferGeometry[] = [];
-  const grow = (p: THREE.Vector3, dir: THREE.Vector3, r: number, len: number, depth: number) => {
-    const q = p.clone().addScaledVector(dir, len);
-    parts.push(paint(limb(p, q, r, r * 0.68, 5), '#3c3230'));
-    if (depth <= 1) {
-      // Blossom is dabbed on: small round touches that face every way and are lit as one cloud.
-      for (let i = 0; i < 12 * thick; i++) {
-        const r1 = (0.075 + rng() * 0.075) * Math.sqrt(thick);
-        const b = new THREE.CircleGeometry(r1, 5).rotateX(rng() * 3.1).rotateY(rng() * 6.28).toNonIndexed();
-        b.translate(q.x + (rng() - 0.5) * 0.95, q.y + (rng() - 0.4) * 0.6, q.z + (rng() - 0.5) * 0.95);
-        const up = new Float32Array(b.attributes.position.count * 3);
-        for (let k = 1; k < up.length; k += 3) up[k] = 1;
-        b.setAttribute('normal', new THREE.BufferAttribute(up, 3));
-        const deep = rng();
-        const k = 0.9 + rng() * 0.2;
-        parts.push(paint(b, deep < 0.16 ? dark : deep < 0.5 ? middle : pale, () => k));
-      }
-    }
-    if (!depth) return;
-    const n = depth > 2 ? 3 : 2;
-    for (let i = 0; i < n; i++) grow(q, dir.clone().add(new THREE.Vector3((rng() - 0.5) * 1.7, rng() * 0.45, (rng() - 0.5) * 1.7)).normalize(), r * 0.66, len * 0.76, depth - 1);
-  };
-  grow(new THREE.Vector3(0, -0.3, 0), new THREE.Vector3(0.15, 1, 0.1).normalize(), 0.2, 1.35, 4);
-  return join(parts);
-}
-
-function roofGeometry(w: number, d: number, eave: number, ridge: number) {
+function roofGeometry(w: number, d: number, eave: number, ridge: number, fine: boolean) {
   // Sags a little between ridge and eave, and lifts at the corners.
   const nx = 14;
   const nz = 12;
   const g = new THREE.PlaneGeometry(w, d, nx, nz).rotateX(-Math.PI / 2);
   const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const u = Math.abs(p.getX(i)) / (w / 2);
-    const v = Math.abs(p.getZ(i)) / (d / 2);
-    const lift = Math.pow(u, 5) * Math.pow(v, 2) * 0.7 + Math.pow(v, 6) * 0.18;
-    p.setY(i, lerp(ridge, eave, v) - Math.sin(v * Math.PI) * 0.16 + lift);
-  }
+  const top = (x: number, z: number) => {
+    const u = Math.abs(x) / (w / 2);
+    const v = Math.abs(z) / (d / 2);
+    return lerp(ridge, eave, v) - Math.sin(v * Math.PI) * 0.16 + Math.pow(u, 5) * Math.pow(v, 2) * 0.7 + Math.pow(v, 6) * 0.18;
+  };
+  for (let i = 0; i < p.count; i++) p.setY(i, top(p.getX(i), p.getZ(i)));
   g.computeVertexNormals();
   const under = g.clone();
   const up = under.attributes.position;
@@ -446,11 +420,11 @@ function roofGeometry(w: number, d: number, eave: number, ridge: number) {
   }
   under.computeVertexNormals();
   const parts = [
-    paint(g, '#4d5157', (x, _y, z) => 0.86 + 0.24 * Math.abs(Math.sin(x * 4.2)) + (Math.abs(z) < 0.4 ? -0.15 : 0)),
+    paint(g, '#4d5157', (x, _y, z) => (fine ? 0.8 : 0.86 + 0.24 * Math.abs(Math.sin(x * 4.2))) + (Math.abs(z) < 0.4 ? -0.15 : 0)),
     paint(under, '#4a3a30'),
     paint(box(w * 0.98, 0.32, 0.34, 0, ridge + 0.12, 0), '#33363b'),
   ];
-  for (const s of [-1, 1]) parts.push(paint(box(0.34, 0.62, 0.3, s * w * 0.485, ridge + 0.36, 0), '#33363b'));
+  parts.push(...roofTrim(w, d, ridge, top, fine));
   // Gable ends.
   for (const s of [-1, 1]) {
     const x = s * (w / 2 - 0.75);
@@ -465,7 +439,7 @@ function roofGeometry(w: number, d: number, eave: number, ridge: number) {
   return parts;
 }
 
-function houseGeometry(b: Building, lit: boolean) {
+function houseGeometry(b: Building, lit: boolean, fine: boolean) {
   const parts: THREE.BufferGeometry[] = [];
   const w = b.w - 1.5;
   const d = b.d - 1.6;
@@ -478,6 +452,7 @@ function houseGeometry(b: Building, lit: boolean) {
     for (const s of [-1, 1]) parts.push(paint(box(0.26, b.eave + 0.15, 0.26, -w / 2 + (i / posts) * w, b.eave / 2, s * (d / 2 + 0.06)), wood));
   }
   const floors = b.kind === 'inn' ? 2 : 1;
+  const pattern = b.kind === 'inn' ? LATTICES.ice : noise(b.x, b.z) > 0.5 ? LATTICES.lamp : LATTICES.steps;
   const high = b.eave / floors;
   for (let f = 0; f < floors; f++) {
     for (const s of [-1, 1]) {
@@ -485,13 +460,13 @@ function houseGeometry(b: Building, lit: boolean) {
       for (let i = 0; i < posts; i++) {
         const x = -w / 2 + ((i + 0.5) / posts) * w;
         const door = f === 0 && s === 1 && i === Math.floor(posts / 2);
-        if (door) parts.push(paint(box(1.3, 2.2, 0.12, x, 1.4, d / 2 + 0.05), '#6e3a2a'));
+        if (door) parts.push(...doubleDoor(x, 0.3, d / 2 + 0.05, 1.3, 2.2, fine));
         else {
           const y = f * high + high * 0.56;
           const glowing = lit && noise(b.x + i * 3.1 + f * 7, b.z + s * 5) > 0.42;
-          parts.push(paint(box(1.25, 1, 0.1, x, y, s * (d / 2 + 0.03)), glowing ? '#f0a04a' : '#b9a884', () => (glowing ? 2.1 : 1)));
-          for (const o of [-0.4, 0, 0.4]) parts.push(paint(box(0.06, 1, 0.16, x + o, y, s * (d / 2 + 0.05)), wood));
-          for (const o of [-0.5, 0, 0.5]) parts.push(paint(box(1.3, 0.06, 0.16, x, y + o, s * (d / 2 + 0.05)), wood));
+          parts.push(paint(box(1.56, 1.26, 0.1, x, y, s * (d / 2 + 0.03)), wood));
+          parts.push(paint(box(1.42, 1.12, 0.1, x, y, s * (d / 2 + 0.045)), glowing ? '#f0a04a' : '#c3b28e', () => (glowing ? 2.1 : 1)));
+          parts.push(lattice(pattern, x, y, s * (d / 2 + 0.11), 1.42, 1.12, s, wood));
         }
       }
     }
@@ -504,7 +479,7 @@ function houseGeometry(b: Building, lit: boolean) {
     parts.push(paint(new THREE.SphereGeometry(0.27, 8, 6).scale(1, 1.15, 1).translate(s * 1.25 , 2.35, d / 2 + 0.45), lit ? '#e0552c' : '#c9341f', () => (lit ? 2.2 : 1)));
     parts.push(paint(box(0.04, 0.5, 0.04, s * 1.25, 2.8, d / 2 + 0.45), '#2a2422'));
   }
-  parts.push(...roofGeometry(b.w, b.d, b.eave, b.ridge));
+  parts.push(...roofGeometry(b.w, b.d, b.eave, b.ridge, fine));
   return join(parts);
 }
 
@@ -555,7 +530,7 @@ function gateWriting(front: Writing, back: Writing) {
  * A paifang: two pillars held between drum stones, painted beams, brackets that step outwards, and three roofs.
  * The middle of the way through stays as wide as ever.
  */
-function gateGeometry() {
+function gateGeometry(fine: boolean) {
   const parts: THREE.BufferGeometry[] = [];
   const red = '#8c3324';
   const stone = '#a39e92';
@@ -602,7 +577,7 @@ function gateGeometry() {
   };
   brackets(6.6, 5.95, 9);
   const roof = (w: number, d: number, eave: number, ridge: number, x: number) => {
-    for (const g of roofGeometry(w, d, eave, ridge)) parts.push(g.index ? g.toNonIndexed().translate(x, 0, 0) : g.translate(x, 0, 0));
+    for (const g of roofGeometry(w, d, eave, ridge, fine)) parts.push(g.index ? g.toNonIndexed().translate(x, 0, 0) : g.translate(x, 0, 0));
   };
   for (const s of [-1, 1]) roof(3.9, 2.3, 6.42, 7.1, s * 3.15);
   parts.push(paint(box(3.1, 0.75, 0.3, 0, 6.85, 0), red));
@@ -612,16 +587,20 @@ function gateGeometry() {
   return join(parts);
 }
 
-function steleGeometry() {
+function steleGeometry(fine: boolean) {
   const parts = [
     paint(new THREE.CylinderGeometry(3.4, 3.7, 0.35, 20).translate(0, 0.02, 0), '#a09b8e'),
     paint(new THREE.CylinderGeometry(2.5, 2.7, 0.25, 20).translate(0, 0.24, 0), '#b2ac9d'),
   ];
-  for (let i = 0; i < 6; i++) {
+  // Rough stones at the back and the sides. The front is open.
+  for (let i = 1; i < 5; i++) {
     const a = (i / 6) * Math.PI * 2 + 0.52;
     const g = boulder(1, i * 7, 0.3).scale(0.34, 1.1 + (i % 3) * 0.3, 0.34).translate(Math.sin(a) * 5, 0.6, Math.cos(a) * 5);
     parts.push(paint(g, '#8b877d'));
   }
+  // Lions either side of the stone and a burner before it, well short of where people sit.
+  for (const s of [-1, 1]) for (const g of lion(s > 0, fine)) parts.push(g.rotateY(-s * 0.12).translate(s * 1.95, 0.34, -0.75));
+  for (const g of incenseBurner(fine)) parts.push(g.translate(0, 0.36, 0.2));
   return join(parts);
 }
 
@@ -692,7 +671,10 @@ export class Scenery {
   readonly water: THREE.Group;
   private readonly peakUniforms = { ...shared, uFloor: { value: PEAK.r + 6 }, uDone: { value: 0 } };
 
+  private readonly fine: boolean;
+
   constructor(private readonly w: World, detail: number) {
+    this.fine = detail >= 1;
     const t = w.terrain;
     const valley = w.region.id === 'valley';
     this.mood = MOODS[w.region.id];
@@ -740,7 +722,7 @@ export class Scenery {
     const lit = this.mood.dusk;
     const snow = this.w.region.id === 'inkstone';
     const m = inkMaterial({ vertexColors: true, wash: 0.26, snow });
-    const houses = new THREE.Mesh(join(buildings.map((b) => houseGeometry(b, lit).rotateY(b.yaw).translate(b.x, b.base, b.z))), m);
+    const houses = new THREE.Mesh(join(buildings.map((b) => houseGeometry(b, lit, this.fine).rotateY(b.yaw).translate(b.x, b.base, b.z))), m);
     houses.castShadow = houses.receiveShadow = true;
     this.group.add(houses, villageProps(t, props, lit, snow));
     const lamps: THREE.Vector3[] = [];
@@ -754,7 +736,7 @@ export class Scenery {
 
   private addLanding(t: Terrain) {
     const m = inkMaterial({ vertexColors: true, wash: 0.26 });
-    const gate = gateGeometry();
+    const gate = gateGeometry(this.fine);
     for (const { x, z, yaw, front, back } of GATES) {
       const { text, planks } = gateWriting(front, back);
       const mesh = new THREE.Mesh(join([gate, ...planks]), m);
@@ -828,7 +810,9 @@ export class Scenery {
     const tufts = new Scatter(tuftGeometry(), blade, 78);
     const pines = [21, 22, 23].map((s) => new Scatter(pineGeometry(s, full, mood.needles), wood, 330, true));
     const petal = inkMaterial({ vertexColors: true, wind: 0.16, wash: 0.2, side: THREE.DoubleSide });
-    const plums = [31, 32].map((s) => new Scatter(plumGeometry(s, mood.blossom, valley || winter ? 1 : full ? 2.2 : 1.3), petal, 200, true));
+    const plums = [31, 32].map((s) => new Scatter(valley || winter ? plumGeometry(s, mood.blossom, full) : mapleGeometry(s, mood.blossom, full ? 2.2 : 1.3), petal, 200, true));
+    // Among the maples of the gorge stand a few yellow ginkgos, and by the houses persimmons.
+    const others = valley || winter ? [] : [ginkgoGeometry(51, full), persimmonGeometry(52, full)].map((g) => new Scatter(g, petal, 200, true));
     const rocks = [1, 2].map((s) => new Scatter(boulder(full ? 2 : 1, s * 11), stone, 200, true));
     const bamboo = [41, 42, 43].map((s) => new Scatter(bambooGeometry(s, full), leaf, 190, full));
     const clear = (x: number, z: number, r: number) =>
@@ -859,7 +843,7 @@ export class Scenery {
       else if (forest < 0.15 && rng() < 0.55) {
         const s = 0.9 + rng() * 0.9;
         // Autumn: most of the wood is maple.
-        if (!valley && rng() < (winter ? 0.12 : 0.72)) plums[i % 2].add(x, y, z, rng() * 6.28, s * 1.25);
+        if (!valley && rng() < (winter ? 0.12 : 0.72)) (others.length && i % 6 === 1 ? others[0] : others.length && i % 13 === 2 ? others[1] : plums[i % 2]).add(x, y, z, rng() * 6.28, s * 1.25);
         else pines[i % 3].add(x, y, z, rng() * 6.28, s);
       }
     }
@@ -881,7 +865,7 @@ export class Scenery {
       }
     }
     const plumAt: [number, number][] = winter ? [[-8, 158], [-28, 120], [-2, 172], [-30, -160], [2, -164], [-52, -160]] : !valley ? [[-37, TOWN.z + 4], [-21, TOWN.z - 14], [-66, TOWN.z + 8], [2, TOWN.z + 6], [17, 113], [14, 98]] : [[-6, 176], [9, 160], [-22, 188], [26, 190], [-80, 40], [-98, 44], [-80, 58], [ISLAND.x - 9, ISLAND.z - 6], [ISLAND.x + 6, ISLAND.z + 10], [-36, 128]];
-    plumAt.forEach(([x, z], i) => plums[i % 2].add(x, t.height(x, z), z, i * 1.9, 1 + (i % 3) * 0.18));
+    plumAt.forEach(([x, z], i) => (others.length && i !== 3 ? others[i === 1 ? 0 : 1] : plums[i % 2]).add(x, t.height(x, z), z, i * 1.9, 1 + (i % 3) * 0.18));
     if (valley) plums[0].add(-31, 50.5, -121, 1, 1.1);
     // Tall reeds in the shallows, and grass on the cliff tops.
     const reeds = makeRng(12);
@@ -916,15 +900,29 @@ export class Scenery {
       if (Math.abs(x) > 250) continue;
       rocks[i % 2].add(x, Math.min(t.height(x, z), 0.2), z, rng() * 6.28, 0.5 + rng() * 1.4, 0.4 + rng() * 0.8, 0.5 + rng());
     }
-    for (const s of [tufts, ...pines, ...plums, ...rocks, ...bamboo]) s.build(this.group, this.chunks);
+    for (const s of [tufts, ...pines, ...plums, ...others, ...rocks, ...bamboo]) s.build(this.group, this.chunks);
   }
 
   private addShrines(t: Terrain) {
-    const base = steleGeometry();
+    const base = steleGeometry(this.fine);
     const stone = steleStone();
     const m = inkMaterial({ vertexColors: true });
     const sm = inkMaterial({ color: '#7f7c75', strokes: 0.4 });
+    // Smoke from the incense, as one thin wandering line of thinned ink.
+    const wisp = mergeGeometries([0, Math.PI / 2].map((a) => new THREE.PlaneGeometry(1.5, 3.4, 1, 1).translate(0, 1.7, 0).rotateY(a + 0.4)))!;
+    const smokeMaterial = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ...shared },
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec2 vUv; uniform sampler2D uNoise; uniform float uTime;
+        void main() { float h = vUv.y;
+        float bend = (texture2D(uNoise, vec2(0.13, h * 0.22 - uTime * 0.035)).r - 0.5) * h * 1.1 + sin(h * 9.0 - uTime * 1.3) * 0.05 * h;
+        float d = abs(vUv.x - 0.5 - bend * 0.6), wide = 0.008 + h * 0.07;
+        float a = smoothstep(wide, 0.0, d) * (1.0 - h) * smoothstep(0.0, 0.04, h) * (0.45 / (1.0 + h * 2.0));
+        gl_FragColor = vec4(vec3(0.62, 0.61, 0.6), a); }`,
+    });
     this.w.region.shrines.forEach((s) => {
+      const smoke = new THREE.Mesh(wisp, smokeMaterial);
+      smoke.position.set(0, 1.66, 0.2);
       const y = s.top ?? t.height(s.x, s.z);
       const g = new THREE.Group();
       g.position.set(s.x, y, s.z);
@@ -946,6 +944,7 @@ export class Scenery {
         }),
       );
       halo.visible = false;
+      if (this.fine) g.add(smoke);
       this.halos.push(halo);
       g.add(a, b, mark, halo);
       this.group.add(g);

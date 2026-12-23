@@ -177,6 +177,23 @@ export function inkMaterial(o: InkOptions = {}) {
   return m;
 }
 
+/**
+ * Light and smoke laid over the scene must leave its alpha alone, because the line pass reads there where grass is.
+ * Otherwise every blade under a pool of lamplight gets a black root.
+ */
+export function keepMask(root: THREE.Object3D) {
+  root.traverse((o) => {
+    for (const m of [(o as THREE.Mesh).material ?? []].flat()) {
+      if (!m.transparent || m.depthWrite || (m.blending !== THREE.AdditiveBlending && m.blending !== THREE.NormalBlending)) continue;
+      m.blendSrc = THREE.SrcAlphaFactor;
+      m.blendDst = m.blending === THREE.AdditiveBlending ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor;
+      m.blendSrcAlpha = THREE.ZeroFactor;
+      m.blendDstAlpha = THREE.OneFactor;
+      m.blending = THREE.CustomBlending;
+    }
+  });
+}
+
 const quadVertex = /* glsl */ `
   varying vec2 vUv;
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
@@ -293,7 +310,7 @@ export class InkPass {
               // Grass has no alpha, and asks for no lines.
               vec2 o = px * w;
               float firm = min(min(painted.a, texture2D(tColor, at).a), min(min(texture2D(tColor, at + vec2(o.x, 0.0)).a, texture2D(tColor, at - vec2(o.x, 0.0)).a), min(texture2D(tColor, at + vec2(0.0, o.y)).a, texture2D(tColor, at - vec2(0.0, o.y)).a)));
-              edge *= firm;
+              edge *= smoothstep(0.7, 1.0, firm);
               float pool = pooling(cutUv, here, fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584))))) * (0.25 + 0.75 * painted.a) * exp(-here * 0.014) * step(here, uFar * 0.9);
               color *= mix(vec3(1.0), vec3(0.3, 0.32, 0.38), clamp(pool * (0.9 + 0.4 * dry), 0.0, 0.7));
             #endif
