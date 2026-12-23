@@ -68,7 +68,7 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     <div class="flow big"><i style="transform:scaleX(${w.rankFill})"></i></div>
     <p class="next">${what}${next && !w.gateReady ? ` <small>Insight ${count(p.insight)} of ${count(need(p.rank))}</small>` : ''}</p>
     <h3>Twenty tiers ${zh('二十階')}</h3>
-    <p>${TREASURES[treasure].says} Your aura is ${INKS[tier % 5].name} ink ${zh(INKS[tier % 5].han)}. Every tier is ten times the might of the one below.</p>
+    <p>${TREASURES[treasure].says} This tier is ${INKS[tier % 5].name} ink ${zh(INKS[tier % 5].han)}. Every tier is ten times the might of the one below.</p>
     <div class="tiers">${chips}</div>
     <h3>Eight vessels ${zh(WORDS.vessels)}</h3>
     <p>Every level gives a point. <strong>${w.points} to spend.</strong> Taking them back is free.</p>
