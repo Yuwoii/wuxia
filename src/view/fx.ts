@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { PaintedBridges } from './painted';
 import { clamp, makeRng, smooth } from '../sim/math';
+import { COMBO } from '../sim/tuning';
 import type { Shot, Strike } from '../sim/types';
 import type { World } from '../sim/world';
 import { swordGeometry } from './figure';
@@ -147,8 +148,10 @@ class Sweep {
     return this.life > 0;
   }
 
-  start(seconds: number, color: THREE.Color, turn = 1) {
-    this.life = this.max = seconds;
+  /** After `wait` seconds the stroke is drawn, in this many. */
+  start(seconds: number, color: THREE.Color, turn = 1, wait = 0) {
+    this.max = seconds;
+    this.life = seconds + wait;
     this.u.uColor.value.copy(color);
     this.u.uSeed.value = rand();
     this.u.uTurn.value = turn;
@@ -159,7 +162,7 @@ class Sweep {
   update(dt: number) {
     if (this.life <= 0) return;
     this.life -= dt;
-    this.u.uAge.value = 1 - this.life / this.max;
+    this.u.uAge.value = Math.max(0, 1 - this.life / this.max);
     if (this.life <= 0) this.mesh.visible = false;
   }
 }
@@ -320,6 +323,7 @@ export class Effects {
   shake = 0;
   flash = 0;
   private readonly cuts: Sweep[] = [];
+  private readonly thrusts: Sweep[] = [];
   private readonly rings: Sweep[] = [];
   private readonly foeCuts: Sweep[] = [];
   private readonly marks: Mark[] = [];
@@ -339,6 +343,8 @@ export class Effects {
       }
     };
     pool(this.cuts, 5, arcGeometry(3.3, 1.15, 2.9));
+    // One long stroke straight ahead.
+    pool(this.thrusts, 2, new THREE.PlaneGeometry(6, 0.55).rotateX(-Math.PI / 2).rotateY(-Math.PI / 2).translate(0, 0, 2.6));
     pool(this.foeCuts, 6, arcGeometry(1, 0.35, 1));
     pool(this.rings, 5, arcGeometry(6.28, 0.62, 1));
     for (let i = 0; i < 26; i++) {
@@ -402,6 +408,27 @@ export class Effects {
     for (const e of w.events) {
       switch (e.type) {
         case 'swing': {
+          if (e.combo === 4) {
+            // A flat stroke and an upright one, along the blade, from where the thrust ends.
+            const on = 1.7;
+            this.thrusts.forEach((s, i) => {
+              s.mesh.position.set(p.x + Math.sin(p.yaw) * on, p.y + 1.1, p.z + Math.cos(p.yaw) * on);
+              s.mesh.rotation.set(0, p.yaw, (i * Math.PI) / 2, 'YXZ');
+              s.start(0.42, INK, 1, COMBO[e.combo].hit - 0.05);
+            });
+            break;
+          }
+          if (e.combo === 3) {
+            // Two half rings, one after the other, make the whole turn.
+            for (const half of [0, 1]) {
+              const s = this.free(this.cuts);
+              s.mesh.position.set(p.x + Math.sin(p.yaw), p.y + 1.35, p.z + Math.cos(p.yaw));
+              s.mesh.rotation.set(0.06, p.yaw + Math.PI * half + 0.4, half ? 0.12 : -0.12, 'YXZ');
+              s.mesh.scale.setScalar(1.15);
+              s.start(0.4, INK, 1, 0.12 + half * 0.09);
+            }
+            break;
+          }
           const s = this.free(this.cuts);
           const tilt = [[-0.42, 0.12], [-0.3, -0.1], [0.05, 0]][e.combo];
           s.mesh.position.set(p.x, p.y + [1.15, 1.2, 1][e.combo], p.z);
@@ -563,7 +590,7 @@ export class Effects {
     if (p.sprinting && p.grounded && !p.onWater && rand() < dt * 9) this.mist(p.x, p.y, p.z, 1, PAPER, 0.7, 0.5);
     this.painted.update();
     this.drops.update(dt);
-    for (const s of [...this.cuts, ...this.rings, ...this.foeCuts]) s.update(dt);
+    for (const s of [...this.cuts, ...this.thrusts, ...this.rings, ...this.foeCuts]) s.update(dt);
     for (const b of this.bolts) b.update(dt);
     this.shake = Math.max(0, this.shake - dt * 1.9);
     this.flash = Math.max(0, this.flash - dt * 2.4);
