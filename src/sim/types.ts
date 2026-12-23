@@ -94,6 +94,8 @@ export interface Player {
   guarding: boolean;
   /** Seconds that the settings add to the moment for a deflection. */
   ease: number;
+  /** Seconds that the sword stays still because someone has just knelt before it. */
+  stay: number;
   /** Seconds until a guard raised out of a cut lets the sword go again. */
   weave: number;
   /** The form that comes next if that guard throws a blow back, and the seconds left for it. */
@@ -183,6 +185,10 @@ export interface Enemy {
   leap?: { x: number; z: number; toX: number; toZ: number };
   /** Has given up and is on the way out, and then is out of the picture. */
   leaving?: boolean;
+  /** Was the last standing of a band when he gave up, and waits a while for an answer. */
+  last?: boolean;
+  /** Why he begs, for whoever decides what comes of it. */
+  why?: string;
   gone?: boolean;
   /** Which way the host's foe faces, for the copy of it in a guest's world. */
   face?: number;
@@ -237,7 +243,7 @@ export interface Painted {
 
 export type GameEvent =
   | { type: 'swing'; combo: number }
-  | { type: 'hit'; x: number; y: number; z: number; damage: number; /** Damage in the might of the ladder. */ shown: number; heavy: boolean; enemy: number; killed: boolean }
+  | { type: 'hit'; x: number; y: number; z: number; damage: number; /** Damage in the might of the ladder. */ shown: number; heavy: boolean; enemy: number; killed: boolean; by: Player }
   | { type: 'pass'; enemy: number }
   | { type: 'shadow'; x: number; y: number; z: number; yaw: number; enemy: number }
   | { type: 'flash'; x: number; y: number; z: number; toX: number; toY: number; toZ: number }
@@ -270,7 +276,7 @@ export type GameEvent =
   | { type: 'bossStart' } | { type: 'bossPhase'; phase: number } | { type: 'bossDown' }
   | { type: 'talk'; name: string; han: string; lines: string[] }
   | { type: 'read'; id: string; first: boolean }
-  | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'stem'; stem: number } | { type: 'fling'; stem: number } | { type: 'yield'; enemy: number; text: string } | { type: 'spared'; enemy: number; text: string }
+  | { type: 'notice'; text: string } | { type: 'swift' } | { type: 'stem'; stem: number } | { type: 'fling'; stem: number } | { type: 'yield'; enemy: number; text: string } | { type: 'waited'; enemy: number } | { type: 'spared'; enemy: number; by: Player; text: string }
   | { type: 'depart'; to: Region['id'] } | { type: 'travel'; region: Region['id'] }
   | { type: 'beacon'; id: number; x: number; y: number; z: number }
   | { type: 'died' } | { type: 'respawn' };

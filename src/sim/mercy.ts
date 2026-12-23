@@ -5,7 +5,7 @@ import { place, PER_TIER } from './cultivation';
 import type { EnemyKind } from './level';
 import { angleDelta, dampAngle, dist2, yawTo } from './math';
 import { ENEMIES } from './tuning';
-import type { Enemy } from './types';
+import type { Enemy, Player } from './types';
 import type { World } from './world';
 
 /** Those who know when they are beaten: people kneel, and beasts run. Paper, stone and ink do not know it. */
@@ -21,6 +21,12 @@ export const MERCY = {
   reach: 3,
   /** Seconds from the word of mercy to the first step away. */
   rise: 0.7,
+  /** The last of a band gives up below this share of health, if others fell near him not long ago. */
+  health: 0.35, near: 30, lately: 45,
+  /** The sword stays still for so long when he kneels, so that a running combo does not kill him. */
+  stay: 0.8,
+  /** Seconds he waits for an answer. */
+  patience: 5,
 };
 
 export const kneels = (e: Enemy) => e.state === 'yield' && !e.leaving;
@@ -28,6 +34,26 @@ export const kneels = (e: Enemy) => e.state === 'yield' && !e.leaving;
 /** Whether a foe is a whole tier below the player, and would rather not. */
 export const outgrown = (w: World, e: Enemy) =>
   !w.boss && !w.tribulation && !w.duel && (KNEEL.includes(e.kind) || RUN.includes(e.kind)) && e.rank <= w.player.rank - PER_TIER;
+
+/** Whether this is the last one standing of a band that has lost others. */
+export function lastOfBand(w: World, e: Enemy) {
+  if (!KNEEL.includes(e.kind) || w.boss || w.tribulation || w.duel || !w.felled) return false;
+  if (w.time - w.felled.time > MERCY.lately || dist2(e.x, e.z, w.felled.x, w.felled.z) > MERCY.near) return false;
+  return !w.enemies.some((o) => o !== e && KNEEL.includes(o.kind) && o.state !== 'dead' && o.state !== 'yield' && dist2(o.x, o.z, e.x, e.z) < MERCY.near);
+}
+
+/** The last of a band throws down his sword, and `by` holds the stroke. */
+export function begForLife(w: World, e: Enemy, by: Player) {
+  giveUp(w, e);
+  e.last = true;
+  w.felled = null;
+  if (w.inCombat) return;
+  by.stay = MERCY.stay;
+  by.wantAttack = 0;
+}
+
+/** What someone on the knees teaches, whichever way it ends. */
+const learn = (w: World, e: Enemy) => w.gainInsight(ENEMIES[e.kind].essence * w.teaches * e.tough ** 0.75, e.rank);
 
 /** Ends the fight for one foe, who kneels or runs. */
 export function giveUp(w: World, e: Enemy) {
@@ -44,13 +70,13 @@ export function giveUp(w: World, e: Enemy) {
 }
 
 /** Lets a kneeling foe go. It teaches as much as a victory. */
-export function spare(w: World, e: Enemy) {
+export function spare(w: World, e: Enemy, by: Player) {
   if (!kneels(e)) return;
   e.leaving = true;
   e.t = 0;
   if (w.guest) w.party!.tell({ k: 'spare', e: e.id });
-  w.gainInsight(ENEMIES[e.kind].essence * w.teaches * e.tough ** 0.75, e.rank);
-  w.emit({ type: 'spared', enemy: e.id, text: THANKS[e.id % THANKS.length] });
+  learn(w, e);
+  w.emit({ type: 'spared', enemy: e.id, by, text: THANKS[e.id % THANKS.length] });
 }
 
 /** The nearest one on the knees within reach. */
@@ -71,7 +97,14 @@ export function stepYield(w: World, e: Enemy, dt: number): [number, number] {
   const to = yawTo(e.x, e.z, p.x, p.z);
   if (!e.leaving) {
     e.yaw = dampAngle(e.yaw, to, 6, dt);
-    if (dist2(e.x, e.z, p.x, p.z) > MERCY.alone) e.state = 'idle';
+    if (e.last) {
+      if (e.t < MERCY.patience || e.t - dt >= MERCY.patience) return [0, 0];
+      w.emit({ type: 'waited', enemy: e.id });
+      if (w.onWaited?.(e)) return [0, 0];
+      learn(w, e);
+      e.leaving = true;
+      e.t = 0;
+    } else if (dist2(e.x, e.z, p.x, p.z) > MERCY.alone) e.state = 'idle';
     return [0, 0];
   }
   const wait = KNEEL.includes(e.kind) ? MERCY.rise : 0.15;

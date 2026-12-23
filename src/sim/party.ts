@@ -1,5 +1,5 @@
 import { follow } from './enemies';
-import { giveUp } from './mercy';
+import { giveUp, MERCY } from './mercy';
 import { clamp, damp, dampAngle, dist2 } from './math';
 import type { EnemyKind, Region } from './level';
 import { ENEMIES, REALMS, TICK } from './tuning';
@@ -439,7 +439,7 @@ export class Party {
       case 'struck': {
         const e = w.enemies.find((x) => x.id === d.e);
         // Your own hits were shown when you struck.
-        if (e && d.by !== this.id) w.emit({ type: 'hit', x: e.x, y: e.y + ENEMIES[e.kind].height * 0.6, z: e.z, damage: d.d, shown: d.n, heavy: d.h, enemy: e.id, killed: false });
+        if (e && d.by !== this.id) w.emit({ type: 'hit', x: e.x, y: e.y + ENEMIES[e.kind].height * 0.6, z: e.z, damage: d.d, shown: d.n, heavy: d.h, enemy: e.id, killed: false, by: this.friends.get(d.by)?.hero ?? w.player });
         break;
       }
       case 'fell': {
@@ -448,7 +448,7 @@ export class Party {
         e.state = 'dead';
         e.t = 0;
         w.strikes = w.strikes.filter((s) => s.owner !== e.id);
-        w.emit({ type: 'hit', x: e.x, y: e.y + ENEMIES[e.kind].height * 0.6, z: e.z, damage: 0, shown: 0, heavy: true, enemy: e.id, killed: true });
+        w.emit({ type: 'hit', x: e.x, y: e.y + ENEMIES[e.kind].height * 0.6, z: e.z, damage: 0, shown: 0, heavy: true, enemy: e.id, killed: true, by: w.player });
         w.reward(e, d.boss);
         break;
       }
@@ -489,6 +489,8 @@ export class Party {
       if (now === 'windup') w.emit({ type: 'windup', enemy: id, name: e.attack!.name });
       if (now === 'stagger') w.emit({ type: 'stagger', enemy: id });
       if (now === 'lifted') w.emit({ type: 'lifted', enemy: id });
+      // Whoever stands before one on the knees holds the stroke, so that a running combo does not kill him.
+      if (now === 'yield' && !e.leaving && dist2(e.x, e.z, w.player.x, w.player.z) < MERCY.reach + 1) [w.player.stay, w.player.wantAttack] = [MERCY.stay, 0];
     }
     w.enemies = w.enemies.filter((e) => e.state === 'dead' || seen.has(e.id));
     const at = p.boss && w.enemies.find((e) => e.id === p.boss![0]);
