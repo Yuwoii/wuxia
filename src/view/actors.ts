@@ -7,6 +7,7 @@ import { Figure, OUTFITS, swordGeometry, tasselGeometry } from './figure';
 import { Husk, Moth } from './gorgefolk';
 import { Blot, charcoalMaterial } from './inkfolk';
 import { inkMaterial } from './ink';
+import { MASTER_ENDS, MASTER_MOVES, MASTER_SCALE, YIELD } from './masters';
 import { box, join, paint } from './shapes';
 import * as P from './poses';
 import { Wolf } from './wolf';
@@ -329,8 +330,6 @@ const MOVES: Record<string, [string, string]> = {
   lance: ['coil', 'stab'], wheel: ['furlPole', 'wheel'], toll: ['hush', 'toll'], lamps: ['call', 'fall'],
   stamp: ['hoist', 'stamp'], shove: ['wind', 'sweep'], echo: ['vanish', 'appear'], stroke: ['consider', 'stroke'],
   cut: ['cutCopy', 'cutBlow'], cut1: ['cut1Copy', 'cut1Blow'], cut2: ['cut2Copy', 'cut2Blow'], crescent: ['crescentCopy', 'crescentBlow'], ripple: ['rippleCopy', 'rippleBlow'],
-  load: ['coil', 'stab'], drop: ['heave', 'crash'], brush: ['wind', 'sweep'], brush2: ['wind', 'sweep'], gust: ['wind', 'sweep'], leaves: ['wind', 'sweep'], slash2: ['raise', 'chop'], cord: ['coil', 'stab'],
-  leap: ['raise', 'chop'], note: ['raise', 'chop'], draw: ['coil', 'stab'], hush: ['heave', 'crash'], heng: ['coil', 'stab'], pie: ['wind', 'sweep'], na: ['wind', 'sweep'],
   slam: ['heave', 'crash'], rain: ['heave', 'crash'], cross: ['heave', 'crash'], spit: ['gather', 'cast'], swirl: ['furl', 'unfurl'],
 };
 
@@ -340,7 +339,7 @@ const OWN: Partial<Record<Enemy['kind'], Record<string, [string, string]>>> = {
   lastlamp: { sweep: MOVES.reap }, copyist: { rain: ['rainCopy', 'rainBlow'] },
 };
 /** How those end who do not fall down. */
-const ENDS: Partial<Record<Enemy['kind'], string>> = { lastlamp: 'kneel', copyist: 'sit', leisandan: 'kneel', kuzhu: 'kneel', yanjiu: 'kneel', liuwuxian: 'kneel', lubushu: 'kneel' };
+const ENDS: Partial<Record<Enemy['kind'], string>> = { lastlamp: 'kneel', copyist: 'sit' };
 
 /** A low desk with one sheet on it, and one line on the sheet. */
 function deskGeometry() {
@@ -352,17 +351,35 @@ function deskGeometry() {
   return join(parts);
 }
 
+/** One metre of red cord with a short blade at its far end, thin because the length is stretched to nine. */
+function dartGeometry() {
+  return join([
+    paint(new THREE.CylinderGeometry(0.012, 0.012, 0.94, 5).rotateX(Math.PI / 2).translate(0, 0, 0.47), '#c9341f'),
+    paint(new THREE.ConeGeometry(0.06, 0.06, 4).rotateX(Math.PI / 2).scale(0.3, 1, 1).translate(0, 0, 0.97), '#d3d9d8'),
+  ]);
+}
+
+/** She sweeps while she waits, and while she talks. */
+function sweeping(o: Float32Array, time: number) {
+  const k = Math.sin(time * 1.7);
+  o[P.at.bx] += k * 0.42;
+  o[P.at.rx] += k * 0.05;
+  o[P.at.chestY] += k * 0.16;
+  o[P.at.by] += Math.max(0, Math.cos(time * 1.7)) * 0.1;
+}
+
 /** Thrown up into the air by a blow. */
 const lifted = (e: Enemy) => e.state === 'lifted';
 
 export class PersonActor {
   readonly figure: Figure;
   private desk: THREE.Mesh | null = null;
+  private dart: THREE.Mesh | null = null;
   private phase = Math.random() * 6;
   private flash = 0;
 
   constructor(readonly kind: Enemy['kind'], outline = false) {
-    this.figure = new Figure(kind, outline ? { ...OUTFITS[kind], sketch: true } : OUTFITS[kind], SCALE[kind] ?? 1);
+    this.figure = new Figure(kind, outline ? { ...OUTFITS[kind], sketch: true } : OUTFITS[kind], SCALE[kind] ?? MASTER_SCALE[kind] ?? 1);
   }
 
   hit() {
@@ -384,16 +401,16 @@ export class PersonActor {
       blend = fade;
     };
     f.draw = -1;
-    const moves = OWN[e.kind]?.[attack] ?? MOVES[attack] ?? MOVES.slash;
-    const ends = ENDS[e.kind];
+    const moves = MASTER_MOVES[e.kind]?.[attack] ?? OWN[e.kind]?.[attack] ?? MOVES[attack] ?? MOVES.slash;
+    const ends = MASTER_ENDS[e.kind] ?? ENDS[e.kind];
     if (e.state === 'windup') {
       const k = e.t / e.windup;
       play(moves[0], k, 0.16);
       if (attack === 'shoot') f.draw = smooth(0.28, 0.7, k);
     } else if (e.state === 'recover') {
       // A cut that runs on into the next keeps its own pace.
-      const { recover } = e.attack!;
-      play(moves[1], e.t / (attack.startsWith('cut') ? Math.max(recover, 0.45) : recover), 0.05);
+      const { recover, next } = e.attack!;
+      play(moves[1], e.t / (next ? Math.max(recover, 0.45) : recover), 0.05);
     } else if (e.state === 'stagger') {
       play('reel', e.t / (REEL[e.kind] ?? 0.9), 0.06);
       if (f.hangs) [o[P.at.bx], o[P.at.by], o[P.at.bz]] = [-0.35, 0.9, 0.3];
@@ -402,7 +419,7 @@ export class PersonActor {
       o[P.at.turn] = e.t * 1.7;
       plant = false;
     } else if (e.state === 'dead') {
-      if (ends) play(ends, e.t / 1.6, 0.2);
+      if (ends) play(ends, e.t / (e.kind in MASTER_ENDS ? YIELD : 1.6), 0.2);
       else play('dead', e.t / 0.9, 0.08);
       plant = false;
     } else if (speed > 0.4 && !ghost) {
@@ -427,6 +444,7 @@ export class PersonActor {
       action = e.alert ? 'ready' : 'stand';
       blend = 0.25;
       breathe(o, time + e.id * 1.7, 1.3);
+      if (e.kind === 'kuzhu') sweeping(o, time);
       if (ghost) {
         // Drifting forward, the ghost leans and lets its arms trail.
         const k = clamp(speed / 5, 0, 1);
@@ -453,9 +471,24 @@ export class PersonActor {
       this.desk.scale.setScalar(Math.max(0.001, smooth(0.9, 1.7, e.t)));
     }
     f.update(dt, time, action, blend, plant);
+    if (e.kind === 'yanjiu') this.fling(e);
+  }
+
+  /** The blade that flies out on its cord and is pulled home. */
+  private fling(e: Enemy) {
+    const out = e.state === 'recover' && e.attack?.name === 'cord' ? smooth(0, 0.12, e.t) * smooth(0.36, 0.22, e.t) : 0;
+    if (out > 0 && !this.dart) this.figure.group.add((this.dart = new THREE.Mesh(dartGeometry(), inkMaterial({ vertexColors: true, wash: 0.1 }))));
+    if (!this.dart) return;
+    this.dart.visible = out > 0.02;
+    // The blade is drawn at the end of a cord one metre long, which is then stretched.
+    const s = this.figure.scale;
+    this.dart.position.set(-0.04, 1.2, 0.8).multiplyScalar(s);
+    this.dart.scale.set(1, 1, Math.max(0.01, out * (e.attack?.size ?? 9) - 0.8 * s));
   }
 
   dispose() {
+    this.dart?.geometry.dispose();
+    (this.dart?.material as THREE.Material | undefined)?.dispose();
     this.desk?.geometry.dispose();
     (this.desk?.material as THREE.Material | undefined)?.dispose();
     this.figure.dispose();
@@ -542,7 +575,7 @@ export class Actors {
   constructor(private readonly w: World) {
     this.group.add(this.player.figure.group);
     for (const n of [...w.region.npcs, ...w.masters]) {
-      const figure = new Figure(n.look ?? n.id, OUTFITS[n.look ?? n.id]);
+      const figure = new Figure(n.look ?? n.id, OUTFITS[n.look ?? n.id], MASTER_SCALE[n.id] ?? 1);
       figure.group.position.set(n.x, w.floor(n.x, n.z, 99), n.z);
       figure.group.rotation.y = n.yaw;
       this.group.add(figure.group);
@@ -600,6 +633,7 @@ export class Actors {
       const o = n.figure.target;
       o.set(P.STAND[n.id] ?? P.RELAX);
       breathe(o, time + n.yaw * 3, 1);
+      if (n.id === 'kuzhu') sweeping(o, time);
       o[P.at.headX] += Math.sin(time * 0.9 + n.yaw * 3) * 0.05;
       // Whoever has a hand free greets a guest, once each visit.
       n.met = d > 9 ? -1 : n.met < 0 ? (d < 4.5 ? 0 : -1) : n.met + dt;
