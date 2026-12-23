@@ -1,3 +1,3 @@
 Name,Han,Title,Length,Thickness,Health,Walk,Run,Sprint,DodgeSpeed,DodgeTime,DodgeSafe,StruggleEvery,StruggleWarns,StruggleLoops,StrugglePoise,GripMost,EvolvesFrom,DeedCount,Deed
 "hatchling","虺","Hatchling",6,0.28,100,4.6,8,12,14.5,0.42,0.3,1.4,0.5,-1,0,5,"",0,""
-"python","蟒","Python",7.5,0.5,100,4.6,8,12,10,0.42,0.3,1.4,0.5,1,15,5,"hatchling",5,"Squeeze a foe while it struggles"
+"python","蟒","Python",10,0.5,100,4.6,8,12,10,0.42,0.3,1.4,0.5,1,15,5,"hatchling",5,"Squeeze an enemy 5 times while he struggles"

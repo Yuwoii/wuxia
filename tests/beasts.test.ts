@@ -1,31 +1,43 @@
 import { describe, expect, it } from 'vitest';
-import { childrenOf, firstOf, FORMS, formOf, STARTERS } from '../src/beasts/forms';
+import { childrenOf, firstOf, FORMS, formOf, GATES, GRADES, STARTERS, tierOf } from '../src/beasts/forms';
 import { NAMED } from '../src/beasts/cost';
 import { HUMAN, KNOWN, kitOf } from '../src/beasts/kits';
-import { coat, countMarks, EVENTS, type Mark, MARKS, marksFit, noTally, openTo, paint, type Painted, STAGES } from '../src/beasts/marks';
+import { coat, EVENTS, type Mark, MARKS, noTally, paint } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
+import { LENGTH } from '../src/beasts/snake';
 import { CROSSED, GESTURES, ORDER, OWN, POSES, STEPS, TRAILS } from '../src/beasts/trails';
 import { against, measure } from '../tools/beasts';
 
 describe('the forms', () => {
-  it('has fifteen for each starter, in five stages, each with a name of its own', () => {
-    for (const s of STARTERS) expect([1, 2, 3, 4, 5].map((n) => FORMS.filter((f) => f.starter === s && f.stage === n).length)).toEqual([1, 3, 4, 4, 3]);
-    for (const key of ['id', 'title', 'han', 'trait'] as const) expect(new Set(FORMS.map((f) => f[key])).size).toBe(FORMS.length);
-  });
-
-  it('leads from every form to at least two others, and never to a dead end', () => {
-    for (const f of FORMS) {
-      for (const p of f.from) expect([formOf(p).starter, formOf(p).stage]).toEqual([f.starter, f.stage - 1]);
-      if (f.stage > 1) expect(f.from.length).toBeGreaterThan(0);
-      if (f.stage < 5) expect(childrenOf(f.id).length, f.id).toBeGreaterThanOrEqual(2);
-      // Two children never want the same thing, or the choice would be no choice.
-      const wants = childrenOf(f.id).map((c) => c.marks);
-      expect(new Set(wants).size, f.id).toBe(wants.length);
+  it('have names of their own, and a stage for every gate', () => {
+    for (const s of STARTERS) expect([...new Set(FORMS.filter((f) => f.starter === s).map((f) => f.stage))]).toEqual(GATES[s].map((_, i) => i + 1));
+    for (const key of ['id', 'title', 'han', 'trait', 'deed', 'rule'] as const) {
+      const all = FORMS.filter((f) => f.stage > 1).map((f) => f[key]);
+      expect(all.filter((x, i) => all.indexOf(x) !== i), key).toEqual([]);
     }
   });
 
-  it('keeps one form open in the second and the fourth stage to whoever never looked at the book', () => {
-    for (const f of FORMS) if (f.stage === 1 || f.stage === 3) expect(childrenOf(f.id).some((c) => c.marks === null), f.id).toBe(true);
+  it('lead from every form to at least two others, and never to a dead end', () => {
+    for (const f of FORMS) {
+      for (const p of f.from) expect([formOf(p)?.starter, formOf(p)?.stage], f.id).toEqual([f.starter, f.stage - 1]);
+      if (f.stage > 1) expect(f.from.length).toBeGreaterThan(0);
+      if (f.stage < GATES[f.starter].length) expect(childrenOf(f.id).length, f.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('keep a common form open after every form, and legends for the last gate', () => {
+    for (const f of FORMS) {
+      if (f.stage < GATES[f.starter].length) expect(childrenOf(f.id).some((c) => c.grade === 'common'), f.id).toBe(true);
+      if (f.grade === 'legend') expect(f.stage).toBe(GATES[f.starter].length);
+    }
+    // Whoever only ever took common forms still comes to a better one without going back.
+    for (const f of FORMS) if (f.starter === 'snake' && f.stage < 7) expect(childrenOf(f.id).concat(childrenOf(f.id).flatMap((c) => childrenOf(c.id))).some((c) => c.grade !== 'common'), f.id).toBe(true);
+  });
+
+  it('go in small steps: from the fourth body on a snake deepens a way that it already has, and it is a dragon only at the last gate', () => {
+    for (const f of FORMS) if (f.starter === 'snake' && f.stage > 3) for (const p of f.from) expect(f.ways!.some((w) => formOf(p).ways!.includes(w)), `${p} to ${f.id}`).toBe(true);
+    expect(tierOf(formOf('dragon'))).toBe(GATES.snake.at(-1));
+    expect(LENGTH.length).toBe(GATES.snake.length);
   });
 
   it('gives at most a third of a starter\'s forms a body of their own', () => {
@@ -38,36 +50,13 @@ describe('the forms', () => {
   });
 });
 
-const hide = (...parts: [Mark, number][]): Painted[] => parts.flatMap(([mark, n]) => Array<Painted>(n).fill({ mark }));
+const hide = (...parts: [Mark, number][]): Mark[] => parts.flatMap(([mark, n]) => Array<Mark>(n).fill(mark));
 
 describe('marks', () => {
-  it('paints what was done most, and leaves a dot for what is pinned if enough of it was done', () => {
-    const t = { ...noTally(), fang: 12, shadow: 3, hide: 1 };
-    expect(paint(t)).toEqual({ mark: 'fang' });
-    expect(paint(t, 'shadow')).toEqual({ mark: 'fang', dot: 'shadow' });
-    expect(paint(t, 'hide')).toEqual({ mark: 'fang' });
-    expect(paint(t, 'even', { ...noTally(), shadow: 1 }).dot).toBe('shadow');
-    expect(paint(noTally(), 'roam', noTally(), 'breath')).toEqual({ mark: 'breath' });
+  it('paints what was done most', () => {
+    expect(paint({ ...noTally(), fang: 12, shadow: 3, hide: 1 })).toBe('fang');
+    expect(paint(noTally(), 'breath')).toBe('breath');
     expect(new Set(EVENTS.map((e) => e.mark)).size).toBe(MARKS.length);
-  });
-
-  it('counts dots for an evolution, and never for the coat', () => {
-    const marks = Array<Painted>(30).fill({ mark: 'fang', dot: 'roam' });
-    expect(marksFit(marks, 'roam', 3)).toBe(true);
-    expect(coat(marks).closed).toEqual(['fang']);
-    expect(coat(marks).breath).toBe(1);
-  });
-
-  it('looks only at the last ones', () => {
-    const marks = hide(['fang', 40], ['roam', 8]);
-    expect(countMarks(marks, 30).roam).toBe(8);
-    expect(marksFit(marks, 'roam', 3)).toBe(true);
-    expect(marksFit(marks.slice(0, 47), 'roam', 3)).toBe(false);
-    expect(STAGES.map((s) => s.tier)).toEqual([1, 2, 5, 10, 15]);
-  });
-
-  it('never leaves anybody at a gate with nothing to become', () => {
-    for (const f of FORMS) if (f.stage < 5) for (const m of MARKS) expect(openTo(childrenOf(f.id), hide([m, 150]), f.stage + 1).length, `${f.id} ${m}`).toBeGreaterThan(0);
   });
 
   it('closes two patterns at most, and stops counting old marks', () => {
@@ -81,7 +70,7 @@ describe('the way', () => {
     expect(BEAST_TIERS.length).toBe(20);
     for (const s of STARTERS) {
       expect(CROSSINGS[s].length).toBe(OBSTACLES.length);
-      expect(GROWTHS.filter((g) => g.starter === s).map((g) => g.tier)).toEqual([6, 7, 8]);
+      expect(GROWTHS.filter((g) => g.starter === s).map((g) => g.tier)).toEqual([4, 6, 8]);
     }
     expect(JSON.stringify([BEAST_TIERS.map((t) => [t.title, t.brings]), CROSSINGS, GROWTHS, KEPT])).not.toMatch(/\p{Script=Han}/u);
   });
@@ -133,11 +122,11 @@ describe('budgets', () => {
   it('are there for every form', () => expect([...KNOWN].sort()).toEqual(FORMS.map((f) => f.id).sort()));
 
   // Few and short runs: tools/beasts.ts measures properly. This only catches a number that is far off.
-  it('keep every form near the swordsman', () => {
+  it('keep every form near the strength of its grade', () => {
     const man = measure(HUMAN, 40);
     for (const f of FORMS) {
       const m = measure(kitOf(f.starter, f.id), 10);
-      const all = Object.keys(man).reduce((n, s) => n * against(m, man, s as keyof typeof man), 1) ** (1 / Object.keys(man).length);
+      const all = Object.keys(man).reduce((n, s) => n * against(m, man, s as keyof typeof man), 1) ** (1 / Object.keys(man).length) / GRADES[f.grade].whole;
       expect(all, f.id).toBeGreaterThan(0.7);
       expect(all, f.id).toBeLessThan(1.4);
     }

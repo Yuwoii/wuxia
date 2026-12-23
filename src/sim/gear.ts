@@ -48,17 +48,17 @@ export interface Sword extends Piece<SwordId> {
 }
 
 export const SWORDS: Sword[] = [
-  { id: 'pole', han: '挑刀', name: 'Pole-knife', trait: 'Foes stay on their knees a fifth longer', deed: 'Yours from the start', gives: { kneel: 1.2 }, done: () => true },
-  { id: 'broad', han: '闊山', name: 'Broad Mountain', trait: 'Every cut is slower and heavier, and shakes foes more', deed: 'Bring five strong foes to their knees without a rest', time: 1.18, gives: { blade: 1.2, poise: 1.2 }, done: (t) => t.knees >= 5 },
-  { id: 'heron', han: '白鷺', name: 'Heron', trait: 'Hits a third harder from the air, and a little softer from the ground', deed: 'Eight walls, heads or bamboo stems without touching the ground', ground: 0.92, air: 1.35, done: (t) => t.high >= 8 },
-  { id: 'blunt', han: '無鋒', name: 'No Edge At All', trait: 'Takes balance instead of blood', deed: 'Bring one boss to its knees four times in a fight', gives: { blade: 0.75, poise: 1.55 }, done: (t) => t.bossKnees >= 4 },
-  { id: 'broken', han: '斷劍', name: 'Broken Sword', trait: 'Short. More time to throw blows back, and they wound', deed: 'Throw back seven blows in a row without being hurt', range: 0.82, gives: { deflect: 0.04, riposte: 18 }, done: (t) => t.thrown >= 7 },
+  { id: 'pole', han: '挑刀', name: 'Porter\'s Blade', trait: 'Enemies stay on their knees 20% longer', deed: 'Yours from the start', gives: { kneel: 1.2 }, done: () => true },
+  { id: 'broad', han: '闊山', name: 'Broad Mountain Sword', trait: 'Your cuts are 18% slower, but deal 20% more damage and break balance 20% faster', deed: 'Bring 5 strong enemies to their knees without resting', time: 1.18, gives: { blade: 1.2, poise: 1.2 }, done: (t) => t.knees >= 5 },
+  { id: 'heron', han: '白鷺', name: 'White Heron Sword', trait: 'Cuts from the air deal 35% more damage, cuts from the ground 8% less', deed: 'Leap from 8 walls, heads or bamboo stems without touching the ground', ground: 0.92, air: 1.35, done: (t) => t.high >= 8 },
+  { id: 'blunt', han: '無鋒', name: 'Edgeless Sword', trait: 'Your cuts deal 25% less damage, but break balance 55% faster', deed: 'Bring the same boss to its knees 4 times in one fight', gives: { blade: 0.75, poise: 1.55 }, done: (t) => t.bossKnees >= 4 },
+  { id: 'broken', han: '斷劍', name: 'Broken Sword', trait: 'Your reach is 18% shorter. You have more time to deflect, and each deflection wounds the attacker', deed: 'Deflect 7 attacks in a row without being hurt', range: 0.82, gives: { deflect: 0.04, riposte: 18 }, done: (t) => t.thrown >= 7 },
 ];
 
 export const ROBES: Piece<RobeId>[] = [
-  { id: 'jacket', han: '短褐', name: 'Porter\'s Jacket', trait: 'A blow does not stop you from eating a herb', deed: 'Yours from the start', done: () => true },
-  { id: 'sleeves', han: '長袖', name: 'Long Sleeves', trait: 'Dodge out of a technique as soon as it is loosed', deed: 'Use all three techniques in one fight', done: (t) => t.arts === 7 },
-  { id: 'undyed', han: '素衣', name: 'Undyed Robe', trait: 'Blocking is paid with sword intent before qi', deed: 'Beat a boss without a herb', done: (t, e) => e.type === 'bossDown' && !t.herb },
+  { id: 'jacket', han: '短褐', name: 'Porter\'s Jacket', trait: 'Being hit does not stop you from eating a herb', deed: 'Yours from the start', done: () => true },
+  { id: 'sleeves', han: '長袖', name: 'Flowing Sleeve Robe', trait: 'You can dodge as soon as a technique is released', deed: 'Use all 3 techniques in one fight', done: (t) => t.arts === 7 },
+  { id: 'undyed', han: '素衣', name: 'Plain White Robe', trait: 'Blocking uses up sword intent first, and qi only when that runs out', deed: 'Defeat a boss without eating a herb', done: (t, e) => e.type === 'bossDown' && !t.herb },
 ];
 
 /** The tiers, counted from 0, from which there is a choice. What was earned before that is kept. */

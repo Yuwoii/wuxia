@@ -1,9 +1,9 @@
 /**
- * Plays the growth of beasts through, many times: npx tsx tools/beasts.ts grow
- * Players differ in how they like to fight and in whether they look at the book of forms. The question is whether somebody ever stands at a gate with nothing to become.
+ * Measures the beasts: npx tsx tools/beasts.ts fight | coat | tune | ways
+ * fight: every form against the strength of its grade. coat: marks against vessels. ways: how many roads lead through the forms.
  */
-import { AIM, type Ask, COAT, coat, countMarks, type Mark, MARKS, marksFit, missing, noTally, openTo, paint, type Painted, STAGES, type Tally } from '../src/beasts/marks';
-import { childrenOf, firstOf, type Form, FORMS, STARTERS } from '../src/beasts/forms';
+import { COAT, coat, type Mark, MARKS } from '../src/beasts/marks';
+import { childrenOf, firstOf, FORMS, GATES, GRADES, STARTERS } from '../src/beasts/forms';
 import { BLOW, EXTRA, HUMAN, type Kit, kitOf } from '../src/beasts/kits';
 import type { EnemyKind } from '../src/sim/level';
 import { bonus, soundCircuit } from '../src/sim/meridians';
@@ -19,93 +19,14 @@ function dice(seed: number) {
   };
 }
 
-/** How somebody plays: a share for each kind, and how much one level differs from the next. */
-function habit(rng: () => number, narrow: number): Tally {
-  const t = noTally();
-  for (const m of MARKS) t[m] = (0.15 + rng()) ** narrow;
-  return t;
-}
-const level = (h: Tally, rng: () => number, toward: Ask, push: number): Tally => {
-  const t = noTally();
-  const all = MARKS.reduce((n, m) => n + h[m], 0);
-  for (const m of MARKS) t[m] = (h[m] / all) * (0.4 + 1.2 * rng());
-  if (toward && toward !== 'even') t[toward] += push;
-  if (toward === 'even') for (const m of MARKS) t[m] += push / 2;
-  return t;
-};
-
-/** How many marks there are at the gate into a tier. */
-const marksBy = (tier: number) => (tier - 1) * 10 + Math.max(0, tier - COAT.everyGradeFrom) * 20;
-
-export type Reader = 'without any aim' | 'follows the default' | 'aims';
-
-/** One beast from the first level to the fifteenth tier. Deeds are taken as done, since they can be done at any time. */
-export function grow(seed: number, starter: (typeof STARTERS)[number], reader: Reader) {
-  const rng = dice(seed);
-  const h = habit(rng, 1 + rng() * 2);
-  const marks: Painted[] = [];
-  let form: Form = firstOf(starter);
-  const waits: number[] = [];
-  const choices: number[] = [];
-  const path = [form.id];
-  let spared = 0;
-  for (const { stage, tier } of STAGES.slice(1)) {
-    const kids = childrenOf(form.id);
-    // The book pins the nearest form by itself after each change. Whoever aims picks one and also plays a little towards it.
-    const asks = kids.filter((k) => k.marks !== null);
-    // It goes by the marks of the last ten levels, since that is all it knows. A form that asks for no marks is pinned if nothing else is near.
-    const near = () => {
-      const lately = countMarks(marks, 10);
-      const nearest = asks.reduce((a, b) => ((b.marks === 'even' ? 1 : lately[b.marks as Mark]) > (a.marks === 'even' ? 1 : lately[a.marks as Mark]) ? b : a));
-      return marks.length < 3 ? nearest : missing(marks, nearest.marks, stage) > STAGES[stage - 1].asks - 1 ? kids.find((k) => k.marks === null) ?? nearest : nearest;
-    };
-    let goal = reader === 'without any aim' ? null : reader === 'aims' ? kids[Math.floor(rng() * kids.length)] : near();
-    const step = () => {
-      const held = countMarks(marks, STAGES[stage - 1].window);
-      marks.push(paint(level(h, rng, reader === 'aims' ? goal!.marks : null, 0.25), goal?.marks ?? null, held));
-    };
-    while (marks.length < marksBy(tier)) {
-      if (reader === 'follows the default' && marks.length % 10 === 0) goal = near();
-      step();
-    }
-    const wanted = () => !goal || reader === 'follows the default' || openTo(kids, marks, stage).includes(goal);
-    choices.push(kids.filter((k) => marksFit(marks, k.marks, stage)).length);
-    let wait = 0;
-    const mercy = !!goal && kids.every((k) => !marksFit(marks, k.marks, stage));
-    if (mercy) spared++;
-    while (!wanted() && wait < 60) step(), wait++;
-    waits.push(wait);
-    const open = openTo(kids, marks, stage);
-    form = goal && open.includes(goal) ? goal : open[Math.floor(rng() * open.length)] ?? kids[0];
-    path.push(form.id);
-  }
-  return { path, waits, choices, spared };
-}
-
 const share = (n: number, of: number) => `${Math.round((100 * n) / of)}%`;
-const mode = process.argv[2] ?? 'grow';
-if (process.argv[1]?.endsWith('beasts.ts') && mode === 'grow') {
-  const runs = Number(process.argv[3] ?? 2000);
-  console.log(`${runs} beasts of each starter. A level counts for the form aimed for from a share of ${AIM}.`);
-  for (const reader of ['without any aim', 'follows the default', 'aims'] as Reader[]) {
-    console.log(`\n${reader}`);
-    for (const s of STARTERS) {
-      const all = Array.from({ length: runs }, (_, i) => grow(i + 1, s, reader));
-      const line = [0, 1, 2, 3].map((g) => {
-        const none = all.filter((r) => r.choices[g] === 0).length;
-        const late = all.filter((r) => r.waits[g] > 0).map((r) => r.waits[g]).sort((a, b) => a - b);
-        const open = all.reduce((n, r) => n + r.choices[g], 0) / runs;
-        return `${['II', 'III', 'IV', 'V'][g]}: ${open.toFixed(1)} open, none ${share(none, runs)}, waits ${share(late.length, runs)}${late.length ? ` for ${late[late.length >> 1]} (worst ${late.at(-1)}) levels` : ''}`;
-      });
-      console.log(`  ${s.padEnd(7)} ${line.join(' | ')} | let pass by the nearest-form rule: ${(all.reduce((n, r) => n + r.spared, 0) / runs / 4 * 100).toFixed(1)}% of gates`);
-      const seen = new Map<string, number>();
-      for (const r of all) for (const id of r.path) seen.set(id, (seen.get(id) ?? 0) + 1);
-      const rare = FORMS.filter((f) => f.starter === s && (seen.get(f.id) ?? 0) < runs * 0.05).map((f) => `${f.title} ${share(seen.get(f.id) ?? 0, runs)}`);
-      if (rare.length && reader === 'aims') console.log(`          rare: ${rare.join(', ')}`);
-    }
-  }
+const mode = process.argv[2] ?? 'ways';
+if (process.argv[1]?.endsWith('beasts.ts') && mode === 'ways') {
   const ways = (id: string): number => { const k = childrenOf(id); return k.length ? k.reduce((n, c) => n + ways(c.id), 0) : 1; };
-  console.log(`\nWays through: ${STARTERS.map((s) => `${s} ${ways(firstOf(s).id)}`).join(', ')}`);
+  for (const s of STARTERS) {
+    const own = FORMS.filter((f) => f.starter === s);
+    console.log(`${s}: ${own.length} forms, ${ways(firstOf(s).id)} ways through, ${GATES[s].map((t, i) => `tier ${t}: ${own.filter((f) => f.stage === i + 1).length}`).join(', ')}`);
+  }
 }
 
 /* ---- Fights ---- */
@@ -253,7 +174,7 @@ if (running && mode === 'tune') {
     for (let i = 0; i < 8; i++) {
       const mid = (low + high) / 2;
       const kit = kitOf(f.starter, f.id, mid);
-      if (overall(measure(kit, runs, 'novice'), novice) * overall(measure(kit, runs), steady) < 1) low = mid;
+      if (overall(measure(kit, runs, 'novice'), novice) * overall(measure(kit, runs), steady) < GRADES[f.grade].whole ** 2) low = mid;
       else high = mid;
     }
     BLOW[f.id] = Number(((low + high) / 2).toFixed(2));
@@ -271,14 +192,14 @@ if (running && mode === 'fight') {
     const single: number[] = [];
     for (const f of FORMS) {
       const m = measure(kitOf(f.starter, f.id), runs, skill, from);
-      const all = overall(m, man);
+      const all = overall(m, man) / GRADES[f.grade].whole;
       each.push(all);
-      single.push(...scenes.map((s) => against(m, man, s)));
+      single.push(...scenes.map((s) => against(m, man, s) / GRADES[f.grade].whole));
       const odd = scenes.filter((s) => m[s].won < man[s].won - 0.15);
       if (process.argv[4] === 'all' || Math.abs(all - 1) > 0.12 || odd.length) console.log(`${f.starter.padEnd(7)}${f.stage} ${f.id.padEnd(12)} ${all.toFixed(2)}  ${scenes.map((s) => against(m, man, s).toFixed(2)).join(' ')}  ${odd.map((s) => `${s} won ${share(m[s].won, 1)}`).join(', ')}`);
     }
     const span = (l: number[]) => { const o = [...l].sort((a, b) => a - b); return `${o[0].toFixed(2)} to ${o.at(-1)!.toFixed(2)}, nine in ten ${o[Math.floor(o.length * 0.05)].toFixed(2)} to ${o[Math.floor(o.length * 0.95)].toFixed(2)}`; };
-    console.log(`  over all scenes ${span(each)} | single scenes ${span(single)}`);
+    console.log(`  measured against its grade, over all scenes ${span(each)} | single scenes ${span(single)}`);
   }
 }
 
@@ -288,8 +209,8 @@ if (running && mode === 'fight') {
 const mixed = (f: number) => 0.25 + 0.75 * f;
 export function coatOf(shares: number[], level: number): More {
   const before = level >= (COAT.everyGradeFrom - 1) * 10 ? (level - (COAT.everyGradeFrom - 1) * 10) * 3 + (COAT.everyGradeFrom - 1) * 10 : level;
-  const top = shares.flatMap((n, i) => Array<Painted>(n).fill({ mark: MARKS[i] }));
-  const c = coat([...Array<Painted>(Math.max(0, before - top.length)).fill({ mark: 'fang' }), ...top]);
+  const top = shares.flatMap((n, i) => Array<Mark>(n).fill(MARKS[i]));
+  const c = coat([...Array<Mark>(Math.max(0, before - top.length)).fill('fang'), ...top]);
   const closed = (m: Mark) => c.closed.includes(m);
   return { ...PLAIN, strike: c.strike, art: (c.art / 1) * mixed(c.breath * (closed('breath') ? 4 / 3 : 1)), hurt: c.hurt, hp: c.hp, after: c.afterDodge * (closed('shadow') ? 1.04 : 1), mend: closed('roam') ? 0.03 : 0, cling: closed('hide'), kneels: closed('fang') ? 4 / 3 : 1 };
 }

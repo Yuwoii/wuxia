@@ -36,7 +36,7 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
   const treasure = Math.floor(tier / 5);
   const next = p.rank < TOP;
   const gate = atGate(p.rank);
-  const what = !next ? 'There is nothing above this.' : w.sealed ? 'The last gate asks for a name. It opens once the picture is finished.' : w.gateReady ? `Sit at any shrine to break into ${TIERS[tier + 1].name}. What you gather until then is kept.` : `Next: ${rankName(p.rank + 1)}, ${gate ? `${edge(p.rank + 1, p.rank).toFixed(0)} times your might` : `+${((edge(p.rank + 1, p.rank) - 1) * 100).toFixed(1)}% might`}`;
+  const what = !next ? 'You have reached the highest rank.' : w.sealed ? 'The last breakthrough opens after you finish the story.' : w.gateReady ? `Sit at any shrine to break into ${TIERS[tier + 1].name}. You keep the insight you gain until then.` : `Next: ${rankName(p.rank + 1)}, ${gate ? `${edge(p.rank + 1, p.rank).toFixed(0)} times your might` : `+${((edge(p.rank + 1, p.rank) - 1) * 100).toFixed(1)}% might`}`;
 
   const chips = TREASURES.map((t, row) => `<div class="treasure"><b>${t.name}</b>${TIERS.slice(row * 5, row * 5 + 5).map((x, i) => {
     const n = row * 5 + i;
@@ -87,14 +87,14 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
     <p>${TREASURES[treasure].says} This tier is ${INKS[tier % 5].name} ink. Every tier is ten times the might of the one below.</p>
     <div class="tiers">${chips}</div>
     <h3>Ways</h3>
-    <p>One of three for each move. ${w.waysWaiting ? `<strong>${w.waysWaiting === 1 ? 'One waits' : `${w.waysWaiting} wait`} for your choice.</strong> ` : ''}Change them whenever no enemy is near.</p>
+    <p>Choose one of three for each move. ${w.waysWaiting ? `<strong>${w.waysWaiting === 1 ? 'One waits' : `${w.waysWaiting} wait`} for your choice.</strong> ` : ''}You can change them whenever no enemy is near.</p>
     <div class="ways">${ways}</div>
     <h3>Sword and robe</h3>
     <p>Each is earned once, by a deed. They grow with you, so none of them grows old.</p>
     <div class="ways">${gear}</div>
     <h3>Eight vessels</h3>
-    <p>Every level gives a point. <strong>${w.points} to spend.</strong> ${w.inCombat ? 'They are held fast while enemies are near.' : 'Taking them back is free.'}</p>
-    <p>Circuit: ${places ? `${p.circuit.length} of ${places} ${places === 1 ? 'place' : 'places'} taken. A full vessel shows its greatest gift only there.` : 'full vessels show their greatest gift there.'}${nextPlace === undefined ? '' : ` ${places ? 'Another' : 'The first'} place opens with ${TIERS[nextPlace].name}.`}</p>
+    <p>Every level gives a point. <strong>${w.points} to spend.</strong> ${w.inCombat ? 'You cannot change them while enemies are near.' : 'You can take them back for free.'}</p>
+    <p>Circuit: ${places ? `${p.circuit.length} of ${places} ${places === 1 ? 'place' : 'places'} taken. A full vessel gives its last bonus only while it is on the circuit.` : 'a full vessel gives its last bonus only while it is on the circuit.'}${nextPlace === undefined ? '' : ` ${places ? 'Another' : 'The first'} place opens with ${TIERS[nextPlace].name}.`}</p>
     <div class="row small"><button class="second" data-key="even" data-even ${w.points && !w.inCombat ? '' : 'disabled'}>Spread evenly</button><button class="second" data-key="empty" data-empty ${spent(p.vessels) && !w.inCombat ? '' : 'disabled'}>Take all back</button></div>
     <div class="vessels">${rows}</div>
     <h3>Depth of the painting</h3><div class="depth"></div>`;
@@ -130,7 +130,7 @@ export function showLadder(root: HTMLElement, w: World, repainted: () => void) {
 function depths(root: HTMLElement, w: World, again: () => void, repainted: () => void) {
   const { id, name, arena } = w.region;
   if (!w.fallen.has(id)) {
-    root.innerHTML = `<p>Once the last fight of ${name} is won, you can have it repainted: stronger foes, more insight, and its boss again.</p>`;
+    root.innerHTML = `<p>Defeat the last boss of ${name} to repaint it. You then face stronger enemies, gain more insight and can fight the boss again.</p>`;
     return;
   }
   const own = Math.floor(w.player.rank / 3);
@@ -149,10 +149,10 @@ function depths(root: HTMLElement, w: World, again: () => void, repainted: () =>
   const busy = w.inCombat;
   root.innerHTML = `<p>${name} is ${w.deep === null ? 'as the story left it' : `painted at ${levelName(w.deep)}${w.rule ? `, ${twistOf(w.rule)!.name}` : ''}`}. ${best === undefined ? `Beat ${arena?.name ?? 'the boss'} in a repainting for a lasting mark.` : `Deepest win: ${levelName(best)}.`}</p>
     <div class="dial"><button data-key="down10" data-by="-10" aria-label="A tier shallower">−10</button><button data-key="down1" data-by="-1" aria-label="A level shallower">−1</button>
-      <div><strong>${levelName(c.depth)}</strong><small>Foes here would be ${feel}${master ? `, the last of them ${master >= 1 ? `${master.toFixed(master < 10 ? 1 : 0)} times your might` : `${Math.max(1, Math.round(master * 100))}% of your might`}` : ''}</small></div>
+      <div><strong>${levelName(c.depth)}</strong><small>Enemies here would be ${feel}${master ? `, the last of them ${master >= 1 ? `${master.toFixed(master < 10 ? 1 : 0)} times your might` : `${Math.max(1, Math.round(master * 100))}% of your might`}` : ''}</small></div>
       <button data-key="up1" data-by="1" ${c.depth >= most ? 'disabled' : ''} aria-label="A level deeper">+1</button><button data-key="up10" data-by="10" ${c.depth >= most ? 'disabled' : ''} aria-label="A tier deeper">+10</button></div>
     <div class="rules">${rules}</div>
-    <p>${twist ? `${twist.rule}. ${twist.teach > 1 ? `Foes teach ${Math.round((twist.teach - 1) * 100)}% more.` : ''}` : 'Stronger foes, and no other change.'} <small>A fresh painting teaches ${Math.round((FRESH.bonus - 1) * 100)}% more: one that is not among your last ${FRESH.kept}.${waiting ? ` Next way to paint: ${waiting.name}, with ${TIERS[waiting.tier].name}.` : ''}</small></p>
+    <p>${twist ? `${twist.rule}. ${twist.teach > 1 ? `Enemies give ${Math.round((twist.teach - 1) * 100)}% more insight.` : ''}` : 'Enemies are stronger. Nothing else changes.'} <small>You gain ${Math.round((FRESH.bonus - 1) * 100)}% more insight if this is not one of your last ${FRESH.kept} repaintings.${waiting ? ` Next rule: ${waiting.name}, at ${TIERS[waiting.tier].name}.` : ''}</small></p>
     <div class="row small"><button class="go" data-key="paint" data-paint ${busy ? 'disabled' : ''}>Repaint ${name}</button><button class="second" data-key="match" data-match>Match my level</button>${w.deep === null ? '' : `<button class="second" data-key="calm" data-calm ${busy ? 'disabled' : ''}>As the story left it</button>`}</div>
     <p><small>${busy ? 'Not while enemies are near.' : 'You wake at the last shrine you rested at.'}</small></p>`;
   root.querySelectorAll<HTMLElement>('[data-by]').forEach((b) => (b.onclick = () => {

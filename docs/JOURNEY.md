@@ -1,6 +1,6 @@
 # The way to the ending: places, chapters and length
 
-*Third draft, 2026-12-23. Design for the Unreal game, nothing of it is built. phish on the second draft: "return for now, rest sounds good", and "8-10 hours is to little, the first few levels you can rush through but level up slows down a bit over
+*Fourth draft, 2026-12-23: names and spoken lines rewritten by [WRITING.md](WRITING.md), which also holds for every text a chapter still needs. The rest of this page is for builders. Design for the Unreal game, nothing of it is built. phish on the second draft: "return for now, rest sounds good", and "8-10 hours is to little, the first few levels you can rush through but level up slows down a bit over
 time so learning new skills can be a fun thing". So the climb is now [much longer](#length), and what fills it is learning. Five designers wrote papers, three critics found 33 faults, and this page settles them.
 `CLIMB.md` says what each tier opens, `FATE.md` who the hero is, `LORE.md` owns names and story. Minutes, lessons and body counts are guesses until one chapter exists.*
 
@@ -52,13 +52,13 @@ The chapters make one year, from New Year to the Double Ninth. No region comes t
 
 | Tier | Opens at | Chapter | Where and when | New verb | The hero keeps | Build |
 |---|---|---|---|---|---|---|
-| 3 | 3 | **Two Names on a Door** | Upper Ferry above the valley, the turn of the year, sleet | Carry | **Shoulder Charge:** strike out of a sprint. Bowls over light foes, turns a shield aside | must |
-| 4 | 4 | **High Water** | The gorge in flood, first full moon | Ride | **Breaker:** a plunge throws the light ones up round you, and you rise with them | must |
-| 5 | 5 | **The Sweepers** | The peak, first days of summer, white noon | Fill in the ground | **Leave It Blank:** an Ink Shadow wipes every mark off the ground round you | must |
-| 6 | 5 | **Nine Seals** | The Academy, early summer, when the high lake thaws last of all | Get out from under | **The Seal:** a Last Stroke stamps the ground, and the next foe who steps on it stands still | could |
+| 3 | 3 | **Two Names on a Door** | Upper Ferry above the valley, the turn of the year, sleet | Carry | **Iron Shoulder Charge:** strike out of a sprint. Bowls over light foes, turns a shield aside | must |
+| 4 | 4 | **High Water** | The gorge in flood, first full moon | Ride | **Wave Breaking Strike:** a plunge throws the light ones up round you, and you rise with them | must |
+| 5 | 5 | **The Sweepers** | The peak, first days of summer, white noon | Fill in the ground | **Cleansing Shadow:** an Ink Shadow wipes every mark off the ground round you | must |
+| 6 | 5 | **Nine Seals** | The Academy, early summer, when the high lake thaws last of all | Get out from under | **Binding Seal:** a Last Stroke stamps the ground, and the next foe who steps on it stands still | could |
 | 7 | 7 | **A Dark Night** | Inside the Unlit Tower, Ghost Festival, no lamp lit | Reveal | **Lightless Step:** after an Ink Shadow nobody sees you for a breath | must |
-| 8 | 6 | **The House That Holds** | Round Hills, the new region, where it is always one evening | Bind | **The Cord:** tie two foes together. What shakes one shakes both | should |
-| 9 | 8 | **His Own Line** | The ink stick, first dawn at the lake | Break your habit | **Your Own Line:** put your five strokes in any order you like | must |
+| 8 | 6 | **The House That Holds** | Round Hills, the new region, where it is always one evening | Bind | **Soul Binding Rope:** tie two foes together. What shakes one shakes both | should |
+| 9 | 8 | **His Own Line** | The ink stick, first dawn at the lake | Break your habit | **Free Sword Form:** put your five strokes in any order you like | must |
 | 9 | 9 | **Ten Thousand Blows** | The Fourth Bridge, one autumn night | Defend | The ink | should |
 
 Long chapters take 55 to 70 minutes, short ones 25. **The ending asks only for The Sweepers, A Dark Night and His Own Line**, because those hold the three treasures. "Build" says how badly we want to make a chapter, not what a player has to do.
@@ -70,7 +70,7 @@ Whoever meets Mo Lin early gets the treasure at the next shrine once the tier fo
 Behind a rockfall lies Upper Ferry, where the White Sleeves came from. It was painted back out of other people's memory, so every door has two names and two families. New couplets go up at New Year, and nobody agrees whose.
 **You are a porter again.** You carry a ridge beam uphill through three ambushes. Under it you cannot jump, but when you turn, it sweeps eight metres and everybody on it. At the top, on the raised beam, waits Pei, who is loyal and knows only his own. Whoever falls off has lost.
 
-- *New foe:* the **doorman**, who carries the door of his lost house. Cuts from the front bounce. Dodge through him.
+- *New foe:* the **door bearer**, who carries the door of his lost house. Cuts from the front bounce. Dodge through him.
 - *Choice:* whose name stands on the beam. The one you name keeps the road for you from then on, the other sends a challenger.
 
 ### 2. High Water
@@ -78,13 +78,13 @@ Behind a rockfall lies Upper Ferry, where the White Sleeves came from. It was pa
 The lake is free, the ice in the river breaks and the gorge fills seven metres deep, on the night of the lamps. The way leads over roofs and boats. Two barges tear loose, one with the town's rice, one with its lamp oil. **You drop onto one and fight along it for 380 metres. The other is gone for good.**
 One plank too many on the high bridge leads to the pier of the **Fourth Bridge**, which only Mother Ha remembers. A drowned man holds it: Yuan, who had a kite, and was on his way to somebody on the other side when the bridge was pulled in. The drowned go free by taking another in their place. In sixty years he never has. His blows go out and come back like tides.
 
-- *New foes:* **rope hands**, who snap a rope taut at your knees (jump, do not dodge), and the drowned, who drag you with the current.
+- *New foes:* **rope bandits**, who snap a rope taut at your knees (jump, do not dodge), and the drowned, who drag you with the current.
 - *Choice:* with the rice, porters block one end of the bridge in the last chapter. With the oil, you can set the river alight there.
 
 ### 3. The Sweepers
 
 Suchen has stopped. Nobody told his monks. They aim at your floor and never at you, so you paint your own footing.
-**Suchen, "No Room".** He has learned that empty needs full. Ink floods the peak, one white patch is safe, and he stands in it too. Then two patches, one each. At last he sits down, and whoever strikes gets it back. *Do nothing for three seconds, and he bows.* This is the only fight in the game that is won by not striking.
+**White Void Abbot Suchen.** He has learned that empty needs full. Ink floods the peak, one white patch is safe, and he stands in it too. Then two patches, one each. At last he sits down, and whoever strikes gets it back. *Do nothing for three seconds, and he bows.* This is the only fight in the game that is won by not striking.
 
 - *New foe:* the **held blow**, a raised sword that waits for you to flinch. A stamp of the heel always comes just before it falls.
 - *Choice:* leave one courtyard blank, where no storm ever finds you, or paint it, and a garden with a duelling ground grows there.
@@ -92,7 +92,7 @@ Suchen has stopped. Nobody told his monks. They aim at your floor and never at y
 ### 4. Nine Seals
 
 A saved picture is worth owning. Red squares lie on the courts of the Academy, and inside them no herb opens and no technique works. Each belongs to somebody, and a heavy foe who is lured through one breaks it.
-**Quan Shou, the Connoisseur,** loves a thing without leaving it room. He stamps where you stand, and every stamp makes the court smaller for him as well. Shut him in with his own seals. He ends as keeper of the margins.
+**Seal Master Quan Shou** loves a thing without leaving it room. He stamps where you stand, and every stamp makes the court smaller for him as well. Shut him in with his own seals. He ends as keeper of the margins.
 
 - *New foes:* **three beats**, blows from three sides in time with a clapper that plays them first.
 - *Choice:* the lake belongs to the students, who then teach a twist, or to whoever looks, and travellers with duels come.
@@ -100,9 +100,9 @@ A saved picture is worth owning. Red squares lie on the courts of the Academy, a
 ### 5. A Dark Night
 
 Song Wan has slept. The guild votes for one night without lamps, and the forgotten come up the river for their names. A nameless one cannot be hurt until light shows who it was, and then many of them simply bow.
-**Song Wan, "Your Shift".** Rested, quick, enjoying herself. The fight is a chase up the Unlit Tower: she puts lamps out ahead of you, you light them behind her. Whoever stands in light is seen and strikes hard, whoever stands in the dark strikes first. On the roof one lamp is left for both. She gives the soot.
+**Lamp Snuffer Song Wan.** Rested, quick, enjoying herself. The fight is a chase up the Unlit Tower: she puts lamps out ahead of you, you light them behind her. Whoever stands in light is seen and strikes hard, whoever stands in the dark strikes first. On the roof one lamp is left for both. She gives the soot.
 
-- *New foe:* the **high moth**, five metres up. Go and get it.
+- *New foe:* the **soaring moth**, five metres up. Go and get it.
 - *Choice:* a dark night every month, with its own foes and stars, or never again.
 
 ### 6. The House That Holds
@@ -113,8 +113,8 @@ Since the hour never changes, the region can open at any time of the player's ye
 
 - **The cord.** The button that paints bridges throws a cord. You to a rock: lean back and be flung. Foe to foe: they share their balance. Foe to you: you are held too, and any cut frees both. Afterwards the hero can tie two foes together anywhere.
 - **The dinner.** Nobody strikes a person who is eating. Every bowl heals, and lays a thread on you. *Stay*, or *Stand up*. Stand, and you run up four galleries and round the roof while the doors close behind you.
-- **Boss: Lian Shouyuan,** head of the house: holding that forgot letting go. She ties you to her people: tie them to each other. All the threads of the house hold her up, and grow back when cut. *Lead her cord round the gate post, and her own pull brings the gate down.* She is spared.
-  "I counted them every night. I never asked if they were full."
+- **Boss: Matriarch Lian Shouyuan:** holding that forgot letting go. She ties you to her people: tie them to each other. All the threads of the house hold her up, and grow back when cut. *Lead her cord round the gate post, and her own pull brings the gate down.* She is spared.
+  "I kept every one of them alive. For sixty years I have not let them see the sun. Young hero, open the gate."
 - *Then the pier:* the gate is open, and her daughter Qiao walks across the Fourth Bridge, as young as on that evening. Mother Ha, who carried their notes as a girl, is old, and comes to see it. "You are late." "So are you." Yuan lets go of the pillar.
   The sixty years do not fall on those who come out. They stay as young as they were, in a world that went on without them. That is the price of the house.
 - *New foes:* the **runaway cart**, which two men push and nobody can stop, and the **mender**, who glues a fallen foe together unless touched.
@@ -125,7 +125,7 @@ She gives the **glue**. It is no fifth treasure: soot and glue *together* are th
 ### 7. His Own Line
 
 Mo Lin lives on the ink stick now, among everything he ever copied.
-**Mo Lin, "Not Twice".** He has sworn off copying, for both of you. An opening that you use twice running comes back at you as a stroke of ink. One he has not seen for a while passes his guard. In the last phase he drops every copy: new blows, fast and fair, that nobody has ever seen. He gives the inkstone.
+**Thousand Stroke Mo Lin.** He has sworn off copying, for both of you. An opening that you use twice running comes back at you as a stroke of ink. One he has not seen for a while passes his guard. In the last phase he drops every copy: new blows, fast and fair, that nobody has ever seen. He gives the inkstone.
 
 - *New foes:* wolves that sink into pools of ink and rise below you, and **empty outlines** beside a true one. Only the true one leaves prints.
 - *Choice:* tell him it is good, and he paints on in public, or that it is his, and he sends you a new duel now and then.
@@ -166,14 +166,14 @@ Twelve new foes and habits, nearly all on bodies that exist already. They grow b
 | | New for the middle | Must exist first |
 |---|---|---|
 | Not human | none | wolf, stone guardian, moth, blot, snake |
-| Human | Pei, Yuan, the Connoisseur, Lian Shouyuan, Qiao, 3 rivals: faces and clothes, one skeleton | all other foes, 3 bosses, 5 masters |
+| Human | Pei, Yuan, Quan Shou, Lian Shouyuan, Qiao, 3 rivals: faces and clothes, one skeleton | all other foes, 3 bosses, 5 masters |
 | Animations | about 120, with the snake's versions. Perhaps half can be bought | the hero's own, about 120 |
 | Land | Round Hills: two scenes and one great house. One scene each for Upper Ferry, the Academy court and the Fourth Bridge. One tower floor, used again | three regions |
 | Rules | loads, a moving floor, ground that is wiped, seals, light and dark, the cord, bands under orders | the fight |
 
 ## As a snake
 
-Every chapter must be crossed by a snake before it counts as made. Its version of every kept move, and what grows on it at tiers 6, 7 and 8, are in `BEASTS.md` and `data/beasts/`.
+Every chapter must be crossed by a snake before it counts as made. Its version of every kept move, and what grows on it between two evolutions, are in `BEASTS.md` and `data/beasts/`.
 Animals are heard again after each first boss, and seen again step by step at tiers 5, 7 and 9: that is why a beast goes on.
 
 | Chapter | The snake |
@@ -183,7 +183,7 @@ Animals are heard again after each first boss, and seen again step by step at ti
 | The Sweepers | Too long for the patch: pile up, or wind the only post, which is Suchen |
 | Nine Seals | Long enough to lie across two seals at once and break them |
 | Dark Night | Feels warmth in the dark. Up the centre post, a lamp in a coil |
-| Round Hills | **It is the cord:** a loop on each of two foes. Its crate was on the way to this house, for the glue pot, on an order sixty years old. "You were expected. For lunch, sixty years ago" |
+| Round Hills | **It is the cord:** a loop on each of two foes. Its crate was on the way to this house, for the glue pot, on an order sixty years old. "The cook ordered a snake sixty years ago. You are late" |
 | His Own Line | Two bites are one opening. Wind, spit, spring and pile are others |
 
 The glue that is given comes from antlers, which deer shed by themselves.
@@ -218,7 +218,7 @@ Each step is played by a bot and by phish, as a swordsman and as a snake.
 
 | | Step | What it tells |
 |---|---|---|
-| 1a | **The return test**, after phish's yes to the fight: the proof's 150 m at another hour, one path closed, one open, the doorman | Does the same place feel new? **The whole middle rests on this** |
+| 1a | **The return test**, after phish's yes to the fight: the proof's 150 m at another hour, one path closed, one open, the door bearer | Does the same place feel new? **The whole middle rests on this** |
 | 1b | One load through the same scene | Is carrying fun? If not, loads are cut, and the beam stays |
 | 1c | Grey boxes: a moving floor, a cord between two bodies, the beam | Can we make the three hard things? |
 | 2 | The valley, then Two Names on a Door | Tiers 1 to 3 |

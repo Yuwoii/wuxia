@@ -66,17 +66,46 @@ const CHANGES: Record<string, Change> = {
   viper: { burst: 58, burstPoise: 34, burstTime: 1, chain: 29, hp: 0.97 },
   python: { need: 4.5, burst: 50, burstPoise: 86, burstTime: 2, thorns: 0.12, evade: 0.9, hurt: 0.8 },
   grass: { chain: 25, need: 5.5, burst: 70, burstPoise: 70, evade: 1.03 },
+  fivepace: { burst: 62, burstPoise: 30, burstTime: 0.8, chain: 30, hp: 0.97 },
+  bamboo: { burst: 60, burstPoise: 40, need: 4.4, burstTime: 0.8, evade: 1.05, chain: 24, reach: 0.78 },
+  blackpython: { need: 4.4, burst: 52, burstPoise: 92, burstTime: 2, evade: 0.9, hurt: 0.78 },
+  whitepython: { need: 4.4, burst: 50, burstPoise: 84, burstTime: 1.9, thorns: 0.2, evade: 0.92, hurt: 0.8, drink: 0.02 },
+  watersnake: { hurt: 0.82, burst: 46, sweep: 0.45, spread: 0.2 },
+  shadowsnake: { chain: 25, need: 5, burst: 72, burstPoise: 64, evade: 1.07, hp: 0.8 },
   yongzhou: { thorns: 0.6, chain: 26, burst: 42, burstPoise: 50, herbs: 0.67, spread: 0.2 },
+  barrel: { chain: 30, need: 4.6, burst: 54, burstPoise: 90, burstTime: 1.6, evade: 0.88, hurt: 0.76 },
+  bowshadow: { charge: 'avoid', need: 3, burst: 56, burstPoise: 46, burstTime: 0.8, answer: 9, answerPoise: 16, evade: 1.07, turned: 0.3 },
   hooktail: { sweep: 0.55, chain: 28, need: 4.5, spread: 0.2 },
-  twoheads: { answer: 10, answerPoise: 14, evade: 1.03, chain: 25, hurt: 0.93 },
   mistwinder: { evade: 1.05, reach: 0.78, burst: 50, need: 4.2, burstTime: 1.3 },
+  blackli: { evade: 1.05, hurt: 0.86, burst: 52, spread: 0.2, sweep: 0.4 },
+  assassin: { charge: 'avoid', need: 2.6, burst: 66, burstPoise: 34, burstTime: 0.7, evade: 1.09, chain: 22, hp: 0.9 },
+  twoheads: { answer: 10, answerPoise: 14, evade: 1.03, chain: 25, hurt: 0.93 },
+  king: { burst: 54, spread: 0.55, burstPoise: 40, burstTime: 1, chain: 28, evade: 0.96, hurt: 0.88 },
+  oxbinder: { need: 4.6, burst: 54, burstPoise: 100, burstTime: 1.9, thorns: 0.12, evade: 0.93, hurt: 0.76 },
+  nightsnake: { need: 4.6, burst: 72, burstPoise: 60, evade: 1.07, hp: 0.92, chain: 25 },
+  river: { hurt: 0.78, burst: 46, burstPoise: 66, sweep: 0.4, answerPoise: 12 },
+  house: { answer: 5, answerPoise: 22, thorns: 0.15, hurt: 0.8, chain: 23, sweep: 0.45 },
+  feet: { reach: 0.86, need: 4.8, burst: 48, burstTime: 1.6, sweep: 0.4 },
+  sleeve: { evade: 1.12, turned: 0.6, charge: 'avoid', need: 3, burst: 58, burstTime: 0.7, chain: 23, hp: 0.9 },
+  needle: { burst: 66, spread: 0.6, need: 5, burstTime: 0.9, evade: 1.05, chain: 25 },
+  castskin: { spread: 0.45, need: 4.2, burst: 48, burstPoise: 76, burstTime: 1.4, hurt: 0.92 },
+  lampeater: { evade: 1.09, burst: 58, need: 4.6, spread: 0.2, hp: 0.95 },
   swallower: { mend: 0.06, need: 7, burst: 60, spread: 0.7, reach: 0.75 },
   flood: { hurt: 0.76, burst: 44, burstPoise: 70, chain: 25 },
-  feet: { reach: 0.86, need: 4.8, burst: 48, burstTime: 1.6, sweep: 0.4 },
-  house: { answer: 5, answerPoise: 22, thorns: 0.15, hurt: 0.8, chain: 23, sweep: 0.45 },
-  dragon: { need: 3, burst: 36, burstPoise: 26, burstTime: 0.8, spread: 0.7, chain: 22, hurt: 0.95 },
-  torch: { need: 6, burst: 84, burstPoise: 50, spread: 0.5, herbs: 0, mend: 0.04, drink: 0.06, evade: 1.03 },
+  nineheads: { sweep: 0.75, spread: 0.6, chain: 26, burst: 42, burstPoise: 46, burstTime: 1.2 },
+  blackserpent: { evade: 1.07, burst: 58, need: 4.6, burstPoise: 44, spread: 0.2 },
+  hillgirdle: { spread: 0.5, burst: 48, burstPoise: 84, burstTime: 1.7, hurt: 0.8, evade: 0.94 },
+  horned: { reach: 0.86, burst: 50, need: 4, hurt: 0.82, burstTime: 1.3 },
+  marsh: { spread: 0.7, burst: 44, burstPoise: 36, burstTime: 0.9, chain: 26, hurt: 0.86 },
+  moonless: { charge: 'avoid', need: 2.4, burst: 66, burstPoise: 40, burstTime: 0.6, evade: 1.1, chain: 21, hp: 0.88 },
+  longserpent: { sweep: 0.7, burst: 50, burstPoise: 80, burstTime: 1.7, hurt: 0.78, evade: 0.92 },
   ashline: { charge: 'avoid', need: 2, burst: 40, burstPoise: 50, burstTime: 0.7, spread: 0.6, hp: 0.95 },
+  dusk: { need: 5.4, burst: 74, burstPoise: 44, spread: 0.3, evade: 1.06 },
+  hornless: { reach: 0.84, evade: 1.03, need: 3.6, burst: 46, spread: 0.4, burstTime: 1, hurt: 0.86 },
+  nameless: { evade: 1.03, need: 4.4, burst: 56, burstPoise: 64, spread: 0.25 },
+  moundcoiler: { need: 5, burst: 60, burstPoise: 100, burstTime: 1.8, spread: 0.5, hurt: 0.78, evade: 0.94 },
+  torch: { need: 6, burst: 84, burstPoise: 50, spread: 0.5, herbs: 0, mend: 0.04, drink: 0.06, evade: 1.03 },
+  dragon: { need: 3, burst: 38, burstPoise: 34, burstTime: 0.8, spread: 0.7, chain: 22, hurt: 0.92 },
   // Fox
   wildfox: {},
   motley: { turned: 1.2, chain: 25, answerPoise: 28 },
@@ -143,8 +172,8 @@ const CHANGES: Record<string, Change> = {
   phoenix: { ready: 0, need: 6, burst: 90, burstPoise: 90, burstTime: 0.8, spread: 0.7, chain: 28, poise: 24, hurt: 1.05 },
 };
 
-/** Found by `npx tsx tools/beasts.ts tune`: the factor on all of a form's own damage that brings it level with the swordsman over the scenes. */
-export const BLOW: Record<string, number> = { hatchling: 1.38, viper: 1.21, python: 1.5, grass: 1.28, yongzhou: 1.38, hooktail: 1.22, twoheads: 0.94, mistwinder: 1.13, swallower: 1.47, flood: 1.36, feet: 1.25, house: 1.03, dragon: 1.43, torch: 1.25, ashline: 1.1, wildfox: 0.92, motley: 0.92, purple: 0.9, black: 1.05, skull: 0.8, pearl: 0.9, usher: 0.74, icefox: 0.77, unseen: 0.73, drought: 0.85, steed: 0.87, mound: 0.81, ninetail: 0.75, heavenfox: 0.95, mangy: 0.77, cub: 1.2, third: 0.97, climber: 1.11, bigbug: 1.18, general: 0.94, notadog: 1.02, warden: 1.14, son: 1, contrary: 1.04, unteachable: 1.25, bane: 1.04, whitebrow: 0.9, hilllord: 1.25, ninefold: 0.92, boneless: 0.95, happyspider: 1.21, weaver: 1.38, flytiger: 1.41, doorkeeper: 1.08, cloth: 1.37, oilfoot: 1.09, cinnabar: 1.36, coin: 0.91, seaspider: 1.25, zither: 1.46, oxtail: 0.92, guest: 1.09, slingshot: 1.47, teacher: 1.31, joy: 0.88, sparrow: 1.26, harrier: 0.85, swallow: 1.04, dove: 0.91, owl: 1.16, clam: 1, magpie: 1.3, bifang: 0.77, paired: 1.1, jingwei: 0.88, mirage: 1.15, doubleeye: 0.8, quail: 1.11, peng: 1.07, phoenix: 1.22 };
+/** Found by `npx tsx tools/beasts.ts tune`: the factor on all of a form's own damage that brings it to the strength of its grade over the scenes, where a common form equals the swordsman. */
+export const BLOW: Record<string, number> = { hatchling: 1.36, viper: 1.21, python: 1.49, grass: 1.28, yongzhou: 1.36, hooktail: 1.21, twoheads: 1.22, mistwinder: 1.26, swallower: 1.58, flood: 1.49, feet: 1.39, house: 1.01, dragon: 1.87, torch: 1.58, ashline: 1.08, wildfox: 0.9, motley: 0.89, purple: 0.88, black: 1.05, skull: 0.77, pearl: 0.88, usher: 0.72, icefox: 0.74, unseen: 0.7, drought: 0.84, steed: 0.83, mound: 0.78, ninetail: 0.74, heavenfox: 0.96, mangy: 0.77, cub: 1.19, third: 0.97, climber: 1.11, bigbug: 1.18, general: 0.91, notadog: 1.01, warden: 1.13, son: 0.99, contrary: 1.04, unteachable: 1.25, bane: 1.04, whitebrow: 0.89, hilllord: 1.24, ninefold: 0.92, boneless: 0.92, happyspider: 1.22, weaver: 1.36, flytiger: 1.42, doorkeeper: 1.08, cloth: 1.37, oilfoot: 1.08, cinnabar: 1.36, coin: 0.9, seaspider: 1.25, zither: 1.48, oxtail: 0.92, guest: 1.09, slingshot: 1.48, teacher: 1.32, joy: 0.85, sparrow: 1.24, harrier: 0.83, swallow: 1.01, dove: 0.9, owl: 1.12, clam: 0.99, magpie: 1.29, bifang: 0.75, paired: 1.09, jingwei: 0.87, mirage: 1.14, doubleeye: 0.78, quail: 1.08, peng: 1.05, phoenix: 1.19, fivepace: 1.14, bamboo: 1.33, blackpython: 1.46, whitepython: 1.56, watersnake: 1.28, shadowsnake: 1.35, barrel: 1.32, bowshadow: 0.66, blackli: 1.21, assassin: 1.36, king: 1.26, oxbinder: 1.3, nightsnake: 1.19, river: 1.31, sleeve: 1.09, needle: 1.09, castskin: 1.35, lampeater: 1.22, nineheads: 1.43, blackserpent: 1.14, hillgirdle: 1.29, horned: 1.28, marsh: 1.48, moonless: 1.36, longserpent: 1.1, dusk: 1.24, hornless: 1.19, nameless: 1.18, moundcoiler: 1.44 };
 
 export function kitOf(starter: Starter, id: string, blow = BLOW[id] ?? 1): Kit {
   const k = { ...START[starter], ...CHANGES[id] };

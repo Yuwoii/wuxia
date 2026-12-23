@@ -1,9 +1,9 @@
 Name,Han,Title,Rule,OpensAtTier,Teaches
-"splash","潑墨","Splashed Ink","Whoever falls splashes into two droplets",3,1
-"guests","客串","Guest Players","Foes from other paintings have come to play",4,1.05
-"seals","落印","Falling Seals","The ground burns twice where a foe falls",5,1.05
-"night","夜行","Night Walk","Foes see little. One that has not seen you falls to a single stroke",6,1
-"breath","一氣呵成","In One Breath","No herbs, and qi does not return. Every kill gives back both",7,1.2
-"outline","白描","Bare Outline","Foes can be cut only while they strike or reel",8,1.25
-"thunder","天雷","Walking Thunder","Lightning follows every fight, and strikes foes too",9,1.15
-"edgeless","無鋒","No Edge","Blades hardly cut, but throw foes off balance. Finish them on their knees",10,1.2
+"splash","潑墨","Splitting Ink","Every enemy you kill splits into two small ink droplets that attack you",3,1
+"guests","客串","Uninvited Guests","Enemies from other regions take the place of the usual ones",4,1.05
+"seals","落印","Burning Ground","The ground where an enemy dies bursts into flame twice. Step away from it",5,1.05
+"night","夜行","Night Raid","Enemies see less than half as far. Strike one that has not noticed you for 4 times the damage",6,1
+"breath","一氣呵成","Single Breath","You cannot eat herbs and your qi does not recover. Every kill restores health and qi",7,1.2
+"outline","白描","Phantom Bodies","You can only hurt enemies while they attack or stagger",8,1.25
+"thunder","天雷","Heavenly Thunder","Lightning strikes every 4 seconds during a fight. It hits enemies too",9,1.15
+"edgeless","無鋒","Blunt Blades","Your cuts deal very little damage, but break balance twice as fast. Kill enemies while they kneel",10,1.2

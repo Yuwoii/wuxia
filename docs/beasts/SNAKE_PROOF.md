@@ -1,6 +1,7 @@
 # The snake for the Unreal proof
 
 *Step 4 of the proof: one snake, one evolution. For the thread on phish's PC. First guesses worked out on paper: nobody has played them. Metres, seconds, damage at equal rank.
+On screen the words are coil, squeeze, enemy and balance, as in [`WRITING`](../WRITING.md). "Loop", "wind" and "foe" below are for builders only.
 The same numbers as tables: `docs/data/beast_moves.csv` and `beast_forms.csv`. The full beast design follows in `docs/BEASTS.md`; nothing here waits for it.*
 
 **What phish should feel.** You are a small snake that wins by getting round things. A held button winds you round a bandit. He struggles, and you have to answer him or be thrown off. Do that well a few times, and you
@@ -10,9 +11,9 @@ shed your skin and come out as a python. **Now his struggle makes you tighter.**
 
 ## 1. The body
 
-| | Hatchling | Python |
+| | Hatchling Snake | Python |
 |---|---|---|
-| Length, thickest point | 6, 0.28 across | 7.5, 0.5 across |
+| Length, thickest point | 6, 0.28 across | 10, 0.5 across |
 | Look | Slim, head a little too big, dull olive with a pale belly | Heavy, blunt head, dark bronze net pattern, wet shine |
 | Health | 100 | 100 |
 | Walk, run, sprint | 4.6, 8, 12 | the same |
@@ -20,8 +21,8 @@ shed your skin and come out as a python. **Now his struggle makes you tighter.**
 
 - **The stick steers the head, at once.** The tightest circle is 0.7 m. The body follows the exact path that the head took. Nobody ever steers the tail.
 - **One capsule at the head** (radius 0.35) in Unreal's own character movement. The body has no collision with the ground and never pushes the player about.
-- **The spine:** one straight chain of about 48 bones, the same skeleton for both forms. Keep the head's path as points every 5 cm, long enough for the body, and lay the bones along it at equal distances. Trace down to the ground at every fourth bone and smooth between them.
-  Add a sideways wave that runs from neck to tail: about 0.18 m wide at walking pace, narrower when sprinting, none when still. Not a physics chain.
+- **The spine:** one straight chain of 64 bones, enough for every later and longer snake, the same skeleton for both forms. Keep the head's path as points every 5 cm, long enough for the body, and lay the bones along it at equal distances. Trace down to the ground at every fourth bone and smooth between them.
+  Add a sideways wave that runs from neck to tail: about 0.18 m wide at walking pace, narrower when sprinting. When the snake stops, the curves stay lying as they are, or the body would slide sideways. Not a physics chain.
 - **Winding uses the same code.** The head runs along a helix round the foe, and the body follows it. No animation is needed for it.
 - In a fight a loose tail draws in to about 3 m behind the head.
 - **Where it can be hurt:** the head and the first 1.5 m take the full blow, the rest 40%. One blow counts once.
@@ -34,7 +35,7 @@ Grass between camera and snake fades.
 | Input | Move | Numbers |
 |---|---|---|
 | Strike, tap | Bite, bite, tail sweep | 8, 8, 18 damage and 8, 8, 16 balance. Reach 3.2, 3.2, 4.2 (the sweep goes almost all the way round). 0.40, 0.40, 0.54 s; lands at 0.12, 0.12, 0.24 |
-| Strike, held 0.24 s | **Wind** round the foe that the stick points at, at most 3.5 m away | First loop 0.45 s, a further one 0.6 s while the button stays down. Two loops at most |
+| Strike, held | The bite comes at once. If the button is still down after 0.24 s, the snake **winds** round the foe that the stick points at, at most 3.5 m away | First loop 0.45 s, a further one 0.6 s while the button stays down. Two loops at most |
 | Guard | **Pile up**: a tight low coil with the head in the middle. Blocks all round, cannot move | The same block and deflect as the swordsman |
 | Dodge | Slip | Above |
 | Jump | Jump, 8.4 m/s. The front third flies and the rest is pulled after | |
@@ -53,20 +54,20 @@ Lose the last loop and you lie stunned beside him for 0.6 s.
 
 - **Squeeze during the shiver** and it fails: he loses 10 more balance, and that squeeze uses up no loop.
 - One loop slows him to 0.7 of his pace, two hold him where he stands. After 5 s he gets free in any case.
-- **His friends still hit you,** and at least half the time one of them will. That is why Guard and Jump matter.
+- **His friends still hit you,** and at least half the time one of them will. An ordinary blow costs health, a heavy one throws you off. After Guard, a blow that has to pass through the held man hits him instead of you. That is why Guard and Jump matter.
 
 A bandit has 42 health and 22 balance, so one squeeze brings him to his knees. **On a kneeling foe, Strike is the Last Stroke:** two quick loops from the feet up, a pause, one jerk. As for the swordsman, 95 damage, and on common foes at most once in 8 s.
 
-## 3. The evolution: Hatchling to Python
+## 3. The evolution: Hatchling Snake to Python
 
-**Condition:** *squeeze a foe while it struggles, five times.* One line of text and a count, shown from the start (`3 / 5`). It is a skill, not a chore, and it teaches the move that the python is built on. It keeps counting over deaths.
+**Condition:** *Squeeze an enemy 5 times while he struggles.* One line of text and a count, shown from the start (`3 / 5`). It is a skill, not a chore, and it teaches the move that the python is built on. It keeps counting over deaths.
 (In the full game the same deed also needs level marks and the gate into tier 2. The proof has neither.)
 
 **When it is full,** and no foe is near, a prompt appears: hold Interact. About 4 seconds, camera low and slowly closing in:
 
 1. The snake rubs its nose along the nearest stone or bamboo, and its colour goes milky.
 2. The skin splits at the lips. **The python crawls out of its own mouth, forwards, along its own path.** The old skin stays lying there exactly as the snake lay, pale and half see-through, and it remains in the scene.
-3. The python lifts its head and tastes the air. One deep drum. The words: **Python**, and under it *"What fights you, holds you."*
+3. The python lifts its head and tastes the air. One deep drum. The words: **Python**, and under it *"A grown python can hold a buffalo until it stops breathing."*
 
 The Chinese name, 蟒, may stand once as a large brushed character at this moment and nowhere else.
 
@@ -88,7 +89,8 @@ The Chinese name, 蟒, may stand once as a large brushed character at this momen
 | The bandit | Bound and swaying · straining · thrown · squeezed on his knees. **Four** |
 | Sound | Scales on leaves and on stone, a dry creak of tightening, a hiss, the drum |
 
-**Two things that usually go wrong.** A coil that cuts into the body: take the radius of the helix from the foe's capsule plus half the thickness of the snake, and let loops climb by one thickness each.
+**Three things that usually go wrong.** Loops longer than the snake: round a bandit's capsule two loops would need 7.4 m of a 6 m body. So they lie on his body with the arms pinned, at 0.24 m plus half the snake: 2.4 m a loop for the hatchling and 3.1 m for the python, whose three loops fit into its 10 m.
+A coil that cuts into the body: keep the helix half the thickness of the snake away from his body, and let loops climb by one thickness each.
 And a body that slides sideways in curves: bones must keep to the head's old path, with the wave added on top, never the other way round.
 
 ## 5. When is it good?
@@ -102,3 +104,12 @@ And a body that slides sideways in curves: bones must keep to the head's old pat
 **If it is too hard:** let the shiver last 0.7 s first. **If it is too strong:** let him break free after 4 s instead of 5. **If the winding makes people dizzy:** cut each loop to 0.35 s and keep the camera still.
 
 **Leave out for now:** venom, climbing, jumping on roofs, swimming, other forms, ranks and marks.
+
+## 6. Right after the proof: two pythons
+
+phish wants pythons of different colours that really differ. It is also the cheapest test of the whole tree: the same mesh in another skin, one new rule each.
+
+1. **White Jade Python** (rare). *Swing the enemy you hold into another enemy's blow and then squeeze, 5 times.* A friend's blow that falls while you hold is stored, three at most, and the squeeze gives each back to everybody near. It needs a counter and a flash.
+2. **Black Iron Python** (common). *Hold enemies in your coils for 60 seconds in total.* With three loops on him the foe stops straining, and you drag him at half your pace for up to 6 s. Whoever he is dragged into loses balance too. Without that pause a bandit kneels at his second strain, and there would be nobody to drag.
+
+**The question:** does somebody who plays both fight differently? White wants to be hit while holding, black wants to go for a walk. If they feel alike, the tree needs fewer and larger forms. The rest is in [`BEASTS`](../BEASTS.md#the-five-starters).
