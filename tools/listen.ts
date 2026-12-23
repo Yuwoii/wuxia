@@ -110,7 +110,36 @@ const SCENES: Scene[] = [
       const n = Math.floor(t / 12);
       if (n > 4 || t < n * 12 + 1 || w.litBeacons.size > n) return [];
       w.litBeacons.add([1, 0, 2, 3, 4][n]);
-      return [{ type: 'beacon', id: b.id, x: b.x, y: p.y + 4, z: b.z }];
+      const lit: GameEvent = { type: 'beacon', id: b.id, x: b.x, y: p.y + 4, z: b.z };
+      // The third beacon also makes the realm full.
+      return n === 2 ? [lit, { type: 'full' }] : [lit];
+    }) as Scene['each'],
+  },
+  {
+    name: 'gorge-powers', seconds: 60, realm: 5, region: 'farbank',
+    // Steps between two lamps six times, paints a bridge and waits on it, then breaks through twice.
+    each: ((w, t, first) => {
+      const p = w.player;
+      const state = window as unknown as { done: number };
+      if (first) {
+        state.done = 0;
+        Object.assign(p, { x: 6, z: 104, y: w.floor(6, 104, 60) });
+      }
+      const due = (n: number, at: number) => state.done === n && t >= at && ++state.done > 0;
+      for (let i = 0; i < 6; i++) {
+        const side = i % 2 ? -30 : 30;
+        if (due(i * 2, 2 + i * 1.4)) return [{ type: 'echo', x: p.x, y: p.y, z: p.z, toX: p.x + side, toY: p.y + 6, toZ: p.z }];
+        if (due(i * 2 + 1, 2.4 + i * 1.4)) return [{ type: 'echoed' }];
+      }
+      w.events = [];
+      if (due(12, 14)) w.paint(0, 0);
+      for (const b of w.painted) if ((b.t += 1 / 60) > 8) {
+        w.painted = [];
+        return [{ type: 'faded', bridge: b }];
+      }
+      if (due(13, 28)) return [{ type: 'breakthrough', realm: 4 }];
+      if (due(14, 40)) return [{ type: 'breakthrough', realm: 5 }];
+      return w.events;
     }) as Scene['each'],
   },
   {
