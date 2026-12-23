@@ -1,7 +1,8 @@
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
-  COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, JUMP, LINE, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK,
+  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK,
 } from './tuning';
+import { castShadow, startArt, startRise, stepArt, UNTOUCHED } from './arts';
 import type { Lamp } from './level';
 import type { Enemy, Input, Player, PlayerState } from './types';
 import { WATER, type World } from './world';
@@ -16,7 +17,7 @@ export function bufferInput(p: Player, input: Input) {
   if (input.dodge) p.wantDodge = 0.18;
 }
 
-function enter(p: Player, state: PlayerState) {
+export function enter(p: Player, state: PlayerState) {
   p.state = state;
   p.t = 0;
   p.done = false;
@@ -44,12 +45,14 @@ export type HitResult = 'missed' | 'deflected' | 'blocked' | 'hurt';
 
 export function damagePlayer(w: World, damage: number, fromX: number, fromZ: number, heavy: boolean, by?: Enemy, lightning = false): HitResult {
   const p = w.player;
-  if (p.state === 'dead' || p.safeTime > 0 || (p.state === 'dodge' && p.t < DODGE.safe)) return 'missed';
+  if (p.state === 'dodge' && p.t < DODGE.safe && !lightning) castShadow(w, by);
+  if (p.state === 'dead' || p.safeTime > 0 || (p.state === 'dodge' && p.t < DODGE.safe) || UNTOUCHED.includes(p.state)) return 'missed';
   const facing = lightning || Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, fromX, fromZ))) < 1.5;
   if (p.state === 'guard' && facing) {
     if (p.guardAge < GUARD.deflect) {
       p.qi = Math.min(w.realm.qi, p.qi + 12);
       p.safeTime = 0.12;
+      w.gainIntent(INTENT.deflect);
       w.freeze = 0.09;
       w.emit({ type: 'deflect', x: p.x + Math.sin(p.yaw) * 0.8, y: p.y + 1.3, z: p.z + Math.cos(p.yaw) * 0.8 });
       if (lightning) w.gainEssence(1);
@@ -90,8 +93,10 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
   return 'hurt';
 }
 
-function cut(w: World, range: number, arc: number, damage: number, poise: number, heavy: boolean) {
+/** Hits everyone in front, and says whom. */
+export function cut(w: World, range: number, arc: number, damage: number, poise: number, heavy: boolean) {
   const p = w.player;
+  const struck: Enemy[] = [];
   for (const e of [...w.enemies]) {
     if (e.state === 'dead') continue;
     const def = ENEMIES[e.kind];
@@ -100,7 +105,9 @@ function cut(w: World, range: number, arc: number, damage: number, poise: number
     if (d > 0.9 && Math.abs(angleDelta(p.yaw, yawTo(p.x, p.z, e.x, e.z))) > arc / 2) continue;
     w.hitEnemy(e, damage, poise, heavy);
     p.qi = Math.min(w.realm.qi, p.qi + 4);
+    struck.push(e);
   }
+  return struck;
 }
 
 function castTechnique(w: World) {
@@ -202,6 +209,11 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.paintWait -= dt;
   p.safeTime -= dt;
   p.guardAge += dt;
+  p.flash -= dt;
+  p.shadowWait -= dt;
+  p.finishWait -= dt;
+  p.held = input.attackHeld ? p.held + dt : 0;
+  if (p.grounded) p.air = 0;
   p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6);
 
   const wish = Math.min(1, Math.hypot(input.mx, input.mz));
@@ -245,9 +257,15 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     w.emit({ type: 'ride', on: false });
   }
 
+  if (stepArt(w)) return;
+  if (startArt(w, input, free || canCancel, wishYaw)) return;
+  if (p.state === 'attack' && startRise(w)) return;
+
   // Starting something new, most urgent first. A dodge also cancels a cut that has landed.
   if (p.wantDodge > 0 && p.dodgeWait <= 0 && (free || canCancel || p.state === 'meditate')) {
     p.wantDodge = 0;
+    p.fromX = p.x;
+    p.fromZ = p.z;
     p.yaw = wishYaw;
     enter(p, 'dodge');
     p.vy = Math.max(p.vy, 0);
@@ -351,13 +369,13 @@ export function stepPlayer(w: World, input: Input, dt: number) {
     }
     case 'attack': {
       const c = COMBO[p.combo];
-      const push = p.t < c.hit + 0.05 ? c.lunge : 0;
+      const push = p.t < c.hit + 0.05 && p.t >= (c.from ?? 0) ? c.lunge : 0;
       wantX = Math.sin(p.yaw) * push;
       wantZ = Math.cos(p.yaw) * push;
       grip = 18;
       if (!p.done && p.t >= c.hit) {
         p.done = true;
-        cut(w, c.range, c.arc, c.damage, c.poise, p.combo === 2);
+        cut(w, c.range, c.arc, c.damage, c.poise, p.combo >= 2);
       }
       if (p.done && p.wantAttack > 0 && p.t > c.time * 0.62 && p.combo < COMBO.length - 1) {
         p.wantAttack = 0;
@@ -421,7 +439,7 @@ export function stepPlayer(w: World, input: Input, dt: number) {
 
   p.vx = damp(p.vx, wantX, grip, dt);
   p.vz = damp(p.vz, wantZ, grip, dt);
-  if (!p.grounded && p.state !== 'plunge') p.vy = Math.max(-38, p.vy - GRAVITY * (p.vy > 0 && !input.jumpHeld ? 1.35 : 1) * dt);
+  if (!p.grounded && p.state !== 'plunge') p.vy = Math.max(-38, p.vy - GRAVITY * (p.state === 'air' ? AIR.fall : 1) * (p.vy > 0 && !input.jumpHeld && p.state !== 'rise' && p.state !== 'air' ? 1.35 : 1) * dt);
   if (p.state === 'plunge') {
     p.vx *= 0.9;
     p.vz *= 0.9;

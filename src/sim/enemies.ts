@@ -107,9 +107,9 @@ function walk(w: World, e: Enemy, dt: number) {
     }
   }
   const ground = Math.max(e.kind === 'wraith' ? WATER : -99, w.floor(e.x, e.z, e.y));
-  e.vy -= GRAVITY * dt;
+  e.vy -= GRAVITY * (e.state === 'lifted' ? 0.6 : 1) * dt;
   e.y += e.vy * dt;
-  if (e.y <= ground + 0.4) {
+  if (e.y <= ground + 0.4 && e.vy <= 0) {
     e.y = ground;
     e.vy = 0;
   }
@@ -238,6 +238,14 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
         e.state = 'chase';
         e.t = 0;
         e.rest = 0.5;
+      }
+      break;
+    case 'lifted':
+      grip = 3;
+      if (e.vy === 0 && e.y < w.floor(e.x, e.z, e.y) + 0.05) {
+        // Down on its back.
+        e.state = 'stagger';
+        e.t = 0;
       }
       break;
     case 'dead':

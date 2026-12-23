@@ -53,12 +53,30 @@ export interface Cut {
   arc: number;
   lunge: number;
   poise: number;
+  /** Second at which the push forward begins. */
+  from?: number;
 }
 export const COMBO: Cut[] = [
   { time: 0.42, hit: 0.13, damage: 10, range: 2.9, arc: 2.2, lunge: 5, poise: 10 },
   { time: 0.42, hit: 0.12, damage: 11, range: 2.9, arc: 2.4, lunge: 5, poise: 10 },
-  { time: 0.66, hit: 0.24, damage: 21, range: 3.5, arc: 2.9, lunge: 9, poise: 24 },
+  { time: 0.66, hit: 0.24, damage: 16, range: 3.5, arc: 2.9, lunge: 9, poise: 16 },
+  { time: 0.62, hit: 0.27, damage: 18, range: 3.6, arc: 5.6, lunge: 9, poise: 18, from: 0.08 },
+  { time: 0.86, hit: 0.36, damage: 34, range: 5.4, arc: 1.1, lunge: 21, poise: 40, from: 0.27 },
 ];
+/** Ink Shadow: a dodge this late slows the world. `open` is how long the next strike flashes to the attacker. */
+export const SHADOW = { window: 0.2, slow: 1.2, pace: 0.18, wait: 2.5, open: 1.4, qi: 15 };
+export const FLASH = { time: 0.36, travel: 0.13, hit: 0.16, reach: 9, damage: 34, poise: 60 };
+/** Rising Dragon: strike held this long. Only enemies with less poise than `most` leave the ground. */
+export const RISE = { realm: 1, hold: 0.24, time: 0.5, hit: 0.14, up: 10.5, lift: 11.5, damage: 16, poise: 30, range: 3.4, arc: 2.4, most: 75 };
+export const AIR = { cuts: 3, time: 0.34, hit: 0.1, damage: 13, poise: 8, range: 4, arc: 3, up: 3, lift: 4, fall: 0.4 };
+/** Last Stroke, on an enemy that has lost all poise. `wait` keeps it rare on common enemies. */
+export const FINISH = { time: 1.25, from: 0.42, hit: 0.5, reach: 4.2, damage: 95, wait: 8, pace: 0.12 };
+/** Springing off a head. */
+export const TREAD = { realm: 1, poise: 30 };
+/** Sword Intent, and what earns it. */
+export const INTENT = { realm: 1, full: 100, hit: 1.5, deflect: 9, shadow: 16, finish: 12 };
+/** A Thousand Swords, One Line. */
+export const ART = { time: 2.6, from: 1.5, waves: 6, gap: 0.12, last: 2.35, reach: 22, damage: 24, poise: 22, end: 80, pace: 0.12 };
 export const PLUNGE = { speed: 30, radius: 4, damage: 26, poise: 40, recover: 0.38 };
 
 export const TECHNIQUES = [
