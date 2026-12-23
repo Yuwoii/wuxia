@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { childrenOf, firstOf, FORMS, formOf, GATES, GRADES, STARTERS, tierOf } from '../src/beasts/forms';
+import { formAttacks, LABELLED, label, skillAttacks } from '../src/beasts/attacks';
 import { NAMED } from '../src/beasts/cost';
 import { HUMAN, KNOWN, kitOf } from '../src/beasts/kits';
 import { coat, EVENTS, type Mark, MARKS, noTally, paint } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
 import { LENGTH } from '../src/beasts/snake';
-import { CROSSED, GESTURES, ORDER, OWN, POSES, STEPS, told, TRAILS } from '../src/beasts/trails';
+import { CROSSED, GESTURES, ORDER, OWN, POSES, STEPS, TRAILS } from '../src/beasts/trails';
 import { against, measure } from '../tools/beasts';
 
 describe('the forms', () => {
@@ -117,7 +118,7 @@ describe('the trails', () => {
 });
 
 describe('the texts', () => {
-  const rules = [...FORMS.flatMap((f) => [f.rule, f.traitRule, f.price, f.deed]), ...[...TRAILS.flatMap((t) => t.pieces), ...CROSSED].flatMap((p) => [told(p), ...p.twists]), ...STARTERS.flatMap((s) => OWN[s].rules ?? [])];
+  const rules = [...FORMS.flatMap((f) => [f.rule, f.traitRule, f.price, f.deed]), ...[...TRAILS.flatMap((t) => t.pieces), ...CROSSED].flatMap((p) => [p.rule, ...p.twists]), ...STARTERS.flatMap((s) => OWN[s].rules ?? [])];
 
   // phish, 2026-12-23: "be concise", "measureable things like 2x damage", "same words for similar things like dash". docs/WRITING.md, "Fixed terms".
   it('are short, use digits and keep to the fixed terms', () => {
@@ -128,11 +129,23 @@ describe('the texts', () => {
     }
   });
 
+  // phish, 2026-12-24: "make sure aoe damage is mentioned aswell and everything properly labeled".
+  it('stand beside labels that say whom an attack hits, where and how hard', () => {
+    for (const id of LABELLED.forms) expect(formOf(id), id).toBeDefined();
+    for (const p of [...TRAILS.flatMap((t) => t.pieces).filter((x) => x.slot === 'finisher'), ...CROSSED]) expect(skillAttacks(p.id).length, p.title).toBe(1);
+    for (const a of [...FORMS.flatMap((f) => formAttacks(f.id)), ...LABELLED.skills.flatMap(skillAttacks)]) {
+      expect(a.area).not.toBe('');
+      expect(a.damage + a.balance > 0, label(a)).toBe(!a.instead);
+      if (a.aoe) expect(a.target).toBe('Single target + AoE');
+      if (/radius|cone/.test(a.area)) expect(a.target, label(a)).not.toBe('Single target');
+    }
+    expect(label(formAttacks('third')[0])).toMatch(/^Pounce: Single target \+ AoE, 3 m radius\. Damage [\d.]+x\. AoE damage [\d.]+x\. Balance damage 8x\. AoE balance damage 1\.6x \(with 3 Strokes\)$/);
+  });
+
   it('give a skill about the worth of its qi, and never clearly more', () => {
-    for (const p of [...TRAILS.flatMap((t) => t.pieces), ...CROSSED]) {
-      if (!p.hits || ('slot' in p && p.slot !== 'skill') || !p.cost) continue;
-      const many = /\beach\b/.test(p.rule) ? Number(/up to (\d) (?:missiles|times)|up to (\d)\.|(\d) carp/.exec(p.rule)?.slice(1).find(Boolean) ?? 1) : 1;
-      expect((many * (p.hits[0] + p.hits[1] / 2)) / (2.2 * p.cost), p.title).toBeLessThan(1.25);
+    for (const p of [...TRAILS.flatMap((t) => t.pieces).filter((x) => x.slot === 'skill'), ...CROSSED]) for (const a of skillAttacks(p.id)) {
+      const many = Number(/up to (\d)$|, (\d) carp$/.exec(a.per ?? '')?.slice(1).find(Boolean) ?? 1);
+      expect((many * (a.damage + a.balance / 2)) / (2.2 * p.cost!), p.title).toBeLessThan(1.25);
     }
   });
 });

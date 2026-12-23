@@ -6,12 +6,13 @@ Screens show `Title`. The Chinese stands apart in `Han`, for the landscape and a
 | File | One row is |
 |---|---|
 | `forms.csv` | one of 104 forms, 44 of them snakes. `From`: the forms it grows out of. `OpensAtTier`: its gate. `Grade`: how hard and how strong. `Ways`: which ways of fighting it deepens, snake only. `Condition`: the one thing to do for it. `Body`: `skin`, `parts` or `own`, what it takes to draw. `Work`: `data`, `clips` or `system`, what it takes to build |
+| `attacks.csv` | one attack of a form or a skill (`Of`): `Target`, `Area`, `Damage`, `Poise` (10 is one basic cut, 1x), what others in the area take (`AoeDamage`, `AoePoise`), `Per`: when or by what it counts, `Instead`: what an area does that has no damage |
 | `events.csv` | one deed and what it counts for its kind of mark. Guesses |
 | `foe_verbs.csv` | one call that every foe answers, so that no beast reaches into a foe |
 | `marks.csv` | a kind of mark |
 | `gates.csv`, `grades.csv`, `ways.csv` | at which tier a starter takes its next body, and how long the snake is then; how strong a grade is, over a whole fight and in the form's own move; a way of fighting of the snake |
 | `tiers.csv`, `growths.csv` | what a tier brings a beast; what grows on it at tiers 4, 6 and 8 |
-| `trails.csv`, `trail_skills.csv` | a trail that a vanished animal left; a skill, finisher or habit that it teaches. `Step`, `TwistStep`: which step of the trail opens it and its twists. Two names in `Trail`: a crossed skill, open once both are finished and from `FromTier` on. `Damage`, `Poise`: of one use, 10 is one basic cut (1x). `NewSystem`: what it needs beyond the calls |
+| `trails.csv`, `trail_skills.csv` | a trail that a vanished animal left; a skill, finisher or habit that it teaches. `Step`, `TwistStep`: which step of the trail opens it and its twists. Two names in `Trail`: a crossed skill, open once both are finished and from `FromTier` on. `Labels`: whom it hits, the area, damage, balance damage and cost, as a screen shows them. `NewSystem`: what it needs beyond the calls |
 | `own_skills.csv` | what a starter can do from the beginning. Rules and twists are written for the snake only, one step each pair |
 | `kept.csv` | what a chapter gives, for a person, for any beast, and for the snake |
 | `crossings.csv` | how a starter passes one of eight kinds of obstacle, at the ranks of `../realms.csv` |

@@ -54,7 +54,7 @@ const N = '\\d+(?:\\.\\d+)?';
 export const IMPORTANT = new RegExp([
   `\\b(?:${[...TERMS.filter((t) => t.kind !== 'Numbers').map((t) => t.term), ...OWN].join('|')})\\b(?:(?: up to)? ${N}(?: (?:m|s)\\b)?)?(?: damage\\b)?`,
   `\\b(?:up to )?${N}(?:x|%)(?: (?:AoE |balance )?damage\\b)?`,
-  `\\b(?:up to )?${N} (?:m (?:radius|line|cone|range)|m|s|stacks?|enemies|qi|Intent|Force|Bell Layers?|Waves?|Wounds?)\\b`,
+  `\\b(?:up to )?${N} (?:m (?:radius|line|cone|range)|m|s|stacks?|enemies|qi|Intent|Coil|Venom|Burn|Bleed|Strokes?|wing-beats?|Decoys?|Force|Bell Layers?|Waves?|Wounds?)\\b`,
 ].join('|'), 'g');
 
 /** Puts everything a player acts on in bold: fixed terms, and every number with its unit. "Dash 5 m back" becomes "**Dash 5 m** back". */
