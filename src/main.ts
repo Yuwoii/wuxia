@@ -303,7 +303,7 @@ function tick() {
   sound.play(w.events, w);
   for (const e of w.events) {
     if (e.type === 'duel') view.lock = stage.w.duel?.enemy ?? null;
-    if (e.type === 'duelWon' || e.type === 'treasure' || e.type === 'stroke') mark();
+    if (e.type === 'duelWon' || e.type === 'treasure' || e.type === 'earned' || e.type === 'stroke') mark();
     if (e.type === 'whole') turn();
     if (e.type === 'rest' || e.type === 'breakthrough' || (e.type === 'rankUp' && e.step !== 'grade') || e.type === 'lotus' || e.type === 'bossDown') mark();
     if (e.type === 'died') sheetGoal = 1;

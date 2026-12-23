@@ -13,6 +13,7 @@ import type { World } from './sim/world';
 import { MASTERS } from './lore/masters';
 import { CRIES, FOES, PLACES, REALM_LORE, TECHNIQUE_HAN, TITLE } from './lore/names';
 import { DINNER, FINISHED, GIFTS, LAST, OLD_SELVES, STROKES } from './lore/ending';
+import { pieceOf, robesOpen, SWORDS, swordsOpen } from './sim/gear';
 import { strokeLength, TREASURE_TEXT } from './sim/ending';
 import { ALL_STONES, type Stone } from './lore/stones';
 import { rankHan, rankName, showLadder } from './cultivation';
@@ -371,6 +372,12 @@ export class Interface {
       switch (e.type) {
         case 'jump': if (e.second) this.did.add('second'); break;
         case 'talk': this.speak(e.name, e.han, e.lines); break;
+        case 'earned': {
+          const g = pieceOf(e.id);
+          const open = (SWORDS.some((s) => s.id === e.id) ? swordsOpen : robesOpen)(this.w.player.rank);
+          this.say(`${g.name} ${g.han} is yours. ${open ? `${g.trait}.` : 'It waits in the cultivation screen for a higher tier.'}`);
+          break;
+        }
         case 'treasure': {
           const g = GIFTS.find((o) => o.id === e.id)!;
           this.speak(g.from, g.fromHan, g.lines, () => this.words('', g.name, `${TREASURE_TEXT[g.id]}, for good`, 6, g.han));
