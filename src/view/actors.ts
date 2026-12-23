@@ -25,6 +25,7 @@ export class PlayerActor {
   private settle = 1;
   hover = 0;
   /** How far the body is tipped forward on the way to a lamp. */
+  private slope = 0;
   private tilt = 0;
   private stroke = 9;
   private lastBridge = -1;
@@ -83,10 +84,13 @@ export class PlayerActor {
       case 'echo': o.set(P.ECHO_POSE); blend = 0.09; plant = false; break;
       case 'sink': o.set(P.SINK_POSE); blend = 0.2; plant = false; break;
       case 'fly':
+      case 'ride':
         o.set(P.FLY_POSE);
         // Crouch into speed and give with the wind.
         o[P.at.y] -= clamp(speed / 34, 0, 1) * 0.16 + Math.sin(time * 2.2) * 0.02;
         o[P.at.chestX] += clamp(speed / 34, 0, 1) * 0.3;
+        // Knees bent for the ground, and straight again in the air.
+        if (p.state === 'ride' && p.grounded) o[P.at.y] -= 0.09 + Math.abs(Math.sin(time * 13)) * 0.012 * clamp(speed / 20, 0, 1);
         blend = 0.35;
         plant = false;
         break;
@@ -110,13 +114,16 @@ export class PlayerActor {
     }
     this.brush(p, w, dt, speed);
     const fast = clamp((speed - 4.2) / 3.6, 0, 1);
-    this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.035 * fast : p.state === 'fly' ? -turning * 0.12 : 0) - this.lean) * Math.min(1, dt * 8);
+    this.lean += ((p.state === 'move' && p.grounded ? -turning * 0.035 * fast : p.state === 'fly' ? -turning * 0.12 : p.state === 'ride' ? -turning * 0.2 : 0) - this.lean) * Math.min(1, dt * 8);
     o[P.at.roll] += this.lean;
 
-    const fly = p.state === 'fly';
-    this.hover += ((p.state === 'meditate' ? 0.35 + Math.sin(time * 1.5) * 0.06 : fly ? 0.32 + Math.sin(time * 2.2) * 0.05 : 0) - this.hover) * Math.min(1, dt * 4);
+    const riding = p.state === 'ride';
+    const fly = p.state === 'fly' || riding;
+    this.hover += ((p.state === 'meditate' ? 0.35 + Math.sin(time * 1.5) * 0.06 : riding ? 0.13 : fly ? 0.32 + Math.sin(time * 2.2) * 0.05 : 0) - this.hover) * Math.min(1, dt * 4);
     f.group.position.set(x, y + this.hover, z);
-    f.group.rotation.set(0, this.yaw, 0);
+    // On the sword the body goes with the slope.
+    this.slope = damp(this.slope, riding && speed > 3 ? clamp(-Math.atan2(p.vy, speed), -0.6, 0.6) * 0.8 : 0, 9, dt);
+    f.group.rotation.set(this.slope, this.yaw, 0, 'YXZ');
     this.carry(fly ? 'board' : p.state === 'meditate' ? 'float' : 'hand', dt, time);
     f.update(dt, time, action, blend, plant);
     f.mesh.visible = !(p.safeTime > 0 && p.state !== 'dodge' && p.state !== 'echo' && p.state !== 'hurt' && p.state !== 'meditate' && Math.floor(time * 18) % 3 === 0 && p.hp < w.realm.hp);

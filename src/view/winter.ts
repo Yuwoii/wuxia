@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { makeRng, noise } from '../sim/math';
 import { STICK, STUDIO, WELL } from '../sim/inkstone';
 import type { World } from '../sim/world';
-import { inkMaterial } from './ink';
+import { LINE } from '../sim/tuning';
+import { inkMaterial, MIST_GLSL, shared } from './ink';
 import { glowTexture, glyph } from './marks';
 import { boulder, box, join, limb, paint } from './shapes';
 
@@ -77,7 +78,14 @@ export class Winter {
   private readonly places: { a: number; r: number; size: number }[] = [];
   private readonly o = new THREE.Object3D();
 
-  constructor(w: World, lamps: THREE.Vector3[], detail: number) {
+  /** Lines of chalk that only First Line can see. */
+  private readonly chalk: { mesh: THREE.Mesh; mat: THREE.ShaderMaterial }[] = [];
+  /** The bare paper that closes in on whoever fights on the stick. */
+  private readonly bare = { ...shared, uFloor: { value: 99 }, uThere: { value: 0 } };
+  private readonly paper = new THREE.Mesh();
+  private last = 0;
+
+  constructor(private readonly w: World, lamps: THREE.Vector3[], detail: number) {
     const ink = new THREE.Mesh(stick(), inkMaterial({ vertexColors: true, wash: 0.5, strokes: 0.4 }));
     ink.position.set(STICK.x, 0, STICK.z);
     ink.rotation.y = Math.PI / 8;
@@ -116,10 +124,89 @@ export class Winter {
       g.position.copy(p);
       this.group.add(g);
     }
-    void w;
+    this.addChalk();
+    this.addPaper();
+  }
+
+  private addChalk() {
+    const g = new THREE.PlaneGeometry(2, 1, 1, 24).rotateX(-Math.PI / 2).translate(0, 0, 0.5);
+    for (const [i, s] of (this.w.region.sketch ?? []).entries()) {
+      const flat = Math.hypot(s.bx - s.ax, s.bz - s.az);
+      const mat = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, side: THREE.DoubleSide,
+        uniforms: { ...shared, uLength: { value: flat }, uSeed: { value: i * 0.31 }, uSeen: { value: 0 }, uReady: { value: 0 } },
+        vertexShader: `varying vec2 vAt; varying vec3 vWorld; uniform float uLength; void main() { vAt = vec2(position.x, position.z * uLength); vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+        fragmentShader: /* glsl */ `
+          varying vec2 vAt; varying vec3 vWorld; uniform sampler2D uNoise; uniform float uTime, uLength, uSeed, uSeen, uReady; ${MIST_GLSL}
+          void main() {
+            // Two shaky edges, drawn twice over, and hatching between them.
+            float wob = (texture2D(uNoise, vec2(vAt.y * 0.03, uSeed)).r - 0.5) * 0.22;
+            float wob2 = (texture2D(uNoise, vec2(vAt.y * 0.024, uSeed + 0.5)).g - 0.5) * 0.3;
+            float side = abs(vAt.x);
+            float edge = max(smoothstep(0.06, 0.02, abs(side - 0.84 + wob)), smoothstep(0.045, 0.01, abs(side - 0.78 + wob2)) * 0.7);
+            float rung = fract(vAt.y * 0.62 + vAt.x * 0.16 + wob);
+            float hatch = smoothstep(0.075, 0.02, abs(rung - 0.5)) * step(side, 0.8) * 0.75;
+            float grain = smoothstep(0.34, 0.62, texture2D(uNoise, vAt * vec2(0.7, 0.55) + uSeed).b);
+            float pulse = 0.72 + 0.28 * sin(uTime * 2.2 - vAt.y * 0.35);
+            float a = max(edge, hatch) * (0.35 + 0.65 * grain) * uSeen * mix(0.8, pulse * 1.25, uReady);
+            if (a < 0.02) discard;
+            vec3 color = mix(vec3(0.75, 0.84, 1.0), vec3(1.0, 0.45, 0.25), uReady);
+            gl_FragColor = vec4(mix(color, mistOver(color, vWorld, cameraPosition), 0.45), min(a, 1.0));
+          }`,
+      });
+      const mesh = new THREE.Mesh(g, mat);
+      mesh.position.set(s.ax, s.ay + 0.03, s.az);
+      mesh.rotation.set(-Math.atan2(s.by - s.ay, flat), Math.atan2(s.bx - s.ax, s.bz - s.az), 0, 'YXZ');
+      mesh.scale.set(1.4, 1, Math.hypot(flat, s.by - s.ay));
+      mesh.renderOrder = 2;
+      this.chalk.push({ mesh, mat });
+      this.group.add(mesh);
+    }
+  }
+
+  private addPaper() {
+    const { arena } = this.w.region;
+    if (!arena) return;
+    this.paper.geometry = new THREE.CircleGeometry(arena.r + 1.6, 64).rotateX(-Math.PI / 2);
+    this.paper.material = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, uniforms: this.bare,
+      vertexShader: `varying vec2 vAt; void main() { vAt = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: /* glsl */ `
+        varying vec2 vAt; uniform sampler2D uNoise; uniform float uFloor, uThere;
+        void main() {
+          float r = length(vAt);
+          float n = texture2D(uNoise, vAt * 0.06).r - 0.5;
+          float edge = r + n * 2.4 - uFloor;
+          float gone = smoothstep(0.0, 0.8, edge);
+          float rim = smoothstep(1.0, 0.0, abs(edge));
+          float grain = texture2D(uNoise, vAt * 0.4).b;
+          vec3 color = mix(vec3(0.74, 0.7, 0.6) * (0.9 + grain * 0.2), vec3(0.72, 0.07, 0.03), rim * 0.85);
+          float a = max(gone * 0.96, rim * 0.8) * uThere;
+          if (a < 0.01) discard;
+          gl_FragColor = vec4(color, a);
+        }`,
+    });
+    this.paper.position.set(arena.x, arena.top + 0.05, arena.z);
+    this.paper.renderOrder = 2;
+    this.group.add(this.paper);
   }
 
   update(time: number) {
+    const dt = Math.min(0.1, Math.max(0, time - this.last));
+    this.last = time;
+    const { w } = this;
+    const { boss, player: p } = w;
+    this.bare.uThere.value += ((boss && boss.phase === 2 ? 1 : 0) - this.bare.uThere.value) * Math.min(1, dt * 2);
+    if (boss) this.bare.uFloor.value = boss.floor;
+    this.paper.visible = this.bare.uThere.value > 0.02;
+    const ready = w.sketchTarget(p.yaw)?.line;
+    for (const [i, c] of this.chalk.entries()) {
+      const inked = w.painted.some((b) => b.line === i);
+      const u = c.mat.uniforms;
+      u.uSeen.value += ((p.realm >= LINE.realm && !inked ? 1 : 0) - u.uSeen.value) * Math.min(1, dt * 3);
+      u.uReady.value += ((ready === i ? 1 : 0) - u.uReady.value) * Math.min(1, dt * 6);
+      c.mesh.visible = u.uSeen.value > 0.02;
+    }
     for (const [i, f] of this.places.entries()) {
       const a = f.a + time * 0.0016;
       this.o.position.set(WELL.x + Math.cos(a) * f.r, 0.04 + Math.sin(time * 0.6 + i) * 0.03, WELL.z + Math.sin(a) * f.r);

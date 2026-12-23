@@ -674,7 +674,7 @@ export class Scenery {
     const rocks = [1, 2].map((s) => new Scatter(boulder(full ? 2 : 1, s * 11), stone, 200, true));
     const bamboo = [41, 42, 43].map((s) => new Scatter(bambooGeometry(s, full), leaf, 190, full));
     const clear = (x: number, z: number, r: number) =>
-      region.shrines.every((s) => dist2(x, z, s.x, s.z) > 13) && land.solids.every((s) => dist2(x, z, s.x, s.z) > Math.min(s.reach, 26) + r) && land.pathDistance(x, z) > 2.2 + r;
+      region.shrines.every((s) => dist2(x, z, s.x, s.z) > 13) && !(region.sketch && dist2(x, z, region.sketch[0].ax, region.sketch[0].az) < 15) && land.solids.every((s) => dist2(x, z, s.x, s.z) > Math.min(s.reach, 26) + r) && land.pathDistance(x, z) > 2.2 + r;
 
     for (const [i, p] of this.w.bamboo.entries()) bamboo[i % 3].add(p.x, p.y - 0.2, p.z, p.turn, 1, p.scale, 1);
 

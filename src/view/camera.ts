@@ -66,9 +66,9 @@ export class ChaseCamera {
     } else if (touch && this.idle > 1.1 && speed > 3 && p.state !== 'attack') {
       // With thumbs busy, drift round behind the direction of travel.
       const side = Math.sin(Math.atan2(p.vx, p.vz) - this.yaw);
-      this.yaw += side * dt * 0.95;
+      this.yaw += side * dt * (p.state === 'ride' ? 1.7 : 0.95);
     }
-    const fly = p.state === 'fly';
+    const fly = p.state === 'fly' || p.state === 'ride';
     const boss = this.w.boss ? 1.6 : 0;
     this.distance = damp(this.distance, (fly ? 8.5 : 5.4) + boss + (this.lock ? 0.9 : 0) + clamp(speed - 8, 0, 20) * 0.07, 3, dt);
     const lift = 1.55;
