@@ -1,21 +1,21 @@
 Name,Tier,Han,Title,Says,Treasure,FirstRank,CircuitPlaces
-"Tier1",1,"浸骨","Steeped Bone","Bark lies in the stream until it forgets it was a tree.","Paper",0,0
-"Tier2",2,"舂筋","Pounded Sinew","The hammer falls until nothing in you is knotted.","Paper",30,0
-"Tier3",3,"凝膚","Settled Skin","The sheet sets on the screen, thin and whole.","Paper",60,1
-"Tier4",4,"焙血","Fire-dried Blood","Brushed onto the hot wall. What does not tear is paper.","Paper",90,1
-"Tier5",5,"礬身","Sized Body","Alum closes the grain. Ink now stays where it is put.","Paper",120,1
-"Tier6",6,"燃燈","Lit Lamp","A wick is lit below the heart, and it smokes.","Ink",150,2
-"Tier7",7,"聚煙","Gathered Soot","Ten thousand lamps, swept into one bowl.","Ink",180,2
-"Tier8",8,"和膠","Bound Qi","Soot is dust until something holds it.","Ink",210,2
-"Tier9",9,"萬杵","Ten Thousand Blows","Good ink has been struck more often than it can count.","Ink",240,2
-"Tier10",10,"墨丹","Ink Core","It dries for years, and rings like jade.","Ink",270,2
-"Tier11",11,"採石","Quarried Stone","You go down into the cold water for a mind that is hard enough.","Inkstone",300,2
-"Tier12",12,"開池","Opened Pool","Cut a hollow. A mind with no hollow holds nothing.","Inkstone",330,2
-"Tier13",13,"發墨","Waking Ink","Stone and ink touch, and the black comes up shining.","Inkstone",360,2
-"Tier14",14,"磨心","Ground Heart","Who grinds whom? Both grow smaller. Both grow fine.","Inkstone",390,3
-"Tier15",15,"墨海","Sea of Ink","The well no longer empties, however large the brush.","Inkstone",420,3
-"Tier16",16,"擇毫","Chosen Hair","Out of a whole winter coat, the few hairs that stand.","Brush",450,3
-"Tier17",17,"立鋒","Standing Tip","A thousand hairs, and one point.","Brush",480,3
-"Tier18",18,"忘筆","Forgotten Brush","The hand moves. Nobody is holding anything.","Brush",510,3
-"Tier19",19,"畫外","Beyond the Picture","You look up, and see the edge of the paper.","Brush",540,3
-"Tier20",20,"落款","The Signature","There is room in the corner for one name.","Brush",570,3
+"Tier1",1,"浸骨","Steeped Bone","Qi soaks into your bones and washes out what is weak in them.","Paper",0,0
+"Tier2",2,"舂筋","Pounded Sinew","Your sinews are pounded until they are as tough as bowstrings.","Paper",30,0
+"Tier3",3,"凝膚","Settled Skin","Your skin hardens. An ordinary knife can no longer cut it.","Paper",60,1
+"Tier4",4,"焙血","Fire-dried Blood","Your blood runs hot, and wounds close before your eyes.","Paper",90,1
+"Tier5",5,"礬身","Sized Body","Skin, sinew, blood and bone become one. The mortal body is complete.","Paper",120,1
+"Tier6",6,"燃燈","Lit Lamp","A flame is lit below your heart, and you can feel qi for the first time.","Ink",150,2
+"Tier7",7,"聚煙","Gathered Soot","Qi gathers around you like smoke from ten thousand lamps.","Ink",180,2
+"Tier8",8,"和膠","Bound Qi","The scattered qi is bound together and obeys your will.","Ink",210,2
+"Tier9",9,"萬杵","Ten Thousand Blows","Your qi is hammered ten thousand times, until nothing impure is left.","Ink",240,2
+"Tier10",10,"墨丹","Ink Core","Your qi condenses into a core, black as ink and hard as jade.","Ink",270,2
+"Tier11",11,"採石","Quarried Stone","You dive into the depths of your own mind and return with a will of stone.","Inkstone",300,2
+"Tier12",12,"開池","Opened Pool","A pool opens in your mind, wide enough to hold a lake of qi.","Inkstone",330,2
+"Tier13",13,"發墨","Waking Ink","Mind and qi meet for the first time, and your techniques shine.","Inkstone",360,2
+"Tier14",14,"磨心","Ground Heart","Your heart is ground smooth. Fear and anger no longer move it.","Inkstone",390,3
+"Tier15",15,"墨海","Sea of Ink","The pool has become a sea. Your qi does not run dry.","Inkstone",420,3
+"Tier16",16,"擇毫","Chosen Hair","Out of a thousand sword arts you choose the few that are truly yours.","Brush",450,3
+"Tier17",17,"立鋒","Standing Tip","A thousand edges gather into one point. Nothing can stop it.","Brush",480,3
+"Tier18",18,"忘筆","Forgotten Brush","You no longer think of the sword. It moves when you wish it.","Brush",510,3
+"Tier19",19,"畫外","Beyond the Picture","You see beyond the sky, to the edge of the world itself.","Brush",540,3
+"Tier20",20,"落款","The Signature","The painter's own height. You may sign your name on the world.","Brush",570,3

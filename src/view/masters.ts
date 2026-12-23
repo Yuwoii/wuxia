@@ -38,7 +38,7 @@ Object.assign(READY, {
 });
 
 const clips: Record<string, Clip> = {
-  // Lei Three-Loads. The pole goes round the whole man.
+  // Lei Shan. The pole goes round the whole man.
   poleBack: [
     [0, from({ ...sideOn, ...pole, R: [-0.34, 1.05, 0.2], B: [-0.2, 0.2, 0.9] })],
     [0.45, from({ ...horse, ...pole, hip: [0, -0.4, 0], chest: [0.08, -0.9, 0.05], head: [0, 0.1, 0], R: [-0.4, 1.12, -0.16], B: [-0.72, 0.1, -0.6] })],
@@ -94,7 +94,7 @@ const clips: Record<string, Clip> = {
     [1, STAND.leisandan],
   ],
 
-  // Sister Kuzhu. Low from the right, and back.
+  // Abbess Kuzhu. Low from the right, and back.
   brushBack: [
     [0, from({ ...sideOn, ...broom, R: [-0.2, 1.05, 0.3], B: [0, -0.5, 0.9] })],
     [0.5, from({ ...bowL, ...broom, at: [0, -0.2, -0.04], hip: [0, -0.4, 0], chest: [0.2, -0.8, 0], head: [0.06, 0, 0], R: [-0.3, 1.14, 0.06], B: [-0.76, -0.62, 0.1] })],
@@ -156,7 +156,7 @@ const clips: Record<string, Clip> = {
     [1, STAND.kuzhu],
   ],
 
-  // Swallow Nine. Right, then a turn of the back into left.
+  // Yan Jiu. Right, then a turn of the back into left.
   wingUp: [
     [0, from({ ...sideOn, R: [-0.26, 1.2, 0.34], B: [0, 0.8, 0.5], L: [0.36, 1.1, 0.2], C: [0.2, 0.5, 0.8] })],
     [0.85, from({ at: [0, -0.24, -0.1], fR: [-0.12, 0.2, 0.1, 0.4], fL: [0.14, -0.34, 0.9], hip: [0, -0.4, 0], chest: [0.02, -0.75, -0.05], R: [-0.36, 1.66, -0.06], B: [-0.3, 0.75, -0.6], L: [0.12, 1.16, 0.46], C: [-0.5, 0.2, 0.9] })],
@@ -221,7 +221,7 @@ const clips: Record<string, Clip> = {
     [1, STAND.yanjiu],
   ],
 
-  // Liu No-String. Out of the zither, across, and the point left where it stopped.
+  // Liu Wuxian. Out of the zither, across, and the point left where it stopped.
   listen: [
     [0, READY.liuwuxian],
     [0.85, from({ at: [0, -0.24, -0.08], hip: [0, -0.4, 0], chest: [0.2, -0.5, 0], head: [0.24, 0.6, 0.18], ...sheathed([0.26, 0.98, 0.06], [-0.3, 0.1, 1]), fR: [-0.09, 0.28, 0.05], fL: [0.13, -0.32, 0.9] })],
@@ -274,7 +274,7 @@ const clips: Record<string, Clip> = {
     [1, STAND.liuwuxian],
   ],
 
-  // Lu Writes-Nothing. The five strokes of a brush that has no ink: heng, one long level line.
+  // Lu Bushu. The five strokes of a brush that has no ink: heng, one long level line.
   hengBack: [
     [0, from({ ...sideOn, ...spear, R: [-0.28, 1.1, 0.14], B: [0.1, -0.05, 1] })],
     [0.5, from({ ...spear, at: [0, -0.24, -0.18], fL: [0.1, 0.34, 0.05], fR: [-0.14, -0.36, 0.95], hip: [0, -0.7, 0], chest: [0.08, -0.95, 0], R: [-0.36, 1.18, -0.34], B: [0.3, 0.02, 1] })],
