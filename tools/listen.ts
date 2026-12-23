@@ -75,6 +75,7 @@ const INK_SHEET: string[] = [
 const MOVES_SHEET: string[] = [
   ...[0, 1, 2, 3, 4].map((n) => `{type:'swing',combo:${n}}`), `{type:'shadow',x:0,y:0,z:0,yaw:0,enemy:1}`, `{type:'flash',x:0,y:0,z:0,toX:0,toY:0,toZ:0}`,
   `{type:'rise'}`, `{type:'lifted',enemy:1}`, ...[0, 1, 2].map((n) => `{type:'air',combo:${n}}`), `{type:'tread',enemy:1}`, `{type:'intentFull'}`,
+  `{type:'stem',stem:0}`, `{type:'fling',stem:0}`, `{type:'swift'}`, `{type:'yield',by:'bandit',enemy:1,text:''}`, `{type:'yield',by:'wolf',enemy:1,text:''}`, `{type:'spared',by:'bandit',enemy:1,text:''}`, `{type:'essence',amount:6}`, `{type:'insight',amount:6}`,
   `{type:'talk',name:'Rong, night watchman',han:'',lines:[]}`, `{type:'read',id:'',first:false}`, `{type:'read',id:'',first:true}`,
   `{type:'finish',enemy:1}`, `{type:'finished',enemy:1,x:0,y:0,z:0}`, `{type:'art'}`, ...[0, 5].map((n) => `{type:'artWave',n:${n}}`), `{type:'artEnd'}`, `{type:'bossDown'}`,
 ];
@@ -161,6 +162,22 @@ const SCENES: Scene[] = [
         p.grounded = false;
         return [{ type: 'jump', second: true }];
       }
+    }) as Scene['each'],
+  },
+  {
+    name: 'moves-bamboo', seconds: 24, realm: 1,
+    // A swift run, then a flight from stem to stem with the leap held down.
+    each: ((w, t, first) => {
+      const p = w.player;
+      if (first) Object.assign(p, { x: -90, z: 80, y: w.floor(-90, 80, 200), yaw: Math.PI });
+      w.enemies = [];
+      const input = { mx: 0, mz: t > 3 ? -1 : 0, yaw: 0, pitch: 0, sprint: t > 3, swift: t > 3, guard: false, jumpHeld: false, jump: false, attack: false, attackHeld: false, dodge: false, heal: false, interact: false, fly: false, echo: false, paint: false, art: false, technique: 0 };
+      if (t > 6) {
+        input.jump = p.state === 'move' && (p.grounded || w.stemNear(p.x, p.z, 1.9, p.stem) !== null);
+        input.jumpHeld = p.state !== 'stem' || p.t < 0.55;
+      }
+      w.step(input as unknown as Parameters<World['step']>[0]);
+      return w.events;
     }) as Scene['each'],
   },
   { name: 'moves-events', seconds: MOVES_SHEET.length * 2.5 + 5, dry: true, each: sheet(MOVES_SHEET) },
