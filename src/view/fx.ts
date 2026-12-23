@@ -34,7 +34,8 @@ class Drops {
   private readonly list: Drop[] = [];
   private readonly at = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4);
   private readonly tint = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4);
-  private readonly extra = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3);
+  private readonly extra = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4);
+  private readonly way = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3);
   private readonly geometry = new THREE.InstancedBufferGeometry();
 
   constructor() {
@@ -42,36 +43,56 @@ class Drops {
     this.geometry.index = quad.index;
     this.geometry.setAttribute('position', quad.attributes.position);
     this.geometry.setAttribute('uv', quad.attributes.uv);
-    for (const a of [this.at, this.tint, this.extra]) a.setUsage(THREE.DynamicDrawUsage);
+    for (const a of [this.at, this.tint, this.extra, this.way]) a.setUsage(THREE.DynamicDrawUsage);
     this.geometry.setAttribute('at', this.at);
     this.geometry.setAttribute('tint', this.tint);
     this.geometry.setAttribute('extra', this.extra);
+    this.geometry.setAttribute('way', this.way);
     this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, uniforms: { ...shared },
       vertexShader: /* glsl */ `
-        attribute vec4 at, tint; attribute vec3 extra; varying vec2 vUv; varying vec4 vTint; varying vec3 vExtra;
+        attribute vec4 at, tint, extra; attribute vec3 way; varying vec2 vUv; varying vec4 vTint, vExtra;
         void main() {
           vUv = uv; vTint = tint; vExtra = extra;
           vec4 mv = viewMatrix * vec4(at.xyz, 1.0);
           float c = cos(extra.x), s = sin(extra.x);
           vec2 p = position.xy * at.w;
           if (extra.y > 1.5) p.y *= 0.35 + 0.4 * abs(sin(extra.x * 2.3));
+          if (extra.y < 0.5) {
+            // Ink in flight is drawn out along its path, and rounds off as it slows.
+            vec2 along = (viewMatrix * vec4(way, 0.0)).xy;
+            float fast = length(along);
+            float pull = smoothstep(0.6, 6.0, fast) * 1.9;
+            vec2 d = normalize(mix(vec2(c, s), along / max(fast, 0.001), smoothstep(0.3, 1.2, fast)) + 0.0001);
+            p *= vec2(1.0 + pull, 1.0 / (1.0 + pull * 0.55));
+            c = d.x; s = d.y;
+          }
           mv.xy += vec2(p.x * c - p.y * s, p.x * s + p.y * c);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: /* glsl */ `
-        uniform sampler2D uNoise; varying vec2 vUv; varying vec4 vTint; varying vec3 vExtra;
+        uniform sampler2D uNoise; uniform vec3 uMist; varying vec2 vUv; varying vec4 vTint, vExtra;
         void main() {
           vec2 p = vUv - 0.5;
           float r = length(p) * 2.0;
           vec2 q = p * 0.28 + vec2(vExtra.z, vExtra.z * 1.7);
           float n = texture2D(uNoise, q).g, n2 = texture2D(uNoise, q * 2.7).r;
           float a;
-          if (vExtra.y < 0.5) a = smoothstep(0.08, -0.04, r - 0.28 - n * 0.6 * (0.6 + n2 * 0.6));
-          else if (vExtra.y < 1.5) a = smoothstep(1.0, 0.1, r) * (0.35 + n * 0.75);
+          vec3 color = vTint.rgb;
+          if (vExtra.y < 0.5) {
+            // A wet heart, a thin wash that runs out from it, and a grain that breaks up as it dries.
+            float edge = r - 0.2 - n * 0.62 * (0.5 + n2 * 0.7) + (1.0 - vExtra.w) * 0.4;
+            float heart = smoothstep(0.1, -0.22, edge), wash = smoothstep(0.42, 0.0, edge) * smoothstep(1.0, 0.75, r);
+            a = max(heart * (0.72 + n2 * 0.28), wash * 0.34) * smoothstep(0.0, 0.2, vExtra.w);
+          }
+          else if (vExtra.y < 1.5) {
+            a = smoothstep(1.0, 0.1, r) * (0.35 + n * 0.75);
+            // Pale dust takes the light of the hour.
+            color = mix(color, uMist, smoothstep(0.5, 0.9, color.g) * 0.75);
+          }
           else a = smoothstep(1.0, 0.85, r);
           if (a < 0.02) discard;
-          gl_FragColor = vec4(vTint.rgb, vTint.a * a);
+          gl_FragColor = vec4(color, vTint.a * a);
         }`,
     }));
     this.mesh.frustumCulled = false;
@@ -106,12 +127,13 @@ class Drops {
       d.turn += d.spin * dt;
       const fade = smooth(0, 0.35, d.life / d.max) * (d.kind === 1 ? smooth(1, 0.8, d.life / d.max) : 1);
       this.at.setXYZW(n, d.x, d.y, d.z, d.size);
-      this.tint.setXYZW(n, d.color.r, d.color.g, d.color.b, d.alpha * fade);
-      this.extra.setXYZ(n, d.turn, d.kind, (d.max * 13.7) % 1);
+      this.tint.setXYZW(n, d.color.r, d.color.g, d.color.b, d.alpha * (d.kind ? fade : 1));
+      this.extra.setXYZW(n, d.turn, d.kind, (d.max * 13.7) % 1, d.life / d.max);
+      this.way.setXYZ(n, d.vx, d.vy, d.vz);
       n++;
     }
     this.geometry.instanceCount = n;
-    this.at.needsUpdate = this.tint.needsUpdate = this.extra.needsUpdate = true;
+    this.at.needsUpdate = this.tint.needsUpdate = this.extra.needsUpdate = this.way.needsUpdate = true;
   }
 }
 
@@ -387,9 +409,12 @@ export class Effects {
     return list.find((s) => !s.busy) ?? list[0];
   }
 
-  splat(x: number, y: number, z: number, n: number, color: THREE.Color, speed = 4, size = 0.32) {
+  splat(x: number, y: number, z: number, n: number, color: THREE.Color, speed = 4, size = 0.32, push = 0) {
+    const p = this.w.player;
+    const far = Math.hypot(x - p.x, z - p.z) || 1;
+    const [ax, az] = [((x - p.x) / far) * push, ((z - p.z) / far) * push];
     for (let i = 0; i < n; i++) {
-      this.drops.add({ x, y, z, vx: spread(speed), vy: spread(speed * 0.8) + speed * 0.35, vz: spread(speed), size: size * (0.4 + rand()), grow: 0.25, fall: 9, drag: 2.6, life: 0.35 + rand() * 0.4, color, alpha: 0.9 });
+      this.drops.add({ x, y, z, vx: ax + spread(speed), vy: spread(speed * 0.8) + speed * 0.35, vz: az + spread(speed), size: size * (0.4 + rand()), grow: 0.25, fall: 9, drag: 2.6, life: 0.35 + rand() * 0.4, color, alpha: 0.9 });
     }
   }
 
@@ -444,8 +469,8 @@ export class Effects {
           break;
         }
         case 'hit': {
-          this.splat(e.x, e.y, e.z, e.killed ? 26 : e.heavy ? 14 : 8, INK, e.killed ? 6.5 : 5, e.killed ? 0.55 : 0.36);
-          this.splat(e.x, e.y, e.z, e.heavy ? 6 : 3, VERMILION, 4, 0.26);
+          this.splat(e.x, e.y, e.z, e.killed ? 26 : e.heavy ? 14 : 8, INK, e.killed ? 5 : 3.6, e.killed ? 0.5 : 0.36, e.killed ? 5 : 3.4);
+          this.splat(e.x, e.y, e.z, e.heavy ? 6 : 3, VERMILION, 3, 0.26, 4);
           if (e.killed) this.mist(e.x, e.y - 0.4, e.z, 7, INK, 1.4, 2);
           this.shake = Math.max(this.shake, e.killed ? 0.32 : e.heavy ? 0.26 : 0.1);
           break;

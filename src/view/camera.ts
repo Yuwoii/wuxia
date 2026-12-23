@@ -19,6 +19,8 @@ export class ChaseCamera {
   private taken = 0;
   private readonly shot = { yaw: 0, pitch: 0, room: 5 };
   private idle = 0;
+  /** How far the view tips down because the ground climbs behind it. */
+  private tip = 0;
 
   constructor(private readonly w: World) {}
 
@@ -86,7 +88,9 @@ export class ChaseCamera {
     if (finish) Object.assign(this.shot, { yaw: p.yaw + 2.15 - p.t * 0.35, pitch: 0.03, room: 3.7 + p.t * 0.6 });
     else if (art) Object.assign(this.shot, p.t < 1.4 ? { yaw: p.yaw + Math.PI * 0.72 - p.t * 0.45, pitch: 0.32, room: 5 } : { yaw: p.yaw + 0.25, pitch: -0.24, room: 13 });
     const yaw = this.yaw + angleDelta(this.yaw, this.shot.yaw) * this.taken;
-    const pitch = this.pitch + (this.shot.pitch - this.pitch) * this.taken;
+    const back = this.w.terrain.height(this.focus.x - Math.sin(yaw) * 4.5, this.focus.z - Math.cos(yaw) * 4.5) - y;
+    this.tip = damp(this.tip, fly ? 0 : Math.atan(clamp(back, 0, 3.5) / 4.5) * 0.85, 3, dt);
+    const pitch = Math.max(-1.25, this.pitch + (this.shot.pitch - this.pitch) * this.taken - this.tip);
     const wanted = this.distance + (this.shot.room - this.distance) * this.taken;
     const cp = Math.cos(pitch);
     const dx = -Math.sin(yaw) * cp;

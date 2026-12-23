@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { PAGODA } from '../sim/farbank';
 import { makeRng } from '../sim/math';
 import type { World } from '../sim/world';
+import { withBrush } from './brush';
 import { inkMaterial, MIST_GLSL, shared } from './ink';
 import { glyph } from './marks';
 import { scrollTexture } from './scroll';
@@ -218,12 +219,12 @@ class Sheets implements BossStage {
       if (abs(off) < thick) metal = max(metal, scale * 0.85);
       float fin = fract(t * 75.0);
       if (off > thick && t > 0.1) metal = max(metal, step(off - thick, 0.62 * (1.0 - fin)) * 0.9);
-      // Its head, with two horns, an eye and whiskers.
+      // Its head, with two horns, whiskers, and an eye that stays blank until the fight is over: 畫龍點睛.
       float ha = (0.985 - 0.5) * 2.0 * PI;
       vec2 h = p - vec2(sin(ha), cos(ha)) * (12.2 + sin(ha * 5.0) * 1.5);
       vec2 q = vec2(dot(h, vec2(cos(ha), -sin(ha))), dot(h, vec2(sin(ha), cos(ha))));
       float head = length(q * vec2(0.62, 1.0)) - 1.3;
-      if (head < 0.0) metal = max(smoothstep(-0.2, -0.05, head), max(band(length(q - vec2(0.2, 0.45)), 0.0, 0.2), band(q.y + 0.3 - q.x * 0.12, 0.0, 0.07)));
+      if (head < 0.0) metal = max(smoothstep(-0.2, -0.05, head), max(band(length(q - vec2(0.2, 0.45)), 0.0, 0.2) * uGlow, band(q.y + 0.3 - q.x * 0.12, 0.0, 0.07)));
       metal = max(metal, band(q.y - 1.0 - (q.x + 0.4) * -0.5, 0.0, 0.1) * step(-3.2, q.x) * step(q.x, -0.4));
       metal = max(metal, band(q.y + 0.4 - sin(q.x * 1.6) * 0.5, 0.0, 0.05) * step(1.6, q.x) * step(q.x, 4.8));
       metal = max(metal, max(band(r, 18.7, 0.12), band(r, 19.4, 0.06)));
@@ -244,23 +245,26 @@ class Sheets implements BossStage {
     canvas.width = 768;
     canvas.height = 192;
     const g = canvas.getContext('2d')!;
-    g.fillStyle = '#e6dcc4';
-    g.fillRect(0, 0, 768, 192);
     const one = glyph('永', '#1c1b20');
-    const rng = makeRng(61);
-    for (let i = 0; i < 6; i++) {
-      g.strokeStyle = 'rgba(170,60,40,.6)';
-      g.strokeRect(i * 128 + 10, 38, 108, 108);
-      g.save();
-      g.translate(i * 128 + 64, 92);
-      g.rotate((rng() - 0.5) * 0.24);
-      g.scale(0.7 + rng() * 0.16, 0.72 + rng() * 0.16);
-      g.globalAlpha = 0.65 + rng() * 0.35;
-      g.drawImage(one.image as HTMLCanvasElement, -64, -64);
-      g.restore();
-    }
-    one.dispose();
     const map = new THREE.CanvasTexture(canvas);
+    withBrush(() => {
+      const rng = makeRng(61);
+      g.fillStyle = '#e6dcc4';
+      g.fillRect(0, 0, 768, 192);
+      for (let i = 0; i < 6; i++) {
+        g.strokeStyle = 'rgba(170,60,40,.6)';
+        g.strokeRect(i * 128 + 10, 38, 108, 108);
+        g.save();
+        g.translate(i * 128 + 64, 92);
+        g.rotate((rng() - 0.5) * 0.24);
+        g.scale(0.7 + rng() * 0.16, 0.72 + rng() * 0.16);
+        g.globalAlpha = 0.65 + rng() * 0.35;
+        g.drawImage(one.image as HTMLCanvasElement, -64, -64);
+        g.restore();
+      }
+      map.needsUpdate = true;
+    });
+    const rng = makeRng(62);
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 4;
     const count = fine ? 420 : 110;
