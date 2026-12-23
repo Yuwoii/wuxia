@@ -4,7 +4,7 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-23, 23:00 UTC, `main` at `cf5e642`. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
+**Snapshot:** 2026-12-23, 23:15 UTC, `main` at `f038a98`. **The browser game is on hold,** and Unreal is the only game being worked on. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
 and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
 In Unreal the first valley stands (phish: "i like the valley, looks great"), and the swordsman moves and fights a wooden training post in it (phish: "movement looks alr for the beginning so far"). Next come the bandits and the snake, each made by a thread of its own. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
 
@@ -28,7 +28,7 @@ In Unreal the first valley stands (phish: "i like the valley, looks great"), and
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
 | [BEASTS](BEASTS.md), [tables](data/beasts/README.md) | The beast path: five starters, a snake with 44 forms in nine small steps, marks, trails, what each costs, and the order of making |
 | [WRITING](WRITING.md) | How every name and text for the player is written. **Read it before you write one** |
-| [STATUS](STATUS.md), [PLAN](PLAN.md) | The browser game: how its code works, and the first design of its regions |
+| [STATUS](STATUS.md), [PLAN](PLAN.md) | The browser game, on hold: how its code works, and the first design of its regions |
 | [Lessons from other cultivation games](https://claude.ai/artifact/7APAfqffqaQkV5TW1crUd1) | What players love and hate in this genre |
 
 ## Where we are going
@@ -78,7 +78,8 @@ Unreal will be slower, since models, animations and feel set the pace there, and
 | Sound | Tunes and motifs, as notes and as recordings | Real instruments would now be worth it |
 | Figures and pictures | Sketches for modellers and shoppers | All of it |
 
-**What happens to the browser game now:** finished work is merged, and what phish trips over is fixed. Nothing new is drawn for it.
+**The browser game is on hold.** phish, 2026-12-23, 23:13 UTC: "put the browser game competely on hold and out of focus for now". So no fixes, no new features, no testing and no new version of it until phish says otherwise.
+Its recorded runs, tables and rules stay in the repository as a reference for Unreal. Designs and tables made for Unreal may still change.
 A rule may still be tried there, when that is quicker than in Unreal. If the proof fails, it is also what we fall back on.
 
 ## The order of work
@@ -303,7 +304,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 5. **Do not change the engine version in the middle of a stage.** 5.9 came out on 10 December 2026, and a project saved in it does not open in older versions.
 6. **Rules stay free of the engine.** `src/sim` imports no drawing code, and the C++ rules use no Unreal types.
 7. **Equal rank changes nothing.** Fights are tuned at equal rank. This is also what lets beasts and people share one world, and friends later.
-8. **The browser game keeps running:** old saves load, bots finish every region, `tools/font.py` runs after a new Chinese character.
+8. **The browser game is left alone while it is on hold.** A change to shared tables or rules must still pass the repository's tests, because Unreal is compared with them.
 
 **Taste.** Good reasons stand behind these, and a better idea may bend them. Show a small version and say which one it bends.
 
@@ -401,3 +402,4 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | The climb grows to about 20 hours to the ending and 65 in all, filled by learning martial arts. One style is built completely before the others. Tiers 11 to 20 open with new regions | phish: "8-10 hours is to little", and the wish for many styles |
 | 2026-12-23 | The look has passed. Twelve martial arts are designed, and Wudang is built first. Large new designs wait for the fight | phish: "i like the valley, looks great". `ARTS.md` passed its critics |
 | 2026-12-23 | Snake and bandits for the proof are made by two cloud threads and put together on the PC. All names and texts follow `WRITING.md` | phish: "cant you handoff the snake etc to other threads or agents?", and that texts "look very ai" |
+| 2026-12-23 | The browser game is on hold: no fixes, no tests, no new versions. Unreal is the only game being worked on | phish: "put the browser game competely on hold and out of focus for now" |
