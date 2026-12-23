@@ -1,5 +1,5 @@
 Name,InTheFirstBandit,What,NeededBy
-"Perceive",true,"Where a foe thinks its target is, where it looks, how awake it is","Tiger, grass snake, every hiding form"
+"Perceive",true,"Where a foe thinks its target is, where it looks, how awake it is, and how well lit its target is","Tiger, grass snake, every hiding form"
 "Aim",true,"A foe strikes at a point it believes in and never at the hero itself. SetBelief moves that point for some seconds","Fox, mirage"
 "Forget",false,"A foe loses its target, or finds it again","Grass snake, Fourth Master"
 "Intent",true,"An event as a blow begins: shape, target, time until it lands, heavy or not","Everybody"
@@ -10,4 +10,6 @@ Name,InTheFirstBandit,What,NeededBy
 "Status",false,"What everybody can see on a foe: Venom, Burning, Bleeding, Afraid, and the others of the arts of people, under the same names. Wound is ours: turns of body or thread, 0 to 5, counted apart from Tied","Viper, purple fox, spider"
 "Nature",true,"Light, heavy or boss; which skeleton; whether it can kneel or be fooled; anchors for feet, waist, shoulder and weapon","Everybody"
 "Missile",false,"Whatever flies has an owner, and can be caught, turned, slowed or drawn to somebody","Toad, moth, clam, house snake"
+"Witness",false,"A foe sees or hears another fall, and what it does then","Assassin, sleeve, moonless"
+"Travel",false,"Steps taken, where a foe wants to go, and ground it avoids","Five-pace viper, marsh, long serpent, a hedge of quills"
 "Leave",true,"Why it is gone: dead, spared, fled, swallowed, changed sides","Trust, swallower, ghosts' general"

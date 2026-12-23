@@ -26,7 +26,7 @@ In Unreal the first valley stands (phish: "i like the valley, looks great"), and
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
 | `FATE.md`, `data/fate/` | Birth, karma, storms, sects, the heart demon |
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
-| [BEASTS](BEASTS.md), [tables](data/beasts/README.md) | The beast path: five starters, 75 forms, marks, evolutions, what each costs, and the order of making |
+| [BEASTS](BEASTS.md), [tables](data/beasts/README.md) | The beast path: five starters, a snake with 44 forms in nine small steps, marks, trails, what each costs, and the order of making |
 | [STATUS](STATUS.md), [PLAN](PLAN.md) | The browser game: how its code works, and the first design of its regions |
 | [Lessons from other cultivation games](https://claude.ai/artifact/7APAfqffqaQkV5TW1crUd1) | What players love and hate in this genre |
 
@@ -199,10 +199,10 @@ They meet in the same valley, so each can be played as soon as it works. If hand
 Bring over **one system at a time, and only once it changes a fight.** The Beggar Sect still only has disadvantages.
 *Person:* can you say in one sentence who your hero is?
 
-**Stage 5. Beasts.** The snake to tier 10 first, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
+**Stage 5. Beasts.** Eight snakes first, up to the Assassin Viper, then the snake to tier 10, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
 
-- **Foes are the price, more than bodies.** `BEASTS.md` designs 15 forms for each of five starters. Most share their starter's skeleton, 8 of 75 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same twelve calls, so **the first bandit is built with them.**
-- **Promised first: 12 forms,** the snake to its fourth stage. Then the first two stages of fox and tiger. The other 55 are a store of ideas until those are fun.
+- **Foes are the price, more than bodies.** `BEASTS.md` designs 44 forms for the snake and 15 for each of four others. Most share their starter's skeleton, 9 of 104 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same fourteen calls, so **the first bandit is built with them.**
+- **Promised first: eight snakes,** up to the Assassin Viper, then the snake to tier 5 with 18 forms, then on to the ending along the ways that are fun, and the second bodies of fox and tiger. The rest is a store of ideas until those are fun.
 - A form must be recognisable as a black shape and must play differently.
 
 *Bot:* a beast and a swordsman of equal rank beat the same foe in similar time. *Person:* two snakes raised in different ways look and fight differently at tier 5.
@@ -335,7 +335,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | 20 hours are filled with walking and waiting | A tier with fewer first times than its minutes promise (`tools/journey.ts` counts them) | Make the tier cheaper. Length follows content |
 | Styles multiply the animations | A style planned without a list of its clips | One style complete and counted, before the others |
 | The middle feels like repeating | The return test bores phish | Fewer chapters at a lower price, and a second new region |
-| Designs run far ahead of the game | Twelve styles, 75 beast forms and eight chapters on paper, one valley in Unreal | No new large design until the fight has phish's yes. Cloud threads sharpen what the first valley needs |
+| Designs run far ahead of the game | Twelve styles, 104 beast forms and eight chapters on paper, one valley in Unreal | No new large design until the fight has phish's yes. Cloud threads sharpen what the first valley needs |
 | Two paths, one half as good | Beasts get what is left over | Every region and foe is tested as both |
 | Friends turn out dear in stage 8 | A rule that looks up "the player", a pause outside the one switch | The seven habits, checked at the end of each stage |
 | Bigger numbers, same fight | A tier that brings only might | Every tier gets a move, a habit, a form, a rule or a place |
@@ -350,7 +350,7 @@ What this edition stands on, and what the next one waits for.
 | The proof | The look has passed, the swordsman is being made | **Edition 3.** Sizes, order and the number of regions are guesses until then |
 | Friends | Decided by phish: a must, towards the end, after solo is great. Works between bots in the browser | phish's word that solo is great |
 | Rules handover | Part 1, tables and 16 runs on `main`. Not tried in Unreal | Stage 2 |
-| Beasts | Wanted by phish. Second draft after four critics, tables exported, nobody has played it | Whether winding is fun, in the proof. Then sizes and order of stage 5 |
+| Beasts | Wanted by phish. Fourth draft: a snake in small steps, stronger forms harder to get. Tables exported, nobody has played it | Whether winding is fun, in the proof. Then whether two pythons play differently, then sizes and order of stage 5 |
 | Birth, karma, sects | Third draft after three critics, rules and tables on `main`. Bloodlines and bodies are being reworked after a new wish of phish | Stage 4 |
 | The way from tier 3 to 10 | Approved by phish, with more length: "return for now, rest sounds good" | The return test, and one chapter played |
 | Martial arts | Twelve designed, six promised, Wudang built first | How many styles, and their share in the pace |
@@ -390,5 +390,6 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | The way from tier 3 to 10 is filled by eight chapters. A small ending comes before them. Three tests follow the proof | `JOURNEY.md` passed its critics |
 | 2026-12-23 | The beast path is designed. The snake to stage IV comes first, and every foe answers a small set of common calls from the start | `BEASTS.md`, after a player's, a balance, a cost and a story critic |
 | 2026-12-23 | Beasts learn too: eight trails left by vanished animals, a step every second level. A twelfth foe call, `Missile` | The longer climb left 14 hours between two evolutions |
+| 2026-12-23 | The snake evolves eight times in small steps instead of four, and stronger forms ask for more. Eight snakes come first, Assassin Viper last of them | phish: "steady evolution, not immediately python to dragon" |
 | 2026-12-23 | The climb grows to about 20 hours to the ending and 65 in all, filled by learning martial arts. One style is built completely before the others. Tiers 11 to 20 open with new regions | phish: "8-10 hours is to little", and the wish for many styles |
 | 2026-12-23 | The look has passed. Twelve martial arts are designed, and Wudang is built first. Large new designs wait for the fight | phish: "i like the valley, looks great". `ARTS.md` passed its critics |

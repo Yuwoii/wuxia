@@ -18,7 +18,7 @@ export interface Piece {
   slot: Slot;
   /** A gesture for a skill, a pose for a finisher, nothing for a habit. */
   body?: Gesture | Pose;
-  /** Breath that a skill costs. Its worth follows from this: about 2.2 times the cost in damage and half the balance, as for the arts of people. A finisher costs a full bar of intent. */
+  /** Qi that a skill costs. Its worth follows from this: about 2.2 times the cost in damage and half the balance, as for the arts of people. A finisher costs a full bar of intent. */
   cost?: 14 | 24 | 38;
   rule: string;
   /** Two ways to use it. Either can be worn, and changed at any shrine. */
@@ -45,15 +45,15 @@ export const ORDER: [piece: number, what: 'piece' | 'twists'][] = [[1, 'piece'],
 
 /** What keeps skills honest, whatever they say. */
 export const LIMITS = [
-  { id: 'calm', rule: 'A guardian or a boss can be stopped, turned or made to miss by skills once in ten seconds. After that a skill only does its damage and balance' },
-  { id: 'save', rule: 'Whatever saves you from a blow counts as the one save of those ten seconds' },
-  { id: 'price', rule: 'Of all discounts only the largest counts, and no skill costs less than half' },
-  { id: 'heavy', rule: 'Heavy blows and rings go through every settle' },
-  { id: 'heart', rule: 'A leap counts as your dodge and a settle as your stillness, so the heart of your starter works through both' },
-  { id: 'hold', rule: 'While you hold a foe, throw and settle work and keep your hold. Sweep, leap and finisher let go first' },
-  { id: 'air', rule: 'A bird settles in the air. It hangs there, and each second costs a wing-beat' },
-  { id: 'own', rule: 'Forms with a body of their own use one clip for all four gestures, and the effect tells them apart' },
-  { id: 'ink', rule: 'What a skill calls up is ink, and washes away' },
+  { id: 'calm', rule: 'Skills can stop, turn or trick a guardian or boss once every 10 seconds. After that they only do damage and take balance' },
+  { id: 'save', rule: 'All your skills together can save you from a blow once every 10 seconds' },
+  { id: 'price', rule: 'If several effects make a skill cheaper, only the largest counts. No skill costs less than half' },
+  { id: 'heavy', rule: 'Heavy blows and attacks that strike all around break through your stances' },
+  { id: 'heart', rule: 'A leap counts as your dodge, and a stance counts as standing still, so the main move of your beast works with both' },
+  { id: 'hold', rule: 'While you hold an enemy you can use throwing skills and stances. Sweeps, leaps and finishers make you let go first' },
+  { id: 'air', rule: 'A bird can use a stance in the air. Each second costs 1 wing-beat' },
+  { id: 'own', rule: 'Forms with a body of their own use one animation for all four gestures. The effect shows which skill it is' },
+  { id: 'ink', rule: 'Everything a skill summons is ink and washes away' },
 ];
 
 type P = [title: string, body: Gesture | Pose | 'habit', cost: number, rule: string, a: string, b: string, system?: string];
@@ -67,87 +67,87 @@ const trail = (id: string, han: string, title: string, tier: number, idea: strin
 });
 
 export const TRAILS: Trail[] = [
-  trail('mantis', '螳螂', 'Mantis', 2, 'Take the blow out of his hand', 'An empty egg case, full of small holes, on the bamboo by the Wild Ferry', 'Catch three straws that the wind throws at you, each a little later than the last', [
-    ['Snatch', 'throw', 14, 'Catch a light blow as it starts, and it does not happen. A heavy one only comes a little later', 'He also loses his footing', 'You pull him past you, and he faces the wrong way'],
-    ['Two Hooks', 'sweep', 24, 'Two strikes from two sides, head and then tail or paw and then paw. If the first is blocked, the second lands behind the guard', 'Both hooks draw him a step closer', 'Hold: the second waits until you let go'],
-    ['Sway', 'settle', 24, 'Rock in place for two seconds. The first light blow aimed at you misses, and you stand beside him', 'It works on missiles too', 'You may walk while you sway'],
-    ['The Cart Turns Aside', 'rear up', 0, 'Rear up before the largest foe. His next blow, if it comes within three seconds, breaks on you, and all of it goes back to him', 'Lesser foes nearby lose their balance', 'If he does not dare, you strike instead, for half'],
-    ['Patience', 'habit', 0, 'After a second without striking, your next plain blow cannot be blocked', 'After two seconds it also breaks a stance', 'Throwing a blow back counts as waiting'],
+  trail('mantis', '螳螂', 'Mantis Style', 2, 'Catch the enemy\'s weapon arm before he strikes', 'An empty egg case on the bamboo by the Wild Ferry', 'Catch 3 straws that the wind throws at you', [
+    ['Mantis Hook Hand', 'throw', 14, 'You hook the enemy\'s wrist as he begins to strike. A light blow is stopped. A heavy blow comes a little later', 'The enemy also loses balance', 'You pull him past you, and he faces the wrong way'],
+    ['Twin Sickle Strike', 'sweep', 24, 'You strike twice, from the left and then from the right. If the first strike is blocked, the second lands behind his guard', 'Each strike pulls the enemy 1 step closer', 'Hold the key to delay the second strike'],
+    ['Swaying Branch Stance', 'settle', 24, 'You rock from side to side like a branch in the wind for 2 seconds. The first light blow aimed at you misses, and you end up beside the attacker', 'It also avoids missiles', 'You can walk in this stance'],
+    ['Mantis Halts the Chariot', 'rear up', 0, 'You rear up in front of the strongest enemy with both arms raised. If he strikes within 3 seconds, the whole blow is turned back on him', 'Weaker enemies nearby lose balance', 'If he does not strike, you strike him for half the damage'],
+    ['Mantis Patience', 'habit', 0, 'After 1 second without striking, your next strike cannot be blocked', 'After 2 seconds it also breaks the enemy\'s stance', 'Deflecting a blow counts as waiting'],
   ]),
-  trail('toad', '蟾蜍', 'Toad', 2, 'Swallow it, and give it back', 'A dry well behind the Wild Ferry inn, with a wet stone at the bottom', 'Stay on the stone while it rains gravel, and swallow what would hit you', [
-    ['Gulp', 'settle', 14, 'For a second you swallow missiles, three at most. Use it again to spit them all', 'Spat things burst', 'They come out as one large one', 'Missiles that can be caught, turned and thrown'],
-    ['Belly Flop', 'leap', 24, 'Hop and land flat: a ring that shakes everybody near', 'The harder the landing, the wider the ring', 'A second hop at once, half as strong'],
-    ['Long Tongue', 'throw', 38, 'Your tongue takes the weapon arm of the nearest foe. A light foe comes along with it, a heavy one cannot strike with that arm for a moment', 'It also plucks whatever flies between you', 'Hold it, and swing him round once'],
-    ['Swallow the Moon', 'curl', 0, 'It goes dark. For three seconds light blows against you are swallowed, and then the light comes back all at once, stronger for each', 'Lesser foes nearby are swallowed too, and spat where you look', 'You may move while it is dark'],
-    ['Thick Skin', 'habit', 0, 'While you use a skill, light blows do not stop you', 'What fails to stop you gives a little breath', 'Your skills cannot be stopped while you stand in water'],
+  trail('toad', '金蟾', 'Golden Toad Style', 2, 'Swallow missiles and blows and spit them back', 'A dry well behind the Wild Ferry inn, with a wet stone at the bottom', 'Stay on the stone in a rain of gravel and swallow what would hit you', [
+    ['Arrow Swallowing Breath', 'settle', 14, 'You open your mouth wide and swallow the missiles that fly at you. It lasts 1 second and holds 3 missiles. Use it again to spit them all out', 'The missiles burst when they land', 'You spit them out as a single large one', 'Missiles that can be caught, turned and thrown'],
+    ['Quaking Toad Drop', 'leap', 24, 'You leap up and slam your belly on the ground. The shock staggers everyone near you', 'The higher you fall from, the wider the shock', 'You hop a second time for half the effect'],
+    ['Long Tongue Lash', 'throw', 38, 'You shoot out your tongue and seize the weapon arm of the nearest enemy. A light enemy is pulled to you. A heavy enemy cannot strike with that arm for a moment', 'It also catches missiles between you and him', 'Hold the key to swing him round once'],
+    ['Toad Swallows the Moon', 'curl', 0, 'You draw in a deep breath, and the light goes out. For 3 seconds you swallow all light blows. Then the light bursts out of you, stronger for each blow', 'You also swallow weaker enemies nearby and spit them where you look', 'You can move in the dark'],
+    ['Iron Toad Hide', 'habit', 0, 'Light blows do not interrupt your skills', 'A blow that fails to interrupt you restores a little qi', 'Nothing interrupts your skills while you stand in water'],
   ]),
-  trail('crane', '鶴', 'Crane', 5, 'One leg, one point', 'Prints of a single foot along the shore of the black lake', 'Cross the posts in the black lake, one breath on each, and strike the reed on the last', [
-    ['Peck', 'throw', 14, 'One small, exact strike. At the moment a foe draws back to strike it does three times the balance', 'It reaches twice as far', 'It can be used in the middle of the plain chain'],
-    ['Wing Wall', 'sweep', 24, 'Turn once with everything spread, and whoever is near is swept round to the other side of you', 'Two who meet on the way crash', 'It draws them in as well'],
-    ['One Leg', 'settle', 38, 'Stand still on a point for up to four seconds. Every blow you avoid without moving away stores a Peck, three at most, and they leave together', 'You may turn on the spot to choose where they go', 'A blow that hits costs one Peck and not the stance'],
-    ['A Thousand Miles White', 'leap through', 0, 'A line across the whole field, as straight as a horizon. Whoever stands on it when you land is cut', 'Draw a second line across the first', 'The line stays for three seconds and cuts whoever crosses it'],
-    ['Clean Feet', 'habit', 0, 'A blow that lands within a step of you and misses makes the next skill cost half', 'A blow that passes under you counts too', 'It also mends a little of what you lost in the last two seconds'],
+  trail('crane', '白鶴', 'White Crane Style', 5, 'Stand still, avoid the blow and strike one precise point', 'The prints of a single foot along the shore of the black lake', 'Cross the posts in the black lake, resting 1 second on each, and strike the reed on the last', [
+    ['Crane Beak Strike', 'throw', 14, 'You stab at a single point, as fast as a beak. If the enemy is just drawing back to strike, he loses 3 times the balance', 'It reaches twice as far', 'You can use it in the middle of your combo'],
+    ['White Wing Sweep', 'sweep', 24, 'You spread yourself wide and spin once. Everyone near you is swept to your other side', 'Enemies who collide are staggered', 'It also pulls enemies in'],
+    ['Lone Crane Stance', 'settle', 38, 'You stand on one point without moving for up to 4 seconds. Each blow that misses you stores 1 Crane Beak Strike, up to 3. When the stance ends, they are all released together', 'You can turn to choose the target', 'If a blow hits you, you lose 1 stored strike and keep the stance'],
+    ['Thousand Mile Crane Flight', 'leap through', 0, 'You fly across the whole field in a straight line. When you land, every enemy on that line is cut', 'You fly a second line across the first', 'The line stays for 3 seconds and cuts anyone who crosses it'],
+    ['Crane Walks on Snow', 'habit', 0, 'When a blow lands within 1 step of you and misses, your next skill costs half', 'A blow that passes under you also counts', 'It also restores a little of the health you lost in the last 2 seconds'],
   ]),
-  trail('carp', '鯉', 'Carp', 4, 'Against the stream', 'A scale as large as a plate, wedged under the high bridge', 'Go up the gorge river while logs come down. Each log that you go over and not round counts', [
-    ['Upstream', 'leap', 14, 'Dash into a blow that is coming. Closer to its heart is safer, and you come out behind it', 'Come out above it', 'Take the foe along to where you come out'],
-    ['Backwater', 'sweep', 24, 'Leave a slow whirl on the ground for five seconds. A foe who strikes while standing in it strikes a quarter turn to the left', 'It follows the last foe you struck', 'Enter it yourself and be flung out where you look'],
-    ['School', 'throw', 38, 'Seven fish of water swim round you. Each time a foe strikes at you, one of them strikes him', 'Send all seven at one foe', 'Those that are left after ten seconds come back as breath', 'Small things that follow you or a foe'],
-    ['Burnt Tail', 'leap through', 0, 'A gate stands up in the water. Leap through it, and for eight seconds a wave follows every skill', 'The wave burns', 'It falls on the foe behind it when you are through'],
-    ['Never Back', 'habit', 0, 'A dodge towards a foe gives back a little breath', 'Two in a row, and the next blow is heavy', 'It also works sideways round him, for half'],
+  trail('carp', '鯉', 'Carp Style', 4, 'Dodge into the blow and come out behind it', 'A scale as large as a plate, wedged under the high bridge', 'Swim up the gorge river and leap over 10 of the logs that come down', [
+    ['Upstream Dash', 'leap', 14, 'You dash straight into a blow and come out behind it. The closer you are to its centre, the safer you are', 'You come out above the enemy', 'You carry the enemy with you'],
+    ['Whirlpool Sweep', 'sweep', 24, 'You sweep the ground and leave a slow whirlpool behind for 5 seconds. It turns any enemy who strikes inside it a quarter turn to the left, so his blow goes that way', 'It follows the last enemy you struck', 'Step into it, and it flings you where you look'],
+    ['Seven Carp Formation', 'throw', 38, 'You call up seven carp of water that circle round you. Each time an enemy strikes at you, one of them strikes him', 'You send all 7 at one enemy', 'After 10 seconds the carp that are left turn back into qi', 'Small things that follow you or an enemy'],
+    ['Leap over the Dragon Gate', 'leap through', 0, 'You raise a gate of water and leap through it. For 8 seconds a wave follows each of your skills', 'The wave burns', 'The gate falls on the enemy behind it'],
+    ['Upstream Heart', 'habit', 0, 'Dodging towards an enemy restores a little qi', 'After 2 such dodges in a row, your next strike is heavy', 'Dodging round him also works, for half'],
   ]),
-  trail('boar', '豪彘', 'Quill Boar', 6, 'Come and hold me', 'Broken quills in the door of the wayhouse above the black lake', 'Go through nine paper walls without slowing down, and stop before the tenth', [
-    ['Loose Quills', 'throw', 14, 'Seven in a fan. They stay in whoever they hit, and the next heavy blow by anybody drives them all home', 'Call them back through everything between', 'He bleeds with every step', 'Things that stay in a foe'],
-    ['Through the Wall', 'leap', 24, 'Run straight. Nothing light stops you, and whoever meets a wall with you is floored', 'Turn once on the way', 'You may stop at any moment, and what you pushed flies on'],
-    ['Wallow', 'settle', 24, 'Roll, and you are caked in mud. The next three blows each break off a piece instead of hurting', 'The pieces fly at whoever broke them', 'Wet mud puts out fire and washes off poison'],
-    ['Nobody Moves', 'curl', 0, 'Every quill on the field goes off at once, and you stand in the middle with all of them raised', 'It leaves a ring of quills for eight seconds', 'More quills already in a foe, more for him'],
-    ['Bristle', 'habit', 0, 'Whoever strikes you from close by is pricked', 'So is whoever strikes you from behind', 'It pushes him a step away'],
+  trail('boar', '豪彘', 'Quill Boar Style', 6, 'Make enemies pay for touching you', 'Broken quills in the door of the wayhouse above the black lake', 'Charge through 9 paper walls without slowing down, and stop before the tenth', [
+    ['Seven Quill Volley', 'throw', 14, 'You shake seven quills loose in a fan. They stick in whoever they hit. The next heavy blow on that enemy drives them all in', 'You can call the quills back through everything in between', 'The enemy bleeds with every step', 'Things that stay in an enemy'],
+    ['Wall Breaking Charge', 'leap', 24, 'You lower your head and charge in a straight line. Light blows cannot stop you. An enemy you push into a wall is knocked down', 'You can turn once', 'You can stop at any moment, and the enemy you pushed flies on'],
+    ['Mud Armour Roll', 'settle', 24, 'You roll in the mud until it covers you like armour. The next 3 blows each break off a piece and do no damage', 'The pieces fly at the attacker', 'The mud also puts out fire and washes off venom'],
+    ['Ten Thousand Quills', 'curl', 0, 'You curl up and raise every quill. All quills on the field burst at once, also those you shot before', 'It leaves a ring of quills for 8 seconds', 'An enemy who already has quills in him takes more damage'],
+    ['Iron Bristle Hide', 'habit', 0, 'An enemy who hits you from close by is hurt', 'This also works from behind', 'It also pushes him back 1 step'],
   ]),
-  trail('moth', '蛾', 'Moth', 7, 'What does he look at?', 'Dust in the shape of wings on the lamps of the Unlit Tower, once they burn again', 'Reach the last lamp unseen, by going only while the others flicker', [
-    ['Dust', 'throw', 14, 'A cloud that hangs for four seconds. Who stands in it strikes once at where you were a moment ago', 'It drifts the way you go', 'It catches fire from any flame'],
-    ['Two Eyes', 'sweep', 24, 'Show the eyes on your back. Whoever stands behind you steps back. Common foes also do not strike for two seconds', 'Whoever steps away trips on whatever is behind him', 'It works to the front, on one foe'],
-    ['Drawn to It', 'settle', 24, 'Make one foe the flame. For four seconds every missile and thrown thing on the field bends to him', 'Lesser foes stumble towards him', 'When it ends, he burns for each thing that hit him'],
-    ['Ten Thousand Wings', 'curl', 0, 'You fall apart into shadows of moths and are nowhere for two seconds. Then you come together on the foe where most of them sit, 12 m away at most', 'You choose the foe', 'Each moth takes a little from the foe it sits on and brings it back to you'],
-    ['Soft', 'habit', 0, 'Your first step after a skill passes through foes', 'A blow out of that step comes from behind', 'It works after the last blow of the plain chain too'],
+  trail('moth', '蛾', 'Moth Style', 7, 'Turn the enemy\'s eyes away from you', 'Dust in the shape of wings on the dead lamp at the foot of the Unlit Tower. The trial waits inside, and the tower opens in A Dark Night', 'Reach the last lamp unseen by moving only while the others flicker', [
+    ['Silver Dust Cloud', 'throw', 14, 'You beat out a cloud of silver dust that hangs in the air for 4 seconds. An enemy inside it strikes once at the place where you stood a moment ago', 'The cloud drifts the way you go', 'Any flame sets it on fire'],
+    ['Ghost Eye Wings', 'sweep', 24, 'You spread your back and show two great eyes. Enemies behind you step back, and common enemies do not strike for 2 seconds', 'Enemies who step back trip over whatever is behind them', 'It works to the front, on one enemy'],
+    ['Lure of the Flame', 'settle', 24, 'You light a flame on one enemy. For 4 seconds every missile and thrown thing on the field turns towards him', 'Weaker enemies stumble towards him', 'When it ends, he burns for each thing that hit him'],
+    ['Ten Thousand Wings', 'curl', 0, 'You scatter into a swarm of moths, and nothing can hit you for 2 seconds. You take shape again on the enemy where most of them sit, up to 12 metres away', 'You choose the enemy', 'Each moth drains a little health and brings it to you'],
+    ['Moth Shadow Step', 'habit', 0, 'Your first step after a skill passes through enemies', 'A strike out of that step counts as a strike from behind', 'It also works after the last strike of your combo'],
   ]),
-  trail('cicada', '蟬', 'Cicada', 8, 'Loud, then gone', 'A husk on every tree of Round Hills, all facing the same way. Without that region: on the pines of the Inkstone', 'Sing one note with the husks and stop exactly when they do', [
-    ['One Note', 'settle', 14, 'Sing as long as you hold the key, for six breath a second. Around you missiles slow down and foes wind up more slowly, bosses by a tenth', 'It moves with you', 'Stop at the moment a foe strikes, and the silence costs him his balance', 'Winding up at another speed'],
-    ['Drum', 'sweep', 24, 'Three beats, each wider. Press in time, and each one is stronger', 'The third beat floors', 'Your plain blows in time with the beats count as beats', 'A beat that the player can hit'],
-    ['Shell Drop', 'leap', 38, 'Leap straight up and leave your weight behind. It falls on the foe, and you come down where you like within 8 m', 'It falls twice, the second time for half', 'Strike in the air, and you come down with it'],
-    ['The Whole Tree', 'rear up', 0, 'Every husk on the field sings. For four seconds the next blow of each foe breaks off as he winds up, once, and costs him balance', 'Each blow that breaks off gives you breath', 'Whoever did not try to strike is hit when it ends'],
-    ['Split Back', 'habit', 0, 'When a blow hits you during a skill, the skill still finishes, once in ten seconds', 'It finishes at twice the pace', 'You come out a step behind him'],
+  trail('cicada', '蟬', 'Cicada Style', 8, 'Stagger enemies with sound and slip out of your shell', 'A husk on every tree of Round Hills. If that region is not open yet, the husks hang on the pines of the Inkstone', 'Hold 1 note with the husks and stop exactly when they do', [
+    ['Cicada Song', 'settle', 14, 'You sing one long note for as long as you hold the key. It costs 6 qi per second. Near you missiles fly more slowly and enemies take longer to strike. Bosses are slowed by only a tenth', 'You can move while you sing', 'If you stop just as an enemy strikes, he loses balance', 'Winding up at another speed'],
+    ['Three Thunder Drum', 'sweep', 24, 'You drum on the ground three times, and each beat reaches further. Press the key in time to make each beat stronger', 'The third beat knocks enemies down', 'Strikes in time with the drum count as beats', 'A beat that the player can hit'],
+    ['Falling Shell Strike', 'leap', 38, 'You leap straight up out of your shell, and the heavy shell crashes down on the enemy. You can land anywhere within 8 metres', 'The shell falls twice, the second time for half', 'Strike in the air to come down with it'],
+    ['Ten Thousand Cicadas Cry', 'rear up', 0, 'You cry out, and every husk on the field answers. For 4 seconds the next attack of each enemy is interrupted once and costs him balance', 'Each interrupted attack restores qi', 'Enemies who did not attack are hit at the end'],
+    ['Cicada Shell Body', 'habit', 0, 'If a blow hits you during a skill, you still finish the skill. This works once every 10 seconds', 'You finish it twice as fast', 'You come out one step behind the attacker'],
   ]),
-  trail('ant', '蟻', 'Ant', 9, 'Many small ones', 'A line of dots across the ink stick that is not writing', 'Lead a line of ink ants to a crumb while Mo Lin\'s mill turns. Lose half, and still arrive', [
-    ['Line', 'throw', 14, 'Ants run to one foe. Every blow that he strikes shakes some of them off, and those that are left bite together after six seconds', 'Those that are shaken off run back to you as breath', 'They run on to whoever stands beside him'],
-    ['Hill', 'settle', 24, 'Raise a small hill where you look. It lifts whoever stands there, you or him', 'It falls in under him', 'Leap from it, and the leap goes twice as far', 'Ground that rises'],
-    ['Lift', 'sweep', 38, 'Heave whatever is in front of you, ten times your weight, and throw it: a rock, a foe, a bell', 'It rolls on after it lands', 'What was thrown breaks, and the pieces hit those nearby', 'Things that can be lifted'],
-    ['The Dam Breaks', 'rear up', 0, 'A crack runs through the ground from you to every foe, and floors whoever stands on it', 'Whoever is floored in it stays down longer', 'You choose one, and all of it runs to him'],
-    ['Together', 'habit', 0, 'The more different skills you have used in a fight, the less the next one costs, down to three quarters', 'The finisher counts as two', 'After the fifth it starts again and gives breath'],
+  trail('ant', '蟻', 'Ant Style', 9, 'Overcome one large enemy with many small bites', 'A line of dots on the ink stick that turns out to be tracks', 'Lead a line of ink ants to a crumb while Mo Lin\'s mill turns, and bring half of them through', [
+    ['Ant Swarm Bite', 'throw', 14, 'You send a line of ants up one enemy\'s legs. Each blow he strikes shakes some of them off. After 6 seconds those that are left bite together', 'The ants he shakes off come back to you as qi', 'The ants run on to the enemy beside him'],
+    ['Rising Hill Stance', 'settle', 24, 'You strike the ground, and a small hill rises where you look. It lifts whoever stands there, you or an enemy', 'The hill collapses under an enemy', 'A leap from the hill goes twice as far', 'Ground that rises'],
+    ['Mountain Lifting Throw', 'sweep', 38, 'You heave up whatever is in front of you and throw it. You can lift ten times your own weight: a rock, an enemy, a temple bell', 'It keeps rolling after it lands', 'It breaks, and the pieces hit enemies nearby', 'Things that can be lifted'],
+    ['Thousand Mile Dam Break', 'rear up', 0, 'You slam the ground, and cracks run from you to every enemy. Everyone standing on a crack is knocked down', 'They stay down longer', 'All cracks run to one enemy you choose'],
+    ['Ant Colony Breathing', 'habit', 0, 'Each different skill you use in a fight makes the next one cheaper, down to three quarters of its cost', 'Your finisher counts as 2 skills', 'After the fifth skill the count starts again and restores qi'],
   ]),
 ];
 
 /** What each starter already can, from its first ranks on, so that every key does something from the start. Four steps open two twists for each. Written for the snake, the others follow when they are built. */
 export const OWN: Record<string, { skills: [string, string, string]; finisher: string; twists?: [string, string][] }> = {
   snake: {
-    skills: ['Spit', 'Tail Lash', 'Ring'], finisher: 'One Cursive Stroke',
+    skills: ['Venom Arrow', 'Iron Tail Sweep', 'Serpent Ring Trap'], finisher: 'Wild Cursive Serpent',
     twists: [
-      ['It lands as a small pool, and whoever steps in takes a drop', 'Spat from the pile, it goes through everything in a line'],
-      ['It pulls towards you what it hits', 'Two quick lashes, front and back'],
-      ['It closes at once if a foe runs in', 'It stays open, and whoever leaves it is wound once'],
-      ['The body is written twice, the second time across the first', 'Whoever is still standing is wound twice'],
+      ['It leaves a small pool, and whoever steps into it gets 1 stack of venom', 'From your coiled guard it flies through every enemy in a line'],
+      ['It pulls the enemies it hits towards you', 'You sweep twice, to the front and to the back'],
+      ['The ring closes at once if an enemy runs into it', 'The ring stays open, and whoever leaves it gets 1 coil'],
+      ['You cross the field a second time', 'Every enemy still standing gets 2 coils'],
     ],
   },
-  fox: { skills: ['Foxfire', 'Borrowed Face', 'Fox Call'], finisher: 'The Fox Wedding' },
-  tiger: { skills: ['Roar', 'Stand Over', 'Shake Dry'], finisher: 'Wind Follows the Tiger' },
-  spider: { skills: ['Cast', 'Spread', 'Pluck'], finisher: 'Net of Heaven' },
-  bird: { skills: ['Quills', 'Gust', 'Call'], finisher: 'The Flock' },
+  fox: { skills: ['Foxfire', 'Stolen Face Art', 'Hundred Fox Cry'], finisher: 'Ghost Bride Procession' },
+  tiger: { skills: ['Tiger Roar', 'Mountain Pinning Claw', 'Iron Hide Burst'], finisher: 'Wind Follows the Tiger' },
+  spider: { skills: ['Flying Thread', 'Spreading Web', 'Thread Plucking Hand'], finisher: 'Net of Heaven' },
+  bird: { skills: ['Feather Darts', 'Wing Gale', 'Piercing Cry'], finisher: 'Hundred Birds Formation' },
 };
 
 /** After the ending two finished trails meet in one new skill, which neither of them holds. Two steps each: the skill, and its twists. */
 export const CROSSED: { id: string; title: string; tier: number; from: [string, string]; body: Gesture; cost: 38; rule: string; twists: [string, string] }[] = [
-  { id: 'waited', title: 'Both Waited', tier: 11, from: ['mantis', 'crane'], body: 'settle', cost: 38, rule: 'You and one foe stand still. Whoever moves first is struck first, and you may strike by letting go of the key', twists: ['The longer it lasted, the harder', 'Others who come near break it, and are struck instead'] },
-  { id: 'flood', title: 'Flood', tier: 12, from: ['toad', 'carp'], body: 'throw', cost: 38, rule: 'Spit out a river. It carries everybody on it to its far end, and their missiles with them', twists: ['You ride on it', 'It runs back to you'] },
-  { id: 'overhead', title: 'Over Their Heads', tier: 13, from: ['carp', 'crane'], body: 'leap', cost: 38, rule: 'One leap from head to head, a peck on each, for as long as you press in time', twists: ['Against one foe you land on him three times', 'The last one is a drop from full height'] },
-  { id: 'beats', title: 'Three Dark Beats', tier: 14, from: ['moth', 'cicada'], body: 'sweep', cost: 38, rule: 'Three beats of darkness. On each you strike from another side, and where depends on the stick', twists: ['Only the foe who is about to strike can be seen', 'Press nothing, and the third beat is a finisher for one common foe'] },
-  { id: 'hillside', title: 'Moving Hill', tier: 15, from: ['boar', 'ant'], body: 'leap', cost: 38, rule: 'Push the ground ahead of you as a wall. It gathers all that stands in its way, and at the end it topples', twists: ['Let go early, and it topples early', 'You run on top of it'] },
-  { id: 'echo', title: 'Echo in the Well', tier: 16, from: ['toad', 'cicada'], body: 'settle', cost: 38, rule: 'What you do in the next four seconds is done once more by itself, from the same places', twists: ['Backwards', 'By your last skin'] },
+  { id: 'waited', title: 'Still Heart Counter', tier: 11, from: ['mantis', 'crane'], body: 'settle', cost: 38, rule: 'You face one enemy, and both of you stand still. Whoever moves first is struck first. Release the key to strike', twists: ['The longer you wait, the harder you strike', 'Enemies who come near are struck instead'] },
+  { id: 'flood', title: 'River Overturning Torrent', tier: 12, from: ['toad', 'carp'], body: 'throw', cost: 38, rule: 'You spit out a river that sweeps across the field. It carries enemies and their missiles to its far end', twists: ['You ride on the river', 'The river flows back to you'] },
+  { id: 'overhead', title: 'Wave Treading Step', tier: 13, from: ['carp', 'crane'], body: 'leap', cost: 38, rule: 'You leap from head to head and strike each enemy as you land. You keep going as long as you press the key in time', twists: ['Against a single enemy you land on him 3 times', 'The last strike is a dive from full height'] },
+  { id: 'beats', title: 'Three Strikes of Darkness', tier: 14, from: ['moth', 'cicada'], body: 'sweep', cost: 38, rule: 'You beat the ground three times, and each beat brings a moment of darkness. In each you strike from another side, which you choose with the stick', twists: ['Only the enemy who is about to strike can be seen', 'If you press nothing, the third beat kills one common enemy, even if he is not kneeling'] },
+  { id: 'hillside', title: 'Moving Mountain Charge', tier: 15, from: ['boar', 'ant'], body: 'leap', cost: 38, rule: 'You push a wall of earth across the field. It gathers everything in its way and topples at the end', twists: ['Release the key early to topple it early', 'You run on top of the wall'] },
+  { id: 'echo', title: 'Echoing Valley Stance', tier: 16, from: ['toad', 'cicada'], body: 'settle', cost: 38, rule: 'You strike the ground, and the valley answers. Everything you do in the next 4 seconds is repeated once from the same place', twists: ['It is repeated in reverse order', 'The form you wore before this one repeats it'] },
 ];
