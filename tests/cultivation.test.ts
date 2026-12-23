@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TIERS, VESSELS } from '../src/lore/ranks';
-import { atGate, count, edge, effort, lesson, levelEffort, might, need, place, PER_TIER, rankOf, RANKS, stepInto, TIER_COUNT, TOP, worth } from '../src/sim/cultivation';
+import { atGate, brief, edge, effort, lesson, levelEffort, might, need, place, PER_TIER, rankOf, RANKS, stepInto, TIER_COUNT, TOP, worth } from '../src/sim/cultivation';
 import { bonus, GIFT_LIMIT, noVessels, pointsAt, sound, soundCircuit, spent, VESSEL_COUNT, VESSEL_MAX, VESSEL_TEXT } from '../src/sim/meridians';
 import { InkBot } from '../src/sim/inkbot';
 import { Bot, SKILLS } from '../src/sim/bot';
@@ -44,7 +44,7 @@ describe('the ladder', () => {
   });
 
   it('writes numbers in units of ten thousand', () => {
-    expect([100, 9999, 10000, 34200, 1e8, 2.5e13, 1e20].map(count)).toEqual(['100', '9999', '1萬', '3.42萬', '1億', '25兆', '1垓']);
+    expect([100, 9999, 10000, 34200, 1e8, 2.5e13, 1e20].map(brief)).toEqual(['100', '9999', '10K', '34.2K', '100M', '25T', '100Qi']);
   });
 
   it('gives exactly the points that fill all vessels', () => {

@@ -5,7 +5,7 @@
  */
 import { GRADES, TIERS } from '../src/lore/ranks';
 import { Bot, SKILLS } from '../src/sim/bot';
-import { count, effort, LEVELS, PER_TIER, place, RANKS, shown, TIER_COUNT, worth } from '../src/sim/cultivation';
+import { brief, effort, LEVELS, PER_TIER, place, RANKS, shown, TIER_COUNT, worth } from '../src/sim/cultivation';
 import { GorgeBot } from '../src/sim/gorgebot';
 import { InkBot } from '../src/sim/inkbot';
 import { CHAPTERS } from '../src/sim/regions';
@@ -75,6 +75,6 @@ for (let t = 0; t < TIER_COUNT; t++) {
   const waits = Array.from({ length: PER_TIER }, (_, i) => effort(from + i) / rate);
   const all = waits.reduce((a, b) => a + b, 0);
   minutes += all;
-  console.log(`${String(t + 1).padStart(2)} ${TIERS[t].name.padEnd(20)} might ${count(shown(from)).padStart(7)} | step ${waits[0].toFixed(1)} to ${waits[PER_TIER - 1].toFixed(1)} min | level ${(all / LEVELS).toFixed(0)} min | done after ${(minutes / 60).toFixed(1)} h`);
+  console.log(`${String(t + 1).padStart(2)} ${TIERS[t].name.padEnd(20)} might ${brief(shown(from)).padStart(7)} | step ${waits[0].toFixed(1)} to ${waits[PER_TIER - 1].toFixed(1)} min | level ${(all / LEVELS).toFixed(0)} min | done after ${(minutes / 60).toFixed(1)} h`);
 }
 console.log(`${RANKS} ranks`);
