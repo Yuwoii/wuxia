@@ -1,6 +1,44 @@
 {
- "aim": 0.15,
- "aimForEven": 0.075,
+ "hiddenPages": 3,
+ "forms": [
+  {
+   "id": "keeps",
+   "rule": "A form has its own rule and the rule of the form it grew out of. The rule before that falls asleep, and leaves its trait. Only the price of the skin that is worn counts"
+  },
+  {
+   "id": "counts",
+   "rule": "Conditions count over deaths, rests and skins, and nothing ever takes a count back. From the third body on, only foes count that are at most one tier below the gate"
+  },
+  {
+   "id": "later",
+   "rule": "A condition can be met at any time after its gate. At a shrine an old skin can evolve again from where it stands, several bodies in a row if their conditions are met"
+  },
+  {
+   "id": "lone",
+   "rule": "Rules that need a fallen foe: against a lone foe or a boss, each quarter of its health counts as one"
+  },
+  {
+   "id": "calm",
+   "rule": "A boss is stopped, turned, fooled or made to miss by forms and skills together once in ten seconds"
+  },
+  {
+   "id": "boss",
+   "rule": "Anybody may put one loop round a boss, for 3 s at most. He strains once in that time"
+  }
+ ],
+ "snakeBody": {
+  "bones": 64,
+  "headRadius": 0.35,
+  "mostDrawnInFight": 8.5,
+  "mostDrawnIndoors": 6,
+  "mostThick": 0.6,
+  "camera": 6.4,
+  "cameraPerMetre": 0.2,
+  "cameraMost": 8.5,
+  "cameraIndoors": 5,
+  "doorsAtLeast": 2,
+  "boneStretchWhileHolding": 1.33
+ },
  "coat": {
   "size": 50,
   "closes": 20,
@@ -10,11 +48,11 @@
    "most": 150
   },
   "each": {
-   "fang": 0.011,
-   "hide": 0.01,
-   "shadow": 0.012,
-   "breath": 0.014,
-   "roam": 0.02
+   "fang": 0.008,
+   "hide": 0.007,
+   "shadow": 0.009,
+   "breath": 0.01,
+   "roam": 0.014
   },
   "everyGradeFrom": 11
  },

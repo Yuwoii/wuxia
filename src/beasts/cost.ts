@@ -4,16 +4,16 @@ export type Work = 'data' | 'clips' | 'system';
 /** Everything not named here is numbers and effects, once its starter's base exists. */
 const MORE: Record<Exclude<Work, 'data'>, string[]> = {
   /** Movement or strikes of its own. */
-  clips: ['black', 'climber', 'seaspider', 'slingshot', 'quail', 'twoheads', 'feet', 'ninetail', 'ninefold', 'unteachable', 'dragon', 'steed', 'boneless', 'doubleeye'],
+  clips: ['black', 'climber', 'seaspider', 'slingshot', 'quail', 'king', 'horned', 'barrel', 'oxbinder', 'needle', 'ninetail', 'ninefold', 'unteachable', 'steed', 'boneless', 'doubleeye'],
   /** A second body, a thing in the world, being under ground or on a foe, or foes who do something new. */
-  system: ['motley', 'usher', 'skull', 'icefox', 'unseen', 'drought', 'heavenfox', 'general', 'son', 'contrary', 'whitebrow', 'doorkeeper', 'cloth', 'cinnabar', 'coin', 'teacher', 'joy', 'harrier', 'clam', 'magpie', 'bifang', 'paired', 'jingwei', 'mirage', 'peng', 'grass', 'mistwinder', 'swallower', 'flood', 'house', 'torch', 'ashline'],
+  system: ['motley', 'usher', 'skull', 'icefox', 'unseen', 'drought', 'heavenfox', 'general', 'son', 'contrary', 'whitebrow', 'doorkeeper', 'cloth', 'cinnabar', 'coin', 'teacher', 'joy', 'harrier', 'clam', 'magpie', 'bifang', 'paired', 'jingwei', 'mirage', 'peng', 'grass', 'bowshadow', 'mistwinder', 'river', 'house', 'sleeve', 'castskin', 'lampeater', 'swallower', 'flood', 'nineheads', 'hillgirdle', 'marsh', 'longserpent', 'ashline', 'dusk', 'hornless', 'moundcoiler', 'dragon', 'twoheads', 'feet', 'blackpython', 'bamboo', 'watersnake', 'yongzhou', 'hooktail', 'nameless', 'torch'],
 };
 export const workOf = (id: string): Work => (MORE.system.includes(id) ? 'system' : MORE.clips.includes(id) ? 'clips' : 'data');
 export const NAMED = [...MORE.clips, ...MORE.system];
 
 /** The small set of things that every foe has to answer, so that no beast reaches into a foe's own code. `first`: needed by the first bandit already. */
 export const VERBS: { id: string; first: boolean; what: string; who: string }[] = [
-  { id: 'Perceive', first: true, what: 'Where a foe thinks its target is, where it looks, how awake it is', who: 'Tiger, grass snake, every hiding form' },
+  { id: 'Perceive', first: true, what: 'Where a foe thinks its target is, where it looks, how awake it is, and how well lit its target is', who: 'Tiger, grass snake, every hiding form' },
   { id: 'Aim', first: true, what: 'A foe strikes at a point it believes in and never at the hero itself. SetBelief moves that point for some seconds', who: 'Fox, mirage' },
   { id: 'Forget', first: false, what: 'A foe loses its target, or finds it again', who: 'Grass snake, Fourth Master' },
   { id: 'Intent', first: true, what: 'An event as a blow begins: shape, target, time until it lands, heavy or not', who: 'Everybody' },
@@ -24,5 +24,7 @@ export const VERBS: { id: string; first: boolean; what: string; who: string }[] 
   { id: 'Status', first: false, what: 'What everybody can see on a foe: Venom, Burning, Bleeding, Afraid, and the others of the arts of people, under the same names. Wound is ours: turns of body or thread, 0 to 5, counted apart from Tied', who: 'Viper, purple fox, spider' },
   { id: 'Nature', first: true, what: 'Light, heavy or boss; which skeleton; whether it can kneel or be fooled; anchors for feet, waist, shoulder and weapon', who: 'Everybody' },
   { id: 'Missile', first: false, what: 'Whatever flies has an owner, and can be caught, turned, slowed or drawn to somebody', who: 'Toad, moth, clam, house snake' },
+  { id: 'Witness', first: false, what: 'A foe sees or hears another fall, and what it does then', who: 'Assassin, sleeve, moonless' },
+  { id: 'Travel', first: false, what: 'Steps taken, where a foe wants to go, and ground it avoids', who: 'Five-pace viper, marsh, long serpent, a hedge of quills' },
   { id: 'Leave', first: true, what: 'Why it is gone: dead, spared, fled, swallowed, changed sides', who: 'Trust, swallower, ghosts\' general' },
 ];
