@@ -246,20 +246,79 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
       atk({ name: 'stroke', shape: 'line', size: 44, spread: 5, windup: 1.35, recover: 1.5, damage: 52, max: 60, weight: 3, heavy: true, phase: 2 }),
     ],
   },
-  abbot: {
-    name: 'The Pale Abbot', hp: 4600, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 320, sight: 80, keep: 3.4, rest: [0.45, 1],
+  // Hidden masters. Health is for the first realm: a duel gives them as much more as the player is stronger.
+  leisandan: {
+    name: 'Lei Three-Loads', hp: 1850, speed: 4.6, radius: 0.55, height: 1.85, essence: 0, poise: 290, sight: 60, keep: 2.8, rest: [0.6, 1.2],
     attacks: [
-      atk({ name: 'sweep', size: 5.6, spread: 3, windup: 0.62, recover: 0.5, damage: 22, max: 5.2, weight: 2 }),
-      atk({ name: 'thrust', shape: 'line', size: 13, spread: 2, windup: 0.75, recover: 0.6, damage: 27, min: 4, max: 13, dash: 22, weight: 2 }),
-      atk({ name: 'slam', shape: 'circle', size: 7, windup: 1, recover: 0.9, damage: 34, max: 7, heavy: true }),
-      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 22, min: 5, max: 60 }),
-      atk({ name: 'cross', shape: 'line', size: 0, windup: 0.9, recover: 0.9, damage: 25, max: 60 }),
+      atk({ name: 'sweep', size: 4.4, spread: 3, windup: 0.7, recover: 0.7, damage: 19, max: 4.2, weight: 2 }),
+      atk({ name: 'load', shape: 'line', size: 7, spread: 1.6, windup: 0.85, recover: 0.8, damage: 23, min: 2.5, max: 7.5, dash: 15, weight: 2 }),
+      atk({ name: 'drop', shape: 'circle', size: 4.6, windup: 1.1, recover: 1.1, damage: 32, max: 4.6, heavy: true }),
+    ],
+  },
+  kuzhu: {
+    name: 'Sister Kuzhu', hp: 1700, speed: 5, radius: 0.45, height: 1.6, essence: 0, poise: 240, sight: 60, keep: 2.8, rest: [0.6, 1.2],
+    attacks: [
+      atk({ name: 'brush', size: 3.8, spread: 2.4, windup: 0.5, recover: 0.12, damage: 17, max: 3.8, weight: 3, next: 'brush2' }),
+      atk({ name: 'brush2', size: 4.2, spread: 2.6, windup: 0.4, recover: 0.75, damage: 19, max: 0, weight: 0, dash: 7 }),
+      atk({ name: 'gust', shape: 'line', size: 14, spread: 3, windup: 0.85, recover: 0.7, damage: 24, min: 4, max: 15, weight: 2 }),
+      atk({ name: 'leaves', shape: 'circle', size: 5, windup: 0.95, recover: 0.9, damage: 26, max: 5 }),
+    ],
+  },
+  yanjiu: {
+    name: 'Swallow Nine', hp: 1600, speed: 6.6, radius: 0.45, height: 1.7, essence: 0, poise: 200, sight: 60, keep: 2.6, rest: [0.35, 0.9],
+    attacks: [
+      atk({ name: 'slash', size: 3, spread: 2, windup: 0.45, recover: 0.1, damage: 15, max: 3.2, weight: 3, dash: 6, next: 'slash2' }),
+      atk({ name: 'slash2', size: 3.2, spread: 2.2, windup: 0.32, recover: 0.7, damage: 15, max: 0, weight: 0, dash: 6 }),
+      atk({ name: 'leap', shape: 'circle', size: 2.8, windup: 0.8, recover: 0.65, damage: 24, min: 4, max: 13, weight: 3 }),
+      atk({ name: 'cord', shape: 'line', size: 9.5, spread: 1, windup: 0.65, recover: 0.6, damage: 20, min: 3.5, max: 9.5, weight: 2 }),
+    ],
+  },
+  liuwuxian: {
+    name: 'Liu No-String', hp: 1550, speed: 4, radius: 0.45, height: 1.8, essence: 0, poise: 220, sight: 60, keep: 5, rest: [0.7, 1.5],
+    attacks: [
+      atk({ name: 'note', size: 3.6, spread: 2, windup: 0.5, recover: 0.6, damage: 19, max: 3.6, weight: 2 }),
+      atk({ name: 'draw', shape: 'line', size: 12, spread: 1.8, windup: 1.1, recover: 1, damage: 36, min: 3, max: 13, dash: 40, weight: 3 }),
+      atk({ name: 'hush', shape: 'circle', size: 5.5, windup: 1.15, recover: 1, damage: 32, max: 5.5, heavy: true }),
+    ],
+  },
+  lubushu: {
+    name: 'Lu Writes-Nothing', hp: 1800, speed: 4.8, radius: 0.45, height: 1.8, essence: 0, poise: 290, sight: 60, keep: 3.4, rest: [0.5, 1.1],
+    attacks: [
+      atk({ name: 'heng', shape: 'line', size: 15, spread: 2.2, windup: 0.85, recover: 0.8, damage: 23, min: 3.5, max: 16, weight: 2 }),
+      atk({ name: 'pie', size: 4.8, spread: 2.2, windup: 0.65, recover: 0.12, damage: 17, max: 4.8, weight: 3, next: 'na' }),
+      atk({ name: 'na', size: 5.4, spread: 2.6, windup: 0.45, recover: 0.9, damage: 19, max: 0, weight: 0, dash: 9 }),
+      atk({ name: 'leap', shape: 'circle', size: 3.4, windup: 0.95, recover: 0.8, damage: 25, min: 4, max: 14, weight: 2 }),
+    ],
+  },
+  abbot: {
+    name: 'The Pale Abbot', hp: 13800, speed: 5, radius: 1, height: 3.6, essence: 0, poise: 700, sight: 80, keep: 3.4, rest: [0.45, 1],
+    attacks: [
+      atk({ name: 'sweep', size: 5.6, spread: 3, windup: 0.62, recover: 0.5, damage: 37, max: 5.2, weight: 2 }),
+      atk({ name: 'thrust', shape: 'line', size: 13, spread: 2, windup: 0.75, recover: 0.6, damage: 46, min: 4, max: 13, dash: 22, weight: 2 }),
+      atk({ name: 'slam', shape: 'circle', size: 7, windup: 1, recover: 0.9, damage: 58, max: 7, heavy: true }),
+      atk({ name: 'rain', shape: 'circle', size: 0, windup: 0.9, recover: 0.8, damage: 37, min: 5, max: 60 }),
+      atk({ name: 'cross', shape: 'line', size: 0, windup: 0.9, recover: 0.9, damage: 42, max: 60 }),
     ],
   },
 };
 
 /** Seconds on the knees after losing all poise, where it is not the usual 0.9. */
-export const REEL: Partial<Record<EnemyKind, number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8 };
+/** Duels with hidden masters. `leave` is how far a guest may back off, `mercy` the share of health after a defeat, `bow` the seconds before the book changes hands. */
+export const DUEL = { leave: 26, mercy: 0.5, bow: 2.6 };
+/** What the manuals add to the moves they are about. */
+export const MANUAL = {
+  /** The fifth cut goes all the way round. */
+  sweep: { arc: 6.3, range: 1, share: 1.25 },
+  /** A deflected blow goes on through whoever stands behind the one who struck. */
+  leaves: { reach: 8, damage: 22, poise: 45, push: 12 },
+  /** Heads in a row, each leap higher, and the next one is found without looking. */
+  swallow: { heads: 3, more: 0.12, seek: 11 },
+  /** The slow moment for those who look away. */
+  wind: { away: 0.9, share: 1.9 },
+  /** The Last Stroke as a line of ink. */
+  grave: { reach: 6 },
+};
+export const REEL: Partial<Record<EnemyKind, number>> = { abbot: 2.6, lastlamp: 2.6, copyist: 2.6, guardian: 1.8, sealer: 1.8, leisandan: 1.7, kuzhu: 1.7, yanjiu: 1.7, liuwuxian: 1.7, lubushu: 1.7 };
 /** Bosses who do not die, and stay where they were beaten. */
 export const SPARED: EnemyKind[] = ['lastlamp', 'copyist'];
 /** Added per tier. */

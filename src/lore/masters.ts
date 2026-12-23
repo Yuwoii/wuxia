@@ -41,7 +41,7 @@ export const MASTERS: Master[] = [
   },
   {
     id: 'yanjiu', name: 'Swallow Nine', han: '燕九娘', school: 'no school, and several warrants', schoolHan: '無門無派', region: 'farbank',
-    place: 'the high bridge, on the handrail, near (-64, -40)', arms: 'a pair of short blades on a red cord',
+    place: 'the south end of the high bridge, near (-60, 46)', arms: 'a pair of short blades on a red cord',
     manual: 'The Swallow Skims Three Times', manualHan: '燕子三抄水', twist: 'Dragonfly Touches the Water: up to three heads in a row, each leap higher',
     look: 'thirty, sleeves tied back with red cord, one earring, always sitting on something not meant for it',
     greeting: ['Uncle Knife says nobody runs on his handrail. I say, define nobody.', 'I stole this book from a man who stole it from the palace. I would love to see somebody do it properly.'],
@@ -57,7 +57,7 @@ export const MASTERS: Master[] = [
   },
   {
     id: 'lubushu', name: 'Lu Writes-Nothing', han: '陸不書', school: 'Academy by the Pool', schoolHan: '臨池院', region: 'inkstone',
-    place: 'the pine by the crack, near (96, -170), at a mound of worn-out brushes', arms: 'a brush as long as a spear, dry',
+    place: 'the pine by the crack, near (106, -177), at a mound of worn-out brushes', arms: 'a brush as long as a spear, dry',
     manual: 'The Grave of Brushes', manualHan: '退筆塚', twist: 'Last Stroke: it can be struck from farther off, as a line of ink',
     look: 'eighty, thin as a brush, eyebrows to the cheekbones, scholar\'s cap, ink under every fingernail',
     greeting: ['There was a monk, Zhiyong, who wrote for thirty years and buried his worn brushes in a grave. I have the grave. I am still waiting for the writing.', 'I taught Mo Lin to copy. I never taught him to stop. Fight me, so that I may teach somebody something before it is too late.'],

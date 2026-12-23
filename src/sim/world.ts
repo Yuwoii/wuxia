@@ -2,6 +2,7 @@ import { angleDelta, clamp, dist2, makeRng, yawTo, type Rng } from './math';
 import { type Beacon, type EnemyKind, type Lamp, type Npc, type Region } from './level';
 import { REGIONS } from './regions';
 import { Land } from './terrain';
+import { isMaster, mastersOf, stepDuel, winDuel, type Duel, type ManualId, type MasterNpc } from './duels';
 import { AIR, ART, BOSS_PHASES, DEATH_ESSENCE_LOSS, ECHO, ENEMIES, ESSENCE, FINISH, INTENT, LINE, PAINT, REALMS, SHADOW, SPARED, TICK, TIER, TRIBULATION } from './tuning';
 import type { Enemy, GameEvent, Input, Painted, Player, Save, Shot, Strike } from './types';
 import { bufferInput, damagePlayer, stepPlayer } from './player';
@@ -57,12 +58,20 @@ export class World {
   /** The path of a flash or a Last Stroke. */
   way: { x: number; y: number; z: number; to: { x: number; y: number; z: number } } | null = null;
   /** The sketched way has led up to the boss once, and its ink stays from the next try on. */
+  private known: MasterNpc[] | null = null;
   private climbed = false;
   /** The way through the air while stepping to a lamp. */
   echo: { x: number; y: number; z: number; to: Lamp; seconds: number } | null = null;
   /** Regions whose boss is beaten. */
   readonly fallen = new Set<Region['id']>();
   met = false;
+  /** Crossing swords with a hidden master, who is one of `masters` the rest of the time. */
+  duel: Duel | null = null;
+  readonly manuals = new Set<ManualId>();
+  /** Whose heads were trodden on since the player last stood on the ground. */
+  readonly trodden = new Set<number>();
+  /** Which way the player looks. */
+  look = 0;
   /** The last shrine rested at, or -1 for the village. */
   shrine = -1;
   time = 0;
@@ -89,7 +98,7 @@ export class World {
     this.player = {
       x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: this.region.spawn.yaw, grounded: true, onWater: false, state: 'move', t: 0,
       hp: 0, qi: 0, realm: 0, essence: 0, herbs: 2, combo: 0, technique: 0, jumps: 0, guardAge: 9, sprinting: false,
-      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
+      wantJump: 0, wantAttack: 0, wantDodge: 0, coyote: 0, float: 0, dodgeWait: 0, fromX: 0, fromZ: 0, flash: 0, mark: 0, shadowWait: 0, held: 0, air: 0, heads: 0, glide: 0, ground: 0, walls: 0, wallX: 0, wallZ: 0, side: 0, finishWait: 0, intent: 0, echoWait: 0, paintWait: 0, safeTime: 0, done: false,
     };
     if (save) {
       this.player.realm = clamp(save.realm, 0, REALMS.length - 1);
@@ -102,6 +111,7 @@ export class World {
       for (const id of save.fallen ?? []) this.fallen.add(id);
       for (const id of save.lotuses) this.takenLotuses.add(id);
       for (const id of save.beacons ?? []) this.litBeacons.add(id);
+      for (const id of save.manuals ?? []) if (isMaster(id)) this.manuals.add(id);
       for (const s of ALL_STONES) if (save.read?.includes(s.id)) this.read.add(s.id);
     }
     this.placeAtShrine();
@@ -109,6 +119,10 @@ export class World {
 
   get region(): Region {
     return this.land.region;
+  }
+
+  get masters() {
+    return (this.known ??= mastersOf(this.region.id));
   }
 
   get terrain() {
@@ -167,7 +181,7 @@ export class World {
   }
 
   get inCombat() {
-    return !!this.tribulation || !!this.boss || this.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, this.player.x, this.player.z) < 22);
+    return !!this.tribulation || !!this.boss || !!this.duel || this.enemies.some((e) => e.alert && e.state !== 'dead' && dist2(e.x, e.z, this.player.x, this.player.z) < 22);
   }
 
   get bamboo() {
@@ -190,7 +204,7 @@ export class World {
     const p = this.player;
     return {
       version: 1, realm: p.realm, essence: p.essence, herbs: p.herbs, shrine: this.shrine,
-      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read],
+      lotuses: [...this.takenLotuses], bossDown: this.bossDown, met: this.met, time: this.time, region: this.region.id, beacons: [...this.litBeacons], fallen: [...this.fallen], read: [...this.read], manuals: [...this.manuals],
     };
   }
 
@@ -424,6 +438,7 @@ export class World {
     if (e.state === 'lifted') e.vy = Math.max(e.vy, AIR.lift);
     this.gainIntent(INTENT.hit);
     const killed = e.hp <= 0;
+    if (killed && e === this.duel?.enemy) winDuel(this);
     this.emit({ type: 'hit', x: e.x, y: e.y + def.height * 0.6, z: e.z, damage: dealt, heavy, enemy: e.id, killed });
     this.freeze = Math.max(this.freeze, killed ? 0.09 : heavy ? 0.075 : 0.035);
     if (killed) {
@@ -474,7 +489,7 @@ export class World {
     for (const s of this.region.shrines) {
       if (dist2(p.x, p.z, s.x, s.z) < 4.5 && Math.abs(p.y - this.floor(s.x, s.z, p.y + 2)) < 2.5) return { kind: 'shrine', id: s.id };
     }
-    for (const npc of this.region.npcs) if (dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
+    for (const npc of [...this.region.npcs, ...this.masters]) if (npc.id !== this.duel?.master.id && dist2(p.x, p.z, npc.x, npc.z) < 3.2) return { kind: 'npc', npc };
     for (const beacon of this.region.beacons ?? []) if (!this.litBeacons.has(beacon.id) && dist2(p.x, p.z, beacon.x, beacon.z) < 3.4 && Math.abs(p.y - this.beaconBase(beacon)) < 3) return { kind: 'beacon', beacon };
     const { ferry } = this.region;
     if (this.bossDown && dist2(p.x, p.z, ferry.x, ferry.z) < 4.5) return { kind: 'ferry', to: ferry.to };
@@ -569,6 +584,7 @@ export class World {
       }
       return;
     }
+    this.look = input.yaw;
     this.slow -= TICK;
     stepPlayer(this, input, TICK);
     const pace = TICK * this.pace;
@@ -578,14 +594,16 @@ export class World {
         e.t += TICK;
         continue;
       }
-      if (this.tribulation) continue;
+      // Nobody comes between two who cross swords.
+      if (this.tribulation || (this.duel && e !== this.duel.enemy)) continue;
       if (dist2(e.x, e.z, this.player.x, this.player.z) < WAKE_DISTANCE) stepEnemy(this, e, pace);
     }
-    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5 || SPARED.includes(e.kind));
+    this.enemies = this.enemies.filter((e) => e.state !== 'dead' || e.t < 2.5 || e === this.duel?.enemy || SPARED.includes(e.kind));
     this.stepStrikes(pace);
     this.stepShots(pace);
     if (this.tribulation) this.stepTribulation(this.tribulation);
     this.stepBoss();
+    stepDuel(this, TICK);
     this.pickUp();
     if (this.player.state === 'dead' && this.player.t > 2.6) this.respawn();
   }

@@ -13,9 +13,12 @@ function choose(w: World, e: Enemy, d: number): Attack | null {
   return null;
 }
 
+/** A master stops playing once half beaten. */
+const earnest = (w: World, e: Enemy) => e === w.duel?.enemy && e.hp < e.maxHp / 2;
+
 function begin(w: World, e: Enemy, a: Attack) {
   const p = w.player;
-  const hurry = e === w.boss?.enemy ? [1, 0.88, 0.76][w.boss?.phase ?? 0] : 1;
+  const hurry = e === w.boss?.enemy ? [1, 0.88, 0.76][w.boss?.phase ?? 0] : earnest(w, e) ? 0.85 : 1;
   e.state = 'windup';
   e.t = 0;
   e.attack = a;
@@ -225,7 +228,7 @@ export function stepEnemy(w: World, e: Enemy, dt: number) {
       const next = e.t >= a.recover && def.attacks.find((o) => o.name === a.next);
       if (next) begin(w, e, next);
       else if (e.t >= a.recover) {
-        const hurry = e === w.boss?.enemy ? 1 - (w.boss?.phase ?? 0) * 0.25 : 1;
+        const hurry = e === w.boss?.enemy ? 1 - (w.boss?.phase ?? 0) * 0.25 : earnest(w, e) ? 0.6 : 1;
         e.state = 'chase';
         e.t = 0;
         e.attack = null;

@@ -83,6 +83,10 @@ export interface Player {
   held: number;
   /** Cuts made since leaving the ground. */
   air: number;
+  /** Heads trodden on since then. */
+  heads: number;
+  /** The enemy whose head the next step is meant for, or 0. */
+  glide: number;
   finishWait: number;
   /** Sword Intent, 0 to 100. */
   intent: number;
@@ -171,6 +175,8 @@ export type GameEvent =
   | { type: 'pass'; enemy: number }
   | { type: 'shadow'; x: number; y: number; z: number; yaw: number; enemy: number }
   | { type: 'flash'; x: number; y: number; z: number; toX: number; toY: number; toZ: number }
+  | { type: 'duel'; id: string } | { type: 'duelWon'; id: string; first: boolean } | { type: 'duelLost'; id: string }
+  | { type: 'sweep' } | { type: 'leaves'; x: number; z: number; yaw: number }
   | { type: 'wall'; side: number } | { type: 'rise' } | { type: 'lifted'; enemy: number } | { type: 'air'; combo: number } | { type: 'tread'; enemy: number }
   | { type: 'finish'; enemy: number } | { type: 'finished'; enemy: number; x: number; y: number; z: number }
   | { type: 'art' } | { type: 'artWave'; n: number } | { type: 'artEnd' } | { type: 'intentFull' }
@@ -216,6 +222,8 @@ export interface Save {
   beacons?: number[];
   /** Regions whose boss is beaten, besides the valley. */
   fallen?: Region['id'][];
+  /** Books won from hidden masters. */
+  manuals?: string[];
   /** Inscriptions that have been read. */
   read?: string[];
 }

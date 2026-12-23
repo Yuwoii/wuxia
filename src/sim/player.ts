@@ -1,9 +1,10 @@
 import { angleDelta, clamp, damp, dampAngle, dist2, lerp, yawTo } from './math';
 import {
-  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK,
+  AIR, COMBO, DODGE, ECHO, ENEMIES, FLIGHT, FLOAT, GRAVITY, GUARD, HEAL, INTENT, JUMP, LINE, MANUAL, PAINT, PLAYER_RADIUS, PLUNGE, REEL, RIDE, TECHNIQUES, TICK,
 } from './tuning';
 import { castShadow, startArt, startRise, stepArt, UNTOUCHED } from './arts';
 import { startWall, stepWall } from './wall';
+import { loseDuel } from './duels';
 import type { Lamp } from './level';
 import type { Enemy, Input, Player, PlayerState } from './types';
 import { WATER, type World } from './world';
@@ -42,6 +43,20 @@ export function aimTarget(w: World, range: number, yaw: number): Enemy | null {
   return best;
 }
 
+/** 掃葉譜: the blow that was turned aside goes on, and sweeps away everyone behind the one who struck. */
+function sweepLeaves(w: World, by: Enemy) {
+  const p = w.player;
+  const yaw = yawTo(p.x, p.z, by.x, by.z);
+  w.emit({ type: 'leaves', x: by.x, z: by.z, yaw });
+  for (const e of [...w.enemies]) {
+    const d = dist2(by.x, by.z, e.x, e.z);
+    if (e === by || e.state === 'dead' || d > MANUAL.leaves.reach || Math.abs(e.y - by.y) > 3 || Math.abs(angleDelta(yaw, yawTo(p.x, p.z, e.x, e.z))) > 1.1) continue;
+    w.hitEnemy(e, MANUAL.leaves.damage, MANUAL.leaves.poise, true);
+    e.vx += Math.sin(yaw) * MANUAL.leaves.push;
+    e.vz += Math.cos(yaw) * MANUAL.leaves.push;
+  }
+}
+
 export type HitResult = 'missed' | 'deflected' | 'blocked' | 'hurt';
 
 export function damagePlayer(w: World, damage: number, fromX: number, fromZ: number, heavy: boolean, by?: Enemy, lightning = false): HitResult {
@@ -60,6 +75,7 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       if (by && by.state !== 'dead') {
         by.poise += 55;
         if (by.poise >= ENEMIES[by.kind].poise) w.stagger(by);
+        if (w.manuals.has('kuzhu')) sweepLeaves(w, by);
       }
       return 'deflected';
     }
@@ -76,8 +92,10 @@ export function damagePlayer(w: World, damage: number, fromX: number, fromZ: num
       }
     }
   }
+  if (w.duel && w.duel.won >= 0) return 'missed';
   p.hp -= damage;
   w.emit({ type: 'hurt', damage });
+  if (w.duel && p.hp <= 0) loseDuel(w);
   w.freeze = Math.max(w.freeze, 0.05);
   if (p.hp <= 0) {
     p.hp = 0;
@@ -215,7 +233,8 @@ export function stepPlayer(w: World, input: Input, dt: number) {
   p.finishWait -= dt;
   p.held = input.attackHeld ? p.held + dt : 0;
   if (p.grounded) {
-    p.air = p.walls = 0;
+    p.air = p.walls = p.heads = p.glide = 0;
+    w.trodden.clear();
     p.ground = p.y;
   }
   p.qi = Math.min(w.realm.qi, p.qi + dt * 1.6);
@@ -383,7 +402,9 @@ export function stepPlayer(w: World, input: Input, dt: number) {
       grip = 18;
       if (!p.done && p.t >= c.hit) {
         p.done = true;
-        cut(w, c.range, c.arc, c.damage, c.poise, p.combo >= 2);
+        const round = p.combo === COMBO.length - 1 && w.manuals.has('leisandan') ? MANUAL.sweep : null;
+        if (round) w.emit({ type: 'sweep' });
+        cut(w, c.range + (round?.range ?? 0), round?.arc ?? c.arc, c.damage * (round?.share ?? 1), c.poise, p.combo >= 2);
       }
       if (p.done && p.wantAttack > 0 && p.t > c.time * 0.62 && p.combo < COMBO.length - 1) {
         p.wantAttack = 0;
@@ -447,6 +468,14 @@ export function stepPlayer(w: World, input: Input, dt: number) {
 
   p.vx = damp(p.vx, wantX, grip, dt);
   p.vz = damp(p.vz, wantZ, grip, dt);
+  const head = p.glide && p.state === 'move' ? w.enemies.find((e) => e.id === p.glide && e.state !== 'dead') : null;
+  if (head) {
+    // Carried so as to come down on it.
+    const drop = Math.max(0, p.y - head.y - ENEMIES[head.kind].height);
+    const left = Math.max(0.12, (p.vy + Math.sqrt(p.vy * p.vy + 2 * GRAVITY * drop)) / GRAVITY);
+    p.vx = clamp((head.x - p.x) / left, -14, 14);
+    p.vz = clamp((head.z - p.z) / left, -14, 14);
+  } else p.glide = 0;
   if (!p.grounded && p.state !== 'plunge') p.vy = Math.max(-38, p.vy - GRAVITY * (p.state === 'air' ? AIR.fall : 1) * (p.vy > 0 && !input.jumpHeld && p.state !== 'rise' && p.state !== 'air' ? 1.35 : 1) * dt);
   if (p.state === 'plunge') {
     p.vx *= 0.9;

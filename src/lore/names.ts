@@ -57,6 +57,7 @@ export const FOES: Record<EnemyKind, string> = {
   bandit: '白袖客', archer: '白羽', wolf: '墨狼', guardian: '石敢當', wraith: '水鬼', shade: '素影', abbot: '素塵上人',
   snuffer: '滅燭人', moth: '紙蛾', husk: '空燈', lastlamp: '宋晚',
   draft: '白描', blot: '潑墨', droplet: '墨滴', sealer: '鈐印將', copyist: '莫臨',
+  leisandan: '雷三擔', kuzhu: '苦竹師太', yanjiu: '燕九娘', liuwuxian: '柳無弦', lubushu: '陸不書',
 };
 
 export const SHRINES: Record<Place, string[]> = {

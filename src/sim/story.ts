@@ -1,3 +1,4 @@
+import { isMaster, meetMaster } from './duels';
 import { STICK } from './inkstone';
 import { PEAK, type Npc } from './level';
 import { ECHO, PAINT } from './tuning';
@@ -62,6 +63,10 @@ const AFTER: Record<string, string[]> = {
 };
 
 export function talk(w: World, npc: Npc) {
+  if (isMaster(npc.id)) {
+    meetMaster(w, npc);
+    return;
+  }
   if (npc.id === 'elder') w.met = true;
   if (npc.after && w.fallen.has(w.region.id)) {
     w.emit({ type: 'talk', name: npc.name, han: PEOPLE[npc.id], lines: npc.after });
