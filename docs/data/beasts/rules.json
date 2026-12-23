@@ -1,0 +1,15 @@
+{
+ "aim": 0.1,
+ "coat": {
+  "size": 50,
+  "closes": 20,
+  "sunk": {
+   "hp": 0.004,
+   "blow": 0.002
+  }
+ },
+ "sameForEverybody": {
+  "damage": 14,
+  "poise": 8
+ }
+}

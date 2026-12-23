@@ -1,0 +1,43 @@
+/** The beast path as tables, for tools/export.ts. docs/data/beasts/README.md says what each table means. */
+import { childrenOf, FORMS, STARTERS } from '../src/beasts/forms';
+import { EXTRA, HUMAN, kitOf } from '../src/beasts/kits';
+import { AIM, type Ask, COAT, coat, type Mark, MARK_TEXT, markOf, MARKS, noTally, openTo, STAGES } from '../src/beasts/marks';
+import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
+
+type Row = { Name: string } & Record<string, string | number | boolean | undefined>;
+const round = (n: number) => Number(n.toFixed(4));
+const budget = (Name: string, k: typeof HUMAN): Row => ({ Name, ...Object.fromEntries(Object.entries(k).map(([key, v]) => [key[0].toUpperCase() + key.slice(1), typeof v === 'number' ? round(v) : v])) });
+
+/** Marks written short, one letter each, so that a check can hold a long hide. */
+const LETTER: Record<string, Mark> = { f: 'fang', h: 'hide', s: 'shadow', b: 'breath', r: 'roam' };
+const hide = (short: string) => [...short.matchAll(/([fhsbr])(\d+)/g)].flatMap(([, m, n]) => Array<Mark>(Number(n)).fill(LETTER[m]));
+
+/** Numbers that a rebuild has to reach. */
+function checks() {
+  const levels = [
+    { tally: { fang: 12, shadow: 3, hide: 1 }, aim: null }, { tally: { fang: 12, shadow: 3, hide: 1 }, aim: 'shadow' }, { tally: { fang: 12, shadow: 3, hide: 1 }, aim: 'hide' },
+    { tally: { fang: 5, roam: 5 }, aim: 'even', held: { fang: 4, roam: 1 } }, { tally: {}, aim: 'roam' },
+  ] as { tally: object; aim: Ask; held?: object }[];
+  return {
+    mark: levels.map((l) => ({ ...l, is: markOf({ ...noTally(), ...l.tally }, l.aim, { ...noTally(), ...l.held }) })),
+    // Oldest first: f150h25 is 150 times Fang and then 25 times Hide.
+    coat: ['f10', 'f50', 'h150f25s25', 'f20h20s10', 'r200'].map((marks) => ({ marks, is: coat(hide(marks)) })),
+    open: [['hatchling', 'f10'], ['hatchling', 'r10'], ['viper', 'f10h12b8'], ['flood', 'f150'], ['cub', 'f2s8']].map(([form, marks]) => ({ form, marks, is: openTo(childrenOf(form), hide(marks), FORMS.find((f) => f.id === form)!.stage + 1).map((f) => f.id) })),
+  };
+}
+
+export const beastTables = (csv: (rows: Row[]) => string, json: (v: unknown) => string): Record<string, string> => ({
+  'beasts/forms.csv': csv(FORMS.map((f) => ({
+    Name: f.id, Starter: f.starter, Stage: f.stage, Title: f.title, Han: f.han, From: f.from.join(' '), OpensAtTier: STAGES[f.stage - 1].tier, Marks: f.marks ?? 'none', Deed: f.deed, Look: f.look, Rule: f.rule,
+    Trait: f.trait, TraitRule: f.traitRule, Price: f.price, Body: f.body, Line: f.line,
+  }))),
+  'beasts/budgets.csv': csv([budget('human', HUMAN), ...FORMS.map((f) => budget(f.id, kitOf(f.starter, f.id)))]),
+  'beasts/marks.csv': csv(MARKS.map((m) => ({ Name: m, Title: MARK_TEXT[m].title, Han: MARK_TEXT[m].han, EarnedBy: MARK_TEXT[m].earned, EachInCoat: MARK_TEXT[m].each, PatternClosed: MARK_TEXT[m].closed }))),
+  'beasts/stages.csv': csv(STAGES.map((s) => ({ Name: `Stage${s.stage}`, Stage: s.stage, OpensAtTier: s.tier, LastMarks: s.window, OfOneKind: s.asks, OfEveryKind: s.even }))),
+  'beasts/tiers.csv': csv(BEAST_TIERS.map((t, i) => ({ Name: `Tier${i + 1}`, Tier: i + 1, Title: t.title, Han: t.han, Brings: t.brings }))),
+  'beasts/growths.csv': csv(GROWTHS.map((g) => ({ Name: g.id, Starter: g.starter, Tier: g.tier, Title: g.title, Look: g.look, Rule: g.rule }))),
+  'beasts/kept.csv': csv(KEPT.map((k) => ({ Name: k.id, Tier: k.tier, Chapter: k.chapter, Person: k.person, HangsOn: k.hook, Beast: k.beast, Snake: k.snake }))),
+  'beasts/crossings.csv': csv(STARTERS.flatMap((s) => CROSSINGS[s].map((way, i) => ({ Name: `${s}${i + 1}`, Starter: s, Obstacle: i + 1, What: OBSTACLES[i], Way: way })))),
+  'beasts/rules.json': json({ aim: AIM, coat: COAT, sameForEverybody: EXTRA }),
+  'beasts/checks.json': json(checks()),
+});
