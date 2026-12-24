@@ -108,8 +108,10 @@ All but Thunder are changes on paper. Each is measured against plain striking be
 
 ## Limits
 
-- **Against one enemy** level 1 deals at most **1.3** times the damage of plain striking, against six at most **1.6**. The old limit of 1.15 for whole fights made bloodlines that nobody noticed. No bloodline is worth less than 0.92.
-- Together with a style (at most 1.2, `ARTS.md`) that can come to 1.56 against one enemy, more than the 1.4 we had agreed on. Enemies from tier 3 on have to be built for it, or thunder has to get weaker there. **To be measured with the first style that meets a bloodline.**
+- **Shared with the styles** (agreed with the martial arts thread, `ARTS.md`), measured as the time a player who knows the Pale Abbot needs to beat him, against the plain sword: a style at most **1.5** times as fast, a bloodline at most **1.3**, both together at most **1.75**. Thunder is at 1.30, the small Wudang at 1.47, both at 1.70.
+- The old limit of 1.15 made bloodlines that nobody noticed. No bloodline is worth less than 0.92.
+- **Against groups there is no such limit**, but no single key may win more than half of the fights against six.
+- Bosses are built for players who bring both. The Abbot's health has to grow for that: a first try with style and bloodline already wins 55%.
 - **No elite has its attack redirected, delayed or interrupted twice in a row**, whichever skill or bloodline does it.
 - One second life per fight, all sources together. None in a duel, a trial or against the heart demon.
 - Only wounds from enemies and heaven count, never health you spend.
