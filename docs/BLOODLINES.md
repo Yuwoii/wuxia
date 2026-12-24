@@ -7,7 +7,7 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 
 ## The rules
 
-1. **One at a time.** Five standard bloodlines are offered when the hero is made: Cold Yin Physique, Zenith Sun Bloodline, Chime Stone Body, Severed Shadow Physique, Nameless Bloodline. Free to change until tier 6. Each asks for another way to fight, and the screen says which.
+1. **One at a time.** Five standard bloodlines are offered when the hero is made: Extreme Yin Body, Burning Sun Bloodline, Heavenly Sound Body, Ghost Shadow Body, Hidden Dragon Body. Free to change until tier 6. Each asks for another way to fight, and the screen says which.
 2. **Nine more are found.** Remains, a cliff full of sword marks, a curse, a grave, a manifestation, a pill, a handbook and one piece of pure nonsense: each kind that phish named is there once. Nobody sends you to them. Each has one clue in the world.
 3. **Three answers at every legacy**, and each closes the other two for good. The page says so first.
    - **Take it.** You get the bloodline. Sometimes a debt of karma comes with it.
@@ -42,20 +42,20 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 
 | Bloodline | Asks you to | In one line | Built |
 |---|---|---|---|
-| **Cold Yin Physique** 玄陰之體 | cut | Freeze others before you freeze yourself | 1st |
-| **Zenith Sun Bloodline** 正陽血脈 | get hurt, then attack | Wounds glow. Win them back with cuts or fire them at the enemy | 1st |
-| **Chime Stone Body** 鳴磬之體 | deflect | Collect notes, play them all at once | 1st |
-| **Severed Shadow Physique** 離影之體 | dodge late | Your shadow stays behind and finishes your combo | 1st |
-| **Nameless Bloodline** 無名血脈 | leave one enemy alone | It forgets you, and the next cut is a hidden cut | 1st |
-| **Tribulation Thunder Bloodline** 劫雷血脈 | deflect, then step into the bolt | Catch lightning and hand it on | 1st |
-| **Jasper Blood Physique** 碧血之體 | hold your ground | Your blood turns into stones that protect you | 1st |
-| **Sword Scar Body** 劍痕之體 | miss on purpose | Misses stay in the ground as traps | 2nd |
-| **Possessed Sword Arm** 附魂劍臂 | fight cleanly | A dead master lives in your arm, cuts along and complains | 2nd |
-| **Inscribed Bones** 銘骨 | learn from being hit | The attack that wounded you becomes your own | 2nd |
-| **Stone Marrow Body** 石髓之體 | dodge, then strike now or wait | Liquid stone is a whip, set stone a hammer | 3rd |
-| **Fate Piercing Pupils** 窺命重瞳 | dodge late, then cut the omen | Cut where the enemy will be | 3rd |
-| **Mad Ink Bloodline** 狂墨血脈 | use skills | Bulls and gates fall out of your sleeve | 3rd |
-| **Azure Nether Bones** 青冥骨 | win after you fall | Your soul fights on beside your body | 3rd |
+| **Extreme Yin Body** 極陰之體 | cut | Freeze others before you freeze yourself | 1st |
+| **Burning Sun Bloodline** 烈陽血脈 | get hurt, then attack | Wounds glow. Win them back with cuts or fire them at the enemy | 1st |
+| **Heavenly Sound Body** 天音之體 | deflect | Collect notes, play them all at once | 1st |
+| **Ghost Shadow Body** 鬼影之體 | dodge late | Your shadow stays behind and finishes your combo | 1st |
+| **Hidden Dragon Body** 潛龍之體 | leave one enemy alone | It forgets you, and the next cut is a hidden cut | 1st |
+| **Divine Thunder Bloodline** 神雷血脈 | deflect, then step into the bolt | Catch lightning and hand it on | 1st |
+| **Jade Blood Body** 碧血之體 | hold your ground | Your blood turns into stones that protect you | 1st |
+| **Sword Tomb Body** 劍塚之體 | miss on purpose | Misses stay in the ground as traps | 2nd |
+| **Demon Sword Arm** 魔劍之臂 | fight cleanly | A dead master lives in your arm, cuts along and complains | 2nd |
+| **Hundred Battles Bones** 百戰之骨 | learn from being hit | The attack that wounded you becomes your own | 2nd |
+| **Mountain King Body** 山王之體 | dodge, then strike now or wait | Liquid stone is a whip, set stone a hammer | 3rd |
+| **Heavenly Fate Eyes** 天命神瞳 | dodge late, then cut the omen | Cut where the enemy will be | 3rd |
+| **Ten Thousand Beasts Bloodline** 萬獸血脈 | use skills | Bulls and gates fall out of your sleeve | 3rd |
+| **Undying Nether Bones** 不滅冥骨 | win after you fall | Your soul fights on beside your body | 3rd |
 
 **Thunder as an example.** Level 1: every second deflect or last-moment dodge calls lightning beside you, step in, and your next cut releases it. 3: leap with it and drive it into the ground. 5: hold three. 7: it flies back, and you catch it again.
 9: it hangs from the clouds to your sword for eight seconds. The scar grows from the palm to the sole.
@@ -65,11 +65,11 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 | Tier | Kind | Whose | Where | Minutes | Ground |
 |---|---|---|---|---|---|
 | 3 | Remains | Thunder Seizing Hand Gao Yue | Split Pine Hill | 10 | one hill, new |
-| 4 | Sword marks | Kitchen Blade Ding He | Seventeen Swords Cliff | 12 | exists, three ledges to add |
+| 4 | Sword marks | Mad Cleaver Ding He | Seventeen Swords Cliff | 12 | exists, three ledges to add |
 | 5 | Curse | Iron Ruler Ping Yanqiu | Sword Testing Courtyard, the closed back yard of Elder Wen's school | 8 | exists |
-| 6 | Grave | Unbending Clerk Ning Zhi | Jasper Blood Grave | 8 | exists |
+| 6 | Grave | Unyielding Ning Zhi | Jade Blood Grave | 8 | exists |
 | 7 | Manifestation | Four Pupil Monk Suguan | Hall of Painted Eyes | 10 | one room, new |
-| 9 | Pill | Stone Eater Tong Shan | Stone Marrow Cave | 12 | one cave, new |
+| 9 | Pill | Stone Swallowing Tong Shan | Stone Marrow Cave | 12 | one cave, new |
 | 11 | Handbook | Hundred Wounds Scholar Ji Xun | Bone Script Hut | 12 | new land |
 | 12 | Pure nonsense | Thousand Form Ink Ox | Ink Ox Village | 12 | new land |
 | 14 | A dead man who has not noticed | Iron Chain Constable Fang Lie | Seven Ghosts Hill | 12 | new land |
@@ -91,31 +91,33 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 
 ## Measured, on paper
 
-A calculation of fights, not play: 1.00 is a hero without a bloodline. Lowest and highest of boss and group, middling and very good hands, at levels 1, 5 and 9. Error about 0.02. Space is hardly modelled, so Sword Scar, Stone Marrow and the pupils are guesses more than the rest.
+A calculation of fights, not play: 1.00 is a hero without a bloodline. Lowest and highest of boss and group, middling and very good hands, at levels 1, 5 and 9. Error about 0.02. Space is hardly modelled, so Sword Tomb, Mountain King and the pupils are guesses more than the rest.
 
 | | | | |
 |---|---|---|---|
-| Cold Yin 1.04 to 1.13 | Zenith Sun 1.01 to 1.15 | Chime 1.01 to 1.08 | Severed Shadow 1.00 to 1.11 |
-| Nameless 1.00 to 1.07 | Thunder 1.01 to 1.14 | Jasper 1.01 to 1.13 | Sword Scar 0.94 to 1.13 |
-| Sword Arm 1.02 to 1.15 | Inscribed Bones 1.00 to 1.13 | Stone Marrow 1.02 to 1.09 | Pupils 0.99 to 1.11 |
-| Mad Ink 1.00 to 1.11 | Azure Bones 0.94 to **1.16** | | |
+| Extreme Yin 1.04 to 1.13 | Burning Sun 1.01 to 1.15 | Heavenly Sound 1.01 to 1.08 | Ghost Shadow 1.00 to 1.11 |
+| Hidden Dragon 1.00 to 1.07 | Thunder 1.01 to 1.14 | Jade 1.01 to 1.13 | Sword Tomb 0.94 to 1.13 |
+| Demon Arm 1.02 to 1.15 | Hundred Battles Bones 1.00 to 1.13 | Mountain King 1.02 to 1.09 | Fate Eyes 0.99 to 1.11 |
+| Ten Thousand Beasts 1.00 to 1.11 | Nether Bones 0.94 to **1.16** | | |
 
 The bones are slightly over, since a second life is worth much to good players in a crowd. Bots decide when they are built.
 
 ## Order
 
-1. **One test decides everything.** The hero of the proof, six bandits with double health, Thunder level 1, no menu. phish fights ten times, then three times with it silently off. If they step into half of the bolts and miss them when they are gone, the idea holds. If they ignore the bolts, the levels are dropped and blood becomes a look with one gift.
-2. **First wave, to level 3:** the five standard ones, Thunder and Jasper with their finds. Shared blocks: a log of what happened in the fight, the bloodline itself, a shade that plays one clip, an object on the ground, enemies who look away.
-3. **Second wave:** level 5 for those seven, then Sword Scar, Sword Arm and Inscribed Bones (ten enemy attacks first, not all).
-4. **Third wave, with new land:** levels 7 and 9, then the pill, the pupils, Mad Ink and the bones.
+1. **One test decides everything.** The hero of the proof, six bandits with double health and 0.4 of their damage (with all of it the fights end before the thunder counts), Thunder level 1, no menu. phish fights ten times, then three times with it silently off. If they step into half of the bolts and miss them when they are gone, the idea holds. If they ignore the bolts, the levels are dropped and blood becomes a look with one gift.
+2. **First wave, to level 3:** the five standard ones, Thunder and Jade with their finds. Shared blocks: a log of what happened in the fight, the bloodline itself, a shade that plays one clip, an object on the ground, enemies who look away.
+3. **Second wave:** level 5 for those seven, then Sword Tomb, Demon Sword Arm and Hundred Battles Bones (ten enemy attacks first, not all).
+4. **Third wave, with new land:** levels 7 and 9, then the pill, the eyes, the beasts and the nether bones.
 
 ## What was cut, and why
 
-- **Blood Oath** as a bloodline: it doubled Blood Demon Cult and Azure Bones and punished every crowd. Its place stays, with two answers instead of three.
+- **Blood Oath** as a bloodline: it doubled Blood Demon Cult and the Nether Bones and punished every crowd. Its place stays, with two answers instead of three.
 - Changing into an ink beast, a wall of stone peaks, eleven of fourteen "eight seconds of glory", sixty awakening places with a fight in each.
 
 ## Open
 
 - No native reader has checked the Chinese names.
-- Sword Scar needs a targeting rule: moving away from every enemy while you cut switches off turning toward them.
-- Does Thunder feel right with two answers for a bolt? Is standing back for 2.5 s as Nameless tension or waiting?
+- Sword Tomb needs a targeting rule: moving away from every enemy while you cut switches off turning toward them.
+- Does Thunder feel right with two answers for a bolt? Is standing back for 2.5 s as Hidden Dragon tension or waiting?
+
+How the names were chosen, with the old ones: [blood/papers/names.md](blood/papers/names.md).
