@@ -19,6 +19,8 @@ Birth sets how you fight.
 
 ## Birth ■
 
+*For Unreal the bloodlines are designed anew in `BLOODLINES.md`: five at the start, nine more to find, nine levels each. Body and root below stay.*
+
 Offered at any shrine from the second tier on, about ten minutes in, and never before. "Not today" is an answer. Free to change until tier 6, or for two tiers by whoever was born later. A save from before is asked once, soon after it is loaded.
 
 | | Gift | Price |
@@ -106,7 +108,7 @@ phish: "playing with friends is a must." None of it is built, but the rules are 
 
 1. ■ This page.
 2. **Furnace**: poison, the nine-turn heat game (`docs/design/5-pills.md`), first the barrier and the heart pill. Together with tier 5.
-3. Red Sun and Ink Blood. Awakenings at tiers 4, 8, 13 and 18.
+3. Bloodlines that grow and can be changed: `BLOODLINES.md`.
 4. Collectors and favours: named people who come back.
 5. Sect ranks, matters, and the grudge between Yong and the White Sleeves.
 6. The body shown on the hero: gold veins, stained hands, frost on the sleeve.

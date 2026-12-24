@@ -23,6 +23,7 @@ the CSV files. Ranks count from 0. In `checks.json`, `place` counts everything f
 | `ways.csv` | one of twelve options, three for each of four moves. Its numbers are in `rules.json` under `ways` |
 | `trials.csv`, `twists.csv` | the storm into a tier; a rule for a repainted region |
 | `fate/` | birth, karma, ways, houses, storms and the heart demon, with a README of its own |
+| `blood/` | bloodlines, their traits and the legacies that give them, with a README of its own |
 | `swords.csv`, `robes.csv`, `treasures.csv` | a piece of gear; a gift of the story |
 | `foes.csv`, `attacks.csv` | an enemy; one of its attacks (`Phase`: from which phase of a boss, `Next`: what follows it) |
 | `arts/` | the martial arts: styles, skills, finishers, with a README of its own |

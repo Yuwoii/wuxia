@@ -1,0 +1,183 @@
+Name,Bloodline,Level,Option,Kind,Han,Title,Does,Hits,Area,Damage,Balance,Cooldown
+"cold_yin_1","cold_yin",1,"","awakening","玄陰劍氣","Cold Yin Sword Qi","Your cuts chill. 50 chill: 50% slower. 100 chill: frozen, Stun 1.3 s. A skill, a deflect or a Last Stroke releases your own cold around you.","AoE","4.5 m radius",27,0,0
+"cold_yin_2a","cold_yin",2,"A","refinement","霜覆四野","Frost Covers the Fields","Release: 7 m radius, 67% damage.","","",0,0,0
+"cold_yin_2b","cold_yin",2,"B","refinement","透骨寒指","Bone Piercing Frost Finger","Release becomes Single target: 8 m range, 150% damage.","","",0,0,0
+"cold_yin_3","cold_yin",3,"","awakening","冰屍擊","Ice Corpse Strike","Cut a frozen enemy: Knockback 6 m. It hits everyone on its way and adds 50 chill to them. Elites stay and lose 3x balance.","AoE","6 m line",12,0,0
+"cold_yin_4a","cold_yin",4,"A","refinement","連環冰屍","Linked Ice Corpses","Knockback 10 m. Enemies it hits are carried along.","","",0,0,0
+"cold_yin_4b","cold_yin",4,"B","refinement","冰屍不倒","Standing Ice Corpse","Frozen enemies you do not cut stay frozen for 3 s and block 2 attacks aimed at you.","","",0,0,0
+"cold_yin_5","cold_yin",5,"","awakening","寒蟬脫殼","Winter Cicada Sheds Its Shell","If an attack hits you while you are frozen, you take no damage and the ice bursts. Deflects now release your cold only from 80 up.","AoE","4.5 m radius",60,40,12
+"cold_yin_6a","cold_yin",6,"A","refinement","寒氣歸脈","Cold Returns to the Veins","No burst. You keep 60 cold, and your next cut releases it.","","",0,0,0
+"cold_yin_6b","cold_yin",6,"B","refinement","寒毒反噬","Cold Poison Backlash","No burst. The attacker is frozen instead. Elites: 20% slower for 4 s.","","",0,0,0
+"cold_yin_7","cold_yin",7,"","awakening","極陰解封","Extreme Yin Unsealed","At 100 cold you are not frozen at once. For 3 s each cut freezes common enemies, and a release deals 180% damage. Too late: you are frozen and lose 24% health.","AoE","4.5 m radius",49,0,0
+"cold_yin_8a","cold_yin",8,"A","refinement","燃命寒霜","Life Burning Frost","Lasts 5 s, but each cut costs 1% health.","","",0,0,0
+"cold_yin_8b","cold_yin",8,"B","refinement","陰極生陽","Yin Gives Birth to Yang","Lasts 2 s, then releases by itself at 140% damage. You are never frozen by it.","","",0,0,0
+"cold_yin_9","cold_yin",9,"","awakening","孤月永夜","Solitary Moon, Eternal Night","Once per fight, a Last Stroke with 80 cold or more freezes common enemies for 2 s and stops arrows in the air. Elites are 20% slower for 4 s.","AoE","12 m radius",0,0,0
+"noon_1","noon",1,"","awakening","日照金瘡","Sunlit Wound Art","35% of a wound glows for 5 s. Each cut that lands heals up to 4% health from the glow. After 5 s the rest is lost.","","",0,0,0
+"noon_2a","noon",2,"A","refinement","夕陽息","Setting Sun Breath","Glows for 9 s. Each cut heals up to 2%.","","",0,0,0
+"noon_2b","noon",2,"B","refinement","朝陽息","Rising Sun Breath","Glows for 3 s. Each cut heals up to 8%.","","",0,0,0
+"noon_3","noon",3,"","awakening","白虹貫日","White Rainbow Pierces the Sun","Use a skill while you glow to fire the glow as a ray at whoever wounded you. The bigger the glow, the more damage. It heals nothing after that.","Single target","12 m range",55,44,0
+"noon_4a","noon",4,"A","refinement","貫軍虹","Army Piercing Rainbow","Becomes AoE: 12 m line, 67% damage.","","",0,0,0
+"noon_4b","noon",4,"B","refinement","眩日指","Blinding Sun Finger","50% damage, 2x balance damage.","","",0,0,0
+"noon_5","noon",5,"","awakening","釘影術","Shadow Nailing Art","Heal a whole glow before it fades to nail enemies to their shadows: Root 2 s. Elites: Root 1 s.","AoE","6 m radius",0,0,10
+"noon_6a","noon",6,"A","refinement","釘影獄","Shadow Nail Prison","3.5 m radius, Root 4 s.","","",0,0,0
+"noon_6b","noon",6,"B","refinement","定魂日釘","Soul Fixing Sun Nail","Becomes Single target: only the enemy who wounded you. It loses 4.5x balance when the Root ends.","","",0,0,0
+"noon_7","noon",7,"","awakening","雙日同升","Twin Suns Rise Together","Two wounds can glow at once. While both glow, cuts 3 and 5 send out a wave of light.","AoE","5 m line",17,20,0
+"noon_8a","noon",8,"A","refinement","飛日斬","Flying Sun Slash","Every cut sends out a wave, 2.5 m long.","","",0,0,0
+"noon_8b","noon",8,"B","refinement","雙虹擊","Twin Rainbow Strike","A skill fires both glows at once, each at the enemy who caused it.","","",0,0,0
+"noon_9","noon",9,"","awakening","揮劍返日","Sword Turns Back the Sun","Once per fight, a Last Stroke while you glow turns all wounds of the last 10 s into one glow, up to 35% health. It lasts 8 s.","","",0,0,0
+"chime_1","chime",1,"","awakening","五音共鳴","Five Note Resonance","Each deflect or last-moment dodge adds 1 note, up to 5. A skill or a Last Stroke plays them all. The nearest enemy takes full damage, others 50%.","AoE","7 m radius",70,25,0
+"chime_2a","chime",2,"A","refinement","碎心音","Heart Breaking Note","Becomes Single target: 133% damage.","","",0,0,0
+"chime_2b","chime",2,"B","refinement","滿堂共鳴","Resonance Fills the Hall","Every enemy in the area takes 67% damage.","","",0,0,0
+"chime_3","chime",3,"","awakening","空谷回音","Echo of the Empty Valley","Deflect or dodge within 3 s after playing: the same notes sound again at 50% damage. Once each time you play.","AoE","7 m radius",35,12,0
+"chime_4a","chime",4,"A","refinement","餘音繞梁","Echo Circles the Beams","The echo hits the other enemies for 100% and the nearest for 50%.","","",0,0,0
+"chime_4b","chime",4,"B","refinement","不絕之音","Undying Echo","Only 1.5 s, but the echo deals 100% damage.","","",0,0,0
+"chime_5","chime",5,"","awakening","萬籟俱寂","Ten Thousand Sounds Fall Silent","Block with 5 notes: the attack deals no damage, all notes are used up, and light enemies nearby suffer Interrupt. Elites lose 2.5x balance.","AoE","7 m radius",0,0,10
+"chime_6a","chime",6,"A","refinement","藏音訣","Hidden Note Art","No Interrupt, but 2 notes stay.","","",0,0,0
+"chime_6b","chime",6,"B","refinement","震顱磬","Skull Ringing Stone","Only the attacker is hit. A common enemy has to Kneel, an elite loses 5x balance.","","",0,0,0
+"chime_7","chime",7,"","awakening","天籟真音","Heavenly True Note","Deflect in the last 0.12 s for a true note. It counts as 2, and wounds and blocked attacks cannot remove it.","","",0,0,0
+"chime_8a","chime",8,"A","refinement","辨音訣","Discerning Ear Art","The window is 0.18 s. A true note counts as 1.5.","","",0,0,0
+"chime_8b","chime",8,"B","refinement","雲外清音","Clear Note Above the Clouds","Every deflect in the air gives a true note.","","",0,0,0
+"chime_9","chime",9,"","awakening","十六天磬","Sixteen Heavenly Chimes","Once per fight, a Last Stroke with 5 notes hangs sixteen stones in the sky. For 8 s each deflect or dodge plays your notes at 50% damage without using them.","AoE","12 m radius",35,12,0
+"ink_blood_1","ink_blood",1,"","awakening","分影術","Shadow Splitting Art","Dodge an attack to leave a shadow that makes 2 cuts at 35% damage. Dodge at the last moment and it finishes your whole combo.","AoE","4 m radius",4,4,2.5
+"ink_blood_2a","ink_blood",2,"A","refinement","立影守","Standing Shadow Guard","The shadow stays where you left it and attacks everyone in reach.","","",0,0,0
+"ink_blood_2b","ink_blood",2,"B","refinement","獵影","Enemy Hunting Shadow","Becomes Single target: the shadow follows the attacker up to 8 m, 75% damage.","","",0,0,0
+"ink_blood_3","ink_blood",3,"","awakening","歸影斬","Shadow Returning Slash","Walk through your shadow while it still attacks. Your next cut deals 50% of the damage of all cuts it had left.","Single target","3 m range",34,38,0
+"ink_blood_4a","ink_blood",4,"A","refinement","影輪斬","Shadow Wheel Slash","Becomes AoE: 4 m radius, 67% damage.","","",0,0,0
+"ink_blood_4b","ink_blood",4,"B","refinement","聚影刺","Shadow Gathering Thrust","50% damage, 2x balance damage.","","",0,0,0
+"ink_blood_5","ink_blood",5,"","awakening","影噬其主","Shadow Devours Its Master","Enemies mistake your shadow for you. Whoever strikes it takes the damage of its own attack. Cut that enemy within 3 s to get your 5% health back.","Single target","",60,40,0
+"ink_blood_6a","ink_blood",6,"A","refinement","借影殺人","Kill With a Borrowed Shadow","The damage goes to the enemy nearest to the attacker, at 150%.","","",0,0,0
+"ink_blood_6b","ink_blood",6,"B","refinement","怨影咒","Vengeful Shadow Curse","The attacker takes 50% again after 3 s.","","",0,0,0
+"ink_blood_7","ink_blood",7,"","awakening","雙影一劍","Twin Shadows, One Sword","A second shadow can stand beside the first. When you use a skill, both Dash 6 m to your target and cut once.","Single target","6 m range",12,12,0
+"ink_blood_8a","ink_blood",8,"A","refinement","雙燕影","Twin Swallow Shadows","Shadows hold only 2.5% health each.","","",0,0,0
+"ink_blood_8b","ink_blood",8,"B","refinement","影先於劍","Shadow Before the Blade","The shadows cut before your skill hits and take 1x balance more.","","",0,0,0
+"ink_blood_9","ink_blood",9,"","awakening","形影倒轉","Body and Shadow Reversed","Once per fight, a Last Stroke leaves your body behind, Invincible. For 8 s you are the shadow: your cuts rise from the ground under any enemy in reach.","AoE","12 m radius",0,0,0
+"plain_1","plain",1,"","awakening","斂息劍","Breath Concealing Sword","An enemy you have not hit for 2.5 s forgets you. Your next cut on it is a hidden cut.","Single target","",8,24,0
+"plain_2a","plain",2,"A","refinement","奪息斬","Breath Stealing Cut","The hidden cut also Interrupts light attacks.","","",0,0,0
+"plain_2b","plain",2,"B","refinement","十步一斬","Ten Paces, One Cut","The hidden cut carries you to the enemy: Dash up to 7 m.","","",0,0,0
+"plain_3","plain",3,"","awakening","拂袖步","Brushing Sleeves Step","Dodge close past an enemy and it forgets you at once. The same enemy only every 8 s.","Single target","1 m range",0,0,8
+"plain_4a","plain",4,"A","refinement","貼山靠","Mountain Leaning Shoulder","You push the enemy as you pass: Knockback 3 m into whoever stands there.","","",0,0,0
+"plain_4b","plain",4,"B","refinement","雙袖步","Twin Sleeve Step","Dodge past 2 enemies and both forget you. Your next hidden cut hits both.","","",0,0,0
+"plain_5","plain",5,"","awakening","故人之刃","Blade of the Departed","A ghost you once helped cuts together with each hidden cut. You can wear 2 keepsakes, and both also work with hidden cuts.","Single target","",7,8,0
+"plain_6a","plain",6,"A","refinement","亡靈護體","Spirit Guards the Body","The ghost also cuts when you deflect an enemy that had forgotten you.","","",0,0,0
+"plain_6b","plain",6,"B","refinement","送魂擊","Soul Sending Strike","The ghost also cuts with every Last Stroke and finisher.","","",0,0,0
+"plain_7","plain",7,"","awakening","歸魂劍陣","Returning Souls Sword Formation","Once per fight, after 3 hidden cuts without being hurt, the next one calls everyone you ever helped. Each strikes once.","Multi-target","9 m radius",120,90,0
+"plain_8a","plain",8,"A","refinement","百魂一刃","Hundred Souls, One Blade","All of them strike the enemy you cut.","","",0,0,0
+"plain_8b","plain",8,"B","refinement","魂擊八方","Souls Strike Eight Ways","Each strikes a different enemy for 133% damage.","","",0,0,0
+"plain_9","plain",9,"","awakening","人劍俱忘","Man and Sword Forgotten","Once per fight, lower your sword and stand unhurt for 3 s. Every enemy forgets you, and your next cut is a hidden cut on all it hits.","AoE","cut range",8,24,0
+"thunder_1","thunder",1,"","awakening","空手接雷","Bare Hands Catch Thunder","Every 2nd deflect or last-moment dodge calls lightning 2 m beside you. Step into it to catch it. Your next cut releases it and it jumps to 1 more enemy for 50%.","Multi-target","2 enemies",34,28,0
+"thunder_2a","thunder",2,"A","refinement","雷蛇奔走","Leaping Thunder Serpent","Jumps to 3 more enemies for 60%, 45% and 30%.","","",0,0,0
+"thunder_2b","thunder",2,"B","refinement","裂頂雷","Crown Splitting Thunder","Becomes Single target: 150% damage.","","",0,0,0
+"thunder_3","thunder",3,"","awakening","裂地雷踏","Earth Splitting Thunder Stomp","Leap while you hold a bolt. Your landing drives it into the ground.","AoE","4.5 m radius",28,45,0
+"thunder_4a","thunder",4,"A","refinement","地龍翻身","Earth Dragon Turns Over","9 m radius, but only balance damage.","","",0,0,0
+"thunder_4b","thunder",4,"B","refinement","碎山踵","Mountain Crushing Heel","2 m radius, 2x damage.","","",0,0,0
+"thunder_5","thunder",5,"","awakening","雷霆入心","Thunder Enters the Heart","While you hold a bolt, every deflect or last-moment dodge calls another, up to 3. Only cut 5, a skill or a landing releases them, all at once. Damage shown for 3.","Single target","",105,90,0
+"thunder_6a","thunder",6,"A","refinement","連綿雷","Endless Rolling Thunder","Becomes AoE: 6 m radius, 50% damage.","","",0,0,0
+"thunder_6b","thunder",6,"B","refinement","三雷合一","Three Thunders as One","3 bolts at once: 125% damage. Fewer than 3: 75%.","","",0,0,0
+"thunder_7","thunder",7,"","awakening","雷歸掌中","Thunder Returns to the Hand","1 s after you release it, the lightning flies back to you and hits every enemy in its way for 33%. Stand still to catch it again, without cost, at 60%.","AoE","12 m line",11,9,0
+"thunder_8a","thunder",8,"A","refinement","九曲雷","Nine Bends Thunder","It returns through every enemy within 8 m for 33%.","","",0,0,0
+"thunder_8b","thunder",8,"B","refinement","沖天雷","Heaven Rising Thunder","It Launches light enemies on its way back.","","",0,0,0
+"thunder_9","thunder",9,"","awakening","通天雷劍","Heaven Reaching Thunder Sword","Once per fight, a Last Stroke while you hold a bolt keeps it in the sky. For 8 s it hangs from the clouds to your sword and every cut swings it.","AoE","14 m line",16,14,0
+"sword_mark_1","sword_mark",1,"","awakening","殘劍留痕","Lingering Sword Scar","A cut that hits nobody leaves a scar in the ground for 12 s. The first enemy to step on it takes 60% of that cut.","Single target","the reach of the cut",10,13,0
+"sword_mark_2a","sword_mark",2,"A","refinement","三劍埋鋒","Three Buried Swords","Scars last until the fight ends, but only 3 at a time.","","",0,0,0
+"sword_mark_2b","sword_mark",2,"B","refinement","飢劍氣","Hungry Sword Qi","Scars strike any enemy within 2 m by themselves. 67% damage.","","",0,0,0
+"sword_mark_3","sword_mark",3,"","awakening","交痕劍陣","Crossed Scars Sword Formation","Cross one scar with another. A common enemy that steps on the crossing has to Kneel.","Single target","0.8 m radius",0,45,8
+"sword_mark_4a","sword_mark",4,"A","refinement","劍獄","Sword Prison","Root 2 s instead of Kneel.","","",0,0,0
+"sword_mark_4b","sword_mark",4,"B","refinement","裂地十字","Earth Cracking Cross","Becomes AoE: 3 m radius, 2.5x balance damage, no Kneel.","","",0,0,0
+"sword_mark_5","sword_mark",5,"","awakening","埋劍出土","Buried Swords Rise","Deflect or dodge at the last moment to raise every scar as a tall blade for 3 s. The blades stop arrows and light enemies.","AoE","1 m around each scar",12,16,0
+"sword_mark_6a","sword_mark",6,"A","refinement","劍牆","Wall of Standing Swords","The blades stay for 6 s, but deal 50% damage.","","",0,0,0
+"sword_mark_6b","sword_mark",6,"B","refinement","一劍應召","One Sword Answers the Call","Only the scar nearest to the attacker rises, for 2x damage. The others stay.","","",0,0,0
+"sword_mark_7","sword_mark",7,"","awakening","續痕斬","Scar Completing Slash","An enemy hit by a scar is marked for 6 s. Your next cut on it goes through it and everyone behind.","AoE","9 m line",38,30,5
+"sword_mark_8a","sword_mark",8,"A","refinement","無式續痕","Formless Completing Slash","The mark works for 2 cuts, at 60% damage each.","","",0,0,0
+"sword_mark_8b","sword_mark",8,"B","refinement","三息絕殺","Three Breaths Execution","You have only 3 s. 150% damage.","","",0,0,0
+"sword_mark_9","sword_mark",9,"","awakening","劍痕橫天","Sword Scar Across the Heavens","Once per fight, a Last Stroke raises every scar you made in this fight at once, up to 10. An elite is hit by 6 at most.","AoE","1 m around each scar",18,20,0
+"face_1","face",1,"","awakening","亡師之劍","Dead Master's Sword","Land 3 cuts without a miss or a wound: the arm adds a cut of its own.","Single target","3.6 m range",12,13,0
+"face_2a","face",2,"A","refinement","穿心劍","Heart Piercing Sword","50% damage, 2x balance damage.","","",0,0,0
+"face_2b","face",2,"B","refinement","掃堂劍","Hall Sweeping Sword","Becomes AoE: 4 m radius, 75% damage.","","",0,0,0
+"face_3","face",3,"","awakening","截擊劍","Intercepting Sword","Deflect during a combo: the added cut comes at once, and your combo goes on.","Single target","3.6 m range",12,13,2.5
+"face_4a","face",4,"A","refinement","後發先至","Strike Later, Arrive First","The cut waits for up to 2 s. Land 1 more cut first: 133% damage.","","",0,0,0
+"face_4b","face",4,"B","refinement","隨步劍","Step Following Sword","Also after a last-moment dodge, at 67% damage.","","",0,0,0
+"face_5","face",5,"","awakening","劍臂獨戰","Sword Arm Fights Alone","After a skill the arm fights alone for 3 s and makes 5 cuts, while you move freely.","Single target","3 m range",6,6,8
+"face_6a","face",6,"A","refinement","脫縛劍臂","Unbound Sword Arm","5 s and 8 cuts, at 67% damage.","","",0,0,0
+"face_6b","face",6,"B","refinement","飛袖劍","Flying Sleeve Sword","6 m range, 3 cuts, 150% damage.","","",0,0,0
+"face_7","face",7,"","awakening","黑臂護背","Black Arm Guards the Back","Turn your back on an enemy: the arm blocks its next attack and strikes back. Light attacks suffer Interrupt. Heavy attacks of elites still hit.","Single target","3 m range",18,30,6
+"face_8a","face",8,"A","refinement","反手擒拿","Backward Seizing Hand","The arm holds the attacker instead: Root 2 s. Elites: Delay 0.4 s.","","",0,0,0
+"face_8b","face",8,"B","refinement","拂箭袖","Arrow Sweeping Sleeve","Also deflects every arrow from behind. 50% damage.","","",0,0,0
+"face_9","face",9,"","awakening","亡師再現","Dead Master Walks Again","Once per fight, a Last Stroke lets Master Ping step out of your arm. He walks up to the enemy and shows it one perfect cut.","AoE","6 m line",140,120,0
+"jasper_1","jasper",1,"","awakening","碧血化石","Blood Turns to Jasper","When an enemy wounds you or you deflect a heavy attack, a jasper stone rises there. Next to it, it blocks a light attack or 25% of a heavy one.","Single target","1.5 m range",8,12,0
+"jasper_2a","jasper",2,"A","refinement","碧刺","Jasper Thorn Burst","When it breaks, the attacker takes 2x damage and suffers Interrupt.","","",0,0,0
+"jasper_2b","jasper",2,"B","refinement","雙重碧盾","Twofold Jasper Shield","Blocks 67% of 2 light attacks, but deals no damage.","","",0,0,0
+"jasper_3","jasper",3,"","awakening","碧門步","Jasper Gate Step","Dodge into one of your stones to Blink to another, up to 15 m. The first stone breaks behind you.","AoE","2.5 m radius",24,25,4
+"jasper_4a","jasper",4,"A","refinement","崩門","Collapsing Gate","5 m radius, and light enemies suffer Knockdown.","","",0,0,0
+"jasper_4b","jasper",4,"B","refinement","歸門步","Returning Gate Step","The first stone stays for 3 s. You can Blink back once.","","",0,0,0
+"jasper_5","jasper",5,"","awakening","碧龍脈","Jasper Dragon Vein","When a stone breaks, a ridge of spikes runs through the ground to your next stone.","AoE","10 m line",42,40,0
+"jasper_6a","jasper",6,"A","refinement","碧棘牆","Jasper Thorn Wall","The spikes stay for 4 s and stop light enemies. 50% damage.","","",0,0,0
+"jasper_6b","jasper",6,"B","refinement","龍脈尋敵","Dragon Vein Hunts the Enemy","The ridge runs to the nearest enemy instead. 1 stone is enough. 67% damage.","","",0,0,0
+"jasper_7","jasper",7,"","awakening","碧玉入骨","Jasper Enters the Bones","Hold Guard for 0.5 s next to a stone to absorb it. For 6 s you are Unstoppable, and your next cut 5 fires it.","Single target","8 m range",40,40,0
+"jasper_8a","jasper",8,"A","refinement","碧花綻","Jasper Flower Blooms","Becomes AoE: 4 m radius, 75% damage.","","",0,0,0
+"jasper_8b","jasper",8,"B","refinement","碧魂錐","Jasper Soul Spike","14 m range, 50% damage, 2x balance damage.","","",0,0,0
+"jasper_9","jasper",9,"","awakening","碧血成林","Forest of Jasper Blood","Once per fight, a Last Stroke raises every stone you lost in it, up to 7, as tall as men. All break at once. An elite is hit by 5 at most.","AoE","3 m radius for each stone",26,18,0
+"double_pupils_1","double_pupils",1,"","awakening","斬兆影","Omen Shadow Slash","Dodge at the last moment: while time is slow, attackers show a pale omen where their attack will land. Cut the omen to deal 130% damage when time returns.","Single target","9 m range",13,13,0
+"double_pupils_2a","double_pupils",2,"A","refinement","重兆擊","Heavy Omen Strike","2x balance damage, 50% damage.","","",0,0,0
+"double_pupils_2b","double_pupils",2,"B","refinement","殘兆","Lingering Omen","The omen stays for 1 s after time returns.","","",0,0,0
+"double_pupils_3","double_pupils",3,"","awakening","迷魂瞳","Soul Confusing Gaze","Deflect an enemy to confuse it: Redirect its next attack to the nearest other enemy. If it is alone, it hits itself for 50%.","Single target","",0,0,0
+"double_pupils_4a","double_pupils",4,"A","refinement","二重迷魂","Twice Confused Soul","Redirects 2 attacks, at 50% damage.","","",0,0,0
+"double_pupils_4b","double_pupils",4,"B","refinement","死兆之瞳","Death Omen Gaze","Fear 2 s instead. Elites lose 3.5x balance.","","",0,0,0
+"double_pupils_5","double_pupils",5,"","awakening","萬命俱現","Myriad Fates Revealed","Your nearest attacker now always shows its omen, without a dodge. The stored damage hits when its attack ends.","Single target","9 m range",13,13,0
+"double_pupils_6a","double_pupils",6,"A","refinement","三斷命","Thrice Severed Fate","An omen takes 3 cuts instead of 2.","","",0,0,0
+"double_pupils_6b","double_pupils",6,"B","refinement","千里眼","Thousand Li Eye","14 m range, archers included. 80% damage.","","",0,0,0
+"double_pupils_7","double_pupils",7,"","awakening","縮地之瞳","Earth Shrinking Gaze","Hit an omen with cut 5 or a skill: Pull the enemy to it, up to 12 m, and Interrupt. Elites: Delay 0.5 s.","Single target","12 m range",0,30,6
+"double_pupils_8a","double_pupils",8,"A","refinement","攝眾之瞳","Crowd Seizing Gaze","Also Pulls every enemy within 2.5 m of the target.","","",0,0,0
+"double_pupils_8b","double_pupils",8,"B","refinement","縮地步","Earth Shrinking Step","You Blink behind the enemy instead.","","",0,0,0
+"double_pupils_9","double_pupils",9,"","awakening","終局之瞳","Eye That Sees the End","Once per fight, after a Last Stroke, your next 8 cuts within 8 s do nothing. Then all of them hit at once for 150% damage.","Single target","",15,15,0
+"stone_marrow_1","stone_marrow",1,"","awakening","流石劍","Flowing Stone Sword","After a dodge, liquid stone fills your sword. Cut within 1 s: 8 m whip. Cut later: the stone is set, 6x damage and 6x balance damage up close.","AoE","8 m line",26,24,4
+"stone_marrow_2a","stone_marrow",2,"A","refinement","拖石鉤","Dragging Stone Hook","The whip Pulls the first enemy up to 4 m. Elites lose 2x balance instead.","","",0,0,0
+"stone_marrow_2b","stone_marrow",2,"B","refinement","石扇掃","Stone Fan Sweep","The whip hits a half circle of 5 m. 75% damage.","","",0,0,0
+"stone_marrow_3","stone_marrow",3,"","awakening","石鎖","Stone Shackles","The whip applies Root 1.5 s. Hit a rooted enemy with set stone to shatter it and hit everyone behind it.","AoE","6 m cone",22,24,0
+"stone_marrow_4a","stone_marrow",4,"A","refinement","連環石鎖","Linked Stone Shackles","Hit 2 enemies: they are joined by a Tether for 4 s. 60% of balance damage goes to both.","","",0,0,0
+"stone_marrow_4b","stone_marrow",4,"B","refinement","山根石鎖","Mountain Root Shackles","Only the first enemy. Root 3 s, 150% shatter damage.","","",0,0,0
+"stone_marrow_5","stone_marrow",5,"","awakening","孤峰突起","Lone Peak Rises","Strike the ground with set stone from the air. A peak 3 m high rises under you and Launches light enemies.","AoE","3.5 m radius",26,40,10
+"stone_marrow_6a","stone_marrow",6,"A","refinement","傾峰","Toppling Peak","Leap off and the peak falls over: 5 m line.","","",0,0,0
+"stone_marrow_6b","stone_marrow",6,"B","refinement","石壁起","Stone Wall Rises","The peak becomes a wall 6 m wide. It stops arrows and light enemies for 6 s.","","",0,0,0
+"stone_marrow_7","stone_marrow",7,"","awakening","握山手","Mountain Gripping Hand","Hold Guard with set stone. The next attack sticks in your arm, and you throw the attacker: Knockback 6 m. Elites lose 6x balance instead.","Single target","2.5 m range",30,60,8
+"stone_marrow_8a","stone_marrow",8,"A","refinement","千斤擲","Thousand Pound Throw","Knockback 12 m, and everyone it hits takes the same damage.","","",0,0,0
+"stone_marrow_8b","stone_marrow",8,"B","refinement","鎮山印","Mountain Suppressing Seal","You press it into the ground: a common enemy has to Kneel, an elite loses 8.5x balance.","","",0,0,0
+"stone_marrow_9","stone_marrow",9,"","awakening","山裂髓流","Mountain Splits, Marrow Flows","Once per fight, a Last Stroke floods the ground with liquid stone. It sets after 1.2 s: Root. Your next cut shatters all of it.","AoE","10 m radius",110,100,0
+"written_bone_1","written_bone",1,"","awakening","銘傷訣","Wound Recording Art","An enemy attack that wounds you is written on your arm. Your cut 3 becomes that attack. Only a stronger one replaces it.","AoE","as the enemy's attack, up to 8 m",30,32,0
+"written_bone_2a","written_bone",2,"A","refinement","五式還招","Fifth Strike Returns the Blow","It replaces cut 5 instead of cut 3. 133% damage.","","",0,0,0
+"written_bone_2b","written_bone",2,"B","refinement","畏己之刃","Terror of the Familiar Blade","Common enemies of the kind it came from suffer Fear 2 s.","","",0,0,10
+"written_bone_3","written_bone",3,"","awakening","縛招咒","Art Binding Curse","Hit an enemy with its own attack: its next 2 attacks are that same attack. Elites: the next 1.","Single target","",0,0,0
+"written_bone_4a","written_bone",4,"A","refinement","破式咒","Broken Form Curse","Those attacks come with Delay 0.3 s and deal 50% damage.","","",0,0,0
+"written_bone_4b","written_bone",4,"B","refinement","百人一式","Hundred Men, One Form","Affects every enemy of that kind within 8 m, for 1 attack.","","",0,0,0
+"written_bone_5","written_bone",5,"","awakening","一招不二","One Art Never Wounds Twice","If the attack written on you hits you again, it deals no damage and you strike back with it at once. The writing is used up.","Single target","",36,38,45
+"written_bone_6a","written_bone",6,"A","refinement","刻骨入髓","Engraved in the Marrow","The writing stays, but the attack still deals 33% damage.","","",0,0,0
+"written_bone_6b","written_bone",6,"B","refinement","還招四方","Return to the Four Winds","Becomes AoE: 5 m radius, 50% damage.","","",0,0,0
+"written_bone_7","written_bone",7,"","awakening","雙臂雙絕","Two Arms, Two Arts","Two attacks are written on you, one on each arm. Cut 3 is the first, cut 5 the second.","AoE","as the enemy's attack, up to 8 m",40,42,0
+"written_bone_8a","written_bone",8,"A","refinement","雙絕合一","Twin Arts United","Both come as cut 5, one after the other, at 80% damage.","","",0,0,0
+"written_bone_8b","written_bone",8,"B","refinement","弱肉強食","Strong Devours Weak","Only heavy attacks are written. 120% damage.","","",0,0,0
+"written_bone_9","written_bone",9,"","awakening","百戰圖譜","Manual of a Hundred Battles","Once per fight, a Last Stroke opens the manual. The last 8 kinds of attack that wounded you strike one after the other, wherever you aim.","AoE","8 m line",20,21,0
+"fool_1","fool",1,"","awakening","袖中墨獸","Ink Beasts in the Sleeve","Each skill also throws ink from your sleeve: first a bull that charges, next time a gate that stops arrows and 1 heavy attack. The sleeve shows which is next.","AoE","12 m line",24,34,0
+"fool_2a","fool",2,"A","refinement","換形袖","Form Changing Sleeve","Dodge at the last moment to swap bull and gate.","","",0,0,0
+"fool_2b","fool",2,"B","refinement","盲袖擲","Blind Sleeve Throw","The order is random and hidden. 133% damage.","","",0,0,0
+"fool_3","fool",3,"","awakening","驅獸斬","Beast Driving Slash","Cut your own beast to use it again: the bull turns where you aim, the gate falls over.","AoE","4 m line",22,32,0
+"fool_4a","fool",4,"A","refinement","分獸斬","Beast Splitting Slash","Your cut splits the beast in 2. Each half deals 67% damage.","","",0,0,0
+"fool_4b","fool",4,"B","refinement","擲獸擊","Beast Hurling Strike","It flies up to 15 m at your target: Single target, 150% damage.","","",0,0,0
+"fool_5","fool",5,"","awakening","墨獸合體","Ink Beasts Merge","When the bull runs through the gate, it takes it on its horns: one wide charge with Knockback 6 m.","AoE","8 m wide, 12 m long",30,50,12
+"fool_6a","fool",6,"A","refinement","不涸之墨","Undrying Ink","Beasts stay for 12 s. 75% damage.","","",0,0,0
+"fool_6b","fool",6,"B","refinement","墨獸相召","Ink Beasts Call Each Other","The bull always runs to the gate. The charge deals 80% damage.","","",0,0,0
+"fool_7","fool",7,"","awakening","墨雁南飛","Ink Geese Take Wing","Every 3rd skill throws 5 geese. Each hits another enemy. On one enemy only 2 count.","Multi-target","5 enemies, 14 m range",9,10,0
+"fool_8a","fool",8,"A","refinement","歸雁","Returning Geese","The geese come back and hit again for 50%.","","",0,0,0
+"fool_8b","fool",8,"B","refinement","乘雁","Riding the Flock","Dodge into the geese: Leap 10 m with them.","","",0,0,0
+"fool_9","fool",9,"","awakening","萬獸奔騰","Ten Thousand Beasts Stampede","Once per fight, a Last Stroke tears your sleeve open. For 8 s a stampede of ink beasts runs where you point.","AoE","14 m wide",70,80,0
+"blue_bones_1","blue_bones",1,"","awakening","屍上起魂","Soul Rises From the Corpse","Once per fight, your soul fights on for 5 s when you fall. Defeat your killer to rise with 15% health. Attacks on your body cost 1 s.","","",0,0,0
+"blue_bones_2a","blue_bones",2,"A","refinement","索命續魂","Life Reclaiming Soul","Each enemy your soul defeats gives 2 s more, up to 9 s.","","",0,0,0
+"blue_bones_2b","blue_bones",2,"B","refinement","鐵棺訣","Iron Coffin Art","Lasts 4 s, but attacks on your body cost only 0.4 s.","","",0,0,0
+"blue_bones_3","blue_bones",3,"","awakening","離魂出竅","Soul Out of Body Art","Below 50% health a Last Stroke frees your soul for 5 s without a fall. Attacks on your body cost time instead of health.","","",0,0,20
+"blue_bones_4a","blue_bones",4,"A","refinement","沉眠離魂","Deep Sleep Soul Art","Lasts 7 s, but attacks on your body cost 2 s.","","",0,0,0
+"blue_bones_4b","blue_bones",4,"B","refinement","淺眠離魂","Shallow Sleep Soul Art","Lasts 3 s, at any health, every 10 s.","","",0,0,10
+"blue_bones_5","blue_bones",5,"","awakening","奪魂手","Soul Snatching Hand","As a soul, dodge through an enemy to pull out half of its soul for 4 s. A cut that hits both deals 150% damage.","Multi-target","2 enemies",0,0,0
+"blue_bones_6a","blue_bones",6,"A","refinement","鎖魂鏈","Soul Binding Chain","The enemy cannot move farther than 3 m from its soul: Tether 3 m.","","",0,0,0
+"blue_bones_6b","blue_bones",6,"B","refinement","逐魂掌","Soul Expelling Palm","The soul comes out completely: a common enemy has to Kneel, an elite loses 5x balance.","","",0,0,0
+"blue_bones_7","blue_bones",7,"","awakening","天棺墜","Heavenly Coffin Falls","As a soul, Leap onto your own body to end the time early. Each second left makes the impact stronger. Damage shown for 5 s.","AoE","6 m radius",60,70,0
+"blue_bones_8a","blue_bones",8,"A","refinement","孤墳葬","Lone Grave Burial","3 m radius, 150% damage.","","",0,0,0
+"blue_bones_8b","blue_bones",8,"B","refinement","萬人塚","Grave of Ten Thousand","First Pulls every enemy within 9 m. 67% damage.","","",0,0,0
+"blue_bones_9","blue_bones",9,"","awakening","青冥神現","Azure Nether God Rises","Once per fight, a Last Stroke raises your soul as tall as a gate tower. It strikes once.","AoE","8 m radius",140,110,0
