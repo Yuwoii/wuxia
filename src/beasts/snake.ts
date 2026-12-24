@@ -124,7 +124,7 @@ const STAGES: Row[][] = [
   ],
   // Tier 15
   [
-    ['longserpent', '長蛇', 'Thousand-Foot Serpent', 'hillgirdle horned marsh', 'coil water', 'common', 'skin', 'Coil 30 enemies who try to climb over your body', 'Bristles like a boar and a body without end',
+    ['longserpent', '長蛇', 'Ancient Long Serpent', 'hillgirdle horned marsh', 'coil water', 'common', 'skin', 'Coil 30 enemies who try to climb over your body', 'Bristles like a boar and a body without end',
       'Your body is a wall. Enemies who climb over it take 1 Coil', 'Serpent Wall: enemies walk around your body instead of over it for 3 s', 'You need 0.6 s to turn around', 'It has bristles like a boar and a voice like a watchman\'s clapper. Travellers have mistaken it for a city wall.'],
     ['ashline', '灰線蛇', 'Ashen Serpent', 'blackserpent moonless', 'shadow venom', 'common', 'skin', 'Trip 30 enemies who chase you across your own trail', 'As small as a hatchling, and pale as ash',
       'Leave a line of ash for 10 s wherever you crawl. Enemies who cross it take Knockdown, each of them once', 'Tripping Line: your last dodge leaves a line that causes Knockdown, for 3 s', 'You are only 6 m long', 'After a thousand years some serpents grow small again and draw all their strength inward. One no longer than a boat is said to have cut a river fort in two.'],
@@ -135,7 +135,7 @@ const STAGES: Row[][] = [
   ],
   // Tier 18
   [
-    ['nameless', '百變蛇', 'Hundred-Form Serpent', 'longserpent ashline dusk hornless', 'coil venom shadow water', 'common', 'skin', 'Win 1 fight in each of 6 old skins', 'A plain snake whose colour changes when you look away',
+    ['nameless', '千面蛇', 'Thousand-Faced Serpent', 'longserpent ashline dusk hornless', 'coil venom shadow water', 'common', 'skin', 'Win 1 fight in each of 6 old skins', 'A plain snake whose colour changes when you look away',
       'Before a fight, choose the rule of any common or rare form you have been. It replaces 1 of your 2 rules', 'Any Skin: at a shrine you can choose the trait of any form', 'This form adds no rule of its own', 'It has worn a hundred skins and can put on any of them again. Beast tamers list it under a hundred different names and have never caught one.'],
     ['moundcoiler', '盤地蟒', 'Earth-Coiling Python', 'longserpent', 'coil', 'rare', 'skin', 'In one boss fight, hold him through 5 struggles and finish him while you hold him', 'A ring of coils as high as a city wall',
       'Your body closes a ring 20 m wide around the fight. Each struggle shrinks it by 2 m. Enemies who touch the edge take 1 Coil', 'No Escape: enemies cannot flee from you', 'You cannot leave the ring either', 'Four of these serpents guard the square hill of the Yellow Emperor. No archer dares to shoot towards the west.'],

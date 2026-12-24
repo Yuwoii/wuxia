@@ -1,8 +1,8 @@
-# Names of the beast tiers: what the genre does, and what we propose
+# Names of the beast tiers: what the genre does, and what we changed
 
 *2026-12-24. phish: "do the wiki reseach name overhaul for beast cultivationstages, just like that one thread did for skills and bloodliines and cultivation tiers".*
 
-**A proposal. phish has not judged it yet, so the tables and `docs/BEASTS.md` still carry the old names.** The same lists stand in the beast book under "New names".
+**phish chose "Use all of them" on 2026-12-24, 07:17 UTC.** The names are in the tables and in `docs/BEASTS.md` since then. Older papers keep the old ones.
 
 ## What was read
 
@@ -49,7 +49,7 @@ Single titles such as Demon King or Desolate Beast belong to the whole genre. No
 
 ## Forms
 
-104 forms, 20 new names. The rest are well-known creatures (Nine-Tailed Fox, Flood Dragon, Great Peng) or colour, material and animal, so they stay. The Han column of the forms stays too, except where the old one no longer fits. That is settled after the yes.
+104 forms, 20 new names. The rest are well-known creatures (Nine-Tailed Fox, Flood Dragon, Great Peng) or colour, material and animal, so they stay. The Han names of 17 forms were changed with them.
 
 | Beast | Tier | Old | New | Why |
 |---|---|---|---|---|
