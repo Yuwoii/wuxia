@@ -46,9 +46,9 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 | Bloodline | Asks you to | In one line | Built |
 |---|---|---|---|
 | **Extreme Yin Body** 極陰之體 | cut | Freeze others before you freeze yourself | 1st |
-| **Burning Sun Bloodline** 烈陽血脈 | get hurt, then attack | Wounds glow. Win them back with cuts or fire them at the enemy | 1st |
+| **Burning Sun Bloodline** 烈陽血脈 | get hurt, then attack | A wound sets your sword on fire. Win the wound back with hits, or fire it at the enemy | 1st |
 | **Heavenly Sound Body** 天音之體 | deflect | Collect notes, and cut 5 plays them all at once | 1st |
-| **Ghost Shadow Body** 鬼影之體 | dodge late | Your shadow stays behind and finishes your combo | 1st |
+| **Ghost Shadow Body** 鬼影之體 | dodge attacks | Your shadow stays behind and cuts by itself | 1st |
 | **Hidden Dragon Body** 潛龍之體 | change your target often | The first cut on an enemy is a hidden cut for 3x damage | 1st |
 | **Divine Thunder Bloodline** 神雷血脈 | keep hitting | Every 5th hit calls lightning into your sword, and the next hits jump from enemy to enemy | 1st |
 | **Jade Blood Body** 碧血之體 | hold your ground | Your blood turns into stones that block for you | 1st |
@@ -73,18 +73,18 @@ phish on the first Thunder, 2026-12-24: "i dont like the mechanic", "make the tu
 | **Sword Tomb** | One had to miss on purpose, and an enemy had to step on the scar | Cuts 3 and 5 leave scars, hit or miss, and they strike whoever comes within 2 m |
 | **Jade Blood** | One had to stand within 1.5 m of a stone. 8 damage | The stone blocks by itself within 6 m, and hits back for 20 |
 | **Heavenly Fate Eyes** | A late dodge, then a cut at the right place, and damage that came later | The omen stands beside you for 3 s, cuts on it hit at once, 2x damage |
-| **Ghost Shadow** | 2 cuts of 3.5 damage. One had to walk back through the shadow for the health it held | 3 cuts of 6, or the whole combo. It holds no health, but your own cuts are 15% weaker meanwhile |
+| **Ghost Shadow** | 2 cuts of 3.5 damage. One had to walk back through the shadow for the health it held | Built and measured. Every dodge out of an attack leaves a shadow with 3 cuts, a late one with the whole combo. A blocked attack costs 2x health, so one dodges |
 | **Hidden Dragon** | Waiting 2.5 s for 8 damage, with nothing to see | The first cut on every enemy already deals 3x damage |
 | **Heavenly Sound** | Did nothing before a skill was used. 1 note dealt 10 | Cut 5 plays the notes too. 1 note deals 20, 5 notes 85 |
 | **Demon Sword Arm** | One miss set the count back, and nobody could see it | Every 3rd cut that lands, 15 damage. Only a wound stops it, for 4 s |
-| **Burning Sun** | An ordinary wound of 14 gave back 5 health at most | 60% of the wound glows on the health bar, and one or two cuts win back 8 |
+| **Burning Sun** | An ordinary wound of 14 gave back 5 health at most | Built and measured. A wound sets the sword on fire for 5 s: +12 damage for each hit, and hits win back 60% of the wound. A second wound puts the fire out |
 | **Mountain King** | The hammer had to be used within 3 s | The next cut is always a whip, and the hammer waits 6 s |
 | **Extreme Yin** | Freezing is plain to see. The release was worth less than 3 cuts | Release deals 45 around you, not 27 |
 | **Hundred Battles Bones** | Nothing. Cut 3 becomes the enemy's attack, 30 damage for 16 | As before |
 | **Ten Thousand Beasts** | Nothing. A bull that charges needs no words | As before |
 | **Nether Bones** | Only seen by who falls, but then nobody misses it | As before. The screen says "Defeat your killer" |
 
-All but Thunder are changes on paper. Each is measured against plain striking before it is built, as `docs/TEAM.md` in `yuwoii/wuxia-unreal` asks.
+Divine Thunder, Burning Sun and Ghost Shadow are built as rules (`docs/BLOOD.md` in `yuwoii/wuxia-unreal`). The others are changes on paper. Each is measured against plain striking before it is built, as `docs/TEAM.md` in `yuwoii/wuxia-unreal` asks.
 
 ## The finds
 

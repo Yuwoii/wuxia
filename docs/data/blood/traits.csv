@@ -12,10 +12,10 @@ Name,Bloodline,Level,Option,Kind,Han,Title,Does,Hits,Area,Damage,Balance,Cooldow
 "cold_yin_8a","cold_yin",8,"A","refinement","燃命寒霜","Life Burning Frost","Lasts 5 s, but each cut costs 1% health.","","",0,0,0
 "cold_yin_8b","cold_yin",8,"B","refinement","陰極生陽","Extreme Yin Turns to Yang","Lasts 2 s, then releases by itself at 140% damage. You are never frozen by it.","","",0,0,0
 "cold_yin_9","cold_yin",9,"","awakening","冰月永夜","Ice Moon, Eternal Night","Once per fight, a Last Stroke with 80 cold or more freezes common enemies for 2 s and stops arrows in the air. Elites are 20% slower for 4 s.","AoE","12 m radius",0,0,0
-"noon_1","noon",1,"","awakening","不滅陽訣","Undying Sun Art","60% of a wound glows on your health bar for 5 s. Each cut that lands heals up to 8% health from it. After 5 s the rest is lost.","","",0,0,0
-"noon_2a","noon",2,"A","refinement","夕陽息","Setting Sun Breath","Glows for 9 s. Each cut heals up to 4%.","","",0,0,0
-"noon_2b","noon",2,"B","refinement","朝陽息","Rising Sun Breath","Glows for 3 s. Each cut heals up to 16%.","","",0,0,0
-"noon_3","noon",3,"","awakening","白虹貫日","White Rainbow Pierces the Sun","Use a skill while you glow to fire the glow as a ray at whoever wounded you. The bigger the glow, the more damage. It heals nothing after that.","Single target","12 m range",55,44,0
+"noon_1","noon",1,"","awakening","不滅陽訣","Undying Sun Art","A wound sets your sword on fire for 5 s. Each hit deals +12 damage and heals 8% health, up to 60% of the wound. Fights begin with it burning.","","",0,0,0
+"noon_2a","noon",2,"A","refinement","夕陽息","Setting Sun Breath","Burns for 9 s. Each hit heals up to 4%.","","",0,0,0
+"noon_2b","noon",2,"B","refinement","朝陽息","Rising Sun Breath","Burns for 3 s. Each hit heals up to 16%.","","",0,0,0
+"noon_3","noon",3,"","awakening","白虹貫日","White Rainbow Pierces the Sun","Use a skill while your sword burns to fire a ray at the enemy who wounded you. A bigger wound, more damage. This puts the fire out.","Single target","12 m range",55,30,0
 "noon_4a","noon",4,"A","refinement","貫軍虹","Army Piercing Rainbow","Becomes AoE: 12 m line, 67% damage.","","",0,0,0
 "noon_4b","noon",4,"B","refinement","眩日指","Blinding Sun Finger","50% damage, 2x balance damage.","","",0,0,0
 "noon_5","noon",5,"","awakening","釘影術","Shadow Nailing Art","Heal a whole glow before it fades to nail enemies to their shadows: Root 2 s. Elites: Root 1 s.","AoE","6 m radius",0,0,10
@@ -38,10 +38,10 @@ Name,Bloodline,Level,Option,Kind,Han,Title,Does,Hits,Area,Damage,Balance,Cooldow
 "chime_8a","chime",8,"A","refinement","天耳通","Heavenly Ear Art","The window is 0.18 s. A true note counts as 1.5.","","",0,0,0
 "chime_8b","chime",8,"B","refinement","穿雲音","Cloud Piercing Note","Every deflect in the air gives a true note.","","",0,0,0
 "chime_9","chime",9,"","awakening","十六天磬","Sixteen Heavenly Chimes","Once per fight, a Last Stroke with 5 notes hangs sixteen stones in the sky. For 8 s each deflect or dodge plays your notes at 50% damage without using them.","AoE","12 m radius",42,12,0
-"ink_blood_1","ink_blood",1,"","awakening","分影術","Shadow Splitting Art","Dodge an attack to leave a shadow that makes 3 cuts at 60% damage. Dodge at the last moment and it finishes your whole combo.","AoE","4 m radius",6,6,2.5
+"ink_blood_1","ink_blood",1,"","awakening","分影術","Shadow Splitting Art","Dodge an attack to leave a shadow that makes 3 cuts at 60% damage. After a last-moment dodge it makes 5. The first comes by itself.","AoE","4 m radius",6,6,2.5
 "ink_blood_2a","ink_blood",2,"A","refinement","影衛","Shadow Guard","The shadow stays where you left it and attacks everyone in reach.","","",0,0,0
 "ink_blood_2b","ink_blood",2,"B","refinement","獵魂影","Soul Hunting Shadow","Becomes Single target: the shadow follows the attacker up to 8 m, 75% damage.","","",0,0,0
-"ink_blood_3","ink_blood",3,"","awakening","歸影斬","Shadow Returning Slash","Use a skill while your shadow stands: it leaps to your target and deals 50% of the damage of all cuts it had left.","Single target","3 m range",34,38,0
+"ink_blood_3","ink_blood",3,"","awakening","歸影斬","Shadow Returning Slash","Use a skill while your shadow stands to send it at your enemy. It strikes once and finishes its cuts there.","Single target","14 m range",35,30,0
 "ink_blood_4a","ink_blood",4,"A","refinement","影輪斬","Shadow Wheel Slash","Becomes AoE: 4 m radius, 67% damage.","","",0,0,0
 "ink_blood_4b","ink_blood",4,"B","refinement","貫影刺","Shadow Piercing Thrust","50% damage, 2x balance damage.","","",0,0,0
 "ink_blood_5","ink_blood",5,"","awakening","影噬其主","Shadow Devours Its Master","Enemies mistake your shadow for you. Whoever strikes it takes the damage of its own attack.","Single target","",60,40,0

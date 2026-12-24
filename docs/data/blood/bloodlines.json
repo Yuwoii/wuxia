@@ -274,7 +274,7 @@
    "standard": true,
    "asks": "Get hurt, then attack",
    "about": "They say the first of this line swallowed a pill meant for an immortal and burned for seven days. His descendants bleed light. Physicians hate to treat them, because medicine hardly works.",
-   "price": "Herbs heal you for 50%. A second wound puts out the glow of the first.",
+   "price": "A second wound puts the fire out. Herbs heal you for 50%.",
    "look": [
     "The edges of your wounds shine as if there were a lamp inside.",
     "When you are hurt, light shows through your whole body and the bones stand dark in it.",
@@ -286,12 +286,13 @@
      "kind": "awakening",
      "title": "Undying Sun Art",
      "han": "不滅陽訣",
-     "does": "60% of a wound glows on your health bar for 5 s. Each cut that lands heals up to 8% health from it. After 5 s the rest is lost.",
+     "does": "A wound sets your sword on fire for 5 s. Each hit deals +12 damage and heals 8% health, up to 60% of the wound. Fights begin with it burning.",
      "hits": "",
      "area": "",
      "damage": 0,
      "balance": 0,
      "numbers": {
+      "hit_damage": 12,
       "glow": 0.6,
       "glow_s": 5,
       "heal_per_cut": 0.08,
@@ -305,7 +306,7 @@
       {
        "title": "Setting Sun Breath",
        "han": "夕陽息",
-       "does": "Glows for 9 s. Each cut heals up to 4%.",
+       "does": "Burns for 9 s. Each hit heals up to 4%.",
        "numbers": {
         "glow_s": 9,
         "heal_per_cut": 0.04
@@ -314,7 +315,7 @@
       {
        "title": "Rising Sun Breath",
        "han": "朝陽息",
-       "does": "Glows for 3 s. Each cut heals up to 16%.",
+       "does": "Burns for 3 s. Each hit heals up to 16%.",
        "numbers": {
         "glow_s": 3,
         "heal_per_cut": 0.16
@@ -328,15 +329,15 @@
      "kind": "awakening",
      "title": "White Rainbow Pierces the Sun",
      "han": "白虹貫日",
-     "does": "Use a skill while you glow to fire the glow as a ray at whoever wounded you. The bigger the glow, the more damage. It heals nothing after that.",
+     "does": "Use a skill while your sword burns to fire a ray at the enemy who wounded you. A bigger wound, more damage. This puts the fire out.",
      "hits": "Single target",
      "area": "12 m range",
      "damage": 55,
-     "balance": 44,
+     "balance": 30,
      "numbers": {
-      "damage_per_percent": 5,
+      "least_damage": 20,
+      "damage_per_percent": 2.5,
       "most_damage": 55,
-      "balance_share": 0.8,
       "reach_m": 12
      },
      "sight": "The bronze sun mirror above the gorge. You stand in its light at noon.",
@@ -688,9 +689,9 @@
    "han": "鬼影之體",
    "wave": 1,
    "standard": true,
-   "asks": "Dodge late",
+   "asks": "Dodge attacks",
    "about": "An ancestor cut off his own shadow to escape a ghost, and it followed him home as a servant. The family keeps no mirrors. On moonless nights their shadows walk about the house.",
-   "price": "While a shadow stands, your own cuts deal 15% less damage.",
+   "price": "A blocked attack costs you 2x health. Deflecting costs nothing.",
    "look": [
     "Your shadow is too dark and moves a moment after you.",
     "Black fingertips. Your shadow turns its head by itself.",
@@ -702,7 +703,7 @@
      "kind": "awakening",
      "title": "Shadow Splitting Art",
      "han": "分影術",
-     "does": "Dodge an attack to leave a shadow that makes 3 cuts at 60% damage. Dodge at the last moment and it finishes your whole combo.",
+     "does": "Dodge an attack to leave a shadow that makes 3 cuts at 60% damage. After a last-moment dodge it makes 5. The first comes by itself.",
      "hits": "AoE",
      "area": "4 m radius",
      "damage": 6,
@@ -741,14 +742,13 @@
      "kind": "awakening",
      "title": "Shadow Returning Slash",
      "han": "歸影斬",
-     "does": "Use a skill while your shadow stands: it leaps to your target and deals 50% of the damage of all cuts it had left.",
+     "does": "Use a skill while your shadow stands to send it at your enemy. It strikes once and finishes its cuts there.",
      "hits": "Single target",
-     "area": "3 m range",
-     "damage": 34,
-     "balance": 38,
+     "area": "14 m range",
+     "damage": 35,
+     "balance": 30,
      "numbers": {
-      "share": 0.5,
-      "within_s": 2
+      "reach_m": 14
      },
      "sight": "The last cup of black wine in the Black Pool Academy. You drink it.",
      "burden": "For 2 fights the shadow attacks whoever is nearest, even you.",

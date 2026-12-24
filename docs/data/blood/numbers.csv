@@ -40,6 +40,7 @@ Name,Trait,Key,Value
 "cold_yin_9_elite_slow_s","cold_yin_9","elite_slow_s",4
 "cold_yin_9_arrows_s","cold_yin_9","arrows_s",2
 "cold_yin_9_cold_after","cold_yin_9","cold_after",0
+"noon_1_hit_damage","noon_1","hit_damage",12
 "noon_1_glow","noon_1","glow",0.6
 "noon_1_glow_s","noon_1","glow_s",5
 "noon_1_heal_per_cut","noon_1","heal_per_cut",0.08
@@ -48,9 +49,9 @@ Name,Trait,Key,Value
 "noon_2a_heal_per_cut","noon_2a","heal_per_cut",0.04
 "noon_2b_glow_s","noon_2b","glow_s",3
 "noon_2b_heal_per_cut","noon_2b","heal_per_cut",0.16
-"noon_3_damage_per_percent","noon_3","damage_per_percent",5
+"noon_3_least_damage","noon_3","least_damage",20
+"noon_3_damage_per_percent","noon_3","damage_per_percent",2.5
 "noon_3_most_damage","noon_3","most_damage",55
-"noon_3_balance_share","noon_3","balance_share",0.8
 "noon_3_reach_m","noon_3","reach_m",12
 "noon_4a_damage","noon_4a","damage",0.67
 "noon_4b_damage","noon_4b","damage",0.5
@@ -107,8 +108,7 @@ Name,Trait,Key,Value
 "ink_blood_1_again_s","ink_blood_1","again_s",2.5
 "ink_blood_2b_reach_m","ink_blood_2b","reach_m",8
 "ink_blood_2b_share","ink_blood_2b","share",0.45
-"ink_blood_3_share","ink_blood_3","share",0.5
-"ink_blood_3_within_s","ink_blood_3","within_s",2
+"ink_blood_3_reach_m","ink_blood_3","reach_m",14
 "ink_blood_4a_radius_m","ink_blood_4a","radius_m",4
 "ink_blood_4a_damage","ink_blood_4a","damage",0.67
 "ink_blood_4b_damage","ink_blood_4b","damage",0.5
