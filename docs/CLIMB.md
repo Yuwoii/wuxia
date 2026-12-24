@@ -36,14 +36,19 @@ Times are for a person at 170 insight a minute, half of what a steady bot earns.
 | 10 Martial Saint 武聖 | 3:12 | **The ending**: under the mountain, Han Yong | Choose the great art. ■ Blunt Blades | The mended pole and the new stone |
 | 11 Half Immortal 半仙 | 3:50 | Way of the Ripple | Second body, thunder marks (FATE) | The climb |
 | 12 Earth Immortal 地仙 | 4:30 | Two twists at once, a pair that the player names | Collectors (FATE) | |
-| 13 Heaven Immortal 天仙 | 5:15 | Way of the Last Stroke | Masters return stronger. Blood 3 (FATE) | |
+| 13 Heaven Immortal 天仙 | 5:15 | Way of the Last Stroke | Masters return stronger | |
 | 14 Immortal King 仙王 | 6:07 | Three bosses in a row 三絕, health carried over | ■ Third place on the circuit | |
 | 15 Immortal Emperor 仙帝 | 7:06 | High water: old regions flooded, fights on the run | Way of Sword Rain | |
 | 16 Ascended God 登神 | 8:13 | The fourth region | Inner pill, third body (FATE) | |
 | 17 War God 戰神 | 9:28 | Way of the Rising Dragon | One-blow duels. Head of the sect (FATE) | |
-| 18 God King 神王 | 10:55 | Marks on the ground fade halfway. Stance and sound still tell | Blood 4 (FATE) | |
+| 18 God King 神王 | 10:55 | Marks on the ground fade halfway. Stance and sound still tell | | |
 | 19 God Emperor 神帝 | 12:34 | The player sets up the last fight: three twists, one boss, one place | Way of the great art | |
 | 20 Eternal Sovereign 永恆至尊 | 14:25 | The player's name on the stone. Its gate waits for the ending of the story | | End after 16:20 |
+
+**Blood in Unreal** ([BLOODLINES.md](BLOODLINES.md)). It has its own nine levels, which open at tiers 2, 3, 4, 6, 7, 8, 10, 13 and 16.
+- **Awakenings**, about 4 minutes each, come at tiers 4, 7, 10 and 16. Tier 2 gives the bloodline's basic rule. The other four levels are a choice of two.
+- **Finds** lie at tiers 3, 4, 5, 6, 7, 9, 11, 12, 14 and 16. From tier 11 on they need new land.
+- **Where a tier is full, blood waits.** At tier 3 the level comes in the last third, after the heart demon. At tier 7 the awakening comes after the rematch in the gorge. Tier 8 has only a quiet choice.
 
 The last of a band kneels from the first day, and the doors of the four houses in the valley stand open to whoever finds them (■, FATE).
 
