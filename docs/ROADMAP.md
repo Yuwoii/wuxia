@@ -98,7 +98,8 @@ flowchart TD
   C --> V{"phish plays it in one sitting and wants to go on?"}
   V -->|"not yet"| N2["Change what bored them"] --> C
   V -->|yes| D["3d Refine the 3D models: swordsman, snake, bosses, foes"]
-  D --> F["3e The next chapter, then the rest of the valley, with the return test"]
+  V -->|yes| K["3d Start the snake at half a metre, with spell-like skills"]
+  K --> F["3e The next chapter, then the rest of the valley, with the return test"]
   F --> C4["4 The climb and who you are"]
   F --> B5["5 Beasts: more forms, more starters"]
   F --> R["6 Gorge, Inkstone, and a small ending: a whole game"]
@@ -148,7 +149,8 @@ phish, 2026-12-24, 16:08 UTC: "what are next steps on the roadmap, anything abou
 
 | | Step | What it holds |
 |---|---|---|
-| **3d** | **Refine the 3D models** | 1. The swordsman: face, hair, hands, robe. Begun by the hero thread. 2. The snake: scales and head. 3. The Abbot, and Pei of the next chapter. 4. Bandits and wolves |
+| **3d** | **Refine the 3D models** | 1. The swordsman: face, hair, hands, robe. Begun by the hero thread. 2. The snake: scales and head, **but only of the small one, once its new size stands.** 3. The Abbot, and Pei of the next chapter. 4. Bandits and wolves |
+| **3d, beside it** | **The small snake** | She begins at about half a metre, grows over many levels, and gets more skills that feel like spells. The giants move to the middle and late game. See [below](#the-small-snake) |
 | **3e** | **The next chapter,** *Two Names on a Door*, with more to do in it, then the rest of the valley | It is being built on a branch of its own beside this |
 | then | **A few bloodlines and snake evolutions** | A few that play really differently, not the whole list |
 | then | **More regions, up to tier 10 and the ending** | Stages 6 and 7 |
@@ -164,6 +166,34 @@ phish, 2026-12-24, 16:08 UTC: "what are next steps on the roadmap, anything abou
 - Made by script or free ones are fine. A bought model needs phish's yes first.
 
 *Done when* phish has said yes to each of the four, or has said that one is good enough as it is.
+
+### The small snake
+
+phish, 2026-12-24, 16:22 UTC: "the snake is kinda ridiculously huge already, i was thinking about the snake starting offf as much tinier than rn. like half a meter long, and a few more spell like skills aswell, cuz the black one i saw onscreen ... was so enormous its smth i imagined for mid-late game".
+
+**Today** she begins at 6 m and is a python of 10 to 11 m within the first run. So this changes the whole snake half of the run, and not one number.
+
+| What | Who |
+|---|---|
+| Lengths for the whole climb, the first skills, and what she becomes in the first run instead of a giant | Beasts |
+| Her body, moves and skills on a branch, then a film | Snake |
+| Balance of the run with her | Climb, with the bots |
+| Effects and sounds of the new skills | Effects, sound, by the show list in `docs/TEAM.md` |
+
+**What breaks at half a metre,** and needs an answer in the design before anything is built:
+
+- **The coil.** Half a metre does not go round a man. Can she wind round a wrist, an ankle or a neck, or does holding come later? It was the part phish liked ("snake good"), so she must keep something as good from the first minute.
+- **How she wins at all.** Her reach is a hand's width, a sabre's is over a metre. Venom, speed, hiding and spells have to carry the early fights. That is where the spell-like skills belong, and each keeps to one press or one hold.
+- **Being seen.** In the grass and behind six bandits she vanishes. The camera goes low and near, and grass and bodies must open for it.
+- **Foes' blows.** Theirs are aimed at a chest. They need to strike low, or she is safe by accident.
+- **Steps, walls and the bridge** are ten times as large for her. The way of the run has to stay walkable, or she gets her own way past.
+- **Growth has to be seen.** Each step of size is a reward: the same bandit, the same gate, and she is larger beside them.
+
+**The bots** (climb thread): first the run as it is, with only the new body and reach, to see where she fails. Then with the new skills, average and first-time hands, and `TOLL=0` as the marker leads. She should fall about as often as the swordsman, and no single key may win alone. Old numbers of the snake no longer count.
+
+**Until then:** no more polish on the two pythons, neither models nor moves nor numbers. Nothing of them is thrown away, they are the bodies of the middle and late game. Saves with a python in them need an answer too.
+
+*Order:* design, a film for phish, phish's yes, and only then a wave of its own into the game. The first run stays as it is meanwhile.
 
 ### Sizes, now measured
 
@@ -277,7 +307,7 @@ They meet in the same valley, so each can be played as soon as it works. If hand
 Bring over **one system at a time, and only once it changes a fight.** The Beggar Sect still only has disadvantages.
 *Person:* can you say in one sentence who your hero is?
 
-**Stage 5. Beasts.** Two pythons right after step 3c. Then eight snakes, up to the Assassin Viper, then the snake to tier 10, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
+**Stage 5. Beasts.** The small snake first (step 3d), and the lengths of `BEASTS.md` with her. The two pythons come later in the climb. Then eight snakes, up to the Assassin Viper, then the snake to tier 10, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
 
 - **Foes are the price, more than bodies.** `BEASTS.md` designs 44 forms for the snake and 15 for each of four others. Most share their starter's skeleton, 9 of 104 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same fourteen calls, so **the first bandit is built with them.**
 - **Promised first: eight snakes,** up to the Assassin Viper, then the snake to tier 5 with 18 forms, then on to the ending along the ways that are fun, and the second bodies of fox and tiger. The rest is a store of ideas until those are fun.
@@ -349,14 +379,14 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | Track | Owner (thread) | Now | Needs Unreal? |
 |---|---|---|---|
 | **The Unreal project** | Build the first Unreal version | The Pale Abbot, then speed and a brighter grove, then 3b as its parts pass | Yes. Nobody else opens the project there |
-| **Snake** | Build the snake for Unreal | The strong bite against bosses is ready. Then the two pythons, after 3c | No, the PC thread builds it in |
+| **Snake** | Build the snake for Unreal | The two pythons are built and rest. Now the small snake on a branch (3d) | No, the PC thread builds it in |
 | **Animation and dash** | Make the human dash feel great | The dash is in. A shorter slowed time, with the effects thread | No, the PC thread builds it in |
 | **Effects** | Make combat effects feel alive | One style and kit, the grey frames, then thunder and Wudang (3b) | No, the PC thread builds them in |
 | **Boss and foes** | Build the first Unreal boss | The Pale Abbot (3a), later archer and wolf (3c) | No, the PC thread builds them in |
 | **Friends, plan of the proof** | Rebuild the game in Unreal | Done. Friends rest until stage 8 | No |
 | **Repository and merging** | Build wuxia cultivation game | Merges `main` here. Answers questions about the old rules | No |
-| **Beasts** | Create a playable beast path | Design and tables are done: `BEASTS.md`. Answers questions, tunes once the pythons have been played | No |
-| **Climb** | Build a huge cultivation levelling system | Designed to the ending. Next, ranks, insight and saves as C++ rules (3c) | No |
+| **Beasts** | Create a playable beast path | Design and tables are done: `BEASTS.md`. Now the lengths and first skills of the small snake (3d) | No |
+| **Climb** | Build a huge cultivation levelling system | Designed to the ending. Ranks and saves are built. Next, the bots for the small snake (3d) | No |
 | **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Now the rework of the small Wudang (3b) | No |
 | **Who you are** | Add sects, bloodlines and karma | Now the rework of Divine Thunder (3b). The rest waits for its result | No |
 | **Lore** | Make the world deeply Chinese | The story of the sword snake, after phish has judged the draft. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
