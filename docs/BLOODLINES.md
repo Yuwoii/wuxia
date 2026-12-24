@@ -104,7 +104,7 @@ The bones are slightly over, since a second life is worth much to good players i
 
 ## Order
 
-1. **One test decides everything.** The hero of the proof, six bandits with double health, Thunder level 1, no menu. phish fights ten times, then three times with it silently off. If they step into half of the bolts and miss them when they are gone, the idea holds. If they ignore the bolts, the levels are dropped and blood becomes a look with one gift.
+1. **One test decides everything.** The hero of the proof, six bandits with double health and 0.4 of their damage (with all of it the fights end before the thunder counts), Thunder level 1, no menu. phish fights ten times, then three times with it silently off. If they step into half of the bolts and miss them when they are gone, the idea holds. If they ignore the bolts, the levels are dropped and blood becomes a look with one gift.
 2. **First wave, to level 3:** the five standard ones, Thunder and Jade with their finds. Shared blocks: a log of what happened in the fight, the bloodline itself, a shade that plays one clip, an object on the ground, enemies who look away.
 3. **Second wave:** level 5 for those seven, then Sword Tomb, Demon Sword Arm and Hundred Battles Bones (ten enemy attacks first, not all).
 4. **Third wave, with new land:** levels 7 and 9, then the pill, the eyes, the beasts and the nether bones.

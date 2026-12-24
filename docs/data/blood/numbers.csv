@@ -146,7 +146,7 @@ Name,Trait,Key,Value
 "thunder_1_answers","thunder_1","answers",2
 "thunder_1_falls_m","thunder_1","falls_m",2
 "thunder_1_warning_s","thunder_1","warning_s",1.1
-"thunder_1_catch_m","thunder_1","catch_m",2.2
+"thunder_1_catch_m","thunder_1","catch_m",1.5
 "thunder_1_health","thunder_1","health",0.01
 "thunder_1_hold_s","thunder_1","hold_s",8
 "thunder_1_too_long_health","thunder_1","too_long_health",0.08

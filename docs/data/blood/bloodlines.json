@@ -1104,7 +1104,7 @@
       "answers": 2,
       "falls_m": 2,
       "warning_s": 1.1,
-      "catch_m": 2.2,
+      "catch_m": 1.5,
       "health": 0.01,
       "hold_s": 8,
       "too_long_health": 0.08,
