@@ -1,6 +1,6 @@
 # Bloodlines and legacies
 
-*First draft for Unreal, 2026-12-24. Nothing is built and nobody has played it. After a wish of phish: standard bloodlines when the hero is made, finds of every kind that let you change it, traits that level up, one bloodline at a time.
+*First draft for Unreal, 2026-12-24. Nothing is built and nobody has played it. After a wish of phish: standard bloodlines when the hero is made, finds of every kind that let you change it, traits that level up, one bloodline at a time. To browse: the bloodline book, source in the project files under `fate/blood/page/`.
 Five designers, four critics and two rounds of measuring are behind it. Every text and number is in `docs/data/blood/`. Birth (body and root), karma and sects stay in `FATE.md`.*
 
 **One sentence.** You are born with a bloodline or take one from the dead, it grows with you in nine levels, and what first hurts you becomes your weapon.

@@ -1083,7 +1083,7 @@
    "standard": false,
    "asks": "Deflect, then step into the bolt",
    "about": "Gao Yue was a woodcutter who caught lightning so that it would not hit the straw roofs of his village. He did it for thirty years. The bolt that killed him is still in his fist.",
-   "price": "Each bolt you catch costs 1% health. Hold it longer than 8 s and it costs 8%.",
+   "price": "Each bolt you catch costs 1% health. Keep it longer than 8 s and it costs 8%.",
    "look": [
     "A white scar like a fern from palm to elbow. It glows while you hold a bolt.",
     "The fern covers your shoulder and heart. Loose hair lifts.",
