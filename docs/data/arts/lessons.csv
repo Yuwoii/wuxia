@@ -15,22 +15,22 @@ Name,Style,Order,Kind,Teaches,Title,Steps
 "yong_14","yong",14,"turns","yong_dot","Meridian Sealing Finger: Slip Behind or Linked Meridians",1
 "yong_15","yong",15,"turns","yong_rein","Rein at the Cliff: Circling Horse or Short Rein",1
 "yong_16","yong",16,"turns","yong_trace","Shadow Tracing Sword: Patient Shadow or Shadow at the Back",1
-"wudang_1","wudang",1,"skill","wudang_door","Opening the Gate",1
+"wudang_1","wudang",1,"skill","wudang_cloud","Cloud Hands",1
 "wudang_2","wudang",2,"skill","wudang_needle","Needle in Cotton",1
 "wudang_3","wudang",3,"finisher","wudang_intent","Sword Intent",2
 "wudang_4","wudang",4,"turns","wudang_release","Taiji Push: Force Through the Mountain or Sinking Force",1
 "wudang_5","wudang",5,"footwork","wudang_footwork","Cloud Ladder Step",1
 "wudang_6","wudang",6,"skill","wudang_stick","Sticky Sword",1
 "wudang_7","wudang",7,"inner","wudang_inner","Turtle Breathing",1
-"wudang_8","wudang",8,"turns","wudang_door","Opening the Gate: Empty Fort or Exhausted Strike",1
+"wudang_8","wudang",8,"turns","wudang_cloud","Cloud Hands: Parting Clouds or Cloud Chain",1
 "wudang_9","wudang",9,"whole","wudang_whole","Taiji Domain",2
 "wudang_10","wudang",10,"skill","wudang_silk","Silk Reeling Thrust",1
 "wudang_11","wudang",11,"turns","wudang_needle","Needle in Cotton: Threaded Needle or Waiting Needle",1
-"wudang_12","wudang",12,"skill","wudang_cloud","Cloud Hands",1
+"wudang_12","wudang",12,"skill","wudang_door","Embrace the Moon",1
 "wudang_13","wudang",13,"finisher","wudang_wheel","Yin Yang Millstone",2
 "wudang_14","wudang",14,"turns","wudang_stick","Sticky Sword: Listening Force or Cling and Cut",1
 "wudang_15","wudang",15,"turns","wudang_silk","Silk Reeling Thrust: Twin Silk or Silk Leash",1
-"wudang_16","wudang",16,"turns","wudang_cloud","Cloud Hands: Drifting Cloud or Gathering Clouds",1
+"wudang_16","wudang",16,"turns","wudang_door","Embrace the Moon: Drifting Cloud or Wide Moon",1
 "drunken_1","drunken",1,"skill","drunken_cup","Drunken God's Toast",1
 "drunken_2","drunken",2,"skill","drunken_shoe","Lan Caihe's Flying Boot",1
 "drunken_3","drunken",3,"finisher","drunken_donkey","Zhang Guolao Rides Backward",2
@@ -97,8 +97,8 @@ Name,Style,Order,Kind,Teaches,Title,Steps
 "blood_16","blood",16,"turns","blood_grace","Heart Demon Drum: Second Heartbeat or Burst the Vessels",1
 "iron_1","iron",1,"skill","iron_ram","Bell Ram Charge",1
 "iron_2","iron",2,"skill","iron_sink","Thousand Pound Drop",1
-"iron_3","iron",3,"finisher","iron_rooster","Immovable Vajra King",2
-"iron_4","iron",4,"turns","iron_call","Bell of Summoning: Alarm Bell or Evening Bell",1
+"iron_3","iron",3,"finisher","iron_rooster","Wrath of the Vajra King",2
+"iron_4","iron",4,"turns","iron_call","Morning Bell: Evening Bell or Bell of Summoning",1
 "iron_5","iron",5,"footwork","iron_footwork","Rooted Mountain Step",1
 "iron_6","iron",6,"skill","iron_clamp","Iron Arm Lock",1
 "iron_7","iron",7,"inner","iron_inner","Horse Stance Foundation",1

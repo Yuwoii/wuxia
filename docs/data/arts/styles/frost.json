@@ -51,7 +51,8 @@
    "work": "clips",
    "target": "AoE",
    "area": "10 m line",
-   "per": "after a 1 s Hold"
+   "per": "after a 1 s Hold",
+   "hint": "Aim 1 s, then Dash 10 m"
   },
   {
    "id": "thin",
@@ -67,8 +68,8 @@
    "time": 0.5,
    "hit": 0.25,
    "reach": 9,
-   "damage": 8,
-   "poise": 66,
+   "damage": 9,
+   "poise": 78,
    "asks": "a foe in a hurry",
    "state": "Shaken",
    "turns": [
@@ -85,7 +86,8 @@
    "work": "system",
    "target": "AoE",
    "area": "5 m radius",
-   "per": "to enemies who fall"
+   "per": "to enemies who fall",
+   "hint": "Ice for 8 s, runners fall"
   },
   {
    "id": "line",
@@ -101,8 +103,8 @@
    "time": 0.4,
    "hit": 0.16,
    "reach": 14,
-   "damage": 22,
-   "poise": 18,
+   "damage": 26,
+   "poise": 20,
    "asks": "a second blow within four seconds",
    "state": "",
    "turns": [
@@ -119,7 +121,8 @@
    "work": "data",
    "target": "AoE",
    "area": "14 m line",
-   "per": "with the doubled hit"
+   "per": "with the doubled hit",
+   "hint": "Next hit deals 2x, 14 m line"
   },
   {
    "id": "eaves",
@@ -153,7 +156,8 @@
    "work": "system",
    "target": "Multi-target",
    "area": "up to 4 enemies within 10 m",
-   "per": "fully grown, to each"
+   "per": "fully grown, to each",
+   "hint": "Icicles over 4 enemies"
   },
   {
    "id": "pane",
@@ -187,7 +191,8 @@
    "work": "system",
    "target": "AoE",
    "area": "8 m forward",
-   "per": "from the shards"
+   "per": "from the shards",
+   "hint": "2 m wall blocks 1 attack"
   },
   {
    "id": "stuck",
@@ -203,8 +208,8 @@
    "time": 0.5,
    "hit": 0.2,
    "reach": 2.6,
-   "damage": 12,
-   "poise": 56,
+   "damage": 14,
+   "poise": 66,
    "asks": "arm's length",
    "state": "Root",
    "turns": [
@@ -221,7 +226,8 @@
    "work": "clips",
    "target": "Single target",
    "area": "2.6 m range",
-   "per": ""
+   "per": "",
+   "hint": "Root 1 enemy for 2 s"
   }
  ],
  "air": {
@@ -242,7 +248,8 @@
    "work": "clips",
    "target": "AoE",
    "area": "16 m path",
-   "per": ""
+   "per": "",
+   "hint": "3 steps cut everyone, 16 m"
   },
   {
    "id": "fishing",
@@ -257,7 +264,8 @@
    "work": "clips",
    "target": "Single target",
    "area": "1 enemy, Frost within 12 m",
-   "per": ""
+   "per": "",
+   "hint": "1 dragon, Frost within 12 m"
   }
  ],
  "footwork": {

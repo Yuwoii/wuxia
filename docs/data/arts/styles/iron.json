@@ -21,37 +21,38 @@
  "skills": [
   {
    "id": "call",
-   "title": "Bell of Summoning",
-   "han": "聚僧鐘",
-   "verb": "call",
-   "does": "Taunt all light enemies around you. They attack together. Elites answer with their fastest attack.",
-   "home": "+1 Bell Layer. No layer fades while they come.",
-   "when": "Use it on enemies who circle or shoot from far away.",
-   "kind": "call",
+   "title": "Morning Bell",
+   "han": "晨鐘",
+   "verb": "ring",
+   "does": "Ring a bell. All enemies within 8 m are hit. Interrupt on light enemies.",
+   "home": "+1 Bell Layer for each enemy hit, up to 4.",
+   "when": "Use it when several enemies attack at once.",
+   "kind": "circle",
    "use": "tap",
    "qi": 10,
    "time": 0.5,
    "hit": 0.2,
    "reach": 14,
-   "damage": 0,
-   "poise": 10,
-   "asks": "you must take what you called. Only in a foe's rest, then deaf 8 s",
+   "damage": 22,
+   "poise": 42,
+   "asks": "",
    "state": "",
    "turns": [
     {
-     "title": "Alarm Bell",
-     "does": "They all attack at the same moment."
+     "title": "Evening Bell",
+     "does": "Rings again after 2 s for the same damage."
     },
     {
-     "title": "Evening Bell",
-     "does": "They come slowly. Delay 0.5 s on their attacks."
+     "title": "Bell of Summoning",
+     "does": "Pull light enemies 4 m toward you."
     }
    ],
    "clips": 1,
    "work": "system",
-   "target": "No damage",
-   "area": "14 m radius",
-   "per": ""
+   "target": "AoE",
+   "area": "8 m radius",
+   "per": "",
+   "hint": "Stops all within 8 m, Bell Layers"
   },
   {
    "id": "ram",
@@ -67,8 +68,8 @@
    "time": 0.45,
    "hit": 0.2,
    "reach": 5,
-   "damage": 22,
-   "poise": 26,
+   "damage": 26,
+   "poise": 32,
    "asks": "",
    "state": "Shaken",
    "turns": [
@@ -85,7 +86,8 @@
    "work": "clips",
    "target": "AoE",
    "area": "5 m line",
-   "per": ""
+   "per": "",
+   "hint": "Dash 5 m, carry them along"
   },
   {
    "id": "clamp",
@@ -101,8 +103,8 @@
    "time": 0.7,
    "hit": 0.3,
    "reach": 2.6,
-   "damage": 28,
-   "poise": 46,
+   "damage": 34,
+   "poise": 56,
    "asks": "a blow within 0.7 s",
    "state": "Root",
    "turns": [
@@ -119,7 +121,8 @@
    "work": "system",
    "target": "Single target",
    "area": "2.6 m range",
-   "per": ""
+   "per": "",
+   "hint": "Catch 1 attack, then headbutt"
   },
   {
    "id": "sink",
@@ -135,8 +138,8 @@
    "time": 0.5,
    "hit": 0.25,
    "reach": 4,
-   "damage": 14,
-   "poise": 52,
+   "damage": 18,
+   "poise": 66,
    "asks": "",
    "state": "Shaken",
    "turns": [
@@ -153,7 +156,8 @@
    "work": "system",
    "target": "AoE",
    "area": "4 m radius",
-   "per": "over 7 s"
+   "per": "over 7 s",
+   "hint": "Pulls all within 4 m for 7 s"
   },
   {
    "id": "shout",
@@ -187,7 +191,8 @@
    "work": "clips",
    "target": "AoE",
    "area": "9 m forward",
-   "per": "at full Hold, 0.8 s"
+   "per": "at full Hold, 0.8 s",
+   "hint": "9 m roar, stops arrows"
   },
   {
    "id": "cover",
@@ -203,8 +208,8 @@
    "time": 0.6,
    "hit": 0.35,
    "reach": 10,
-   "damage": 14,
-   "poise": 76,
+   "damage": 16,
+   "poise": 86,
    "asks": "cuts on the bell for the full balance",
    "state": "Root",
    "turns": [
@@ -221,7 +226,8 @@
    "work": "system",
    "target": "Single target",
    "area": "10 m range",
-   "per": "with your cuts"
+   "per": "with your cuts",
+   "hint": "1 enemy cannot attack for 3 s"
   }
  ],
  "air": {
@@ -242,22 +248,24 @@
    "work": "One bell model with writing cast into its wall, seen from inside. One ring outward. The silence before it is half the effect",
    "target": "AoE",
    "area": "the whole battlefield",
-   "per": ""
+   "per": "",
+   "hint": "All enemies Kneel, 1 ring"
   },
   {
    "id": "rooster",
-   "title": "Immovable Vajra King",
-   "han": "不動金剛",
-   "does": "Stand still for 4 s and Taunt all enemies. You take no damage, and attackers Kneel. Bosses: Interrupt only.",
-   "time": 4,
-   "damage": 0,
-   "poise": 400,
-   "silhouette": "A man standing, arms hanging, broken blades flying off him",
+   "title": "Wrath of the Vajra King",
+   "han": "金剛怒目",
+   "does": "Walk forward as a giant of gold, Invincible. Each of 6 steps shakes the ground and hits everyone around you. Attackers Kneel.",
+   "time": 3.6,
+   "damage": 180,
+   "poise": 300,
+   "silhouette": "A giant of gold over one walking man, the ground breaking at each step.",
    "clips": 1,
    "work": "One standing pose, the foes do the acting (Provoke in the common queue of two, Interrupt). Hero safe throughout",
    "target": "AoE",
-   "area": "everyone who attacks you",
-   "per": "over 4 s"
+   "area": "8 m radius",
+   "per": "in 6 steps",
+   "hint": "6 golden steps, 8 m, Invincible"
   }
  ],
  "footwork": {
@@ -288,7 +296,7 @@
   }
  ],
  "one": "Layers build between a boss's attacks, and each attack that breaks on you costs it balance.",
- "many": "Bell of Summoning makes everyone attack at once. Each attack that breaks on you hurts the whole group.",
+ "many": "Morning Bell stops everyone around you and gives 1 Bell Layer for each. Each attack that breaks on you hurts the whole group.",
  "weak": "Hooks and Pulls that move your feet, poison, enemies who stay away, and fast attacks that break 4 layers in 2 s.",
  "foe": "Juehai stands behind 4 Bell Layers, and your cuts hurt you. Only cut 5 and skills break a layer. Attack when he steps forward for his heavy palm. Deflect his charge 3 times to learn Bell Ram Charge.",
  "calls": [

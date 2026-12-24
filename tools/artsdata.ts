@@ -9,7 +9,9 @@ import { TERMS } from './terms';
 
 export interface Turn { title: string; does: string }
 /** Whom a blow hits (`target`), where (`area`), and when its damage is reached (`per`). Every enemy hit takes the full damage. */
-export interface Hits { target: 'Single target' | 'Multi-target' | 'AoE' | 'Single target + AoE' | 'Copy' | 'No damage'; area: string; per: string }
+export interface Hits { target: 'Single target' | 'Multi-target' | 'AoE' | 'Single target + AoE' | 'Copy' | 'No damage'; area: string; per: string;
+  /** The one line on the screen beside the key: what it does, with a number. */
+  hint: string }
 export interface Skill extends Hits {
   id: string; title: string; han: string; verb: string; does: string; home: string; kind: string; use: string; qi: number; time: number; hit: number; reach: number;
   damage: number; poise: number; asks: string; state: string; when: string; turns: [Turn, Turn]; clips: number; work: string;
@@ -65,9 +67,12 @@ export function lessons(s: Style): Lesson[] {
 }
 export const stepsOf = (s: Style) => lessons(s).reduce((n, l) => n + l.steps, 0);
 
-/** Worth of a skill on one foe, and what free cuts would bring in the same time. */
+/**
+ * Worth of a skill on one enemy, and what it has to reach. Free cuts bring 60 in a second (measured in Unreal: 41 damage and as much balance damage, which counts half).
+ * A skill has to bring a quarter more, or nobody has a reason to press it. phish, 2026-12-24: "feels a bit pointless when base atk so much damage".
+ */
 export const worth = (k: { damage: number; poise: number }) => k.damage + k.poise / 2;
-export const floorOf = (k: { time: number; qi: number }) => 60 * k.time + 0.5 * k.qi;
+export const floorOf = (k: { time: number; qi: number }) => 75 * k.time + 0.5 * k.qi;
 
 type Row = { Name: string } & Record<string, string | number | boolean>;
 function csv(rows: Row[]) {
@@ -87,10 +92,10 @@ export function artsTables(): Record<string, string> {
       SmallSkills: s.small.skills.map((k) => `${s.id}_${k}`).join(' '), SmallFinisher: `${s.id}_${s.small.finisher}`, GuessBoss: s.boss, GuessBand: s.band,
     }))),
     'skills.csv': csv(of((s) => s.skills.map((k) => ({
-      Name: `${s.id}_${k.id}`, Style: s.id, Han: k.han, Title: k.title, Verb: k.verb, Does: k.does, Target: k.target, Area: k.area, DamagePer: k.per, When: k.when, AtHome: k.home, Shape: k.kind, Press: k.use, Qi: k.qi, Time: k.time, Hit: k.hit, Reach: k.reach, Damage: k.damage, Poise: k.poise,
+      Name: `${s.id}_${k.id}`, Style: s.id, Han: k.han, Title: k.title, Verb: k.verb, Does: k.does, Hint: k.hint, Target: k.target, Area: k.area, DamagePer: k.per, When: k.when, AtHome: k.home, Shape: k.kind, Press: k.use, Qi: k.qi, Time: k.time, Hit: k.hit, Reach: k.reach, Damage: k.damage, Poise: k.poise,
       Asks: k.asks, State: k.state, TurnA: k.turns[0].title, TurnADoes: k.turns[0].does, TurnB: k.turns[1].title, TurnBDoes: k.turns[1].does, Clips: k.clips, Work: k.work,
     })))),
-    'finishers.csv': csv(of((s) => s.finishers.map((f) => ({ Name: `${s.id}_${f.id}`, Style: s.id, Han: f.han, Title: f.title, Does: f.does, Target: f.target, Area: f.area, DamagePer: f.per, Time: f.time, Damage: f.damage, Poise: f.poise, Silhouette: f.silhouette, Clips: f.clips, Work: f.work })))),
+    'finishers.csv': csv(of((s) => s.finishers.map((f) => ({ Name: `${s.id}_${f.id}`, Style: s.id, Han: f.han, Title: f.title, Does: f.does, Hint: f.hint, Target: f.target, Area: f.area, DamagePer: f.per, Time: f.time, Damage: f.damage, Poise: f.poise, Silhouette: f.silhouette, Clips: f.clips, Work: f.work })))),
     'habits.csv': csv(of((s) => (['footwork', 'inner', 'whole'] as const).map((kind) => ({ Name: `${s.id}_${kind}`, Style: s.id, Kind: kind, Han: s[kind].han, Title: s[kind].title, Does: s[kind].does })))),
     'meetings.csv': csv(of((s) => s.meetings.map((m, i) => ({ Name: `${s.id}_meeting${i + 1}`, Style: s.id, With: m.with, Title: m.title, Does: m.does })))),
     'lessons.csv': csv(of((s) => lessons(s).map((l, i) => ({ Name: `${s.id}_${i + 1}`, Style: s.id, Order: i + 1, Kind: l.kind, Teaches: l.id.startsWith(`${s.id}_`) ? l.id : `${s.id}_${l.id}`, Title: l.title, Steps: l.steps })))),
