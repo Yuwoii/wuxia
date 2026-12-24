@@ -1,9 +1,9 @@
 Name,Han,Title,From,FromHan,Tier,After,Gives,Text,Lines
-"paper","素紙","Heavenly Blank Paper","Abbot Suchen","素塵上人",5,"a rematch in the valley, painted at the fifth tier or deeper","hp=1.06","+6% health","Your cultivation has grown, young hero. I am no longer your match.
-For forty years I guarded this sheet of paper and let no one write on it. I was wrong. Take it. Use it to finish the mountain."
-"soot","燈煙","Nine Nights Soot","Song Wan","宋晚",7,"a rematch in the gorge, painted at the seventh tier or deeper","qi=1.1","+10% qi","I slept for three days, and then I swept the tower. This soot is from the nine nights when the lamps were dark.
-My father says that the finest ink is made from it. Please take it. I want to see what you paint."
-"stone","舊硯","Ancient Inkstone","Mo Lin","莫臨",9,"a rematch on the ink stick, painted at the ninth tier or deeper","insight=1.08","+8% insight","You used a move that I had never seen, and I did not copy it. I only watched.
-This inkstone served the painter himself. I ground ink on it for forty years, for other people's pictures. Now it should serve yours."
-"brush","扁擔","Carrying Pole Brush","Young Tao","小陶",10,"the storm of Nine Turns, with the other three in hand","blade=1.05 art=1.05","+5% blade and techniques","You are back! Bad news first. Your old pole split under a load of salt.
-So I cut the good half down and tied goat hair to it. Elder Wen says that it is a fine brush. Go and finish that mountain, my friend."
+"paper","白鱗","White Scale","Abbot Suchen","素塵上人",5,"a rematch in the valley, reclaimed at the fifth tier or deeper","hp=1.06","+6% health","Your cultivation has grown, young hero. I am no longer your match.
+I hid this scale for sixty years. The White opens before whoever carries it. Ask Wen where I got it."
+"soot","長明燈","Ever-Burning Lamp","Song Wan","宋晚",7,"a rematch in the gorge, reclaimed at the seventh tier or deeper","qi=1.1","+10% qi","I slept for three days, and then I swept the tower. I found this lamp behind the oil jars.
+My father says that it has never gone out, not even in the White. Please take it. It is dark where you are going."
+"stone","真本","True Page","Mo Lin","莫臨",9,"a rematch on the Black Rock, reclaimed at the ninth tier or deeper","insight=1.08","+8% insight","You used a move that I had never seen, and I did not copy it. I only watched.
+I have compared the ink on both chronicles. This is the page that was written first. Show it to Elder Wen."
+"brush","扁擔","Mended Carrying Pole","Young Tao","小陶",10,"the storm of Nine Turns, with the other three in hand","blade=1.05 art=1.05","+5% blade and techniques","You are back! Bad news first. Your old pole split under the load.
+So I had the smith put iron round it. It will hold now. We have something heavy to carry up that mountain, my friend."

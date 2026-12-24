@@ -11,8 +11,10 @@ function read(file: string) {
   return lines.map((line) => Object.fromEntries(line.map((x, i) => [head[i], x])));
 }
 /** Minutes for one of each, done for the first time. A style: find its door, pass its trial, first lessons in three skills, earn the finisher.
- *  The column says 0.7 at every tier with a door (docs/ARTS.md), because a typical player takes about two of three. */
-const EACH = { Styles: 56, Pockets: 8, Duels: 5, Storms: 4, Loads: 5, Road: 6, Scroll: 50, Fate: 10 };
+ *  The column says 0.7 at every tier with a door (docs/ARTS.md), because a typical player takes about two of three.
+ *  Blood is already in minutes: 4 for an awakening, and 0.7 of the minutes of a find (docs/data/blood/legacies.csv), for the same reason.
+ *  Up to tier 9 a find stands in place of a pocket, so 0.7 of a pocket is gone there. */
+const EACH = { Styles: 56, Pockets: 8, Duels: 5, Storms: 4, Loads: 5, Road: 6, Scroll: 50, Fate: 10, Blood: 1 };
 /** Lessons that plain fighting teaches a person in a minute. */
 const PACE = 110;
 

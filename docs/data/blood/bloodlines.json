@@ -1,0 +1,2929 @@
+{
+ "stages": [
+  {
+   "level": 1,
+   "title": "First Awakening",
+   "tier": 2
+  },
+  {
+   "level": 2,
+   "title": "First Refinement",
+   "tier": 3
+  },
+  {
+   "level": 3,
+   "title": "Small Completion",
+   "tier": 4
+  },
+  {
+   "level": 4,
+   "title": "Second Refinement",
+   "tier": 6
+  },
+  {
+   "level": 5,
+   "title": "Great Completion",
+   "tier": 7
+  },
+  {
+   "level": 6,
+   "title": "Third Refinement",
+   "tier": 8
+  },
+  {
+   "level": 7,
+   "title": "Perfection",
+   "tier": 10
+  },
+  {
+   "level": 8,
+   "title": "Fourth Refinement",
+   "tier": 13
+  },
+  {
+   "level": 9,
+   "title": "Divine Manifestation",
+   "tier": 16
+  }
+ ],
+ "bloodlines": [
+  {
+   "id": "cold_yin",
+   "title": "Cold Yin Physique",
+   "han": "玄陰之體",
+   "wave": 1,
+   "standard": true,
+   "asks": "Cut",
+   "about": "Their ancestor slept a winter in a cave of black ice and came out alive. Every few generations a child is born whose hands frost a teacup. Without training, most of them freeze before they are twenty.",
+   "price": "Each cut that lands adds 7 to your own cold. At 100 you are frozen for 0.8 s and lose 12% health.",
+   "look": [
+    "White frost creeps up your blade and your breath smokes.",
+    "White lashes, one white lock of hair, dark veins at the wrist.",
+    "Hair white to the tips. Snow does not melt on your shoulders."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Cold Yin Sword Qi",
+     "han": "玄陰劍氣",
+     "does": "Your cuts chill. 50 chill: 50% slower. 100 chill: frozen, Stun 1.3 s. A skill, a deflect or a Last Stroke releases your own cold around you.",
+     "hits": "AoE",
+     "area": "4.5 m radius",
+     "damage": 27,
+     "balance": 0,
+     "numbers": {
+      "chill_common": 26,
+      "chill_elite": 16,
+      "own_cold": 7,
+      "slow_from": 50,
+      "slow": 0.5,
+      "slow_elite": 0.2,
+      "frozen_s": 1.3,
+      "elite_frozen_balance": 40,
+      "least_release": 20,
+      "damage_per_cold": 0.27,
+      "great_from": 80,
+      "great_factor": 1.4,
+      "self_frozen_s": 0.8,
+      "self_health": 0.12
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Frost Covers the Fields",
+       "han": "霜覆四野",
+       "does": "Release: 7 m radius, 67% damage.",
+       "numbers": {
+        "radius_m": 7,
+        "damage": 0.67
+       }
+      },
+      {
+       "title": "Bone Piercing Frost Finger",
+       "han": "透骨寒指",
+       "does": "Release becomes Single target: 8 m range, 150% damage.",
+       "numbers": {
+        "reach_m": 8,
+        "damage": 1.5
+       }
+      }
+     ],
+     "deed": "Release 80 cold or more with a skill, a deflect and a Last Stroke."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Ice Corpse Strike",
+     "han": "冰屍擊",
+     "does": "Cut a frozen enemy: Knockback 6 m. It hits everyone on its way and adds 50 chill to them. Elites stay and lose 3x balance.",
+     "hits": "AoE",
+     "area": "6 m line",
+     "damage": 12,
+     "balance": 0,
+     "numbers": {
+      "knockback_m": 6,
+      "chill": 50,
+      "elite_balance": 30,
+      "elite_again_s": 8
+     },
+     "sight": "A spring behind the wayhouse, colder than ice. You hold your sword arm in it.",
+     "burden": "For 2 fights your cold never falls below 40.",
+     "deed": "With 80 cold or more, knock a frozen enemy into another."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Linked Ice Corpses",
+       "han": "連環冰屍",
+       "does": "Knockback 10 m. Enemies it hits are carried along.",
+       "numbers": {
+        "knockback_m": 10
+       }
+      },
+      {
+       "title": "Standing Ice Corpse",
+       "han": "冰屍不倒",
+       "does": "Frozen enemies you do not cut stay frozen for 3 s and block 2 attacks aimed at you.",
+       "numbers": {
+        "frozen_s": 3,
+        "blocks": 2
+       }
+      }
+     ],
+     "deed": "Knock 4 kinds of frozen enemy into another."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Winter Cicada Sheds Its Shell",
+     "han": "寒蟬脫殼",
+     "does": "If an attack hits you while you are frozen, you take no damage and the ice bursts. Deflects now release your cold only from 80 up.",
+     "hits": "AoE",
+     "area": "4.5 m radius",
+     "damage": 60,
+     "balance": 40,
+     "numbers": {
+      "deflect_release_from": 80,
+      "again_s": 12
+     },
+     "sight": "The ice cellar below the Black Pool Academy. You sleep in it for one night.",
+     "burden": "For 3 fights you are frozen at 70 cold instead of 100.",
+     "deed": "Let an enemy break the ice around you."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Cold Returns to the Veins",
+       "han": "寒氣歸脈",
+       "does": "No burst. You keep 60 cold, and your next cut releases it.",
+       "numbers": {
+        "kept": 60
+       }
+      },
+      {
+       "title": "Cold Poison Backlash",
+       "han": "寒毒反噬",
+       "does": "No burst. The attacker is frozen instead. Elites: 20% slower for 4 s.",
+       "numbers": {
+        "elite_slow_s": 4
+       }
+      }
+     ],
+     "deed": "Let the ice take a light attack, a heavy attack and an arrow."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Extreme Yin Unsealed",
+     "han": "極陰解封",
+     "does": "At 100 cold you are not frozen at once. For 3 s each cut freezes common enemies, and a release deals 180% damage. Too late: you are frozen and lose 24% health.",
+     "hits": "AoE",
+     "area": "4.5 m radius",
+     "damage": 49,
+     "balance": 0,
+     "numbers": {
+      "lasts_s": 3,
+      "release": 1.8,
+      "elite_chill": 34,
+      "self_health": 0.24
+     },
+     "sight": "A mountain lake whose north shore never sees the sun. You drink from it.",
+     "burden": "For 3 fights your cold rises 2x as fast.",
+     "deed": "Release your cold in the last 0.5 s, 3 times in one fight."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Life Burning Frost",
+       "han": "燃命寒霜",
+       "does": "Lasts 5 s, but each cut costs 1% health.",
+       "numbers": {
+        "lasts_s": 5,
+        "health": 0.01
+       }
+      },
+      {
+       "title": "Yin Gives Birth to Yang",
+       "han": "陰極生陽",
+       "does": "Lasts 2 s, then releases by itself at 140% damage. You are never frozen by it.",
+       "numbers": {
+        "lasts_s": 2,
+        "release": 1.4
+       }
+      }
+     ],
+     "deed": "Defeat 3 elites without being frozen."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Solitary Moon, Eternal Night",
+     "han": "孤月永夜",
+     "does": "Once per fight, a Last Stroke with 80 cold or more freezes common enemies for 2 s and stops arrows in the air. Elites are 20% slower for 4 s.",
+     "hits": "AoE",
+     "area": "12 m radius",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "frozen_s": 2,
+      "elite_slow_s": 4,
+      "arrows_s": 2,
+      "cold_after": 0
+     },
+     "sight": "A frozen waterfall on the longest night of the year. You sit there until dawn.",
+     "burden": "For 3 fights each release costs you 4% health.",
+     "deed": "End a fight with elites with a Last Stroke at 100 cold."
+    }
+   ]
+  },
+  {
+   "id": "noon",
+   "title": "Zenith Sun Bloodline",
+   "han": "正陽血脈",
+   "wave": 1,
+   "standard": true,
+   "asks": "Get hurt, then attack",
+   "about": "They say the first of this line swallowed a pill meant for an immortal and burned for seven days. His descendants bleed light. Physicians hate to treat them, because medicine hardly works.",
+   "price": "Herbs heal you for 60%. A second wound puts out the glow of the first.",
+   "look": [
+    "The edges of your wounds shine as if there were a lamp inside.",
+    "When you are hurt, light shows through your whole body and the bones stand dark in it.",
+    "Bleached hair. You throw two shadows."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Sunlit Wound Art",
+     "han": "日照金瘡",
+     "does": "35% of a wound glows for 5 s. Each cut that lands heals up to 4% health from the glow. After 5 s the rest is lost.",
+     "hits": "",
+     "area": "",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "glow": 0.35,
+      "glow_s": 5,
+      "heal_per_cut": 0.04,
+      "herbs": 0.6
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Setting Sun Breath",
+       "han": "夕陽息",
+       "does": "Glows for 9 s. Each cut heals up to 2%.",
+       "numbers": {
+        "glow_s": 9,
+        "heal_per_cut": 0.02
+       }
+      },
+      {
+       "title": "Rising Sun Breath",
+       "han": "朝陽息",
+       "does": "Glows for 3 s. Each cut heals up to 8%.",
+       "numbers": {
+        "glow_s": 3,
+        "heal_per_cut": 0.08
+       }
+      }
+     ],
+     "deed": "Heal a whole glow against 4 kinds of enemy."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "White Rainbow Pierces the Sun",
+     "han": "白虹貫日",
+     "does": "Use a skill while you glow to fire the glow as a ray at whoever wounded you. The bigger the glow, the more damage. It heals nothing after that.",
+     "hits": "Single target",
+     "area": "12 m range",
+     "damage": 55,
+     "balance": 44,
+     "numbers": {
+      "damage_per_percent": 5,
+      "most_damage": 55,
+      "balance_share": 0.8,
+      "reach_m": 12
+     },
+     "sight": "The bronze sun mirror above the gorge. You stand in its light at noon.",
+     "burden": "For 2 fights your glow lasts only 2 s.",
+     "deed": "Defeat the enemy who wounded you with the ray."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Army Piercing Rainbow",
+       "han": "貫軍虹",
+       "does": "Becomes AoE: 12 m line, 67% damage.",
+       "numbers": {
+        "damage": 0.67
+       }
+      },
+      {
+       "title": "Blinding Sun Finger",
+       "han": "眩日指",
+       "does": "50% damage, 2x balance damage.",
+       "numbers": {
+        "damage": 0.5,
+        "balance": 2
+       }
+      }
+     ],
+     "deed": "Hit 4 kinds of enemy with the ray, one of them an archer."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Shadow Nailing Art",
+     "han": "釘影術",
+     "does": "Heal a whole glow before it fades to nail enemies to their shadows: Root 2 s. Elites: Root 1 s.",
+     "hits": "AoE",
+     "area": "6 m radius",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "least_wound": 0.05,
+      "root_s": 2,
+      "elite_root_s": 1,
+      "again_s": 10
+     },
+     "sight": "A dry well below the White Void Temple. Once a year the noon sun reaches its floor.",
+     "burden": "For 3 fights each glow you fail to heal costs you a Root of 1 s.",
+     "deed": "Heal a whole glow while you are rooted."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Shadow Nail Prison",
+       "han": "釘影獄",
+       "does": "3.5 m radius, Root 4 s.",
+       "numbers": {
+        "radius_m": 3.5,
+        "root_s": 4
+       }
+      },
+      {
+       "title": "Soul Fixing Sun Nail",
+       "han": "定魂日釘",
+       "does": "Becomes Single target: only the enemy who wounded you. It loses 4.5x balance when the Root ends.",
+       "numbers": {
+        "balance": 45
+       }
+      }
+     ],
+     "deed": "Root 4 kinds of enemy, one of them during a charge."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Twin Suns Rise Together",
+     "han": "雙日同升",
+     "does": "Two wounds can glow at once. While both glow, cuts 3 and 5 send out a wave of light.",
+     "hits": "AoE",
+     "area": "5 m line",
+     "damage": 17,
+     "balance": 20,
+     "numbers": {
+      "glows": 2,
+      "reach_m": 5,
+      "share": 0.5
+     },
+     "sight": "A snowfield above the clouds, where two suns rise on cold mornings.",
+     "burden": "For 3 fights your first glow cannot be healed until a second one burns.",
+     "deed": "Heal two glows completely before a third wound."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Flying Sun Slash",
+       "han": "飛日斬",
+       "does": "Every cut sends out a wave, 2.5 m long.",
+       "numbers": {
+        "reach_m": 2.5
+       }
+      },
+      {
+       "title": "Twin Rainbow Strike",
+       "han": "雙虹擊",
+       "does": "A skill fires both glows at once, each at the enemy who caused it.",
+       "numbers": {
+        "rays": 2
+       }
+      }
+     ],
+     "deed": "Heal two glows at once against 3 kinds of enemy."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Sword Turns Back the Sun",
+     "han": "揮劍返日",
+     "does": "Once per fight, a Last Stroke while you glow turns all wounds of the last 10 s into one glow, up to 35% health. It lasts 8 s.",
+     "hits": "",
+     "area": "",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "looks_back_s": 10,
+      "lasts_s": 8,
+      "most": 0.35
+     },
+     "sight": "An old battlefield where the afternoon light never moves.",
+     "burden": "For 3 fights no wound glows for the first 15 s. Then all glow at once.",
+     "deed": "Heal 50% of them, then use a Last Stroke on an elite."
+    }
+   ]
+  },
+  {
+   "id": "chime",
+   "title": "Chime Stone Body",
+   "han": "鳴磬之體",
+   "wave": 1,
+   "standard": true,
+   "asks": "Deflect",
+   "about": "The bone of this family rings when struck, like the stone chimes in the old temples. Court musicians once paid for a single finger. A trained fighter of the line hears a blow before it lands.",
+   "price": "A blocked attack or a wound removes 1 note. Notes fade 12 s after the last one.",
+   "look": [
+    "A thin line of light runs along the bones of your sword arm, one for each note.",
+    "Skin like black stone with white veins at the collarbone.",
+    "White veins up to the eyes. Water near you stands in rings."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Five Note Resonance",
+     "han": "五音共鳴",
+     "does": "Each deflect or last-moment dodge adds 1 note, up to 5. A skill or a Last Stroke plays them all. The nearest enemy takes full damage, others 50%.",
+     "hits": "AoE",
+     "area": "7 m radius",
+     "damage": 70,
+     "balance": 25,
+     "numbers": {
+      "notes_most": 5,
+      "fade_s": 12,
+      "damage_1": 10,
+      "damage_2": 22,
+      "damage_3": 36,
+      "damage_4": 52,
+      "damage_5": 70,
+      "balance_per_note": 5,
+      "others": 0.5
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Heart Breaking Note",
+       "han": "碎心音",
+       "does": "Becomes Single target: 133% damage.",
+       "numbers": {
+        "damage": 1.33
+       }
+      },
+      {
+       "title": "Resonance Fills the Hall",
+       "han": "滿堂共鳴",
+       "does": "Every enemy in the area takes 67% damage.",
+       "numbers": {
+        "damage": 0.67
+       }
+      }
+     ],
+     "deed": "Play 3, 4 and 5 notes in different fights."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Echo of the Empty Valley",
+     "han": "空谷回音",
+     "does": "Deflect or dodge within 3 s after playing: the same notes sound again at 50% damage. Once each time you play.",
+     "hits": "AoE",
+     "area": "7 m radius",
+     "damage": 35,
+     "balance": 12,
+     "numbers": {
+      "within_s": 3,
+      "share": 0.5
+     },
+     "sight": "A cracked chime stone behind the Black Pool Academy, as tall as a door.",
+     "burden": "For 2 fights your notes fade after 5 s.",
+     "deed": "Play 3 notes or more and deflect before the sound ends."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Echo Circles the Beams",
+       "han": "餘音繞梁",
+       "does": "The echo hits the other enemies for 100% and the nearest for 50%.",
+       "numbers": {
+        "others": 1
+       }
+      },
+      {
+       "title": "Undying Echo",
+       "han": "不絕之音",
+       "does": "Only 1.5 s, but the echo deals 100% damage.",
+       "numbers": {
+        "within_s": 1.5,
+        "share": 1
+       }
+      }
+     ],
+     "deed": "Use the echo against 4 kinds of enemy."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Ten Thousand Sounds Fall Silent",
+     "han": "萬籟俱寂",
+     "does": "Block with 5 notes: the attack deals no damage, all notes are used up, and light enemies nearby suffer Interrupt. Elites lose 2.5x balance.",
+     "hits": "AoE",
+     "area": "7 m radius",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "elite_balance": 25,
+      "again_s": 10
+     },
+     "sight": "The great bell of Lantern Town. You stand inside it for 108 strokes.",
+     "burden": "For 3 fights your notes make no sound and show no light.",
+     "deed": "Block a heavy attack with 5 notes."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Hidden Note Art",
+       "han": "藏音訣",
+       "does": "No Interrupt, but 2 notes stay.",
+       "numbers": {
+        "kept": 2
+       }
+      },
+      {
+       "title": "Skull Ringing Stone",
+       "han": "震顱磬",
+       "does": "Only the attacker is hit. A common enemy has to Kneel, an elite loses 5x balance.",
+       "numbers": {
+        "elite_balance": 50
+       }
+      }
+     ],
+     "deed": "Block 3 kinds of heavy attack this way."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Heavenly True Note",
+     "han": "天籟真音",
+     "does": "Deflect in the last 0.12 s for a true note. It counts as 2, and wounds and blocked attacks cannot remove it.",
+     "hits": "",
+     "area": "",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "window_s": 0.12,
+      "counts": 2,
+      "most": 8,
+      "damage_6": 84,
+      "damage_7": 97,
+      "damage_8": 110
+     },
+     "sight": "A quarry of black chime stone where the wind never stops.",
+     "burden": "For 3 fights only true notes count.",
+     "deed": "Play 3 true notes at once."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Discerning Ear Art",
+       "han": "辨音訣",
+       "does": "The window is 0.18 s. A true note counts as 1.5.",
+       "numbers": {
+        "window_s": 0.18,
+        "counts": 1.5
+       }
+      },
+      {
+       "title": "Clear Note Above the Clouds",
+       "han": "雲外清音",
+       "does": "Every deflect in the air gives a true note.",
+       "numbers": {}
+      }
+     ],
+     "deed": "Get true notes from 5 kinds of attack."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Sixteen Heavenly Chimes",
+     "han": "十六天磬",
+     "does": "Once per fight, a Last Stroke with 5 notes hangs sixteen stones in the sky. For 8 s each deflect or dodge plays your notes at 50% damage without using them.",
+     "hits": "AoE",
+     "area": "12 m radius",
+     "damage": 35,
+     "balance": 12,
+     "numbers": {
+      "lasts_s": 8,
+      "share": 0.5,
+      "least_between_s": 0.8
+     },
+     "sight": "An empty music hall with a rack of sixteen stones. One is missing.",
+     "burden": "For 3 fights your 5th note costs 4% health unless you play within 2 s.",
+     "deed": "Use a Last Stroke on an elite within those 2 s."
+    }
+   ]
+  },
+  {
+   "id": "ink_blood",
+   "title": "Severed Shadow Physique",
+   "han": "離影之體",
+   "wave": 1,
+   "standard": true,
+   "asks": "Dodge late",
+   "about": "An ancestor cut off his own shadow to escape a ghost, and it followed him home as a servant. The family keeps no mirrors. On moonless nights their shadows walk about the house.",
+   "price": "A shadow holds 5% of your health for 5 s. Walk through it to take that back. If an enemy strikes it, the health is lost.",
+   "look": [
+    "Your shadow is too dark and moves a moment after you.",
+    "Black fingertips. Your shadow turns its head by itself.",
+    "Your left hand is black to the elbow. At rest you have no shadow."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Shadow Splitting Art",
+     "han": "分影術",
+     "does": "Dodge an attack to leave a shadow that makes 2 cuts at 35% damage. Dodge at the last moment and it finishes your whole combo.",
+     "hits": "AoE",
+     "area": "4 m radius",
+     "damage": 4,
+     "balance": 4,
+     "numbers": {
+      "lasts_s": 5,
+      "holds": 0.05,
+      "cuts": 2,
+      "share": 0.35,
+      "none_below_health": 0.2,
+      "again_s": 2.5
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Standing Shadow Guard",
+       "han": "立影守",
+       "does": "The shadow stays where you left it and attacks everyone in reach.",
+       "numbers": {}
+      },
+      {
+       "title": "Enemy Hunting Shadow",
+       "han": "獵影",
+       "does": "Becomes Single target: the shadow follows the attacker up to 8 m, 75% damage.",
+       "numbers": {
+        "reach_m": 8,
+        "share": 0.26
+       }
+      }
+     ],
+     "deed": "Leave a shadow after cut 1, 2, 3 and 4."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Shadow Returning Slash",
+     "han": "歸影斬",
+     "does": "Walk through your shadow while it still attacks. Your next cut deals 50% of the damage of all cuts it had left.",
+     "hits": "Single target",
+     "area": "3 m range",
+     "damage": 34,
+     "balance": 38,
+     "numbers": {
+      "share": 0.5,
+      "within_s": 2
+     },
+     "sight": "The last cup of black wine in the Black Pool Academy. You drink it.",
+     "burden": "For 2 fights the shadow attacks whoever is nearest, even you.",
+     "deed": "Walk through your shadow and hit an enemy with the next cut."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Shadow Wheel Slash",
+       "han": "影輪斬",
+       "does": "Becomes AoE: 4 m radius, 67% damage.",
+       "numbers": {
+        "radius_m": 4,
+        "damage": 0.67
+       }
+      },
+      {
+       "title": "Shadow Gathering Thrust",
+       "han": "聚影刺",
+       "does": "50% damage, 2x balance damage.",
+       "numbers": {
+        "damage": 0.5,
+        "balance": 2
+       }
+      }
+     ],
+     "deed": "Take in 1, 2, 3 and 4 cuts in different fights."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Shadow Devours Its Master",
+     "han": "影噬其主",
+     "does": "Enemies mistake your shadow for you. Whoever strikes it takes the damage of its own attack. Cut that enemy within 3 s to get your 5% health back.",
+     "hits": "Single target",
+     "area": "",
+     "damage": 60,
+     "balance": 40,
+     "numbers": {
+      "most_damage": 60,
+      "within_s": 3,
+      "elite_again_s": 12
+     },
+     "sight": "The top floor of the Unlit Tower. You light one lamp and turn around.",
+     "burden": "For 3 fights enemies who strike your own shadow on the ground hurt you for 4%.",
+     "deed": "Let 2 enemies strike your shadow in one fight."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Kill With a Borrowed Shadow",
+       "han": "借影殺人",
+       "does": "The damage goes to the enemy nearest to the attacker, at 150%.",
+       "numbers": {
+        "share": 1.5
+       }
+      },
+      {
+       "title": "Vengeful Shadow Curse",
+       "han": "怨影咒",
+       "does": "The attacker takes 50% again after 3 s.",
+       "numbers": {
+        "again": 0.5,
+        "after_s": 3
+       }
+      }
+     ],
+     "deed": "Let 4 kinds of enemy strike your shadow."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Twin Shadows, One Sword",
+     "han": "雙影一劍",
+     "does": "A second shadow can stand beside the first. When you use a skill, both Dash 6 m to your target and cut once.",
+     "hits": "Single target",
+     "area": "6 m range",
+     "damage": 12,
+     "balance": 12,
+     "numbers": {
+      "shadows": 2,
+      "holds_each": 0.05
+     },
+     "sight": "A hall of portraits cut out of their frames.",
+     "burden": "For 3 fights your shadows do not attack. They follow you and take 3% health when they reach you.",
+     "deed": "Use a skill with 2 shadows standing."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Twin Swallow Shadows",
+       "han": "雙燕影",
+       "does": "Shadows hold only 2.5% health each.",
+       "numbers": {
+        "holds": 0.025
+       }
+      },
+      {
+       "title": "Shadow Before the Blade",
+       "han": "影先於劍",
+       "does": "The shadows cut before your skill hits and take 1x balance more.",
+       "numbers": {
+        "balance": 10
+       }
+      }
+     ],
+     "deed": "Use each of your 3 skills with 2 shadows standing."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Body and Shadow Reversed",
+     "han": "形影倒轉",
+     "does": "Once per fight, a Last Stroke leaves your body behind, Invincible. For 8 s you are the shadow: your cuts rise from the ground under any enemy in reach.",
+     "hits": "AoE",
+     "area": "12 m radius",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "lasts_s": 8,
+      "reach_m": 12,
+      "share": 1
+     },
+     "sight": "A white wall at sunset with the shadow of a man, and no man.",
+     "burden": "For 3 fights your cuts land 0.25 s late.",
+     "deed": "Use a Last Stroke on a kneeling elite."
+    }
+   ]
+  },
+  {
+   "id": "plain",
+   "title": "Nameless Bloodline",
+   "han": "無名血脈",
+   "wave": 1,
+   "standard": true,
+   "asks": "Leave one enemy alone",
+   "about": "No ancestor worth a story. Farmers, porters, a cook. Masters look at such a child once and send it home, and enemies make the same mistake.",
+   "price": "No bonus on an enemy you attack without pause.",
+   "look": [
+    "Nothing. Enemies look past you and lower their weapons a little.",
+    "A pale figure stands one step behind you when you hold still.",
+    "When you stand still, only an outline of you can be seen."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Breath Concealing Sword",
+     "han": "斂息劍",
+     "does": "An enemy you have not hit for 2.5 s forgets you. Your next cut on it is a hidden cut.",
+     "hits": "Single target",
+     "area": "",
+     "damage": 8,
+     "balance": 24,
+     "numbers": {
+      "wait_s": 2.5,
+      "between_s": 2
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Breath Stealing Cut",
+       "han": "奪息斬",
+       "does": "The hidden cut also Interrupts light attacks.",
+       "numbers": {}
+      },
+      {
+       "title": "Ten Paces, One Cut",
+       "han": "十步一斬",
+       "does": "The hidden cut carries you to the enemy: Dash up to 7 m.",
+       "numbers": {
+        "dash_m": 7
+       }
+      }
+     ],
+     "deed": "Land a hidden cut on 4 kinds of enemy."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Brushing Sleeves Step",
+     "han": "拂袖步",
+     "does": "Dodge close past an enemy and it forgets you at once. The same enemy only every 8 s.",
+     "hits": "Single target",
+     "area": "1 m range",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "touch_m": 1,
+      "again_s": 8
+     },
+     "sight": "A line of ghosts walks along the river at night. You walk with them.",
+     "burden": "For 2 fights your dodge carries you past nobody.",
+     "deed": "Dodge past 3 enemies in one fight without being hurt."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Mountain Leaning Shoulder",
+       "han": "貼山靠",
+       "does": "You push the enemy as you pass: Knockback 3 m into whoever stands there.",
+       "numbers": {
+        "knockback_m": 3
+       }
+      },
+      {
+       "title": "Twin Sleeve Step",
+       "han": "雙袖步",
+       "does": "Dodge past 2 enemies and both forget you. Your next hidden cut hits both.",
+       "numbers": {
+        "enemies": 2
+       }
+      }
+     ],
+     "deed": "Dodge past 4 kinds of enemy."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Blade of the Departed",
+     "han": "故人之刃",
+     "does": "A ghost you once helped cuts together with each hidden cut. You can wear 2 keepsakes, and both also work with hidden cuts.",
+     "hits": "Single target",
+     "area": "",
+     "damage": 7,
+     "balance": 8,
+     "numbers": {
+      "keepsakes": 2,
+      "share": 0.5
+     },
+     "sight": "A mass grave above the fields. You bury a hundred people in one night.",
+     "burden": "For 3 fights enemies need 6 s to forget you.",
+     "deed": "Land a hidden cut with 3 enemies within 6 m."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Spirit Guards the Body",
+       "han": "亡靈護體",
+       "does": "The ghost also cuts when you deflect an enemy that had forgotten you.",
+       "numbers": {}
+      },
+      {
+       "title": "Soul Sending Strike",
+       "han": "送魂擊",
+       "does": "The ghost also cuts with every Last Stroke and finisher.",
+       "numbers": {}
+      }
+     ],
+     "deed": "Use your keepsakes against 5 kinds of enemy."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Returning Souls Sword Formation",
+     "han": "歸魂劍陣",
+     "does": "Once per fight, after 3 hidden cuts without being hurt, the next one calls everyone you ever helped. Each strikes once.",
+     "hits": "Multi-target",
+     "area": "9 m radius",
+     "damage": 120,
+     "balance": 90,
+     "numbers": {
+      "cuts": 3,
+      "least": 3,
+      "most": 11
+     },
+     "sight": "An old drain below the Black Pool Academy, full of lost letters.",
+     "burden": "For 3 fights you cannot dodge for 0.8 s after a hidden cut.",
+     "deed": "Land 3 hidden cuts in one fight without being hurt."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Hundred Souls, One Blade",
+       "han": "百魂一刃",
+       "does": "All of them strike the enemy you cut.",
+       "numbers": {}
+      },
+      {
+       "title": "Souls Strike Eight Ways",
+       "han": "魂擊八方",
+       "does": "Each strikes a different enemy for 133% damage.",
+       "numbers": {
+        "damage": 1.33
+       }
+      }
+     ],
+     "deed": "Call them against 3 kinds of elite."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Man and Sword Forgotten",
+     "han": "人劍俱忘",
+     "does": "Once per fight, lower your sword and stand unhurt for 3 s. Every enemy forgets you, and your next cut is a hidden cut on all it hits.",
+     "hits": "AoE",
+     "area": "cut range",
+     "damage": 8,
+     "balance": 24,
+     "numbers": {
+      "stand_s": 3,
+      "range_m": 20
+     },
+     "sight": "You sit at the edge of a village asleep in the White until you forget your name.",
+     "burden": "For 3 fights your keepsakes do not work.",
+     "deed": "Let an elite forget you 2 times in one fight."
+    }
+   ]
+  },
+  {
+   "id": "thunder",
+   "title": "Tribulation Thunder Bloodline",
+   "han": "劫雷血脈",
+   "wave": 1,
+   "standard": false,
+   "asks": "Deflect, then step into the bolt",
+   "about": "Gao Yue was a thatcher who caught lightning so that it would not hit the straw roofs of his village. He did it for thirty years. The bolt that killed him is still in his fist.",
+   "price": "Each bolt you catch costs 1% health. Keep it longer than 8 s and it costs 8%.",
+   "look": [
+    "A white scar like a fern from palm to elbow. It glows while you hold a bolt.",
+    "The fern covers your shoulder and heart. Loose hair lifts.",
+    "One branching scar from palm to sole. Rain stops a finger above your skin."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Bare Hands Catch Thunder",
+     "han": "空手接雷",
+     "does": "Every 2nd deflect or last-moment dodge calls lightning 2 m beside you. Step into it to catch it. Your next cut releases it and it jumps to 1 more enemy for 50%.",
+     "hits": "Multi-target",
+     "area": "2 enemies",
+     "damage": 34,
+     "balance": 28,
+     "numbers": {
+      "answers": 2,
+      "falls_m": 2,
+      "warning_s": 1.1,
+      "catch_m": 2.2,
+      "health": 0.01,
+      "hold_s": 8,
+      "too_long_health": 0.08,
+      "jump_m": 6,
+      "jump_share": 0.5
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Leaping Thunder Serpent",
+       "han": "雷蛇奔走",
+       "does": "Jumps to 3 more enemies for 60%, 45% and 30%.",
+       "numbers": {
+        "jump_1": 0.6,
+        "jump_2": 0.45,
+        "jump_3": 0.3
+       }
+      },
+      {
+       "title": "Crown Splitting Thunder",
+       "han": "裂頂雷",
+       "does": "Becomes Single target: 150% damage.",
+       "numbers": {
+        "damage": 1.5
+       }
+      }
+     ],
+     "deed": "Hit 4 kinds of enemy with lightning."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Earth Splitting Thunder Stomp",
+     "han": "裂地雷踏",
+     "does": "Leap while you hold a bolt. Your landing drives it into the ground.",
+     "hits": "AoE",
+     "area": "4.5 m radius",
+     "damage": 28,
+     "balance": 45,
+     "numbers": {
+      "grows_to": 1.5,
+      "grows_in_s": 0.6
+     },
+     "sight": "Split Pine Hill in a storm. You catch 3 bolts of heaven.",
+     "burden": "For 2 fights a bolt you hold also strikes you when you land, for 2% health.",
+     "deed": "Land among 3 enemies with a bolt."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Earth Dragon Turns Over",
+       "han": "地龍翻身",
+       "does": "9 m radius, but only balance damage.",
+       "numbers": {
+        "radius_m": 9,
+        "damage": 0
+       }
+      },
+      {
+       "title": "Mountain Crushing Heel",
+       "han": "碎山踵",
+       "does": "2 m radius, 2x damage.",
+       "numbers": {
+        "radius_m": 2,
+        "damage": 2
+       }
+      }
+     ],
+     "deed": "Land a bolt on earth, on a roof, on a bridge and in shallow water."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Thunder Enters the Heart",
+     "han": "雷霆入心",
+     "does": "While you hold a bolt, every deflect or last-moment dodge calls another, up to 3. Only cut 5, a skill or a landing releases them, all at once. Damage shown for 3.",
+     "hits": "Single target",
+     "area": "",
+     "damage": 105,
+     "balance": 90,
+     "numbers": {
+      "bolts": 3,
+      "health_3rd": 0.02,
+      "damage_1": 34,
+      "damage_2": 66,
+      "damage_3": 105,
+      "balance_1": 28,
+      "balance_2": 56,
+      "balance_3": 90
+     },
+     "sight": "A bald hill, struck nine times on the same spot under a clear sky.",
+     "burden": "For 3 fights your heart stops every 10 s: Stun 0.5 s, announced 1 s before.",
+     "deed": "Catch a bolt in the moment your heart stops."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Endless Rolling Thunder",
+       "han": "連綿雷",
+       "does": "Becomes AoE: 6 m radius, 50% damage.",
+       "numbers": {
+        "radius_m": 6,
+        "damage": 0.5
+       }
+      },
+      {
+       "title": "Three Thunders as One",
+       "han": "三雷合一",
+       "does": "3 bolts at once: 125% damage. Fewer than 3: 75%.",
+       "numbers": {
+        "three": 1.25,
+        "fewer": 0.75
+       }
+      }
+     ],
+     "deed": "Hold 3 bolts in 3 different regions."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Thunder Returns to the Hand",
+     "han": "雷歸掌中",
+     "does": "1 s after you release it, the lightning flies back to you and hits every enemy in its way for 33%. Stand still to catch it again, without cost, at 60%.",
+     "hits": "AoE",
+     "area": "12 m line",
+     "damage": 11,
+     "balance": 9,
+     "numbers": {
+      "after_s": 1,
+      "share": 0.33,
+      "caught": 0.6
+     },
+     "sight": "A black needle of rock above a sea of fog. Lightning climbs it from below.",
+     "burden": "For 3 fights the returning bolt hurts you for 6% unless you dodge.",
+     "deed": "Let the returning bolt hit an elite and catch it."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Nine Bends Thunder",
+       "han": "九曲雷",
+       "does": "It returns through every enemy within 8 m for 33%.",
+       "numbers": {
+        "radius_m": 8,
+        "share": 0.33
+       }
+      },
+      {
+       "title": "Heaven Rising Thunder",
+       "han": "沖天雷",
+       "does": "It Launches light enemies on its way back.",
+       "numbers": {}
+      }
+     ],
+     "deed": "Catch bolts that passed through 1, 2 and 3 enemies."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Heaven Reaching Thunder Sword",
+     "han": "通天雷劍",
+     "does": "Once per fight, a Last Stroke while you hold a bolt keeps it in the sky. For 8 s it hangs from the clouds to your sword and every cut swings it.",
+     "hits": "AoE",
+     "area": "14 m line",
+     "damage": 16,
+     "balance": 14,
+     "numbers": {
+      "lasts_s": 8,
+      "width_m": 3,
+      "least_between_s": 0.5
+     },
+     "sight": "A plain where one bolt has hung in the air since the last tribulation of an immortal.",
+     "burden": "For 3 fights a bolt you hold costs 1% health per second.",
+     "deed": "Use a Last Stroke on an elite while you hold a bolt."
+    }
+   ]
+  },
+  {
+   "id": "sword_mark",
+   "title": "Sword Scar Body",
+   "han": "劍痕之體",
+   "wave": 2,
+   "standard": false,
+   "asks": "Miss on purpose",
+   "about": "When the White climbed the valley, seventeen swordsmen of the House of Yong ran up the cliff and cut at it until they fell. Their sword qi never left the rock. After rain the seventeen cuts still bleed light.",
+   "price": "Each open scar lowers the balance damage of your cuts by 10%.",
+   "look": [
+    "One straight white scar from wrist to elbow.",
+    "Seventeen lines run up your arm and over the throat.",
+    "One line from heel to hairline. The sky shows through it."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Lingering Sword Scar",
+     "han": "殘劍留痕",
+     "does": "A cut that hits nobody leaves a scar in the ground for 12 s. The first enemy to step on it takes 60% of that cut.",
+     "hits": "Single target",
+     "area": "the reach of the cut",
+     "damage": 10,
+     "balance": 13,
+     "numbers": {
+      "scars": 5,
+      "lasts_s": 12,
+      "opens_s": 0.3,
+      "damage": 0.6,
+      "balance": 0.8,
+      "enemy_within_m": 20
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Three Buried Swords",
+       "han": "三劍埋鋒",
+       "does": "Scars last until the fight ends, but only 3 at a time.",
+       "numbers": {
+        "scars": 3
+       }
+      },
+      {
+       "title": "Hungry Sword Qi",
+       "han": "噬血劍氣",
+       "does": "Scars strike any enemy within 2 m by themselves. 67% damage.",
+       "numbers": {
+        "near_m": 2,
+        "damage": 0.67
+       }
+      }
+     ],
+     "deed": "Hit 4 kinds of enemy with a scar, one of them during a charge."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Crossed Scars Sword Formation",
+     "han": "交痕劍陣",
+     "does": "Cross one scar with another. A common enemy that steps on the crossing has to Kneel.",
+     "hits": "Single target",
+     "area": "0.8 m radius",
+     "damage": 0,
+     "balance": 45,
+     "numbers": {
+      "crossings": 1,
+      "again_s": 8
+     },
+     "sight": "The gate board of the House of Yong with an old cut in it. You press your palm into it.",
+     "burden": "For 2 fights every miss costs 2% health.",
+     "deed": "Use a Last Stroke on an enemy who kneels on a crossing."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Sword Prison",
+       "han": "劍獄",
+       "does": "Root 2 s instead of Kneel.",
+       "numbers": {
+        "root_s": 2
+       }
+      },
+      {
+       "title": "Earth Cracking Cross",
+       "han": "裂地十字",
+       "does": "Becomes AoE: 3 m radius, 2.5x balance damage, no Kneel.",
+       "numbers": {
+        "radius_m": 3,
+        "balance": 25
+       }
+      }
+     ],
+     "deed": "Catch a charging enemy, an archer and 2 enemies at once on a crossing."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Buried Swords Rise",
+     "han": "埋劍出土",
+     "does": "Deflect or dodge at the last moment to raise every scar as a tall blade for 3 s. The blades stop arrows and light enemies.",
+     "hits": "AoE",
+     "area": "1 m around each scar",
+     "damage": 12,
+     "balance": 16,
+     "numbers": {
+      "height_m": 2.4,
+      "lasts_s": 3,
+      "share": 0.7,
+      "on_one": 2
+     },
+     "sight": "A split boulder in the tea terraces of Round Hills. The cut in it is still growing.",
+     "burden": "For 3 fights a blade that rises under you costs 5% health.",
+     "deed": "Raise 3 scars at once and hit 2 enemies."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Wall of Standing Swords",
+       "han": "劍牆",
+       "does": "The blades stay for 6 s, but deal 50% damage.",
+       "numbers": {
+        "lasts_s": 6,
+        "damage": 0.5
+       }
+      },
+      {
+       "title": "One Sword Answers the Call",
+       "han": "一劍應召",
+       "does": "Only the scar nearest to the attacker rises, for 2x damage. The others stay.",
+       "numbers": {
+        "damage": 2
+       }
+      }
+     ],
+     "deed": "Hit 3, 4 and 5 enemies with rising blades."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Scar Completing Slash",
+     "han": "續痕斬",
+     "does": "An enemy hit by a scar is marked for 6 s. Your next cut on it goes through it and everyone behind.",
+     "hits": "AoE",
+     "area": "9 m line",
+     "damage": 38,
+     "balance": 30,
+     "numbers": {
+      "marked_s": 6,
+      "behind": 0.7,
+      "again_s": 5
+     },
+     "sight": "The cut in the doorpost of Elder Wen. He made it the night he stayed behind.",
+     "burden": "For 3 fights every scar an enemy avoids costs you 2% health.",
+     "deed": "Hit 3 marked enemies in one fight."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Formless Completing Slash",
+       "han": "無式續痕",
+       "does": "The mark works for 2 cuts, at 60% damage each.",
+       "numbers": {
+        "cuts": 2,
+        "damage": 0.6
+       }
+      },
+      {
+       "title": "Three Breaths Execution",
+       "han": "三息絕殺",
+       "does": "You have only 3 s. 150% damage.",
+       "numbers": {
+        "within_s": 3,
+        "damage": 1.5
+       }
+      }
+     ],
+     "deed": "Hit 5 kinds of marked enemy."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Sword Scar Across the Heavens",
+     "han": "劍痕橫天",
+     "does": "Once per fight, a Last Stroke raises every scar you made in this fight at once, up to 10. An elite is hit by 6 at most.",
+     "hits": "AoE",
+     "area": "1 m around each scar",
+     "damage": 18,
+     "balance": 20,
+     "numbers": {
+      "scars": 10,
+      "on_one": 6
+     },
+     "sight": "The upper half of Seventeen Swords Cliff. You climb it and finish the cuts.",
+     "burden": "For 3 fights your scars also cut you, for 3% health.",
+     "deed": "Use a Last Stroke on an elite with 5 scars open."
+    }
+   ]
+  },
+  {
+   "id": "face",
+   "title": "Possessed Sword Arm",
+   "han": "附魂劍臂",
+   "wave": 2,
+   "standard": false,
+   "asks": "Fight cleanly",
+   "about": "Ping Yanqiu taught the sword at the House of Yong for forty years and died in the middle of a lesson. His spirit stayed in the training post. It enters the sword arm of anyone who practises badly in front of it.",
+   "price": "If you miss or are wounded, Master Ping stops helping until your next deflect or dodge.",
+   "look": [
+    "A sore with closed eyes on the inside of your sword arm.",
+    "An old face from wrist to elbow. The arm twitches when others fence badly.",
+    "The arm is black to the collarbone. A short old man stands behind you as a shade."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Dead Master's Sword",
+     "han": "亡師之劍",
+     "does": "Land 3 cuts without a miss or a wound: the arm adds a cut of its own.",
+     "hits": "Single target",
+     "area": "3.6 m range",
+     "damage": 12,
+     "balance": 13,
+     "numbers": {
+      "after": 3,
+      "forgets_s": 4
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Heart Piercing Sword",
+       "han": "穿心劍",
+       "does": "50% damage, 2x balance damage.",
+       "numbers": {
+        "damage": 0.5,
+        "balance": 2
+       }
+      },
+      {
+       "title": "Hall Sweeping Sword",
+       "han": "掃堂劍",
+       "does": "Becomes AoE: 4 m radius, 75% damage.",
+       "numbers": {
+        "radius_m": 4,
+        "damage": 0.75
+       }
+      }
+     ],
+     "deed": "Defeat 4 kinds of enemy with the added cut."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Intercepting Sword",
+     "han": "截擊劍",
+     "does": "Deflect during a combo: the added cut comes at once, and your combo goes on.",
+     "hits": "Single target",
+     "area": "3.6 m range",
+     "damage": 12,
+     "balance": 13,
+     "numbers": {
+      "again_s": 2.5
+     },
+     "sight": "The spring where swords are cooled. Master Ping demands a drink.",
+     "burden": "For 2 fights every 3rd cut comes 0.25 s late.",
+     "deed": "Land 3 late cuts right after an enemy has missed you."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Strike Later, Arrive First",
+       "han": "後發先至",
+       "does": "The cut waits for up to 2 s. Land 1 more cut first: 133% damage.",
+       "numbers": {
+        "wait_s": 2,
+        "damage": 1.33
+       }
+      },
+      {
+       "title": "Step Following Sword",
+       "han": "隨步劍",
+       "does": "Also after a last-moment dodge, at 67% damage.",
+       "numbers": {
+        "damage": 0.67
+       }
+      }
+     ],
+     "deed": "Intercept an archer, a heavy attack and an elite."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Sword Arm Fights Alone",
+     "han": "劍臂獨戰",
+     "does": "After a skill the arm fights alone for 3 s and makes 5 cuts, while you move freely.",
+     "hits": "Single target",
+     "area": "3 m range",
+     "damage": 6,
+     "balance": 6,
+     "numbers": {
+      "cuts": 5,
+      "lasts_s": 3,
+      "again_s": 8
+     },
+     "sight": "A tavern in the gorge with challenges scratched into the wall. He accepts them all.",
+     "burden": "For 3 fights the arm drags you 1.2 m toward an enemy every 5 s.",
+     "deed": "Avoid a heavy attack because the arm dragged you away."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Unbound Sword Arm",
+       "han": "脫縛劍臂",
+       "does": "5 s and 8 cuts, at 67% damage.",
+       "numbers": {
+        "cuts": 8,
+        "lasts_s": 5,
+        "damage": 0.67
+       }
+      },
+      {
+       "title": "Flying Sleeve Sword",
+       "han": "飛袖劍",
+       "does": "6 m range, 3 cuts, 150% damage.",
+       "numbers": {
+        "reach_m": 6,
+        "cuts": 3,
+        "damage": 1.5
+       }
+      }
+     ],
+     "deed": "Let the arm defeat 3 enemies on its own."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Black Arm Guards the Back",
+     "han": "黑臂護背",
+     "does": "Turn your back on an enemy: the arm blocks its next attack and strikes back. Light attacks suffer Interrupt. Heavy attacks of elites still hit.",
+     "hits": "Single target",
+     "area": "3 m range",
+     "damage": 18,
+     "balance": 30,
+     "numbers": {
+      "behind_degrees": 120,
+      "again_s": 6
+     },
+     "sight": "A dry well with the voice of Master Ping's own teacher.",
+     "burden": "For 3 fights the added cut goes behind you.",
+     "deed": "Hit an elite behind you with the added cut."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Backward Seizing Hand",
+       "han": "反手擒拿",
+       "does": "The arm holds the attacker instead: Root 2 s. Elites: Delay 0.4 s.",
+       "numbers": {
+        "root_s": 2,
+        "delay_s": 0.4
+       }
+      },
+      {
+       "title": "Arrow Sweeping Sleeve",
+       "han": "拂箭袖",
+       "does": "Also deflects every arrow from behind. 50% damage.",
+       "numbers": {
+        "damage": 0.5
+       }
+      }
+     ],
+     "deed": "Turn your back on 4 kinds of enemy."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Dead Master Walks Again",
+     "han": "亡師再現",
+     "does": "Once per fight, a Last Stroke lets Master Ping step out of your arm. He walks up to the enemy and shows it one perfect cut.",
+     "hits": "AoE",
+     "area": "6 m line",
+     "damage": 140,
+     "balance": 120,
+     "numbers": {},
+     "sight": "The training yard at midnight. He wants one real duel with you.",
+     "burden": "For 3 fights he is gone, and the arm does nothing.",
+     "deed": "Make an elite Kneel without his help."
+    }
+   ]
+  },
+  {
+   "id": "jasper",
+   "title": "Jasper Blood Physique",
+   "han": "碧血之體",
+   "wave": 1,
+   "standard": false,
+   "asks": "Hold your ground",
+   "about": "Clerk Ning Zhi stood in the road until the last villager had reached the boat. The crowd that wanted his place cut him down. His blood turned to green jasper where it fell, and carts still drive around it.",
+   "price": "The health of a wound stays in its stone. Herbs cannot heal it until the stone breaks.",
+   "look": [
+    "Your wounds close to thin green lines.",
+    "Veins of polished green at the throat and hands.",
+    "Half your face is jasper. A slow green light beats in your chest."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Blood Turns to Jasper",
+     "han": "碧血化石",
+     "does": "When an enemy wounds you or you deflect a heavy attack, a jasper stone rises there. Next to it, it blocks a light attack or 25% of a heavy one.",
+     "hits": "Single target",
+     "area": "1.5 m range",
+     "damage": 8,
+     "balance": 12,
+     "numbers": {
+      "stones": 3,
+      "between_s": 12,
+      "least_wound": 0.04,
+      "beside_m": 1.5,
+      "heavy_through": 0.75
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Jasper Thorn Burst",
+       "han": "碧刺迸發",
+       "does": "When it breaks, the attacker takes 2x damage and suffers Interrupt.",
+       "numbers": {
+        "damage": 2
+       }
+      },
+      {
+       "title": "Twofold Jasper Shield",
+       "han": "雙重碧盾",
+       "does": "Blocks 67% of 2 light attacks, but deals no damage.",
+       "numbers": {
+        "blocks": 2,
+        "share": 0.67
+       }
+      }
+     ],
+     "deed": "Let stones block 4 kinds of attack."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Jasper Gate Step",
+     "han": "碧門步",
+     "does": "Dodge into one of your stones to Blink to another, up to 15 m. The first stone breaks behind you.",
+     "hits": "AoE",
+     "area": "2.5 m radius",
+     "damage": 24,
+     "balance": 25,
+     "numbers": {
+      "reach_m": 15,
+      "again_s": 4
+     },
+     "sight": "The stone step at the old landing of Upper Ferry. You lay a bleeding hand on it.",
+     "burden": "For 2 fights stones grow on you and slow you by 10% each.",
+     "deed": "Land cut 5 with 3 stones on you."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Collapsing Gate",
+       "han": "崩門",
+       "does": "5 m radius, and light enemies suffer Knockdown.",
+       "numbers": {
+        "radius_m": 5
+       }
+      },
+      {
+       "title": "Returning Gate Step",
+       "han": "歸門步",
+       "does": "The first stone stays for 3 s. You can Blink back once.",
+       "numbers": {
+        "stays_s": 3
+       }
+      }
+     ],
+     "deed": "Blink away under 3 kinds of heavy attack."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Jasper Dragon Vein",
+     "han": "碧龍脈",
+     "does": "When a stone breaks, a ridge of spikes runs through the ground to your next stone.",
+     "hits": "AoE",
+     "area": "10 m line",
+     "damage": 42,
+     "balance": 40,
+     "numbers": {
+      "reach_m": 10,
+      "width_m": 1.6
+     },
+     "sight": "The river bed below the landing, where forty jasper stones stand.",
+     "burden": "For 3 fights the ridge runs to you and costs 5% health.",
+     "deed": "Break a stone with an elite between you and it."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Jasper Thorn Wall",
+       "han": "碧棘牆",
+       "does": "The spikes stay for 4 s and stop light enemies. 50% damage.",
+       "numbers": {
+        "stays_s": 4,
+        "damage": 0.5
+       }
+      },
+      {
+       "title": "Dragon Vein Hunts the Enemy",
+       "han": "龍脈尋敵",
+       "does": "The ridge runs to the nearest enemy instead. 1 stone is enough. 67% damage.",
+       "numbers": {
+        "damage": 0.67
+       }
+      }
+     ],
+     "deed": "Hit 3 kinds of enemy with a ridge."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Jasper Enters the Bones",
+     "han": "碧玉入骨",
+     "does": "Hold Guard for 0.5 s next to a stone to absorb it. For 6 s you are Unstoppable, and your next cut 5 fires it.",
+     "hits": "Single target",
+     "area": "8 m range",
+     "damage": 40,
+     "balance": 40,
+     "numbers": {
+      "hold_s": 0.5,
+      "lasts_s": 6
+     },
+     "sight": "A quarry whose best block was never cut out, because it bled.",
+     "burden": "For 3 fights your stones rise 4 m away from you.",
+     "deed": "Absorb 3 stones in one fight."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Jasper Flower Blooms",
+       "han": "碧花綻",
+       "does": "Becomes AoE: 4 m radius, 75% damage.",
+       "numbers": {
+        "radius_m": 4,
+        "damage": 0.75
+       }
+      },
+      {
+       "title": "Jasper Soul Spike",
+       "han": "碧魂錐",
+       "does": "14 m range, 50% damage, 2x balance damage.",
+       "numbers": {
+        "reach_m": 14,
+        "damage": 0.5,
+        "balance": 2
+       }
+      }
+     ],
+     "deed": "Hit an archer, a kneeling enemy and an elite with it."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Forest of Jasper Blood",
+     "han": "碧血成林",
+     "does": "Once per fight, a Last Stroke raises every stone you lost in it, up to 7, as tall as men. All break at once. An elite is hit by 5 at most.",
+     "hits": "AoE",
+     "area": "3 m radius for each stone",
+     "damage": 26,
+     "balance": 18,
+     "numbers": {
+      "stones": 7,
+      "on_one": 5
+     },
+     "sight": "The old landing, at the hour when Ning Zhi died. You stand where he stood.",
+     "burden": "For 3 fights your stones block attacks for enemies.",
+     "deed": "Use a Last Stroke on an elite next to 2 stones."
+    }
+   ]
+  },
+  {
+   "id": "double_pupils",
+   "title": "Fate Piercing Pupils",
+   "han": "窺命重瞳",
+   "wave": 3,
+   "standard": false,
+   "asks": "Dodge late, then cut the omen",
+   "about": "Two pupils in one eye are the mark of kings and sages. The monk Suguan saw the White a year before it came and nobody believed him. After his death his brothers painted him on the temple wall, and the painted eyes began to move.",
+   "price": "If the attack behind an omen wounds you, its stored damage is lost.",
+   "look": [
+    "A second dark pupil in each eye.",
+    "The pupils drift apart in a fight and shine faintly in the dark.",
+    "Four pupils. Your own pale omen walks half a step ahead of you."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Omen Shadow Slash",
+     "han": "斬兆影",
+     "does": "Dodge at the last moment: while time is slow, attackers show a pale omen where their attack will land. Cut the omen to deal 130% damage when time returns.",
+     "hits": "Single target",
+     "area": "9 m range",
+     "damage": 13,
+     "balance": 13,
+     "numbers": {
+      "share": 1.3,
+      "cuts_each": 2,
+      "reach_m": 9
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Heavy Omen Strike",
+       "han": "重兆擊",
+       "does": "2x balance damage, 50% damage.",
+       "numbers": {
+        "damage": 0.5,
+        "balance": 2
+       }
+      },
+      {
+       "title": "Lingering Omen",
+       "han": "殘兆",
+       "does": "The omen stays for 1 s after time returns.",
+       "numbers": {
+        "stays_s": 1
+       }
+      }
+     ],
+     "deed": "Cut the omens of 4 kinds of enemy."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Soul Confusing Gaze",
+     "han": "迷魂瞳",
+     "does": "Deflect an enemy to confuse it: Redirect its next attack to the nearest other enemy. If it is alone, it hits itself for 50%.",
+     "hits": "Single target",
+     "area": "",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "self_share": 0.5,
+      "elite_balance": 30,
+      "elite_again_s": 8
+     },
+     "sight": "The painted wall at night. You look into its eyes until dawn.",
+     "burden": "For 2 fights every enemy seems to stand 1.5 m beside itself.",
+     "deed": "Let an enemy defeat another."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Twice Confused Soul",
+       "han": "二重迷魂",
+       "does": "Redirects 2 attacks, at 50% damage.",
+       "numbers": {
+        "attacks": 2,
+        "damage": 0.5
+       }
+      },
+      {
+       "title": "Death Omen Gaze",
+       "han": "死兆之瞳",
+       "does": "Fear 2 s instead. Elites lose 3.5x balance.",
+       "numbers": {
+        "fear_s": 2,
+        "elite_balance": 35
+       }
+      }
+     ],
+     "deed": "Confuse 4 kinds of enemy."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Myriad Fates Revealed",
+     "han": "萬命俱現",
+     "does": "Your nearest attacker now always shows its omen, without a dodge. The stored damage hits when its attack ends.",
+     "hits": "Single target",
+     "area": "9 m range",
+     "damage": 13,
+     "balance": 13,
+     "numbers": {
+      "omens": 1
+     },
+     "sight": "A blind fortune teller in Lantern Town lets you hold her cards.",
+     "burden": "For 3 fights omens lie: 1 in 3 stands on the wrong side.",
+     "deed": "Cut 3 omens in one fight without being wounded."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Thrice Severed Fate",
+       "han": "三斷命",
+       "does": "An omen takes 3 cuts instead of 2.",
+       "numbers": {
+        "cuts_each": 3
+       }
+      },
+      {
+       "title": "Thousand Li Eye",
+       "han": "千里眼",
+       "does": "14 m range, archers included. 80% damage.",
+       "numbers": {
+        "reach_m": 14,
+        "damage": 0.8
+       }
+      }
+     ],
+     "deed": "Cut the omens of 3 elites."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Earth Shrinking Gaze",
+     "han": "縮地之瞳",
+     "does": "Hit an omen with cut 5 or a skill: Pull the enemy to it, up to 12 m, and Interrupt. Elites: Delay 0.5 s.",
+     "hits": "Single target",
+     "area": "12 m range",
+     "damage": 0,
+     "balance": 30,
+     "numbers": {
+      "pull_m": 12,
+      "elite_delay_s": 0.5,
+      "again_s": 6
+     },
+     "sight": "A bridge that is shorter on the way back.",
+     "burden": "For 3 fights enemies are 2 m farther away than they look.",
+     "deed": "Pull an archer to you."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Crowd Seizing Gaze",
+       "han": "攝眾之瞳",
+       "does": "Also Pulls every enemy within 2.5 m of the target.",
+       "numbers": {
+        "radius_m": 2.5
+       }
+      },
+      {
+       "title": "Earth Shrinking Step",
+       "han": "縮地步",
+       "does": "You Blink behind the enemy instead.",
+       "numbers": {}
+      }
+     ],
+     "deed": "Use it on 4 kinds of enemy."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Eye That Sees the End",
+     "han": "終局之瞳",
+     "does": "Once per fight, after a Last Stroke, your next 8 cuts within 8 s do nothing. Then all of them hit at once for 150% damage.",
+     "hits": "Single target",
+     "area": "",
+     "damage": 15,
+     "balance": 15,
+     "numbers": {
+      "cuts": 8,
+      "within_s": 8,
+      "share": 1.5
+     },
+     "sight": "The mirror in which Suguan saw the mist. It shows you an old man.",
+     "burden": "For 3 fights all your damage lands 2 s late.",
+     "deed": "Use a Last Stroke on an elite that shows its omen."
+    }
+   ]
+  },
+  {
+   "id": "stone_marrow",
+   "title": "Stone Marrow Body",
+   "han": "石髓之體",
+   "wave": 3,
+   "standard": false,
+   "asks": "Dodge, then strike now or wait",
+   "about": "Stone marrow drips from the heart of a mountain once in a thousand years. Eaten soft, it turns flesh as hard as rock. Tong Shan searched for it for his sick brother and was shut in by the mountain with the last piece in his hand.",
+   "price": "You move 20% slower while the stone is set. After 3 s it crumbles.",
+   "look": [
+    "Pale veins like marble in the sword arm. They glow amber after a dodge.",
+    "The veins cross your chest. Stone dust falls from your sleeve.",
+    "Both arms are marble to the neck. The ground hums where you stand."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Flowing Stone Sword",
+     "han": "流石劍",
+     "does": "After a dodge, liquid stone fills your sword. Cut within 1 s: 8 m whip. Cut later: the stone is set, 6x damage and 6x balance damage up close.",
+     "hits": "AoE",
+     "area": "8 m line",
+     "damage": 26,
+     "balance": 24,
+     "numbers": {
+      "liquid_s": 1,
+      "set_s": 3,
+      "again_s": 4,
+      "set_damage": 60,
+      "set_balance": 60,
+      "set_reach_m": 3.2,
+      "slower": 0.2
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Dragging Stone Hook",
+       "han": "拖石鉤",
+       "does": "The whip Pulls the first enemy up to 4 m. Elites lose 2x balance instead.",
+       "numbers": {
+        "pull_m": 4,
+        "elite_balance": 20
+       }
+      },
+      {
+       "title": "Stone Fan Sweep",
+       "han": "石扇掃",
+       "does": "The whip hits a half circle of 5 m. 75% damage.",
+       "numbers": {
+        "reach_m": 5,
+        "damage": 0.75
+       }
+      }
+     ],
+     "deed": "Hit 4 kinds of enemy with the whip."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Stone Shackles",
+     "han": "石鎖",
+     "does": "The whip applies Root 1.5 s. Hit a rooted enemy with set stone to shatter it and hit everyone behind it.",
+     "hits": "AoE",
+     "area": "6 m cone",
+     "damage": 22,
+     "balance": 24,
+     "numbers": {
+      "root_s": 1.5,
+      "elite_root_s": 0.8,
+      "elite_again_s": 10
+     },
+     "sight": "The warm cave of Tong Shan. You hold your hand under the dripping rock.",
+     "burden": "For 2 fights you cannot move for 1 s after a dodge.",
+     "deed": "Shatter a rooted enemy with 2 others behind it."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Linked Stone Shackles",
+       "han": "連環石鎖",
+       "does": "Hit 2 enemies: they are joined by a Tether for 4 s. 60% of balance damage goes to both.",
+       "numbers": {
+        "lasts_s": 4,
+        "share": 0.6
+       }
+      },
+      {
+       "title": "Mountain Root Shackles",
+       "han": "山根石鎖",
+       "does": "Only the first enemy. Root 3 s, 150% shatter damage.",
+       "numbers": {
+        "root_s": 3,
+        "damage": 1.5
+       }
+      }
+     ],
+     "deed": "Root 4 kinds of enemy."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Lone Peak Rises",
+     "han": "孤峰突起",
+     "does": "Strike the ground with set stone from the air. A peak 3 m high rises under you and Launches light enemies.",
+     "hits": "AoE",
+     "area": "3.5 m radius",
+     "damage": 26,
+     "balance": 40,
+     "numbers": {
+      "stands_s": 4,
+      "again_s": 10
+     },
+     "sight": "A stone pillar in the Inkstone Lake, as wide as one foot.",
+     "burden": "For 3 fights your feet stick for 0.5 s after each landing.",
+     "deed": "Raise a peak under 3 enemies."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Toppling Peak",
+       "han": "傾峰",
+       "does": "Leap off and the peak falls over: 5 m line.",
+       "numbers": {
+        "damage": 34,
+        "balance": 45
+       }
+      },
+      {
+       "title": "Stone Wall Rises",
+       "han": "石壁起",
+       "does": "The peak becomes a wall 6 m wide. It stops arrows and light enemies for 6 s.",
+       "numbers": {
+        "width_m": 6,
+        "stands_s": 6
+       }
+      }
+     ],
+     "deed": "Raise peaks in 3 regions."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Mountain Gripping Hand",
+     "han": "握山手",
+     "does": "Hold Guard with set stone. The next attack sticks in your arm, and you throw the attacker: Knockback 6 m. Elites lose 6x balance instead.",
+     "hits": "Single target",
+     "area": "2.5 m range",
+     "damage": 30,
+     "balance": 60,
+     "numbers": {
+      "knockback_m": 6,
+      "again_s": 8
+     },
+     "sight": "A cliff with a hand print as large as a house. You lay your own hand in it.",
+     "burden": "For 3 fights your arm locks for 1.5 s if you let the stone crumble.",
+     "deed": "Throw an enemy into another."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Thousand Pound Throw",
+       "han": "千斤擲",
+       "does": "Knockback 12 m, and everyone it hits takes the same damage.",
+       "numbers": {
+        "knockback_m": 12
+       }
+      },
+      {
+       "title": "Mountain Suppressing Seal",
+       "han": "鎮山印",
+       "does": "You press it into the ground: a common enemy has to Kneel, an elite loses 8.5x balance.",
+       "numbers": {
+        "elite_balance": 85
+       }
+      }
+     ],
+     "deed": "Catch 4 kinds of attack."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Mountain Splits, Marrow Flows",
+     "han": "山裂髓流",
+     "does": "Once per fight, a Last Stroke floods the ground with liquid stone. It sets after 1.2 s: Root. Your next cut shatters all of it.",
+     "hits": "AoE",
+     "area": "10 m radius",
+     "damage": 110,
+     "balance": 100,
+     "numbers": {
+      "sets_s": 1.2,
+      "elite_root_s": 0.8
+     },
+     "sight": "The heart of the mountain. One warm drop falls into your open hand.",
+     "burden": "For 3 fights the stone sets at once, without the whip.",
+     "deed": "Use a Last Stroke on an elite with set stone in your sword."
+    }
+   ]
+  },
+  {
+   "id": "written_bone",
+   "title": "Inscribed Bones",
+   "han": "銘骨",
+   "wave": 2,
+   "standard": false,
+   "asks": "Learn from being hit",
+   "about": "Ji Xun wanted to write the one honest manual of every attack in the world. To describe a blow truthfully, he let it hit him first. When his paper ran out he wrote on his skin, and the words went down to the bone.",
+   "price": "The attack written on you deals 25% more damage to you.",
+   "look": [
+    "One line of small black script on your forearm.",
+    "Script down both arms and up the neck.",
+    "Written from soles to eyelids. The bones shine through."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Wound Recording Art",
+     "han": "銘傷訣",
+     "does": "An enemy attack that wounds you is written on your arm. Your cut 3 becomes that attack. Only a stronger one replaces it.",
+     "hits": "AoE",
+     "area": "as the enemy's attack, up to 8 m",
+     "damage": 30,
+     "balance": 32,
+     "numbers": {
+      "least_wound": 0.02,
+      "arc_damage": 30,
+      "arc_balance": 32,
+      "line_damage": 33,
+      "line_balance": 33,
+      "circle_damage": 38,
+      "circle_balance": 41,
+      "shot_damage": 27,
+      "shot_balance": 23,
+      "heavy": 1.25,
+      "heavy_slower_s": 0.2
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Fifth Strike Returns the Blow",
+       "han": "五式還招",
+       "does": "It replaces cut 5 instead of cut 3. 133% damage.",
+       "numbers": {
+        "cut": 5,
+        "damage": 1.33
+       }
+      },
+      {
+       "title": "Terror of the Familiar Blade",
+       "han": "畏己之刃",
+       "does": "Common enemies of the kind it came from suffer Fear 2 s.",
+       "numbers": {
+        "fear_s": 2,
+        "again_s": 10
+       }
+      }
+     ],
+     "deed": "Use the attacks of 5 kinds of enemy."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Art Binding Curse",
+     "han": "縛招咒",
+     "does": "Hit an enemy with its own attack: its next 2 attacks are that same attack. Elites: the next 1.",
+     "hits": "Single target",
+     "area": "",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "next": 2,
+      "elite_next": 1,
+      "elite_again_s": 15
+     },
+     "sight": "The wall of corrections in the Black Pool Academy. You lean your bare back on it.",
+     "burden": "For 2 fights your combo stops at cut 3.",
+     "deed": "Defeat the enemy whose attack you carry with that attack."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Broken Form Curse",
+       "han": "破式咒",
+       "does": "Those attacks come with Delay 0.3 s and deal 50% damage.",
+       "numbers": {
+        "delay_s": 0.3,
+        "damage": 0.5
+       }
+      },
+      {
+       "title": "Hundred Men, One Form",
+       "han": "百人一式",
+       "does": "Affects every enemy of that kind within 8 m, for 1 attack.",
+       "numbers": {
+        "radius_m": 8,
+        "next": 1
+       }
+      }
+     ],
+     "deed": "Curse 4 kinds of enemy."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "One Art Never Wounds Twice",
+     "han": "一招不再傷",
+     "does": "If the attack written on you hits you again, it deals no damage and you strike back with it at once. The writing is used up.",
+     "hits": "Single target",
+     "area": "",
+     "damage": 36,
+     "balance": 38,
+     "numbers": {
+      "damage": 1.2,
+      "again_s": 45
+     },
+     "sight": "The drain where the Academy washed its brushes for 400 years.",
+     "burden": "For 3 fights the writing costs you 50% more damage instead of 25%.",
+     "deed": "Be hit by a written attack without dying from it, 3 times."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Engraved in the Marrow",
+       "han": "刻骨入髓",
+       "does": "The writing stays, but the attack still deals 33% damage.",
+       "numbers": {
+        "through": 0.33
+       }
+      },
+      {
+       "title": "Return to the Four Winds",
+       "han": "還招四方",
+       "does": "Becomes AoE: 5 m radius, 50% damage.",
+       "numbers": {
+        "radius_m": 5,
+        "damage": 0.5
+       }
+      }
+     ],
+     "deed": "Return 4 kinds of attack."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Two Arms, Two Arts",
+     "han": "雙臂雙絕",
+     "does": "Two attacks are written on you, one on each arm. Cut 3 is the first, cut 5 the second.",
+     "hits": "AoE",
+     "area": "as the enemy's attack, up to 8 m",
+     "damage": 40,
+     "balance": 42,
+     "numbers": {
+      "written": 2
+     },
+     "sight": "Ji Xun's hut. The last chapter is on the ceiling, and you read it lying down.",
+     "burden": "For 3 fights every wound is written, even a weak one.",
+     "deed": "Hit one enemy with both attacks in one combo."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Twin Arts United",
+       "han": "雙絕合一",
+       "does": "Both come as cut 5, one after the other, at 80% damage.",
+       "numbers": {
+        "damage": 0.8
+       }
+      },
+      {
+       "title": "Strong Devours Weak",
+       "han": "弱肉強食",
+       "does": "Only heavy attacks are written. 120% damage.",
+       "numbers": {
+        "damage": 1.2
+       }
+      }
+     ],
+     "deed": "Carry 4 different pairs of attacks."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Manual of a Hundred Battles",
+     "han": "百戰圖譜",
+     "does": "Once per fight, a Last Stroke opens the manual. The last 8 kinds of attack that wounded you strike one after the other, wherever you aim.",
+     "hits": "AoE",
+     "area": "8 m line",
+     "damage": 20,
+     "balance": 21,
+     "numbers": {
+      "attacks": 8
+     },
+     "sight": "A cave with the bones of Ji Xun's master, covered in script.",
+     "burden": "For 3 fights you can use only written cuts on elites.",
+     "deed": "Defeat an elite with its own attack."
+    }
+   ]
+  },
+  {
+   "id": "fool",
+   "title": "Mad Ink Bloodline",
+   "han": "狂墨血脈",
+   "wave": 3,
+   "standard": false,
+   "asks": "Use skills and stay near your beasts",
+   "about": "A drunk immortal wiped his brush on a passing cow. The cow has been a gate, a hill and a flock of geese since then. The village uses it as a bridge on market days.",
+   "price": "Your beasts hit you too, for 4% health.",
+   "look": [
+    "The left sleeve is black and wet. A small shape moves on it.",
+    "The stain covers the shoulder.",
+    "Your whole robe is a moving ink painting."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Ink Beasts in the Sleeve",
+     "han": "袖中墨獸",
+     "does": "Each skill also throws ink from your sleeve: first a bull that charges, next time a gate that stops arrows and 1 heavy attack. The sleeve shows which is next.",
+     "hits": "AoE",
+     "area": "12 m line",
+     "damage": 24,
+     "balance": 34,
+     "numbers": {
+      "between_s": 5,
+      "stays_s": 8,
+      "gate_width_m": 4,
+      "self_health": 0.04
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Form Changing Sleeve",
+       "han": "換形袖",
+       "does": "Dodge at the last moment to swap bull and gate.",
+       "numbers": {}
+      },
+      {
+       "title": "Blind Sleeve Throw",
+       "han": "盲袖擲",
+       "does": "The order is random and hidden. 133% damage.",
+       "numbers": {
+        "damage": 1.33
+       }
+      }
+     ],
+     "deed": "Hit 4 kinds of enemy with the bull."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Beast Driving Slash",
+     "han": "驅獸斬",
+     "does": "Cut your own beast to use it again: the bull turns where you aim, the gate falls over.",
+     "hits": "AoE",
+     "area": "4 m line",
+     "damage": 22,
+     "balance": 32,
+     "numbers": {
+      "once_each": 1
+     },
+     "sight": "A dry ink well in the Black Pool Academy. Something in it breathes.",
+     "burden": "For 2 fights the beasts aim at you.",
+     "deed": "Send the bull back into the enemy it missed."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Beast Splitting Slash",
+       "han": "分獸斬",
+       "does": "Your cut splits the beast in 2. Each half deals 67% damage.",
+       "numbers": {
+        "damage": 0.67
+       }
+      },
+      {
+       "title": "Beast Hurling Strike",
+       "han": "擲獸擊",
+       "does": "It flies up to 15 m at your target: Single target, 150% damage.",
+       "numbers": {
+        "reach_m": 15,
+        "damage": 1.5
+       }
+      }
+     ],
+     "deed": "Send back 5 beasts in different fights."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Ink Beasts Merge",
+     "han": "墨獸合體",
+     "does": "When the bull runs through the gate, it takes it on its horns: one wide charge with Knockback 6 m.",
+     "hits": "AoE",
+     "area": "8 m wide, 12 m long",
+     "damage": 30,
+     "balance": 50,
+     "numbers": {
+      "knockback_m": 6,
+      "again_s": 12
+     },
+     "sight": "A temple wall with an unfinished herd. You add the last bull.",
+     "burden": "For 3 fights bull and gate avoid each other.",
+     "deed": "Hit 4 enemies with the great charge."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Undrying Ink",
+       "han": "不涸之墨",
+       "does": "Beasts stay for 12 s. 75% damage.",
+       "numbers": {
+        "stays_s": 12,
+        "damage": 0.75
+       }
+      },
+      {
+       "title": "Ink Beasts Call Each Other",
+       "han": "墨獸相召",
+       "does": "The bull always runs to the gate. The charge deals 80% damage.",
+       "numbers": {
+        "damage": 0.8
+       }
+      }
+     ],
+     "deed": "Hit an elite with the great charge 3 times."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Ink Geese Take Wing",
+     "han": "墨雁南飛",
+     "does": "Every 3rd skill throws 5 geese. Each hits another enemy. On one enemy only 2 count.",
+     "hits": "Multi-target",
+     "area": "5 enemies, 14 m range",
+     "damage": 9,
+     "balance": 10,
+     "numbers": {
+      "geese": 5,
+      "on_one": 2
+     },
+     "sight": "Geese are flying north in winter. You follow them for a day.",
+     "burden": "For 3 fights the geese scare enemies: they start with Fear and then all attack at once.",
+     "deed": "Hit 5 enemies with 5 geese."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Returning Geese",
+       "han": "歸雁",
+       "does": "The geese come back and hit again for 50%.",
+       "numbers": {
+        "damage": 0.5
+       }
+      },
+      {
+       "title": "Riding the Flock",
+       "han": "乘雁",
+       "does": "Dodge into the geese: Leap 10 m with them.",
+       "numbers": {
+        "leap_m": 10
+       }
+      }
+     ],
+     "deed": "Use the geese in 3 regions."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Ten Thousand Beasts Stampede",
+     "han": "萬獸奔騰",
+     "does": "Once per fight, a Last Stroke tears your sleeve open. For 8 s a stampede of ink beasts runs where you point.",
+     "hits": "AoE",
+     "area": "14 m wide",
+     "damage": 70,
+     "balance": 80,
+     "numbers": {
+      "lasts_s": 8
+     },
+     "sight": "The village asks you to take the cow for a walk. It lasts three days.",
+     "burden": "For 3 fights every skill throws 2 beasts at random.",
+     "deed": "Use a Last Stroke on an elite after a great charge."
+    }
+   ]
+  },
+  {
+   "id": "blue_bones",
+   "title": "Azure Nether Bones",
+   "han": "青冥骨",
+   "wave": 3,
+   "standard": false,
+   "asks": "Win after you fall",
+   "about": "Constable Fang Lie chased six bandits up a hill, died there and did not notice. People with azure bones do not stay dead easily. Every night he still runs around his own grave.",
+   "price": "Below 20% health herbs do not heal you.",
+   "look": [
+    "Knuckles and jaw shine blue when you are badly hurt.",
+    "Your skeleton shows as a blue light under the robe.",
+    "Bones like blue glass. Your shadow stands upright behind you."
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "kind": "awakening",
+     "title": "Soul Rises From the Corpse",
+     "han": "屍上起魂",
+     "does": "Once per fight, your soul fights on for 5 s when you fall. Defeat your killer to rise with 15% health. Attacks on your body cost 1 s.",
+     "hits": "",
+     "area": "",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "lasts_s": 5,
+      "cost_s": 1,
+      "health": 0.15,
+      "elite_balance_needed": 150,
+      "range_m": 18,
+      "balance": 1.5
+     }
+    },
+    {
+     "level": 2,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Life Reclaiming Soul",
+       "han": "索命續魂",
+       "does": "Each enemy your soul defeats gives 2 s more, up to 9 s.",
+       "numbers": {
+        "more_s": 2,
+        "most_s": 9
+       }
+      },
+      {
+       "title": "Iron Coffin Art",
+       "han": "鐵棺訣",
+       "does": "Lasts 4 s, but attacks on your body cost only 0.4 s.",
+       "numbers": {
+        "lasts_s": 4,
+        "cost_s": 0.4
+       }
+      }
+     ],
+     "deed": "Rise again in 3 fights."
+    },
+    {
+     "level": 3,
+     "kind": "awakening",
+     "title": "Soul Out of Body Art",
+     "han": "離魂出竅",
+     "does": "Below 50% health a Last Stroke frees your soul for 5 s without a fall. Attacks on your body cost time instead of health.",
+     "hits": "",
+     "area": "",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "below": 0.5,
+      "lasts_s": 5,
+      "again_s": 20
+     },
+     "sight": "Seven Ghosts Hill. You run three rounds with the constable.",
+     "burden": "For 2 fights your soul is thrown out for 1 s by every heavy attack.",
+     "deed": "Defeat an enemy as a soul."
+    },
+    {
+     "level": 4,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Deep Sleep Soul Art",
+       "han": "沉眠離魂",
+       "does": "Lasts 7 s, but attacks on your body cost 2 s.",
+       "numbers": {
+        "lasts_s": 7,
+        "cost_s": 2
+       }
+      },
+      {
+       "title": "Shallow Sleep Soul Art",
+       "han": "淺眠離魂",
+       "does": "Lasts 3 s, at any health, every 10 s.",
+       "numbers": {
+        "lasts_s": 3,
+        "again_s": 10
+       }
+      }
+     ],
+     "deed": "Leave your body in 4 fights."
+    },
+    {
+     "level": 5,
+     "kind": "awakening",
+     "title": "Soul Snatching Hand",
+     "han": "奪魂手",
+     "does": "As a soul, dodge through an enemy to pull out half of its soul for 4 s. A cut that hits both deals 150% damage.",
+     "hits": "Multi-target",
+     "area": "2 enemies",
+     "damage": 0,
+     "balance": 0,
+     "numbers": {
+      "lasts_s": 4,
+      "both": 1.5,
+      "elite_balance": 25
+     },
+     "sight": "The river at night. You help a drowned man look for his boat.",
+     "burden": "For 3 fights enemies see your soul 3 m behind you and attack it.",
+     "deed": "Pull out the souls of 2 enemies in one fight."
+    },
+    {
+     "level": 6,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Soul Binding Chain",
+       "han": "鎖魂鏈",
+       "does": "The enemy cannot move farther than 3 m from its soul: Tether 3 m.",
+       "numbers": {
+        "tether_m": 3
+       }
+      },
+      {
+       "title": "Soul Expelling Palm",
+       "han": "逐魂掌",
+       "does": "The soul comes out completely: a common enemy has to Kneel, an elite loses 5x balance.",
+       "numbers": {
+        "elite_balance": 50,
+        "elite_again_s": 10
+       }
+      }
+     ],
+     "deed": "Pull out the souls of 4 kinds of enemy."
+    },
+    {
+     "level": 7,
+     "kind": "awakening",
+     "title": "Heavenly Coffin Falls",
+     "han": "天棺墜",
+     "does": "As a soul, Leap onto your own body to end the time early. Each second left makes the impact stronger. Damage shown for 5 s.",
+     "hits": "AoE",
+     "area": "6 m radius",
+     "damage": 60,
+     "balance": 70,
+     "numbers": {
+      "damage_per_s": 12,
+      "balance_per_s": 14,
+      "most_s": 5
+     },
+     "sight": "An empty grave with your name on the stone.",
+     "burden": "For 3 fights your body lies 10 m away when you rise.",
+     "deed": "Hit 3 enemies with the impact."
+    },
+    {
+     "level": 8,
+     "kind": "refinement",
+     "options": [
+      {
+       "title": "Lone Grave Burial",
+       "han": "孤墳葬",
+       "does": "3 m radius, 150% damage.",
+       "numbers": {
+        "radius_m": 3,
+        "damage": 1.5
+       }
+      },
+      {
+       "title": "Grave of Ten Thousand",
+       "han": "萬人塚",
+       "does": "First Pulls every enemy within 9 m. 67% damage.",
+       "numbers": {
+        "pull_m": 9,
+        "damage": 0.67
+       }
+      }
+     ],
+     "deed": "Use the impact in 4 fights."
+    },
+    {
+     "level": 9,
+     "kind": "awakening",
+     "title": "Azure Nether God Rises",
+     "han": "青冥神現",
+     "does": "Once per fight, a Last Stroke raises your soul as tall as a gate tower. It strikes once.",
+     "hits": "AoE",
+     "area": "8 m radius",
+     "damage": 140,
+     "balance": 110,
+     "numbers": {},
+     "sight": "A shrine to a nameless god of roads. The seat is empty and you sit down.",
+     "burden": "For 3 fights your soul rises only at night or indoors.",
+     "deed": "Use a Last Stroke on an elite as a soul."
+    }
+   ]
+  }
+ ]
+}

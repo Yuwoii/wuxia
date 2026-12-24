@@ -82,7 +82,7 @@ Nobody explains it before the end. The player can work it out, and each step als
 | 2 | The peak | Seven strokes in the rock, each as wide as a cart. No sword is that wide |
 | 3 | Lantern Gorge | The oldest lantern in the New Year procession is a dragon without horns or legs. The Songs say that the frame maker was poor |
 | 4 | The Inkstone | Mo Lin's two copies. In the fight he asks: "Saint or snake? Tell me which one I should copy!" |
-| 5 | The peak | Suchen gives the hero a white scale as large as a hand and says: "Ask Wen where I got it" |
+| 5 | The peak | Suchen gives the hero a white scale as large as a hand and says: "Ask Wen where I got it". In the back yard of the House of Yong the ghost of Ping Yanqiu asks Elder Wen: "Where is the Saint's sword? It was on the peak when I died." Wen looks into his cup and does not answer |
 | 6 | The Academy | Quan Shou the collector owns the first page of the chronicle and will not show it |
 | 7 | The Unlit Tower | On the dark night the forgotten dead come for their names. One very long shape has none, and Song Wan lights no lamp for it because she is afraid |
 | 8 | Round Hills | People who have slept for sixty years still know the old nursery rhyme, in which a snake teaches the woodcutter |
@@ -123,6 +123,9 @@ Han Yong takes the chisel and writes the second line on the new stone himself: *
 
 **As the snake.** The same way and the same gifts. The human stone is a riddle to it, but the scratches under the sword are a track, and it can read them: the last thing that its parent wrote. Tao walks one step behind with the stone on the pole. Han Yong sees it come and thinks that his teacher has come back.
 His eighth stroke strikes true, and the skin that it cuts is empty. The snake has shed. That is the true eighth stroke, and nobody has to be taught it who can do it.
+
+**As fox, tiger, spider or bird.** Every beast can read a track, so they read the scratches too: the last words of the snake that their old ones told them about. Han Yong's eighth stroke also misses them, each in its own way. He cuts the fox's illusion.
+He cuts the tiger's winter coat, which comes off in one piece. He cuts the husk that the spider has moulted, and it is still standing in its web. He cuts a cloud of old feathers, and the bird is above him. All of them leave something behind and go on, and that is the true eighth stroke.
 
 **8. The climb, tiers 11 to 20.** Nothing needs saving any more. Up there sit immortals who saw it all and wrote "sword saint" into the register of heaven, because no snake was to stand in it. The climb goes to the last name in that register. Up to tier 19 it is open to everyone, story or no story, so the ladder is never blocked. Only the gate into tier 20 waits for the ending.
 
@@ -280,6 +283,7 @@ Words in `src/lore/fate.ts`, rules in `FATE.md`.
 - **Roots** 利根, 中根 and 鈍根 are how Buddhist teachers sort students. **Bodies** are 凡胎, 玉骨 and 無瑕, a jade without a flaw. **Blood** is 玄陰, 磬血, after the stone chime, or 凡血.
 - **Blood is inherited** (draft, not yet seen by phish). Somewhere in the family there was a person whom a great beast, an immortal, a curse or a strange pill had changed. A legacy lies where such a person died, and takes whoever finds it.
   People whom the White took are asleep and not dead, so they leave none. A bloodline of the sword snake is not in the lists, because it would give the story away.
+  The dead stay when something is left undone, and go when somebody finishes it. People asleep in the White are not dead and never appear as ghosts.
 - **Envy** 天妒: heaven is jealous of talent (天妒英才). The mark over the player is 嫉.
 - **Karma** is kept like the ledgers of merit and demerit 功過格 that households wrote in the Ming.
 - **Ink Devouring Sect 噬墨宗**: Old Devil Jie 借老魔 drinks the qi of the dead, which comes out of them black as ink.
@@ -312,7 +316,7 @@ Elders joke when it is serious. Nobody explains their own symbolism. Lines are s
 
 白袖客 bandit · 白羽 archer · 蒼狼 pale wolf · 石敢當 guardian (real stones that guard roads and doors, now without a village) · 水鬼 wraith (the
 drowned, who seek a substitute) · 素影 shade · 滅燭人 snuffer · 燈蛾 lamp moth · 空燈 husk lantern · 殘影 echo (a pale copy of somebody who sleeps) ·
-霧魅 mist wraith and 小霧魅 mistling · 鈐印將 seal bearer (a general who stamps seals)
+霧魅 mist wraith and 霧滴 mistling · 鈐印將 seal bearer (a general who stamps seals)
 
 ## Sword forms
 
