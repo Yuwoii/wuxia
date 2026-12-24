@@ -35,6 +35,7 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 - **An awakening is a small scene of about four minutes:** one thing in the world, then the bloodline gets worse for two or three fights, then one deed turns the burden into the trait. The thunder first stops your heart, and then it is a third bolt.
   If the deed does not happen, the burden ends anyway and the trait comes. The scene can be repeated.
 - **A refinement opens by doing**, for example hitting four kinds of enemy. Never by a count that asks for repetition. Only enemies within one tier of yours count. The choice can be changed at a shrine.
+- **Where it sits in a tier** (agreed with the levelling thread): level 2 in the last third of tier 3, after the heart demon. Level 5 waits until the rematch of tier 7 is won.
 - **The look grows too:** level 1, 5 and 9 each change the body.
 
 ## The fourteen
@@ -77,7 +78,7 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 - **Before the ending a find replaces a pocket** of `JOURNEY.md`, because tiers 1 to 9 are full. After it, finds fill tiers that are still empty.
 - In the trial you already fight with the bloodline, so you know what you are choosing.
 - **Old Devil Jie** of the Ink Devouring Sect buys what the dead leave behind, and waits at several of them.
-- Why there is a legacy at all: `LORE.md`. The bloodlines come from somebody whom a beast, an immortal, a curse or a strange pill had changed. People asleep in the white mist leave none.
+- Why there is a legacy at all: `LORE.md`. The bloodlines come from somebody whom a beast, an immortal, a curse or a strange pill had changed. People asleep in the White leave none.
 
 ## Limits
 
@@ -115,7 +116,6 @@ The bones are slightly over, since a second life is worth much to good players i
 
 ## Open
 
-- The levels follow other tiers than first agreed with the levelling thread (2, 3, 4, 6, 8, 10, 13, 16, 18), so that a third awakening comes before the ending.
 - No native reader has checked the Chinese names.
 - Sword Scar needs a targeting rule: moving away from every enemy while you cut switches off turning toward them.
 - Does Thunder feel right with two answers for a bolt? Is standing back for 2.5 s as Nameless tension or waiting?

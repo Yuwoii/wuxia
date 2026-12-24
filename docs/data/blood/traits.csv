@@ -79,7 +79,7 @@ Name,Bloodline,Level,Option,Kind,Han,Title,Does,Hits,Area,Damage,Balance,Cooldow
 "thunder_9","thunder",9,"","awakening","通天雷劍","Heaven Reaching Thunder Sword","Once per fight, a Last Stroke while you hold a bolt keeps it in the sky. For 8 s it hangs from the clouds to your sword and every cut swings it.","AoE","14 m line",16,14,0
 "sword_mark_1","sword_mark",1,"","awakening","殘劍留痕","Lingering Sword Scar","A cut that hits nobody leaves a scar in the ground for 12 s. The first enemy to step on it takes 60% of that cut.","Single target","the reach of the cut",10,13,0
 "sword_mark_2a","sword_mark",2,"A","refinement","三劍埋鋒","Three Buried Swords","Scars last until the fight ends, but only 3 at a time.","","",0,0,0
-"sword_mark_2b","sword_mark",2,"B","refinement","飢劍氣","Hungry Sword Qi","Scars strike any enemy within 2 m by themselves. 67% damage.","","",0,0,0
+"sword_mark_2b","sword_mark",2,"B","refinement","噬血劍氣","Hungry Sword Qi","Scars strike any enemy within 2 m by themselves. 67% damage.","","",0,0,0
 "sword_mark_3","sword_mark",3,"","awakening","交痕劍陣","Crossed Scars Sword Formation","Cross one scar with another. A common enemy that steps on the crossing has to Kneel.","Single target","0.8 m radius",0,45,8
 "sword_mark_4a","sword_mark",4,"A","refinement","劍獄","Sword Prison","Root 2 s instead of Kneel.","","",0,0,0
 "sword_mark_4b","sword_mark",4,"B","refinement","裂地十字","Earth Cracking Cross","Becomes AoE: 3 m radius, 2.5x balance damage, no Kneel.","","",0,0,0
@@ -104,7 +104,7 @@ Name,Bloodline,Level,Option,Kind,Han,Title,Does,Hits,Area,Damage,Balance,Cooldow
 "face_8b","face",8,"B","refinement","拂箭袖","Arrow Sweeping Sleeve","Also deflects every arrow from behind. 50% damage.","","",0,0,0
 "face_9","face",9,"","awakening","亡師再現","Dead Master Walks Again","Once per fight, a Last Stroke lets Master Ping step out of your arm. He walks up to the enemy and shows it one perfect cut.","AoE","6 m line",140,120,0
 "jasper_1","jasper",1,"","awakening","碧血化石","Blood Turns to Jasper","When an enemy wounds you or you deflect a heavy attack, a jasper stone rises there. Next to it, it blocks a light attack or 25% of a heavy one.","Single target","1.5 m range",8,12,0
-"jasper_2a","jasper",2,"A","refinement","碧刺","Jasper Thorn Burst","When it breaks, the attacker takes 2x damage and suffers Interrupt.","","",0,0,0
+"jasper_2a","jasper",2,"A","refinement","碧刺迸發","Jasper Thorn Burst","When it breaks, the attacker takes 2x damage and suffers Interrupt.","","",0,0,0
 "jasper_2b","jasper",2,"B","refinement","雙重碧盾","Twofold Jasper Shield","Blocks 67% of 2 light attacks, but deals no damage.","","",0,0,0
 "jasper_3","jasper",3,"","awakening","碧門步","Jasper Gate Step","Dodge into one of your stones to Blink to another, up to 15 m. The first stone breaks behind you.","AoE","2.5 m radius",24,25,4
 "jasper_4a","jasper",4,"A","refinement","崩門","Collapsing Gate","5 m radius, and light enemies suffer Knockdown.","","",0,0,0
@@ -148,7 +148,7 @@ Name,Bloodline,Level,Option,Kind,Han,Title,Does,Hits,Area,Damage,Balance,Cooldow
 "written_bone_3","written_bone",3,"","awakening","縛招咒","Art Binding Curse","Hit an enemy with its own attack: its next 2 attacks are that same attack. Elites: the next 1.","Single target","",0,0,0
 "written_bone_4a","written_bone",4,"A","refinement","破式咒","Broken Form Curse","Those attacks come with Delay 0.3 s and deal 50% damage.","","",0,0,0
 "written_bone_4b","written_bone",4,"B","refinement","百人一式","Hundred Men, One Form","Affects every enemy of that kind within 8 m, for 1 attack.","","",0,0,0
-"written_bone_5","written_bone",5,"","awakening","一招不二","One Art Never Wounds Twice","If the attack written on you hits you again, it deals no damage and you strike back with it at once. The writing is used up.","Single target","",36,38,45
+"written_bone_5","written_bone",5,"","awakening","一招不再傷","One Art Never Wounds Twice","If the attack written on you hits you again, it deals no damage and you strike back with it at once. The writing is used up.","Single target","",36,38,45
 "written_bone_6a","written_bone",6,"A","refinement","刻骨入髓","Engraved in the Marrow","The writing stays, but the attack still deals 33% damage.","","",0,0,0
 "written_bone_6b","written_bone",6,"B","refinement","還招四方","Return to the Four Winds","Becomes AoE: 5 m radius, 50% damage.","","",0,0,0
 "written_bone_7","written_bone",7,"","awakening","雙臂雙絕","Two Arms, Two Arts","Two attacks are written on you, one on each arm. Cut 3 is the first, cut 5 the second.","AoE","as the enemy's attack, up to 8 m",40,42,0

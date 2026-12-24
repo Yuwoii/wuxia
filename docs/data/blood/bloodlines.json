@@ -1069,7 +1069,7 @@
       "stand_s": 3,
       "range_m": 20
      },
-     "sight": "A village asleep in the white mist. You sit there until you forget your name.",
+     "sight": "You sit at the edge of a village asleep in the White until you forget your name.",
      "burden": "For 3 fights your keepsakes do not work.",
      "deed": "Let an elite forget you 2 times in one fight."
     }
@@ -1082,7 +1082,7 @@
    "wave": 1,
    "standard": false,
    "asks": "Deflect, then step into the bolt",
-   "about": "Gao Yue was a woodcutter who caught lightning so that it would not hit the straw roofs of his village. He did it for thirty years. The bolt that killed him is still in his fist.",
+   "about": "Gao Yue was a thatcher who caught lightning so that it would not hit the straw roofs of his village. He did it for thirty years. The bolt that killed him is still in his fist.",
    "price": "Each bolt you catch costs 1% health. Keep it longer than 8 s and it costs 8%.",
    "look": [
     "A white scar like a fern from palm to elbow. It glows while you hold a bolt.",
@@ -1298,7 +1298,7 @@
    "wave": 2,
    "standard": false,
    "asks": "Miss on purpose",
-   "about": "When the white mist climbed the valley, seventeen swordsmen of the House of Yong ran up the cliff and cut at it until they fell. Their sword qi never left the rock. After rain the seventeen cuts still bleed light.",
+   "about": "When the White climbed the valley, seventeen swordsmen of the House of Yong ran up the cliff and cut at it until they fell. Their sword qi never left the rock. After rain the seventeen cuts still bleed light.",
    "price": "Each open scar lowers the balance damage of your cuts by 10%.",
    "look": [
     "One straight white scar from wrist to elbow.",
@@ -1339,7 +1339,7 @@
       },
       {
        "title": "Hungry Sword Qi",
-       "han": "飢劍氣",
+       "han": "噬血劍氣",
        "does": "Scars strike any enemy within 2 m by themselves. 67% damage.",
        "numbers": {
         "near_m": 2,
@@ -1739,7 +1739,7 @@
      "options": [
       {
        "title": "Jasper Thorn Burst",
-       "han": "碧刺",
+       "han": "碧刺迸發",
        "does": "When it breaks, the attacker takes 2x damage and suffers Interrupt.",
        "numbers": {
         "damage": 2
@@ -1911,7 +1911,7 @@
    "wave": 3,
    "standard": false,
    "asks": "Dodge late, then cut the omen",
-   "about": "Two pupils in one eye are the mark of kings and sages. The monk Suguan saw the white mist a year before it came and nobody believed him. After his death his brothers painted him on the temple wall, and the painted eyes began to move.",
+   "about": "Two pupils in one eye are the mark of kings and sages. The monk Suguan saw the White a year before it came and nobody believed him. After his death his brothers painted him on the temple wall, and the painted eyes began to move.",
    "price": "If the attack behind an omen wounds you, its stored damage is lost.",
    "look": [
     "A second dark pupil in each eye.",
@@ -2425,7 +2425,7 @@
      "level": 5,
      "kind": "awakening",
      "title": "One Art Never Wounds Twice",
-     "han": "一招不二",
+     "han": "一招不再傷",
      "does": "If the attack written on you hits you again, it deals no damage and you strike back with it at once. The writing is used up.",
      "hits": "Single target",
      "area": "",

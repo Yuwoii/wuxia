@@ -82,7 +82,7 @@ Nobody explains it before the end. The player can work it out, and each step als
 | 2 | The peak | Seven strokes in the rock, each as wide as a cart. No sword is that wide |
 | 3 | Lantern Gorge | The oldest lantern in the New Year procession is a dragon without horns or legs. The Songs say that the frame maker was poor |
 | 4 | The Inkstone | Mo Lin's two copies. In the fight he asks: "Saint or snake? Tell me which one I should copy!" |
-| 5 | The peak | Suchen gives the hero a white scale as large as a hand and says: "Ask Wen where I got it" |
+| 5 | The peak | Suchen gives the hero a white scale as large as a hand and says: "Ask Wen where I got it". In the back yard of the House of Yong the ghost of Ping Yanqiu asks Elder Wen: "Where is the Saint's sword? It was on the peak when I died." Wen looks into his cup and does not answer |
 | 6 | The Academy | Quan Shou the collector owns the first page of the chronicle and will not show it |
 | 7 | The Unlit Tower | On the dark night the forgotten dead come for their names. One very long shape has none, and Song Wan lights no lamp for it because she is afraid |
 | 8 | Round Hills | People who have slept for sixty years still know the old nursery rhyme, in which a snake teaches the woodcutter |
@@ -283,6 +283,7 @@ Words in `src/lore/fate.ts`, rules in `FATE.md`.
 - **Roots** 利根, 中根 and 鈍根 are how Buddhist teachers sort students. **Bodies** are 凡胎, 玉骨 and 無瑕, a jade without a flaw. **Blood** is 玄陰, 磬血, after the stone chime, or 凡血.
 - **Blood is inherited** (draft, not yet seen by phish). Somewhere in the family there was a person whom a great beast, an immortal, a curse or a strange pill had changed. A legacy lies where such a person died, and takes whoever finds it.
   People whom the White took are asleep and not dead, so they leave none. A bloodline of the sword snake is not in the lists, because it would give the story away.
+  The dead stay when something is left undone, and go when somebody finishes it. People asleep in the White are not dead and never appear as ghosts.
 - **Envy** 天妒: heaven is jealous of talent (天妒英才). The mark over the player is 嫉.
 - **Karma** is kept like the ledgers of merit and demerit 功過格 that households wrote in the Ming.
 - **Ink Devouring Sect 噬墨宗**: Old Devil Jie 借老魔 drinks the qi of the dead, which comes out of them black as ink.
