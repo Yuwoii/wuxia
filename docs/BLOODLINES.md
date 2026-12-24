@@ -65,9 +65,9 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 | Tier | Kind | Whose | Where | Minutes | Ground |
 |---|---|---|---|---|---|
 | 3 | Remains | Thunder Seizing Hand Gao Yue | Split Pine Hill | 10 | one hill, new |
-| 4 | Sword marks | Iron Cleaver Ding He | Seventeen Swords Cliff | 12 | exists, three ledges to add |
+| 4 | Sword marks | Mad Cleaver Ding He | Seventeen Swords Cliff | 12 | exists, three ledges to add |
 | 5 | Curse | Iron Ruler Ping Yanqiu | Sword Testing Courtyard, the closed back yard of Elder Wen's school | 8 | exists |
-| 6 | Grave | Iron Backbone Ning Zhi | Jade Blood Grave | 8 | exists |
+| 6 | Grave | Unyielding Ning Zhi | Jade Blood Grave | 8 | exists |
 | 7 | Manifestation | Four Pupil Monk Suguan | Hall of Painted Eyes | 10 | one room, new |
 | 9 | Pill | Stone Swallowing Tong Shan | Stone Marrow Cave | 12 | one cave, new |
 | 11 | Handbook | Hundred Wounds Scholar Ji Xun | Bone Script Hut | 12 | new land |

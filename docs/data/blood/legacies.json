@@ -32,7 +32,7 @@
   "tier": 4,
   "minutes": 12,
   "ground": "The cliff behind the House of Yong, exists. 3 ledges to add",
-  "who": "Iron Cleaver Ding He",
+  "who": "Mad Cleaver Ding He",
   "where": "Seventeen Swords Cliff",
   "clue": "After rain the cliff turns black, except for seventeen white lines. All of them end halfway up.",
   "scene": "Seventeen cuts climb the rock. The highest is short, crooked and very deep. It was made with a kitchen knife by the cook of the House of Yong, who had never been allowed to hold a sword. Your arm fits into it.",
@@ -49,7 +49,7 @@
     "balance": 20
    }
   },
-  "who_han": "鐵廚刀丁禾",
+  "who_han": "狂刀丁禾",
   "where_han": "十七劍崖"
  },
  {
@@ -84,7 +84,7 @@
   "tier": 6,
   "minutes": 8,
   "ground": "The road between Ferry Village and Upper Ferry, exists",
-  "who": "Iron Backbone Ning Zhi",
+  "who": "Unyielding Ning Zhi",
   "where": "Jade Blood Grave",
   "clue": "Every cart track above the village bends around the same empty spot.",
   "scene": "Three men of the White Sleeve Gang have dug up the grave, since Old Devil Jie pays by weight. A green stone takes their first blow for you. When they lie on the ground, Sister Lan comes up the path. \"The first man who struck him was my grandfather,\" she says. \"I bring flowers every winter.\"",
@@ -102,7 +102,7 @@
     "share": 0.5
    }
   },
-  "who_han": "鐵骨書吏寧直",
+  "who_han": "不屈寧直",
   "where_han": "碧血墳"
  },
  {

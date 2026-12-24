@@ -52,6 +52,6 @@ The `id` in the data did not change, and neither did a rule or a number. Powers 
 **Mad Ink Bloodline → Ten Thousand Beasts Bloodline 萬獸血脈** (`fool`): Ink Beasts in the Sleeve → Beast Summoning Art, Form Changing Sleeve → Beast Changing Sleeve, Blind Sleeve Throw → Mad Beast Sleeve, Ink Beasts Merge → Twin Beast Fusion, Undrying Ink → Undying Ink Beasts, Ink Beasts Call Each Other → Beast Calling Art, Ink Geese Take Wing → Flight of Ink Geese, Riding the Flock → Goose Riding Step
 
 **Azure Nether Bones → Undying Nether Bones 不滅冥骨** (`blue_bones`): Life Reclaiming Soul → Life Stealing Soul, Soul Out of Body Art → Soul Leaving Art, Azure Nether God Rises → Nether God Descends
-**People and places:** Kitchen Blade Ding He → Iron Cleaver Ding He, Unbending Clerk Ning Zhi → Iron Backbone Ning Zhi, Stone Eater Tong Shan → Stone Swallowing Tong Shan, Jasper Blood Grave → Jade Blood Grave
+**People and places:** Kitchen Blade Ding He → Mad Cleaver Ding He, Unbending Clerk Ning Zhi → Unyielding Ning Zhi, Stone Eater Tong Shan → Stone Swallowing Tong Shan, Jasper Blood Grave → Jade Blood Grave
 
 **Keepsakes:** Master's Warning → Dead Master's Warning, Jasper Bead → Jade Bead, Patience of Stone → Stone Body Art, Constable's Help → Ghost Constable's Blade, Luo Zhong's Load → Mountain Bearing Strike
