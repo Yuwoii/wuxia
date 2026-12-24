@@ -195,7 +195,7 @@
    "han": "綿裡藏針",
    "verb": "wait",
    "does": "Mark an enemy. After 4 s it takes the damage and loses again 50% of the balance it lost in that time, up to the maximum above.",
-   "home": "Force you spend on the target is stored and hits together with the needle.",
+   "home": "Force you spend on the target sets the needle off at once.",
    "when": "Use it before your strongest attacks on one enemy.",
    "kind": "mark",
    "use": "tap",
