@@ -32,7 +32,7 @@
   "tier": 4,
   "minutes": 12,
   "ground": "The cliff behind the House of Yong, exists. 3 ledges to add",
-  "who": "Kitchen Blade Ding He",
+  "who": "Iron Cleaver Ding He",
   "where": "Seventeen Swords Cliff",
   "clue": "After rain the cliff turns black, except for seventeen white lines. All of them end halfway up.",
   "scene": "Seventeen cuts climb the rock. The highest is short, crooked and very deep. It was made with a kitchen knife by the cook of the House of Yong, who had never been allowed to hold a sword. Your arm fits into it.",
@@ -49,7 +49,7 @@
     "balance": 20
    }
   },
-  "who_han": "廚刀丁禾",
+  "who_han": "鐵廚刀丁禾",
   "where_han": "十七劍崖"
  },
  {
@@ -69,7 +69,7 @@
   "rest": "Elder Wen recites the end of the lesson for him, by heart. He opens the back yard to his students again.",
   "karma_rest": -12,
   "keepsake": {
-   "title": "Master's Warning",
+   "title": "Dead Master's Warning",
    "does": "The next heavy attack is announced 0.5 s early.",
    "numbers": {
     "early_s": 0.5
@@ -84,25 +84,25 @@
   "tier": 6,
   "minutes": 8,
   "ground": "The road between Ferry Village and Upper Ferry, exists",
-  "who": "Unbending Clerk Ning Zhi",
-  "where": "Jasper Blood Grave",
+  "who": "Iron Backbone Ning Zhi",
+  "where": "Jade Blood Grave",
   "clue": "Every cart track above the village bends around the same empty spot.",
   "scene": "Three men of the White Sleeve Gang have dug up the grave, since Old Devil Jie pays by weight. A green stone takes their first blow for you. When they lie on the ground, Sister Lan comes up the path. \"The first man who struck him was my grandfather,\" she says. \"I bring flowers every winter.\"",
-  "trial": "Defeat 3 grave robbers on a narrow path with 1 jasper stone.",
+  "trial": "Defeat 3 grave robbers on a narrow path with 1 jade stone.",
   "take": "You drink the green blood from the grave. The grave stays empty.",
   "karma_take": 4,
   "learn": "You read his record of that night: forty names, and who saved whom.",
   "rest": "You close the grave together with Sister Lan. From now on 1 stone rises for you in every fight in the valley, whatever your bloodline.",
   "karma_rest": -12,
   "keepsake": {
-   "title": "Jasper Bead",
+   "title": "Jade Bead",
    "does": "For 5 s the next light attack that hits you deals 50% damage.",
    "numbers": {
     "lasts_s": 5,
     "share": 0.5
    }
   },
-  "who_han": "不屈書吏寧直",
+  "who_han": "鐵骨書吏寧直",
   "where_han": "碧血墳"
  },
  {
@@ -137,7 +137,7 @@
   "tier": 9,
   "minutes": 12,
   "ground": "A cave in the cliff of the Inkstone, new",
-  "who": "Stone Eater Tong Shan",
+  "who": "Stone Swallowing Tong Shan",
   "where": "Stone Marrow Cave",
   "clue": "Old He at the Academy keeps two wine cups on his table. The second belongs to his sworn brother, who left sixty years ago to find a cure for him.",
   "scene": "Behind a fresh crack in the cliff the air is warm. Tong Shan sits against the wall, long dead, with a soft amber lump in his hand. The note in his sleeve says: \"For Brother He. Eat it at once.\" Cold air streams in, and the lump begins to turn grey.",
@@ -148,13 +148,13 @@
   "rest": "You carry it to Old He. He is ninety and healthy, and it is a pebble when you arrive. He puts it beside the second cup.",
   "karma_rest": -15,
   "keepsake": {
-   "title": "Patience of Stone",
+   "title": "Stone Body Art",
    "does": "For 3 s you are Unstoppable.",
    "numbers": {
     "lasts_s": 3
    }
   },
-  "who_han": "食石人童山",
+  "who_han": "吞石客童山",
   "where_han": "石髓洞"
  },
  {
@@ -225,7 +225,7 @@
   "rest": "You read him the date on the gravestone. He sits down for the first time in a hundred years, and so do the six.",
   "karma_rest": -15,
   "keepsake": {
-   "title": "Constable's Help",
+   "title": "Ghost Constable's Blade",
    "does": "If you are hit within 3 s, a ghost finishes your cut.",
    "numbers": {
     "within_s": 3
@@ -251,7 +251,7 @@
   "rest": "You say what one porter says to another: \"Brother, put it down. I have it.\" The Gang builds a hut on the pass, and porters hang their old coats there.",
   "karma_rest": -15,
   "keepsake": {
-   "title": "Luo Zhong's Load",
+   "title": "Mountain Bearing Strike",
    "does": "Your next cut comes 0.15 s later and takes 2.5x balance more.",
    "numbers": {
     "later_s": 0.15,
