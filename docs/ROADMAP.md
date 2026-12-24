@@ -4,9 +4,8 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-24, 02:40 UTC. **Edition 3.** phish has played the fight, the snake, the dash, Divine Thunder and the small Wudang in Unreal.
-The snake is good. The skills are not yet: "weird and empty and cheap", no advantage over plain strikes, and not understood. phish wants "some standardization ... like a tripple a dev team".
-So **quality comes before new things now**, and every feature passes one check before phish sees it: `docs/TEAM.md` in the private repository. **Every thread reads that page first.**
+**Snapshot:** 2026-12-24, 16:15 UTC. **Edition 3, brought up to date.** Steps 3a to 3c are built: the first run, from the first bandit to the Pale Abbot, as a swordsman or a snake, with levels, skills, archers, wolves and saves. **phish has not played it yet.** What phish says about it decides what comes next, and edition 4 follows then.
+phish on the skills before that: "weird and empty and cheap". So **quality comes before new things**, and every feature passes one check before phish sees it: `docs/TEAM.md` in the private repository. **Every thread reads that page first.**
 Unreal is the only game being worked on. **The browser game is on hold.** Edition 2 is in git at `3e84a52`, edition 1 at `9032b87`.
 
 **The working title** is *Jiansheng: Path to Eternity* (phish, 2026-12-23, 23:18 UTC: "working title for now"). *The Unpainted Peak* is the browser game, which keeps its name.
@@ -98,7 +97,8 @@ flowchart TD
   B --> C["3c One run that remembers: start, levels, saves"]
   C --> V{"phish plays it in one sitting and wants to go on?"}
   V -->|"not yet"| N2["Change what bored them"] --> C
-  V -->|yes| F["3d The rest of the valley, with the return test"]
+  V -->|yes| D["3d Refine the 3D models: swordsman, snake, bosses, foes"]
+  D --> F["3e The next chapter, then the rest of the valley, with the return test"]
   F --> C4["4 The climb and who you are"]
   F --> B5["5 Beasts: more forms, more starters"]
   F --> R["6 Gorge, Inkstone, and a small ending: a whole game"]
@@ -112,13 +112,13 @@ flowchart TD
   T --> L["9 The further climb"]
 ```
 
-### The next three steps
+### The first three steps: built, waiting for phish's play
 
-Played already: the coil on one long press ("snake good"), the new dash (nothing said against its speed or distance), a first Divine Thunder and a first small Wudang. In this order from here:
+Played already: the coil on one long press ("snake good"), the new dash (nothing said against its speed or distance), a first Divine Thunder and a first small Wudang. In this order from there:
 
 | | Step | What phish gets to play | Size | Done when |
 |---|---|---|---|---|
-| **3a** | **A boss.** The Pale Abbot in the round court behind the hall. Being built in | A fight with a beginning and an end, as swordsman and as snake | M | His warnings are easy to read on film. phish loses at first, sees why, and wins later |
+| **3a** | **A boss.** The Pale Abbot in the round court behind the hall. Built | A fight with a beginning and an end, as swordsman and as snake | M | His warnings are easy to read on film. phish loses at first, sees why, and wins later |
 | **3b** | **Polish. No new features until this is done** | The same skills again, now worth pressing | L | Effects, thunder and Wudang **each pass the check in `docs/TEAM.md`**, and then phish |
 | **3c** | **One run that remembers.** Choose human or snake at the start, gain levels from each fight, get the skills one by one, rest at a shrine, save, go on tomorrow | About half an hour from the first bandit to the abbot, with archers and wolves on the way. Tiers 1 and 2 | L | phish plays it through in one sitting and starts again as the other hero |
 
@@ -139,8 +139,31 @@ Played already: the coil on one long press ("snake good"), the new dash (nothing
 - **Polish before levels,** because levels hand out skills. Skills that feel empty make an empty reward.
 - **More of the same would fail the same way.** Two features in a row reached phish without effects and without a reason to press them. The check exists for that.
 
-Preparation for 3c may begin in files of its own (ranks, saves, archer and wolf) **only once its thread is not needed for 3b.** Nothing of it is built into the game before.
-**Not next:** two different pythons (first thing after 3c), more land, a second beast, more bloodlines, more styles, pills, sects.
+*From before the run was built:* preparation for 3c may begin in files of its own (ranks, saves, archer and wolf) **only once its thread is not needed for 3b.** Nothing of it is built into the game before.
+The two pythons came in with the first run. **Not next:** more land, a second beast, more bloodlines, more styles, pills, sects.
+
+### After phish's play of the first run
+
+phish, 2026-12-24, 16:08 UTC: "what are next steps on the roadmap, anything about 3d model refining etc". So refining the models is a step of its own, **3d**, before the next chapter reaches phish's game. First comes whatever bored or annoyed phish in the first run.
+
+| | Step | What it holds |
+|---|---|---|
+| **3d** | **Refine the 3D models** | 1. The swordsman: face, hair, hands, robe. Begun by the hero thread. 2. The snake: scales and head. 3. The Abbot, and Pei of the next chapter. 4. Bandits and wolves |
+| **3e** | **The next chapter,** *Two Names on a Door*, with more to do in it, then the rest of the valley | It is being built on a branch of its own beside this |
+| then | **A few bloodlines and snake evolutions** | A few that play really differently, not the whole list |
+| then | **More regions, up to tier 10 and the ending** | Stages 6 and 7 |
+| last | **Friends** | Stage 8 |
+
+**How a model is refined**
+
+- **One at a time, in this order,** because the player looks at the swordsman and the snake all the time, at a boss for minutes, and at a bandit for seconds.
+- **phish sees before and after from the real game first,** same place, same light, same distance: once from the player's camera and once close up. The new model replaces the old one only after phish's yes.
+- **It stays within the time per picture we have** (goal 13 ms, `docs/PLAN.md` in the private repository). Measured in the game, before and after, in the same fight. Six bandits at once count six times.
+- **It keeps its skeleton, its size and its reach,** so that no animation, blow or test has to be made again. A model that needs a new skeleton is a new feature and not a refinement.
+- **Judge it moving.** Cloth, hair and hands go wrong in motion, so a film of a fight belongs to the pictures.
+- Made by script or free ones are fine. A bought model needs phish's yes first.
+
+*Done when* phish has said yes to each of the four, or has said that one is good enough as it is.
 
 ### Sizes, now measured
 
@@ -163,7 +186,7 @@ The times of the first night, from the start of the work until it ran in the gam
 - **Count everything twice.** The first version runs quickly. Then phish plays, and a second round makes it good: coil, dash, thunder and Wudang all needed one.
 - **The narrow gate is the PC**, not the design. Two threads can prepare, one builds in, and films take its time as well.
 - These are hours of work, not promises. L and XL are estimates, nobody has made one yet.
-- **Regions:** still three and Round Hills. The number is settled after 3d, when one whole region has been paid for.
+- **Regions:** still three and Round Hills. The number is settled after 3e, when one whole region has been paid for.
 
 ### Stage 1. The proof: played
 
@@ -230,7 +253,7 @@ Unreal tells the rules who stands where, and the rules answer with events. Do no
 
 ### Stage 3. The first valley, whole
 
-It begins with the three steps above, 3a to 3c. What follows here is 3d.
+It begins with the three steps above, 3a to 3c. What follows here is 3e.
 
 The valley from the gate to the Pale Abbot, as a swordsman or a snake. Tiers 1 and 2, as in `CLIMB.md`.
 
