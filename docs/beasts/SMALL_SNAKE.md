@@ -101,7 +101,7 @@ Numbers, reach and price stay as in docs/PYTHONS.md of wuxia-unreal. From tier 7
 
 ## Tried by bots
 
-Rough trial in the rules of wuxia-unreal at 8914bf3, lengths as above, young pythons 2.6 m, 100 fights or runs for each number, hands that see a third of the blows ("weak").
+Rough trial in the rules of wuxia-unreal at 8914bf3, lengths as above, young pythons 2.6 m, 100 fights or runs for each number, hands that see 40% of the blows ("weak").
 
 **Physical attacks against spells.** phish, 2026-12-24: "make sure theres both types in th e game". Target: neither makes the other pointless.
 
