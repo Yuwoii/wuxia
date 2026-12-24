@@ -7,7 +7,7 @@
  "answer": "Stand still and let the weapon break on you.",
  "rule": "Stand still to build up to 4 Bell Layers. A light attack breaks 1, a heavy attack all 4, without damage. Hits deal balance damage nearby. Stepping removes them.",
  "price": "Guarding builds layers faster but cannot deflect and stops the balance damage. Your cuts no longer move you to the enemy.",
- "loop": "Taunt the enemies, stand still and attack while your layers take their hits. Guard to build layers before a heavy attack, then let go just before it lands.",
+ "loop": "Taunt the enemies, stand still and attack while your layers take their hits. Guard to build 4 layers before a heavy attack.",
  "door": {
   "tier": 8,
   "who": "Iron Arhat Juehai, who carries the temple bell on his back",
@@ -160,7 +160,7 @@
    "title": "Lion's Roar",
    "han": "獅子吼",
    "verb": "shout",
-   "does": "Hold to breathe in, release to roar. Stops arrows.",
+   "does": "Hold to breathe in. After 0.8 s you roar. If you let go earlier, the roar is weaker. Stops arrows.",
    "home": "Attacks can break on your layers while you Hold. Each adds 2 m of range.",
    "when": "Use it on enemies in front of you or against arrows.",
    "kind": "line",
@@ -180,7 +180,7 @@
     },
     {
      "title": "Demon Breaking Roar",
-     "does": "Release as an enemy raises its weapon to Interrupt the attack."
+     "does": "The roar also applies Interrupt to light enemies. Elites: Delay."
     }
    ],
    "clips": 2,

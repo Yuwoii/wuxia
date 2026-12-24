@@ -36,8 +36,7 @@ export const TERMS: Term[] = [
   { term: 'Charged', kind: 'Lasting effect', means: 'The next lightning nearby jumps to this enemy for 1.2x damage and 0.8x balance damage' },
   { term: 'Invincible', kind: 'Defence', means: 'Nothing can hurt you' },
   { term: 'Unstoppable', kind: 'Defence', means: 'Hits still hurt, but cannot move or Interrupt you' },
-  { term: 'Hold', kind: 'Input', means: 'Keep the key pressed. The skill goes off when you let go' },
-  { term: 'Recast', kind: 'Input', means: 'Press the same key again' },
+  { term: 'Hold', kind: 'Input', means: 'Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go' },
 ];
 
 /** 1x is one basic cut: the first cut of the combo, 10 damage and 10 balance damage. */

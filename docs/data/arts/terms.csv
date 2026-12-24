@@ -30,5 +30,4 @@ Name,Kind,Means
 "Charged","Lasting effect","The next lightning nearby jumps to this enemy for 1.2x damage and 0.8x balance damage"
 "Invincible","Defence","Nothing can hurt you"
 "Unstoppable","Defence","Hits still hurt, but cannot move or Interrupt you"
-"Hold","Input","Keep the key pressed. The skill goes off when you let go"
-"Recast","Input","Press the same key again"
+"Hold","Input","Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go"

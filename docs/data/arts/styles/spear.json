@@ -58,11 +58,11 @@
    "title": "Coiling Dragon Circle",
    "han": "盤龍圈",
    "verb": "circle",
-   "does": "Push an enemy's attack aside so it misses. Recast within 1 s to thrust.",
+   "does": "Push an enemy's attack aside so it misses, then thrust.",
    "home": "Also works on an enemy your point has just stopped.",
    "when": "Use it when one enemy begins an attack.",
    "kind": "strike",
-   "use": "again",
+   "use": "tap",
    "qi": 14,
    "time": 0.5,
    "hit": 0.2,
@@ -92,7 +92,7 @@
    "title": "Returning Horse Spear",
    "han": "回馬槍",
    "verb": "flee",
-   "does": "Hold to turn and run with the nearest enemy behind you. Release to thrust backward. An enemy who stands still takes 50% damage.",
+   "does": "Hold to turn and run with the nearest enemy behind you. You thrust backward once it is in reach. An enemy who stands still takes 50% damage.",
    "home": "Light enemies less than 2 m behind you Kneel.",
    "when": "Use it when you are crowded and need space.",
    "kind": "strike",
@@ -103,7 +103,7 @@
    "reach": 6,
    "damage": 40,
    "poise": 34,
-   "asks": "a foe who follows: a standing one takes half. A great foe follows only from his rest. Time counts the release",
+   "asks": "a foe who follows: a standing one takes half. A great foe follows only from his rest. Time counts the thrust",
    "state": "",
    "turns": [
     {
@@ -112,7 +112,7 @@
     },
     {
      "title": "Second Return",
-     "does": "If it hits, use it once more for 0 qi."
+     "does": "If it hits, the next use within 5 s costs 0 qi."
     }
    ],
    "clips": 2,

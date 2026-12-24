@@ -24,7 +24,7 @@
    "title": "Moonlight Draw",
    "han": "月下拔劍",
    "verb": "draw",
-   "does": "Hold to aim, even while walking. Release to Dash up to 10 m and cut all enemies in a line. Full range after 1 s.",
+   "does": "Hold to aim, even while walking. After 1 s you Dash 10 m and cut all enemies in a line. If you let go earlier, the Dash is shorter.",
    "home": "Frost builds 2x as fast if you Hold while standing still.",
    "when": "Use it before the fight starts or when 2 enemies stand in a line.",
    "kind": "strike",
@@ -44,7 +44,7 @@
     },
     {
      "title": "Crescent Path",
-     "does": "Hold 1 s longer and the cut turns once toward a second enemy."
+     "does": "The Hold takes 1 s longer, and the cut turns once toward a second enemy."
     }
    ],
    "clips": 2,

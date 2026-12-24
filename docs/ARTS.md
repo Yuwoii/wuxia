@@ -37,7 +37,7 @@ If two styles ever answer an attack the same way, one of them goes.
 - **Each skill has a line that works only at home,** in its own stance. So mixing is free, and staying whole is rewarded with play and not with percent.
 - A skill from another hand is fought with a weapon of qi: it appears, and the one you hold fades for a moment.
 - One inner art is worn. It works in every stance.
-- Nothing new on the buttons. Some skills ask for a hold, a second press or a direction, never two of these.
+- **Every skill is one press or one hold.** No second press, and no right moment to let go: a held skill works while the key is down, or goes off by itself when it is ready. phish, after playing Unreal (2026-12-24): "i dont like the coil mechanic where you have to click again to squeeze, make it all a long click and watch the hp bar drain". Some skills also ask for a direction.
 
 ## What a style holds
 
@@ -144,7 +144,7 @@ An old sword house of the valley. Its students begin with one character, yong, b
 | Shadow Tracing Sword | A shadow repeats your last skill from where you cast it, at reduced damage. Costs **50%** of its qi. Once per cast. | **Copy**, same as the copied skill | 1.6x for a copied Rippling Water Sword | 3.6x | 12 |
 | T: **Ten Thousand Swords Descend** | 6 waves of swords hit all enemies around you. | **AoE**, 22 m radius | 22x in 6 waves | 18x |  |
 | T: Wild Cursive Sword | For **6 s** your combo loops without end and every cut reaches **8 m**. You are not **Invincible**. | **AoE**, 8 m arc | 17x over 6 s | 13x |  |
-| Footwork: Returning Swallow Step | Press Dodge again at the end of a dodge to **Dash** back to where you started. You are not **Invincible** on the way back. | | | | |
+| Footwork: Returning Swallow Step | **Hold** Dodge to **Dash** back to where you started. You are not **Invincible** on the way back. | | | | |
 | Inner art: Scar Reading Art | The attack that last hurt you flashes red when to react. Deflect or dodge it to heal **33%** of the damage it dealt. | | | | |
 | Mastery: Eight Strokes of Yong | Your cuts leave marks in the air. If you deflected, dodged or used skills 2 times in a combo, cut 5 triggers all marks for **33% damage**. | | | | |
 
@@ -162,8 +162,8 @@ Daoist swordsmen of a mountain above the clouds, counted among the great orthodo
 |---|---|---|---|---|---|
 | **Taiji Push** | Instant palm strike. **Knockback 6 m**. Enemies hit by the target take the same damage. | **Single target + AoE**, 2.2 m range, then everyone the target hits | 1.6x | 4.4x | 16 |
 | Sticky Sword | For **4 s** your sword sticks to the enemy. Stay close and keep walking to **Redirect** its attacks. Standing still or cutting ends it. | **Single target**, 4 m range | 1.2x over 4 s | 3.6x | 12 |
-| Silk Reeling Thrust | Thrust that hooks the enemy. **Recast** when the thread is tight to **Pull** it to you. Heavy enemies pull you instead. | **Single target**, 8 m range | 2x with a timed Recast | 5x | 18 |
-| Cloud Hands | **Hold** to walk with a wheel that catches arrows. Release to fire them where you aim. **Knockback** to light enemies around you. | **AoE**, 4 m radius | 2.4x to light enemies | 3.6x | 22 |
+| Silk Reeling Thrust | Hook an enemy and **Hold** to **Pull** it to you. It takes damage all the way. Heavy enemies pull you instead. | **Single target**, 8 m range | 2x over the full Pull | 5x | 18 |
+| Cloud Hands | **Hold** to walk with a wheel around you. It hits light enemies with **Knockback** and sends arrows back at the archers. | **AoE**, 4 m radius | 2.4x to light enemies | 3.6x | 22 |
 | **Opening the Gate** | **Taunt up to 3** idle enemies. Each uses a quick light attack, 2 at a time. | **No damage**, up to 3 enemies within 9 m |  |  | 4 |
 | **Needle in Cotton** | Mark an enemy. After **4 s** it takes the damage and loses again **50%** of the balance it lost in that time, up to the maximum above. | **Single target**, 3 m range | 1.6x after 4 s | 5.6x | 20 |
 | T: **Sword Intent** | For **3 s** everyone you look at is cut, and attackers are cut first. Then all cuts hit at once. | **AoE**, everyone you look at | 22x after 3 s | 15x |  |
@@ -184,10 +184,10 @@ An unorthodox sect whose disciples fight as if drunk. Each form of their fist ar
 
 | | | Hits | Damage | Balance damage | Qi |
 |---|---|---|---|---|---|
-| **Jade Mountain Collapses** | **Hold** to sway back out of reach. Release to crash onto the enemy. The longer you **Hold**, the more damage. | **Single target**, 3.5 m range | 3.6x at full Hold, 0.8 s | 6.6x | 22 |
+| **Jade Mountain Collapses** | **Hold** to sway back out of reach. After **0.8 s** you crash onto the enemy. If you let go earlier, you deal less damage. | **Single target**, 3.5 m range | 3.6x at full Hold, 0.8 s | 6.6x | 22 |
 | **Drunken God's Toast** | **Force** a drink on the enemy. **Redirect** its next attack to the left or right, into whoever stands there. | **Single target**, 3 m range | 0.6x | 2x | 14 |
-| **Lan Caihe's Flying Boot** | Kick your boot. **Interrupt** on archers. Stand under it when it bounces back to kick again for **0 qi**, up to 2 times. | **Single target**, 16 m range | 1.2x per kick | 1.4x | 10 |
-| Fish Drum Palms | 2 slaps, each with **Delay 0.3 s**. **Recast** in rhythm for a heavy palm. | **Single target**, 2.4 m range | 2.6x in 3 hits | 3.8x | 16 |
+| **Lan Caihe's Flying Boot** | Kick your boot. **Interrupt** on archers. It bounces back. Stand under it to kick it again without a key, up to 2 times. | **Single target**, 16 m range | 1.2x per kick | 1.4x | 10 |
+| Fish Drum Palms | 3 palms in a row: 2 slaps, each with **Delay 0.3 s**, then 1 heavy palm. | **Single target**, 2.4 m range | 2.6x in 3 hits | 3.8x | 16 |
 | Cao Guojiu Takes His Seat | Sit on an enemy to **Root** it. **Hold** to drink, up to 3 times. Each drink adds **3 m** of radius to your next fall. | **Single target**, 2.2 m range | 1.4x with 3 drinks | 7x | 12 |
 | Lü Dongbin Borrows a Sword | Take the enemy's weapon and slash once. **Disarm 2 s**. Elites: **Delay** the next attack. | **Single target**, 3.6 m range | 2.6x | 2.8x | 18 |
 | T: **Zhang Guolao Rides Backward** | Ride a paper donkey through all enemies 3 times. The last hit applies **Knockback**. | **AoE**, everyone in your path | 17x in 3 passes | 15x |  |
@@ -209,9 +209,9 @@ The gunpowder hall of the Zhu clan, who claim descent from Zhu Rong, the god of 
 | | | Hits | Damage | Balance damage | Qi |
 |---|---|---|---|---|---|
 | **Molten Iron Shower** | Spray molten iron. Applies **Burn**. The ground burns for **4 s**. | **AoE**, 8 m forward, 6 m wide | 2.8x | 3x | 24 |
-| Fire Dragon Trail | **Hold** and run to lay gunpowder. Release to light it. Applies **Burn**. | **AoE**, 12 m line | 2.8x | 1.6x | 16 |
+| Fire Dragon Trail | **Hold** and run to lay **up to 12 m** of gunpowder. It lights at **12 m** or when you let go. Applies **Burn**. | **AoE**, 12 m line | 2.8x | 1.6x | 16 |
 | **Fire Dragon's Breath** | Breathe fire. Applies **Burn**. **Interrupt** on light enemies. Fires on the ground move **5 m** forward. | **AoE**, 7 m cone | 2.2x | 2x | 14 |
-| Heaven Shaking Bomb | Place a bomb that explodes after **3 s**. **Recast** to kick it **8 m**. Fire sets it off early. | **AoE**, 4.5 m radius | 3.8x after 3 s | 8.6x | 30 |
+| Heaven Shaking Bomb | Throw a bomb at an enemy **up to 8 m** away. It explodes after **3 s**. Fire sets it off early. | **AoE**, 4.5 m radius | 3.8x after 3 s | 8.6x | 30 |
 | **Rocket Step Slash** | **Dash 9 m** in any direction, blade first. The blast hits enemies behind you. | **AoE**, 9 m line and the blast behind you | 2.6x | 3.4x | 18 |
 | Fire Rat | A firework runs from enemy to enemy. Applies **Burn**. **Interrupt** on light enemies. | **Multi-target**, up to 5 enemies within 14 m | 2.4x to each | 2.6x | 20 |
 | T: **Fire Tree, Silver Flowers** | A **30 m** tree of molten iron falls on all enemies, burning ones first. | **AoE**, all enemies nearby | 20x | 14x |  |
@@ -237,7 +237,7 @@ The most feared family in the martial world, masters of hidden weapons and poiso
 | **Tomb Guardian Crossbow** | Place a crossbow for **12 s**. It fires 3 bolts at the next enemy that raises a weapon. Adds White **Venom**. | **Single target**, 6 m range | 4.1x in 3 hits, with Venom | 2.4x | 22 |
 | Yin Yang Poison Hand | Choose Black (left) or White (right). Your next 3 hits with any weapon add **1 stack** of that **Venom** each. | **Single target**, your next 3 hits | 1.5x from the added Venom | 1.2x | 10 |
 | Shadow Biting Sand | Mark an enemy. The next time its **Venom** triggers, **up to 5 stacks** trigger again after **0.5 s** and hit all enemies around it. | **Single target + AoE**, 10 m range, then 3 m radius | 2.5x at 5 stacks of Venom | 2x | 16 |
-| Bowing Crossbow | **Hold** to bow, release to fire a bolt. Adds White **Venom**. **Knockback**, farther the closer the enemy is. | **Single target**, 4 m range | 2.9x | 2.6x | 18 |
+| Bowing Crossbow | **Hold** to bow. After **0.5 s** you fire a bolt. Adds White **Venom**. **Knockback**, farther the closer the enemy is. | **Single target**, 4 m range | 2.9x | 2.6x | 18 |
 | T: Rain of Ten Thousand Needles | Fire needles at all enemies in front of you. Adds Black and White **Venom**. **Interrupt** their next 2 attacks. | **AoE**, everyone in front of you | 19x | 11x |  |
 | T: **Seven Steps to the Grave** | Mark an enemy. Each of its next 7 steps or attacks hurts more than the last. | **Single target**, 1 marked enemy | 22x over 7 steps or attacks | 8x |  |
 | Footwork: Swallow Through the Curtain | Dodge away to **Dash 7 m**, still facing the enemy. Dodge toward it to pass and add **1 stack** of **Venom**, 2 if its weapon is raised. | | | | |
@@ -260,7 +260,7 @@ A demonic cult that burns its own blood for power. The orthodox sects joined for
 | **Demon Grasp** | Grab an enemy and **Root** it for **2 s** (elites **1 s**). It hits you once, lightly, while you keep cutting. | **Single target**, 2.6 m range | 0x with your cuts | 3.6x | 6 |
 | Blood Blade Wave | Throw a wave of blood. **4 stacks** of **Bleed**. Costs **4%** health. | **AoE**, 9 m wave | 1.8x | 1x | 10 |
 | Wound Transfer Palm | Palm strike. Move **Wounds** worth **up to 10%** of your health to the enemy. They open when their **8 s** end. | **Single target**, 2.5 m range | 2x | 2x | 24 |
-| **Blood Fed Blade** | **Hold** to charge, up to 5 times, for **2%** health each. Release for a heavy cut. | **Single target**, 3.8 m range | 6.2x at 5 charges | 4.8x | 10 |
+| **Blood Fed Blade** | **Hold** to charge, up to 5 times, for **2%** health each. At 5 charges, or when you let go, you deal a heavy cut. | **Single target**, 3.8 m range | 6.2x at 5 charges | 4.8x | 10 |
 | Heart Demon Drum | All your **Wounds** open **6 s** later, once per **Wound**. Enemies around you lose balance. | **AoE**, 3 m radius | 0.6x | 5.4x | 18 |
 | T: Blood Debt, Paid in Blood | Hit each enemy who wounded you in this fight once, oldest **Wound** first. The last cut hits everyone else. Nobody can escape. | **AoE**, all enemies nearby | 21x | 17x |  |
 | T: **Heart Blood Demon Blade** | One cut on one enemy. Costs **20%** health, or 0 if the target dies. Elites only have to **Kneel**. | **Single target**, 1 enemy | 31x | 13x |  |
@@ -284,7 +284,7 @@ Warrior monks who temper their bodies until blades break on their skin. Their en
 | **Bell Ram Charge** | **Dash 5 m** forward, **Unstoppable** against light attacks. Light enemies are carried along. | **AoE**, 5 m line | 2.2x | 2.6x | 16 |
 | Iron Arm Lock | Catch the next light attack within **0.7 s**. **Root** the enemy, then headbutt it. | **Single target**, 2.6 m range | 2.8x | 4.6x | 18 |
 | **Thousand Pound Drop** | For **7 s** the ground around you applies **Pull** to light enemies and stops all charges. | **AoE**, 4 m radius | 1.4x over 7 s | 5.2x | 26 |
-| Lion's Roar | **Hold** to breathe in, release to roar. Stops arrows. | **AoE**, 9 m forward | 2.4x at full Hold, 0.8 s | 5.6x | 22 |
+| Lion's Roar | **Hold** to breathe in. After **0.8 s** you roar. If you let go earlier, the roar is weaker. Stops arrows. | **AoE**, 9 m forward | 2.4x at full Hold, 0.8 s | 5.6x | 22 |
 | Golden Bell Prison | Drop a bell on an enemy. It cannot attack for **3 s**, and your cuts on the bell deal the balance damage. Elites lose 1 attack. | **Single target**, 10 m range | 1.4x with your cuts | 7.6x | 28 |
 | T: Great Bell of Nirvana | A giant bell rings over the battlefield. All enemies **Kneel**. Bosses lose most of their balance. | **AoE**, the whole battlefield | 7x | 36x |  |
 | T: **Immovable Vajra King** | Stand still for **4 s** and **Taunt** all enemies. You take no damage, and attackers **Kneel**. Bosses: **Interrupt** only. | **AoE**, everyone who attacks you | 0x over 4 s | 40x |  |
@@ -305,8 +305,8 @@ Armed escorts who carry salt, silver and secrets along the roads. Their spear ar
 | | | Hits | Damage | Balance damage | Qi |
 |---|---|---|---|---|---|
 | **Dragon Piercing Thrust** | Thrust through all enemies in a line. Closer than the last metre: **50% balance damage**. | **AoE**, 7 m line | 2.4x at the last metre | 2.4x | 16 |
-| Coiling Dragon Circle | Push an enemy's attack aside so it misses. **Recast** within **1 s** to thrust. | **Single target**, 4.5 m range | 2x | 3.4x | 14 |
-| **Returning Horse Spear** | **Hold** to turn and run with the nearest enemy behind you. Release to thrust backward. An enemy who stands still takes **50% damage**. | **Single target**, 6 m range | 4x against an enemy who follows | 3.4x | 20 |
+| Coiling Dragon Circle | Push an enemy's attack aside so it misses, then thrust. | **Single target**, 4.5 m range | 2x | 3.4x | 14 |
+| **Returning Horse Spear** | **Hold** to turn and run with the nearest enemy behind you. You thrust backward once it is in reach. An enemy who stands still takes **50% damage**. | **Single target**, 6 m range | 4x against an enemy who follows | 3.4x | 20 |
 | Lift the Mountain | Throw a light enemy **6 m** in the direction you choose. Elites are not thrown and only lose balance. | **Single target**, 3.5 m range | 2.8x | 4.8x | 24 |
 | Dragon Crosses the River | **Leap** over the enemy and kick it in the back. Ground attacks miss you. | **Single target**, 5 m range | 2.4x | 4.8x | 22 |
 | **Sweeping a Thousand Armies** | Sweep all enemies around you. Light enemies suffer **Knockdown**, others **Knockback** to spear range. | **AoE**, 5 m radius | 2x | 5.6x | 26 |
@@ -322,7 +322,7 @@ A hidden valley of musicians who kill with sound. They play for no patron and ta
 
 *Teacher: Zither Ghost Liu Wuxian, a blind master. The Bell Cliff in the gorge, beside the Bell Shrine.*
 
-> Your cuts send out **Waves** that move as fast as you run. If **2 Waves** hit an enemy at the same time, they deal balance damage and **Interrupt** light enemies.
+> Your cuts send out **Waves** that move as fast as you run. If **2 Waves** hit an enemy within **0.5 s**, they deal balance damage and **Interrupt** light enemies.
 
 **The price:** **1 Wave** alone deals little damage. Blocking lets **50%** of the damage through.
 
@@ -330,7 +330,7 @@ A hidden valley of musicians who kill with sound. They play for no patron and ta
 |---|---|---|---|---|---|
 | **Dragon's Low Song** | Send out a wide **Wave** at **50%** of your running speed. Overtake it and hit the enemy as it arrives. | **AoE**, 12 m radius | 1.4x | 3.2x | 16 |
 | String of Severed Souls | Whip a string at all enemies around you. **2 stacks** of **Bleed**. Sends no **Wave**. | **AoE**, 3.5 m radius | 2.2x with 1 m of Bleed | 1.6x | 14 |
-| **Silence the Strings** | Stop all your **Waves** for **up to 3 s**. **Recast** to release them. | **AoE**, where 2 Waves meet | 1.8x when 2 Waves meet | 2.2x | 12 |
+| **Silence the Strings** | Stop all your **Waves** for **up to 3 s**. They move on when 2 of them can meet in an enemy. | **AoE**, where 2 Waves meet | 1.8x when 2 Waves meet | 2.2x | 12 |
 | Soul Shaking Chime | Hang a chime on an enemy. Each hit it takes sends out a **Wave**. Lasts **6 Waves** or **10 s**. | **Single target**, 6 m range | 3x over 6 Waves | 3.4x | 22 |
 | **Wild Geese Descend** | **Dash up to 8 m** on your newest **Wave** and land with a kick. Without a **Wave**: **4 m**. | **Single target**, 8 m range | 2x | 3.8x | 18 |
 | Demon Luring Melody | Enemies hit by your newest **Wave** move **3 m** in the direction you choose. Does not move elites. | **AoE**, everyone hit by the Wave | 1x | 5.6x | 20 |
@@ -354,7 +354,7 @@ Daoist exorcists who command five kinds of lightning with talismans. Villages se
 |---|---|---|---|---|---|
 | **Thunder Talisman** | Mark your position, or a spot **6 m** away. Lightning strikes it after **1.2 s**. | **AoE**, the marked spot | 2.2x after 1.2 s | 2.4x | 14 |
 | **Lightning Seal** | Strike with a talisman. Applies **Charged**. The next bolt within **6 m** jumps to the enemy. | **Single target**, 3.5 m range | 1.2x | 1.4x | 10 |
-| Seven Star Steps | **Dash** and leave a star. **Recast up to 2** times. Then lightning hits everyone on the line between the stars. | **AoE**, 7 m line between the stars | 4x | 5x | 24 |
+| Seven Star Steps | 3 Dashes in a row, each where you steer, and each leaves a star. Then lightning hits everyone on the lines between the stars. | **AoE**, 7 m line between the stars | 4x | 5x | 24 |
 | **Five Thunders, Obey!** | All your waiting bolts strike now. | **AoE**, 3.5 m radius per bolt | 0.6x | 4.8x | 16 |
 | Palm Thunder | Shoot a bolt from your palm. **50% damage** if no other bolt of yours is due within **1 s**. | **Single target**, 10 m range | 3.6x with another bolt due | 3x | 20 |
 | Thunder Pool | Ring of lightning for **8 s**. Enemies who leave it are hit, up to 2 times each. You can cross it. | **AoE**, 5 m radius | 4x in 2 hits | 2.2x | 26 |
@@ -376,7 +376,7 @@ A palace in the far snow whose disciples train on thin ice and rarely speak. The
 
 | | | Hits | Damage | Balance damage | Qi |
 |---|---|---|---|---|---|
-| **Moonlight Draw** | **Hold** to aim, even while walking. Release to **Dash up to 10 m** and cut all enemies in a line. Full range after **1 s**. | **AoE**, 10 m line | 3.6x after a 1 s Hold | 3x | 18 |
+| **Moonlight Draw** | **Hold** to aim, even while walking. After **1 s** you **Dash 10 m** and cut all enemies in a line. If you let go earlier, the **Dash** is shorter. | **AoE**, 10 m line | 3.6x after a 1 s Hold | 3x | 18 |
 | **Frozen Lake** | Freeze the ground for **8 s**. Enemies who run, leap or lunge suffer **Knockdown**. | **AoE**, 5 m radius | 0.8x to enemies who fall | 6.6x | 22 |
 | Ice Vein Slash | Mark all enemies in a line. The next hit on each within **4 s** deals its damage **2x**. | **AoE**, 14 m line | 2.2x with the doubled hit | 1.8x | 12 |
 | Icicle Execution | Icicles grow over the enemies for **10 s**. A slam, landing or heavy attack drops them. The longer they grow, the more damage. | **Multi-target**, up to 4 enemies within 10 m | 3.4x fully grown, to each | 3x | 26 |
@@ -403,8 +403,8 @@ Puppet masters of the Yan family, hated by orthodox and demonic sects alike. The
 | **Shadow Swap** | **Blink up to 10 m** to trade places with your puppet. Both of you cut the enemy between you. **Invincible** during the **Blink**. | **Single target**, 10 m range | 1.6x | 2x | 12 |
 | **Flying Corpse Throw** | Throw the puppet through all enemies. It stays behind the last one for **1 s**. | **AoE**, 9 m line | 1.8x | 2.4x | 16 |
 | Dead Man's Embrace | The puppet grabs an enemy. **Root 3 s**, heavy enemies **1.5 s**. Bosses: **Interrupt 1** light attack, never twice in a row. | **Single target**, 9 m range | 1.6x | 4x | 20 |
-| **Thousand Blade Sleeves** | **Hold** to wind up while walking. Release and the puppet spins with blades. | **AoE**, 4 m radius | 2.2x | 4.4x | 24 |
-| Scattered Limbs | The puppet splits into 3 pieces that fly out. **Recast** to call them back. | **AoE**, 6 m radius | 3.6x out and back | 4.6x | 28 |
+| **Thousand Blade Sleeves** | **Hold** to make the puppet spin with blades. You can walk during the spin. | **AoE**, 4 m radius | 2.2x | 4.4x | 24 |
+| Scattered Limbs | The puppet splits into 3 pieces that fly out and come back after **1.5 s**. | **AoE**, 6 m radius | 3.6x out and back | 4.6x | 28 |
 | Living Puppet Art | Control an enemy who has to **Kneel** for **6 s**. It repeats your cuts against other enemies. Bosses hit themselves until they get up. | **Single target**, 9 m range | 3.6x over 6 s | 0x | 22 |
 | T: Hands of the Puppet God | 2 giant hands grab an enemy, control it for 3 steps and drop it. | **Single target**, 1 enemy | 18x | 15x |  |
 | T: **Hundred Ghosts Parade** | 12 puppets drop among the enemies. For **6 s** they **Taunt** and repeat every cut, then attack together. | **AoE**, all enemies nearby | 21x over 6 s | 13x |  |

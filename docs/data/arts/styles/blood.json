@@ -160,7 +160,7 @@
    "title": "Blood Fed Blade",
    "han": "血祭刀",
    "verb": "feed",
-   "does": "Hold to charge, up to 5 times, for 2% health each. Release for a heavy cut.",
+   "does": "Hold to charge, up to 5 times, for 2% health each. At 5 charges, or when you let go, you deal a heavy cut.",
    "home": "Light attacks from the front become Wounds while you Hold.",
    "when": "Use it when the enemy will stand still for a second.",
    "kind": "strike",

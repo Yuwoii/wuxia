@@ -72,6 +72,12 @@ describe('the martial arts', () => {
     for (const s of STYLES) look(s, '');
   });
 
+  // phish, 2026-12-24, after the snake's coil: no second click, "make it all a long click".
+  it('asks for one press or one hold, never a second press', () => {
+    for (const k of skills) expect(['tap', 'hold', 'direction'], k.title).toContain(k.use);
+    for (const s of STYLES) expect(JSON.stringify(s), s.id).not.toMatch(/recast|\bpress (it |the same key |dodge )?again/i);
+  });
+
   it('shows no Chinese characters on a screen', () => {
     const look = (v: unknown, key: string): void => {
       if (key === 'han' || key === 'sources') return;

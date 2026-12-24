@@ -194,8 +194,8 @@
    "title": "Bowing Crossbow",
    "han": "低頭弩",
    "verb": "bow",
-   "does": "Hold to bow, release to fire a bolt. Adds White Venom. Knockback, farther the closer the enemy is.",
-   "home": "Release at the last moment and the enemy's attack misses you.",
+   "does": "Hold to bow. After 0.5 s you fire a bolt. Adds White Venom. Knockback, farther the closer the enemy is.",
+   "home": "While you bow, swings miss you.",
    "when": "Use it on an enemy right in front of you when you need space.",
    "kind": "strike",
    "use": "hold",
@@ -210,7 +210,7 @@
    "turns": [
     {
      "title": "Deep Bow",
-     "does": "At full Hold the bolt becomes AoE and hits everyone in a line. No Knockback."
+     "does": "The bolt becomes AoE and hits everyone in a line. No Knockback."
     },
     {
      "title": "Venom Burst",

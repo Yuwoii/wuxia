@@ -92,42 +92,42 @@
    "title": "Silk Reeling Thrust",
    "han": "纏絲刺",
    "verb": "draw",
-   "does": "Thrust that hooks the enemy. Recast when the thread is tight to Pull it to you. Heavy enemies pull you instead.",
-   "home": "A timed Recast turns the enemy's back to you.",
+   "does": "Hook an enemy and Hold to Pull it to you. It takes damage all the way. Heavy enemies pull you instead.",
+   "home": "The enemy arrives with its back to you.",
    "when": "Use it on archers and other enemies at a distance.",
    "kind": "line",
-   "use": "again",
+   "use": "hold",
    "qi": 18,
    "time": 0.6,
    "hit": 0.2,
    "reach": 8,
    "damage": 20,
    "poise": 50,
-   "asks": "the second press as the thread goes tight",
+   "asks": "holding until he arrives. Letting go early keeps the damage dealt so far",
    "state": "Shaken",
    "turns": [
     {
      "title": "Twin Silk",
-     "does": "Hooks 2 enemies in a line. Recast to make them collide."
+     "does": "Hooks 2 enemies in a line and makes them collide."
     },
     {
      "title": "Silk Leash",
-     "does": "Do not Recast: the enemy has a Tether to you, 8 m long, for 4 s."
+     "does": "No Pull. The enemy has a Tether to you, 8 m long, for 4 s."
     }
    ],
    "clips": 2,
    "work": "system",
    "target": "Single target",
    "area": "8 m range",
-   "per": "with a timed Recast"
+   "per": "over the full Pull"
   },
   {
    "id": "cloud",
    "title": "Cloud Hands",
    "han": "雲手",
    "verb": "gather",
-   "does": "Hold to walk with a wheel that catches arrows. Release to fire them where you aim. Knockback to light enemies around you.",
-   "home": "Each caught arrow stores 1 Force.",
+   "does": "Hold to walk with a wheel around you. It hits light enemies with Knockback and sends arrows back at the archers.",
+   "home": "Each arrow you send back stores 1 Force.",
    "when": "Use it against archers.",
    "kind": "circle",
    "use": "hold",
@@ -137,16 +137,16 @@
    "reach": 4,
    "damage": 24,
    "poise": 36,
-   "asks": "time counts the letting go only. You cannot cut while you stir, and blows at close quarters still land",
+   "asks": "time counts the first turn only. You cannot cut while you stir, and blows at close quarters still land",
    "state": "",
    "turns": [
     {
      "title": "Drifting Cloud",
-     "does": "The wheel stays in place for 3 s, catches arrows and fires them."
+     "does": "The wheel stays in place for 3 s without a Hold and sends arrows back."
     },
     {
      "title": "Gathering Clouds",
-     "does": "Release applies Pull to light enemies within 8 m instead of Knockback."
+     "does": "Pull light enemies within 8 m instead of Knockback."
     }
    ],
    "clips": 2,
