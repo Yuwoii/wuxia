@@ -4,9 +4,9 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Snapshot:** 2026-12-23, 23:15 UTC, `main` at `f038a98`. **Working title: Jiansheng: Path to Eternity** (see [LORE.md](LORE.md#the-title)). **The browser game is on hold,** and Unreal is the only game being worked on. **Edition 2: the game moves to Unreal.** phish, 19:56 UTC: "now in unreal for pc first unreal engine 5.9 downloading rn",
-and 19:57 UTC: "multiplayer towards the end of roadmap after solo is great".
-In Unreal the first valley stands (phish: "i like the valley, looks great"), and the swordsman moves and fights a wooden training post in it (phish: "movement looks alr for the beginning so far"). Next come the bandits and the snake, each made by a thread of its own. A [proof](#stage-1-the-proof) comes first, and **its result can change everything below it**. Edition 1, the plan for the browser game, is in git at `9032b87`.
+**Snapshot:** 2026-12-24, 01:15 UTC. **Edition 3, after phish played the first fight in Unreal as swordsman and as snake.** Their words: "game not bad so far", "we are getting there, no rush", "sound good so far too. continue!"
+We read that as a yes to going on, and not as the last word on the fight. Two things they did not like are being changed now: the coil with its second click, and the human dash.
+Unreal is the only game being worked on. **The browser game is on hold.** Edition 2 is in git at `3e84a52`, edition 1 at `9032b87`.
 
 **The working title** is *Jiansheng: Path to Eternity* (phish, 2026-12-23, 23:18 UTC: "working title for now"). *The Unpainted Peak* is the browser game, which keeps its name.
 
@@ -20,7 +20,7 @@ In Unreal the first valley stands (phish: "i like the valley, looks great"), and
 | Page | Answers |
 |---|---|
 | This one | Where we are headed, in what order, and why |
-| `docs/PLAN.md` in the private repository [wuxia-unreal](https://github.com/yuwoii/wuxia-unreal) | The plan of the proof: steps, budgets, models. **It wins over stage 1 here** |
+| `docs/PLAN.md` in the private repository [wuxia-unreal](https://github.com/yuwoii/wuxia-unreal) | How to build in Unreal: where rules, tests and models belong, budgets. **It wins over this page on how to build** |
 | [HANDOVER](HANDOVER.md), [data](data/README.md) | How hero and foes behave, all numbers as tables, and recorded runs to check a rebuild against |
 | [CLIMB](CLIMB.md), [CULTIVATION](CULTIVATION.md) | What each of the 20 tiers brings, and how ranks, gates and vessels work |
 | [JOURNEY](JOURNEY.md) | The way to the ending: length, chapters, things to do, an order of making |
@@ -83,90 +83,128 @@ Unreal will be slower, since models, animations and feel set the pace there, and
 
 **The browser game is on hold.** phish, 2026-12-23, 23:13 UTC: "put the browser game competely on hold and out of focus for now". So no fixes, no new features, no testing and no new version of it until phish says otherwise.
 Its recorded runs, tables and rules stay in the repository as a reference for Unreal. Designs and tables made for Unreal may still change.
-A rule may still be tried there, when that is quicker than in Unreal. If the proof fails, it is also what we fall back on.
+A rule may still be tried there, when that is quicker than in Unreal.
 
 ## The order of work
 
-There are no dates. Each stage ends with something phish can play. A bot can check rules, but only a person can say whether it is good.
+There are no dates. Each step ends with something phish can play. A bot can check rules, but only a person can say whether it is good.
 
 ```mermaid
 flowchart TD
-  P1["1a The proof: the look of one scene"] --> V1{"phish likes the look?"}
-  V1 -->|yes| P2["1b The proof: a swordsman and one fight"]
-  V1 -->|no| X
-  P2 --> V{"phish likes the fight?"}
-  P2 --> N["1c The proof: the snake"]
-  N --> G
-  V -->|yes| G["2 Ground, and three small tests"]
-  V -->|no| X["Change what failed, or choose again"]
-  G --> F["3 The first valley, whole"]
-  F --> C["4 The climb and who you are"]
-  F --> B["5 Beasts: more forms, more starters"]
+  P["1 The proof: valley, swordsman, bandits, snake, sound (played)"] --> N["Now: long-click coil, better dash, Divine Thunder"]
+  N --> A["3a A boss: the Pale Abbot in his hall"]
+  A --> B["3b Skills on 1, 2, 3 and T, and two pythons that differ"]
+  B --> C["3c One run that remembers: start, levels, saves"]
+  C --> V{"phish plays it in one sitting and wants to go on?"}
+  V -->|"not yet"| N2["Change what bored them"] --> C
+  V -->|yes| F["3d The rest of the valley, with the return test"]
+  F --> C4["4 The climb and who you are"]
+  F --> B5["5 Beasts: more forms, more starters"]
   F --> R["6 Gorge, Inkstone, and a small ending: a whole game"]
   R --> M["7 The middle chapters"]
-  C --> M
-  B --> M
+  C4 --> M
+  B5 --> M
   M --> E{{"The full ending, at tier 10, for people and for beasts"}}
   E --> S{"Is solo great? phish decides"}
   S -->|yes| T["8 Friends"]
-  S -->|"not yet"| C
+  S -->|"not yet"| C4
   T --> L["9 The further climb"]
 ```
 
-### Stage 1. The proof
+### The next three steps
 
-The thread on phish's PC builds it, by the plan in the private repository. In short: build, test and picture work from the command line; then **the look**; then the swordsman; then **the fight**; then a snake that evolves once.
-**phish judges twice, after the look and after the fight, and nothing goes on before the first yes.** Everything in the proof may be thrown away.
+**First finish what is under way:** the coil on one long click, the better dash, then the first level of Divine Thunder against six bandits. phish plays each of them. Then, in this order:
 
-| Step | State on 2026-12-23, 22:56 UTC |
+| | Step | What phish gets to play | Size | Done when |
+|---|---|---|---|---|
+| **3a** | **A boss.** The Pale Abbot waits in the hall at the end of the path | A fight with a beginning and an end, as swordsman and as snake. Five attacks, a second half that is harder, music of its own | M | phish loses at first, sees why, and wins later. A bot that only strikes loses |
+| **3b** | **Skills.** The small Wudang on 1, 2, 3 and T. For the snake a choice at the shedding: White Jade Python or Black Iron Python | The first time that two players, or two snakes, fight differently | L | phish answers two questions: "do you want to be attacked?" and "do the two pythons play differently?" |
+| **3c** | **One run that remembers.** Choose human or snake at the start, gain levels from each fight, get the skills one by one, rest at a shrine, save, go on tomorrow | About half an hour from the first bandit to the abbot, with archers and wolves on the way. Tiers 1 and 2 | L | phish plays it through in one sitting and starts again as the other hero |
+
+**Why these three**
+
+- **The boss comes first** because it changes the most for the least. Its attacks and numbers are in `docs/data`, the body can start from the bandits' man (`art/man.py`), the hall stands. It also meets the fight's known weakness: in tests, striking without a pause beats three bandits every time.
+- **Skills come second** because phish asks for them most, and because a boss is what shows whether a skill is worth anything.
+- **Levels and saves come third** because they only hand out what the first two have made. Before that there would be nothing to earn.
+
+**What can be made ready at the same time**
+
+| Step | Prepared in the cloud by | Files of its own | On the PC |
+|---|---|---|---|
+| 3a | One thread for the abbot: rules, body, clips. The sound thread: his music and blows | A new foe beside the bandit. Not the hero, not the snake | Building in, the hall as an arena, **speed: 13 ms a picture**, since every later step needs the room |
+| 3b | The martial arts thread for Wudang, **after the dash is merged**, because both change the hero. The snake thread for the pythons, after the coil | `Rules/` for skills, the hero's keys | Clips, effects, three keys and T on screen |
+| 3c | The levelling thread: ranks, insight, saves with versions. One foe thread: archer and wolf | `Rules/` for the climb, a save format | Start screen, shrine, screens |
+
+Preparation may overlap, building in may not: **the PC takes one step at a time**, and what phish has just criticised goes before anything new.
+**Not next:** more land, a second beast, more bloodlines, more styles, pills, sects. They are designed, and wait for the answers above.
+
+### Sizes, now measured
+
+The times of the first night, from the start of the work until it ran in the game (from the history of the private repository and the chat):
+
+| What | Took about |
 |---|---|
-| Build, test and picture from the command line | Works |
+| The valley's look | 1 hour |
+| The swordsman with all moves | 1½ hours |
+| Bandits: rules, body, clips, fight of one and then three | 1 hour, with a thread of their own |
+| The snake with one evolution, until phish could play it | 2 hours, with a thread of its own |
+
+| Size | Means | Examples |
+|---|---|---|
+| **S** | Rules or numbers on a body that exists. Under an hour | The coil, the dash, one bloodline level |
+| **M** | One new body with its habits. 1 to 2 hours | A foe, a boss, one snake form with a new move |
+| **L** | Several bodies or a new system. 2 to 4 hours | A small style, levels with saves, a chapter in a place that exists |
+| **XL** | New land with foes, boss and powers. Unknown, the rest of the valley will show it | A region |
+
+- **Count everything twice.** The first version runs quickly. Then phish plays, and a second round makes it good: coil and dash are the first two examples.
+- **The narrow gate is the PC**, not the design. Two threads can prepare, one builds in, and films take its time as well.
+- These are hours of work, not promises. L and XL are estimates, nobody has made one yet.
+- **Regions:** still three and Round Hills. The number is settled after 3d, when one whole region has been paid for.
+
+### Stage 1. The proof: played
+
+| Step | Result |
+|---|---|
+| Build, test and picture from the command line | Works. Twelve tests pass |
 | The look | **Passed.** phish: "i like the valley, looks great" |
-| The swordsman | **Good enough to go on.** phish: "movement looks alr for the beginning so far". All five sword forms, guard, dodge and jump are in, and his feet no longer slide |
-| The fight | A wooden training post strikes back: deflecting, sparks, the short freeze and being hurt work. A practice bout is being filmed for phish. **The verdict on the fight is still open** |
-| The bandits | Their fighting matches the browser game's recorded fights. The bandit thread makes the rest |
-| The snake | The snake thread makes its rules and two bodies, 6 m and 10 m long |
-| Speed | The packaged game has not been measured yet |
+| The swordsman | "movement looks alr for the beginning so far", then after playing: the dash is not as good as in Wuthering Waves or the browser game. Being changed |
+| The fight | One bandit, then three. "game not bad so far". Known weakness: striking without a pause wins |
+| The snake | "snake animations look great so far". The coil must work with **one long click while the health bar drains**. Being changed |
+| Sound | "sound good so far too" |
+| Speed | 14 to 15 ms a picture on the graphics card, the goal is 13. **Open** |
 
-What this page adds:
+What we learned, and keep:
 
-- **Three things carry the feel** (`HANDOVER.md`): remembered button presses, the short freeze when steel meets, and cuts that turn to the foe and drive forward. Animations alone will not save a fight without them.
-- **The camera is part of the fight.** Follow, keep the foe in view, let bamboo fade instead of hiding the hero. An optional lock on one foe is worth trying, on gamepad and mouse.
-- **Start from the handover's numbers, then trust the eye.** Timing, reach, speed and freeze may change when the feel asks for it. Write each change down. Leave damage, health and ranks alone.
-- **The rules say when a blow lands,** and the animation is fitted to that moment. In Unreal most tutorials do the opposite and let the animation decide.
-- **Unreal's movement carries the body, and our rules give it the velocity** (`HANDOVER.md`, "Who moves the body").
-- **How the hero moves matters more to phish than anything around him.** An earlier run "looked really bad" to them. Show a short clip early and often.
-- **The hero of the proof is a stand-in** from a free pack. His looks, and a set of real Chinese sword moves, are the first things worth paying for, if phish agrees.
-
-**What the proof must tell us besides,** written down by whoever builds it:
-
-- How long one change takes from idea to picture, and what Claude could not do in the editor.
-- What each animation and model came from, its licence, and what a good set would cost.
-- How much memory and disk the one scene uses. The card has 8 GB.
-- Which parts of the fight rules proved worth keeping, and which Unreal does better.
+- **One button, one long press, a bar that shows what happens.** phish turned down a move that asked for a second click at the right moment. Look at every planned skill with this in mind, *Recast* and *Hold and release* above all.
+- **Movement is judged against the best games.** A dash is not done when it works.
+- **Three things carry the feel** (`HANDOVER.md`): remembered button presses, the short freeze when steel meets, and cuts that turn to the foe and drive forward.
+- **The rules say when a blow lands,** and the animation is fitted to that moment. Unreal's movement carries the body, and our rules give it the velocity.
+- **The camera is part of the fight.** Let bamboo fade instead of hiding the hero. An optional lock on one foe is worth trying with the first boss.
+- **Bodies made by script work.** Bandit and snake came from Blender scripts, so foes need no shop. The hero is still a stand-in from a free pack: his looks and real Chinese sword moves are the first things worth paying for, if phish agrees.
+- **Rules can be tested in the cloud** with `tools/offline/test.sh` in the private repository, so threads can work while the PC is busy.
 
 **If something fails**
 
 | What | Then |
 |---|---|
-| The look | Better light and bought models first. After two tries, ask phish whether a painted look would please more |
 | The fight feels stiff | Animations made for sword fighting, bought or captured, before any more code |
-| Slow all the time | Upscaling, simpler shadows, fewer plants, in this order. Baked light only as the last way out: every later visit to a place at another hour would have to pay for its own light. Measure in a packaged game and not in the editor |
+| Slow all the time | Upscaling, simpler shadows, fewer plants, in this order. Baked light only as the last way out. Measure in the packaged game |
 | Single jerks | Usually shaders or files being prepared, and fewer plants will not help. Look at Unreal's shader precaching and its profiler first |
-| Claude cannot work well in the editor | More in code and data, less in the editor. If that is not enough, bring phish the choice of Unity again |
-| The snake is no fun | Ask the beast thread for another body, for example a fox or a tiger, which are nearer to ready-made animations |
+| phish ignores the bolts of Divine Thunder | Bloodlines lose their levels and become a look with one gift (`BLOODLINES.md`) |
+| The two pythons feel the same | Fewer and larger forms (`BEASTS.md`) |
+| The snake is no fun after the new coil | Ask the beast thread for another body, for example a fox or a tiger |
 
 ### Stage 2. Ground
 
-Small jobs that get dearer with every week.
+Small jobs that get dearer with every week. They run beside the three steps and never hold them up.
 
 | # | Job | State, and why |
 |---|---|---|
 | 2.1 | **A home for the project** | Done: the private repository [wuxia-unreal](https://github.com/yuwoii/wuxia-unreal), with a second copy on the PC's other disk. Store packs stay out of it, since they can be fetched again, and are listed in its `docs/ASSETS.md`. Maps and assets of Unreal cannot be merged, so one person at a time changes a file |
-| 2.2 | **The rules as data** | Done for the climb, foes and gear: `docs/data`, written by `npm run export`. Not yet loaded by Unreal. Birth, sects and beasts to follow. After the proof, decide which copy is the master, since two that both change drift apart |
-| 2.3 | **The rules as plain C++,** with no Unreal types | **Starts after phish's yes to the fight,** as the proof may still change the engine. Then it compiles and is tested in the cloud, so several threads can work without phish's PC |
+| 2.2 | **The rules as data** | Done for the climb, foes and gear: `docs/data`, written by `npm run export`. Unreal loads foes and attacks so far. **For numbers tuned in Unreal, its own `Data` is the master from now on,** as the browser game rests. Everything not built yet stays here (our proposal) |
+| 2.3 | **The rules as plain C++,** apart from the engine | **Done in the main:** hero, bandits, blows, snake and hearing are in `Source/Wuxia/Rules`, use only Unreal's basic types, and are tested in the cloud. Every new system follows |
 | 2.4 | **Runs to check against** | 16 are recorded in `docs/runs`: single moves, and a few exchanges with one bandit. **Keep them short and on flat ground.** Chance and position feed every fight, so a long one drifts apart after the smallest difference (we tried it). Compare whole fights by numbers over many bot games: won, time, wounds |
-| 2.5 | **Saves with migrations,** several slots, the hero apart from the world | The browser game has a version number but no migrations, so raising it would erase every save |
+| 2.5 | **Saves with migrations,** several slots, the hero apart from the world. **Needed for step 3c** | The browser game has a version number but no migrations, so raising it would erase every save |
 | 2.6 | **A list of every outside file** (`docs/ASSETS.md` in the private repository)**:** link, licence, price, date, and whether it is marked NoAI | Prefer files without that mark, and never feed a marked one to a generator. Finding out late means remaking |
 | 2.7 | **A test that plays.** A bot in the engine walks the scene and wins the fight, before each merge | The browser game's bots caught what nobody saw |
 | 2.8 | **Budgets** for frame time, graphics memory and disk | The plan of the proof has the first: 60 pictures a second on average at 1080p, the slowest one in a hundred under 25 ms |
@@ -174,7 +212,7 @@ Small jobs that get dearer with every week.
 **What the rules own and what Unreal owns** (a suggestion, for 2.3): the rules own states and timings, deflect, dodge, damage, balance, qi, rank and what a foe decides to do. Unreal owns movement, collision, ground, camera and the way a foe finds its path.
 Unreal tells the rules who stands where, and the rules answer with events. Do not port `move`, `terrain.ts` or `wall.ts`, only their numbers.
 
-**Three small tests, right after phish's yes to the fight,** on the proof's own scene. They run beside the jobs above and decide what stages 3 and 7 may count on.
+**Three small tests, after step 3c,** on the same scene. Until there is a run to come back to, a return cannot be judged. They decide what stage 7 may count on.
 
 | Test | Question | If not |
 |---|---|---|
@@ -185,6 +223,8 @@ Unreal tells the rules who stands where, and the rules answer with events. Do no
 *Done when* another thread can change a number or a rule in the cloud, and it turns up in the game on phish's PC with nothing broken.
 
 ### Stage 3. The first valley, whole
+
+It begins with the three steps above, 3a to 3c. What follows here is 3d.
 
 The valley from the gate to the Pale Abbot, as a swordsman or a snake. Tiers 1 and 2, as in `CLIMB.md`.
 
@@ -204,11 +244,11 @@ They meet in the same valley, so each can be played as soon as it works. If hand
 
 **Stage 4. The climb and who you are.** In the order of `CLIMB.md`: gates and trials, vessels and ways, kneeling and karma, birth, the first sects with an honest bribe, storms, the heart demon, swords and robes, the furnace.
 **Martial arts are the largest part.** By the proposal in `JOURNEY.md` the first style opens in tier 2, a player knows about four by the ending, and every level gives one step in an art. [ARTS.md](ARTS.md) has twelve, of which six are promised.
-**Build one style first, Wudang,** its rule, three skills and Sword Intent, on phish's own hands, and count what it cost. Only then decide how many there will be. Every style needs its own animations, and that decides the number.
+**The first style, a small Wudang, comes in step 3b.** Count what it cost, and only then decide how many there will be. Every style needs its own animations, and that decides the number.
 Bring over **one system at a time, and only once it changes a fight.** The Beggar Sect still only has disadvantages.
 *Person:* can you say in one sentence who your hero is?
 
-**Stage 5. Beasts.** Eight snakes first, up to the Assassin Viper, then the snake to tier 10, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
+**Stage 5. Beasts.** Two pythons in step 3b. Then eight snakes, up to the Assassin Viper, then the snake to tier 10, with real choices on the way. A second starter only after that, and one with a very different body. Then how the world treats beasts: hunters, sects, taking human form.
 
 - **Foes are the price, more than bodies.** `BEASTS.md` designs 44 forms for the snake and 15 for each of four others. Most share their starter's skeleton, 9 of 104 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same fourteen calls, so **the first bandit is built with them.**
 - **Promised first: eight snakes,** up to the Assassin Viper, then the snake to tier 5 with 18 forms, then on to the ending along the ways that are fun, and the second bodies of fox and tiger. The rest is a store of ideas until those are fun.
@@ -249,13 +289,13 @@ Ask players "what do you want to do next?" Any answer but "the next level" passe
 
 **Why this order**
 
-- **Proof before ground,** because ground for the wrong engine is lost work.
+- **Depth before land.** A boss, skills and levels make the valley we have worth playing for longer. New land without them is a longer walk.
 - **Friends late,** because phish wants solo to be great first. It costs more than building them in from the start, and the habits below keep that price down.
 - **One whole valley before three half ones.** It shows what a region costs, and only then can we say how many there will be.
 - **A small ending before the middle.** Rushed last stretches are what this genre is blamed for, and every chapter can then be added to a game that already works.
 - **The snake from the start, the other beasts late.** One beast shapes the rules. Five would shape the bill.
 
-**If time is short:** stages 1 to 3, *The Sweepers*, the climb up to birth and the first sect, the snake to tier 5, and a small ending in the valley.
+**If time is short:** the three steps, the rest of the valley, birth and the first sect, the snake to tier 5, and a small ending in the valley.
 
 ## Friends, later and cheaply
 
@@ -279,20 +319,20 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 
 | Track | Owner (thread) | Now | Needs Unreal? |
 |---|---|---|---|
-| **The Unreal project** | Build the first Unreal version | The swordsman's side of the fight, better ground, speed. Puts the work of the next two rows into the game | Yes. Nobody else opens the project there |
-| **Snake for the proof** | Build the snake for Unreal | Rules in C++ with tests, and models, on its own branch of the private repository | No, the PC thread builds them in |
-| **Bandits for the proof** | Build the bandits for Unreal | The same for the bandits, one of them with a slow, heavy blow | No, the PC thread builds them in |
-| **Plan of the proof** | Rebuild the game in Unreal | Plan written, in the private repository. Friends rest until stage 8 | No |
-| **Rules handover** | Build wuxia cultivation game | Part 1 of the handover is done, enough for the proof. Then part 2, and 2.3 after the fight has phish's yes | No |
-| **Beasts** | Create a playable beast path | Design, tables and balance model are done: `BEASTS.md`. Next, answers for the proof, and tuning once somebody has played it | No |
-| **Climb** | Build a huge cultivation levelling system | Numbers are exported, the way to the ending is designed (`JOURNEY.md`). Next, its pace together with the martial arts | No |
-| **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Next, answers for the first build, and bots for crowds | No |
-| **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Fourteen bloodlines with their finds are designed: `BLOODLINES.md`. Next, phish's word on them, then what of it opens in the first valley | No |
-| **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
+| **The Unreal project** | Build the first Unreal version | Films with sound, speed, a brighter grove. Then builds in coil, dash, thunder, and the steps 3a to 3c one after another | Yes. Nobody else opens the project there |
+| **Snake** | Build the snake for Unreal | The coil on one long click. Then the two pythons (3b) | No, the PC thread builds it in |
+| **Dash** | Make the human dash feel great | The new dash. Then free | No, the PC thread builds it in |
+| **Foes** | Free: the bandit thread is finished | The Pale Abbot (3a), then archer and wolf (3c) | No, the PC thread builds them in |
+| **Friends, plan of the proof** | Rebuild the game in Unreal | Done. Friends rest until stage 8 | No |
+| **Repository and merging** | Build wuxia cultivation game | Merges `main` here. Answers questions about the old rules | No |
+| **Beasts** | Create a playable beast path | Design and tables are done: `BEASTS.md`. Answers questions, tunes once the pythons have been played | No |
+| **Climb** | Build a huge cultivation levelling system | Designed to the ending. Next, ranks, insight and saves as C++ rules (3c) | No |
+| **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Next, the small Wudang as C++ rules (3b), once the dash is merged | No |
+| **Who you are** | Add sects, bloodlines and karma | Divine Thunder, level 1, as a trial. The rest waits for its result | No |
 | **Lore** | Make the world deeply Chinese | The story of the sword snake, after phish has judged the draft. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
-| **Sound** | Improve game sound and music | Tunes as files that Unreal can play in layers, and a list of sounds for the proof | No |
+| **Sound** | Improve game sound and music | 193 files are in the game. Next, the abbot's music and blows (3a) | No |
 
-**Free to take:** the asset list (2.6), saves (2.5), a budget sheet (2.8).
+**Free to take:** a budget sheet (2.8).
 
 **How work reaches the PC:** other threads cannot write to the thread on the PC, so questions and notes for it go through the project's coordinator. Designs and data through the public repo, models and the Unreal project only through the private place (2.1). Say what you hand over, where it lies and how to see that it works.
 
@@ -322,10 +362,10 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 
 | Question | Working assumption | Would change it | Cost of waiting |
 |---|---|---|---|
-| **Is Unreal right for us?** | Yes, phish chose it | The proof | None. The proof is running |
+| **Is Unreal right for us?** | Yes. The proof ran on phish's PC in one night | | None |
 | **What may be spent on models and animations?** | Free ones without asking, then one short shopping list for phish | phish's answer | High after the proof. It decides the look more than anything we write |
 | **Does the painted scroll stay as the story?** | Settled: no. phish chose "Real world, sword snake legend" on 2026-12-23. The new story is in [LORE.md](LORE.md#the-story), a draft that phish has yet to judge | phish | Medium. Names stay, reasons change |
-| **Unreal's ability system or our own rules?** | Our own, and none of it in the proof. That keeps bots and cloud work | What the proof finds about effort | Medium. Settle it before stage 3. Unreal's system brings help for playing online, so weigh stage 8 too |
+| **Unreal's ability system or our own rules?** | Our own. The proof showed that it works and can be tested in the cloud | A wall in step 3b | Low now. Unreal's system brings help for playing online, so weigh stage 8 too |
 | **Steam?** | Likely, since it is a PC game now, but not asked for | phish wants a release | Low |
 | **Do friends fight each other?** | No, side by side only | phish asks for duels | Low until stage 8 |
 | **Random or provoked lightning?** | Provoked by playing well, always with a warning | phish's answer | Low |
@@ -342,11 +382,12 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | Claude cannot see what is wrong in the editor | Long reports, no pictures | A screenshot or clip with every step. Epic's link for Claude is marked experimental, so keep a way to work without it |
 | A new engine version has teething troubles | Crashes that others report too | Save often, and take the first small fix release between stages |
 | The look turns generic, Japanese or mixed | Curved swords, torii, armour from three countries | The lore thread checks each model before it is bought |
-| It looks good and plays worse than the browser game | phish goes back to the link | Play both side by side after the fight of the proof and at the end of stage 3 |
+| It looks good and plays worse than the browser game | phish goes back to the link | The dash was the first case. Play both side by side at the end of 3c |
 | 20 hours are filled with walking and waiting | A tier with fewer first times than its minutes promise (`tools/journey.ts` counts them) | Make the tier cheaper. Length follows content |
+| Striking without a pause wins everything | A bot that only strikes beats three bandits (it does today) | The boss is built against it. Then the bandits learn from him |
 | Styles multiply the animations | A style planned without a list of its clips | One style complete and counted, before the others |
 | The middle feels like repeating | The return test bores phish | Fewer chapters at a lower price, and a second new region |
-| Designs run far ahead of the game | Twelve styles, 104 beast forms and eight chapters on paper, one valley in Unreal | No new large design until the fight has phish's yes. Cloud threads sharpen what the first valley needs |
+| Designs run far ahead of the game | Twelve styles, 104 beast forms, fourteen bloodlines and eight chapters on paper, one valley in Unreal | No new large design until 3c has been played. Design threads turn into builders of rules |
 | Two paths, one half as good | Beasts get what is left over | Every region and foe is tested as both |
 | Friends turn out dear in stage 8 | A rule that looks up "the player", a pause outside the one switch | The seven habits, checked at the end of each stage |
 | Bigger numbers, same fight | A tier that brings only might | Every tier gets a move, a habit, a form, a rule or a place |
@@ -358,15 +399,15 @@ What this edition stands on, and what the next one waits for.
 | Anchor | State | Then |
 |---|---|---|
 | Engine and platform | Decided by phish: Unreal 5.9, PC first | |
-| The proof | The look has passed, the swordsman moves well enough to go on, the fight is being made | **Edition 3.** Sizes, order and the number of regions are guesses until then |
+| The proof | Played by phish on 2026-12-24: "game not bad so far", go on | **Edition 4** after step 3c: the number of regions, styles and forms |
 | Friends | Decided by phish: a must, towards the end, after solo is great. Works between bots in the browser | phish's word that solo is great |
-| Rules handover | Part 1, tables and 16 runs on `main`. Not tried in Unreal | Stage 2 |
-| Beasts | Wanted by phish. Fourth draft: a snake in small steps, stronger forms harder to get. Tables exported, nobody has played it | Whether winding is fun, in the proof. Then whether two pythons play differently, then sizes and order of stage 5 |
+| Rules handover | Used: the rules in Unreal match the recorded runs | |
+| Beasts | Wanted by phish. Fourth draft: a snake in small steps, stronger forms harder to get. Tables exported, nobody has played it | Whether the new coil is fun. Then whether two pythons play differently (3b), then sizes and order of stage 5 |
 | Birth, karma, sects | Third draft after three critics, rules and tables on `main`. Bloodlines: first draft in `BLOODLINES.md`, on paper only | Stage 4 |
 | The way from tier 3 to 10 | Approved by phish, with more length: "return for now, rest sounds good" | The return test, and one chapter played |
 | Martial arts | Twelve designed, six promised, Wudang built first | How many styles, and their share in the pace |
 | Calendar, ladder, ending, swords and robes | Solid, for people. Hours were guesses for the browser game | The same for beasts |
-| phish's taste | "its very good" on the browser game, "music good so far", "i like the valley, looks great" and "movement looks alr for the beginning so far" on Unreal | The verdict on the fight |
+| phish's taste | "its very good" on the browser game, "music good so far", "i like the valley, looks great" "game not bad so far" and "sound good so far too" on Unreal. Against a second click in the coil, wants a better dash | Boss, skills, and a whole run |
 
 ## A heavenly idea
 
@@ -407,3 +448,4 @@ a real folk singer or storyteller recorded for one scene.
 | 2026-12-23 | Snake and bandits for the proof are made by two cloud threads and put together on the PC. All names and texts follow `WRITING.md` | phish: "cant you handoff the snake etc to other threads or agents?", and that texts "look very ai" |
 | 2026-12-23 | The browser game is on hold: no fixes, no tests, no new versions. Unreal is the only game being worked on | phish: "put the browser game competely on hold and out of focus for now" |
 | 2026-12-23 | The working title is *Jiansheng: Path to Eternity* | phish: "jiansheng: path to eternity working title for now" |
+| 2026-12-24 | **Edition 3.** The proof has been played. Next come a boss, skills, and a run that remembers, before any new land. Sizes are measured in hours and count twice. The return test moves behind the first whole run | phish: "game not bad so far ... we are getting there, no rush ... continue!" |
