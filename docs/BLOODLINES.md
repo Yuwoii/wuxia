@@ -65,7 +65,7 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 |---|---|---|---|---|---|
 | 3 | Remains | Thunder Seizing Hand Gao Yue | Split Pine Hill | 10 | one hill, new |
 | 4 | Sword marks | Kitchen Blade Ding He | Seventeen Swords Cliff | 12 | exists, three ledges to add |
-| 5 | Curse | Iron Ruler Ping Yanqiu | Sword Testing Courtyard | 8 | exists |
+| 5 | Curse | Iron Ruler Ping Yanqiu | Sword Testing Courtyard, the closed back yard of Elder Wen's school | 8 | exists |
 | 6 | Grave | Unbending Clerk Ning Zhi | Jasper Blood Grave | 8 | exists |
 | 7 | Manifestation | Four Pupil Monk Suguan | Hall of Painted Eyes | 10 | one room, new |
 | 9 | Pill | Stone Eater Tong Shan | Stone Marrow Cave | 12 | one cave, new |
@@ -81,7 +81,7 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 
 ## Limits
 
-- No bloodline is worth more than **1.15** of a hero without any, and none less than **0.92**. With the strongest style together at most **1.4**.
+- No bloodline is worth more than **1.15** of a hero without any, and none less than **0.92**. A style is at most 1.2 (`ARTS.md`), so both together stay below **1.4**.
 - **No elite has its attack redirected, delayed or interrupted twice in a row**, whichever skill or bloodline does it.
 - One second life per fight, all sources together. None in a duel, a trial or against the heart demon.
 - Only wounds from enemies and heaven count, never health you spend.
