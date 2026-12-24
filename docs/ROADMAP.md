@@ -4,7 +4,7 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Now, before anything else:** one fight that comes close to *Where Winds Meet*, with the swordsman, the small snake and one bandit, in the valley we have. See [One fight, finished](#one-fight-finished). **No new places, foes, chapters, bloodlines, sects or styles until phish likes that fight.**
+**Now, before anything else:** **the snake path.** One fight with the small snake against bandits, in the valley we have, as good as we can make it, then her skills one by one. The swordsman waits until there is funding (phish, 2026-12-24, 16:34 UTC). See [One fight, finished](#one-fight-finished). **No new places, foes, chapters, bloodlines, sects or styles until phish likes that fight.**
 
 **Snapshot:** 2026-12-24, 16:40 UTC. **Edition 3, brought up to date.** Steps 3a to 3c are built: the first run, from the first bandit to the Pale Abbot, as a swordsman or a snake, with levels, skills, archers, wolves and saves. **phish has not played it yet.** What phish says about it decides what comes next, and edition 4 follows then.
 phish on the skills before that: "weird and empty and cheap". So **quality comes before new things**, and every feature passes one check before phish sees it: `docs/TEAM.md` in the private repository. **Every thread reads that page first.**
@@ -99,11 +99,10 @@ flowchart TD
   B --> C["3c One run that remembers: start, levels, saves"]
   C --> V{"phish plays it in one sitting and wants to go on?"}
   V -->|"not yet"| N2["Change what bored them"] --> C
-  C --> D["3d NOW: one fight, finished: models, movement, effects"]
-  C --> K["3d NOW: the small snake, half a metre, with spell-like skills"]
+  C --> K["3d NOW: the small snake, one finished fight, then her skills one by one"]
+  C -.-> D["Swordsman: model, captured movement, effects. Waits for funding"]
   V -->|yes| F
-  D --> F["3e The next chapter, then the rest of the valley, with the return test"]
-  K --> F
+  K --> F["3e The next chapter, then the rest of the valley, with the return test"]
   F --> C4["4 The climb and who you are"]
   F --> B5["5 Beasts: more forms, more starters"]
   F --> R["6 Gorge, Inkstone, and a small ending: a whole game"]
@@ -151,36 +150,38 @@ The two pythons came in with the first run. **Not next:** more land, a second be
 
 phish, 2026-12-24, 16:25 UTC: "i kinda want to stop working on the map and stuff for a while and just get all the animations, and skill effects pristine. same with models, make the base we have look like tripple a where winds meet like before anything else, io think that is a good first step instead of working all over the place. just a thought"
 
-So this is **3d, and it does not wait for phish's play of the first run.** What phish says about the run is still taken in as it comes.
+And at 16:34 UTC, after our answer that a swordsman of that kind needs captured movement and money: "would the snake stuff require allat aswell? if not then just go all in on snake path all skills and effects for now until we have proper funding."
+
+She does not need it: she has no clips, our own rules bend her body in every picture. So this is **3d, the snake goes first, and it does not wait for phish's play of the first run.** What phish says about the run is still taken in as it comes.
 
 | | |
 |---|---|
-| **What** | The swordsman, the small snake and one bandit, on the stone path at the village gate |
-| **How good** | `docs/QUALITY.md` in the private repository: the comparison, one page per piece, the rounds with one owner each. Until it is merged there, it lies in the project's files under `plan/QUALITY.md` |
+| **What** | The small snake, half a metre long at the start, against bandits at the village gate and in the grass beside it |
+| **How good** | `docs/QUALITY.md` in the private repository: what is worst now, one page per piece, the rounds with one owner each. Until it is merged there, it lies in the project's files under `plan/QUALITY.md` |
 | **When a piece is done** | phish has seen it in a film from the game and likes it. Nothing else counts |
-| **The first run** | Stays as it is. Its levels and the Abbot are balanced on all its skills, so nothing is taken out of it. The duel is a start of its own and holds only what is being brought to the bar |
-| **The limit** | Scripts alone will not reach captured movement. The tools thread looks for free and paid ways. Paying needs phish's yes |
+| **The first run** | Stays playable as it is, until the small snake is good enough to go into it |
 
-**The three biggest gaps:** the body cannot be read, because the robe hides the legs and everything is one dark tone; the blow does not land, because the enemy hardly answers it; the movement comes from poses and not from a person.
+**The three biggest gaps:** she cannot be seen, an olive snake on olive grass; the bite does not land, because the man hardly answers it; she slides like a rope instead of pushing herself along.
 
-**In this order:** a sharp film of the duel as it is; the swordsman's body with standing, running and stopping; one blow that lands; the bandit's body; dash and being hit; Sword Intent and the Last Stroke; the other strikes and Taiji Push. The small snake goes on beside it: body and crawling, then bite and hold, then her first two spells.
+**In this order:** a sharp film of the fight as it is; her small body, crawling and camera; a bite that lands; the long press; skin, head and eyes; Venom Arrow; Shadow Fang; Miasma; Ten Thousand Snakes; then her first shedding, and the larger bodies one at a time.
 
 **Parked, not thrown away**
 
 | What | State, and where |
 |---|---|
+| **The swordsman:** his model, moves and skills | His new robe stops at a safe point on the hero thread's branch. The comparison with *Where Winds Meet*, his rounds and two free tests: `plan/QUALITY-SWORDSMAN.md` in the project's files. Ways to captured movement, with prices: [research](https://claude.ai/artifact/S5ZSH8VJUehR2vCTnwdA6R). **He comes back when phish says that there is money for it** |
 | **3e, the next chapter,** *Two Names on a Door* | Plays through in Unreal. Parked at `e351ecbf` on the branch `claude/upper-ferry` of the private repository. An older state of it, `e65958f`, joined with wave 8, is commit `667b443` in the project's files under `ferry/join/ferry.bundle`, as a help for the next join: all 143 tests pass, not built in Unreal. The chapter also changed the marker in `RunWay.cpp`, so expect a clash there. How to start it: `docs/FERRY_WORK.md` there. **Before going on, join the newest `main` first** |
 | Bloodlines, more snake forms, more styles, sects, pills | Designed, some built and tested without Unreal. Their pages say what is missing |
 | More regions, up to tier 10 and the ending; friends | Stages 6 to 8, unchanged |
 
-*Done when* phish has said yes to the whole fight in one film, or says that it is good enough to go on.
+*Done when* phish has said yes to her fight and her skills on film, has played the run with her, or says that it is good enough to go on.
 
 **How a model is refined**
 
-- **One at a time.** Now the swordsman, the small snake and one bandit. The Abbot, Pei, the other bandits and the wolves come later, with the materials found here.
+- **One at a time.** Now the small snake. The bandits, the Abbot, Pei, the wolves and the swordsman come later, with the materials found here.
 - **phish sees before and after from the real game first,** same place, same light, same distance: once from the player's camera and once close up. The new model replaces the old one only after phish's yes.
 - **It stays within the time per picture we have** (goal 13 ms, `docs/PLAN.md` in the private repository). Measured in the game, before and after, in the same fight. Six bandits at once count six times.
-- **It keeps its skeleton, its size and its reach,** so that no animation, blow or test has to be made again. A model that needs a new skeleton is a new feature and not a refinement.
+- **It keeps its skeleton, its size and its reach** (except the small snake, whose new size comes first), so that no animation, blow or test has to be made again. A model that needs a new skeleton is a new feature and not a refinement.
 - **Judge it moving.** Cloth, hair and hands go wrong in motion, so a film of a fight belongs to the pictures.
 - Made by script or free ones are fine. A bought model needs phish's yes first.
 
@@ -395,11 +396,11 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 
 | Track | Owner (thread) | Now | Needs Unreal? |
 |---|---|---|---|
-| **The Unreal project** | Build the first Unreal version | Wave 9, then a sharp film of the duel (3d), then each round as it comes | Yes. Nobody else opens the project there |
-| **Snake** | Build the snake for Unreal | The two pythons rest. **Now the small snake** on a branch (3d) | No, the PC thread builds it in |
-| **The swordsman** | Make the hero look and fight great | **Now his body, then how he stands, runs, stops and strikes** (3d) | No, the PC thread builds it in |
-| **Effects** | Make combat effects feel alive | **Now one blow that lands,** then Sword Intent (3d) | No, the PC thread builds them in |
-| **Boss and foes** | Build the first Unreal boss | The Pale Abbot is in. **Now how the bandit takes a blow, then his body** (3d) | No, the PC thread builds them in |
+| **The Unreal project** | Build the first Unreal version | Wave 9, then a sharp film of the snake's fight (3d), then each round as it comes | Yes. Nobody else opens the project there |
+| **Snake** | Build the snake for Unreal | The two pythons rest. **The main line of the game now:** the small snake, round by round (3d) | No, the PC thread builds it in |
+| **The swordsman** | Make the hero look and fight great | The swordsman waits for funding. **Proposed: skin, head and eyes of the small snake** (3d) | No, the PC thread builds it in |
+| **Effects** | Make combat effects feel alive | **Now works for the snake:** the bite, then each of her skills (3d) | No, the PC thread builds them in |
+| **Boss and foes** | Build the first Unreal boss | The Pale Abbot is in. **Now how the bandits take a bite and a hold** (3d) | No, the PC thread builds them in |
 | **Friends, plan of the proof** | Rebuild the game in Unreal | Done. Friends rest until stage 8 | No |
 | **Repository and merging** | Build wuxia cultivation game | Merges `main` here. Now the light at the village gate (3d). The next chapter is parked with it | No |
 | **Beasts** | Create a playable beast path | Design and tables are done: `BEASTS.md`. Now the lengths and first skills of the small snake (3d) | No |
