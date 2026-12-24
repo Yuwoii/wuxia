@@ -10,7 +10,7 @@
     "test": "vitest run",
     "playtest": "tsx tools/playtest.ts",
     "controls": "tsx tools/controls.ts",
-    "export": "tsx tools/export.ts && tsx tools/fatedata.ts && tsx tools/artsdata.ts"
+    "export": "tsx tools/export.ts && tsx tools/fatedata.ts && tsx tools/artsdata.ts && tsx tools/blooddata.ts"
   },
   "dependencies": {
     "three": "^0.188.0"

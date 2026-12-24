@@ -27,6 +27,7 @@ In Unreal the first valley stands (phish: "i like the valley, looks great"), and
 | [ARTS](ARTS.md), [tables](data/arts/README.md) | Styles, their skills and finishers |
 | [LORE](LORE.md) | The world, every name, how to write Chinese |
 | `FATE.md`, `data/fate/` | Birth, karma, storms, sects, the heart demon |
+| `BLOODLINES.md`, `data/blood/` | Bloodlines, their nine levels, and the legacies that change them |
 | `COOP.md`, in [pull request 32](https://github.com/yuwoii/wuxia/pull/32) | How friends play together, with eight rules for every new system |
 | [BEASTS](BEASTS.md), [tables](data/beasts/README.md) | The beast path: five starters, a snake with 44 forms in nine small steps, marks, trails, what each costs, and the order of making |
 | [WRITING](WRITING.md) | How every name and text for the player is written. **Read it before you write one** |
@@ -53,7 +54,7 @@ and what you become depends on how you fight, whom you spare and whose door you 
 | Wudang, Tang poison, a fire clan, demons, the drunken fighter, "different finisher moves, different 1,2,3 button skills", "yeah actually different skills sounds better" | Martial arts by style, each really different in the hand and not one skill in five colours |
 | "addictive progress cycle but not quite actually" | Hard to put down because it is good. No paid chances, timers or daily chores, and no rank or item is ever lost |
 | "tons of customization options", "tons of content and map" | Builds, looks and places, each different and not recoloured |
-| Bloodlines and bodies: a default when the hero is made, changed only by a legacy you find and choose, one at a time, with traits that grow | `FATE.md` is being reworked for it, and so is where birth sits in the climb |
+| Bloodlines and bodies: a default when the hero is made, changed only by a legacy you find and choose, one at a time, with traits that grow | `BLOODLINES.md`, first draft. Not yet judged by phish |
 | "cool names" for the tiers in the manner of manhua realms, "dont copy one to one" | The levelling thread has shown a second list, and phish picks. Inside a level the three steps are called early, middle and late |
 | Names and texts "look very ai", they should be in "more wuxia style" | Names like those in wuxia novels, and texts that say plainly what happens: `WRITING.md`. Sects, beasts and the story are rewritten, skills are being redone |
 | "i dont mind the cost" | Good bought models and animations are allowed. Free downloads need no question any more ("dont ask again in future, u got freedon"). **Paid ones still need phish's yes** |
@@ -286,7 +287,7 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | **Beasts** | Create a playable beast path | Design, tables and balance model are done: `BEASTS.md`. Next, answers for the proof, and tuning once somebody has played it | No |
 | **Climb** | Build a huge cultivation levelling system | Numbers are exported, the way to the ending is designed (`JOURNEY.md`). Next, its pace together with the martial arts | No |
 | **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Next, answers for the first build, and bots for crowds | No |
-| **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Next, bloodlines and bodies as found legacies, then what of it opens in the first valley | No |
+| **Who you are** | Add sects, bloodlines and karma | Rules, tests and tables are on `main`. Fourteen bloodlines with their finds are designed: `BLOODLINES.md`. Next, phish's word on them, then what of it opens in the first valley | No |
 | **Figures** | Make the hero run and fight beautifully | A list of every animation the hero needs, with real sword forms as reference, and which ones can be bought | No, until models arrive |
 | **Lore** | Make the world deeply Chinese | The story of the sword snake, after phish has judged the draft. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
 | **Sound** | Improve game sound and music | Tunes as files that Unreal can play in layers, and a list of sounds for the proof | No |
@@ -361,7 +362,7 @@ What this edition stands on, and what the next one waits for.
 | Friends | Decided by phish: a must, towards the end, after solo is great. Works between bots in the browser | phish's word that solo is great |
 | Rules handover | Part 1, tables and 16 runs on `main`. Not tried in Unreal | Stage 2 |
 | Beasts | Wanted by phish. Fourth draft: a snake in small steps, stronger forms harder to get. Tables exported, nobody has played it | Whether winding is fun, in the proof. Then whether two pythons play differently, then sizes and order of stage 5 |
-| Birth, karma, sects | Third draft after three critics, rules and tables on `main`. Bloodlines and bodies are being reworked after a new wish of phish | Stage 4 |
+| Birth, karma, sects | Third draft after three critics, rules and tables on `main`. Bloodlines: first draft in `BLOODLINES.md`, on paper only | Stage 4 |
 | The way from tier 3 to 10 | Approved by phish, with more length: "return for now, rest sounds good" | The return test, and one chapter played |
 | Martial arts | Twelve designed, six promised, Wudang built first | How many styles, and their share in the pace |
 | Calendar, ladder, ending, swords and robes | Solid, for people. Hours were guesses for the browser game | The same for beasts |
