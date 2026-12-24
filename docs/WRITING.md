@@ -56,16 +56,16 @@ phish, 2026-12-23: "be concise in skill descriptions and wording, use measureabl
 Say what happens, with the number, and stop. The wuxia lives in the **name** of the skill and in the animation.
 
 1. **At most 30 words,** in short sentences. Start with a verb.
-2. **Order:** what you do, how far or wide, damage, then what it does to the enemy, then exceptions ("Elites: ...").
+2. **Damage, area and cost stand in labelled lines of their own, not in the text:** who it hits (Single target, Multi-target or AoE), the area ("7.5 m radius"), Damage or AoE damage, Balance damage, Qi. The text says the rest: what you do, what it does to the enemy, then exceptions ("Elites: ...").
 3. **Everything that can be measured has a number,** in digits: `7 m`, `2 s`, `2.6x damage`, `50%`, `3 enemies`. No "far", "briefly", "a third".
-4. **1x damage is one basic cut** (the first cut of the combo, 10 damage). 1x balance damage is what that cut takes from the enemy's balance (10). Use `%` to change a value ("50% damage", "2x radius"). In the martial arts data write `{d}` and `{b}`, and the exporter puts the real numbers in.
-5. **A fixed term, always, whenever one fits.** Capitalised in the data, **bold with its number** on screens: "**Dash 5 m** back". Never a synonym.
+4. **1x damage is one basic cut** (the first cut of the combo, 10 damage). 1x balance damage is what that cut takes from the enemy's balance (10). Use `%` to change a value ("50% damage", "2x radius"). The lines are filled from the data, so they always match the balance tables.
+5. **A fixed term, always, whenever one fits.** Capitalised in the data, never a synonym. On screens `bold()` sets every term and every number with its unit in bold: "**Dash 5 m** back", "**50% damage**", "within **7 m**". A bonus or variant that changes who is hit says so: "Becomes **AoE**: **4 m radius**".
 6. No reasons, no comparisons, no flavour in the rule.
 
 | Bad | Good |
 |---|---|
-| A palm on his chest, and no swing at all. He flies six metres, and whatever he meets is struck as hard as he was. | Instant palm strike. **1.6x** damage, **4.4x** balance damage and **Knockback 6 m**. Enemies hit by the target take the same damage. |
-| Leap back five metres right after a cut lands and slash across the place you left. | After a cut lands, **Dash 5 m** back and slash the spot you left. **2.2x** damage. |
+| A palm on his chest, and no swing at all. He flies six metres, and whatever he meets is struck as hard as he was. | **Single target + AoE**, 2.2 m range. **Damage 1.6x**, **AoE damage 1.6x**, **Balance damage 4.4x**, **16 qi**. Instant palm strike. **Knockback 6 m**. Enemies hit by the target take the same damage. |
+| Leap back five metres right after a cut lands and slash across the place you left. | After a cut lands, **Dash 5 m** back and slash the spot you left. |
 | You change places with your puppet in a blink. | **Blink** up to 10 m to trade places with your puppet. |
 
 ### Fixed terms
@@ -75,6 +75,15 @@ One word, one meaning, for people, beasts, bloodlines and items. The list is `to
 <!-- terms -->
 | Term | Meaning |
 |---|---|
+| *Who it hits* | |
+| **Single target** | Hits 1 enemy. |
+| **Multi-target** | Hits several enemies, up to the number named. Each takes the full damage. |
+| **AoE** | Area of effect. Hits every enemy in the area, and each takes the full damage unless the skill says otherwise. |
+| *Numbers* | |
+| **Damage** | Taken from health. 1x is one basic cut. |
+| **Balance damage** | Taken from balance, the enemy's second bar. When it is empty, the enemy has to Kneel. 1x is one basic cut. |
+| **Qi** | What skills on 1, 2 and 3 cost. |
+| **Intent** | What finishers on T cost. A full bar is 100. |
 | *You move* | |
 | **Dash** | Move fast along the ground. Walls stop you. |
 | **Blink** | Appear at another place at once. Nothing on the way matters. |
@@ -105,8 +114,7 @@ One word, one meaning, for people, beasts, bloodlines and items. The list is `to
 | **Invincible** | Nothing can hurt you. |
 | **Unstoppable** | Hits still hurt, but cannot move or Interrupt you. |
 | *Input* | |
-| **Hold** | Keep the key pressed. The skill goes off when you let go. |
-| **Recast** | Press the same key again. |
+| **Hold** | Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go. |
 <!-- /terms -->
 
 | Do not write | Write |

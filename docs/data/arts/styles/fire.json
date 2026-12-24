@@ -24,7 +24,7 @@
    "title": "Molten Iron Shower",
    "han": "鐵花漫天",
    "verb": "throw",
-   "does": "Spray molten iron 8 m forward, 6 m wide. {d} damage and Burn. The ground burns for 4 s.",
+   "does": "Spray molten iron. Applies Burn. The ground burns for 4 s.",
    "home": "With a white blade it costs 0 qi and uses the heat.",
    "when": "Use it on a group, or on enemies near a wall.",
    "kind": "field",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "8 m forward, 6 m wide",
+   "per": ""
   },
   {
    "id": "trail",
    "title": "Fire Dragon Trail",
    "han": "火龍引",
    "verb": "lay",
-   "does": "Hold and run to lay up to 12 m of gunpowder. Release to light it. {d} damage and Burn.",
+   "does": "Hold and run to lay up to 12 m of gunpowder. It lights at 12 m or when you let go. Applies Burn.",
    "home": "Your blade does not cool while the trail burns.",
    "when": "Use it when enemies chase you.",
    "kind": "line",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "12 m line",
+   "per": ""
   },
   {
    "id": "bellows",
    "title": "Fire Dragon's Breath",
    "han": "火龍吐息",
    "verb": "spit",
-   "does": "Breathe a 7 m cone of fire. {d} damage and Burn. Interrupt on light enemies. Fires on the ground move 5 m forward.",
+   "does": "Breathe fire. Applies Burn. Interrupt on light enemies. Fires on the ground move 5 m forward.",
    "home": "+1 heat when you move a fire.",
    "when": "Use it to push a burning patch under your enemies.",
    "kind": "line",
@@ -110,18 +116,21 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "7 m cone",
+   "per": ""
   },
   {
    "id": "pot",
    "title": "Heaven Shaking Bomb",
    "han": "震天雷",
    "verb": "plant",
-   "does": "Place a bomb that explodes after 3 s. {d} damage and {b} balance damage within 4.5 m. Recast to kick it 8 m. Fire sets it off early.",
-   "home": "Hit it with a white blade to make it explode where it lands.",
-   "when": "Use it where a elite will stand in 3 s.",
+   "does": "Throw a bomb at an enemy up to 8 m away. It explodes after 3 s. Fire sets it off early.",
+   "home": "With a white blade it explodes where it lands.",
+   "when": "Use it where an elite will stand in 3 s.",
    "kind": "mark",
-   "use": "again",
+   "use": "tap",
    "qi": 30,
    "time": 0.45,
    "hit": 3,
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "4.5 m radius",
+   "per": "after 3 s"
   },
   {
    "id": "rocket",
    "title": "Rocket Step Slash",
    "han": "火箭斬",
    "verb": "ride",
-   "does": "Dash 9 m in any direction, blade first. {d} damage. The blast hits enemies behind you.",
+   "does": "Dash 9 m in any direction, blade first. The blast hits enemies behind you.",
    "home": "Land in your own fire for a second blast.",
    "when": "Use it to reach a distant enemy or escape a crowd.",
    "kind": "strike",
@@ -172,14 +184,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "9 m line and the blast behind you",
+   "per": ""
   },
   {
    "id": "rat",
    "title": "Fire Rat",
    "han": "火鼠",
    "verb": "startle",
-   "does": "A firework runs through up to 5 enemies within 14 m. {d} damage in total and Burn. Interrupt on light enemies.",
+   "does": "A firework runs from enemy to enemy. Applies Burn. Interrupt on light enemies.",
    "home": "+1 heat for every 2 enemies hit.",
    "when": "Use it when 2 enemies attack at the same time.",
    "kind": "call",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Multi-target",
+   "area": "up to 5 enemies within 14 m",
+   "per": "to each"
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "tree",
    "title": "Fire Tree, Silver Flowers",
    "han": "火樹銀花",
-   "does": "A 30 m tree of molten iron falls on all enemies, burning ones first. {d} damage and {b} balance damage.",
+   "does": "A 30 m tree of molten iron falls on all enemies, burning ones first.",
    "time": 2.6,
    "damage": 200,
    "poise": 140,
    "silhouette": "Tiny figure, arm up, under an enormous tree of falling lines",
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "all enemies nearby",
+   "per": ""
   },
   {
    "id": "kiln",
    "title": "Eight Trigrams Furnace",
    "han": "八卦爐",
-   "does": "A 9 m dome traps all enemies for 6 s and your blade stays white. Then it explodes for {d} damage and {b} balance damage.",
+   "does": "A dome traps all enemies for 6 s and your blade stays white. Then it explodes.",
    "time": 1.6,
    "damage": 90,
    "poise": 190,
    "silhouette": "Low dome with one glowing door, black figures moving inside",
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "9 m wide dome",
+   "per": "after 6 s"
   }
  ],
  "footwork": {

@@ -24,7 +24,7 @@
    "title": "Taiji Push",
    "han": "太極推手",
    "verb": "release",
-   "does": "Instant palm strike. {d} damage, {b} balance damage and Knockback 6 m. Enemies hit by the target take the same damage.",
+   "does": "Instant palm strike. Knockback 6 m. Enemies hit by the target take the same damage.",
    "home": "Spends all stored Force, even 1 or 2.",
    "when": "Use it when a wall or another enemy is behind your target.",
    "kind": "strike",
@@ -48,7 +48,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Single target + AoE",
+   "area": "2.2 m range, then everyone the target hits",
+   "per": ""
   },
   {
    "id": "stick",
@@ -79,46 +82,52 @@
     }
    ],
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "4 m range",
+   "per": "over 4 s"
   },
   {
    "id": "silk",
    "title": "Silk Reeling Thrust",
    "han": "纏絲刺",
    "verb": "draw",
-   "does": "8 m thrust that hooks the enemy. Recast when the thread is tight to Pull it to you. {d} damage, {b} balance damage. Heavy enemies pull you instead.",
-   "home": "A timed Recast turns the enemy's back to you.",
+   "does": "Hook an enemy and Hold to Pull it to you. It takes damage all the way. Heavy enemies pull you instead.",
+   "home": "The enemy arrives with its back to you.",
    "when": "Use it on archers and other enemies at a distance.",
    "kind": "line",
-   "use": "again",
+   "use": "hold",
    "qi": 18,
    "time": 0.6,
    "hit": 0.2,
    "reach": 8,
    "damage": 20,
    "poise": 50,
-   "asks": "the second press as the thread goes tight",
+   "asks": "holding until he arrives. Letting go early keeps the damage dealt so far",
    "state": "Shaken",
    "turns": [
     {
      "title": "Twin Silk",
-     "does": "Hooks 2 enemies in a line. Recast to make them collide."
+     "does": "Hooks 2 enemies in a line and makes them collide."
     },
     {
      "title": "Silk Leash",
-     "does": "Do not Recast: the enemy has a Tether to you, 8 m long, for 4 s."
+     "does": "No Pull. The enemy has a Tether to you, 8 m long, for 4 s."
     }
    ],
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "8 m range",
+   "per": "over the full Pull"
   },
   {
    "id": "cloud",
    "title": "Cloud Hands",
    "han": "雲手",
    "verb": "gather",
-   "does": "Hold to walk with a wheel that catches arrows. Release to fire them where you aim. Light enemies within 4 m take {d} damage and Knockback.",
-   "home": "Each caught arrow stores 1 Force.",
+   "does": "Hold to walk with a wheel around you. It hits light enemies with Knockback and sends arrows back at the archers.",
+   "home": "Each arrow you send back stores 1 Force.",
    "when": "Use it against archers.",
    "kind": "circle",
    "use": "hold",
@@ -128,27 +137,30 @@
    "reach": 4,
    "damage": 24,
    "poise": 36,
-   "asks": "time counts the letting go only. You cannot cut while you stir, and blows at close quarters still land",
+   "asks": "time counts the first turn only. You cannot cut while you stir, and blows at close quarters still land",
    "state": "",
    "turns": [
     {
      "title": "Drifting Cloud",
-     "does": "The wheel stays in place for 3 s, catches arrows and fires them."
+     "does": "The wheel stays in place for 3 s without a Hold and sends arrows back."
     },
     {
      "title": "Gathering Clouds",
-     "does": "Release applies Pull to light enemies within 8 m instead of Knockback."
+     "does": "Pull light enemies within 8 m instead of Knockback."
     }
    ],
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "4 m radius",
+   "per": "to light enemies"
   },
   {
    "id": "door",
    "title": "Opening the Gate",
    "han": "開門揖盜",
    "verb": "invite",
-   "does": "Taunt up to 3 idle enemies within 9 m. Each uses a quick light attack, 2 at a time.",
+   "does": "Taunt up to 3 idle enemies. Each uses a quick light attack, 2 at a time.",
    "home": "The enemies attack one after another, never together.",
    "when": "Use it when nobody attacks and you need force.",
    "kind": "call",
@@ -172,14 +184,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "No damage",
+   "area": "up to 3 enemies within 9 m",
+   "per": ""
   },
   {
    "id": "needle",
    "title": "Needle in Cotton",
    "han": "綿裡藏針",
    "verb": "wait",
-   "does": "Mark an enemy. After 4 s it takes {d} damage and loses again 50% of the balance it lost in that time, up to 4x balance damage.",
+   "does": "Mark an enemy. After 4 s it takes the damage and loses again 50% of the balance it lost in that time, up to the maximum above.",
    "home": "Force you spend on the target is stored and hits together with the needle.",
    "when": "Use it before your strongest attacks on one enemy.",
    "kind": "mark",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "3 m range",
+   "per": "after 4 s"
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "intent",
    "title": "Sword Intent",
    "han": "劍意",
-   "does": "For 3 s everyone you look at is cut, and attackers are cut first. Then all cuts hit at once. {d} damage and {b} balance damage.",
+   "does": "For 3 s everyone you look at is cut, and attackers are cut first. Then all cuts hit at once.",
    "time": 3.0,
    "damage": 220,
    "poise": 152,
    "silhouette": "One still man, sword sheathed, all grass bowing away from him.",
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "everyone you look at",
+   "per": "after 3 s"
   },
   {
    "id": "wheel",
    "title": "Yin Yang Millstone",
    "han": "陰陽磨",
-   "does": "Pull all enemies within 10 m into a spin and throw them where you aim. {d} damage and {b} balance damage. Bosses are swung once.",
+   "does": "Pull all enemies around you into a spin and throw them where you aim. Bosses are swung once.",
    "time": 3.2,
    "damage": 110,
    "poise": 240,
    "silhouette": "A wheel of flying bodies around one low, turning figure.",
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "10 m radius",
+   "per": ""
   }
  ],
  "footwork": {

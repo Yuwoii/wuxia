@@ -7,7 +7,7 @@
  "answer": "Stand still and let the weapon break on you.",
  "rule": "Stand still to build up to 4 Bell Layers. A light attack breaks 1, a heavy attack all 4, without damage. Hits deal balance damage nearby. Stepping removes them.",
  "price": "Guarding builds layers faster but cannot deflect and stops the balance damage. Your cuts no longer move you to the enemy.",
- "loop": "Taunt the enemies, stand still and attack while your layers take their hits. Guard to build layers before a heavy attack, then let go just before it lands.",
+ "loop": "Taunt the enemies, stand still and attack while your layers take their hits. Guard to build 4 layers before a heavy attack.",
  "door": {
   "tier": 8,
   "who": "Iron Arhat Juehai, who carries the temple bell on his back",
@@ -24,7 +24,7 @@
    "title": "Bell of Summoning",
    "han": "聚僧鐘",
    "verb": "call",
-   "does": "Taunt all light enemies within 14 m. They attack together. Elites answer with their fastest attack.",
+   "does": "Taunt all light enemies around you. They attack together. Elites answer with their fastest attack.",
    "home": "+1 Bell Layer. No layer fades while they come.",
    "when": "Use it on enemies who circle or shoot from far away.",
    "kind": "call",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "No damage",
+   "area": "14 m radius",
+   "per": ""
   },
   {
    "id": "ram",
    "title": "Bell Ram Charge",
    "han": "撞鐘勢",
    "verb": "ram",
-   "does": "Dash 5 m forward, Unstoppable against light attacks. {d} damage and {b} balance damage. Light enemies are carried along.",
+   "does": "Dash 5 m forward, Unstoppable against light attacks. Light enemies are carried along.",
    "home": "Counts as standing still. You keep your Bell Layers.",
    "when": "Use it to change position without losing your shield.",
    "kind": "line",
@@ -79,14 +82,17 @@
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "5 m line",
+   "per": ""
   },
   {
    "id": "clamp",
    "title": "Iron Arm Lock",
    "han": "鐵臂鎖",
    "verb": "clamp",
-   "does": "Catch the next light attack. Root the enemy, then headbutt for {d} damage and {b} balance damage.",
+   "does": "Catch the next light attack within 0.7 s. Root the enemy, then headbutt it.",
    "home": "The caught attack breaks no Bell Layer, and you can keep attacking.",
    "when": "Use it when one light attack is on its way.",
    "kind": "self",
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "2.6 m range",
+   "per": ""
   },
   {
    "id": "sink",
    "title": "Thousand Pound Drop",
    "han": "千斤墜",
    "verb": "sink",
-   "does": "For 7 s the ground within 4 m applies Pull to light enemies and stops all charges. {b} balance damage.",
+   "does": "For 7 s the ground around you applies Pull to light enemies and stops all charges.",
    "home": "Bell Layers build at full speed even while you attack.",
    "when": "Use it where you want to hold your ground.",
    "kind": "field",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "4 m radius",
+   "per": "over 7 s"
   },
   {
    "id": "shout",
    "title": "Lion's Roar",
    "han": "獅子吼",
    "verb": "shout",
-   "does": "Hold to breathe in, release to roar 9 m forward. {d} damage, {b} balance damage, stops arrows.",
+   "does": "Hold to breathe in. After 0.8 s you roar. If you let go earlier, the roar is weaker. Stops arrows.",
    "home": "Attacks can break on your layers while you Hold. Each adds 2 m of range.",
    "when": "Use it on enemies in front of you or against arrows.",
    "kind": "line",
@@ -168,18 +180,21 @@
     },
     {
      "title": "Demon Breaking Roar",
-     "does": "Release as an enemy raises its weapon to Interrupt the attack."
+     "does": "The roar also applies Interrupt to light enemies. Elites: Delay."
     }
    ],
    "clips": 2,
-   "work": "clips"
+   "work": "clips",
+   "target": "AoE",
+   "area": "9 m forward",
+   "per": "at full Hold, 0.8 s"
   },
   {
    "id": "cover",
    "title": "Golden Bell Prison",
    "han": "金鐘鎮魔",
    "verb": "cover",
-   "does": "Drop a bell on an enemy within 10 m. It cannot attack for 3 s, and your cuts deal up to {b} balance damage. Elites lose 1 attack.",
+   "does": "Drop a bell on an enemy. It cannot attack for 3 s, and your cuts on the bell deal the balance damage. Elites lose 1 attack.",
    "home": "Attacks that break on you also hit the enemy in the bell.",
    "when": "Use it to take one enemy out of the fight.",
    "kind": "mark",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "10 m range",
+   "per": "with your cuts"
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "greatbell",
    "title": "Great Bell of Nirvana",
    "han": "涅槃大鐘",
-   "does": "A giant bell rings over the battlefield. {d} damage and {b} balance damage. All enemies Kneel. Bosses lose most of their balance.",
+   "does": "A giant bell rings over the battlefield. All enemies Kneel. Bosses lose most of their balance.",
    "time": 3.4,
    "damage": 70,
    "poise": 360,
    "silhouette": "A tiny man standing inside a bell as big as a hall",
    "clips": 1,
-   "work": "One bell model with writing cast into its wall, seen from inside. One ring outward. The silence before it is half the effect"
+   "work": "One bell model with writing cast into its wall, seen from inside. One ring outward. The silence before it is half the effect",
+   "target": "AoE",
+   "area": "the whole battlefield",
+   "per": ""
   },
   {
    "id": "rooster",
    "title": "Immovable Vajra King",
    "han": "不動金剛",
-   "does": "Stand still for 4 s and Taunt all enemies. You take no damage, and attackers Kneel. Up to {b} balance damage. Bosses: Interrupt only.",
+   "does": "Stand still for 4 s and Taunt all enemies. You take no damage, and attackers Kneel. Bosses: Interrupt only.",
    "time": 4,
    "damage": 0,
    "poise": 400,
    "silhouette": "A man standing, arms hanging, broken blades flying off him",
    "clips": 1,
-   "work": "One standing pose, the foes do the acting (Provoke in the common queue of two, Interrupt). Hero safe throughout"
+   "work": "One standing pose, the foes do the acting (Provoke in the common queue of two, Interrupt). Hero safe throughout",
+   "target": "AoE",
+   "area": "everyone who attacks you",
+   "per": "over 4 s"
   }
  ],
  "footwork": {

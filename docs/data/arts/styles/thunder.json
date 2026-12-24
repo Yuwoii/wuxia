@@ -24,7 +24,7 @@
    "title": "Thunder Talisman",
    "han": "雷符",
    "verb": "address",
-   "does": "Mark your position, or a spot 6 m away. Lightning strikes it after 1.2 s. {d} damage and {b} balance damage.",
+   "does": "Mark your position, or a spot 6 m away. Lightning strikes it after 1.2 s.",
    "home": "Interrupt common enemies who are starting an attack.",
    "when": "Use it where the enemy will stand in one second.",
    "kind": "mark",
@@ -48,14 +48,17 @@
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "AoE",
+   "area": "the marked spot",
+   "per": "after 1.2 s"
   },
   {
    "id": "paper",
    "title": "Lightning Seal",
    "han": "引雷印",
    "verb": "paste",
-   "does": "Hit an enemy up to 3.5 m away. {d} damage and Charged. The next bolt within 6 m jumps to it.",
+   "does": "Strike with a talisman. Applies Charged. The next bolt within 6 m jumps to the enemy.",
    "home": "Lasts for 1 more bolt.",
    "when": "Use it on enemies too fast to hit with a placed bolt.",
    "kind": "strike",
@@ -79,18 +82,21 @@
     }
    ],
    "clips": 1,
-   "work": "clips"
+   "work": "clips",
+   "target": "Single target",
+   "area": "3.5 m range",
+   "per": ""
   },
   {
    "id": "yustep",
    "title": "Seven Star Steps",
    "han": "七星步",
    "verb": "pace",
-   "does": "Dash and leave a star. Recast up to 2 times. Then lightning hits everyone on the line between the stars. {d} damage and {b} balance damage.",
+   "does": "3 Dashes in a row, each where you steer, and each leaves a star. Then lightning hits everyone on the lines between the stars.",
    "home": "A Dash that avoids an attack also triggers your stance.",
    "when": "Use it to run between several enemies.",
    "kind": "line",
-   "use": "again",
+   "use": "direction",
    "qi": 24,
    "time": 0.9,
    "hit": 1.3,
@@ -110,14 +116,17 @@
     }
    ],
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "7 m line between the stars",
+   "per": ""
   },
   {
    "id": "statute",
    "title": "Five Thunders, Obey!",
    "han": "五雷聽令",
    "verb": "hurry",
-   "does": "All your waiting bolts strike now. {b} balance damage to enemies within 3.5 m.",
+   "does": "All your waiting bolts strike now.",
    "home": "With no bolt waiting, lightning strikes where you last dodged.",
    "when": "Use it when an enemy is on the mark but the bolt is not due yet.",
    "kind": "circle",
@@ -133,7 +142,7 @@
    "turns": [
     {
      "title": "Hold the Storm",
-     "does": "The bolts wait up to 3 s. Recast for 0 qi to drop them together."
+     "does": "The bolts wait up to 3 s and drop together on the next enemy who attacks."
     },
     {
      "title": "Second Decree",
@@ -141,14 +150,17 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "3.5 m radius per bolt",
+   "per": ""
   },
   {
    "id": "palm",
    "title": "Palm Thunder",
    "han": "掌心雷",
    "verb": "hurl",
-   "does": "Shoot a 10 m bolt from your palm. {d} damage if another bolt of yours is due within 1 s, otherwise 50% of that.",
+   "does": "Shoot a bolt from your palm. 50% damage if no other bolt of yours is due within 1 s.",
    "home": "Turns once toward an enemy who is Charged.",
    "when": "Use it on enemies who stay away.",
    "kind": "line",
@@ -168,18 +180,21 @@
     },
     {
      "title": "Thunder Fist",
-     "does": "Hits all enemies within 4 m instead."
+     "does": "Becomes AoE: 4 m radius."
     }
    ],
    "clips": 1,
-   "work": "data"
+   "work": "data",
+   "target": "Single target",
+   "area": "10 m range",
+   "per": "with another bolt due"
   },
   {
    "id": "pool",
    "title": "Thunder Pool",
    "han": "雷池",
    "verb": "fence",
-   "does": "Ring of lightning with 5 m radius for 8 s. Enemies who leave it are hit, up to 2 times each. {d} damage in total. You can cross it.",
+   "does": "Ring of lightning for 8 s. Enemies who leave it are hit, up to 2 times each. You can cross it.",
    "home": "Your own lightning does not hurt you inside.",
    "when": "Use it when enemies crowd around you and you want to leave.",
    "kind": "field",
@@ -203,7 +218,10 @@
     }
    ],
    "clips": 1,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "5 m radius",
+   "per": "in 2 hits"
   }
  ],
  "air": {
@@ -215,25 +233,31 @@
    "id": "sevenstars",
    "title": "Seven Star Heavenly Tribulation",
    "han": "七星天劫",
-   "does": "Time slows while you take 7 steps. Then 7 bolts follow your path. {d} damage and {b} balance damage in total. They do not hurt you.",
+   "does": "Time slows while you take 7 steps. Then 7 bolts follow your path. They do not hurt you.",
    "time": 2.8,
    "damage": 210,
    "poise": 154,
    "silhouette": "A limping walker on seven joined stars, a ladle tipping above",
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "AoE",
+   "area": "your path of 7 steps",
+   "per": "in 7 bolts"
   },
   {
    "id": "nineheavens",
    "title": "Sword from the Ninth Heaven",
    "han": "九天神雷劍",
-   "does": "Throw your sword into the sky and fight with the scabbard. After 3 s it lands on the last enemy you hit. {d} damage and {b} balance damage.",
+   "does": "Throw your sword into the sky and fight with the scabbard. After 3 s it lands on the last enemy you hit.",
    "time": 1.0,
    "damage": 230,
    "poise": 200,
    "silhouette": "Empty hand raised, one line splitting the picture from top to bottom",
    "clips": 2,
-   "work": "system"
+   "work": "system",
+   "target": "Single target",
+   "area": "the last enemy you hit",
+   "per": "after 3 s"
   }
  ],
  "footwork": {
