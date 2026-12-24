@@ -6,7 +6,7 @@ import { VERBS, workOf } from '../src/beasts/cost';
 import { formAttacks, LABELLED, labels, skillAttacks, type Attack } from '../src/beasts/attacks';
 import { COAT, coat, EVENTS, type Mark, MARK_TEXT, MARKS, noTally, paint } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
-import { CROSSED, LIMITS, ORDER, OWN, OWN_COST, STEPS, TRAILS } from '../src/beasts/trails';
+import { CROSSED, FORM_SKILLS, LIMITS, ORDER, OWN, OWN_COST, STEPS, TRAILS } from '../src/beasts/trails';
 
 type Row = { Name: string } & Record<string, string | number | boolean | undefined>;
 const round = (n: number) => Number(n.toFixed(4));
@@ -52,6 +52,7 @@ export const beastTables = (csv: (rows: Row[]) => string, json: (v: unknown) => 
     ...TRAILS.flatMap((t) => t.pieces.map((p, i): Row => ({ Name: p.id, Trail: t.id, Step: ORDER.findIndex(([n, what]) => n === i + 1 && what === 'piece') + 1, TwistStep: ORDER.findIndex(([n, what]) => n === i + 1 && what === 'twists') + 1, Slot: p.slot, Body: p.body, Qi: p.cost, Title: p.title, Labels: tag(p.id, p.slot, p.cost), Rule: p.rule, TwistA: p.twists[0], TwistB: p.twists[1], NewSystem: p.system }))),
     ...CROSSED.map((c): Row => ({ Name: c.id, Trail: c.from.join(' '), Step: 1, TwistStep: 2, Slot: 'skill', Body: c.body, Qi: c.cost, Title: c.title, Labels: tag(c.id, 'skill', c.cost), Rule: c.rule, TwistA: c.twists[0], TwistB: c.twists[1], NewSystem: undefined, FromTier: c.tier })),
   ]),
+  'beasts/form_skills.csv': csv(Object.entries(FORM_SKILLS).flatMap(([form, list]) => list.map((k, i): Row => ({ Name: `${form}${i + 1}`, Form: form, Slot: i < 3 ? 'skill' : 'finisher', Title: k.title, Qi: k.cost || undefined, Labels: tag(`${form}${i + 1}`, i < 3 ? 'skill' : 'finisher', k.cost), Rule: k.rule })))),
   'beasts/own_skills.csv': csv(STARTERS.flatMap((s) => [...OWN[s].skills, OWN[s].finisher].map((title, i): Row => ({ Name: `${s}Own${i + 1}`, Starter: s, Slot: i < 3 ? 'skill' : 'finisher', Title: title, Labels: s === 'snake' ? tag(`${s}Own${i + 1}`, i < 3 ? 'skill' : 'finisher', OWN_COST[i]) : undefined, Rule: OWN[s].rules?.[i], TwistA: OWN[s].twists?.[i][0], TwistB: OWN[s].twists?.[i][1] })))),
   'beasts/crossings.csv': csv(STARTERS.flatMap((s) => CROSSINGS[s].map((way, i) => ({ Name: `${s}${i + 1}`, Starter: s, Obstacle: i + 1, What: OBSTACLES[i], Way: way })))),
   'beasts/rules.json': json({ hiddenPages: 3, forms: FORM_RULES, snakeBody: BODY, coat: COAT, sameForEverybody: EXTRA, steps: STEPS, limits: LIMITS }),

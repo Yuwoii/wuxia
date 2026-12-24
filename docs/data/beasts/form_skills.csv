@@ -1,0 +1,9 @@
+Name,Form,Slot,Title,Qi,Labels,Rule
+"blackpython1","blackpython","skill","Iron Tail Drop",12,"AoE, 7.5 m line, 3 m wide. AoE damage 3.8x. Balance damage 4.4x. 12 qi","Raise your tail and drop it on all enemies in a line"
+"blackpython2","blackpython","skill","Closing Ring",16,"AoE, 4 m radius. AoE damage 2.4x. Balance damage 2.6x. 16 qi","Run a ring around all enemies near you and Pull them into one heap, 1.5 m wide"
+"blackpython3","blackpython","skill","Mountain Plough",12,"AoE, 11 m line. AoE damage 2x (4x if a wall is in the way). 12 qi","Dash 11 m, take all enemies in your way along and end with Knockback 5 m"
+"blackpython4","blackpython","finisher","Mount Tai Falls",0,"AoE, 5.5 m radius. AoE damage 12x. Balance damage 16x. Full Intent","Rise 5 m and fall on all enemies around you. They move at 30% speed while you rise"
+"whitepython1","whitepython","skill","Silk Thread Strike",12,"Multi-target, 4 enemies. Damage 2.6x (a lone enemy is hit 2 times). 12 qi","Dash through up to 4 enemies while Invincible, then pull tight"
+"whitepython2","whitepython","skill","Jade Mirror Scales",12,"Single target, the attacker. Balance damage 5.5x (plus 2x the damage of his attack, 3 attacks). 12 qi","For 5 s, give back up to 3 attacks. Each heals you 2%"
+"whitepython3","whitepython","skill","Golden Cicada Skin",20,"AoE, 3 m radius. AoE damage 2x (when the skin bursts). 20 qi","Slip away and leave a Decoy for 2.6 s or 3 hits. Enemies within 12 m attack it. Then it bursts"
+"whitepython4","whitepython","finisher","White Rainbow Pierces the Sun",0,"Multi-target, 5 enemies. Damage 4.6x (per enemy, half to those beside them. A lone enemy is hit 3 times). Full Intent","Leap onto up to 5 enemies, one after the other. The others move at 30% speed"

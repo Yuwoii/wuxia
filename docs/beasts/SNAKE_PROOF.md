@@ -111,7 +111,9 @@ And a body that slides sideways in curves: bones must keep to the head's old pat
 
 phish wants pythons of different colours that really differ. It is also the cheapest test of the whole tree: the same mesh in another skin, one new rule each.
 
-1. **White Jade Python** (rare). *Let enemies hit the one you hold 5 times.* When a blow lands while you hold, everybody within 3 m takes its damage too, three times per hold at most, and you heal 2%. No button. It needs a flash.
+1. **White Jade Python** (rare). *Let enemies hit the one you hold 5 times.* When a blow lands while you hold, everybody within 3 m takes its damage too, and you heal 2%. No button. It needs a flash.
 2. **Black Iron Python** (common). *Hold enemies in your coils for 30 seconds in total.* With three loops on him the foe stops straining, and you drag him at half your pace for up to 6 s. Whoever he is dragged into loses balance too. While dragged he takes half the damage of the squeeze, or a bandit would be dead before you have gone anywhere.
+
+**Both are built** with keys 1, 2, 3 and T of their own, in `docs/PYTHONS.md` of yuwoii/wuxia-unreal. There the numbers changed: white catches one blow per hold and gives back half of it within 3.5 m, black drags from the first loop at 4 m/s. As data: `docs/data/beasts/form_skills.csv`.
 
 **The question:** does somebody who plays both fight differently? White wants to be hit while holding, black wants to go for a walk. If they feel alike, the tree needs fewer and larger forms. The rest is in [`BEASTS`](../BEASTS.md#the-five-starters).

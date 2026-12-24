@@ -163,6 +163,23 @@ The same as data is in [`trail_skills.csv`](data/beasts/trail_skills.csv). Where
 - **T spends a full bar of intent,** filled as for people. The blow at a kneeling enemy is called Last Stroke for both, and is something else.
 - **After the ending trails cross.** Two finished ones meet in a skill that neither holds: **Still Heart Counter** (Mantis and White Crane, tier 11), **River Overturning Torrent** (Golden Toad and Carp, tier 12), **Wave Treading Step** (Carp and White Crane, tier 13), **Three Strikes of Darkness** (Moth and Cicada, tier 14), **Moving Mountain Charge** (Quill Boar and Ant, tier 15), **Echoing Valley Stance** (Golden Toad and Cicada, tier 16).
 
+**Skills that come with a form.** The Black Iron and the White Jade Python have a set of their own, built in Unreal and not yet played by phish. Later forms take over the skills of the python they came from, so not every form needs a set. The four shared ones of the snake stay open to all.
+
+<!-- form skills -->
+| Form | Key | Skill | Labels | What it does |
+|---|---|---|---|---|
+| Black Iron Python | 1 | **Iron Tail Drop** | **AoE**, 7.5 m line, 3 m wide. **AoE damage 3.8x**. **Balance damage 4.4x**. **12 qi** | Raise your tail and drop it on all enemies in a line |
+| Black Iron Python | 2 | **Closing Ring** | **AoE**, 4 m radius. **AoE damage 2.4x**. **Balance damage 2.6x**. **16 qi** | Run a ring around all enemies near you and **Pull** them into one heap, **1.5 m** wide |
+| Black Iron Python | 3 | **Mountain Plough** | **AoE**, 11 m line. **AoE damage 2x** (4x if a wall is in the way). **12 qi** | **Dash 11 m**, take all enemies in your way along and end with **Knockback 5 m** |
+| Black Iron Python | T | **Mount Tai Falls** | **AoE**, 5.5 m radius. **AoE damage 12x**. **Balance damage 16x**. **Full Intent** | Rise **5 m** and fall on all enemies around you. They move at **30%** speed while you rise |
+| White Jade Python | 1 | **Silk Thread Strike** | **Multi-target**, 4 enemies. **Damage 2.6x** (a lone enemy is hit 2 times). **12 qi** | **Dash** through **up to 4 enemies** while **Invincible**, then pull tight |
+| White Jade Python | 2 | **Jade Mirror Scales** | **Single target**, the attacker. **Balance damage 5.5x** (plus 2x the damage of his attack, 3 attacks). **12 qi** | For **5 s**, give back up to 3 attacks. Each heals you **2%** |
+| White Jade Python | 3 | **Golden Cicada Skin** | **AoE**, 3 m radius. **AoE damage 2x** (when the skin bursts). **20 qi** | Slip away and leave a **Decoy** for **2.6 s** or 3 hits. Enemies within **12 m** attack it. Then it bursts |
+| White Jade Python | T | **White Rainbow Pierces the Sun** | **Multi-target**, 5 enemies. **Damage 4.6x** (per enemy, half to those beside them. A lone enemy is hit 3 times). **Full Intent** | **Leap** onto **up to 5 enemies**, one after the other. The others move at **30%** speed |
+<!-- /form skills -->
+
+In the test fights white wins more easily than black against groups, by more than the 5% that its grade allows. It stays so until phish has played both.
+
 **Numbers.** 1x is one basic cut, 10 damage. A skill deals about 2.2 times its qi, damage and half the balance damage added, and less if it does something else as well. All of them are starting values from paper: nobody has played one.
 
 **Limits** ([`rules.json`](data/beasts/rules.json)): skills can stop, turn or fool a boss once in ten seconds, and after that they only hurt. Saves count into the one save of ten seconds. Only the largest discount counts, and nothing costs less than half. Heavy blows go through every settle.
@@ -209,8 +226,8 @@ Its body follows the exact path of its head, so everything it does is a line rou
 |---|---|---|---|---|---|
 | **Five-Step Viper** | Pit Viper | common | Trigger 20 stacks of Venom | Enemies also trigger **1 Venom** with every 5 steps they walk | Your **Venom** deals **50% damage** to enemies who stand still |
 | **Green Bamboo Viper** | Pit Viper, Grass Snake | rare | Strike 5 enemies from a bamboo or post before they see you | Strike from a bamboo or post with **2 m** more reach, apply **2 Venom**, then **Leap** back up. Kills with this strike make no sound<br>Bite: **Single target**, 5.2 m range, from above. **Damage 0.8x**. **Balance damage 0.8x** | Your bites deal **25%** less damage on open ground |
-| **Black Iron Python** | Python | common | Hold enemies in your Coil for 30 s in total | Move at **50%** speed while holding an enemy with **3 Coil**, for **up to 6 s**. He cannot struggle and takes **50% damage**. Other enemies he hits lose balance<br>Drag: **Multi-target**, enemies the held one hits. **Balance damage 2x** | You sprint **20%** slower |
-| **White Jade Python** | Python | rare | Let enemies hit the one you hold 5 times | When an attack lands while you hold an enemy, all enemies within **3 m** take its damage too and you heal **2%**. Up to 3 times per hold<br>Shared Blow: **AoE**, 3 m radius. The damage of the attack that landed | Enemies see you from **50%** farther away |
+| **Black Iron Python** | Python | common | Hold enemies in your Coil for 30 s in total | Move at **4 m**/s with the enemy you hold and run him into the others. He takes **50% damage** from your **Squeeze** while you move<br>Drag: **Multi-target**, enemies the held one hits. **Damage 0.6x**. **Balance damage 2.4x** | You sprint **20%** slower |
+| **White Jade Python** | Python | rare | Let enemies hit the one you hold 5 times | Once per hold, catch an attack without taking damage and heal **2%**. Your next **Squeeze** gives it back to all enemies within **3.5 m**<br>Returned Attack: **AoE**, 3.5 m radius. 50% of the damage of the attack you caught | Enemies see you from **50%** farther away |
 | **Azure Water Snake** | Python, Grass Snake | common | Strike 10 enemies while you touch water | Spit a pool of water, **3 m** wide. While you touch water, gain **2 m** of length and 1 extra **Coil** | On dry ground you can apply **1 Coil** fewer |
 | **Shadow Snake** | Grass Snake | common | Strike 10 enemies from behind | Stay within **2 m** behind an enemy to become **Unseen**, without grass or standing still | You have **20%** less health |
 

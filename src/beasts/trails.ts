@@ -152,6 +152,22 @@ export const OWN: Record<string, { skills: [string, string, string]; finisher: s
   bird: { skills: ['Feather Darts', 'Wing Gale', 'Piercing Cry'], finisher: 'Hundred Birds Formation' },
 };
 
+/** Skills that come with a form, in the order of the keys 1, 2, 3 and T. Built for the two pythons in wuxia-unreal (docs/PYTHONS.md there). Later forms take over those of the python they came from. */
+export const FORM_SKILLS: Record<string, { title: string; cost: number; rule: string }[]> = {
+  blackpython: [
+    { title: 'Iron Tail Drop', cost: 12, rule: 'Raise your tail and drop it on all enemies in a line' },
+    { title: 'Closing Ring', cost: 16, rule: 'Run a ring around all enemies near you and Pull them into one heap, 1.5 m wide' },
+    { title: 'Mountain Plough', cost: 12, rule: 'Dash 11 m, take all enemies in your way along and end with Knockback 5 m' },
+    { title: 'Mount Tai Falls', cost: 0, rule: 'Rise 5 m and fall on all enemies around you. They move at 30% speed while you rise' },
+  ],
+  whitepython: [
+    { title: 'Silk Thread Strike', cost: 12, rule: 'Dash through up to 4 enemies while Invincible, then pull tight' },
+    { title: 'Jade Mirror Scales', cost: 12, rule: 'For 5 s, give back up to 3 attacks. Each heals you 2%' },
+    { title: 'Golden Cicada Skin', cost: 20, rule: 'Slip away and leave a Decoy for 2.6 s or 3 hits. Enemies within 12 m attack it. Then it bursts' },
+    { title: 'White Rainbow Pierces the Sun', cost: 0, rule: 'Leap onto up to 5 enemies, one after the other. The others move at 30% speed' },
+  ],
+};
+
 /** After the ending two finished trails meet in one new skill, which neither of them holds. Two steps each: the skill, and its twists. */
 export const CROSSED: { id: string; title: string; tier: number; from: [string, string]; body: Gesture; cost: 38; rule: string; twists: [string, string] }[] = [
   { id: 'waited', title: 'Still Heart Counter', tier: 11, from: ['mantis', 'crane'], body: 'settle', cost: 38, rule: 'Face 1 enemy for up to 5 s. If he attacks, or when you let go, you strike first', twists: ['Each second of waiting adds 20% damage', 'Other enemies who come within 3 m are hit instead'] },

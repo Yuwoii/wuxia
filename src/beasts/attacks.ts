@@ -32,8 +32,8 @@ const THIRD_COIL = hit('Third Coil', 'AoE', '3 m radius', 0, 20);
 const FORM_ATTACKS: Record<string, Attack[]> = {
   // Snake
   hatchling: [bite(), SQUEEZE], viper: [bite()], python: [SQUEEZE_3, THIRD_COIL], bamboo: [bite('5.2 m range, from above')],
-  blackpython: [hit('Drag', 'Multi-target', 'enemies the held one hits', 0, 20)],
-  whitepython: [only('Shared Blow', 'AoE', '3 m radius', 'The damage of the attack that landed')],
+  blackpython: [hit('Drag', 'Multi-target', 'enemies the held one hits', 6, 24)],
+  whitepython: [only('Returned Attack', 'AoE', '3.5 m radius', '50% of the damage of the attack you caught')],
   barrel: [hit('Bite', 'Single target', '3.2 m range', 8, 8, 'per second')], hooktail: [hit('Tail Hook', 'Single target', '7 m range', 18, 16)], assassin: [bite('3.2 m range, from behind')], twoheads: [bite()],
   king: [only('Venom', 'Single target', '6 m range', 'Moves the remaining stacks')], house: [only('Ring', 'AoE', '3 m radius', '1 Coil')],
   feet: [hit('Drop', 'Single target', 'the enemy you hold', 6, 5, 'per metre, up to 8 m')], needle: [bite('6 m line, 3 enemies', 'Multi-target')], castskin: [SQUEEZE],
@@ -81,6 +81,10 @@ const SKILL_ATTACKS: Record<string, Attack[]> = {
   ant1: [hit('', 'Single target', '10 m range', 28, 20)], ant2: [hit('', 'AoE', '2 m radius, within 10 m', 20, 40)], ant3: [hit('', 'AoE', '3 m radius, within 12 m', 48, 68)], ant4: [hit('', 'AoE', '20 m radius', 200, 180)],
   waited: [hit('', 'Single target', '4 m range', 56, 56)], flood: [hit('', 'AoE', '14 m line', 44, 56)], overhead: [hit('', 'Multi-target', '8 m range, 5 enemies', 13, 8, 'per Leap, up to 5')], beats: [hit('', 'Single target', '4 m range', 56, 50, 'all 3 strikes')],
   hillside: [hit('', 'AoE', '12 m line', 44, 60)], echo: [only('', 'Single target', 'the same place', 'Copies your attack at 50% damage')],
+  // The two pythons as built in wuxia-unreal, docs/PYTHONS.md. They deal more for their qi than trail skills do, and wait for phish's hands.
+  blackpython1: [hit('', 'AoE', '7.5 m line, 3 m wide', 38, 44)], blackpython2: [hit('', 'AoE', '4 m radius', 24, 26)], blackpython3: [hit('', 'AoE', '11 m line', 20, 0, '4x if a wall is in the way')], blackpython4: [hit('', 'AoE', '5.5 m radius', 120, 160)],
+  whitepython1: [hit('', 'Multi-target', '4 enemies', 26, 0, 'a lone enemy is hit 2 times')], whitepython2: [hit('', 'Single target', 'the attacker', 0, 55, 'plus 2x the damage of his attack, 3 attacks')], whitepython3: [hit('', 'AoE', '3 m radius', 20, 0, 'when the skin bursts')],
+  whitepython4: [hit('', 'Multi-target', '5 enemies', 46, 0, 'per enemy, half to those beside them. A lone enemy is hit 3 times')],
   snakeOwn1: [hit('', 'Single target', '12 m range', 14, 0)], snakeOwn2: [hit('', 'AoE', '4.2 m radius', 28, 50)], snakeOwn3: [hit('', 'AoE', '1.5 m radius', 18, 20)], snakeOwn4: [hit('', 'AoE', '25 m line', 220, 160)],
 };
 

@@ -13,6 +13,7 @@ Screens show `Title`. The Chinese stands apart in `Han`, for the landscape and a
 | `gates.csv`, `grades.csv`, `ways.csv` | at which tier a starter takes its next body, and how long the snake is then; how strong a grade is, over a whole fight and in the form's own move; a way of fighting of the snake |
 | `tiers.csv`, `growths.csv` | what a tier brings a beast; what grows on it at tiers 4, 6 and 8 |
 | `trails.csv`, `trail_skills.csv` | a trail that a vanished animal left; a skill, finisher or habit that it teaches. `Step`, `TwistStep`: which step of the trail opens it and its twists. Two names in `Trail`: a crossed skill, open once both are finished and from `FromTier` on. `Labels`: whom it hits, the area, damage, balance damage and cost, as a screen shows them. `NewSystem`: what it needs beyond the calls |
+| `form_skills.csv` | skills that come with a form: so far the Black Iron and White Jade Python, with the numbers built in Unreal |
 | `own_skills.csv` | what a starter can do from the beginning. Rules and twists are written for the snake only, one step each pair |
 | `kept.csv` | what a chapter gives, for a person, for any beast, and for the snake |
 | `crossings.csv` | how a starter passes one of eight kinds of obstacle, at the ranks of `../realms.csv` |
