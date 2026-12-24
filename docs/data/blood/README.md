@@ -20,6 +20,6 @@ Metres and seconds, tiers count from 1. Damage and balance 10 are one basic cut 
 4. A dodge at the last moment is the one that slows time (Ink Shadow in the browser version). It counts once in 0.5 s.
 5. Deflects and dodges count only against enemies and bolts of heaven, wounds only when they really arrive. Health that you spend never counts.
 6. An elite that begs for mercy counts as defeated. Without the killer within 18 m, a fall is an ordinary fall.
-7. Keepsakes work with every Last Stroke. Nameless Bloodline at level 5 wears two, and they also work with hidden cuts.
-8. Cold Yin and Chime have older numbers in `../fate/`, which describe the browser version. For Unreal these tables win.
+7. Keepsakes work with every Last Stroke. Hidden Dragon Body at level 5 wears two, and they also work with hidden cuts.
+8. Extreme Yin and Heavenly Sound (there Cold Yin and Chime Stone) have older numbers in `../fate/`, which describe the browser version. For Unreal these tables win.
 9. With friends: what a bloodline leaves in the world belongs to its owner and never hurts a friend. Time never slows for others.

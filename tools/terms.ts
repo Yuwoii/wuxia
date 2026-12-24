@@ -40,8 +40,7 @@ export const TERMS: Term[] = [
   { term: 'Unseen', kind: 'Defence', means: 'Enemies cannot see or target you until you strike' },
   { term: 'Invincible', kind: 'Defence', means: 'Nothing can hurt you' },
   { term: 'Unstoppable', kind: 'Defence', means: 'Hits still hurt, but cannot move or Interrupt you' },
-  { term: 'Hold', kind: 'Input', means: 'Keep the key pressed. The skill goes off when you let go' },
-  { term: 'Recast', kind: 'Input', means: 'Press the same key again' },
+  { term: 'Hold', kind: 'Input', means: 'Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go' },
 ];
 
 /** 1x is one basic cut: the first cut of the combo, 10 damage and 10 balance damage. */

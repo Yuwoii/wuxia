@@ -7,7 +7,7 @@
  "answer": "Deflect, store the force and release it in one palm strike.",
  "rule": "A timed deflect stores 1 Force and leaves the enemy open. Heavy attacks store 3. At 3 Force your next attack is Open Palm and spends all Force.",
  "price": "Your deflect deals no balance damage. Taking damage removes all Force.",
- "loop": "Use Opening the Gate to draw an attack and deflect it. Place Needle in Cotton, then deflect the heavy attack that follows. At 3 Force, finish with Open Palm.",
+ "loop": "Pull everyone together with Cloud Hands and cut them all. Deflect to store Force. Shoot whoever stays away with Needle in Cotton. At 3 Force, finish with Open Palm.",
  "door": {
   "tier": 2,
   "who": "Daoist Yunchi of the Wudang Sect, who came down the mountain to buy salt",
@@ -33,7 +33,7 @@
    "time": 0.5,
    "hit": 0.22,
    "reach": 2.2,
-   "damage": 16,
+   "damage": 30,
    "poise": 44,
    "asks": "",
    "state": "Shaken",
@@ -51,7 +51,8 @@
    "work": "system",
    "target": "Single target + AoE",
    "area": "2.2 m range, then everyone the target hits",
-   "per": ""
+   "per": "",
+   "hint": "Knockback 6 m, 3x damage"
   },
   {
    "id": "stick",
@@ -67,8 +68,8 @@
    "time": 0.4,
    "hit": 0.2,
    "reach": 4,
-   "damage": 12,
-   "poise": 36,
+   "damage": 14,
+   "poise": 44,
    "asks": "walking with him, within three metres; steers before two thirds of the windup, no great foe twice running",
    "state": "",
    "turns": [
@@ -85,49 +86,86 @@
    "work": "system",
    "target": "Single target",
    "area": "4 m range",
-   "per": "over 4 s"
+   "per": "over 4 s",
+   "hint": "Redirect its attacks for 4 s"
   },
   {
    "id": "silk",
    "title": "Silk Reeling Thrust",
    "han": "纏絲刺",
    "verb": "draw",
-   "does": "Thrust that hooks the enemy. Recast when the thread is tight to Pull it to you. Heavy enemies pull you instead.",
-   "home": "A timed Recast turns the enemy's back to you.",
+   "does": "Hook an enemy and Hold to Pull it to you. It takes damage all the way. Heavy enemies pull you instead.",
+   "home": "The enemy arrives with its back to you.",
    "when": "Use it on archers and other enemies at a distance.",
    "kind": "line",
-   "use": "again",
+   "use": "hold",
    "qi": 18,
    "time": 0.6,
    "hit": 0.2,
    "reach": 8,
-   "damage": 20,
-   "poise": 50,
-   "asks": "the second press as the thread goes tight",
+   "damage": 24,
+   "poise": 60,
+   "asks": "holding until he arrives. Letting go early keeps the damage dealt so far",
    "state": "Shaken",
    "turns": [
     {
      "title": "Twin Silk",
-     "does": "Hooks 2 enemies in a line. Recast to make them collide."
+     "does": "Hooks 2 enemies in a line and makes them collide."
     },
     {
      "title": "Silk Leash",
-     "does": "Do not Recast: the enemy has a Tether to you, 8 m long, for 4 s."
+     "does": "No Pull. The enemy has a Tether to you, 8 m long, for 4 s."
     }
    ],
    "clips": 2,
    "work": "system",
    "target": "Single target",
    "area": "8 m range",
-   "per": "with a timed Recast"
+   "per": "over the full Pull",
+   "hint": "Pull 1 enemy from 8 m"
   },
   {
    "id": "cloud",
    "title": "Cloud Hands",
    "han": "雲手",
    "verb": "gather",
-   "does": "Hold to walk with a wheel that catches arrows. Release to fire them where you aim. Knockback to light enemies around you.",
-   "home": "Each caught arrow stores 1 Force.",
+   "does": "Pull all enemies within 9 m into one group in front of you. They cannot attack for 1 s. Invincible while you do it.",
+   "home": "Stores 1 Force.",
+   "when": "Use it when 2 or more enemies come, then cut them all at once.",
+   "kind": "circle",
+   "use": "tap",
+   "qi": 24,
+   "time": 0.6,
+   "hit": 0.25,
+   "reach": 9,
+   "damage": 10,
+   "poise": 12,
+   "asks": "bosses are hit and not pulled; no elite has his attack broken off twice running",
+   "state": "Shaken",
+   "turns": [
+    {
+     "title": "Parting Clouds",
+     "does": "Knockback 5 m to all enemies instead of Pull."
+    },
+    {
+     "title": "Cloud Chain",
+     "does": "The enemies have a Tether to each other for 3 s."
+    }
+   ],
+   "clips": 1,
+   "work": "system",
+   "target": "AoE",
+   "area": "9 m radius",
+   "per": "",
+   "hint": "Pulls all enemies within 9 m"
+  },
+  {
+   "id": "door",
+   "title": "Embrace the Moon",
+   "han": "懷中抱月",
+   "verb": "circle",
+   "does": "Hold to walk with a wheel around you. It hits light enemies with Knockback and sends arrows back at the archers.",
+   "home": "Each arrow you send back stores 1 Force.",
    "when": "Use it against archers.",
    "kind": "circle",
    "use": "hold",
@@ -137,91 +175,59 @@
    "reach": 4,
    "damage": 24,
    "poise": 36,
-   "asks": "time counts the letting go only. You cannot cut while you stir, and blows at close quarters still land",
+   "asks": "time counts the first turn only. You cannot cut while you stir, and blows at close quarters still land",
    "state": "",
    "turns": [
     {
      "title": "Drifting Cloud",
-     "does": "The wheel stays in place for 3 s, catches arrows and fires them."
+     "does": "The wheel stays in place for 3 s without a Hold and sends arrows back."
     },
     {
-     "title": "Gathering Clouds",
-     "does": "Release applies Pull to light enemies within 8 m instead of Knockback."
+     "title": "Wide Moon",
+     "does": "The wheel reaches 6 m. You walk at 50% speed."
     }
    ],
    "clips": 2,
    "work": "system",
    "target": "AoE",
    "area": "4 m radius",
-   "per": "to light enemies"
-  },
-  {
-   "id": "door",
-   "title": "Opening the Gate",
-   "han": "開門揖盜",
-   "verb": "invite",
-   "does": "Taunt up to 3 idle enemies. Each uses a quick light attack, 2 at a time.",
-   "home": "The enemies attack one after another, never together.",
-   "when": "Use it when nobody attacks and you need force.",
-   "kind": "call",
-   "use": "tap",
-   "qi": 4,
-   "time": 0.5,
-   "hit": 0.2,
-   "reach": 9,
-   "damage": 0,
-   "poise": 0,
-   "asks": "a foe at rest; then he is deaf to it until he has struck of his own will, 8 s at least",
-   "state": "",
-   "turns": [
-    {
-     "title": "Empty Fort",
-     "does": "Dash aside when they attack. They hit each other."
-    },
-    {
-     "title": "Exhausted Strike",
-     "does": "Common enemies who miss cannot attack for 2 s."
-    }
-   ],
-   "clips": 1,
-   "work": "system",
-   "target": "No damage",
-   "area": "up to 3 enemies within 9 m",
-   "per": ""
+   "per": "to light enemies",
+   "hint": "Sends arrows back, 4 m wheel"
   },
   {
    "id": "needle",
    "title": "Needle in Cotton",
    "han": "綿裡藏針",
-   "verb": "wait",
-   "does": "Mark an enemy. After 4 s it takes the damage and loses again 50% of the balance it lost in that time, up to the maximum above.",
-   "home": "Force you spend on the target is stored and hits together with the needle.",
-   "when": "Use it before your strongest attacks on one enemy.",
-   "kind": "mark",
+   "verb": "pierce",
+   "does": "Shoot 3 needles of sword energy at the nearest enemies, attackers first. Interrupt on light enemies. All 3 hit the same enemy if it is alone.",
+   "home": "A needle that hits an attacker stores 1 Force.",
+   "when": "Use it on enemies far away and to stop an attack on you.",
+   "kind": "shot",
    "use": "tap",
-   "qi": 20,
+   "qi": 18,
    "time": 0.5,
    "hit": 0.2,
-   "reach": 3,
-   "damage": 16,
-   "poise": 56,
-   "asks": "work done on him in the four seconds",
-   "state": "Shaken",
+   "reach": 18,
+   "damage": 30,
+   "poise": 24,
+   "asks": "",
+   "state": "",
    "turns": [
     {
      "title": "Threaded Needle",
-     "does": "If the target dies or has to Kneel, the mark jumps to the nearest enemy."
+     "does": "Needles fly through the first enemy and hit everyone behind it."
     },
     {
      "title": "Waiting Needle",
-     "does": "The mark triggers when you deflect the target, within 10 s."
+     "does": "The needles stay in the enemy. Deflect it within 10 s and they explode, AoE 3 m."
     }
    ],
    "clips": 1,
    "work": "data",
-   "target": "Single target",
-   "area": "3 m range",
-   "per": "after 4 s"
+   "target": "Multi-target",
+   "area": "up to 3 enemies within 18 m",
+   "per": "if all 3 hit 1 enemy",
+   "hint": "3 needles, range 18 m"
   }
  ],
  "air": {
@@ -233,16 +239,17 @@
    "id": "intent",
    "title": "Sword Intent",
    "han": "劍意",
-   "does": "For 3 s everyone you look at is cut, and attackers are cut first. Then all cuts hit at once.",
-   "time": 3.0,
-   "damage": 220,
-   "poise": 152,
-   "silhouette": "One still man, sword sheathed, all grass bowing away from him.",
-   "clips": 1,
+   "does": "Dash through your enemies 9 times, attackers first. Everyone in your way is cut. Then you stop, and all cuts hit at once. Invincible.",
+   "time": 3.4,
+   "damage": 216,
+   "poise": 108,
+   "silhouette": "One man at nine places, the lines of his way still in the air, and then his back.",
+   "clips": 5,
    "work": "system",
    "target": "AoE",
-   "area": "everyone you look at",
-   "per": "after 3 s"
+   "area": "everyone within 14 m",
+   "per": "with 9 cuts",
+   "hint": "9 cuts through all enemies"
   },
   {
    "id": "wheel",
@@ -257,7 +264,8 @@
    "work": "system",
    "target": "AoE",
    "area": "10 m radius",
-   "per": ""
+   "per": "",
+   "hint": "Spin and throw all within 10 m"
   }
  ],
  "footwork": {
@@ -284,13 +292,13 @@
   {
    "with": "Burn",
    "title": "Wheel of Fire",
-   "does": "Cloud Hands catches fire from burning enemies and ground. Everything it fires applies Burn."
+   "does": "Embrace the Moon catches fire from burning enemies and ground. Everything it fires applies Burn."
   }
  ],
- "one": "1 heavy attack from a boss stores 3 Force, and Needle in Cotton repeats part of your best hit.",
- "many": "Opening the Gate brings enemies in one by one. Open Palm sends one of them into the others.",
+ "one": "Needle in Cotton stops its attacks from 18 m, and 1 heavy attack stores 3 Force.",
+ "many": "Cloud Hands brings all enemies together, so every cut hits all of them. Open Palm sends one of them into the others.",
  "weak": "Enemies who do not attack or delay their attacks, poison, and sound attacks.",
- "foe": "Rings around the master show the cuts they have deflected. At 3, their next palm applies a long Knockback. Stop at 2 and attack once the Force is used. Ignore their open guard 3 times to learn Opening the Gate.",
+ "foe": "Rings around the master show the cuts they have deflected. At 3, their next palm applies a long Knockback. Stop at 2 and attack once the Force is used. Deflect 3 of their needles to learn Needle in Cotton.",
  "calls": [
   "Intent",
   "Displace",
@@ -304,11 +312,11 @@
   "Nature",
   "Perceive"
  ],
- "clips_own": 16,
+ "clips_own": 18,
  "small": {
   "skills": [
    "release",
-   "door",
+   "cloud",
    "needle"
   ],
   "finisher": "intent"
@@ -324,6 +332,7 @@
   "The inner school masters movement by stillness: Huang Zongxi, epitaph for Wang Zhengnan: checked on Wikisource 2026-12-23",
   "Cloud Hands is a posture name in the old taijiquan lists: checked on Wikisource 2026-12-23",
   "Needle hidden in cotton, saying about taijiquan; the silk thread breaks when pulled too fast: unchecked",
-  "The sword of Wudang and its thirteen methods, among them stirring and drawing: twentieth-century manuals: unchecked"
+  "The sword of Wudang and its thirteen methods, among them stirring and drawing: twentieth-century manuals: unchecked",
+  "Embrace the Moon is a common posture name in Chinese sword forms: unchecked"
  ]
 }

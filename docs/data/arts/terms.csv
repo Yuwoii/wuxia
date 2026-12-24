@@ -34,5 +34,4 @@ Name,Kind,Means
 "Unseen","Defence","Enemies cannot see or target you until you strike"
 "Invincible","Defence","Nothing can hurt you"
 "Unstoppable","Defence","Hits still hurt, but cannot move or Interrupt you"
-"Hold","Input","Keep the key pressed. The skill goes off when you let go"
-"Recast","Input","Press the same key again"
+"Hold","Input","Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go"

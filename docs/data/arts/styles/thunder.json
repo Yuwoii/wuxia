@@ -51,7 +51,8 @@
    "work": "data",
    "target": "AoE",
    "area": "the marked spot",
-   "per": "after 1.2 s"
+   "per": "after 1.2 s",
+   "hint": "Lightning here in 1.2 s"
   },
   {
    "id": "paper",
@@ -85,24 +86,25 @@
    "work": "clips",
    "target": "Single target",
    "area": "3.5 m range",
-   "per": ""
+   "per": "",
+   "hint": "Next bolt jumps to it, 6 m"
   },
   {
    "id": "yustep",
    "title": "Seven Star Steps",
    "han": "七星步",
    "verb": "pace",
-   "does": "Dash and leave a star. Recast up to 2 times. Then lightning hits everyone on the line between the stars.",
+   "does": "3 Dashes in a row, each where you steer, and each leaves a star. Then lightning hits everyone on the lines between the stars.",
    "home": "A Dash that avoids an attack also triggers your stance.",
    "when": "Use it to run between several enemies.",
    "kind": "line",
-   "use": "again",
+   "use": "direction",
    "qi": 24,
    "time": 0.9,
    "hit": 1.3,
    "reach": 7,
-   "damage": 40,
-   "poise": 50,
+   "damage": 49,
+   "poise": 62,
    "asks": "foes between your stars",
    "state": "",
    "turns": [
@@ -119,7 +121,8 @@
    "work": "system",
    "target": "AoE",
    "area": "7 m line between the stars",
-   "per": ""
+   "per": "",
+   "hint": "3 Dashes, then lightning, 7 m"
   },
   {
    "id": "statute",
@@ -135,14 +138,14 @@
    "time": 0.35,
    "hit": 0.15,
    "reach": 3.5,
-   "damage": 6,
-   "poise": 48,
+   "damage": 7,
+   "poise": 54,
    "asks": "",
    "state": "Shaken",
    "turns": [
     {
      "title": "Hold the Storm",
-     "does": "The bolts wait up to 3 s. Recast for 0 qi to drop them together."
+     "does": "The bolts wait up to 3 s and drop together on the next enemy who attacks."
     },
     {
      "title": "Second Decree",
@@ -153,7 +156,8 @@
    "work": "system",
    "target": "AoE",
    "area": "3.5 m radius per bolt",
-   "per": ""
+   "per": "",
+   "hint": "All your bolts now, 3.5 m each"
   },
   {
    "id": "palm",
@@ -187,7 +191,8 @@
    "work": "data",
    "target": "Single target",
    "area": "10 m range",
-   "per": "with another bolt due"
+   "per": "with another bolt due",
+   "hint": "Bolt from your palm, 10 m"
   },
   {
    "id": "pool",
@@ -203,8 +208,8 @@
    "time": 0.6,
    "hit": 0.4,
    "reach": 5,
-   "damage": 40,
-   "poise": 22,
+   "damage": 45,
+   "poise": 26,
    "asks": "making them follow you out",
    "state": "",
    "turns": [
@@ -221,7 +226,8 @@
    "work": "system",
    "target": "AoE",
    "area": "5 m radius",
-   "per": "in 2 hits"
+   "per": "in 2 hits",
+   "hint": "5 m ring, hits who leaves"
   }
  ],
  "air": {
@@ -242,7 +248,8 @@
    "work": "system",
    "target": "AoE",
    "area": "your path of 7 steps",
-   "per": "in 7 bolts"
+   "per": "in 7 bolts",
+   "hint": "7 steps, then 7 bolts"
   },
   {
    "id": "nineheavens",
@@ -257,7 +264,8 @@
    "work": "system",
    "target": "Single target",
    "area": "the last enemy you hit",
-   "per": "after 3 s"
+   "per": "after 3 s",
+   "hint": "A sword falls after 3 s"
   }
  ],
  "footwork": {

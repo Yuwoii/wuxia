@@ -118,8 +118,7 @@ One word, one meaning, for people, beasts, bloodlines and items. The list is `to
 | **Invincible** | Nothing can hurt you. |
 | **Unstoppable** | Hits still hurt, but cannot move or Interrupt you. |
 | *Input* | |
-| **Hold** | Keep the key pressed. The skill goes off when you let go. |
-| **Recast** | Press the same key again. |
+| **Hold** | Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go. |
 <!-- /terms -->
 
 | Do not write | Write |

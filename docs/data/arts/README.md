@@ -6,7 +6,7 @@ Change a style there and export again. `tests/arts.test.ts` holds the limits. Sc
 | File | One row is |
 |---|---|
 | `styles.csv` | a style: a short history (`About`), door, rule, price, the two cuts of its own, what it does in the air, and the small build to make first. `GuessBoss`, `GuessBand`: time of the plain sword style ÷ its own, on paper. `GuessBand` is older than the last repairs |
-| `skills.csv` | a skill for 1, 2, 3. `AtHome` works only in its own stance. `Press`: tap, hold, again or direction. `Hit`: seconds until it lands. `Damage` and `Poise` are sums on one enemy, with `Asks` fulfilled. Every enemy hit takes all of it. `Target` (single target, multi-target, AoE), `Area` and `DamagePer` (when the sum is reached) are the labels a screen shows beside them, with 10 written as 1x. `TurnA`, `TurnB`: one is worn |
+| `skills.csv` | a skill for 1, 2, 3. `AtHome` works only in its own stance. `Hint`: the one line on the screen, with a number. `Press`: tap, hold or direction. Never a second press, and a hold needs no right moment to let go. `Hit`: seconds until it lands. `Damage` and `Poise` are sums on one enemy, with `Asks` fulfilled. Every enemy hit takes all of it. `Target` (single target, multi-target, AoE), `Area` and `DamagePer` (when the sum is reached) are the labels a screen shows beside them, with 10 written as 1x. `TurnA`, `TurnB`: one is worn |
 | `finishers.csv` | a finisher for T. It spends a full bar of Intent (100) |
 | `habits.csv` | `footwork` (only in its stance), `inner` (one is worn, in any stance), `whole` |
 | `meetings.csv` | a joint move. `With` is a style, or a state on the foe |

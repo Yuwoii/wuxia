@@ -5,7 +5,7 @@
  "hand": "strings",
  "about": "A hidden valley of musicians who kill with sound. They play for no patron and take few disciples. Travellers who hear a zither in the fog there turn back.",
  "answer": "Send sound waves ahead so 2 hit the attacker at once.",
- "rule": "Your cuts send out Waves that move as fast as you run. If 2 Waves hit an enemy at the same time, they deal balance damage and Interrupt light enemies.",
+ "rule": "Your cuts send out Waves that move as fast as you run. If 2 Waves hit an enemy within 0.5 s, they deal balance damage and Interrupt light enemies.",
  "price": "1 Wave alone deals little damage. Blocking lets 50% of the damage through.",
  "loop": "Send a Wave from 8 m away and dodge in beside it. Play again next to the enemy so both Waves hit at once, strike with the zither and get out.",
  "door": {
@@ -33,8 +33,8 @@
    "time": 0.36,
    "hit": 0.2,
    "reach": 12,
-   "damage": 14,
-   "poise": 32,
+   "damage": 16,
+   "poise": 38,
    "asks": "",
    "state": "",
    "turns": [
@@ -51,7 +51,8 @@
    "work": "data",
    "target": "AoE",
    "area": "12 m radius",
-   "per": ""
+   "per": "",
+   "hint": "Slow Wave, 12 m wide"
   },
   {
    "id": "silk",
@@ -67,8 +68,8 @@
    "time": 0.38,
    "hit": 0.15,
    "reach": 3.5,
-   "damage": 22,
-   "poise": 16,
+   "damage": 26,
+   "poise": 18,
    "asks": "numbers include one metre of Bleeding",
    "state": "Bleed",
    "turns": [
@@ -85,18 +86,19 @@
    "work": "clips",
    "target": "AoE",
    "area": "3.5 m radius",
-   "per": "with 1 m of Bleed"
+   "per": "with 1 m of Bleed",
+   "hint": "String hits all within 3.5 m"
   },
   {
    "id": "still",
    "title": "Silence the Strings",
    "han": "止弦",
    "verb": "hush",
-   "does": "Stop all your Waves for up to 3 s. Recast to release them.",
+   "does": "Stop all your Waves for up to 3 s. They move on when 2 of them can meet in an enemy.",
    "home": "You can send new Waves while the others are stopped.",
    "when": "Use it when your waves would arrive too early.",
    "kind": "self",
-   "use": "again",
+   "use": "tap",
    "qi": 12,
    "time": 0.25,
    "hit": 0.1,
@@ -119,7 +121,8 @@
    "work": "system",
    "target": "AoE",
    "area": "where 2 Waves meet",
-   "per": "when 2 Waves meet"
+   "per": "when 2 Waves meet",
+   "hint": "Stops your Waves up to 3 s"
   },
   {
    "id": "stone",
@@ -153,7 +156,8 @@
    "work": "data",
    "target": "Single target",
    "area": "6 m range",
-   "per": "over 6 Waves"
+   "per": "over 6 Waves",
+   "hint": "1 chime, 6 Waves"
   },
   {
    "id": "geese",
@@ -169,8 +173,8 @@
    "time": 0.5,
    "hit": 0.4,
    "reach": 8,
-   "damage": 20,
-   "poise": 38,
+   "damage": 24,
+   "poise": 46,
    "asks": "a ring in the air: without one you glide half as far",
    "state": "",
    "turns": [
@@ -187,7 +191,8 @@
    "work": "clips",
    "target": "Single target",
    "area": "8 m range",
-   "per": ""
+   "per": "",
+   "hint": "Dash 8 m and kick"
   },
   {
    "id": "slide",
@@ -203,8 +208,8 @@
    "time": 0.45,
    "hit": 0.22,
    "reach": 10,
-   "damage": 10,
-   "poise": 56,
+   "damage": 12,
+   "poise": 64,
    "asks": "",
    "state": "",
    "turns": [
@@ -221,7 +226,8 @@
    "work": "data",
    "target": "AoE",
    "area": "everyone hit by the Wave",
-   "per": ""
+   "per": "",
+   "hint": "Moves all hit by 3 m"
   }
  ],
  "air": {
@@ -242,7 +248,8 @@
    "work": "system",
    "target": "AoE",
    "area": "everyone on a string",
-   "per": "in 7 hits"
+   "per": "in 7 hits",
+   "hint": "7 strings Launch everyone"
   },
   {
    "id": "great",
@@ -257,7 +264,8 @@
    "work": "data",
    "target": "Single target",
    "area": "1 enemy",
-   "per": "with 12 Waves"
+   "per": "with 12 Waves",
+   "hint": "Your last 12 Waves return"
   }
  ],
  "footwork": {

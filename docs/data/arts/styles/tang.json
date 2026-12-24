@@ -33,8 +33,8 @@
    "time": 0.42,
    "hit": 0.14,
    "reach": 12,
-   "damage": 28,
-   "poise": 12,
+   "damage": 32,
+   "poise": 14,
    "asks": "Standing within 4 m, and his next blow",
    "state": "Venom",
    "turns": [
@@ -51,7 +51,8 @@
    "work": "data",
    "target": "Single target",
    "area": "12 m range",
-   "per": "in 5 hits, with the first Venom trigger"
+   "per": "in 5 hits, with the first Venom trigger",
+   "hint": "5 needles, 3 Venom up close"
   },
   {
    "id": "dust",
@@ -67,8 +68,8 @@
    "time": 0.35,
    "hit": 0.18,
    "reach": 9,
-   "damage": 24,
-   "poise": 16,
+   "damage": 27,
+   "poise": 18,
    "asks": "",
    "state": "Venom",
    "turns": [
@@ -85,7 +86,8 @@
    "work": "data",
    "target": "AoE",
    "area": "cloud, thrown up to 9 m",
-   "per": "with Venom, over 5 s"
+   "per": "with Venom, over 5 s",
+   "hint": "5 s cloud, White Venom, hides you"
   },
   {
    "id": "tomb",
@@ -119,7 +121,8 @@
    "work": "system",
    "target": "Single target",
    "area": "6 m range",
-   "per": "in 3 hits, with Venom"
+   "per": "in 3 hits, with Venom",
+   "hint": "Crossbow shoots attackers, 3 bolts"
   },
   {
    "id": "dip",
@@ -153,7 +156,8 @@
    "work": "data",
    "target": "Single target",
    "area": "your next 3 hits",
-   "per": "from the added Venom"
+   "per": "from the added Venom",
+   "hint": "Next 3 hits add Venom"
   },
   {
    "id": "shadow",
@@ -169,8 +173,8 @@
    "time": 0.45,
    "hit": 0.2,
    "reach": 10,
-   "damage": 25,
-   "poise": 20,
+   "damage": 30,
+   "poise": 24,
    "asks": "Five Venom already in him",
    "state": "Venom",
    "turns": [
@@ -187,15 +191,16 @@
    "work": "data",
    "target": "Single target + AoE",
    "area": "10 m range, then 3 m radius",
-   "per": "at 5 stacks of Venom"
+   "per": "at 5 stacks of Venom",
+   "hint": "Venom explodes, 3 m"
   },
   {
    "id": "bow",
    "title": "Bowing Crossbow",
    "han": "低頭弩",
    "verb": "bow",
-   "does": "Hold to bow, release to fire a bolt. Adds White Venom. Knockback, farther the closer the enemy is.",
-   "home": "Release at the last moment and the enemy's attack misses you.",
+   "does": "Hold to bow. After 0.5 s you fire a bolt. Adds White Venom. Knockback, farther the closer the enemy is.",
+   "home": "While you bow, swings miss you.",
    "when": "Use it on an enemy right in front of you when you need space.",
    "kind": "strike",
    "use": "hold",
@@ -203,14 +208,14 @@
    "time": 0.5,
    "hit": 0.18,
    "reach": 4,
-   "damage": 29,
-   "poise": 26,
+   "damage": 32,
+   "poise": 28,
    "asks": "Holding still in front of him",
    "state": "Venom",
    "turns": [
     {
      "title": "Deep Bow",
-     "does": "At full Hold the bolt becomes AoE and hits everyone in a line. No Knockback."
+     "does": "The bolt becomes AoE and hits everyone in a line. No Knockback."
     },
     {
      "title": "Venom Burst",
@@ -221,7 +226,8 @@
    "work": "clips",
    "target": "Single target",
    "area": "4 m range",
-   "per": ""
+   "per": "",
+   "hint": "Crossbow bolt with Knockback, 4 m"
   }
  ],
  "air": {
@@ -242,7 +248,8 @@
    "work": "system",
    "target": "AoE",
    "area": "everyone in front of you",
-   "per": ""
+   "per": "",
+   "hint": "Needles into everyone, 2 Interrupts"
   },
   {
    "id": "seven",
@@ -257,7 +264,8 @@
    "work": "data",
    "target": "Single target",
    "area": "1 marked enemy",
-   "per": "over 7 steps or attacks"
+   "per": "over 7 steps or attacks",
+   "hint": "Its next 7 steps hurt more"
   }
  ],
  "footwork": {

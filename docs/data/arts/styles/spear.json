@@ -33,8 +33,8 @@
    "time": 0.45,
    "hit": 0.2,
    "reach": 7,
-   "damage": 24,
-   "poise": 24,
+   "damage": 28,
+   "poise": 28,
    "asks": "the right distance: numbers are for the last metre",
    "state": "",
    "turns": [
@@ -51,24 +51,25 @@
    "work": "data",
    "target": "AoE",
    "area": "7 m line",
-   "per": "at the last metre"
+   "per": "at the last metre",
+   "hint": "Thrust through all within 7 m"
   },
   {
    "id": "circle",
    "title": "Coiling Dragon Circle",
    "han": "盤龍圈",
    "verb": "circle",
-   "does": "Push an enemy's attack aside so it misses. Recast within 1 s to thrust.",
+   "does": "Push an enemy's attack aside so it misses, then thrust.",
    "home": "Also works on an enemy your point has just stopped.",
    "when": "Use it when one enemy begins an attack.",
    "kind": "strike",
-   "use": "again",
+   "use": "tap",
    "qi": 14,
    "time": 0.5,
    "hit": 0.2,
    "reach": 4.5,
-   "damage": 20,
-   "poise": 34,
+   "damage": 24,
+   "poise": 40,
    "asks": "before the last third of his windup, later his next blow is wiped aside. No great foe twice running",
    "state": "",
    "turns": [
@@ -85,14 +86,15 @@
    "work": "clips",
    "target": "Single target",
    "area": "4.5 m range",
-   "per": ""
+   "per": "",
+   "hint": "Push 1 attack aside, then thrust"
   },
   {
    "id": "horse",
    "title": "Returning Horse Spear",
    "han": "回馬槍",
    "verb": "flee",
-   "does": "Hold to turn and run with the nearest enemy behind you. Release to thrust backward. An enemy who stands still takes 50% damage.",
+   "does": "Hold to turn and run with the nearest enemy behind you. You thrust backward once it is in reach. An enemy who stands still takes 50% damage.",
    "home": "Light enemies less than 2 m behind you Kneel.",
    "when": "Use it when you are crowded and need space.",
    "kind": "strike",
@@ -103,7 +105,7 @@
    "reach": 6,
    "damage": 40,
    "poise": 34,
-   "asks": "a foe who follows: a standing one takes half. A great foe follows only from his rest. Time counts the release",
+   "asks": "a foe who follows: a standing one takes half. A great foe follows only from his rest. Time counts the thrust",
    "state": "",
    "turns": [
     {
@@ -112,14 +114,15 @@
     },
     {
      "title": "Second Return",
-     "does": "If it hits, use it once more for 0 qi."
+     "does": "If it hits, the next use within 5 s costs 0 qi."
     }
    ],
    "clips": 2,
    "work": "clips",
    "target": "Single target",
    "area": "6 m range",
-   "per": "against an enemy who follows"
+   "per": "against an enemy who follows",
+   "hint": "Lure it, then thrust for 4x"
   },
   {
    "id": "load",
@@ -135,8 +138,8 @@
    "time": 0.65,
    "hit": 0.35,
    "reach": 3.5,
-   "damage": 28,
-   "poise": 48,
+   "damage": 33,
+   "poise": 56,
    "asks": "a light foe, or a great one to lever",
    "state": "",
    "turns": [
@@ -153,7 +156,8 @@
    "work": "clips",
    "target": "Single target",
    "area": "3.5 m range",
-   "per": ""
+   "per": "",
+   "hint": "Throw 1 enemy 6 m"
   },
   {
    "id": "punt",
@@ -169,8 +173,8 @@
    "time": 0.6,
    "hit": 0.45,
    "reach": 5,
-   "damage": 24,
-   "poise": 48,
+   "damage": 28,
+   "poise": 56,
    "asks": "",
    "state": "",
    "turns": [
@@ -187,7 +191,8 @@
    "work": "clips",
    "target": "Single target",
    "area": "5 m range",
-   "per": ""
+   "per": "",
+   "hint": "Leap over it, kick for 2.8x"
   },
   {
    "id": "broom",
@@ -203,8 +208,8 @@
    "time": 0.58,
    "hit": 0.3,
    "reach": 5,
-   "damage": 20,
-   "poise": 56,
+   "damage": 24,
+   "poise": 66,
    "asks": "",
    "state": "",
    "turns": [
@@ -221,7 +226,8 @@
    "work": "data",
    "target": "AoE",
    "area": "5 m radius",
-   "per": ""
+   "per": "",
+   "hint": "Knockdown all within 5 m"
   }
  ],
  "air": {
@@ -242,7 +248,8 @@
    "work": "clips",
    "target": "AoE",
    "area": "15 m line",
-   "per": ""
+   "per": "",
+   "hint": "Block 3 s, then thrust 15 m"
   },
   {
    "id": "third",
@@ -257,7 +264,8 @@
    "work": "system",
    "target": "Single target + AoE",
    "area": "the largest enemy, then everyone it hits",
-   "per": ""
+   "per": "",
+   "hint": "Throw the largest enemy, 1 boss too"
   }
  ],
  "footwork": {
