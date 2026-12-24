@@ -98,7 +98,7 @@ describe('the martial arts', () => {
   it('stays within the limits on paper against one boss', () => {
     for (const s of STYLES) {
       expect(s.boss, s.id).toBeGreaterThanOrEqual(0.9);
-      expect(s.boss, s.id).toBeLessThanOrEqual(1.25);
+      expect(s.boss, s.id).toBeLessThanOrEqual(1.2);
     }
   });
 });

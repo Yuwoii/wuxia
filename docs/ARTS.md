@@ -67,14 +67,14 @@ From tier 8 on a step may also buy a **meeting**, a named joint move of two styl
 1. **A clean answer.** Deflected, let past, fallen under, rung, stopped on the point, beaten back, cut first, struck on wood: all are one event, `Answered`. It pays Intent, qi, envy and the notes of Chime once in half a second, at the higher price. The heart demon learns from which kind you use most.
 2. **One order when a blow arrives:** safe, answered, bands, ledger, block, wet ink, health.
 3. **Calling a foe** works only while he rests. Two may wind up, the rest wait in a queue. Then he is deaf to calls until he has struck of his own will, eight seconds at least. A called blow pays little.
-4. **Turning a blow** works before 0.65 of its windup, or on the next one. No great foe is turned twice running, whichever skill does it. The last third never turns, so every blow stays readable.
+4. **Turning a blow** works before 0.65 of its windup, or on the next one. No elite has its attack redirected, delayed or interrupted twice in a row, whichever skill or bloodline does it. The last third never turns, so every blow stays readable.
 5. **Foes' marks on the ground lie on top** in a colour that nothing else has. At most twelve things of yours lie about, and the oldest fades.
 6. **Life as a price:** 1% of health buys 2 qi. Never paid from wet ink, never the last 5%.
 7. **States** on foes are one list for people and beasts: [`states.csv`](data/arts/states.csv).
 8. **Ink Shadow comes first** and is the same for all. Footwork changes the path and the pose, not that.
 9. *Free Sword Form* (`JOURNEY.md`) orders the five cuts of whatever stance is held. The ways for the five cuts, Ink Shadow and Guard stay at tiers 2, 4 and 8 for everybody. In the stance of Yong, *Unbroken Sword* keeps the sentence through a wound.
    Drunken Immortal Sect and Vajra Temple have no block and need their own version of the way of the guard. That is open.
-10. **Strength:** each style whole between 0.9 and 1.25 of the plain sword style, without birth or house. The strongest pair of style and fate at most 1.4.
+10. **Strength:** each style whole between 0.9 and 1.2 of the plain sword style, without birth or house. A bloodline gives at most 1.15, so the strongest pair stays under 1.4.
 
 ## Where it touches the rest
 
