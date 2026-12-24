@@ -176,8 +176,7 @@
       21
      ]
     ],
-    "metres": 7.721606050557085,
-    "line": "The dot falls like a boulder from a high peak."
+    "metres": 7.721606050557085
    },
    {
     "points": [
@@ -190,8 +189,7 @@
       30
      ]
     ],
-    "metres": 9.696452959716765,
-    "line": "The level stroke. Clouds gather in ranks for a thousand li."
+    "metres": 9.696452959716765
    },
    {
     "points": [
@@ -204,8 +202,7 @@
       83
      ]
     ],
-    "metres": 21.840000000000003,
-    "line": "The upright. The lake grows as still as a mirror."
+    "metres": 21.840000000000003
    },
    {
     "points": [
@@ -222,8 +219,7 @@
       83
      ]
     ],
-    "metres": 12.999423459837265,
-    "line": "The hook. Your sword cries out in its sheath."
+    "metres": 12.999423459837265
    },
    {
     "points": [
@@ -236,8 +232,7 @@
       47
      ]
     ],
-    "metres": 14.16838734648372,
-    "line": "The rising stroke. Ten thousand lamps flare up in the gorge."
+    "metres": 14.16838734648372
    },
    {
     "points": [
@@ -254,8 +249,7 @@
       88
      ]
     ],
-    "metres": 24.0205078907129,
-    "line": "The long sweep. The wind drives the last of the white from the sky."
+    "metres": 24.0205078907129
    },
    {
     "points": [
@@ -268,8 +262,7 @@
       51
      ]
     ],
-    "metres": 11.61662601618902,
-    "line": "The short sweep. Wild geese return to the south."
+    "metres": 11.61662601618902
    },
    {
     "points": [
@@ -286,75 +279,9 @@
       81
      ]
     ],
-    "metres": 21.14528485618775,
-    "line": "The last press. The mountain has its summit."
+    "metres": 21.14528485618775
    }
-  ],
-  "oldSelves": [
-   {
-    "boss": "abbot",
-    "line": "\"You have stained a perfect world.\"",
-    "helper": "Abbot Suchen steps between you. \"That was my sin. I will face it myself.\""
-   },
-   {
-    "boss": "lastlamp",
-    "line": "\"Let the lamps go out. Let everyone sleep.\"",
-    "helper": "Song Wan catches the pole. \"I have slept enough. Go home.\""
-   },
-   {
-    "boss": "copyist",
-    "line": "\"I know every move you have. You cannot win.\"",
-    "helper": "Mo Lin blocks the brush with his own. \"That was years ago. We have both learned new ones.\""
-   }
-  ],
-  "finished": {
-   "seal": "永",
-   "han": "畫成",
-   "title": "The picture is finished",
-   "text": "The mountain stands whole for the first time in seven hundred years. Down in the village, Aunt Qiu has lit the stove."
-  },
-  "dinner": [
-   {
-    "who": "Aunt Qiu",
-    "han": "邱嬸",
-    "line": "Sit down, all of you! Tonight nobody pays. Except for you, young hero. You still owe me three roof tiles."
-   },
-   {
-    "who": "Elder Wen",
-    "han": "文老",
-    "line": "I have set out a third cup this year. Suchen, you old fool, sit down and eat with us."
-   },
-   {
-    "who": "Abbot Suchen",
-    "han": "素塵上人",
-    "line": "Forty years without chilli. Aunt Qiu, please, a large spoonful."
-   },
-   {
-    "who": "Old Song",
-    "han": "宋掌燈",
-    "line": "My daughter slept until noon, so I lit all ten thousand lamps myself. My back is killing me. I have never been so happy."
-   },
-   {
-    "who": "Mo Lin",
-    "han": "莫臨",
-    "line": "I drew the noodles from memory, and made two mistakes. Master Lu says that it is my best picture."
-   },
-   {
-    "who": "Old Bao",
-    "han": "老鮑",
-    "line": "I rowed across the river and back tonight, just to look at the far bank."
-   },
-   {
-    "who": "Young Tao",
-    "han": "小陶",
-    "line": "I told you that you would owe me a big dinner. Pass the dumplings!"
-   }
-  ],
-  "last": {
-   "han": "無款",
-   "title": "Unsigned",
-   "text": "In the corner of the scroll there is one empty space, the size of a name. The painter never signed the work."
-  }
+  ]
  },
  "tuning": {
   "AIR": {

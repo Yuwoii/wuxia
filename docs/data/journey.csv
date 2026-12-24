@@ -4,9 +4,9 @@ gorge,3,2,Lantern Gorge,Lantern Gorge,Late autumn,,walk,must,75,valley,,Echo Ste
 inkstone,4,3,The Inkstone,The Inkstone,Winter solstice,,walk,must,75,gorge,,Wild Goose and First Line
 two_names,3,3,Two Names on a Door,Ferry Valley: Upper Ferry,"Turn of the year, sleet",carry,long,must,55,valley,,Iron Shoulder Charge
 high_water,4,4,High Water,Lantern Gorge,"First full moon of the year, night",ride,long,must,55,inkstone,fourth_bridge,Wave Breaking Strike
-sweepers,5,5,The Sweepers,Ferry Valley: the peak,"First days of summer, white noon",fill,short,must,25,,paper,Cleansing Shadow
+sweepers,5,5,The Sweepers,Ferry Valley: the peak,"First days of summer, white noon",clear,short,must,25,,white_scale,Cleansing Shadow
 nine_seals,6,5,Nine Seals,The Inkstone: the Academy,"Early summer, the high lake thaws last",get out from under,short,could,25,inkstone,,Binding Seal
-dark_night,7,7,A Dark Night,Lantern Gorge: inside the Unlit Tower,"Ghost Festival, no lamp lit",reveal,short,must,25,,soot,Lightless Step
-round_hills,8,6,The House That Holds,Round Hills,"Always the evening of the Dragon Boat festival",bind,long,should,70,fourth_bridge,glue,Soul Binding Rope
-own_line,9,8,His Own Line,The Inkstone: the ink stick,"White dew, first dawn",break your habit,short,must,25,,inkstone_gift,Free Sword Form
-ten_thousand,9,9,Ten Thousand Blows,The Fourth Bridge,"Autumn, one night",defend,short,should,25,soot;glue,,
+dark_night,7,7,A Dark Night,Lantern Gorge: inside the Unlit Tower,"Ghost Festival, no lamp lit",reveal,short,must,25,,lamp,Lightless Step
+round_hills,8,6,The House That Holds,Round Hills,"Always the evening of the Dragon Boat festival",bind,long,should,70,fourth_bridge,gate_stone,Soul Binding Rope
+own_line,9,8,His Own Line,The Inkstone: the Black Rock,"White dew, first dawn",break your habit,short,must,25,,true_page,Free Sword Form
+ten_thousand,9,9,Ten Thousand Blows,The Fourth Bridge,"Autumn, one night",defend,short,should,25,gate_stone,,
