@@ -99,7 +99,8 @@ flowchart TD
   V -->|"not yet"| N2["Change what bored them"] --> C
   V -->|yes| D["3d Refine the 3D models: swordsman, snake, bosses, foes"]
   V -->|yes| K["3d Start the snake at half a metre, with spell-like skills"]
-  K --> F["3e The next chapter, then the rest of the valley, with the return test"]
+  D --> F["3e The next chapter, then the rest of the valley, with the return test"]
+  K --> F
   F --> C4["4 The climb and who you are"]
   F --> B5["5 Beasts: more forms, more starters"]
   F --> R["6 Gorge, Inkstone, and a small ending: a whole game"]
