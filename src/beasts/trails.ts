@@ -127,23 +127,23 @@ export const TRAILS: Trail[] = [
 ];
 
 /** Qi of a starter's own three skills. */
-export const OWN_COST = [14, 24, 24] as const;
+export const OWN_COST = [12, 16, 24] as const;
 
 /** What each starter already can, from its first ranks on, so that every key does something from the start. Four steps open two twists for each. Written for the snake, the others follow when they are built. */
 export const OWN: Record<string, { skills: [string, string, string]; finisher: string; rules?: [string, string, string, string]; twists?: [string, string][] }> = {
   snake: {
-    skills: ['Venom Arrow', 'Iron Tail Sweep', 'Serpent Ring Trap'], finisher: 'Wild Cursive Serpent',
+    skills: ['Venom Arrow', 'Shadow Fang', 'Miasma'], finisher: 'Ten Thousand Snakes',
     rules: [
-      'Spit venom at an enemy to apply 2 Venom',
-      'Sweep your tail all around you. Light enemies take Knockback 4 m',
-      'Leave a ring for 8 s. When an enemy enters, it closes and applies 2 Coil to every enemy inside',
-      'Dash 25 m through all enemies. Apply 2 Coil to each, then Squeeze all at once',
+      'Spit venom at all enemies in a 12 m line. Apply 2 Venom to each',
+      'Blink behind the enemy with the most Venom within 10 m and bite. Each Venom on him adds 0.8x damage and is used up',
+      'Breathe a cloud for 6 s. It applies 1 Venom per second. For the first 3 s, nobody sees you while you are inside',
+      'Call snakes of qi from the ground in 3 waves. Each wave applies 1 Venom',
     ],
     twists: [
-      ['It leaves a pool, 2 m wide, for 6 s. Enemies who step in take 1 Venom', 'From your coiled guard it pierces all enemies in a line'],
-      ['Pull the enemies you hit 3 m', 'Sweep twice, front and back, for 60% damage each'],
-      ['The ring opens again and can close a second time', 'The ring stays for 8 s and applies 1 Coil to every enemy who leaves it'],
-      ['Dash a second time for 50% damage', 'Enemies still standing take 1 more Coil'],
+      ['It leaves a pool, 2 m wide, for 6 s. Enemies who step in take 1 Venom', 'Apply 3 Venom instead of 2'],
+      ['Enemies lose sight of you for 1 s', 'If the bite kills, it costs no qi'],
+      ['The cloud moves with you', 'The cloud reaches 5 m'],
+      ['Reaches 8 m', 'A 4th wave follows'],
     ],
   },
   fox: { skills: ['Foxfire', 'Stolen Face Art', 'Hundred Fox Cry'], finisher: 'Ghost Bride Procession' },

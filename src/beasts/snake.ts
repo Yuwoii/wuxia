@@ -6,10 +6,12 @@ import type { Form, Grade, Way } from './forms';
  */
 
 /** Metres from nose to tail at each stage. Length is a look, reach is a number: see BODY. */
-export const LENGTH = [6, 10, 10.5, 11, 12, 13.5, 15, 16.5, 18];
+export const LENGTH = [0.5, 3.6, 4, 5, 8, 10, 13, 16, 20];
+/** Metres at the levels 1 to 10 of tier 1. The shedding of the first run is at level 6. */
+export const YOUNG = [0.5, 0.7, 0.9, 1.2, 1.5, 2.2, 2.5, 2.8, 3.1, 3.4];
 
 /** What keeps a long snake playable. Metres. A coil lies on the enemy's body with his arms pinned: `coilRadius` plus half the thickness of the snake, so three coils of a python need 9.2 m. */
-export const BODY = { bones: 64, headRadius: 0.35, mostDrawnInFight: 10, coilRadius: 0.24, mostDrawnIndoors: 6, mostThick: 0.6, camera: 6.4, cameraPerMetre: 0.2, cameraMost: 8.5, cameraIndoors: 5, doorsAtLeast: 2, boneStretchWhileHolding: 1.33 };
+export const BODY = { bones: 64, headRadius: 0.35, mostDrawnInFight: 11, coilRadius: 0.24, mostDrawnIndoors: 6, mostThick: 0.6, camera: 6.4, cameraPerMetre: 0.2, cameraMost: 8.5, cameraIndoors: 5, doorsAtLeast: 2, boneStretchWhileHolding: 1.33 };
 
 /** What holds for every form, beside its own rule. */
 export const FORM_RULES = [
@@ -26,7 +28,7 @@ export const WAYS: Record<Way, { title: string; says: string; grows: string }> =
   venom: { title: 'Venom', says: 'Apply Venom, which deals damage each time the enemy attacks', grows: 'More actions set off Venom, and it spreads' },
   coil: { title: 'Coil', says: 'Hold an enemy and Squeeze him with one long press. In most forms each struggle adds 1 Coil', grows: 'You hold heavier enemies, and up to 4 at once' },
   shadow: { title: 'Shadow', says: 'Strike while Unseen to apply Coil or Venom at once', grows: 'More ways to become Unseen in a fight' },
-  water: { title: 'Water', says: 'Gain 2 m of length and 1 Coil while you touch water', grows: 'You make pools and rain yourself' },
+  water: { title: 'Water', says: 'Gain 30% length and 1 Coil while you touch water', grows: 'You make pools and rain yourself' },
 };
 
 type Row = [id: string, han: string, title: string, from: string, ways: string, grade: Grade, body: Form['body'], deed: string, look: string, rule: string, trait: string, price: string, line: string];
@@ -37,7 +39,7 @@ const STAGES: Row[][] = [
   // Tier 2
   [
     ['viper', '蝮', 'Pit Viper', 'hatchling', 'venom', 'common', 'skin', 'Kill 3 enemies with Venom from more than 5 m away', 'Short and thick, with an arrow-shaped head',
-      'Bite out of your coiled guard to apply 3 Venom. The stacks go off at the target\'s next move', 'First Fang: your first bite on each enemy applies 1 Venom in every form', 'You are 2 m shorter', 'It lies beside mountain paths and does not move for days. Woodcutters carry a cord to tie off the leg.'],
+      'Bite out of your coiled guard to apply 3 Venom. The stacks go off at the target\'s next move', 'First Fang: your first bite on each enemy applies 1 Venom in every form', 'You are 30% shorter', 'It lies beside mountain paths and does not move for days. Woodcutters carry a cord to tie off the leg.'],
     ['python', '蟒', 'Python', 'hatchling', 'coil', 'common', 'skin', 'Squeeze 3 enemies to death', 'Heavy and blunt, with a bronze net pattern',
       'Each struggle of a Coiled enemy adds 1 Coil instead of removing 1, up to 3. The third Coil shakes all enemies within 3 m', 'Crushing Grip: your Squeeze deals 1.5x damage to enemies below 30% health', 'Your dodge is 33% shorter', 'The king of snakes in the oldest dictionaries. A grown one can hold a buffalo until it stops breathing.'],
     ['grass', '草蛇', 'Grass Snake', 'hatchling', 'shadow', 'common', 'skin', 'Defeat 1 enemy who never saw you', 'Green and brown, slim and quick',
@@ -54,9 +56,9 @@ const STAGES: Row[][] = [
     ['whitepython', '白玉蟒', 'White Jade Python', 'python', 'coil', 'rare', 'skin', 'Let enemies hit the one you hold 5 times', 'White as jade, with dark eyes and a faint gold net',
       'Once per hold, catch an attack without taking damage and heal 2%. Your next Squeeze gives it back to all enemies within 3.5 m', 'Jade Calm: once per fight, a heavy attack does not break your Coil', 'Enemies see you from 50% farther away', 'A white python is said to guard a mountain\'s spirit veins. Hunters who wound one find no game for three years.'],
     ['watersnake', '碧水蛇', 'Azure Water Snake', 'python grass', 'water', 'common', 'skin', 'Strike 10 enemies while you touch water', 'Blue-grey and smooth, with a yellow belly',
-      'Spit a pool of water, 3 m wide. While you touch water, gain 2 m of length and 1 extra Coil', 'Water Born: water never slows you', 'On dry ground you can apply 1 Coil fewer', 'It lives where a river is deepest. A ferryman on the Xiang once caught one with his anchor, and his boat was dragged upstream for half a day.'],
+      'Spit a pool of water, 3 m wide. While you touch water, gain 30% length and 1 extra Coil', 'Water Born: water never slows you', 'On dry ground you can apply 1 Coil fewer', 'It lives where a river is deepest. A ferryman on the Xiang once caught one with his anchor, and his boat was dragged upstream for half a day.'],
     ['shadowsnake', '影蛇', 'Shadow Snake', 'grass', 'shadow', 'common', 'skin', 'Strike 10 enemies from behind', 'Long and grey, with a tail as black as ink',
-      'Stay within 2 m behind an enemy to become Unseen, without grass or standing still', 'Thin Shadow: the first arrow in each fight misses you', 'You have 20% less health', 'It is said to live in the shadows of men and to feed on their warmth. A general of Liang carried one for a whole winter and blamed the cold on his old wounds.'],
+      'When an enemy dies, the others lose sight of you for 2.5 s. Each pulse of your Squeeze applies 1 Venom', 'Thin Shadow: the first arrow in each fight misses you', 'You can apply only 2 Coil', 'It is said to live in the shadows of men and to feed on their warmth. A general of Liang carried one for a whole winter and blamed the cold on his old wounds.'],
   ],
   // Tier 5
   [
@@ -86,7 +88,7 @@ const STAGES: Row[][] = [
     ['nightsnake', '子夜蛇', 'Midnight Snake', 'bowshadow mistwinder blackli assassin', 'shadow', 'common', 'skin', 'Strike 30 enemies who have lost sight of you', 'Blue-black, without any shine',
       'Each second Unseen adds 1 Coil or 1 Venom to your next strike, up to 3. Also works on bosses', 'Night Hunter: enemies need 50% longer to notice you between dusk and dawn', 'You cannot be Unseen in lamplight', 'It leaves its hole at the third watch and is back before the first cock crows. Night watchmen walk in pairs because of it.'],
     ['river', '水虺', 'River Serpent', 'blackli hooktail mistwinder', 'water', 'rare', 'skin', 'Defeat a whole band without leaving the water, 3 times', 'Grey-green, with a wet mane and two bumps on the brow',
-      'While you touch water, take no damage from 1 attack every 10 s and apply 1 Coil to the attacker', 'River Guard: after you touch water, 1 attack deals no damage', 'On dry ground you are 2 m shorter', 'After five hundred years in the water a snake begins to grow a mane. The next flood may carry it to the sea.'],
+      'While you touch water, take no damage from 1 attack every 10 s and apply 1 Coil to the attacker', 'River Guard: after you touch water, 1 attack deals no damage', 'On dry ground you are 30% shorter', 'After five hundred years in the water a snake begins to grow a mane. The next flood may carry it to the sea.'],
     ['house', '護宅蛇', 'House Guardian Snake', 'yongzhou twoheads', 'coil venom', 'common', 'skin', 'Block 10 arrows with your coiled guard', 'Plain brown and well fed',
       'Lie in a ring for 0.5 s. The ring then moves with you for 8 s, stops missiles and applies 1 Coil to enemies who enter', 'Guarded Door: your coiled guard also stops missiles for allies behind you', 'Your bites deal 15% less damage outside the ring', 'It lives under the threshold and keeps thieves and spirits out. A family that kills it loses its fortune.'],
     ['feet', '四足蟒', 'Four-Legged Python', 'barrel twoheads', 'coil', 'rare', 'parts', 'Throw 5 different kinds of enemy against a wall or post', 'A great python with four short, clawed legs',
@@ -105,7 +107,7 @@ const STAGES: Row[][] = [
     ['swallower', '巴蛇', 'Elephant-Devouring Python', 'oxbinder feet', 'coil water', 'rare', 'parts', 'Kill 5 enemies as large as a seal bearer while you hold them', 'A jaw like a gate and a belly that bulges',
       'Keep Strike pressed in a Last Stroke to swallow a common enemy for up to 12 s. Let go to spit him out: Knockdown to him and whoever he hits', 'Devoured Life: a Last Stroke heals you 8%', 'While your belly is full you are 25% slower and cannot jump', 'The old books say it swallows an elephant and spits out the bones after three years. Those bones cure a sick heart.'],
     ['flood', '蛟', 'Flood Dragon', 'river', 'water coil', 'rare', 'parts', 'Swim the gorge river from end to end without leaving the water', 'Four short legs, a white throat and a mane of water',
-      'While you stand in a pool, your Coil reaches 4 m farther, and an arm of water holds 1 more enemy for 4 s', 'High Water: your pools are 2x as wide', 'On dry ground you are 3 m shorter', 'A snake that has cultivated for five hundred years. When it swims to the sea it brings floods, so villages hang a sword under their bridges.'],
+      'While you stand in a pool, your Coil reaches 4 m farther, and an arm of water holds 1 more enemy for 4 s', 'High Water: your pools are 2x as wide', 'On dry ground you are 30% shorter', 'A snake that has cultivated for five hundred years. When it swims to the sea it brings floods, so villages hang a sword under their bridges.'],
     ['nineheads', '九頭蛇', 'Nine-Headed Serpent', 'king house', 'venom coil', 'great', 'own', 'Defeat 3 enemies with Venom within 3 s', 'Nine necks rising from one body',
       'Bite 3 enemies at once. Coil 4 enemies at once. Venom spreads between all enemies you hold', 'Many Heads: every third bite strikes 2x', 'You can apply only 1 Coil to each enemy', 'It comes and goes like the wind and swallows men to feed its heart. The songs of the south warn travellers of it.'],
   ],
@@ -127,7 +129,7 @@ const STAGES: Row[][] = [
     ['longserpent', '長蛇', 'Ancient Long Serpent', 'hillgirdle horned marsh', 'coil water', 'common', 'skin', 'Coil 30 enemies who try to climb over your body', 'Bristles like a boar and a body without end',
       'Your body is a wall. Enemies who climb over it take 1 Coil', 'Serpent Wall: enemies walk around your body instead of over it for 3 s', 'You need 0.6 s to turn around', 'It has bristles like a boar and a voice like a watchman\'s clapper. Travellers have mistaken it for a city wall.'],
     ['ashline', '灰線蛇', 'Ashen Serpent', 'blackserpent moonless', 'shadow venom', 'common', 'skin', 'Trip 30 enemies who chase you across your own trail', 'As small as a hatchling, and pale as ash',
-      'Leave a line of ash for 10 s wherever you crawl. Enemies who cross it take Knockdown, each of them once', 'Tripping Line: your last dodge leaves a line that causes Knockdown, for 3 s', 'You are only 6 m long', 'After a thousand years some serpents grow small again and draw all their strength inward. One no longer than a boat is said to have cut a river fort in two.'],
+      'Leave a line of ash for 10 s wherever you crawl. Enemies who cross it take Knockdown, each of them once', 'Tripping Line: your last dodge leaves a line that causes Knockdown, for 3 s', 'You are 50% shorter', 'After a thousand years some serpents grow small again and draw all their strength inward. One no longer than a boat is said to have cut a river fort in two.'],
     ['dusk', '赤瞳蛇', 'Crimson Eye Serpent', 'blackserpent moonless marsh', 'venom shadow', 'rare', 'skin', 'Defeat the Last Lamplighter again with every lamp put out', 'Dark red, with heavy lids over its eyes',
       'Keep Guard pressed to close your eyes: enemies see only 3 m far, and each attack by an enemy triggers 2x as much Venom', 'Moment of Night: a last-moment dodge makes you Unseen for 2 s', 'With closed eyes you see only enemies who move', 'The blood of the Torch Dragon has woken in it. When it sleeps, the sun rises late over its valley.'],
     ['hornless', '螭', 'Hornless Dragon', 'horned hillgirdle', 'water coil', 'great', 'parts', 'In one storm, deflect 3 lightning bolts without leaving the water', 'Yellow, with a broad head and no horns',

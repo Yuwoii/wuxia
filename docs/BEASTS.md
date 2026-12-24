@@ -1,8 +1,8 @@
 # The beast path
 
 *Fourth draft, 2026-12-23: the snake now grows in small steps, and stronger forms are harder to get, as phish asked. All names and texts for the player were written again after [`WRITING.md`](WRITING.md). The papers still use the older names. For the Unreal game, solo first. Nothing of it is built or played: numbers come from arithmetic and bots.
-**The snake has 44 forms, eight of them are promised first.** Fox, tiger, spider and bird still have the 15 of the draft before, all equally strong, and get the snake's steps when their turn comes. See [What it costs](#what-it-costs).
-Everything is also in [`data/beasts`](data/beasts/README.md). The papers in [`beasts/papers`](beasts/papers) are older than this page. The snake for the proof: [`SNAKE_PROOF`](beasts/SNAKE_PROOF.md). Next for Unreal, as briefs: [`IRON_HOOK`](beasts/IRON_HOOK.md), [`TWO_HEADS`](beasts/TWO_HEADS.md), [`SNAKE_BLOOD`](beasts/SNAKE_BLOOD.md).*
+**The snake has 44 forms, thirteen of them are worth building for the story.** Fox, tiger, spider and bird still have the 15 of the draft before, all equally strong, and get the snake's steps when their turn comes. See [What it costs](#what-it-costs).
+Everything is also in [`data/beasts`](data/beasts/README.md). The papers in [`beasts/papers`](beasts/papers) are older than this page. The snake for the proof: [`SNAKE_PROOF`](beasts/SNAKE_PROOF.md). **What is built, and in which order: [`SNAKE_PATH`](beasts/SNAKE_PATH.md).** Briefs for Unreal: [`SMALL_SNAKE`](beasts/SMALL_SNAKE.md), [`IRON_HOOK`](beasts/IRON_HOOK.md), [`TWO_HEADS`](beasts/TWO_HEADS.md), [`SNAKE_BLOOD`](beasts/SNAKE_BLOOD.md).*
 
 phish: "a monster path where you can be a monster like a snake with a different leveling path where the monster evolves at certain levels and conditions with lots of evolution options and monster specific traits
 and skills ... different beast option starters that could all evolve in different directions depending on the conditions met". And later: "evolution from base snake to smth like shadow snake assasin viper, different color python like black or white, and you ned to fulfill certain conditions for each evolution
@@ -210,13 +210,13 @@ Its body follows the exact path of its head, so everything it does is a line rou
 | **Venom** | Apply Venom, which deals damage each time the enemy attacks | More actions set off Venom, and it spreads |
 | **Coil** | Hold an enemy and Squeeze him with one long press. In most forms each struggle adds 1 Coil | You hold heavier enemies, and up to 4 at once |
 | **Shadow** | Strike while Unseen to apply Coil or Venom at once | More ways to become Unseen in a fight |
-| **Water** | Gain 2 m of length and 1 Coil while you touch water | You make pools and rain yourself |
+| **Water** | Gain 30% length and 1 Coil while you touch water | You make pools and rain yourself |
 
 **Tier 2**, after about 15 minutes
 
 | Form | From | Grade | Condition | New in the hand | Weakness |
 |---|---|---|---|---|---|
-| **Pit Viper** | Hatchling Snake | common | Kill 3 enemies with Venom from more than 5 m away | Bite out of your coiled guard to apply **3 Venom**. The stacks go off at the target's next move<br>Bite: **Single target**, 3.2 m range. **Damage 0.8x**. **Balance damage 0.8x** | You are **2 m** shorter |
+| **Pit Viper** | Hatchling Snake | common | Kill 3 enemies with Venom from more than 5 m away | Bite out of your coiled guard to apply **3 Venom**. The stacks go off at the target's next move<br>Bite: **Single target**, 3.2 m range. **Damage 0.8x**. **Balance damage 0.8x** | You are **30%** shorter |
 | **Python** | Hatchling Snake | common | Squeeze 3 enemies to death | Each struggle of a Coiled enemy adds **1 Coil** instead of removing 1, up to 3. The third **Coil** shakes all enemies within **3 m**<br>Squeeze: **Single target**, the enemy you hold. **Damage 3.6x** (per second with 3 Coil). Third Coil: **AoE**, 3 m radius. **Balance damage 2x** | Your dodge is **33%** shorter |
 | **Grass Snake** | Hatchling Snake | common | Defeat 1 enemy who never saw you | Lie still for **0.5 s** in grass or shadow to become **Unseen**, even in a fight. A strike while **Unseen** applies **1 Coil** | Your bites apply no **Venom** |
 
@@ -228,8 +228,8 @@ Its body follows the exact path of its head, so everything it does is a line rou
 | **Green Bamboo Viper** | Pit Viper, Grass Snake | rare | Strike 5 enemies from a bamboo or post before they see you | Strike from a bamboo or post with **2 m** more reach, apply **2 Venom**, then **Leap** back up. Kills with this strike make no sound<br>Bite: **Single target**, 5.2 m range, from above. **Damage 0.8x**. **Balance damage 0.8x** | Your bites deal **25%** less damage on open ground |
 | **Black Iron Python** | Python | common | Hold enemies in your Coil for 30 s in total | Move at **4 m**/s with the enemy you hold and run him into the others. He takes **50% damage** from your **Squeeze** while you move<br>Drag: **Multi-target**, enemies the held one hits. **Damage 0.6x**. **Balance damage 2.4x** | You sprint **20%** slower |
 | **White Jade Python** | Python | rare | Let enemies hit the one you hold 5 times | Once per hold, catch an attack without taking damage and heal **2%**. Your next **Squeeze** gives it back to all enemies within **3.5 m**<br>Returned Attack: **AoE**, 3.5 m radius. 50% of the damage of the attack you caught | Enemies see you from **50%** farther away |
-| **Azure Water Snake** | Python, Grass Snake | common | Strike 10 enemies while you touch water | Spit a pool of water, **3 m** wide. While you touch water, gain **2 m** of length and 1 extra **Coil** | On dry ground you can apply **1 Coil** fewer |
-| **Shadow Snake** | Grass Snake | common | Strike 10 enemies from behind | Stay within **2 m** behind an enemy to become **Unseen**, without grass or standing still | You have **20%** less health |
+| **Azure Water Snake** | Python, Grass Snake | common | Strike 10 enemies while you touch water | Spit a pool of water, **3 m** wide. While you touch water, gain **30%** length and 1 extra **Coil** | On dry ground you can apply **1 Coil** fewer |
+| **Shadow Snake** | Grass Snake | common | Strike 10 enemies from behind | When an enemy dies, the others lose sight of you for **2.5 s**. Each pulse of your **Squeeze** applies **1 Venom** | You can apply only **2 Coil** |
 
 **Tier 5**, after about 4 hours
 
@@ -251,7 +251,7 @@ Its body follows the exact path of its head, so everything it does is a line rou
 | **King Cobra** | Silver-Banded Snake, Assassin Viper | common | Kill 25 enemies with Venom | When an enemy with **Venom** dies, his remaining stacks move to the nearest enemy within **6 m**<br>Venom: **Single target**, 6 m range. Moves the remaining stacks | Your neck takes **25%** more damage |
 | **Iron Chain Python** | Thousand-Pound Python, Iron Hook Snake | common | Hold heavy enemies for 60 s in total | **Coil** heavy enemies like light ones. Each heavy attack of a Coiled enemy adds **1 Coil** and Delays his next attack by **0.5 s** | Wide sweeps deal full damage to your whole body |
 | **Midnight Snake** | Phantom Snake, Soaring Serpent, Black Rain Serpent, Assassin Viper | common | Strike 30 enemies who have lost sight of you | Each second **Unseen** adds **1 Coil** or **1 Venom** to your next strike, up to 3. Also works on bosses | You cannot be **Unseen** in lamplight |
-| **River Serpent** | Black Rain Serpent, Iron Hook Snake, Soaring Serpent | rare | Defeat a whole band without leaving the water, 3 times | While you touch water, take no damage from 1 attack every **10 s** and apply **1 Coil** to the attacker | On dry ground you are **2 m** shorter |
+| **River Serpent** | Black Rain Serpent, Iron Hook Snake, Soaring Serpent | rare | Defeat a whole band without leaving the water, 3 times | While you touch water, take no damage from 1 attack every **10 s** and apply **1 Coil** to the attacker | On dry ground you are **30%** shorter |
 | **House Guardian Snake** | Silver-Banded Snake, Two-Headed Snake | common | Block 10 arrows with your coiled guard | Lie in a ring for **0.5 s**. The ring then moves with you for **8 s**, stops missiles and applies **1 Coil** to enemies who enter<br>Ring: **AoE**, 3 m radius. 1 Coil | Your bites deal **15%** less damage outside the ring |
 | **Four-Legged Python** | Thousand-Pound Python, Two-Headed Snake | rare | Throw 5 different kinds of enemy against a wall or post | Run up walls while you hold an enemy, **up to 8 m** high. Let go to drop him: **Knockdown**<br>Drop: **Single target**, the enemy you hold. **Damage 0.6x**. **Balance damage 0.5x** (per metre, up to 8 m) | Each **Coil** takes **0.8 s** instead of **0.45 s** |
 | **Red Thread Snake** | Phantom Snake, Assassin Viper | great | Defeat 3 bands in a row without any enemy seeing another fall | Dodge into an enemy to hide in his sleeve, **Unseen**, for **up to 2 s**. Leave it behind any enemy he passes within **2 m** | While you hide, attacks that hit him also hit you |
@@ -264,7 +264,7 @@ Its body follows the exact path of its head, so everything it does is a line rou
 | **Thousand-Skin Python** | Iron Chain Python, River Serpent, House Guardian Snake, Four-Legged Python | common | Throw 25 enemies you hold into other enemies | Let go of an enemy to leave your skin on him. It keeps your **Coil** and your **Squeeze** going for **4 s**<br>Squeeze: **Single target**, the enemy you hold. **Damage 1.8x** (per second with 2 Coil, 1x with 1 Coil) | You take **25%** more damage until the skin is gone |
 | **Lamp-Devouring Serpent** | Midnight Snake, Red Thread Snake | rare | Put out 12 lamps and defeat an enemy in each dark place | When an enemy dies, darkness covers **7 m** around him for **3 s**. You are **Unseen** inside it<br>Darkness: **AoE**, 7 m radius. No damage | You cannot be **Unseen** for **5 s** after eating a lamp |
 | **Elephant-Devouring Python** | Iron Chain Python, Four-Legged Python | rare | Kill 5 enemies as large as a seal bearer while you hold them | Keep Strike pressed in a Last Stroke to swallow a common enemy for **up to 12 s**. Let go to spit him out: **Knockdown** to him and whoever he hits<br>Spit: **Single target**, 10 m range. **Damage 3x**. **Balance damage 3x** | While your belly is full you are **25%** slower and cannot jump |
-| **Flood Dragon** | River Serpent | rare | Swim the gorge river from end to end without leaving the water | While you stand in a pool, your **Coil** reaches **4 m** farther, and an arm of water holds 1 more enemy for **4 s** | On dry ground you are **3 m** shorter |
+| **Flood Dragon** | River Serpent | rare | Swim the gorge river from end to end without leaving the water | While you stand in a pool, your **Coil** reaches **4 m** farther, and an arm of water holds 1 more enemy for **4 s** | On dry ground you are **30%** shorter |
 | **Nine-Headed Serpent** | King Cobra, House Guardian Snake | great | Defeat 3 enemies with Venom within 3 s | Bite **3 enemies** at once. **Coil 4** enemies at once. **Venom** spreads between all enemies you hold<br>Bite: **Multi-target**, 3.2 m range, 3 enemies. **Damage 0.8x**. **Balance damage 0.8x** | You can apply only **1 Coil** to each enemy |
 
 **Tier 12**, after about 25 hours
@@ -282,7 +282,7 @@ Its body follows the exact path of its head, so everything it does is a line rou
 | Form | From | Grade | Condition | New in the hand | Weakness |
 |---|---|---|---|---|---|
 | **Ancient Long Serpent** | Mountain-Coiling Python, Horned Flood Dragon, Poison Marsh Serpent | common | Coil 30 enemies who try to climb over your body | Your body is a wall. Enemies who climb over it take **1 Coil** | You need **0.6 s** to turn around |
-| **Ashen Serpent** | Mystic Black Serpent, Moonless Viper | common | Trip 30 enemies who chase you across your own trail | Leave a line of ash for **10 s** wherever you crawl. Enemies who cross it take **Knockdown**, each of them once<br>Ash Line: **AoE**, along the line. **AoE damage 1.4x**. **Balance damage 2x** | You are only **6 m** long |
+| **Ashen Serpent** | Mystic Black Serpent, Moonless Viper | common | Trip 30 enemies who chase you across your own trail | Leave a line of ash for **10 s** wherever you crawl. Enemies who cross it take **Knockdown**, each of them once<br>Ash Line: **AoE**, along the line. **AoE damage 1.4x**. **Balance damage 2x** | You are **50%** shorter |
 | **Crimson Eye Serpent** | Mystic Black Serpent, Moonless Viper, Poison Marsh Serpent | rare | Defeat the Last Lamplighter again with every lamp put out | Keep Guard pressed to close your eyes: enemies see only **3 m** far, and each attack by an enemy triggers **2x** as much **Venom** | With closed eyes you see only enemies who move |
 | **Hornless Dragon** | Horned Flood Dragon, Mountain-Coiling Python | great | In one storm, deflect 3 lightning bolts without leaving the water | Rain counts as water. Swim through it, **up to 30 m** high | Without rain, or under a roof, you cannot fly |
 
@@ -303,7 +303,7 @@ Five of 864 ways through:
 - **The poisoner:** Pit Viper → Five-Step Viper → Silver-Banded Snake → King Cobra → Nine-Headed Serpent → Poison Marsh Serpent → Crimson Eye Serpent → Torch Dragon
 - **The white one:** Python → White Jade Python → Two-Headed Snake → Four-Legged Python → Thousand-Skin Python → Horned Flood Dragon → Hornless Dragon → True Dragon
 
-**A long body** ([`rules.json`](data/beasts/rules.json), `snakeBody`). It grows from 6 to 18 m, but length is a look and reach is a number: in a fight at most 10 m is drawn and the rest fades out. Full length is for travel, shrines and the shedding.
+**A long body** ([`rules.json`](data/beasts/rules.json), `snakeBody`). It grows from 0.5 to 20 m and passes 8 m at tier 7, but length is a look and reach is a number: in a fight at most 11 m is drawn and the rest fades out. Full length is for travel, shrines and the shedding.
 
 *The other four, as drafted before. Bodies II to V open at tiers 2, 5, 9 and 15.*
 
@@ -542,7 +542,7 @@ Those four and the snake's own take 44 steps, and the ending comes after 40. Unt
 | 12 | Tiers 7 and 9 along the two ways that are loved most, the small ending | |
 | 13 | Fox to its second body, tiger to its second body. Then on with the one that plays better | |
 
-**The honest promise:** eight snakes first, then the snake to tier 5 with 18 forms, then on to the ending along the ways that are fun. Tiers 12 to 18, and the other starters beyond their first two bodies, are a store of ideas until then.
+**The honest promise** (older than [`SNAKE_PATH`](beasts/SNAKE_PATH.md), which counts): eight snakes first, then the snake to tier 5 with 18 forms, then on to the ending along the ways that are fun. Tiers 12 to 18, and the other starters beyond their first two bodies, are a store of ideas until then.
 Fox and tiger may share a four-legged skeleton and its walking, not their attacks. The bird comes last: five own bodies, its own camera, and foes that answer it.
 **Cut first:** Nine-Headed Serpent, Red Thread Snake, Four-Legged Python, Earth-Coiling Python, Thousand-Faced Serpent, crossed trails, Crane, Quill Boar, Cicada and Ant, the cicada change, the trait of choice, late bodies of the later starters. **Never cut:** the questions after steps 3 and 4, the calls, conditions that are always shown, old skins.
 

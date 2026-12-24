@@ -29,7 +29,7 @@
  "snakeBody": {
   "bones": 64,
   "headRadius": 0.35,
-  "mostDrawnInFight": 10,
+  "mostDrawnInFight": 11,
   "coilRadius": 0.24,
   "mostDrawnIndoors": 6,
   "mostThick": 0.6,

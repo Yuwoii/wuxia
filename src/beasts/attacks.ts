@@ -85,7 +85,7 @@ const SKILL_ATTACKS: Record<string, Attack[]> = {
   blackpython1: [hit('', 'AoE', '7.5 m line, 3 m wide', 38, 44)], blackpython2: [hit('', 'AoE', '4 m radius', 24, 26)], blackpython3: [hit('', 'AoE', '11 m line', 20, 0, '4x if a wall is in the way')], blackpython4: [hit('', 'AoE', '5.5 m radius', 120, 160)],
   whitepython1: [hit('', 'Multi-target', '4 enemies', 26, 0, 'a lone enemy is hit 2 times')], whitepython2: [hit('', 'Single target', 'the attacker', 0, 55, 'plus 2x the damage of his attack, 3 attacks')], whitepython3: [hit('', 'AoE', '3 m radius', 20, 0, 'when the skin bursts')],
   whitepython4: [hit('', 'Multi-target', '5 enemies', 46, 0, 'per enemy, half to those beside them. A lone enemy is hit 3 times')],
-  snakeOwn1: [hit('', 'Single target', '12 m range', 14, 0)], snakeOwn2: [hit('', 'AoE', '4.2 m radius', 28, 50)], snakeOwn3: [hit('', 'AoE', '1.5 m radius', 18, 20)], snakeOwn4: [hit('', 'AoE', '25 m line', 220, 160)],
+  snakeOwn1: [hit('', 'Multi-target', '12 m line', 14, 12)], snakeOwn2: [hit('', 'Single target', '10 m range', 20, 20)], snakeOwn3: [hit('', 'AoE', '3.5 m radius', 9, 6, 'per second')], snakeOwn4: [hit('', 'AoE', '6 m radius', 60, 72, '3 waves of 2x')],
 };
 
 export const formAttacks = (id: string): Attack[] => {
