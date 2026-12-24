@@ -70,7 +70,7 @@
      "does": "Your cuts chill. 50 chill: 50% slower. 100 chill: frozen, Stun 1.3 s. A skill, a deflect or a Last Stroke releases your own cold around you.",
      "hits": "AoE",
      "area": "4.5 m radius",
-     "damage": 27,
+     "damage": 45,
      "balance": 0,
      "numbers": {
       "chill_common": 26,
@@ -82,7 +82,7 @@
       "frozen_s": 1.3,
       "elite_frozen_balance": 40,
       "least_release": 20,
-      "damage_per_cold": 0.27,
+      "damage_per_cold": 0.45,
       "great_from": 80,
       "great_factor": 1.4,
       "self_frozen_s": 0.8,
@@ -274,7 +274,7 @@
    "standard": true,
    "asks": "Get hurt, then attack",
    "about": "They say the first of this line swallowed a pill meant for an immortal and burned for seven days. His descendants bleed light. Physicians hate to treat them, because medicine hardly works.",
-   "price": "Herbs heal you for 60%. A second wound puts out the glow of the first.",
+   "price": "Herbs heal you for 50%. A second wound puts out the glow of the first.",
    "look": [
     "The edges of your wounds shine as if there were a lamp inside.",
     "When you are hurt, light shows through your whole body and the bones stand dark in it.",
@@ -286,16 +286,16 @@
      "kind": "awakening",
      "title": "Undying Sun Art",
      "han": "不滅陽訣",
-     "does": "35% of a wound glows for 5 s. Each cut that lands heals up to 4% health from the glow. After 5 s the rest is lost.",
+     "does": "60% of a wound glows on your health bar for 5 s. Each cut that lands heals up to 8% health from it. After 5 s the rest is lost.",
      "hits": "",
      "area": "",
      "damage": 0,
      "balance": 0,
      "numbers": {
-      "glow": 0.35,
+      "glow": 0.6,
       "glow_s": 5,
-      "heal_per_cut": 0.04,
-      "herbs": 0.6
+      "heal_per_cut": 0.08,
+      "herbs": 0.5
      }
     },
     {
@@ -305,19 +305,19 @@
       {
        "title": "Setting Sun Breath",
        "han": "夕陽息",
-       "does": "Glows for 9 s. Each cut heals up to 2%.",
+       "does": "Glows for 9 s. Each cut heals up to 4%.",
        "numbers": {
         "glow_s": 9,
-        "heal_per_cut": 0.02
+        "heal_per_cut": 0.04
        }
       },
       {
        "title": "Rising Sun Breath",
        "han": "朝陽息",
-       "does": "Glows for 3 s. Each cut heals up to 8%.",
+       "does": "Glows for 3 s. Each cut heals up to 16%.",
        "numbers": {
         "glow_s": 3,
-        "heal_per_cut": 0.08
+        "heal_per_cut": 0.16
        }
       }
      ],
@@ -494,19 +494,19 @@
      "kind": "awakening",
      "title": "Five Notes of Heaven",
      "han": "天音五響",
-     "does": "Each deflect or last-moment dodge adds 1 note, up to 5. A skill or a Last Stroke plays them all. The nearest enemy takes full damage, others 50%.",
+     "does": "Each deflect or last-moment dodge adds 1 note, up to 5. Cut 5, a skill or a Last Stroke plays them all. The nearest enemy takes full damage, others 50%.",
      "hits": "AoE",
      "area": "7 m radius",
-     "damage": 70,
+     "damage": 85,
      "balance": 25,
      "numbers": {
       "notes_most": 5,
       "fade_s": 12,
-      "damage_1": 10,
-      "damage_2": 22,
-      "damage_3": 36,
-      "damage_4": 52,
-      "damage_5": 70,
+      "damage_1": 20,
+      "damage_2": 36,
+      "damage_3": 52,
+      "damage_4": 68,
+      "damage_5": 85,
       "balance_per_note": 5,
       "others": 0.5
      }
@@ -542,7 +542,7 @@
      "does": "Deflect or dodge within 3 s after playing: the same notes sound again at 50% damage. Once each time you play.",
      "hits": "AoE",
      "area": "7 m radius",
-     "damage": 35,
+     "damage": 42,
      "balance": 12,
      "numbers": {
       "within_s": 3,
@@ -669,7 +669,7 @@
      "does": "Once per fight, a Last Stroke with 5 notes hangs sixteen stones in the sky. For 8 s each deflect or dodge plays your notes at 50% damage without using them.",
      "hits": "AoE",
      "area": "12 m radius",
-     "damage": 35,
+     "damage": 42,
      "balance": 12,
      "numbers": {
       "lasts_s": 8,
@@ -690,7 +690,7 @@
    "standard": true,
    "asks": "Dodge late",
    "about": "An ancestor cut off his own shadow to escape a ghost, and it followed him home as a servant. The family keeps no mirrors. On moonless nights their shadows walk about the house.",
-   "price": "A shadow holds 5% of your health for 5 s. Walk through it to take that back. If an enemy strikes it, the health is lost.",
+   "price": "While a shadow stands, your own cuts deal 15% less damage.",
    "look": [
     "Your shadow is too dark and moves a moment after you.",
     "Black fingertips. Your shadow turns its head by itself.",
@@ -702,17 +702,15 @@
      "kind": "awakening",
      "title": "Shadow Splitting Art",
      "han": "分影術",
-     "does": "Dodge an attack to leave a shadow that makes 2 cuts at 35% damage. Dodge at the last moment and it finishes your whole combo.",
+     "does": "Dodge an attack to leave a shadow that makes 3 cuts at 60% damage. Dodge at the last moment and it finishes your whole combo.",
      "hits": "AoE",
      "area": "4 m radius",
-     "damage": 4,
-     "balance": 4,
+     "damage": 6,
+     "balance": 6,
      "numbers": {
       "lasts_s": 5,
-      "holds": 0.05,
-      "cuts": 2,
-      "share": 0.35,
-      "none_below_health": 0.2,
+      "cuts": 3,
+      "share": 0.6,
       "again_s": 2.5
      }
     },
@@ -732,7 +730,7 @@
        "does": "Becomes Single target: the shadow follows the attacker up to 8 m, 75% damage.",
        "numbers": {
         "reach_m": 8,
-        "share": 0.26
+        "share": 0.45
        }
       }
      ],
@@ -743,7 +741,7 @@
      "kind": "awakening",
      "title": "Shadow Returning Slash",
      "han": "歸影斬",
-     "does": "Walk through your shadow while it still attacks. Your next cut deals 50% of the damage of all cuts it had left.",
+     "does": "Use a skill while your shadow stands: it leaps to your target and deals 50% of the damage of all cuts it had left.",
      "hits": "Single target",
      "area": "3 m range",
      "damage": 34,
@@ -786,7 +784,7 @@
      "kind": "awakening",
      "title": "Shadow Devours Its Master",
      "han": "影噬其主",
-     "does": "Enemies mistake your shadow for you. Whoever strikes it takes the damage of its own attack. Cut that enemy within 3 s to get your 5% health back.",
+     "does": "Enemies mistake your shadow for you. Whoever strikes it takes the damage of its own attack.",
      "hits": "Single target",
      "area": "",
      "damage": 60,
@@ -835,8 +833,7 @@
      "damage": 12,
      "balance": 12,
      "numbers": {
-      "shadows": 2,
-      "holds_each": 0.05
+      "shadows": 2
      },
      "sight": "A hall of portraits cut out of their frames.",
      "burden": "For 3 fights your shadows do not attack. They follow you and take 3% health when they reach you.",
@@ -849,9 +846,9 @@
       {
        "title": "Swallow Shadows",
        "han": "燕影",
-       "does": "Shadows hold only 2.5% health each.",
+       "does": "Each shadow makes 2 more cuts.",
        "numbers": {
-        "holds": 0.025
+        "cuts": 2
        }
       },
       {
@@ -892,7 +889,7 @@
    "han": "潛龍之體",
    "wave": 1,
    "standard": true,
-   "asks": "Leave one enemy alone",
+   "asks": "Change your target often",
    "about": "No ancestor worth a story. Farmers, porters, a cook. Masters look at such a child once and send it home. The old saying calls them hidden dragons, and enemies learn why too late.",
    "price": "No bonus on an enemy you attack without pause.",
    "look": [
@@ -906,10 +903,10 @@
      "kind": "awakening",
      "title": "Breath Concealing Sword",
      "han": "斂息劍",
-     "does": "An enemy you have not hit for 2.5 s forgets you. Your next cut on it is a hidden cut.",
+     "does": "Your first cut on an enemy is a hidden cut: 3x damage. An enemy you have not hit for 2.5 s forgets you: the next cut is hidden again.",
      "hits": "Single target",
      "area": "",
-     "damage": 8,
+     "damage": 20,
      "balance": 24,
      "numbers": {
       "wait_s": 2.5,
@@ -986,7 +983,7 @@
      "does": "A ghost you once helped cuts together with each hidden cut. You can wear 2 keepsakes, and both also work with hidden cuts.",
      "hits": "Single target",
      "area": "",
-     "damage": 7,
+     "damage": 15,
      "balance": 8,
      "numbers": {
       "keepsakes": 2,
@@ -1063,7 +1060,7 @@
      "does": "Once per fight, lower your sword and stand unhurt for 3 s. Every enemy forgets you, and your next cut is a hidden cut on all it hits.",
      "hits": "AoE",
      "area": "cut range",
-     "damage": 8,
+     "damage": 20,
      "balance": 24,
      "numbers": {
       "stand_s": 3,
@@ -1081,11 +1078,11 @@
    "han": "神雷血脈",
    "wave": 1,
    "standard": false,
-   "asks": "Deflect, then step into the bolt",
+   "asks": "Keep hitting",
    "about": "Gao Yue was a thatcher who caught lightning so that it would not hit the straw roofs of his village. He did it for thirty years. The bolt that killed him is still in his fist.",
-   "price": "Each bolt you catch costs 1% health. Keep it longer than 8 s and it costs 8%.",
+   "price": "Each strike on your sword costs 2% health. The first in a fight is free.",
    "look": [
-    "A white scar like a fern from palm to elbow. It glows while you hold a bolt.",
+    "A white scar like a fern from palm to elbow. It glows while your sword is charged.",
     "The fern covers your shoulder and heart. Loose hair lifts.",
     "One branching scar from palm to sole. Rain stops a finger above your skin."
    ],
@@ -1095,21 +1092,18 @@
      "kind": "awakening",
      "title": "Thunder Seizing Hand",
      "han": "擒雷手",
-     "does": "Every 2nd deflect or last-moment dodge calls lightning 2 m beside you. Step into it to catch it. Your next cut releases it and it jumps to 1 more enemy for 50%.",
+     "does": "Every 5th hit calls lightning into your sword. Your next 2 hits jump to 3 more enemies and Interrupt light ones. The first strike of a fight comes by itself.",
      "hits": "Multi-target",
-     "area": "2 enemies",
-     "damage": 34,
-     "balance": 28,
+     "area": "4 enemies",
+     "damage": 20,
+     "balance": 12,
      "numbers": {
-      "answers": 2,
-      "falls_m": 2,
-      "warning_s": 1.1,
-      "catch_m": 1.5,
-      "health": 0.01,
-      "hold_s": 8,
-      "too_long_health": 0.08,
-      "jump_m": 6,
-      "jump_share": 0.5
+      "hits": 5,
+      "charges": 2,
+      "warning_s": 0.35,
+      "health": 0.02,
+      "jumps": 3,
+      "jump_m": 6
      }
     },
     {
@@ -1119,19 +1113,17 @@
       {
        "title": "Leaping Thunder Serpent",
        "han": "雷蛇奔走",
-       "does": "Jumps to 3 more enemies for 60%, 45% and 30%.",
+       "does": "Jumps to 6 more enemies.",
        "numbers": {
-        "jump_1": 0.6,
-        "jump_2": 0.45,
-        "jump_3": 0.3
+        "jumps": 6
        }
       },
       {
        "title": "Skull Splitting Thunder",
        "han": "裂顱雷",
-       "does": "Becomes Single target: 150% damage.",
+       "does": "Becomes Single target: 200% damage.",
        "numbers": {
-        "damage": 1.5
+        "damage": 2
        }
       }
      ],
@@ -1142,18 +1134,18 @@
      "kind": "awakening",
      "title": "Earth Splitting Thunder Stomp",
      "han": "裂地雷踏",
-     "does": "Leap while you hold a bolt. Your landing drives it into the ground.",
+     "does": "Land from a jump while your sword is charged: 1 charge goes into the ground around you.",
      "hits": "AoE",
      "area": "4.5 m radius",
-     "damage": 28,
+     "damage": 30,
      "balance": 45,
      "numbers": {
       "grows_to": 1.5,
       "grows_in_s": 0.6
      },
-     "sight": "Split Pine Hill in a storm. You catch 3 bolts of heaven.",
-     "burden": "For 2 fights a bolt you hold also strikes you when you land, for 2% health.",
-     "deed": "Land among 3 enemies with a bolt."
+     "sight": "Split Pine Hill in a storm. Three bolts of heaven strike your sword.",
+     "burden": "For 2 fights each landing with a charged sword costs you 2% health.",
+     "deed": "Land among 3 enemies with a charged sword."
     },
     {
      "level": 4,
@@ -1178,31 +1170,24 @@
        }
       }
      ],
-     "deed": "Land a bolt on earth, on a roof, on a bridge and in shallow water."
+     "deed": "Land with a charged sword on earth, on a roof, on a bridge and in shallow water."
     },
     {
      "level": 5,
      "kind": "awakening",
      "title": "Thunder Heart Art",
      "han": "雷心訣",
-     "does": "While you hold a bolt, every deflect or last-moment dodge calls another, up to 3. Only cut 5, a skill or a landing releases them, all at once. Damage shown for 3.",
-     "hits": "Single target",
+     "does": "Each deflect or last-moment dodge with a charged sword adds 1 charge, up to 5.",
+     "hits": "",
      "area": "",
-     "damage": 105,
-     "balance": 90,
+     "damage": 0,
+     "balance": 0,
      "numbers": {
-      "bolts": 3,
-      "health_3rd": 0.02,
-      "damage_1": 34,
-      "damage_2": 66,
-      "damage_3": 105,
-      "balance_1": 28,
-      "balance_2": 56,
-      "balance_3": 90
+      "charges_most": 5
      },
      "sight": "A bald hill, struck nine times on the same spot under a clear sky.",
      "burden": "For 3 fights your heart stops every 10 s: Stun 0.5 s, announced 1 s before.",
-     "deed": "Catch a bolt in the moment your heart stops."
+     "deed": "Reach 5 charges once."
     },
     {
      "level": 6,
@@ -1211,42 +1196,41 @@
       {
        "title": "Endless Rolling Thunder",
        "han": "連綿雷",
-       "does": "Becomes AoE: 6 m radius, 50% damage.",
+       "does": "Every 4th hit calls lightning, not every 5th.",
        "numbers": {
-        "radius_m": 6,
-        "damage": 0.5
+        "hits": 4
        }
       },
       {
        "title": "Three Thunders as One",
        "han": "三雷合一",
-       "does": "3 bolts at once: 125% damage. Fewer than 3: 75%.",
+       "does": "With 3 charges or more, cut 5 uses all of them at once: 125% damage for each.",
        "numbers": {
-        "three": 1.25,
-        "fewer": 0.75
+        "least": 3,
+        "damage": 1.25
        }
       }
      ],
-     "deed": "Hold 3 bolts in 3 different regions."
+     "deed": "Reach 5 charges in 3 different regions."
     },
     {
      "level": 7,
      "kind": "awakening",
      "title": "Returning Thunder Palm",
      "han": "歸雷掌",
-     "does": "1 s after you release it, the lightning flies back to you and hits every enemy in its way for 33%. Stand still to catch it again, without cost, at 60%.",
+     "does": "After your last charged hit the lightning flies back to your sword and hits every enemy in its way. If it hits 3 or more, you gain 1 charge.",
      "hits": "AoE",
      "area": "12 m line",
-     "damage": 11,
-     "balance": 9,
+     "damage": 10,
+     "balance": 6,
      "numbers": {
-      "after_s": 1,
-      "share": 0.33,
-      "caught": 0.6
+      "after_s": 0.5,
+      "enemies": 3,
+      "charges": 1
      },
      "sight": "A black needle of rock above a sea of fog. Lightning climbs it from below.",
-     "burden": "For 3 fights the returning bolt hurts you for 6% unless you dodge.",
-     "deed": "Let the returning bolt hit an elite and catch it."
+     "burden": "For 3 fights the returning lightning costs you 3% health.",
+     "deed": "Let the returning lightning hit an elite."
     },
     {
      "level": 8,
@@ -1255,10 +1239,9 @@
       {
        "title": "Nine Bends Thunder",
        "han": "九曲雷",
-       "does": "It returns through every enemy within 8 m for 33%.",
+       "does": "It returns through every enemy within 8 m.",
        "numbers": {
-        "radius_m": 8,
-        "share": 0.33
+        "radius_m": 8
        }
       },
       {
@@ -1268,14 +1251,14 @@
        "numbers": {}
       }
      ],
-     "deed": "Catch bolts that passed through 1, 2 and 3 enemies."
+     "deed": "Let it return through 1, 2 and 3 enemies."
     },
     {
      "level": 9,
      "kind": "awakening",
      "title": "Heavenly Sword of Divine Thunder",
      "han": "神雷天劍",
-     "does": "Once per fight, a Last Stroke while you hold a bolt keeps it in the sky. For 8 s it hangs from the clouds to your sword and every cut swings it.",
+     "does": "Once per fight, a Last Stroke with a charged sword ties it to the clouds. For 8 s lightning hangs from the sky to your sword and every cut swings it.",
      "hits": "AoE",
      "area": "14 m line",
      "damage": 16,
@@ -1286,8 +1269,8 @@
       "least_between_s": 0.5
      },
      "sight": "A plain where one bolt has hung in the air since the last tribulation of an immortal.",
-     "burden": "For 3 fights a bolt you hold costs 1% health per second.",
-     "deed": "Use a Last Stroke on an elite while you hold a bolt."
+     "burden": "For 3 fights a charged sword costs 1% health per second.",
+     "deed": "Use a Last Stroke on an elite with a charged sword."
     }
    ]
   },
@@ -1297,7 +1280,7 @@
    "han": "劍塚之體",
    "wave": 2,
    "standard": false,
-   "asks": "Miss on purpose",
+   "asks": "Finish your combos",
    "about": "When the White climbed the valley, seventeen swordsmen of the House of Yong ran up the cliff and cut at it until they fell. Their sword qi never left the rock. After rain the seventeen cuts still bleed light.",
    "price": "Each open scar lowers the balance damage of your cuts by 10%.",
    "look": [
@@ -1311,9 +1294,9 @@
      "kind": "awakening",
      "title": "Lingering Sword Scar",
      "han": "殘劍留痕",
-     "does": "A cut that hits nobody leaves a scar in the ground for 12 s. The first enemy to step on it takes 60% of that cut.",
+     "does": "Cuts 3 and 5 leave a scar in the ground for 12 s, hit or miss. A scar strikes the first enemy within 2 m by itself, for 60% of that cut.",
      "hits": "Single target",
-     "area": "the reach of the cut",
+     "area": "2 m around the scar",
      "damage": 10,
      "balance": 13,
      "numbers": {
@@ -1322,7 +1305,7 @@
       "opens_s": 0.3,
       "damage": 0.6,
       "balance": 0.8,
-      "enemy_within_m": 20
+      "near_m": 2
      }
     },
     {
@@ -1340,9 +1323,9 @@
       {
        "title": "Blood Devouring Sword Qi",
        "han": "噬血劍氣",
-       "does": "Scars strike any enemy within 2 m by themselves. 67% damage.",
+       "does": "Each scar strikes twice. 67% damage.",
        "numbers": {
-        "near_m": 2,
+        "strikes": 2,
         "damage": 0.67
        }
       }
@@ -1505,9 +1488,9 @@
    "han": "魔劍之臂",
    "wave": 2,
    "standard": false,
-   "asks": "Fight cleanly",
+   "asks": "Keep hitting and stay unhurt",
    "about": "Ping Yanqiu taught the sword at the House of Yong for forty years and died in the middle of a lesson. His spirit stayed in the training post. It enters the sword arm of anyone who practises badly in front of it.",
-   "price": "If you miss or are wounded, Master Ping stops helping until your next deflect or dodge.",
+   "price": "If you are wounded, Master Ping does not help for 4 s.",
    "look": [
     "A sore with closed eyes on the inside of your sword arm.",
     "An old face from wrist to elbow. The arm twitches when others fence badly.",
@@ -1519,10 +1502,10 @@
      "kind": "awakening",
      "title": "Dead Master's Sword",
      "han": "亡師之劍",
-     "does": "Land 3 cuts without a miss or a wound: the arm adds a cut of its own.",
+     "does": "After every 3rd cut that lands the arm adds a cut of its own.",
      "hits": "Single target",
      "area": "3.6 m range",
-     "damage": 12,
+     "damage": 15,
      "balance": 13,
      "numbers": {
       "after": 3,
@@ -1562,7 +1545,7 @@
      "does": "Deflect during a combo: the added cut comes at once, and your combo goes on.",
      "hits": "Single target",
      "area": "3.6 m range",
-     "damage": 12,
+     "damage": 15,
      "balance": 13,
      "numbers": {
       "again_s": 2.5
@@ -1720,16 +1703,16 @@
      "kind": "awakening",
      "title": "Blood Turns to Jade",
      "han": "碧血化石",
-     "does": "When an enemy wounds you or you deflect a heavy attack, a jade stone rises there. Next to it, it blocks a light attack or 25% of a heavy one.",
+     "does": "When an enemy wounds you or you deflect a heavy attack, a jade stone rises. Within 6 m it blocks a light attack for you, or 25% of a heavy one.",
      "hits": "Single target",
-     "area": "1.5 m range",
-     "damage": 8,
+     "area": "6 m range",
+     "damage": 20,
      "balance": 12,
      "numbers": {
       "stones": 3,
       "between_s": 12,
       "least_wound": 0.04,
-      "beside_m": 1.5,
+      "beside_m": 6,
       "heavy_through": 0.75
      }
     },
@@ -1912,7 +1895,7 @@
    "standard": false,
    "asks": "Dodge late, then cut the omen",
    "about": "Two pupils in one eye are the mark of kings and sages. The monk Suguan saw the White a year before it came and nobody believed him. After his death his brothers painted him on the temple wall, and the painted eyes began to move.",
-   "price": "If the attack behind an omen wounds you, its stored damage is lost.",
+   "price": "An enemy that wounds you takes its omen away.",
    "look": [
     "A second dark pupil in each eye.",
     "The pupils drift apart in a fight and shine faintly in the dark.",
@@ -1924,15 +1907,16 @@
      "kind": "awakening",
      "title": "Fate Shadow Slash",
      "han": "斬命影",
-     "does": "Dodge at the last moment: while time is slow, attackers show a pale omen where their attack will land. Cut the omen to deal 130% damage when time returns.",
+     "does": "Dodge at the last moment: a pale omen of the attacker stands before you for 3 s. Cuts on the omen hit the enemy at once, wherever it is, for 200% damage.",
      "hits": "Single target",
      "area": "9 m range",
-     "damage": 13,
+     "damage": 20,
      "balance": 13,
      "numbers": {
-      "share": 1.3,
+      "share": 2,
       "cuts_each": 2,
-      "reach_m": 9
+      "reach_m": 9,
+      "lasts_s": 3
      }
     },
     {
@@ -1951,9 +1935,9 @@
       {
        "title": "Lingering Omen",
        "han": "殘兆",
-       "does": "The omen stays for 1 s after time returns.",
+       "does": "The omen stays for 5 s.",
        "numbers": {
-        "stays_s": 1
+        "lasts_s": 5
        }
       }
      ],
@@ -2008,10 +1992,10 @@
      "kind": "awakening",
      "title": "Myriad Fates Revealed",
      "han": "萬命俱現",
-     "does": "Your nearest attacker now always shows its omen, without a dodge. The stored damage hits when its attack ends.",
+     "does": "Your nearest attacker now always shows its omen, without a dodge.",
      "hits": "Single target",
      "area": "9 m range",
-     "damage": 13,
+     "damage": 20,
      "balance": 13,
      "numbers": {
       "omens": 1
@@ -2111,9 +2095,9 @@
    "han": "山王之體",
    "wave": 3,
    "standard": false,
-   "asks": "Dodge, then strike now or wait",
+   "asks": "Dodge, then strike",
    "about": "Stone marrow drips from the heart of a mountain once in a thousand years. Eaten soft, it turns flesh as hard as rock. Tong Shan searched for it for his sick brother and was shut in by the mountain with the last piece in his hand.",
-   "price": "You move 20% slower while the stone is set. After 3 s it crumbles.",
+   "price": "You move 20% slower while the stone is set. After 6 s it crumbles.",
    "look": [
     "Pale veins like marble in the sword arm. They glow amber after a dodge.",
     "The veins cross your chest. Stone dust falls from your sleeve.",
@@ -2125,14 +2109,14 @@
      "kind": "awakening",
      "title": "Flowing Stone Sword",
      "han": "流石劍",
-     "does": "After a dodge, liquid stone fills your sword. Cut within 1 s: 8 m whip. Cut later: the stone is set, 6x damage and 6x balance damage up close.",
+     "does": "After a dodge, liquid stone fills your sword and your next cut is an 8 m whip. After 1 s the stone is set: 6x damage and 6x balance damage up close.",
      "hits": "AoE",
      "area": "8 m line",
      "damage": 26,
      "balance": 24,
      "numbers": {
       "liquid_s": 1,
-      "set_s": 3,
+      "set_s": 6,
       "again_s": 4,
       "set_damage": 60,
       "set_balance": 60,
@@ -2528,7 +2512,7 @@
    "han": "萬獸血脈",
    "wave": 3,
    "standard": false,
-   "asks": "Use skills and stay near your beasts",
+   "asks": "Use skills",
    "about": "A drunk immortal wiped his brush on a passing cow. The cow has been a gate, a hill and a flock of geese since then. The village uses it as a bridge on market days.",
    "price": "Your beasts hit you too, for 4% health.",
    "look": [
