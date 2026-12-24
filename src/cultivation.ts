@@ -1,4 +1,4 @@
-import { bold } from '../tools/terms';
+import { bold } from './terms';
 import { GRADES, STAGES, TIERS, VESSELS } from './lore/ranks';
 import { atGate, brief, edge, LEVELS, need, place, PER_TIER, shown, spell, TOP } from './sim/cultivation';
 import { CIRCUIT, circuitPlaces, KNOTS, spent, VESSEL_MAX, VESSEL_TEXT } from './sim/meridians';
