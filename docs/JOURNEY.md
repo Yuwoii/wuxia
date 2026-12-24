@@ -148,7 +148,7 @@ Then a quiet hour: a shrine, the open road, no fight that has to be fought. Only
 
 Never doing a doing is fine.
 
-**For the curious: three pockets in each region**, five to ten minutes each, never marked and never needed. Behind each stands one thing: a master, a foe that lives nowhere else, a sword's deed, a dye or a cut for the wardrobe. The five hidden masters sit in such places already.
+**For the curious: three pockets in each region**, five to ten minutes each, never marked and never needed. Behind each stands one thing: a master, a foe that lives nowhere else, a sword's deed, a dye or a cut for the wardrobe. The five hidden masters sit in such places already. At tiers 3, 4, 5, 6, 7 and 9 one pocket is a legacy that can change your bloodline ([BLOODLINES.md](BLOODLINES.md)).
 
 **How each system is met.** On the day it starts to matter, and by a person. When birth, storms and bribes begin is settled in `FATE.md`. The scenes: Lan feels your pulse. Fifth Qian kneels on a sack of salt with your own brotherhood's knot on it.
 A small cloud follows you home, people take in the washing, and Rong the watchman politely asks you to stand elsewhere. Two houses want the road you walk every day. Whoever bribed a door meets the one whose place that was. Blind Liu says "you breathed left again", and at the next shrine sits somebody who breathes left.
