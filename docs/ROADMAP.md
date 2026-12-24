@@ -169,7 +169,7 @@ So this is **3d, and it does not wait for phish's play of the first run.** What 
 
 | What | State, and where |
 |---|---|
-| **3e, the next chapter,** *Two Names on a Door* | Plays through in Unreal on the branch `claude/upper-ferry` of the private repository. Its state of 15:30 UTC (`e65958f`), joined with wave 8, is commit `667b443` in the project's files under `ferry/join/ferry.bundle`: all 143 tests pass, but this joined version is not yet built in Unreal. What is newer on the branch is not in it. How to start it: `docs/FERRY_WORK.md` there. **Before going on, join the newest `main` first** |
+| **3e, the next chapter,** *Two Names on a Door* | Plays through in Unreal. Parked at `e351ecbf` on the branch `claude/upper-ferry` of the private repository. An older state of it, `e65958f`, joined with wave 8, is commit `667b443` in the project's files under `ferry/join/ferry.bundle`, as a help for the next join: all 143 tests pass, not built in Unreal. The chapter also changed the marker in `RunWay.cpp`, so expect a clash there. How to start it: `docs/FERRY_WORK.md` there. **Before going on, join the newest `main` first** |
 | Bloodlines, more snake forms, more styles, sects, pills | Designed, some built and tested without Unreal. Their pages say what is missing |
 | More regions, up to tier 10 and the ending; friends | Stages 6 to 8, unchanged |
 
@@ -399,9 +399,9 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 | **Snake** | Build the snake for Unreal | The two pythons rest. **Now the small snake** on a branch (3d) | No, the PC thread builds it in |
 | **The swordsman** | Make the hero look and fight great | **Now his body, then how he stands, runs, stops and strikes** (3d) | No, the PC thread builds it in |
 | **Effects** | Make combat effects feel alive | **Now one blow that lands,** then Sword Intent (3d) | No, the PC thread builds them in |
-| **Boss and foes** | Build the first Unreal boss | The Pale Abbot is in. **Proposed: the bandit's body, and how he takes a blow** (3d) | No, the PC thread builds them in |
+| **Boss and foes** | Build the first Unreal boss | The Pale Abbot is in. **Now how the bandit takes a blow, then his body** (3d) | No, the PC thread builds them in |
 | **Friends, plan of the proof** | Rebuild the game in Unreal | Done. Friends rest until stage 8 | No |
-| **Repository and merging** | Build wuxia cultivation game | Merges `main` here. The next chapter is parked with it | No |
+| **Repository and merging** | Build wuxia cultivation game | Merges `main` here. Now the light at the village gate (3d). The next chapter is parked with it | No |
 | **Beasts** | Create a playable beast path | Design and tables are done: `BEASTS.md`. Now the lengths and first skills of the small snake (3d) | No |
 | **Climb** | Build a huge cultivation levelling system | Designed to the ending. Ranks and saves are built. Next, the bots for the small snake (3d) | No |
 | **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Now the rework of the small Wudang (3b) | No |
