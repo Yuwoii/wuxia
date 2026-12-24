@@ -1,7 +1,7 @@
 Name,Starter,Slot,Title,Labels,Rule,TwistA,TwistB
 "snakeOwn1","snake","skill","Venom Arrow","Single target, 12 m range. Damage 1.4x. 14 qi","Spit venom at an enemy to apply 2 Venom","It leaves a pool, 2 m wide, for 6 s. Enemies who step in take 1 Venom","From your coiled guard it pierces all enemies in a line"
 "snakeOwn2","snake","skill","Iron Tail Sweep","AoE, 4.2 m radius. AoE damage 2.8x. Balance damage 5x. 24 qi","Sweep your tail all around you. Light enemies take Knockback 4 m","Pull the enemies you hit 3 m","Sweep twice, front and back, for 60% damage each"
-"snakeOwn3","snake","skill","Serpent Ring Trap","AoE, 1.5 m radius. AoE damage 1.8x. Balance damage 2x. 24 qi","Leave a ring for 8 s. Recast to close it and apply 2 Coil to every enemy inside","The ring closes by itself when an enemy enters","The ring stays for 8 s and applies 1 Coil to every enemy who leaves it"
+"snakeOwn3","snake","skill","Serpent Ring Trap","AoE, 1.5 m radius. AoE damage 1.8x. Balance damage 2x. 24 qi","Leave a ring for 8 s. When an enemy enters, it closes and applies 2 Coil to every enemy inside","The ring opens again and can close a second time","The ring stays for 8 s and applies 1 Coil to every enemy who leaves it"
 "snakeOwn4","snake","finisher","Wild Cursive Serpent","AoE, 25 m line. AoE damage 22x. Balance damage 16x. Full Intent","Dash 25 m through all enemies. Apply 2 Coil to each, then Squeeze all at once","Dash a second time for 50% damage","Enemies still standing take 1 more Coil"
 "foxOwn1","fox","skill","Foxfire","","","",""
 "foxOwn2","fox","skill","Stolen Face Art","","","",""

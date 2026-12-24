@@ -62,6 +62,7 @@ export function fight(kit: Kit, scene: Scene, skill: keyof typeof SKILL, seed: n
   const { avoid, strikes } = SKILL[skill];
   const most = full * kit.hp * more.hp;
   const DT = 1 / 30;
+  let held: { foe: Foe; left: number } | null = null;
   let [hp, herbs, busy, charge, finish, lost, after, floored] = [most, 3, 0, kit.ready * kit.need, 0, 0, 0, 0];
   let cling = more.cling;
   const band = foes.map((kind) => {
@@ -121,6 +122,18 @@ export function fight(kit: Kit, scene: Scene, skill: keyof typeof SKILL, seed: n
     if (hp <= 0 && cling) (hp = 1), (cling = false);
     if (hp <= 0) return { won: false, time: t, lost: lost / most, floored };
     if (hp < most * 0.35 && herbs > 0 && busy <= 0) herbs--, (hp = Math.min(most, hp + most * 0.4 * kit.herbs)), (busy = 0.7);
+    if (held) {
+      // One long press: his health runs out, and he cannot act. Bosses stay free and are held for 3 s at most.
+      const { foe } = held;
+      held.left -= DT;
+      if (!foe.boss && foe.state !== 'kneel') Object.assign(foe, { state: 'rest', t: 0.4 });
+      hit(foe, (kit.burst / kit.burstTime) * DT, 0);
+      if (held.left <= 0 || foe.hp <= 0) {
+        for (const o of alive.slice(0, 4)) if (o !== foe) hit(o, kit.burst * kit.spread, kit.burstPoise);
+        held = null;
+        busy = 0;
+      } else busy = Math.max(busy, 0.3);
+    }
     const target = alive.find((f) => f.state === 'kneel') ?? alive[0];
     if (kit.charge === 'blind' && alive.some((f) => f.state === 'recover' || (f.state === 'windup' && f.t < 0.35 * f.a.windup))) charge += DT * strikes;
     hit(target, EXTRA.damage * strikes * DT, EXTRA.poise * strikes * DT, more.art);
@@ -132,6 +145,11 @@ export function fight(kit: Kit, scene: Scene, skill: keyof typeof SKILL, seed: n
     } else if (charge >= kit.need) {
       charge = 0;
       hp = Math.min(most, hp + kit.drink * most);
+      if (kit.hold) {
+        held = { foe: target, left: target.boss ? 3 : kit.burstTime };
+        busy = 0.45;
+        continue;
+      }
       busy = kit.burstTime;
       hit(target, kit.burst, kit.burstPoise);
       for (const o of alive.slice(0, 4)) if (o !== target) hit(o, kit.burst * kit.spread, kit.burstPoise * kit.spread);

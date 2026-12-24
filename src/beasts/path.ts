@@ -33,7 +33,7 @@ export const BEAST_TIERS: { han: string; title: string; brings: string }[] = [
 export const GROWTHS: { id: string; starter: Starter; tier: 4 | 6 | 8; title: string; look: string; rule: string }[] = [
   { id: 'snake4', starter: 'snake', tier: 4, title: 'Shed Skin Escape', look: 'A pale ring behind the head', rule: 'When an enemy breaks your Coil, he takes Stun 1 s' },
   { id: 'snake6', starter: 'snake', tier: 6, title: 'Heat Sense', look: 'Two small pits under the eyes', rule: 'The next enemy to attack glows, also through walls, within 15 m' },
-  { id: 'snake8', starter: 'snake', tier: 8, title: 'Double Coil', look: 'A darker band at the middle of the body', rule: 'Coil 2 enemies at once. Squeeze slams them together for 1x more damage' },
+  { id: 'snake8', starter: 'snake', tier: 8, title: 'Double Coil', look: 'A darker band at the middle of the body', rule: 'Coil 2 enemies at once and Squeeze both. Each struggle slams them together for 1x damage' },
   { id: 'fox4', starter: 'fox', tier: 4, title: 'Second Voice', look: 'A white throat', rule: 'When your Decoy is hit, the nearest enemy within 5 m attacks it too' },
   { id: 'fox6', starter: 'fox', tier: 6, title: 'Soot Mask', look: 'Black fur round the eyes', rule: 'While an enemy attacks your Decoy, you are Unseen until your next bite' },
   { id: 'fox8', starter: 'fox', tier: 8, title: 'Shared Dream', look: 'Two rings on the tail', rule: 'Balance damage to 1 enemy who attacked a Decoy in the last 3 s also hits the others who did' },

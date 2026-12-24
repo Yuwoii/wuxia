@@ -24,16 +24,17 @@ const hit = (title: string, target: Target, area: string, damage: number, balanc
 const only = (title: string, target: Target, area: string, instead: string): Attack => ({ title, target, area, damage: 0, balance: 0, instead });
 
 const bite = (area = '3.2 m range', target: Target = 'Single target') => hit('Bite', target, area, 8, 8);
-const SQUEEZE = hit('Squeeze', 'Single target', 'the enemy you hold', 14, 24, 'for 1 Coil');
-const SQUEEZE_3 = hit('Squeeze', 'Single target + AoE', '3 m radius', 34, 60, 'with 3 Coil', [0, 20]);
+const SQUEEZE = hit('Squeeze', 'Single target', 'the enemy you hold', 18, 0, 'per second with 2 Coil, 1x with 1 Coil');
+const SQUEEZE_3 = hit('Squeeze', 'Single target', 'the enemy you hold', 36, 0, 'per second with 3 Coil');
+const THIRD_COIL = hit('Third Coil', 'AoE', '3 m radius', 0, 20);
 
 /** Attacks that a form adds or changes. A form that is missing here adds none. */
 const FORM_ATTACKS: Record<string, Attack[]> = {
   // Snake
-  hatchling: [bite(), SQUEEZE], viper: [bite()], python: [SQUEEZE_3], bamboo: [bite('5.2 m range, from above')],
+  hatchling: [bite(), SQUEEZE], viper: [bite()], python: [SQUEEZE_3, THIRD_COIL], bamboo: [bite('5.2 m range, from above')],
   blackpython: [hit('Drag', 'Multi-target', 'enemies the held one hits', 0, 20)],
-  whitepython: [only('Squeeze', 'Single target + AoE', '3 m radius', 'Adds the damage of the stored attacks')],
-  barrel: [bite()], hooktail: [hit('Tail Hook', 'Single target', '7 m range', 18, 16)], assassin: [bite('3.2 m range, from behind')], twoheads: [bite()],
+  whitepython: [only('Shared Blow', 'AoE', '3 m radius', 'The damage of the attack that landed')],
+  barrel: [hit('Bite', 'Single target', '3.2 m range', 8, 8, 'per second')], hooktail: [hit('Tail Hook', 'Single target', '7 m range', 18, 16)], assassin: [bite('3.2 m range, from behind')], twoheads: [bite()],
   king: [only('Venom', 'Single target', '6 m range', 'Moves the remaining stacks')], house: [only('Ring', 'AoE', '3 m radius', '1 Coil')],
   feet: [hit('Drop', 'Single target', 'the enemy you hold', 6, 5, 'per metre, up to 8 m')], needle: [bite('6 m line, 3 enemies', 'Multi-target')], castskin: [SQUEEZE],
   lampeater: [only('Darkness', 'AoE', '7 m radius', 'No damage')], swallower: [hit('Spit', 'Single target', '10 m range', 30, 30)], nineheads: [bite('3.2 m range, 3 enemies', 'Multi-target')],

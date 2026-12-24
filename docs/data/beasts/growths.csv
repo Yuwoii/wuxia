@@ -1,7 +1,7 @@
 Name,Starter,Tier,Title,Look,Rule
 "snake4","snake",4,"Shed Skin Escape","A pale ring behind the head","When an enemy breaks your Coil, he takes Stun 1 s"
 "snake6","snake",6,"Heat Sense","Two small pits under the eyes","The next enemy to attack glows, also through walls, within 15 m"
-"snake8","snake",8,"Double Coil","A darker band at the middle of the body","Coil 2 enemies at once. Squeeze slams them together for 1x more damage"
+"snake8","snake",8,"Double Coil","A darker band at the middle of the body","Coil 2 enemies at once and Squeeze both. Each struggle slams them together for 1x damage"
 "fox4","fox",4,"Second Voice","A white throat","When your Decoy is hit, the nearest enemy within 5 m attacks it too"
 "fox6","fox",6,"Soot Mask","Black fur round the eyes","While an enemy attacks your Decoy, you are Unseen until your next bite"
 "fox8","fox",8,"Shared Dream","Two rings on the tail","Balance damage to 1 enemy who attacked a Decoy in the last 3 s also hits the others who did"

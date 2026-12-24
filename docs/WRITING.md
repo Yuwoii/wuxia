@@ -110,8 +110,8 @@ One word, one meaning, for people, beasts, bloodlines and items. The list is `to
 | **Bleed** | Stacks up to 4. Each stack deals 0.3x damage per metre the enemy moves. Each metre uses 1 stack. |
 | **Frost** | Stacks up to 9. A Counter Cut shatters all stacks for 1.4x damage and 0.8x balance damage each. |
 | **Charged** | The next lightning nearby jumps to this enemy for 1.2x damage and 0.8x balance damage. |
-| **Coil** | Beasts only. Body or thread wound round the enemy. Snakes stack up to 3: 1 stack slows by 30%, 2 stacks Root, and each struggle of the enemy removes 1. Spiders stack up to 5, without Root. |
-| **Squeeze** | Beasts only. Tighten your Coil. Snakes deal 1.4x damage and 2.4x balance damage for 1 stack, or 3.4x and 6x with 3 stacks. Spiders spend all stacks for about 1x damage and 1x balance damage each, and the form gives the exact number. |
+| **Coil** | Beasts only. Body or thread wound round the enemy. Snakes hold for as long as the key is pressed, 5 s at most, and stack up to 3: 1 stack slows by 30%, 2 stacks Root. Each struggle of the enemy, every 1.4 s, removes 1. Spiders stack up to 5, without Root. |
+| **Squeeze** | Beasts only. Damage to the enemy in your Coil. Snakes deal it every second while they hold: 1x with 1 stack, 1.8x with 2 and 3.6x with 3. Spiders spend all stacks for about 1x damage and 1x balance damage each, and the form gives the exact number. |
 | *Defence* | |
 | **Decoy** | A copy of you. Enemies attack it instead of you. |
 | **Unseen** | Enemies cannot see or target you until you strike. |
