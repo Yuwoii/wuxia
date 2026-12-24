@@ -51,14 +51,15 @@
    "work": "data",
    "target": "Single target",
    "area": "3.5 m range",
-   "per": "at full Hold, 0.8 s"
+   "per": "at full Hold, 0.8 s",
+   "hint": "Sway back, then crash for 3.6x"
   },
   {
    "id": "cup",
    "title": "Drunken God's Toast",
    "han": "醉神敬酒",
    "verb": "toast",
-   "does": "Force a drink on the enemy. Redirect its next attack to the left or right, into whoever stands there.",
+   "does": "Interrupt and force a drink on the enemy. Redirect its next attack to the left or right, into whoever stands there.",
    "home": "From the ground: the attack hits the floor and the enemy suffers Knockdown.",
    "when": "Use it when 2 enemies stand side by side.",
    "kind": "mark",
@@ -67,7 +68,7 @@
    "time": 0.5,
    "hit": 0.22,
    "reach": 3,
-   "damage": 6,
+   "damage": 20,
    "poise": 20,
    "asks": "early in his windup, else the next blow. No great foe twice running",
    "state": "Shaken",
@@ -85,7 +86,8 @@
    "work": "system",
    "target": "Single target",
    "area": "3 m range",
-   "per": ""
+   "per": "",
+   "hint": "Interrupt, next attack hits its friends, 3 m"
   },
   {
    "id": "shoe",
@@ -119,7 +121,8 @@
    "work": "data",
    "target": "Single target",
    "area": "16 m range",
-   "per": "per kick"
+   "per": "per kick",
+   "hint": "Kick a boot 16 m, 2 bounces"
   },
   {
    "id": "drum",
@@ -135,8 +138,8 @@
    "time": 0.6,
    "hit": 0.45,
    "reach": 2.4,
-   "damage": 26,
-   "poise": 38,
+   "damage": 31,
+   "poise": 44,
    "asks": "all three palms on him",
    "state": "Shaken",
    "turns": [
@@ -153,7 +156,8 @@
    "work": "data",
    "target": "Single target",
    "area": "2.4 m range",
-   "per": "in 3 hits"
+   "per": "in 3 hits",
+   "hint": "3 palms, each with Delay 0.3 s"
   },
   {
    "id": "seat",
@@ -187,7 +191,8 @@
    "work": "system",
    "target": "Single target",
    "area": "2.2 m range",
-   "per": "with 3 drinks"
+   "per": "with 3 drinks",
+   "hint": "Sit on 1 enemy, Root"
   },
   {
    "id": "loan",
@@ -203,8 +208,8 @@
    "time": 0.5,
    "hit": 0.3,
    "reach": 3.6,
-   "damage": 26,
-   "poise": 28,
+   "damage": 30,
+   "poise": 32,
    "asks": "",
    "state": "",
    "turns": [
@@ -221,7 +226,8 @@
    "work": "system",
    "target": "Single target",
    "area": "3.6 m range",
-   "per": ""
+   "per": "",
+   "hint": "Take its weapon, Disarm 2 s"
   }
  ],
  "air": {
@@ -242,22 +248,24 @@
    "work": "One donkey model from the porter's pack animals or a horse, three passes along lines, the unfolding as an effect. No riding system",
    "target": "AoE",
    "area": "everyone in your path",
-   "per": "in 3 passes"
+   "per": "in 3 passes",
+   "hint": "Ride through all enemies 3 times"
   },
   {
    "id": "nap",
    "title": "Iron Crutch Leaves His Body",
    "han": "鐵拐李離魂",
-   "does": "You pass out and your soul fights for 6 s, Invincible. Attacks on your body hit other enemies. Then you wake with a kick.",
+   "does": "You pass out and your soul strikes the nearest enemies 6 times, Invincible. Attacks on your body hit other enemies. Then you wake with a kick.",
    "time": 6,
-   "damage": 50,
-   "poise": 140,
+   "damage": 170,
+   "poise": 170,
    "silhouette": "A man snoring on his back, his shadow rising out of him",
    "clips": 1,
    "work": "Pass out = fall back, wake = get up, both reused. The soul plays normal cuts in an ink material. Foes aim at the body (Aim). Damage is the waking kick only, without your own cuts",
-   "target": "Single target",
-   "area": "the final kick",
-   "per": ""
+   "target": "Multi-target",
+   "area": "up to 6 enemies within 12 m",
+   "per": "with all 6 strikes and the kick",
+   "hint": "Your soul strikes 6 enemies, Invincible"
   }
  ],
  "footwork": {

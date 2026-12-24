@@ -33,8 +33,8 @@
    "time": 0.42,
    "hit": 0.16,
    "reach": 20,
-   "damage": 20,
-   "poise": 18,
+   "damage": 27,
+   "poise": 24,
    "asks": "",
    "state": "",
    "turns": [
@@ -51,7 +51,8 @@
    "work": "data",
    "target": "AoE",
    "area": "20 m line",
-   "per": ""
+   "per": "",
+   "hint": "Flies 20 m through all enemies"
   },
   {
    "id": "ripple",
@@ -85,7 +86,8 @@
    "work": "data",
    "target": "AoE",
    "area": "7.5 m radius",
-   "per": ""
+   "per": "",
+   "hint": "Knockback to all within 7.5 m"
   },
   {
    "id": "rain",
@@ -119,7 +121,8 @@
    "work": "data",
    "target": "AoE",
    "area": "20 m radius",
-   "per": "to an enemy hit by 4 swords, 1.3x per sword"
+   "per": "to an enemy hit by 4 swords, 1.3x per sword",
+   "hint": "8 swords within 20 m"
   },
   {
    "id": "dot",
@@ -135,8 +138,8 @@
    "time": 0.34,
    "hit": 0.12,
    "reach": 3.4,
-   "damage": 13,
-   "poise": 28,
+   "damage": 15,
+   "poise": 32,
    "asks": "before his windup is two thirds over",
    "state": "",
    "turns": [
@@ -153,7 +156,8 @@
    "work": "system",
    "target": "Single target",
    "area": "3.4 m range",
-   "per": ""
+   "per": "",
+   "hint": "Interrupt, no attack for 2 s"
   },
   {
    "id": "rein",
@@ -169,8 +173,8 @@
    "time": 0.45,
    "hit": 0.14,
    "reach": 3.2,
-   "damage": 22,
-   "poise": 24,
+   "damage": 26,
+   "poise": 28,
    "asks": "",
    "state": "",
    "turns": [
@@ -187,7 +191,8 @@
    "work": "clips",
    "target": "AoE",
    "area": "3.2 m arc",
-   "per": ""
+   "per": "",
+   "hint": "Dash 5 m back and slash"
   },
   {
    "id": "trace",
@@ -221,7 +226,8 @@
    "work": "system",
    "target": "Copy",
    "area": "same as the copied skill",
-   "per": "for a copied Rippling Water Sword"
+   "per": "for a copied Rippling Water Sword",
+   "hint": "A shadow repeats your last skill, 50% qi"
   }
  ],
  "air": {
@@ -242,7 +248,8 @@
    "work": "data",
    "target": "AoE",
    "area": "22 m radius",
-   "per": "in 6 waves"
+   "per": "in 6 waves",
+   "hint": "6 waves of swords, 22 m"
   },
   {
    "id": "wild",
@@ -257,7 +264,8 @@
    "work": "clips",
    "target": "AoE",
    "area": "8 m arc",
-   "per": "over 6 s"
+   "per": "over 6 s",
+   "hint": "6 s of cuts, 8 m long"
   }
  ],
  "footwork": {
@@ -279,7 +287,7 @@
   {
    "with": "wudang",
    "title": "Moon in the Clouds",
-   "does": "Waning Moon Slash that enters Cloud Hands circles once and flies where you aim, together with everything caught."
+   "does": "Waning Moon Slash that enters Embrace the Moon circles once and flies where you aim, together with everything caught."
   },
   {
    "with": "Tether",

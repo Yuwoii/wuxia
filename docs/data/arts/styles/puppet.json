@@ -33,8 +33,8 @@
    "time": 0.32,
    "hit": 0.13,
    "reach": 10,
-   "damage": 16,
-   "poise": 20,
+   "damage": 18,
+   "poise": 24,
    "asks": "",
    "state": "",
    "turns": [
@@ -51,7 +51,8 @@
    "work": "data",
    "target": "Single target",
    "area": "10 m range",
-   "per": ""
+   "per": "",
+   "hint": "Swap with your puppet, 10 m"
   },
   {
    "id": "fling",
@@ -67,8 +68,8 @@
    "time": 0.36,
    "hit": 0.17,
    "reach": 9,
-   "damage": 18,
-   "poise": 24,
+   "damage": 21,
+   "poise": 28,
    "asks": "",
    "state": "",
    "turns": [
@@ -85,7 +86,8 @@
    "work": "data",
    "target": "AoE",
    "area": "9 m line",
-   "per": ""
+   "per": "",
+   "hint": "Puppet flies 9 m through all"
   },
   {
    "id": "embrace",
@@ -101,8 +103,8 @@
    "time": 0.4,
    "hit": 0.25,
    "reach": 9,
-   "damage": 16,
-   "poise": 40,
+   "damage": 18,
+   "poise": 44,
    "asks": "",
    "state": "Root",
    "turns": [
@@ -119,7 +121,8 @@
    "work": "clips",
    "target": "Single target",
    "area": "9 m range",
-   "per": ""
+   "per": "",
+   "hint": "Puppet holds 1 enemy, Root 3 s"
   },
   {
    "id": "sleeves",
@@ -153,7 +156,8 @@
    "work": "data",
    "target": "AoE",
    "area": "4 m radius",
-   "per": ""
+   "per": "",
+   "hint": "Spinning blades, 4 m"
   },
   {
    "id": "apart",
@@ -187,7 +191,8 @@
    "work": "system",
    "target": "AoE",
    "area": "6 m radius",
-   "per": "out and back"
+   "per": "out and back",
+   "hint": "Puppet splits into 3, 6 m"
   },
   {
    "id": "living",
@@ -203,7 +208,7 @@
    "time": 0.4,
    "hit": 0.12,
    "reach": 9,
-   "damage": 36,
+   "damage": 41,
    "poise": 0,
    "asks": "A foe on his knees",
    "state": "",
@@ -221,7 +226,8 @@
    "work": "system",
    "target": "Single target",
    "area": "9 m range",
-   "per": "over 6 s"
+   "per": "over 6 s",
+   "hint": "Control a kneeling enemy 6 s"
   }
  ],
  "air": {
@@ -242,7 +248,8 @@
    "work": "clips",
    "target": "Single target",
    "area": "1 enemy",
-   "per": ""
+   "per": "",
+   "hint": "2 giant hands grab 1 enemy"
   },
   {
    "id": "house",
@@ -257,7 +264,8 @@
    "work": "system",
    "target": "AoE",
    "area": "all enemies nearby",
-   "per": "over 6 s"
+   "per": "over 6 s",
+   "hint": "12 puppets fight for 6 s"
   }
  ],
  "footwork": {

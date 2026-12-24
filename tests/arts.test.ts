@@ -95,9 +95,23 @@ describe('the martial arts', () => {
     for (const k of skills) if (k.state) expect(STATES.map((s) => s.Title).concat('Shaken'), k.title).toContain(k.state);
   });
 
-  it('prices skills within reach of free cuts, unless they pay in something else', () => {
-    // These bring no damage of their own worth speaking of: they call foes, turn blows, charge others or move a debt.
-    const other = ['invite', 'call', 'toast', 'paste', 'reassign', 'fling', 'spill'];
+  // phish, 2026-12-24, after the first Wudang: "i dont get what skill 2 does".
+  it('has one short line with a number for the screen', () => {
+    for (const k of [...skills, ...STYLES.flatMap((s) => s.finishers)]) {
+      expect(words(k.hint), k.title).toBeLessThanOrEqual(8);
+      expect(k.hint, k.title).toMatch(/\d/);
+    }
+  });
+
+  // The same evening: "him just standing still looks weird".
+  it('has no skill that only makes enemies attack, and no finisher in which the hero stands still', () => {
+    for (const k of [...skills, ...STYLES.flatMap((s) => s.finishers)]) expect(k.target, k.title).not.toBe('No damage');
+    for (const f of STYLES.flatMap((s) => s.finishers)) expect(f.does, f.title).not.toMatch(/stand still/i);
+  });
+
+  it('gives a reason to press: skills bring a quarter more than free cuts, unless they pay in something else', () => {
+    // These bring little damage on one enemy: they turn blows, charge others, move a debt, gather or strike from far away. Wudang's three have the numbers that were measured in Unreal.
+    const other = ['toast', 'paste', 'reassign', 'fling', 'spill', 'gather', 'circle', 'pierce'];
     for (const k of skills) if (!other.includes(k.verb)) expect(worth(k), `${k.style} ${k.title}`).toBeGreaterThanOrEqual(floorOf(k) - 3.5);
   });
 
