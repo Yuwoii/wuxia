@@ -23,7 +23,8 @@ Unreal is the only game being worked on. **The browser game is on hold.** Editio
 |---|---|
 | This one | Where we are headed, in what order, and why |
 | `docs/TEAM.md` in the private repository [wuxia-unreal](https://github.com/yuwoii/wuxia-unreal) | **How we work:** who owns which files, the way of a feature, the check before phish. It wins over this page on both |
-| `docs/PLAN.md` in the private repository [wuxia-unreal](https://github.com/yuwoii/wuxia-unreal) | How to build in Unreal: where rules, tests and models belong, budgets. **It wins over this page on how to build** |
+| `docs/BUILDING.md` in the private repository [wuxia-unreal](https://github.com/yuwoii/wuxia-unreal) | How to build in Unreal: where rules, tests and models belong, films, speed. **It wins over this page on how to build** |
+| `docs/README.md` in the private repository [wuxia-unreal](https://github.com/yuwoii/wuxia-unreal) | What is in the game, and what phish said about it. **It wins over this page on both** |
 | [HANDOVER](HANDOVER.md), [data](data/README.md) | How hero and foes behave, all numbers as tables, and recorded runs to check a rebuild against |
 | [CLIMB](CLIMB.md), [CULTIVATION](CULTIVATION.md) | What each of the 20 tiers brings, and how ranks, gates and vessels work |
 | [JOURNEY](JOURNEY.md) | The way to the ending: length, chapters, things to do, an order of making |
@@ -180,7 +181,7 @@ She does not need it: she has no clips, our own rules bend her body in every pic
 
 - **One at a time.** Now the small snake. The bandits, the Abbot, Pei, the wolves and the swordsman come later, with the materials found here.
 - **phish sees before and after from the real game first,** same place, same light, same distance: once from the player's camera and once close up. The new model replaces the old one only after phish's yes.
-- **It stays within the time per picture we have** (goal 13 ms, `docs/PLAN.md` in the private repository). Measured in the game, before and after, in the same fight. Six bandits at once count six times.
+- **It stays within the time per picture we have** (goal 13 ms, `docs/BUILDING.md` in the private repository). Measured in the game, before and after, in the same fight. Six bandits at once count six times.
 - **It keeps its skeleton, its size and its reach** (except the small snake, whose new size comes first), so that no animation, blow or test has to be made again. A model that needs a new skeleton is a new feature and not a refinement.
 - **Judge it moving.** Cloth, hair and hands go wrong in motion, so a film of a fight belongs to the pictures.
 - Made by script or free ones are fine. A bought model needs phish's yes first.
@@ -392,27 +393,11 @@ For then: the host owns the foes, everybody owns their own hero, and the one who
 
 ## Who does what
 
-**Only one machine has Unreal: phish's PC.** That changes how we work. Cloud threads prepare, and the thread on the PC puts it together. It should never wait for a design, and never have three threads in its editor.
+**The table of areas, threads and files is `docs/TEAM.md` in the private repository, and there is no second one.** What each of them does now stands in `docs/QUALITY.md` there.
 
-| Track | Owner (thread) | Now | Needs Unreal? |
-|---|---|---|---|
-| **The Unreal project** | Build the first Unreal version | Wave 9, then a sharp film of the snake's fight (3d), then each round as it comes | Yes. Nobody else opens the project there |
-| **Snake** | Build the snake for Unreal | The two pythons rest. **The main line of the game now:** the small snake, round by round (3d) | No, the PC thread builds it in |
-| **The swordsman** | Make the hero look and fight great | The swordsman waits for funding. **Proposed: skin, head and eyes of the small snake** (3d) | No, the PC thread builds it in |
-| **Effects** | Make combat effects feel alive | **Now works for the snake:** the bite, then each of her skills (3d) | No, the PC thread builds them in |
-| **Boss and foes** | Build the first Unreal boss | The Pale Abbot is in. **Now how the bandits take a bite and a hold** (3d) | No, the PC thread builds them in |
-| **Friends, plan of the proof** | Rebuild the game in Unreal | Done. Friends rest until stage 8 | No |
-| **Repository and merging** | Build wuxia cultivation game | Merges `main` here. Now the light at the village gate (3d). The next chapter is parked with it | No |
-| **Beasts** | Create a playable beast path | Design and tables are done: `BEASTS.md`. Now the lengths and first skills of the small snake (3d) | No |
-| **Climb** | Build a huge cultivation levelling system | Designed to the ending. Ranks and saves are built. Next, the bots for the small snake (3d) | No |
-| **Martial arts** | Design martial arts skills and styles | Twelve styles are designed: `ARTS.md`. Now the rework of the small Wudang (3b) | No |
-| **Who you are** | Add sects, bloodlines and karma | Now the rework of Divine Thunder (3b). The rest waits for its result | No |
-| **Lore** | Make the world deeply Chinese | The story of the sword snake, after phish has judged the draft. A check that bought models are Chinese and not Japanese. Owns `WRITING.md` | No |
-| **Sound** | Improve game sound and music | Sounds for fight, snake, thunder, Wudang and abbot are made. New ones with each show list (3b) | No |
+**Only one machine has Unreal: phish's PC.** Cloud threads prepare, and the thread on the PC puts it together. It should never wait for a design, and never have three threads in its editor. How work gets there: `docs/BUILDING.md` there.
 
 **Free to take:** a budget sheet (2.8).
-
-**How work reaches the PC:** other threads cannot write to the thread on the PC, so questions and notes for it go through the project's coordinator. Designs and data through the public repo, models and the Unreal project only through the private place (2.1). Say what you hand over, where it lies and how to see that it works.
 
 ## What must not break
 
