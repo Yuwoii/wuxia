@@ -73,10 +73,10 @@ Not worth building now, though they are in the design: Decoys on a key (Golden C
 | 2. Young pythons | sizes only | 1: the giant of ink, for tail, coil and both finishers | yes |
 | 3. [Shadow Snake](SMALL_SNAKE.md#level-6-three-bodies) | 1 | 0, three grow | tried by bots |
 | **phish plays the run with all three** | | | |
-| 4. [Two-Headed](TWO_HEADS.md), [Blade-Devouring](IRON_LINE.md) | 2 | 5 | Two-Headed: yes, without two skills. Blade-Devouring: no |
+| 4. [Two-Headed](TWO_HEADS.md), [Blade-Devouring](IRON_LINE.md) | 2 | 5 | Two-Headed: built, not played by phish. Blade-Devouring: no |
 | 5. Assassin Viper | 1 | 1 | no |
 | 6. [Three bloodlines](SNAKE_BLOOD.md) | 0 | 3 small ones | yes |
 | 7. Tier 7 | 3 | 4 | no |
 | 8. Tier 9 | 3 | 5 | no |
 
-Steps 1 to 3 are the vertical slice: one snake that begins tiny, casts, grows, and becomes one of three. phish, 2026-12-25: "maybe start working on the other snakes already too", so the Two-Headed Snake is being built. The Blade-Devouring Python waits for phish's yes to the line. Steps 7 and 8 need heavier enemies and a night place, so they come with the chapters that have them.
+Steps 1 to 3 are the vertical slice: one snake that begins tiny, casts, grows, and becomes one of three. phish, 2026-12-25: "maybe start working on the other snakes already too", so the Two-Headed Snake is built and waits to be played. The Blade-Devouring Python waits for phish's yes to the line. Steps 7 and 8 need heavier enemies and a night place, so they come with the chapters that have them.
