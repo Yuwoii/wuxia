@@ -1,6 +1,6 @@
 # The Iron line, made again
 
-*2026-12-25. phish: "i dont like the iron hook snake evolution line, do a rehaul on that like we did the chinese wiki rehaul on all the other stuff". This page takes the place of the Iron Hook Snake and the Iron Chain Python, and changes the Elephant-Devouring Python. A design: nothing is built, and phish has not judged it. Every number is a start value.*
+*2026-12-25. phish: "i dont like the iron hook snake evolution line, do a rehaul on that like we did the chinese wiki rehaul on all the other stuff". This page takes the place of the Iron Hook Snake and the Iron Chain Python, and changes the Elephant-Devouring Python. A design: nothing is built, and the pictures are only an idea. phish on 2026-12-25: "new iron line good". Every number is a start value.*
 
 **In one sentence:** she eats, and what she eats becomes her body. First ore, then blades, then fire, then everything.
 
@@ -34,13 +34,15 @@
 | Always | **0.35x** damage taken during skills. All four keep this | **Blade Ridge** | **Furnace Blood** | **Endless Belly** |
 | Hold | Drags him into the others | also takes his weapon | also holds heavy enemies, and he takes **Burn** | swallows him |
 | 1 | Iron Tail Drop | Iron Tail Drop | Iron Tail Drop, now it shatters statues | Iron Tail Drop |
-| 2 | Closing Ring | **Blade-Seizing Lodestone**, new | Mountain Plough comes back, glowing | **Devouring Breath**, new |
+| 2 | Closing Ring | **Feast of Blades**, new | Mountain Plough comes back, glowing | **Devouring Breath**, new |
 | 3 | Mountain Plough | **Hundred Blades Return**, new | **Molten Breath**, new | **Bones After Three Years**, new |
 | T | Mount Tai Falls | **Mountain of Blades**, new | **Nine Cauldrons Fall**, new | **Swallow Mountains and Rivers**, new |
 | Physical | hold, 3 | hold, 3 | hold, 1, 2 | hold, 1 |
 | Spells | 1 and 2 (giant of ink), T | 1 (giant of ink), 2, T | 3, T | 2, 3, T |
 
 ## Tier 2: Blade-Devouring Python
+
+**The full brief for building her: [BLADE_DEVOURING](BLADE_DEVOURING.md).**
 
 *The ore in her has turned to lodestone. When she passes a camp at night, the knives leave their sheaths.*
 
@@ -49,7 +51,7 @@
 | **Blade Ridge**, always | Take a weapon or kill an enemy: 1 Blade in your back, up to 6. 1 more every **5 s**. Each boss attack that hits you during a skill leaves 1 Blade | |
 | **Hold** | **Coil** him, drag him, and take his weapon | as the Black Iron Python |
 | **1**, 12 qi | Iron Tail Drop, unchanged | AoE, 7.5 m line. Damage 6x, balance damage 4.4x |
-| **2**, 16 qi, **Blade-Seizing Lodestone** 玄磁奪兵 | **Disarm** all enemies within **10 m** for **3 s**. Their weapons fly to you and cut everyone in between. Gain 1 Blade for each, 2 from a boss | AoE, 10 m radius. Damage 1.5x, balance damage 2x. On a boss: **Delay 0.5 s** instead of Disarm |
+| **2**, 16 qi, **Feast of Blades** 百刃宴 | **Disarm** all enemies within **10 m** for **3 s**. Their weapons fly to you and cut everyone in between. Gain 1 Blade for each, 2 from a boss | AoE, 10 m radius. Damage 1.5x, balance damage 2x. On a boss: **Delay 0.5 s** instead of Disarm |
 | **3**, 14 qi, **Hundred Blades Return** 百刃齊還 | Whip all your Blades off your back, plus 2 of your own scales. They spread over the enemies in front of you | Multi-target, 12 m range. Damage 1.2x, balance damage 1x per Blade |
 | **T**, **Mountain of Blades** 刀山 | Every blade on the field sinks into the ground. Then a mountain of blades breaks out under your enemies | AoE, 8 m radius. AoE damage 9x, balance damage 12x. The strongest enemy: damage 15x |
 
@@ -93,7 +95,7 @@
 | **T**, **Swallow Mountains and Rivers** 氣吞山河 | Jaws of black wind rise around the whole fight and close. Dark for **1 s**. Common enemies below **30%** health do not come out | AoE, 12 m radius. AoE damage 14x, balance damage 16x |
 
 - **Together:** 2 fills the belly, 3 empties it. A full belly swallows nobody until then.
-- **Why only here does she pull:** the lodestone takes the weapons and leaves the men standing. Her breath takes everything.
+- **Why only here does she pull:** her feast takes the weapons and leaves the men standing. Her breath takes everything.
 - **Head:** her own stays in proportion, at most 1.3x as wide as her neck, with the jaw open only during 2. The huge jaws are wind and darkness, not a second head. phish on the giant of Shadow Fang: "its head so comically big". Whoever she has swallowed shows as one bulge that travels down.
 - **Deed:** shatter 4 statues with one Iron Tail Drop, 5 times. Without it she comes 3 levels later.
 - After the story she becomes the Mountain-Coiling Python (tier 12), as before: moss and trees grow on what she has eaten.
@@ -130,7 +132,7 @@
 | Thousand-Skin Python, Mountain-Devouring Serpent | grew out of Iron Chain | grow out of Molten Iron |
 | Four-Legged Python | Thousand-Pound, Two-Headed | also Blade-Devouring |
 
-## What there is to make, after phish's yes
+## What there is to make
 
 | Body | Model | New skills | New for enemies |
 |---|---|---|---|
@@ -143,7 +145,7 @@ Only the Blade-Devouring Python can be built soon. The other two need heavy enem
 ## Open
 
 - Ribs, cauldrons and statues are walls for a few seconds. That needs a test with nine enemies, who must find their way round.
-- The door bearer of the next chapter: his door is wood, so the lodestone takes nothing from him.
+- The door bearer of the next chapter: his door is wood, so Feast of Blades takes nothing from him.
 - **The secret of the story is safe:** she swallows the sabres of bandits. No text says "sword snake".
 - A critic read the first version and found 12 weak points. The largest: key 2 pulled in every body, as in the old line. Now only the last body pulls. No bot has played any of it.
 - No native reader has checked the Chinese names. A web search found none of the three new form names in a novel or game.

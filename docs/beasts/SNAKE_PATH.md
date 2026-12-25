@@ -44,7 +44,7 @@ One question tells them apart: **what do you do when four men come at you?**
 | **Tier 7** | **Molten Iron Python**. Pours iron over them and breaks the statues. New: 3 and T | **House Guardian Snake**. Her ring moves with her and stops arrows. New: 2 | **Midnight Snake**. Miasma becomes night: 6 m wide, nobody inside sees her. New: 3 |
 | **Tier 9** | **Mountain-Devouring Serpent**. Breathes them in and spits out bones. New: 2, 3 and T | **Nine-Headed Serpent**. Bites three at once, holds four. New: 1 | **Lamp-Devouring Serpent**. Each death puts out the light round it. New: 1 |
 
-**The Iron line was made again on 2026-12-25,** because phish did not like the Iron Hook Snake: [IRON_LINE](IRON_LINE.md). It waits for phish's yes.
+**The Iron line was made again on 2026-12-25,** because phish did not like the Iron Hook Snake: [IRON_LINE](IRON_LINE.md). phish: "new iron line good".
 
 **The rule for every new body:** one change to the hold or to what she always does, one new key, and a new finisher only where the old one no longer fits. The rest of the hand stays, so nobody learns four keys anew after level 6. The Iron line changes more, since each of its bodies fights in another way. There T comes two levels after the body.
 
@@ -59,7 +59,7 @@ There are six reasons to press a key beside biting and holding. Every body needs
 | **Reach** somebody far away | Venom Arrow, Shadow Fang | Hundred Blades Return, Molten Breath | Silk Thread Strike |
 | **Many** at once | Venom Arrow | Iron Tail Drop, Mountain Plough | Silk Thread Strike |
 | **Gather** them | | Closing Ring | Golden Cicada Skin |
-| **Not be hurt** | Shadow Fang, Miasma | 0.35x damage taken during skills, Blade-Seizing Lodestone | Jade Mirror Scales |
+| **Not be hurt** | Shadow Fang, Miasma | 0.35x damage taken during skills, Feast of Blades | Jade Mirror Scales |
 | **Cash in** what was prepared | Shadow Fang (Venom) | Blades, statues, a full belly | the caught attack |
 | **End it** | Ten Thousand Snakes | Mount Tai Falls | White Rainbow |
 
@@ -73,10 +73,10 @@ Not worth building now, though they are in the design: Decoys on a key (Golden C
 | 2. Young pythons | sizes only | 1: the giant of ink, for tail, coil and both finishers | yes |
 | 3. [Shadow Snake](SMALL_SNAKE.md#level-6-three-bodies) | 1 | 0, three grow | tried by bots |
 | **phish plays the run with all three** | | | |
-| 4. [Two-Headed](TWO_HEADS.md), [Blade-Devouring](IRON_LINE.md) | 2 | 5 | Two-Headed: built, not played by phish. Blade-Devouring: no |
+| 4. [Two-Headed](TWO_HEADS.md), [Blade-Devouring](BLADE_DEVOURING.md) | 2 | 5 | Two-Headed: built, not played by phish. Blade-Devouring: no |
 | 5. Assassin Viper | 1 | 1 | no |
 | 6. [Three bloodlines](SNAKE_BLOOD.md) | 0 | 3 small ones | yes |
 | 7. Tier 7 | 3 | 4 | no |
 | 8. Tier 9 | 3 | 5 | no |
 
-Steps 1 to 3 are the vertical slice: one snake that begins tiny, casts, grows, and becomes one of three. phish, 2026-12-25: "maybe start working on the other snakes already too", so the Two-Headed Snake is built and waits to be played. The Blade-Devouring Python waits for phish's yes to the line. Steps 7 and 8 need heavier enemies and a night place, so they come with the chapters that have them.
+Steps 1 to 3 are the vertical slice: one snake that begins tiny, casts, grows, and becomes one of three. phish, 2026-12-25: "maybe start working on the other snakes already too", so the Two-Headed Snake is built and waits to be played. The Blade-Devouring Python is next: [BLADE_DEVOURING](BLADE_DEVOURING.md). Steps 7 and 8 need heavier enemies and a night place, so they come with the chapters that have them.
