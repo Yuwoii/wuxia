@@ -94,13 +94,13 @@ A rule may still be tried there, when that is quicker than in Unreal.
 
 There are no dates. Each step ends with something phish can play. A bot can check rules, but only a person can say whether it is good.
 
-**In short, from today (25 December 2026) to the end.** The next step starts when phish likes the one before.
+**In short, from today (25 December 2026) to the end.** The next step starts when phish likes the one before. phish on 25 December: "i like scope of stage one [...] just continue working crazy good stage 1 so we have the store front foundation".
 
 | | Step | What phish gets to play |
 |---|---|---|
-| **1** | **The snakes on the bare stage.** Ten of them, each with skills of her own, against bandits between plain blocks. We are here (part of 3d) | Every snake and every skill, until they feel right |
-| **2** | **Her fight goes back into the valley.** Grass, light and water, paused until now, are made to fit her | The same fight in a real place |
-| **3** | **The first run with her,** from the first bandit to the Pale Abbot. She starts at half a metre and grows (3c, played again) | About half an hour in one sitting, with levels, new skills and saves |
+| **1** | **Stage one: the first chapter as the snake, good enough for a store page.** We are here. Ten snakes stand on the bare stage, three more follow, then players have a say in the next ones. Beside them: healing, a longer first chapter with slower levels, and her fights back in the valley, with grass and light that fit her (3c and 3d) | From the first bandit to the Pale Abbot in one sitting, starting at half a metre and growing. On the stage, every snake and every skill |
+| **2** | **The store page:** a trailer and pictures from the game | The page, before anybody else sees it. phish decides when it goes public |
+| **3** | **What players and phish say about stage one** is made better, before anything new | The first chapter again |
 | **4** | **The next chapter,** *Two Names on a Door*, and the rest of the first valley (3e) | A story with people in it, and a return to a place one knows |
 | **5** | **More snakes and more regions:** her further evolutions, Lantern Gorge, the Inkstone and a small ending, with cultivation, sects and karma growing beside them (stages 4 to 6) | A whole small game from start to end |
 | **6** | **The middle chapters and the full ending,** around tier 10 (stage 7) | The whole story |
