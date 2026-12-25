@@ -5,7 +5,7 @@ import { EXTRA, HUMAN, kitOf } from '../src/beasts/kits';
 import { VERBS, workOf } from '../src/beasts/cost';
 import { formAttacks, LABELLED, labels, skillAttacks, type Attack } from '../src/beasts/attacks';
 import { COAT, coat, EVENTS, type Mark, MARK_TEXT, MARKS, noTally, paint } from '../src/beasts/marks';
-import { HAND, INNER, LESSONS, NATURES, SETS, SKILLS } from '../src/beasts/hand';
+import { HAND, INNER, LESSONS, LIFESTEAL, NATURES, SETS, SKILLS } from '../src/beasts/hand';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
 import { CROSSED, FORM_SKILLS, LIMITS, ORDER, OWN, OWN_COST, STEPS, TRAILS } from '../src/beasts/trails';
 
@@ -55,12 +55,12 @@ export const beastTables = (csv: (rows: Row[]) => string, json: (v: unknown) => 
   ]),
   'beasts/form_skills.csv': csv(Object.entries(FORM_SKILLS).flatMap(([form, list]) => list.map((k, i): Row => ({ Name: `${form}${i + 1}`, Form: form, Slot: i < 3 ? 'skill' : 'finisher', Title: k.title, Qi: k.cost || undefined, Labels: tag(`${form}${i + 1}`, i < 3 ? 'skill' : 'finisher', k.cost), Rule: k.rule })))),
   'beasts/own_skills.csv': csv(STARTERS.flatMap((s) => [...OWN[s].skills, OWN[s].finisher].map((title, i): Row => ({ Name: `${s}Own${i + 1}`, Starter: s, Slot: i < 3 ? 'skill' : 'finisher', Title: title, Labels: s === 'snake' ? tag(`${s}Own${i + 1}`, i < 3 ? 'skill' : 'finisher', OWN_COST[i]) : undefined, Rule: OWN[s].rules?.[i], TwistA: OWN[s].twists?.[i][0], TwistB: OWN[s].twists?.[i][1] })))),
-  'beasts/snake_skills.csv': csv(SKILLS.map((k): Row => ({ Name: k.id, Group: k.group, Kind: k.kind, Of: k.of, Level: k.level, Title: k.title, Han: k.han, Qi: k.qi || undefined, Target: k.target, Area: k.area, Damage: k.damage, Poise: k.balance, Per: k.per, Hint: k.hint, Rule: k.rule, TwistA: k.twists[0], TwistB: k.twists[1], Built: !!k.built }))),
+  'beasts/snake_skills.csv': csv(SKILLS.map((k): Row => ({ Name: k.id, Group: k.group, Kind: k.kind, Of: k.of, Level: k.level, Title: k.title, Han: k.han, Qi: k.qi || undefined, Target: k.target, Area: k.area, Damage: k.damage, Poise: k.balance, Per: k.per, Lifesteal: k.lifesteal, Hint: k.hint, Rule: k.rule, TwistA: k.twists[0], TwistB: k.twists[1], Built: !!k.built }))),
   'beasts/snake_breaths.csv': csv(Object.entries(NATURES).map(([id, n]): Row => ({ Name: id, Title: n.title, Breath: n.breath, Flight: n.flight, Bodies: n.bodies.join(' ') }))),
   'beasts/snake_inner_arts.csv': csv(INNER.map((a): Row => ({ Name: a.id, Title: a.title, Han: a.han, Path: a.path, Rule: a.rule }))),
   'beasts/snake_sets.csv': csv(SETS.map((x): Row => ({ Name: `${x.body}_${x.art}`, Body: x.body, InnerArt: x.art, Skill1: x.skills[0], Skill2: x.skills[1], Skill3: x.skills[2], Finisher: x.finisher }))),
   'beasts/snake_lessons.csv': csv(LESSONS.map(([Level, Teaches]): Row => ({ Name: `Level${Level}`, Level, Teaches }))),
   'beasts/crossings.csv': csv(STARTERS.flatMap((s) => CROSSINGS[s].map((way, i) => ({ Name: `${s}${i + 1}`, Starter: s, Obstacle: i + 1, What: OBSTACLES[i], Way: way })))),
-  'beasts/rules.json': json({ hiddenPages: 3, forms: FORM_RULES, snakeBody: BODY, coat: COAT, sameForEverybody: EXTRA, steps: STEPS, snakeHand: HAND, limits: LIMITS }),
+  'beasts/rules.json': json({ hiddenPages: 3, forms: FORM_RULES, snakeBody: BODY, coat: COAT, sameForEverybody: EXTRA, steps: STEPS, snakeHand: HAND, lifesteal: LIFESTEAL, limits: LIMITS }),
   'beasts/checks.json': json(checks()),
 });

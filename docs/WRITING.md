@@ -117,6 +117,7 @@ One word, one meaning, for people, beasts, bloodlines and items. The list is `to
 | **Unseen** | Enemies cannot see or target you until you strike. |
 | **Invincible** | Nothing can hurt you. |
 | **Unstoppable** | Hits still hurt, but cannot move or Interrupt you. |
+| **Lifesteal** | You heal by this share of the health the enemy loses. Bosses give none. Always say the share: Lifesteal 30%. |
 | *Input* | |
 | **Hold** | Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go. |
 <!-- /terms -->

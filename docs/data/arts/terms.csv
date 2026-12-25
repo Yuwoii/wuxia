@@ -34,4 +34,5 @@ Name,Kind,Means
 "Unseen","Defence","Enemies cannot see or target you until you strike"
 "Invincible","Defence","Nothing can hurt you"
 "Unstoppable","Defence","Hits still hurt, but cannot move or Interrupt you"
+"Lifesteal","Defence","You heal by this share of the health the enemy loses. Bosses give none"
 "Hold","Input","Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go"

@@ -74,6 +74,21 @@
   "innerLevel": 8,
   "trailsFromTier": 3
  },
+ "lifesteal": {
+  "skills": {
+   "flurry": 0.3,
+   "chain": 0.5
+  },
+  "bodies": {
+   "hold": 0.5,
+   "of": [
+    "shadowsnake",
+    "assassin",
+    "nightsnake",
+    "lampeater"
+   ]
+  }
+ },
  "limits": [
   {
    "id": "calm",

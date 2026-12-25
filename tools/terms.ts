@@ -40,6 +40,7 @@ export const TERMS: Term[] = [
   { term: 'Unseen', kind: 'Defence', means: 'Enemies cannot see or target you until you strike' },
   { term: 'Invincible', kind: 'Defence', means: 'Nothing can hurt you' },
   { term: 'Unstoppable', kind: 'Defence', means: 'Hits still hurt, but cannot move or Interrupt you' },
+  { term: 'Lifesteal', kind: 'Defence', means: 'You heal by this share of the health the enemy loses. Bosses give none' },
   { term: 'Hold', kind: 'Input', means: 'Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go' },
 ];
 
@@ -53,7 +54,7 @@ const N = '\\d+(?:\\.\\d+)?';
 export const IMPORTANT = new RegExp([
   // phish, 2026-12-25, instead of "2 Coil": "say wrapped around x times with the damage multiplier too".
   '\\b[Ww]rap(?:s|ped)?\\b(?:[^.,:(]{0,45}? \\d (?:more )?times?\\b)?',
-  `\\b(?:${[...TERMS.filter((t) => t.kind !== 'Numbers').map((t) => t.term), ...OWN].join('|')})\\b(?:(?: up to)? ${N}(?: (?:m|s)\\b)?)?(?: damage\\b)?`,
+  `\\b(?:${[...TERMS.filter((t) => t.kind !== 'Numbers').map((t) => t.term), ...OWN].join('|')})\\b(?:(?: up to)? ${N}(?:%| (?:m|s)\\b)?)?(?: damage\\b)?`,
   `\\b(?:up to )?${N}(?:x|%)(?: (?:AoE |balance )?damage\\b)?`,
   `\\b(?:up to )?${N} (?:m (?:radius|line|cone|range)|m|s|stacks?|enemies|qi|Intent|Venom|Burn|Bleed|Strokes?|wing-beats?|Decoys?|Force|Bell Layers?|Waves?|Wounds?)\\b`,
 ].join('|'), 'g');

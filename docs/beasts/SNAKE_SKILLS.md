@@ -5,7 +5,7 @@
 **phish, 01:15 UTC:** "like how we planned for humans to have multiple 1,2,3 and T skills to pick from, will it be the same for snakes? couldnt there be some standard skills and special skill and finishers aswell etc."
 **phish, 01:18 UTC:** "players that like spell like skills more can go more into casting and martial arts cqb players can put more emphasis on that when setting up their snake skills, also, maybe give each snake a standard casting skill like, earth type gets earth projectgile, iron get iron projectile, and so on."
 
-phish has not judged any of this yet.
+phish has not judged the page yet. 19:16 UTC, on healing: "with heal i didnt mean lifesteal ... maybe a few skills with lifesteal or snakes that have it idk, maybe small skillbool rework again". So a few have it: [Lifesteal](#lifesteal).
 
 ## One system with the swordsman
 
@@ -38,8 +38,8 @@ The same key and the same 12 qi. What differs is how it flies, whom it meets and
 | Nature | Breath | How it flies | Good for | Weak at |
 |---|---|---|---|---|
 | Venom | Venom Arrow | straight through everybody | a row of men, preparing Shadow Fang | one man alone |
-| Iron | Iron Gall | one heavy ball, stops in the first man and throws him | bosses, guards | a crowd that stands apart |
-| Jade | Jade Returns Whole | from man to man, then back to her | small groups, saving qi | bosses |
+| Iron | Iron Gall | one heavy ball that bounds on from man to man and grows | guards, a loose group | saving qi |
+| Jade | Jade Returns Whole | a stream of crystal scales, there and back to her | small groups, saving qi | bosses |
 | Shadow | Shadow-Shooting Sand | low over the ground, at the shadow | keeping three men away | damage |
 | Fire | Molten Iron Flowers | up in an arc, then down as rain | men who stand together | men who move |
 | Earth | Siege Stone | rolls, grows, takes all off their feet | far away | close by |
@@ -57,7 +57,7 @@ With the same bite for everybody, a snake with three spells was the weakest of a
 | | Inner Pill Art 內丹功 | Small Heavenly Circuit 小周天 | Dragon Sinew Art 龍筋功 |
 |---|---|---|---|
 | For | caster | between | close fighter |
-| Rule | Strike sends out her pill, 9 m, 0.8x every 0.55 s, 3 qi per hit | after a spell the next martial skill costs half, and the other way round. Each change heals 5% | after each martial skill a bite follows by itself, 0.8x, and gives 5 qi |
+| Rule | Strike sends out her pill, 9 m, 0.8x every 0.55 s, 3 qi per hit | after a spell the next martial skill costs 70%, and the other way round. Each change heals 5% | after each martial skill a bite follows by itself, 0.8x, and gives 5 qi |
 | Where she stands | 6 m away | comes and goes | among them |
 
 The snake that raises a pill of light in her belly and lets it out under the moon is one of the oldest snake tales. Holding is the same with all three: hold Strike at a man in reach.
@@ -73,6 +73,33 @@ The snake that raises a pill of light in her belly and lets it out under the moo
 | All others | work the same in every body |
 
 0.35x damage during skills belongs to the Iron bodies and not to their skills.
+
+## Lifesteal
+
+Flowers she carries heal every snake (healing thread, `docs/FEED.md` in wuxia-unreal). Lifesteal is for a few, and **a boss gives none**: when strong bites healed on the Pale Abbot, a bot that never defends beat him.
+
+| Who | Share | Of what | Price |
+|---|---|---|---|
+| Shadow Snake, Assassin Viper, Midnight Snake, Lamp-Devouring Serpent | 50% | what an enemy loses while she is wrapped around him | she stays on one man while the others strike |
+| Startled Snake Enters the Grass (martial, any body) | 30% | the damage of its bites | 14 qi, it was 12 |
+| Chain Stratagem (spell, any body) | 50% | only what the chain passes on, not the first pull | 20 qi, 24 outside the Shadow line |
+| Mountain-Devouring Serpent, as built | 3% of her health | each enemy she swallows | each makes her 6% slower |
+
+**Why these.** The Shadow line had the weakest hands and gained nothing by wrapping around anybody. A snake that lives in the dark and drinks from one man at a time fits her, and it is one rule for the whole line. The two skills were among the weakest, one is martial and one a spell, so both ways to play have one.
+
+**Not chosen:** Shadow Fang (at 50% the Shadow Snake kept 85% of her health against six men with it alone, 21% without, and every hatchling has it, so everybody would steal life). Great Silk Reeling (a finisher comes too seldom, it healed 5 to 8%). The Nine-Headed Serpent (she holds four at once and would heal four times). Iron and Jade: Iron takes less damage, Jade gives it back, both are strong already.
+
+**Tried by bots** (`tools/offline/skill_bot.sh` at round-s10 with lifesteal added, 100 fights for each number, 25 December). How strong the men may be until she wins half of the fights, 3 men / 6 men. A difference under 10% is chance:
+
+| | Her own hand | the same with lifesteal | Startled Snake on 3, before and with | Chain on 3, before and with | Both and the Circuit, before and with |
+|---|---|---|---|---|---|
+| Shadow Snake | 1.4 / 0.9 | 1.5 / 0.9 | 1.3 / 0.8, 1.6 / 0.9 | 1.4 / 0.9, 1.5 / 1.0 | 1.5 / 0.9, 2.0 / 1.1 |
+| Assassin Viper | 1.4 / 0.9 | 1.5 / 1.0 | 1.3 / 0.8, 1.5 / 0.9 | 1.2 / 0.8, 1.4 / 1.0 | 1.6 / 0.9, 1.9 / 1.1 |
+| Black Iron | 2.2 / 1.3 | none | 1.9 / 1.3, 2.4 / 1.5 | 2.3 / 1.4, 2.1 / 1.4 | 2.4 / 1.4, 3.0 / 1.9 |
+| White Jade | 3.5 / 1.7 | none | 2.0 / 1.2, 2.2 / 1.5 | 2.9 / 1.7, 3.6 / 1.6 | 1.9 / 1.0, 2.7 / 1.3 |
+| Two-Headed Snake | 3.6 / 1.8 | none | 2.3 / 1.2, 2.6 / 1.3 | 4.0 / 1.5, 3.6 / 1.8 | 1.9 / 1.0, 2.1 / 1.4 |
+
+These were measured with Startled Snake at 12 qi. At 14 qi Black Iron comes to 2.1 / 1.5 with it on 3 and to 2.9 / 1.8 with both and the Circuit, while the Circuit with her own hand gives about 2.8 / 1.7. White Jade and the Two-Headed Snake stay better off with their own skills. **Not tried:** men tougher than bandits, wolves and archers, and the valley, where flowers heal as well.
 
 ## Measured
 
@@ -101,11 +128,6 @@ What about 400 random sets showed before that:
 
 ## Building it
 
-1. The set in place of the four fixed keys: `SkillOf(Rules, S, Which)` reads three skills and a finisher from the snake. `BeginSkill` and the test for Golden Cicada Skin in `StepSnake` have to ask it too, today they ask by the body.
-2. All ten skills that are built can be picked at once. That alone is worth playing.
-3. Then the inner arts, because they carry the two paths.
-4. Then the Breaths of the three first bodies: Iron Gall, Jade Returns Whole, Shadow-Shooting Sand.
-5. Then the standard martial skills: Autumn Wind, Startled Snake, Great Silk Reeling, Python Turns Over.
-6. Then Ten Steps, One Kill, the Chain, the Wine Cup. The other four Breaths come with their bodies.
+Played on the test stage today: the choice itself, the inner arts, 24 of the 28 skills in the table. What is missing: Snake in the Wine Cup, and the Breaths of fire, earth, water and thunder. No variant is built. Later bodies bring skills of their own, whose words and numbers live in the game (`LineOf` in `Rules/Pythons.cpp`, `Data/tune/pythons.csv`); the page shows them.
 
 Each new skill gets a brief of its own before it is built, with the five questions of `docs/QUALITY.md` in wuxia-unreal.

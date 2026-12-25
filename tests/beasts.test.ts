@@ -6,7 +6,7 @@ import { HUMAN, KNOWN, kitOf } from '../src/beasts/kits';
 import { coat, EVENTS, type Mark, MARKS, noTally, paint } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
 import { LENGTH } from '../src/beasts/snake';
-import { HAND, INNER, LESSONS, NATURES, SETS, SKILLS } from '../src/beasts/hand';
+import { HAND, INNER, LESSONS, LIFESTEAL, NATURES, SETS, SKILLS } from '../src/beasts/hand';
 import { CROSSED, FORM_SKILLS, GESTURES, ORDER, OWN, POSES, STEPS, TRAILS } from '../src/beasts/trails';
 import { against, measure } from '../tools/beasts';
 
@@ -177,6 +177,14 @@ describe('the snake picks her skills', () => {
     expect(new Set(SKILLS.map((k) => k.title)).size).toBe(SKILLS.length);
     expect(new Set(SKILLS.map((k) => k.id)).size).toBe(SKILLS.length);
     expect(JSON.stringify([SKILLS.map(({ han: _, ...k }) => k), NATURES, LESSONS])).not.toMatch(/\p{Script=Han}/u);
+  });
+  // phish, 2026-12-25: "maybe a few skills with lifesteal or snakes that have it".
+  it('and few of them steal life, with the share in the text', () => {
+    const shares = Object.entries(LIFESTEAL.skills);
+    expect(shares.length).toBeLessThanOrEqual(3);
+    for (const [id, share] of shares) for (const text of [find(id).rule, find(id).hint]) expect(text).toContain(`Lifesteal ${share * 100}%`);
+    for (const k of SKILLS) if (!LIFESTEAL.skills[k.id]) expect(k.rule).not.toContain('Lifesteal');
+    for (const b of LIFESTEAL.bodies.of) expect(formOf(b), b).toBeDefined();
   });
   it('with one Breath for every nature and every body of the story', () => {
     for (const [id, n] of Object.entries(NATURES)) { expect(find(n.breath)).toMatchObject({ group: 'breath', of: id }); for (const b of n.bodies) if (b !== 'hatchling') expect(formOf(b), b).toBeDefined(); }
