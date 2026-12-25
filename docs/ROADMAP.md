@@ -98,7 +98,7 @@ There are no dates. Each step ends with something phish can play. A bot can chec
 
 | | Step | What phish gets to play |
 |---|---|---|
-| **1** | **Stage one: the first chapter as the snake, good enough for a store page.** We are here. Ten snakes stand on the bare stage, three more follow, then players have a say in the next ones. Beside them: healing, a longer first chapter with slower levels, and her fights back in the valley, with grass and light that fit her (3c and 3d) | From the first bandit to the Pale Abbot in one sitting, starting at half a metre and growing. On the stage, every snake and every skill |
+| **1** | **Stage one: the first chapter as the snake, good enough for a store page.** We are here. Ten snakes stand on the bare stage, three more follow, then players have a say in the next ones. Beside them: healing, a longer first chapter with slower levels (a main quest, places beside it to explore and fight in, and a boss who asks for a level), and her fights back in the valley, with grass and light that fit her (3c and 3d) | From the first bandit to the Pale Abbot in one sitting, starting at half a metre and growing. On the stage, every snake and every skill |
 | **2** | **The store page:** a trailer and pictures from the game | The page, before anybody else sees it. phish decides when it goes public |
 | **3** | **What players and phish say about stage one** is made better, before anything new | The first chapter again |
 | **4** | **The next chapter,** *Two Names on a Door*, and the rest of the first valley (3e) | A story with people in it, and a return to a place one knows |
