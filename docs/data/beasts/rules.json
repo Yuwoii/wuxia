@@ -23,7 +23,7 @@
   },
   {
    "id": "boss",
-   "rule": "You can apply 1 Coil to a boss for 3 s. He struggles once in that time"
+   "rule": "You can wrap around a boss 1 time (0.75x damage per second), for 3 s. He struggles once in that time"
   }
  ],
  "snakeBody": {

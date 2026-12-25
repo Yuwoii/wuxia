@@ -84,7 +84,7 @@ Two pythons were the choice so far. They fight with their bodies, so whoever lik
 **The Shadow Snake**, 2.2 m long and as thick as two fingers, black without any shine, a thin line of ink behind her:
 
 - **After each kill** the other enemies lose sight of her for 2.5 s and strike where he fell.
-- **Hold:** every pulse of the squeeze applies 1 Venom. He can still throw her off, and she never has more than 2 Coil.
+- **Hold:** every pulse of the squeeze applies 1 Venom. He can still throw her off, and she is never wrapped around him more than 2 times (1.2x damage per second).
 - **Venom Arrow** applies 3 Venom and deals 1.8x damage. **Shadow Fang** deals 2.6x and 1x for each Venom, hides her for 1 s, and costs nothing if it kills. **Miasma** moves with her.
 - **Level 8:** Ten Thousand Snakes reaches 8 m.
 

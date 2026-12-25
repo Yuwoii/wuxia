@@ -24,22 +24,24 @@ const hit = (title: string, target: Target, area: string, damage: number, balanc
 const only = (title: string, target: Target, area: string, instead: string): Attack => ({ title, target, area, damage: 0, balance: 0, instead });
 
 const bite = (area = '3.2 m range', target: Target = 'Single target') => hit('Bite', target, area, 8, 8);
-const SQUEEZE = hit('Squeeze', 'Single target', 'the enemy you hold', 18, 0, 'per second with 2 Coil, 1x with 1 Coil');
-const SQUEEZE_3 = hit('Squeeze', 'Single target', 'the enemy you hold', 36, 0, 'per second with 3 Coil');
-const THIRD_COIL = hit('Third Coil', 'AoE', '3 m radius', 0, 20);
+const SQUEEZE = hit('Squeeze', 'Single target', 'the enemy you hold', 12, 0, 'per second, wrapped around him 2 times. 1 time: 0.75x');
+const SQUEEZE_3 = hit('Squeeze', 'Single target', 'the enemy you hold', 22, 0, 'per second, wrapped around him 3 times');
+/** The jade bodies are thinner and squeeze less. */
+const SQUEEZE_JADE = hit('Squeeze', 'Single target', 'the enemy you hold', 19, 0, 'per second, wrapped around him 3 times');
+const THIRD_COIL = hit('Third Wrap', 'AoE', '3 m radius', 0, 20);
 
 /** Attacks that a form adds or changes. A form that is missing here adds none. */
 const FORM_ATTACKS: Record<string, Attack[]> = {
   // Snake
   hatchling: [bite(), SQUEEZE], viper: [bite()], python: [SQUEEZE_3, THIRD_COIL], bamboo: [bite('5.2 m range, from above')],
   blackpython: [hit('Drag', 'Multi-target', 'enemies the held one hits', 6, 24)],
-  whitepython: [only('Returned Attack', 'AoE', '3.5 m radius', '50% of the damage of the attack you caught')],
-  barrel: [hit('Bite', 'Single target', '3.2 m range', 8, 8, 'per second')], bladeeater: [hit('Hundred Blades Return', 'Multi-target', '12 m range', 12, 10, 'per Blade')], molten: [hit('Shattered Statue', 'Single target', '9 m line', 40, 50)], assassin: [bite('3.2 m range, from behind')], twoheads: [bite()],
-  king: [only('Venom', 'Single target', '6 m range', 'Moves the remaining stacks')], house: [only('Ring', 'AoE', '3 m radius', '1 Coil')],
+  whitepython: [SQUEEZE_JADE, only('Returned Attack', 'AoE', '3.5 m radius', '50% of the damage of the attack you caught')],
+  barrel: [hit('Bite', 'Single target', '3.2 m range', 8, 8, 'per second')], bladeeater: [hit('Hundred Blades Return', 'Multi-target', '12 m range', 12, 10, 'per Blade')], molten: [hit('Shattered Statue', 'Single target', '9 m line', 40, 50)], assassin: [bite('3.2 m range, from behind')], twoheads: [bite(), SQUEEZE_JADE],
+  king: [only('Venom', 'Single target', '6 m range', 'Moves the remaining stacks')], house: [only('Ring', 'AoE', '3 m radius', 'Wraps around them 1 time: 0.75x damage per second')],
   feet: [hit('Drop', 'Single target', 'the enemy you hold', 6, 5, 'per metre, up to 8 m')], needle: [bite('6 m line, 3 enemies', 'Multi-target')], castskin: [SQUEEZE],
   lampeater: [only('Darkness', 'AoE', '7 m radius', 'No damage')], swallower: [hit('Bones After Three Years', 'AoE', '5 m radius', 30, 50, 'and 1.2x more for each enemy swallowed')], nineheads: [bite('3.2 m range, 3 enemies', 'Multi-target')],
   marsh: [only('Marsh', 'AoE', '2 m radius', '1 Venom per second')], ashline: [hit('Ash Line', 'AoE', 'along the line', 14, 20)],
-  moundcoiler: [only('Ring', 'AoE', 'edge of the ring, 10 m radius', '1 Coil')], torch: [only('Daybreak', 'AoE', '20 m radius', 'Sets off all Venom')], dragon: [hit('Dragon Dash', 'AoE', '15 m line', 70, 34)],
+  moundcoiler: [only('Ring', 'AoE', 'edge of the ring, 10 m radius', 'Wraps around them 1 time: 0.75x damage per second')], torch: [only('Daybreak', 'AoE', '20 m radius', 'Sets off all Venom')], dragon: [hit('Dragon Dash', 'AoE', '15 m line', 70, 34)],
   // Fox
   purple: [hit('Foxfire', 'Single target', '12 m range', 37, 30)], black: [hit('Tail Strike', 'AoE', '1.8 m wide, in front', 36, 30)], skull: [hit('Stolen Attack', 'Single target + AoE', '3 m radius', 46, 50, undefined, [18, 20])],
   pearl: [hit('Pearl', 'AoE', '2.5 m radius', 12, 0, 'per second'), hit('Return', 'Single target + AoE', '12 m line', 40, 30, undefined, [20, 15])],
@@ -60,7 +62,7 @@ function great(starter: Starter, id: string): Attack | undefined {
   const aoe: [number, number] | undefined = wide ? [one(k.burst * k.spread), one(k.burstPoise * k.spread)] : undefined;
   const make = (title: string, area: string, per: string, single: Target = 'Single target') => hit(title, wide ? 'Single target + AoE' : single, wide ? '3 m radius' : area, one(k.burst), one(k.burstPoise), per, aoe);
   if (starter === 'tiger') return make('Pounce', '6 m range', 'with 3 Strokes');
-  if (starter === 'spider') return id === 'slingshot' ? { ...make('Sling Leap', '22 m range', 'at full draw') } : make('Squeeze', 'all enemies with your Coil', id === 'flytiger' ? 'with 3 Coil' : 'with 5 Coil', 'Multi-target');
+  if (starter === 'spider') return id === 'slingshot' ? { ...make('Sling Leap', '22 m range', 'at full draw') } : make('Squeeze', 'all enemies in your threads', id === 'flytiger' ? 'wrapped 3 times' : 'wrapped 5 times', 'Multi-target');
   if (starter !== 'bird') return undefined;
   if (id === 'peng') return hit('Wing-beat', 'AoE', '5 m radius, below you', one(k.burst), one(k.burstPoise), 'every 0.55 s');
   if (id === 'phoenix') return hit('Phoenix Song', 'Single target + AoE', '12 m radius', one(k.burst), one(k.burstPoise), 'with 5 plumes', aoe);

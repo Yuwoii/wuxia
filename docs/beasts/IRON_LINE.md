@@ -49,7 +49,7 @@
 | | Rule | Labels |
 |---|---|---|
 | **Blade Ridge**, always | Take a weapon or kill an enemy: 1 Blade in your back, up to 6. 1 more every **5 s**. Each boss attack that hits you during a skill leaves 1 Blade | |
-| **Hold** | **Coil** him, drag him, and take his weapon | as the Black Iron Python |
+| **Hold** | **Wrap** around him, drag him, and take his weapon | as the Black Iron Python |
 | **1**, 12 qi | Iron Tail Drop, unchanged | AoE, 7.5 m line. Damage 6x, balance damage 4.4x |
 | **2**, 16 qi, **Feast of Blades** 百刃宴 | **Disarm** all enemies within **10 m** for **3 s**. Their weapons fly to you and cut everyone in between. Gain 1 Blade for each, 2 from a boss | AoE, 10 m radius. Damage 1.5x, balance damage 2x. On a boss: **Delay 0.5 s** instead of Disarm |
 | **3**, 14 qi, **Hundred Blades Return** 百刃齊還 | Whip all your Blades off your back, plus 2 of your own scales. They spread over the enemies in front of you | Multi-target, 12 m range. Damage 1.2x, balance damage 1x per Blade |
@@ -70,7 +70,7 @@
 | | Rule | Labels |
 |---|---|---|
 | **Furnace Blood**, always | You collect Blades as before, but they melt inside you: the more, the brighter you glow. The ground you crawl over glows for **2 s**: enemies on it take **Burn** | |
-| **Hold** | **Coil** heavy enemies like light ones. Whoever you hold takes **Burn** | |
+| **Hold** | **Wrap** around heavy enemies as you do around light ones. Whoever you hold takes **Burn** | |
 | **1**, 12 qi | Iron Tail Drop. Shatters every statue it hits | AoE, 9 m line. Damage 6x, balance damage 4.4x. A statue: 4x more |
 | **2**, 12 qi | Mountain Plough. The furrow glows for **4 s** | AoE, 11 m line. Damage 3.5x |
 | **3**, 16 qi, **Molten Breath** 吐火熔鐵 | Pour liquid iron over everyone in front of you. It sets, and they stand as iron statues: **Root 3 s**. Bosses: no Root, but your next Iron Tail Drop deals **4x** more | AoE, 9 m cone. AoE damage 3x, +0.4x per melted Blade |
@@ -88,7 +88,7 @@
 | | Rule | Labels |
 |---|---|---|
 | **Endless Belly**, always | Up to 5 enemies fit inside you. Each one swallowed is dead, heals you **3%** and makes you **10%** slower | |
-| **Hold** | Common enemies below **30%** health: swallow them. All others: **Coil** and **Squeeze** | |
+| **Hold** | Common enemies below **30%** health: swallow them. All others: **wrap** around them and **Squeeze** | |
 | **1**, 12 qi | Iron Tail Drop, by now with a tail as thick as a gate | AoE, 10 m line. Damage 6x, balance damage 4.4x |
 | **2**, 24 qi, **Devouring Breath** 吞天納地 | Breathe in for **2 s**: **Pull** everyone in front of you to your jaws, with arrows, blades and fire. Common enemies below **30%** health are swallowed. A boss loses flesh: counts as 2 | AoE, 14 m cone. At your jaws: damage 4x, balance damage 5x |
 | **3**, 16 qi, **Bones After Three Years** 三年吐骨 | Empty your belly. A ring of giant ribs breaks out of the ground around you, throws enemies back and stops arrows for **5 s** | AoE, 5 m radius. AoE damage 3x, +1.2x per enemy swallowed, balance damage 5x. **Knockback 4 m** |
