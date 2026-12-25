@@ -1,6 +1,6 @@
 # The snake picks her skills
 
-*2026-12-25. The design of the choice. Every skill with its numbers stands in [`snake_skills.csv`](../data/beasts/snake_skills.csv), written from `src/beasts/hand.ts`. The same as a page to look at and try: Snake skill book, source in `/mnt/project-files/beasts/skill-page`.*
+*2026-12-25. The design of the choice. Every skill with its numbers stands in [`snake_skills.csv`](../data/beasts/snake_skills.csv), written from `src/beasts/hand.ts`. The same as a page to look at and try: [Snake skill book](https://claude.ai/artifact/NTSSoGQ9aiG1EqJAAiyN5k), source in `/mnt/project-files/beasts/skill-page`.*
 
 **phish, 01:15 UTC:** "like how we planned for humans to have multiple 1,2,3 and T skills to pick from, will it be the same for snakes? couldnt there be some standard skills and special skill and finishers aswell etc."
 **phish, 01:18 UTC:** "players that like spell like skills more can go more into casting and martial arts cqb players can put more emphasis on that when setting up their snake skills, also, maybe give each snake a standard casting skill like, earth type gets earth projectgile, iron get iron projectile, and so on."
@@ -76,7 +76,7 @@ The snake that raises a pill of light in her belly and lets it out under the moo
 
 ## Measured
 
-Tried in the game's own rules (`wuxia-unreal`, branch `claude/project-thread-pyzy87`, 2026-12-25), 2.2 m long, by a bot that parries or dodges two of five attacks, three of four of the Abbot's. **The new skills were simple versions:** hits at the right moment and distance, with no flight time and no variants. The trial code was thrown away. The numbers are start values, nothing more.
+Tried in the game's own rules (`wuxia-unreal`, branch `claude/project-thread-pyzy87`, 2026-12-25), 2.2 m long, by a bot that parries or dodges two of five attacks, three of four of the Abbot's. **The new skills were simple versions:** hits at the right moment and distance, with no flight time and no variants. The trial code is not fit for the game. It lies in `/mnt/project-files/beasts/skill-page/trial.patch`, for that branch at b94b11b4. The numbers are start values, nothing more.
 
 | Body | Path | 1, 2, 3, T | Nine bandits, 60 fights | Pale Abbot, 20 fights |
 |---|---|---|---|---|
