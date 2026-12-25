@@ -16,9 +16,13 @@ Length divided by thickness. **This part is a plan: today only thickness, dodge 
 | Heavy | 12 to 18 | a little slower, short dodge, hits and holds hard | a man's legs, from 8 m on his hips |
 | Mountain | less than 12 | slowest and strongest, her body bars a path | a man. So the camera steps back by 1.5 m for each metre over 0.6 m of thickness |
 
+**A build never adds to a weakness that is already in a form's rule.** The Python's shorter dodge, the Black Iron Python's slower sprint, the Thousand-Pound Python that cannot dodge while she holds: these are the build, said in words. Otherwise she would pay twice.
+
 ## All 44
 
 Shape is the thickness of her neck as a share of the thickest place, where along her that is reached, and where the tail begins to thin.
+
+**In the story the first bodies come earlier than in this table, and are smaller:** Black Iron Python, White Jade Python and Shadow Snake at 2.2 m (tier 1, level 6), Blade-Devouring Python at 3.6 m and Two-Headed Snake at 4 m (tier 2), as built. [SNAKE_PATH](SNAKE_PATH.md) wins. Take only the build and the shape from here for them.
 
 | Tier | Snake | Length, m | Thickness, m | Build | Shape |
 |---|---|---|---|---|---|
@@ -74,6 +78,9 @@ Shape is the thickness of her neck as a share of the thickest place, where along
 - **Young pythons are alike.** Below 2.8 m all bodies have the build of the small snake, and from 7 m on their own. Between the two they change over.
 - **The Black Iron Python** is 0.25 m thick at 4 m, 0.38 m at 5 m and 1.05 m at 11 m. In the valley she was 1.16 m, by a fault that drew every snake twice as thick, and phish liked her so.
 - A coil is as high as she is thick. One of more than about 1 m hides the man she holds, so she winds round him flat, and his head stays free.
+
+- **In a fight at most 11 m of length and 1.3 m of thickness are drawn.** 1.3 m is the Mountain-Devouring Serpent, the thickest of the story. What is thicker comes after it.
+- **The Earth-Coiling Python** is too short at 22 m for her ring of 20 m, which would need 63 m. So she grows for it.
 
 ## Where the measures come from
 
