@@ -179,7 +179,7 @@ export const BLOW: Record<string, number> = { hatchling: 1.55, viper: 1.21, pyth
 
 /**
  * Snakes that win by holding. Since phish played it (2026-12-24) a coil is one long press that drains health, and no longer a second press that also costs balance.
- * So a third of the old balance became damage. Built numbers: 10, 17 and 36 a second with one, two and three coils (docs/beasts/SNAKE_PROOF.md).
+ * So a third of the old balance became damage. Those numbers were 10, 17 and 36 a second. Since phish found the drain too fast it is 7.5, 12 and 22 in the game, 6.5, 10.5 and 19 for jade. The model has not been fitted to that.
  */
 const HOLDS = new Set(['hatchling', 'python', 'blackpython', 'whitepython', 'watersnake', 'barrel', 'bladeeater', 'twoheads', 'molten', 'river', 'house', 'feet', 'castskin', 'swallower', 'flood', 'nineheads', 'hillgirdle', 'horned', 'longserpent', 'nameless', 'moundcoiler']);
 const THIRD = new Set(['python', 'blackpython', 'whitepython', 'barrel', 'molten', 'castskin', 'hillgirdle', 'longserpent', 'moundcoiler']);

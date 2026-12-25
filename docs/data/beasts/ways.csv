@@ -1,5 +1,5 @@
 Name,Title,Says,Grows
 "venom","Venom","Apply Venom, which deals damage each time the enemy attacks","More actions set off Venom, and it spreads"
-"coil","Coil","Hold an enemy and Squeeze him with one long press. In most forms each struggle adds 1 Coil","You hold heavier enemies, and up to 4 at once"
-"shadow","Shadow","Strike while Unseen to apply Coil or Venom at once","More ways to become Unseen in a fight"
-"water","Water","Gain 30% length and 1 Coil while you touch water","You make pools and rain yourself"
+"coil","Grip","Wrap around an enemy and Squeeze him with one long press. In most forms each struggle wraps you around him 1 more time","You hold heavier enemies, and up to 4 at once"
+"shadow","Shadow","Strike while Unseen to wrap around an enemy or apply Venom at once","More ways to become Unseen in a fight"
+"water","Water","While you touch water, gain 30% length and wrap around enemies 1 more time","You make pools and rain yourself"

@@ -21,7 +21,7 @@ export const VERBS: { id: string; first: boolean; what: string; who: string }[] 
   { id: 'Seize', first: true, what: 'Held by somebody at an anchor: wound, pinned, gripped, ridden, swallowed. Accepted, resisted or refused, and it strains, escapes, is let go', who: 'Snake, tiger, harrier' },
   { id: 'Displace', first: true, what: 'Pushed or pulled along a way, with an answer for wall, edge and deep water', who: 'Horned Flood Dragon, usher, sea spider' },
   { id: 'Hit', first: true, what: 'Damage and balance from anybody, another foe included', who: 'Fox, contrary, quail' },
-  { id: 'Status', first: false, what: 'What everybody can see on a foe: Venom, Burn, Bleed, Fear, and the others of the arts of people, under the same names (docs/WRITING.md, Fixed terms). Coil is ours: turns of body or thread, 0 to 5, counted apart from Root and Tether', who: 'Viper, purple fox, spider' },
+  { id: 'Status', first: false, what: 'What everybody can see on a foe: Venom, Burn, Bleed, Fear, and the others of the arts of people, under the same names (docs/WRITING.md, Fixed terms). Coil is ours: how often body or thread is wrapped around him, 0 to 5, counted apart from Root and Tether. Players read "wrapped around him 2 times"', who: 'Viper, purple fox, spider' },
   { id: 'Nature', first: true, what: 'Light, heavy or boss; which skeleton; whether it can kneel or be fooled; anchors for feet, waist, shoulder and weapon', who: 'Everybody' },
   { id: 'Missile', first: false, what: 'Whatever flies has an owner, and can be caught, turned, slowed or drawn to somebody', who: 'Toad, moth, clam, house snake' },
   { id: 'Witness', first: false, what: 'A foe sees or hears another fall, and what it does then', who: 'Assassin, sleeve, moonless' },
