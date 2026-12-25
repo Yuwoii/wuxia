@@ -10,7 +10,7 @@
 2. **What do they see and hear in the first half second?** Sabres are torn out of hands and scrape over the ground to her jaws, throwing sparks. She swallows them, and they break out of her back as a crest.
 3. **Why press it instead of biting?** 2 stops every armed man within 10 m for 3 s. 3 pays for each Blade she carries: 0 to 6 Blades are 2.4x to 9.6x damage at 12 m. T is the largest blow she has.
 4. **How does somebody who has read nothing understand it?** The Blades stand in her back. Six slots, no bar. The key row says "Blades 4 of 6" beside key 3.
-5. **What does it replace or touch?** Closing Ring, Mountain Plough and, two levels later, Mount Tai Falls. They are not lost: [SNAKE_SKILLS](SNAKE_SKILLS.md) says how one keeps them.
+5. **What does it replace or touch?** Closing Ring, Mountain Plough and, two levels later, Mount Tai Falls. They are not lost: [SNAKE_SKILLS](SNAKE_SKILLS.md) collects what is known about picking skills.
 
 ## When she comes
 
