@@ -76,8 +76,8 @@ const STAGES: Row[][] = [
       'Every third strike leaves a pool, 3 m wide, for 6 s. You are Unseen while you lie in a pool', 'Undertow: enemies in water take 25% more balance damage', 'You take 25% more damage from fire and lightning', 'It sleeps in the deepest pools and can call the rain. In dry years villages used to send offerings down to it.'],
     ['assassin', '夜行蝮', 'Assassin Viper', 'fivepace bamboo shadowsnake', 'venom shadow', 'great', 'skin', 'In one fight, defeat 3 enemies before any of them attacks you', 'Matt black, with one red line along the back',
       'Dodge past an enemy to become Unseen for 1 s. A bite in the back applies 3 Venom and kills common enemies below 50% health', 'Killing Intent: enemies you can kill with 1 bite are marked in red', 'You deal 25% less damage from the front', 'Its victims are found sitting upright, with two small marks on the neck. The killers of the old courts took their name from it.'],
-    ['twoheads', '兩頭蛇', 'Two-Headed Snake', 'whitepython shadowsnake', 'coil shadow', 'great', 'parts', 'In one fight, deflect 2 enemies within 3 s, 3 times', 'A head at each end, both raised',
-      'Dodge without a direction to Blink to your tail end, up to 10 m away. When you deflect at one end, the other bites', 'Second Head: after each deflect your tail strikes for 1x damage', 'Both ends of your body take full damage', 'It has a head at each end. People once believed that whoever saw one would die, so few would admit to it.'],
+    ['twoheads', '兩頭蛇', 'Two-Headed Snake', 'whitepython shadowsnake', 'coil shadow', 'great', 'parts', 'In one fight, deflect 2 enemies within 3 s, 3 times', '2 necks and 2 heads in front, one white with gold eyes, one black with red eyes, and 1 tail',
+      'Your second head bites enemies within 1.5 m of it by itself, also while you hold an enemy', 'Second Head: after each deflect it bites for 1x damage', 'Both heads take full damage', 'A white snake and a black one that have grown together. People once believed that whoever saw one would die, so few would admit to it.'],
   ],
   // Tier 7
   [
