@@ -11,7 +11,7 @@ export const LENGTH = [0.5, 3.6, 4, 5, 8, 10, 13, 16, 20];
 export const YOUNG = [0.5, 0.7, 0.9, 1.2, 1.5, 2.2, 2.5, 2.8, 3.1, 3.4];
 
 /** What keeps a long snake playable. Metres. A coil lies on the enemy's body with his arms pinned: `coilRadius` plus half the thickness of the snake, so three coils of a python need 9.2 m. */
-export const BODY = { bones: 64, headRadius: 0.35, mostDrawnInFight: 11, coilRadius: 0.24, mostDrawnIndoors: 6, mostThick: 0.6, camera: 6.4, cameraPerMetre: 0.2, cameraMost: 8.5, cameraIndoors: 5, doorsAtLeast: 2, boneStretchWhileHolding: 1.33 };
+export const BODY = { bones: 64, headRadius: 0.35, mostDrawnInFight: 11, coilRadius: 0.24, mostDrawnIndoors: 6, mostThick: 1.05, camera: 6.4, cameraPerMetre: 0.2, cameraMost: 8.5, cameraIndoors: 5, doorsAtLeast: 2, boneStretchWhileHolding: 1.33 };
 
 /** What holds for every form, beside its own rule. */
 export const FORM_RULES = [
