@@ -32,7 +32,7 @@
   "mostDrawnInFight": 11,
   "coilRadius": 0.24,
   "mostDrawnIndoors": 6,
-  "mostThick": 0.6,
+  "mostThick": 1.05,
   "camera": 6.4,
   "cameraPerMetre": 0.2,
   "cameraMost": 8.5,
