@@ -13,7 +13,7 @@ She passes a man's height at the end of tier 1 and is a giant from tier 7 on. Th
 | Length, m | 0.5, 2.2, 3.4 | 3.6 | 4 | 4.5 | 5 | 6.5 | **8** | 9 | 10 | **11** | 13 | 16 | 20 | 22 |
 
 - The black python in today's films is 11 m long. She is that long at tier 10, and close to it from tier 7. phish: "smth i imagined for mid-late game".
-- Bodies differ by a share of this length: Shadow Snake line 1x and half as thick, Two-Headed Snake 1.1x, Iron line 1x and the thickest.
+- Bodies differ by a share of this length: Shadow Snake line 1x and half as thick, Two-Headed Snake 1.1x, Iron line 1x and the thickest. How long and thick each of the 44 is: [SIZES](SIZES.md).
 - In a fight at most 11 m are drawn.
 - What a body holds: an arm to 0.85 m, a neck to 1.8 m, a chest above that, two men from 5 m, a horse or a seal bearer from 7 m.
 
