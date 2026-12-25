@@ -44,6 +44,8 @@ One question tells them apart: **what do you do when four men come at you?**
 | **Tier 7** | **Molten Iron Python**. Pours iron over them and breaks the statues. New: 3 and T | **House Guardian Snake**. Her ring moves with her and stops arrows. New: 2 | **Midnight Snake**. Miasma becomes night: 6 m wide, nobody inside sees her. New: 3 |
 | **Tier 9** | **Mountain-Devouring Serpent**. Breathes them in and spits out bones. New: 2, 3 and T | **Nine-Headed Serpent**. Bites three at once, holds four. New: 1 | **Lamp-Devouring Serpent**. Each death puts out the light round it. New: 1 |
 
+**A fourth first body, designed on 2026-12-25 and not built:** the [Spirit Snake](SPIRIT_SNAKE.md), white, plain and cute, who fences with swords she moves by will. phish: "for now its basically a swordsman". She has no later bodies: she grows, and gets more swords. She waits until version eleven is done.
+
 **The Iron line was made again on 2026-12-25,** because phish did not like the Iron Hook Snake: [IRON_LINE](IRON_LINE.md). phish: "new iron line good".
 
 **The rule for every new body:** one change to the hold or to what she always does, one new key, and a new finisher only where the old one no longer fits. The rest of the hand stays, so nobody learns four keys anew after level 6. The Iron line changes more, since each of its bodies fights in another way. There T comes two levels after the body.
