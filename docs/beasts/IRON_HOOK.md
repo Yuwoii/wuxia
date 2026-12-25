@@ -1,5 +1,7 @@
 # Iron Hook Snake: brief for Unreal
 
+> **Parked, 2026-12-25.** phish does not like this line. [IRON_LINE](IRON_LINE.md) takes its place. The rules for pulling and hooking are kept here in case a skill needs them.
+
 *2026-12-24, for the snake thread, by the five questions of `docs/TEAM.md` in yuwoii/wuxia-unreal. The next body after the Black Iron Python. A design: nothing is built, and phish has not judged it. Every number is a start value for `Data/tune`.*
 
 **In one sentence:** the Black Iron Python goes to its enemies, the Iron Hook Snake fetches them.

@@ -2,6 +2,8 @@
 
 *2026-12-24, for the snake thread, by the five questions of `docs/TEAM.md` in yuwoii/wuxia-unreal. The next body after the White Jade Python. A design: nothing is built, and phish has not judged it. Every number is a start value for `Data/tune`.*
 
+> **Size since 2026-12-24:** 4 m at tier 2, not 10 m. The turn then throws the new head up to 4 m further, about 8 m in all. For T, two dragons of jade light do the lifting. Lengths below are for the old size.
+
 **In one sentence:** she has no back, because both ends bite, and she can be either of them.
 
 ## The five questions
@@ -15,7 +17,7 @@
 ## When it opens, and how it is earned
 
 - **Tier 2, Fierce Beast.** At level 14 if the deed is done, at level 17 without it. The levelling thread moves both.
-- **The deed: give back 5 blows in one fight, in 3 fights.** Catch, Jade Mirror Scales and deflect all count. Her grade is great, so it asks for more than the Iron Hook Snake's.
+- **The deed: give back 5 blows in one fight, in 3 fights.** Catch, Jade Mirror Scales and deflect all count. Her grade is great, so it asks for more than the Blade-Devouring Python's.
 - As a card at the next shrine or after the next fight, beside "Stay as you are".
 
 ## Keys

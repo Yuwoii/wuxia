@@ -34,10 +34,10 @@ const FORM_ATTACKS: Record<string, Attack[]> = {
   hatchling: [bite(), SQUEEZE], viper: [bite()], python: [SQUEEZE_3, THIRD_COIL], bamboo: [bite('5.2 m range, from above')],
   blackpython: [hit('Drag', 'Multi-target', 'enemies the held one hits', 6, 24)],
   whitepython: [only('Returned Attack', 'AoE', '3.5 m radius', '50% of the damage of the attack you caught')],
-  barrel: [hit('Bite', 'Single target', '3.2 m range', 8, 8, 'per second')], hooktail: [hit('Tail Hook', 'Single target', '7 m range', 18, 16)], assassin: [bite('3.2 m range, from behind')], twoheads: [bite()],
+  barrel: [hit('Bite', 'Single target', '3.2 m range', 8, 8, 'per second')], bladeeater: [hit('Hundred Blades Return', 'Multi-target', '12 m range', 12, 10, 'per Blade')], molten: [hit('Shattered Statue', 'Single target', '9 m line', 40, 50)], assassin: [bite('3.2 m range, from behind')], twoheads: [bite()],
   king: [only('Venom', 'Single target', '6 m range', 'Moves the remaining stacks')], house: [only('Ring', 'AoE', '3 m radius', '1 Coil')],
   feet: [hit('Drop', 'Single target', 'the enemy you hold', 6, 5, 'per metre, up to 8 m')], needle: [bite('6 m line, 3 enemies', 'Multi-target')], castskin: [SQUEEZE],
-  lampeater: [only('Darkness', 'AoE', '7 m radius', 'No damage')], swallower: [hit('Spit', 'Single target', '10 m range', 30, 30)], nineheads: [bite('3.2 m range, 3 enemies', 'Multi-target')],
+  lampeater: [only('Darkness', 'AoE', '7 m radius', 'No damage')], swallower: [hit('Bones After Three Years', 'AoE', '5 m radius', 30, 50, 'and 1.2x more for each enemy swallowed')], nineheads: [bite('3.2 m range, 3 enemies', 'Multi-target')],
   marsh: [only('Marsh', 'AoE', '2 m radius', '1 Venom per second')], ashline: [hit('Ash Line', 'AoE', 'along the line', 14, 20)],
   moundcoiler: [only('Ring', 'AoE', 'edge of the ring, 10 m radius', '1 Coil')], torch: [only('Daybreak', 'AoE', '20 m radius', 'Sets off all Venom')], dragon: [hit('Dragon Dash', 'AoE', '15 m line', 70, 34)],
   // Fox

@@ -25,24 +25,28 @@ phish, 2026-12-24: "make sure theres both types in th e game". **Every body has 
 |---|---|---|
 | Hatchling, Shadow Snake, Assassin Viper, Midnight Snake, Lamp-Devouring Serpent | the leap past him | all four keys |
 | Black Iron Python | 3 | 1, 2, T |
-| Iron Hook Snake, Iron Chain Python, Elephant-Devouring Python | tail hook, 3, and 1 once she is large enough | 2, T |
+| Blade-Devouring Python | 3 | 1 (giant of ink), 2, T |
+| Molten Iron Python | 1, 2 | 3, T |
+| Mountain-Devouring Serpent | 1 | 2, 3, T |
 | White Jade Python | 1 | 2, 3, T |
 | Two-Headed Snake, House Guardian Snake, Nine-Headed Serpent | second head, 1 | 2, 3 (Twin Body Art), T |
 
-**One type was missing in one place:** all four skills of the Black Iron Python were physical. Now the giant of ink strikes for her while she is small ([SMALL_SNAKE](SMALL_SNAKE.md#level-6-three-bodies)). From tier 7 on her own body does 1 again, and Closing Ring stays the spell. The Shadow line has no physical key. Its hold carries that part: every pulse applies Venom.
+**One type was missing in one place:** all four skills of the Black Iron Python were physical. Now the giant of ink strikes for her while she is small ([SMALL_SNAKE](SMALL_SNAKE.md#level-6-three-bodies)). From tier 7 on her own tail does 1 again. The Shadow line has no physical key. Its hold carries that part: every pulse applies Venom.
 
 ## Three lines
 
 One question tells them apart: **what do you do when four men come at you?**
 
-| | **Iron**: go through them | **Jade**: let them strike, and give it back | **Shadow**: be gone, and kill one |
+| | **Iron**: go through them, and eat what they carry | **Jade**: let them strike, and give it back | **Shadow**: be gone, and kill one |
 |---|---|---|---|
 | **Tier 1, level 6** | **Black Iron Python**. Drags the man she holds into the others. Keys: Iron Tail Drop, Closing Ring, Mountain Plough, T Mount Tai Falls | **White Jade Python**. Catches one attack in each hold. Keys: Silk Thread Strike, Jade Mirror Scales, Golden Cicada Skin, T White Rainbow Pierces the Sun | **Shadow Snake**. Each kill hides her. Keys: Venom Arrow, Shadow Fang, Miasma, T Ten Thousand Snakes |
-| **Tier 2** | **Iron Hook Snake**. Hold reaches 10 m and pulls. New: 3 and T | **Two-Headed Snake**. A second head bites by itself. New: 3 and T | **Assassin Viper**. Shadow Fang jumps on to the next enemy when it kills. New: T |
-| **Tier 7** | **Iron Chain Python**. Holds heavy enemies like light ones. New: 2 | **House Guardian Snake**. Her ring moves with her and stops arrows. New: 2 | **Midnight Snake**. Miasma becomes night: 6 m wide, nobody inside sees her. New: 3 |
-| **Tier 9** | **Elephant-Devouring Python**. Swallows a man and spits him at the others. New: 1 | **Nine-Headed Serpent**. Bites three at once, holds four. New: 1 | **Lamp-Devouring Serpent**. Each death puts out the light round it. New: 1 |
+| **Tier 2** | **Blade-Devouring Python**. Takes their weapons and throws them back. New: 2 and 3, then T | **Two-Headed Snake**. A second head bites by itself. New: 3 and T | **Assassin Viper**. Shadow Fang jumps on to the next enemy when it kills. New: T |
+| **Tier 7** | **Molten Iron Python**. Pours iron over them and breaks the statues. New: 3 and T | **House Guardian Snake**. Her ring moves with her and stops arrows. New: 2 | **Midnight Snake**. Miasma becomes night: 6 m wide, nobody inside sees her. New: 3 |
+| **Tier 9** | **Mountain-Devouring Serpent**. Breathes them in and spits out bones. New: 2, 3 and T | **Nine-Headed Serpent**. Bites three at once, holds four. New: 1 | **Lamp-Devouring Serpent**. Each death puts out the light round it. New: 1 |
 
-**The rule for every new body:** one change to the hold or to what she always does, one new key, and a new finisher only where the old one no longer fits. The rest of the hand stays, so nobody learns four keys anew after level 6.
+**The Iron line was made again on 2026-12-25,** because phish did not like the Iron Hook Snake: [IRON_LINE](IRON_LINE.md). It waits for phish's yes.
+
+**The rule for every new body:** one change to the hold or to what she always does, one new key, and a new finisher only where the old one no longer fits. The rest of the hand stays, so nobody learns four keys anew after level 6. The Iron line changes more, since each of its bodies fights in another way. There T comes two levels after the body.
 
 **A deed brings a body earlier, a level brings it anyway.** That is the rule since the first evolution, because a deed as the only way was a wall.
 
@@ -52,11 +56,11 @@ There are six reasons to press a key beside biting and holding. Every body needs
 
 | Reason | Small and Shadow | Iron | Jade |
 |---|---|---|---|
-| **Reach** somebody far away | Venom Arrow, Shadow Fang | Tail Hook (hold) | Silk Thread Strike |
+| **Reach** somebody far away | Venom Arrow, Shadow Fang | Hundred Blades Return, Molten Breath | Silk Thread Strike |
 | **Many** at once | Venom Arrow | Iron Tail Drop, Mountain Plough | Silk Thread Strike |
 | **Gather** them | | Closing Ring | Golden Cicada Skin |
-| **Not be hurt** | Shadow Fang, Miasma | takes 0.35x damage during skills | Jade Mirror Scales |
-| **Cash in** what was prepared | Shadow Fang (Venom) | a heap for the finisher | the caught attack |
+| **Not be hurt** | Shadow Fang, Miasma | 0.35x damage taken during skills, Blade-Seizing Lodestone | Jade Mirror Scales |
+| **Cash in** what was prepared | Shadow Fang (Venom) | Blades, statues, a full belly | the caught attack |
 | **End it** | Ten Thousand Snakes | Mount Tai Falls | White Rainbow |
 
 Not worth building now, though they are in the design: Decoys on a key (Golden Cicada Skin does it), pools and swimming (the land has no water deep enough), rings of mist in the air, hiding in a sleeve, legs, everything that asks for lamps before a night place exists.
@@ -69,10 +73,10 @@ Not worth building now, though they are in the design: Decoys on a key (Golden C
 | 2. Young pythons | sizes only | 1: the giant of ink, for tail, coil and both finishers | yes |
 | 3. [Shadow Snake](SMALL_SNAKE.md#level-6-three-bodies) | 1 | 0, three grow | tried by bots |
 | **phish plays the run with all three** | | | |
-| 4. [Iron Hook](IRON_HOOK.md), [Two-Headed](TWO_HEADS.md) | 2 | 4 | yes, without two of them |
+| 4. [Two-Headed](TWO_HEADS.md), [Blade-Devouring](IRON_LINE.md) | 2 | 5 | Two-Headed: yes, without two skills. Blade-Devouring: no |
 | 5. Assassin Viper | 1 | 1 | no |
 | 6. [Three bloodlines](SNAKE_BLOOD.md) | 0 | 3 small ones | yes |
-| 7. Tier 7 | 3 | 3 | no |
-| 8. Tier 9 | 3 | 3 | no |
+| 7. Tier 7 | 3 | 4 | no |
+| 8. Tier 9 | 3 | 5 | no |
 
-Steps 1 to 3 are the vertical slice: one snake that begins tiny, casts, grows, and becomes one of three. **Nothing after step 3 is started before phish has played it.** Steps 7 and 8 need heavier enemies and a night place, so they come with the chapters that have them.
+Steps 1 to 3 are the vertical slice: one snake that begins tiny, casts, grows, and becomes one of three. phish, 2026-12-25: "maybe start working on the other snakes already too", so the Two-Headed Snake is being built. The Blade-Devouring Python waits for phish's yes to the line. Steps 7 and 8 need heavier enemies and a night place, so they come with the chapters that have them.
