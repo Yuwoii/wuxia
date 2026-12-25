@@ -1,0 +1,4 @@
+Name,Title,Han,Path,Rule
+"pill","Inner Pill Art","內丹功","Caster","Strike sends out your inner pill: Single target, 9 m range. It deals 0.8x damage every 0.55 s and restores 3 qi per hit"
+"sinew","Dragon Sinew Art","龍筋功","Close fighter","After each martial skill, a bite follows by itself: 0.8x damage, and it restores 5 qi"
+"circuit","Small Heavenly Circuit","小周天","Between","After a spell your next martial skill costs 50%, and the other way round. Each change heals 5%"

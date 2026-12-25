@@ -65,6 +65,15 @@
   "fromTier": 2,
   "everyLevels": 2
  },
+ "snakeHand": {
+  "skills": 3,
+  "finishers": 1,
+  "innerArts": 1,
+  "breathsAtOnce": 1,
+  "awayFromHomeQi": 4,
+  "innerLevel": 8,
+  "trailsFromTier": 3
+ },
  "limits": [
   {
    "id": "calm",

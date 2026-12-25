@@ -6,6 +6,7 @@ import { HUMAN, KNOWN, kitOf } from '../src/beasts/kits';
 import { coat, EVENTS, type Mark, MARKS, noTally, paint } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
 import { LENGTH } from '../src/beasts/snake';
+import { HAND, INNER, LESSONS, NATURES, SETS, SKILLS } from '../src/beasts/hand';
 import { CROSSED, FORM_SKILLS, GESTURES, ORDER, OWN, POSES, STEPS, TRAILS } from '../src/beasts/trails';
 import { against, measure } from '../tools/beasts';
 
@@ -164,6 +165,43 @@ describe('budgets', () => {
       const all = Object.keys(man).reduce((n, s) => n * against(m, man, s as keyof typeof man), 1) ** (1 / Object.keys(man).length) / GRADES[f.grade].whole;
       expect(all, f.id).toBeGreaterThan(0.7);
       expect(all, f.id).toBeLessThan(1.4);
+    }
+  });
+});
+
+describe('the snake picks her skills', () => {
+  const find = (id: string) => SKILLS.find((k) => k.id === id)!;
+  it('from texts that are short and names that stand once', () => {
+    for (const r of [...SKILLS.flatMap((k) => [k.rule, k.hint, ...k.twists]), ...INNER.map((a) => a.rule)]) expect(r.split(' ').length, r).toBeLessThanOrEqual(30);
+    for (const k of SKILLS) expect(k.hint.length, k.hint).toBeLessThanOrEqual(56);
+    expect(new Set(SKILLS.map((k) => k.title)).size).toBe(SKILLS.length);
+    expect(new Set(SKILLS.map((k) => k.id)).size).toBe(SKILLS.length);
+    expect(JSON.stringify([SKILLS.map(({ han: _, ...k }) => k), NATURES, LESSONS])).not.toMatch(/\p{Script=Han}/u);
+  });
+  it('with one Breath for every nature and every body of the story', () => {
+    for (const [id, n] of Object.entries(NATURES)) { expect(find(n.breath)).toMatchObject({ group: 'breath', of: id }); for (const b of n.bodies) if (b !== 'hatchling') expect(formOf(b), b).toBeDefined(); }
+    expect(SKILLS.filter((k) => k.group === 'breath').length).toBe(Object.keys(NATURES).length);
+    const all = Object.values(NATURES).flatMap((n) => n.bodies);
+    expect(new Set(all).size).toBe(all.length);
+  });
+  it('with as much for a close fighter as for a caster', () => {
+    const standard = SKILLS.filter((k) => k.group === 'standard');
+    // The Breath is the fourth spell that everybody has.
+    expect(standard.filter((k) => k.kind === 'martial').length).toBe(standard.filter((k) => k.kind === 'spell').length + 1);
+    const early = SKILLS.filter((k) => k.level && k.level <= 7 && k.group === 'standard');
+    for (const kind of ['spell', 'martial']) expect(early.some((k) => k.kind === kind), kind).toBe(true);
+    for (const body of ['blackpython', 'whitepython', 'shadowsnake']) for (const kind of ['spell', 'martial']) expect(SKILLS.some((k) => k.group === 'special' && k.of === body && k.kind === kind), `${body} ${kind}`).toBe(true);
+  });
+  it('in hands that follow the rule: three skills, one Breath at most, one finisher', () => {
+    for (const x of SETS) {
+      expect(new Set(x.skills).size).toBe(HAND.skills);
+      expect(x.skills.filter((id) => find(id).group === 'breath').length).toBeLessThanOrEqual(HAND.breathsAtOnce);
+      for (const id of x.skills) expect(find(id).group, id).not.toBe('finisher');
+      expect(find(x.finisher).group).toBe('finisher');
+      const kinds = x.skills.map((id) => find(id).kind);
+      if (x.art === 'pill') expect(kinds, x.body).not.toContain('martial');
+      if (x.art === 'sinew') expect(kinds, x.body).not.toContain('spell');
+      if (x.art === 'circuit') expect(new Set(kinds).size, x.body).toBe(2);
     }
   });
 });

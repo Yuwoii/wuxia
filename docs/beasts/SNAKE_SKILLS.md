@@ -1,83 +1,111 @@
-# The snake picks her skills: hand-over to the skill book
+# The snake picks her skills
 
-*2026-12-25. Material, not the design. The skill book's author designs the choice and makes the page. Forms, deeds and evolutions stay with the beast path. Everything marked "idea" is free to be thrown away.*
+*2026-12-25. The design of the choice. Every skill with its numbers stands in [`snake_skills.csv`](../data/beasts/snake_skills.csv), written from `src/beasts/hand.ts`. The same as a page to look at and try: Snake skill book, source in `/mnt/project-files/beasts/skill-page`.*
 
 **phish, 01:15 UTC:** "like how we planned for humans to have multiple 1,2,3 and T skills to pick from, will it be the same for snakes? couldnt there be some standard skills and special skill and finishers aswell etc."
 **phish, 01:18 UTC:** "players that like spell like skills more can go more into casting and martial arts cqb players can put more emphasis on that when setting up their snake skills, also, maybe give each snake a standard casting skill like, earth type gets earth projectgile, iron get iron projectile, and so on."
 
-## The bodies and their nature
+phish has not judged any of this yet.
 
-Built, or next to be built, until the story's end at tier 10. "Bolt" is an idea for the casting skill of that nature. All could share one rule (one line, about 12 m, 12 qi, as Venom Arrow) and differ in what is left behind.
+## One system with the swordsman
 
-| Body | Tier | Nature | How she fights | Bolt, idea |
-|---|---|---|---|---|
-| Hatchling Snake | 1 | **venom** | bites, holds, poisons | **Venom Arrow**, built: 2 Venom |
-| Shadow Snake | 1, level 6 | **shadow** | each kill hides her | a needle of shadow that nobody sees coming: works best on men who look away |
-| Assassin Viper | 2 | **shadow and venom** | jumps on when she kills | the same, with Venom |
-| Midnight Snake | 7 | **shadow, night** | puts the field into the dark | a piece of night: he sees nothing for 2 s |
-| Lamp-Devouring Serpent | 9 | **night and the light she ate** | each death puts out a light | spits out one swallowed lamp, the only bright thing she has |
-| Black Iron Python | 1, level 6 | **iron** | goes through them, nothing stops her | one heavy scale of iron: slow, breaks guard |
-| Blade-Devouring Python | 2 | **iron, blades** | eats their weapons, wears them | the same scale. Her blades belong to Hundred Blades Return, which is physical |
-| Molten Iron Python | 7 | **fire and metal** | pours iron over them | a drop of molten iron: **Burn** |
-| Mountain-Devouring Serpent | 9 | **earth, stone** | breathes them in, spits out bones | a rock that rolls on |
-| White Jade Python | 1, level 6 | **jade, light** | lets them strike and gives it back | a splinter of light that jumps from man to man |
-| Two-Headed Snake | 2 | **jade, two of everything** | the second head bites by itself | one bolt from each head |
-| House Guardian Snake | 7 | **jade, wood or earth: open** | her ring moves with her and stops arrows | open |
-| Nine-Headed Serpent | 9 | **marsh: water and venom** | bites three at once | nine small ones |
-
-The other 31 stay on paper. Their nature follows the ways in [forms.csv](../data/beasts/forms.csv): water (Azure Water Snake, River Serpent, the flood dragons, True Dragon), cloud and thunder (Soaring Serpent, Black Rain Serpent), venom (vipers, cobra), earth (Thousand-Pound, Mountain-Coiling and Earth-Coiling Python), light in the dark (Torch Dragon).
-
-## What exists
-
-| Skill | From | Type | Built? |
-|---|---|---|---|
-| Venom Arrow 12, Shadow Fang 16, Miasma 24 | every snake, levels 2 to 4 | spell | yes |
-| T Ten Thousand Snakes | every snake, level 5 | spell | yes |
-| Iron Tail Drop 12, Closing Ring 16, Mountain Plough 12, T Mount Tai Falls | Black Iron | Plough physical. The others are spells while she is young, a giant strikes for her | yes |
-| Silk Thread Strike 12, Jade Mirror Scales 20, Golden Cicada Skin 20, T White Rainbow | White Jade | first physical, others spells | yes |
-| Twin Body Art 24, T Two Dragons Seize the Pearl | Two-Headed | spell | yes, needs two heads |
-| Feast of Blades 16, Hundred Blades Return 14, T Mountain of Blades | Blade-Devouring | 3 physical, others spells | next, [brief](BLADE_DEVOURING.md) |
-| Molten Breath, Iron Statue, Bronze Pillar, Giant Elephant, mountain skills | [IRON_LINE](IRON_LINE.md) | mixed | no |
-| Rolling Snake Throw 16: throws a man 9 m into the others | every snake from 1.8 m on | physical | rules yes, taken out of the run |
-| Iron Tail Sweep, Serpent Ring Trap, Wild Cursive Serpent | old designs | physical, trap, physical | no |
-
-**The gap:** nobody can fill 1, 2 and 3 with physical skills. The hatchling has none at all. A close fighter needs at least three standard physical skills and one physical finisher, and at least one of them before level 6.
-
-**Ideas for the gap,** each a known move of the genre and unlike anything we have:
-
-| Idea | Type | What |
+| | Swordsman | Snake |
 |---|---|---|
-| Rolling Snake Throw | physical | exists, see above. For a small snake a throw is a trip: he falls into the next man |
-| Autumn Wind Sweeps the Leaves 秋風掃落葉 | physical | the whole body turns once, everyone round her loses his feet |
-| Flight over Grass 草上飛 | physical | a dash through all ankles in 10 m |
-| Earth Escape 遁地 | spell | into the ground, out again under somebody. The only skill that saves her and strikes |
-| Soul-Snatching Gaze 攝魂 | spell | one man fights for her for 5 s. Bosses only Delay |
-| a squeeze as a finisher | physical | the strongest enemy alone, no area. All finishers so far are for groups |
+| 1, 2, 3 | any three skills | any three skills, one Breath among them at most |
+| T | one finisher, a full bar | the same |
+| What you hold or are | a stance, with one rule | a body, with one rule |
+| Always on | one inner art | one inner art |
+| Changing | outside a fight, anywhere, for nothing | the same |
+| At home | each skill has a line that works in its own stance | a special skill costs 4 qi less in its own line of bodies. That is its price in the tables, elsewhere it costs 4 more |
 
-## Words and rules that are there already
+- **She keeps what she has learned.** An evolution takes no skill away and never changes her keys by itself. A card shows the new skill and asks for a key.
+- Each skill has two variants, and one is worn.
+- "Habit" of the Trails is now "inner art", the same word as for people.
 
-- Swordsman ([ARTS](../ARTS.md)): 1, 2 and 3 hold any three skills he has learned, T one finisher, changed for nothing outside a fight. Each skill has one line that works only in its own stance.
-- Beasts ([BEASTS](../BEASTS.md), "Trails"): any three skills, one finisher and one habit, changed at a shrine. **Make it one rule: outside a fight, anywhere, for nothing.**
-- **The body is to a beast what the stance is to a swordsman.** So: every skill works in every body, and a special skill has one more line in its own body and in those that come from it. Example: Feast of Blades disarms anywhere, but only a snake with a Blade Ridge keeps the blades. This is an idea, but it makes both systems the same.
-- An evolution takes nothing away. The new body brings its first skill at once and the others with the next levels. Her keys do not change by themselves: a card offers the new skill and asks for a key.
-- Each skill has two variants, one worn at a time.
+## Where skills come from
 
-## How the Trails fit in
+1. **Breath**, one for each nature. A body teaches the Breath of its nature.
+2. **Standard:** seven skills and two finishers that every snake learns by level. With the Breath that makes four spells and four martial skills.
+3. **Special:** what a body teaches. Every first body has both kinds.
+4. **Trails:** skills found in the world, open to every beast, from tier 3 on. Tier 2 is full of lessons already. They were written before these skills: Golden Cicada Skin, Miasma and Arrow Swallowing Breath have doubles there, to be sorted out before a Trail is built.
 
-The eight Trails ([trails.ts](../../src/beasts/trails.ts)) are the third source, beside standard and special: **skills found in the world, open to every beast,** as the styles are for the swordsman. Mantis and Golden Toad from tier 2, Carp 4, White Crane 5, Quill Boar 6, Moth 7, Cicada 8, Ant 9. Each has three skills, a finisher and a habit. They were written before the spells and the pythons, so check them for doubles: Golden Toad swallows arrows, Moth has a cloud as Miasma has, Cicada has a husk as Golden Cicada Skin has. Nothing of them is built, and nothing should be before phish has played what is above.
+`snake_lessons.csv` says what each level of the first two tiers teaches. Spells and martial skills take turns. It differs from the run as built, where Miasma comes at level 4 and nothing martial before level 6. **On the test stage everything is open from the start.** Change the run only after phish has played the skills.
 
-## Balance
+## The Breath of each nature
 
-- 12 qi is worth about 2.6x to 6x damage, and what a skill does besides damage is paid from that. She has 40 qi, 1.6 come back each second, a bite brings 3.
-- The six reasons to press a key are in [SNAKE_PATH](SNAKE_PATH.md#why-each-skill-is-worth-its-key). Each skill should be the best at one of them.
-- Idea for the rule against one best set: play all sets of three against 3 and 6 bandits, archers, and the Pale Abbot. The best set may be at most 10% faster or healthier than the middle one, and no skill may sit in more than half of the ten best sets. An all-spell hand and an all-physical hand must both be among the good ones.
-- Danger: Shadow Fang, Silk Thread, Miasma, Mirror Scales and Golden Cicada Skin each save her. Three of them together may make her untouchable. Test that hand first.
+The same key and the same 12 qi. What differs is how it flies, whom it meets and what it leaves behind.
 
-## Trying it in the game's own rules
+| Nature | Breath | How it flies | Good for | Weak at |
+|---|---|---|---|---|
+| Venom | Venom Arrow | straight through everybody | a row of men, preparing Shadow Fang | one man alone |
+| Iron | Iron Gall | one heavy ball, stops in the first man and throws him | bosses, guards | a crowd that stands apart |
+| Jade | Jade Returns Whole | from man to man, then back to her | small groups, saving qi | bosses |
+| Shadow | Shadow-Shooting Sand | low over the ground, at the shadow | keeping three men away | damage |
+| Fire | Molten Iron Flowers | up in an arc, then down as rain | men who stand together | men who move |
+| Earth | Siege Stone | rolls, grows, takes all off their feet | far away | close by |
+| Water | Water Wears Through Stone | a jet for as long as the key is held | pushing a front back | attacks from the side |
+| Thunder | Spring Thunder Wakes the Snake | does not fly. From the sky, at whoever attacks | saving her | bosses |
 
-In yuwoii/wuxia-unreal, branch `claude/project-thread-pyzy87` (read on 2026-12-25):
+Where the names come from: 完璧歸趙, the jade that came home whole to Zhao. 含沙射影, a water spirit that spits sand at a man's shadow, and he falls ill. 打鐵花, molten iron thrown into the night sky at festivals. 水滴石穿, dripping water goes through stone. 驚蟄, the day in March on which thunder wakes the sleeping snakes. 鐵膽 is both the iron ball and "iron gall", courage. No native reader has checked the names.
 
-- `SkillOf` in `Source/Wuxia/Rules/Pythons.cpp` says which skill lies on which key. That is the one place for a chosen set. But `BeginSkill` and the test for Golden Cicada Skin in `StepSnake` ask it by the body's kind and pass by the snake's own set, so both need the longer call with `Rules` and the snake.
-- What asks for the body and not for the skill: Twin Body Art and Two Dragons need the second head, Shadow Fang has its own version for the Shadow Snake, catching belongs to Jade and dragging to Iron.
-- Bots: `tools/offline/film.sh pythons 6 <body>` plays 100 fights for each key alone and for all together. It knows when to press by the key number, so for sets it must know it by the skill.
-- For the bare stage, the simplest swap is one key that steps through the skills on 1, one for 2, one for 3, one for T, with the name shown. The roadmap thread owns `tools/stage.ps1`.
+**No two alike, so keep these apart:** Iron Gall is one round ball with rings of air. Blades belong to Hundred Blades Return, black sand to Closing Ring. The sand at the shadow is pale. A giant belongs to Iron Tail Drop, serpents of ink to Ten Thousand Snakes, a shadow that stands up to the Shadow Snake.
+
+## The inner art makes the caster
+
+With the same bite for everybody, a snake with three spells was the weakest of all: her qi was gone and she had to bite among nine men. So the inner art changes what stands between two skills.
+
+| | Inner Pill Art 內丹功 | Small Heavenly Circuit 小周天 | Dragon Sinew Art 龍筋功 |
+|---|---|---|---|
+| For | caster | between | close fighter |
+| Rule | Strike sends out her pill, 9 m, 0.8x every 0.55 s, 3 qi per hit | after a spell the next martial skill costs half, and the other way round. Each change heals 5% | after each martial skill a bite follows by itself, 0.8x, and gives 5 qi |
+| Where she stands | 6 m away | comes and goes | among them |
+
+The snake that raises a pill of light in her belly and lets it out under the moon is one of the oldest snake tales. Holding is the same with all three: hold Strike at a man in reach.
+
+## Which skill needs which body
+
+| | |
+|---|---|
+| Only with a second head | Twin Body Art, Two Dragons Seize the Pearl |
+| Only with a belly | Bones After Three Years |
+| Works anywhere, less without its body | Hundred Blades Return: always 4 scales. Feast of Blades: disarms, keeps no Blades. Molten Breath: no bonus for Blades |
+| Has its own version | Shadow Fang of the Shadow Snake |
+| All others | work the same in every body |
+
+0.35x damage during skills belongs to the Iron bodies and not to their skills.
+
+## Measured
+
+Tried in the game's own rules (`wuxia-unreal`, branch `claude/project-thread-pyzy87`, 2026-12-25), 2.2 m long, by a bot that parries or dodges two of five attacks, three of four of the Abbot's. **The new skills were simple versions:** hits at the right moment and distance, with no flight time and no variants. The trial code was thrown away. The numbers are start values, nothing more.
+
+| Body | Path | 1, 2, 3, T | Nine bandits, 60 fights | Pale Abbot, 20 fights |
+|---|---|---|---|---|
+| Shadow Snake | caster | Sand, Wine Cup, Miasma, Ten Thousand Snakes | 100%, health 55 | 95%, 89 s |
+| | between | Miasma, Ten Steps, Autumn Wind, Ten Thousand Snakes | 100%, 69 | 100%, 77 s |
+| | close | Ten Steps, Python Turns Over, Startled Snake, Great Silk Reeling | 97%, 71 | 100%, 58 s |
+| Black Iron | caster | Iron Gall, Tail Drop, Closing Ring, Ten Thousand Snakes | 100%, 61 | 100%, 67 s |
+| | between | Iron Gall, Closing Ring, Plough, Mount Tai | 82%, 54 | 100%, 62 s |
+| | close | Startled Snake, Plough, Python Turns Over, Mount Tai | 100%, 79 | 100%, 57 s |
+| White Jade | caster | Jade, Mirror Scales, Cicada Skin, Ten Thousand Snakes | 100%, 72 | 100%, 77 s |
+| | between | Jade, Silk Thread, Cicada Skin, White Rainbow | 92%, 64 | 100%, 72 s |
+| | close | Silk Thread, Autumn Wind, Startled Snake, White Rainbow | 92%, 64 | 100%, 68 s |
+
+What about 400 random sets showed before that:
+
+- **Silk Thread Strike was in all of the ten best sets against nine bandits,** with 12 qi in every body. This is why a special skill costs 4 qi more away from home.
+- Random casters won 73%, random close fighters 87%, random sets between about 50%. Between needs a hand that fits together, more than the others do. If it stays weak in play, raise the 5% of its inner art first.
+- Against the Abbot close fighters need about 63 s, casters about 80 s. That is the price for standing 6 m away. The Abbot's far attacks decide whether it is fair: play it.
+- Weak in a hand on their own: Venom Arrow against nine, and Iron Gall and Chain Stratagem without a second skill for many.
+
+**The rule for later:** the best set may beat the middle one by a tenth, no skill may stand in more than half of the ten best, and a hand of spells and a hand of martial skills must both be among the good ones. The nine sets do not meet the first part yet.
+
+## Building it
+
+1. The set in place of the four fixed keys: `SkillOf(Rules, S, Which)` reads three skills and a finisher from the snake. `BeginSkill` and the test for Golden Cicada Skin in `StepSnake` have to ask it too, today they ask by the body.
+2. All ten skills that are built can be picked at once. That alone is worth playing.
+3. Then the inner arts, because they carry the two paths.
+4. Then the Breaths of the three first bodies: Iron Gall, Jade Returns Whole, Shadow-Shooting Sand.
+5. Then the standard martial skills: Autumn Wind, Startled Snake, Great Silk Reeling, Python Turns Over.
+6. Then Ten Steps, One Kill, the Chain, the Wine Cup. The other four Breaths come with their bodies.
+
+Each new skill gets a brief of its own before it is built, with the five questions of `docs/QUALITY.md` in wuxia-unreal.
