@@ -4,9 +4,9 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Now, before anything else:** **the snake path.** One fight with the small snake against bandits, in the valley we have, as good as we can make it, then her skills one by one. The swordsman waits until there is funding (phish, 2026-12-24, 16:34 UTC). See [One fight, finished](#one-fight-finished). **No new places, foes, chapters, bloodlines, sects or styles until phish likes that fight.**
+**Now, before anything else:** **the snake path.** Her fight against bandits, as good as we can make it, then each skill and each larger snake, all on a bare stage with plain blocks. The valley waits meanwhile (phish, 24 December). The swordsman waits until there is funding (phish, 2026-12-24, 16:34 UTC). See [One fight, finished](#one-fight-finished). **No new places, foes, chapters, bloodlines, sects or styles until phish likes that fight.**
 
-**Snapshot:** 2026-12-24, 16:40 UTC. **Edition 3, brought up to date.** Steps 3a to 3c are built: the first run, from the first bandit to the Pale Abbot, as a swordsman or a snake, with levels, skills, archers, wolves and saves. **phish has not played it yet.** What phish says about it decides what comes next, and edition 4 follows then.
+**Snapshot:** 2026-12-24, 16:40 UTC, with the short order of work added on 2026-12-25. **Edition 3.** Steps 3a to 3c are built: the first run, from the first bandit to the Pale Abbot, as a swordsman or a snake, with levels, skills, archers, wolves and saves. **phish has not played it yet.** What phish says about it decides what comes next, and edition 4 follows then.
 phish on the skills before that: "weird and empty and cheap". So **quality comes before new things**, and every feature passes one check before phish sees it: `docs/TEAM.md` in the private repository. **Every thread reads that page first.**
 Unreal is the only game being worked on. **The browser game is on hold.** Edition 2 is in git at `3e84a52`, edition 1 at `9032b87`.
 
@@ -58,7 +58,7 @@ and what you become depends on how you fight, whom you spare and whose door you 
 | Wudang, Tang poison, a fire clan, demons, the drunken fighter, "different finisher moves, different 1,2,3 button skills", "yeah actually different skills sounds better" | Martial arts by style, each really different in the hand and not one skill in five colours |
 | "addictive progress cycle but not quite actually" | Hard to put down because it is good. No paid chances, timers or daily chores, and no rank or item is ever lost |
 | "tons of customization options", "tons of content and map" | Builds, looks and places, each different and not recoloured |
-| "what about player customization for their snake or skins etc, will that ever come to the game?" (25 December, and "yes" to putting it here) | Looks for the snake, earned by playing. Stage 5, once the main snakes are finished |
+| "what about player customization for their snake or skins etc, will that ever come to the game?" (25 December). Then, on when: "skins not now, much later" | Looks for the snake, earned by playing. Stage 9, after the ending and after friends |
 | Bloodlines and bodies: a default when the hero is made, changed only by a legacy you find and choose, one at a time, with traits that grow | `BLOODLINES.md`, first draft. Not yet judged by phish |
 | "cool names" for the tiers in the manner of manhua realms, "dont copy one to one" | The levelling thread has shown a second list, and phish picks. Inside a level the three steps are called early, middle and late |
 | Names and texts "look very ai", they should be in "more wuxia style" | Names like those in wuxia novels, and texts that say plainly what happens: `WRITING.md`. Sects, beasts and the story are rewritten, skills are being redone |
@@ -93,6 +93,21 @@ A rule may still be tried there, when that is quicker than in Unreal.
 ## The order of work
 
 There are no dates. Each step ends with something phish can play. A bot can check rules, but only a person can say whether it is good.
+
+**In short, from today (25 December 2026) to the end.** The next step starts when phish likes the one before.
+
+| | Step | What phish gets to play |
+|---|---|---|
+| **1** | **The snakes on the bare stage.** Ten of them, each with skills of her own, against bandits between plain blocks. We are here (part of 3d) | Every snake and every skill, until they feel right |
+| **2** | **Her fight goes back into the valley.** Grass, light and water, paused until now, are made to fit her | The same fight in a real place |
+| **3** | **The first run with her,** from the first bandit to the Pale Abbot. She starts at half a metre and grows (3c, played again) | About half an hour in one sitting, with levels, new skills and saves |
+| **4** | **The next chapter,** *Two Names on a Door*, and the rest of the first valley (3e) | A story with people in it, and a return to a place one knows |
+| **5** | **More snakes and more regions:** her further evolutions, Lantern Gorge, the Inkstone and a small ending, with cultivation, sects and karma growing beside them (stages 4 to 6) | A whole small game from start to end |
+| **6** | **The middle chapters and the full ending,** around tier 10 (stage 7) | The whole story |
+| **7** | **Friends,** once phish says that solo is great (stage 8) | The same world with a friend |
+| **8** | **The further climb to tier 20, and skins for the snake** (stage 9) | More to reach after the ending, and looks to earn |
+
+**The swordsman comes in when there is funding,** at whichever step we are then. He needs captured movement and a better model, and nothing above waits for him.
 
 ```mermaid
 flowchart TD
@@ -332,7 +347,6 @@ Bring over **one system at a time, and only once it changes a fight.** The Begga
 - **Foes are the price, more than bodies.** `BEASTS.md` designs 44 forms for the snake and 15 for each of four others. Most share their starter's skeleton, 9 of 104 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same fourteen calls, so **the first bandit is built with them.**
 - **Promised first: eight snakes,** up to the Assassin Viper, then the snake to tier 5 with 18 forms, then on to the ending along the ways that are fun, and the second bodies of fox and tiger. The rest is a store of ideas until those are fun.
 - A form must be recognisable as a black shape and must play differently.
-- **Her own look comes after the main snakes are finished,** and nothing is built for it before. The body still comes from her evolution. On top of it a player earns colours, scale patterns, eyes, horns and scars by what they do. Our idea so far, no design yet. Two rules for whoever designs it: no look changes a fight, and none hides which form she is.
 
 *Bot:* a beast and a swordsman of equal rank beat the same foe in similar time. *Person:* two snakes raised in different ways look and fight differently at tier 5.
 
@@ -366,6 +380,8 @@ About 45 more hours, if we can fill them. By `JOURNEY.md` first times would cove
 
 Tiers 11 to 20: new regions, arts that open only here, twists on old ones, the last forms, the signature. `CLIMB.md` holds the calendar, and `LORE.md` says who waits up there.
 Ask players "what do you want to do next?" Any answer but "the next level" passes.
+
+**Skins for the snake belong here too, not earlier** (phish, 2026-12-25: "skins not now, much later"). Nothing is built or prepared for them before. The body still comes from her evolution. On top of it a player earns colours, scale patterns, eyes, horns and scars by what they do. Our idea so far, no design yet. Two rules for whoever designs it: no look changes a fight, and none hides which form she is.
 
 **Why this order**
 
