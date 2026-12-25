@@ -58,6 +58,7 @@ and what you become depends on how you fight, whom you spare and whose door you 
 | Wudang, Tang poison, a fire clan, demons, the drunken fighter, "different finisher moves, different 1,2,3 button skills", "yeah actually different skills sounds better" | Martial arts by style, each really different in the hand and not one skill in five colours |
 | "addictive progress cycle but not quite actually" | Hard to put down because it is good. No paid chances, timers or daily chores, and no rank or item is ever lost |
 | "tons of customization options", "tons of content and map" | Builds, looks and places, each different and not recoloured |
+| "what about player customization for their snake or skins etc, will that ever come to the game?" (25 December, and "yes" to putting it here) | Looks for the snake, earned by playing. Stage 5, once the main snakes are finished |
 | Bloodlines and bodies: a default when the hero is made, changed only by a legacy you find and choose, one at a time, with traits that grow | `BLOODLINES.md`, first draft. Not yet judged by phish |
 | "cool names" for the tiers in the manner of manhua realms, "dont copy one to one" | The levelling thread has shown a second list, and phish picks. Inside a level the three steps are called early, middle and late |
 | Names and texts "look very ai", they should be in "more wuxia style" | Names like those in wuxia novels, and texts that say plainly what happens: `WRITING.md`. Sects, beasts and the story are rewritten, skills are being redone |
@@ -331,6 +332,7 @@ Bring over **one system at a time, and only once it changes a fight.** The Begga
 - **Foes are the price, more than bodies.** `BEASTS.md` designs 44 forms for the snake and 15 for each of four others. Most share their starter's skeleton, 9 of 104 need a body of their own. But holding, fooling or carrying foes needs every foe to answer the same fourteen calls, so **the first bandit is built with them.**
 - **Promised first: eight snakes,** up to the Assassin Viper, then the snake to tier 5 with 18 forms, then on to the ending along the ways that are fun, and the second bodies of fox and tiger. The rest is a store of ideas until those are fun.
 - A form must be recognisable as a black shape and must play differently.
+- **Her own look comes after the main snakes are finished,** and nothing is built for it before. The body still comes from her evolution. On top of it a player earns colours, scale patterns, eyes, horns and scars by what they do. Our idea so far, no design yet. Two rules for whoever designs it: no look changes a fight, and none hides which form she is.
 
 *Bot:* a beast and a swordsman of equal rank beat the same foe in similar time. *Person:* two snakes raised in different ways look and fight differently at tier 5.
 
