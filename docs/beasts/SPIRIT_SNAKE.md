@@ -116,10 +116,10 @@ phish asked after the first stage whether snakes cannot parry. With her one sees
 
 | Key | Name | Rule | Labels |
 |---|---|---|---|
-| 1, 12 qi, martial | **White Snake Spits Its Tongue** 白蛇吐信 | 2 swords thrust side by side through all enemies in a line, 3 times. The third causes **Launch** | AoE, 7 m line. Damage 1.3x, balance damage 1x per thrust |
-| 2, 22 qi, spell | **Masterless Swords** 無主之劍 | Send 1 sword each to up to **3** enemies within **10 m**. For **2 s** each has to fence with his sword and cannot attack you | Multi-target, 3 enemies. Damage 0.7x, balance damage 0.8x, 2 times each |
+| 1, 12 qi, martial | **White Snake Flicks Its Tongue** 白蛇吐信 | 2 swords thrust side by side through all enemies in a line, 3 times. The third causes **Launch** | AoE, 7 m line. Damage 1.3x, balance damage 1x per thrust |
+| 2, 22 qi, spell | **Masterless Swords** 無主之劍 | Send a sword at each of up to **3** enemies within **10 m**. For **2 s** they have to fence with it and cannot attack you | Multi-target, 3 enemies. Damage 0.7x, balance damage 0.8x, 2 times each |
 | 3, 16 qi, martial | **Ride the Sword** 御劍飛行 | Ride a sword for up to **12 m** and steer it. You are **Invincible** and cut all enemies in your way. At the end the sword flies on for 8 m | AoE, 12 m line. Damage 2.4x, balance damage 2x. The sword at the end: 1.4x |
-| T, full bar, spell | **One Dance Moves the World** 一舞動四方 | Your swords dance around all enemies within **7 m**. Nobody feels a thing. Then all cuts open at once | AoE, 7 m radius. Damage 9x, balance damage 12x. The strongest enemy: 13x |
+| T, full bar, spell | **One Dance Moves the World** 一舞動四方 | Your swords dance around all enemies within **7 m**. After **2.4 s**, all cuts open at once | AoE, 7 m radius. Damage 9x, balance damage 12x. The strongest enemy: 13x |
 
 **Together:** 2 keeps three men busy, and she has the fourth for herself: Strike, or hold him.
 
@@ -129,7 +129,7 @@ In another body the swords come for the skill and go again. 4 qi more, as for al
 
 | Skill | What strikes | Shape | Rhythm | Colour | The moment one remembers |
 |---|---|---|---|---|---|
-| White Snake Spits Its Tongue | two swords, side by side: the fork of a tongue | a straight line, out and back | flick, flick, flick | steel, two red dots | her own small tongue does the same at the same time |
+| White Snake Flicks Its Tongue | two swords, side by side: the fork of a tongue | a straight line, out and back | flick, flick, flick | steel, two red dots | her own small tongue does the same at the same time |
 | Masterless Swords | one sword for each man | pairs, all over the place | three fights at once, each in its own time | sparks on steel | a man fences for his life, and nobody is there |
 | Ride the Sword | a sword with a snake on it | a curve the player draws | one long rush | white body, red tassel, dust | a little white snake lies on a sword and flies |
 | One Dance Moves the World | all swords, too fast to follow | rings within rings, she sits still in the middle | a storm, then nothing, then a beard falls | clear cold steel in the light of day | the men look at each other and think that nothing happened |
@@ -140,7 +140,7 @@ Not to be used here, because others have it: swords in fans, rows or by the hund
 
 Seconds count from the key.
 
-**White Snake Spits Its Tongue**
+**White Snake Flicks Its Tongue**
 
 | Second | What happens | Rules |
 |---|---|---|
@@ -214,6 +214,8 @@ If the half second of nothing feels long in play, shorten the dance and not the 
 
 - **She is one way the hatchling can turn out, a choice like the others.** No text says that she is more of an heir than they are.
 - Before tier 4 no text says "sword snake", "saint" or "teacher" about her, and none of the strokes of the House of Yong stands in her moves.
+- **Never an eighth sword.** The eighth stroke belongs to the ending.
+- Du Fu's name never stands beside the name of T on a screen: it shortens his line 一舞劍器動四方, so it is no quotation.
 - She has nothing to do with the White Snake of West Lake: no lake, no umbrella, no scholar, no "Lady". 白蛇吐信 is an old name of a move and older than any game.
 - What people say, from the lore thread: a bandit: "That is my sword!" Young Tao: "Nobody is going to believe me." Another bandit: "It is white! Do not breathe in!"
 - When Abbot Suchen first sees her swords rise, the Abbot stops for one second. Elder Wen looks too long and pours tea. Neither says a word.
