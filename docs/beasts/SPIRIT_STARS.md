@@ -32,7 +32,7 @@ It rests on `lore/swords-of-the-pole-star.md` in the research folder. The sword 
 
 **The stars are grains and no lines.** Thousands of different size and light, most of them hardly seen. phish on thin even lines: "cheap code generated lines". When the sky turns fast they smear along their way as in a photograph with a long exposure, each of another length.
 
-**A bright edge for a dark sword:** the light of the star behind it lies on its edges. The blade does not shine by itself.
+**The sword shines and sheds star grains** (phish, 18:38: "some sort of shine and particles effect would be cool", on a slim, flowing sword). By day only its edges shine, and a slow band of light runs along the blade. Its full glow belongs to the night of 3 and T, where the star behind it also lights its edges.
 
 ## The skills
 
