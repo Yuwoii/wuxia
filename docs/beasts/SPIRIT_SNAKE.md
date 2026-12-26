@@ -9,6 +9,8 @@
 
 **phish, 00:06 UTC:** "riding sword on 3 sounds bad". **00:11 UTC, the idea for 3:** "make skill three a slash followed by the sword going up in the sky a bit and the the snake jumps, does a flip and smashes the sword down into one enemy with its tail. make sure to do proper animation timing so that motion and impact can be felt and its not a super quick motion that just does everything in succession, like the leap must be felt and the smash on the sword hilt driving the aura enhanced sword down".
 
+**How her effects look since 26 December, 18:13 UTC:** star blue, the Pole Star and the turning sky, see [SPIRIT_STARS](SPIRIT_STARS.md).
+
 **In one sentence:** a small, plain, cute white snake, and round her swords that fence like masters although nobody holds them.
 
 It rests on `skills/flying-swords.md` in the project's research folder.
