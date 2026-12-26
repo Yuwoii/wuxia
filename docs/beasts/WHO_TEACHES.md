@@ -23,7 +23,7 @@
 
 ## Stage one: the valley
 
-All six skills exist and are built. Today they come up at random as cards after a level. From now on each has an owner.
+All six skills exist and are built. Today they come up on cards after a level, two at a time, once she has shed. Here each gets an owner. Wang Hu falls before the shedding, so the small snake learns his skill at level 4. A card then asks for a key.
 
 | Enemy | Where, level | How he fights today | He gives | New for it |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ All six skills exist and are built. Today they come up at random as cards after 
 
 ## Order of making
 
-1. **Hand the six skills to five known enemies.** Tables, the sign, the card, two marked wolves. The random skill cards go, the plain cards for health, bite, skills and qi stay. No new body.
+1. **Hand the six skills to five known enemies.** Tables, the sign, the card, two marked wolves. The skill cards after a level go, the plain cards for health, bite, skills and qi stay. No new body.
 2. **The Old Python.** The first snake as an enemy. Her body and her skills are there, but nobody steers a snake yet except the player. That is the new work, and every later rival snake uses it.
 3. **The three blades and the Spirit Snake in the valley.**
 4. Then one beast with each new chapter.
