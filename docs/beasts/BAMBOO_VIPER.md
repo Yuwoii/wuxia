@@ -38,12 +38,12 @@
 | Size | 5 m high, 9 cm thick, leaves only in the upper half |
 | How long | 10 s, then they wither from the top and sink back within 1 s |
 | How many | 8 at most. A ninth makes the oldest wither |
-| What stops them | nothing, they do no harm after they came up. Men walk between them, a sabre cuts one through |
+| What stops them | nothing, they do no harm after they came up. Men walk between them. A common sabre blow notches one and the second cuts it, a heavy blow cuts it at once |
 | Models | the grove has bamboo already, kind `bamboo` in `Data/tune/plants.csv`, which also opens before the camera |
 
 - **They must bend.** A stem gives when she lands on it, when she leaves, and when a man falls against it. One that stands stiff kills every skill of hers. Bend them along a curve in the material, with the tip farthest.
 
-**She on a stem:** Strike within 3 m of one, and she is on it in 0.18 s, wound round it three times, head down, 3 m up. Moving, dodging or 1.5 s without a key bring her down. Up there a sabre doesn't reach her, but an arrow does. A stem that is cut drops her: Stun 0.5 s for her.
+**She on a stem:** with Strike within 3 m of one she goes up, whips half round the stem and comes down on a man **in the same press**, so that no press is without a bite. Then she sits on it, wound round it three times, head down, 3 m up. Moving, dodging or 1.5 s without a key bring her down. Up there a sabre doesn't reach her, but an arrow does. A stem that is cut drops her: Stun 0.5 s for her.
 
 **The eye stays on the ground behind her place** and looks up by 12 degrees at most. phish: "the camera randomly going up".
 
