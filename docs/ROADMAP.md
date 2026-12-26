@@ -31,7 +31,12 @@ There are no dates. Each step ends with something phish can play, and the next o
 | **7** | **Friends** | The same world with a friend | Starts only when phish says that solo is great |
 | **8** | **The further climb to tier 20, and looks for the snake to earn** | More to reach after the ending | |
 
-**The swordsman comes in when there is funding,** at whichever step we are then (phish, 24 December, 16:34 UTC). Nothing above waits for him.
+**phish leans to the snake alone, and nothing is decided yet** (26 December, 19:43 UTC): "i think i will shift the direction of the game and get rid of human path too. snake only!???? idk but for now at least since i noticed how incredible tedious and hard human stuff is". The snake's human form is set aside with it. And at 19:46: "far more beast and spirits but also human adversairies [...] maybe we can make some of the unlock conditions for certain skill or evolutions connected to defeating certain enemies and beasts". What that means until phish decides:
+
+- **Stage one stays as it is.** Its foes are the bandits, the archer, the wolves and the Pale Abbot.
+- **From step 3 on, new foes are beasts and spirits first,** and people only where the story needs them.
+- **Beating certain foes opens certain skills and evolutions.** It is worked out on paper now, beside [BEASTS.md](BEASTS.md).
+- **The swordsman stays parked,** with everything made for him. Before this he was to come in once there is funding (24 December, 16:34 UTC). Nothing above waits for him.
 
 ```mermaid
 flowchart TD
@@ -46,7 +51,7 @@ flowchart TD
   G -->|yes| T["7 Friends"]
   G -->|"not yet"| R
   T --> E["8 The further climb, looks to earn"]
-  D["The swordsman, once there is funding"] -.-> F
+  D["The swordsman: parked, phish leans to the snake alone"] -.-> F
 ```
 
 ### Stage one, where we are
@@ -76,13 +81,13 @@ What phish asked of snakes and effects: **`docs/QUALITY.md`** has the bar. In sh
 | What | State, and where |
 |---|---|
 | **The next chapter,** *Two Names on a Door* | Playable once in Unreal. Branch `claude/upper-ferry` of the private repository, `docs/FERRY_WORK.md` there says how to begin. Join the newest round first |
-| **The swordsman** | A new body in the look phish chose on 26 December (00:46), made with free tools, is being prepared on the side. Rounds and tests: `docs/QUALITY-SWORDSMAN.md` in the private repository. Captured movement, with prices: [research](https://claude.ai/artifact/S5ZSH8VJUehR2vCTnwdA6R). Buy nothing without phish |
+| **The swordsman** | A new body in the look phish chose on 26 December (00:46), made with free tools, was begun. No new work on him while phish leans to the snake alone. Rounds and tests: `docs/QUALITY-SWORDSMAN.md` in the private repository. Captured movement, with prices: [research](https://claude.ai/artifact/S5ZSH8VJUehR2vCTnwdA6R). Buy nothing without phish |
 | **Bloodlines, styles, sects, pills, karma** | Designed, some of it built as rules: [the pages below](#where-the-designs-are) |
 | **The browser game** | On hold since 23 December, 23:13 ("competely on hold and out of focus for now"). No fixes, no tests, no versions. Its rules, tables and recorded runs stay as a reference |
 
 ## Where we are going
 
-**In one sentence:** a third-person wuxia action game for the PC, very Chinese and good to look at, where you climb 600 ranks as a snake, later also as a swordsman and beside your friends, and what you become depends on how you fight, whom you spare and whose door you knock on.
+**In one sentence:** a third-person wuxia action game for the PC, very Chinese and good to look at, where you climb 600 ranks as a snake, later beside your friends and perhaps also as a swordsman, and what you become depends on how you fight, whom you spare and whose door you knock on.
 
 What phish decided, all times UTC. Quotes in full: the project's notes.
 
@@ -94,7 +99,7 @@ What phish decided, all times UTC. Quotes in full: the project's notes.
 | "ink isnt a must i just want it to look good, like where winds meet" (23 December) | Realistic light, plants, cloth and people. A studio worked on that game for about six years, so **we aim for its look in a few places, not for its size** |
 | "insanely good and cool animations and mechanics", "very chinese. VERY chinese." (23 December, 17:47) | The fight comes first. Chinese ideas belong in rules, moves, houses and land, not only on the surface |
 | Too many Chinese characters are "a bit pestering" (23 December, 20:00) | English on every screen. Characters in the landscape and in a few big moments |
-| Human factions, and beasts that evolve in different directions "depending on the conditions met" (23 December, 19:49) | Two paths up one ladder, in one world |
+| Human factions, and beasts that evolve in different directions "depending on the conditions met" (23 December, 19:49) | Two paths up one ladder, in one world. **In question since 26 December, 19:43:** perhaps the snake alone |
 | Real world, sword snake legend (23 December, 23:35, by card) | No painted scroll. The story is in [LORE.md](LORE.md#the-story), a draft phish has yet to judge |
 | "20 tiers and each sub tier has 10 levels and each level has low mid high" (23 December, 18:21); names Mortal to Eternal Sovereign approved (23:02) | A long climb that always has a next step. **The story ends around tier 10** ("tier 10 it is then", 19:14), the rest is a further climb |
 | "fighting monsters works too, essence is just an exp boost" (23 December, 19:14) | Fighting is enough for every breakthrough |
@@ -171,7 +176,7 @@ Tiers 11 to 20 open in steps, about two with each new region, so that nobody gri
 
 - **One chapter that feels great before three that do not.** It also shows what a chapter costs, and only then can we say how many there will be.
 - **The snake first,** because our own rules bend her body in every picture. She needs no captured movement and no money. A swordsman of that quality needs both.
-- **The store page early,** because players shall help to choose the next snakes, and funding brings the swordsman.
+- **The store page early,** because players shall help to choose the next snakes.
 - **A small ending before the middle.** Rushed last stretches are what this genre is blamed for, and every chapter can then be added to a game that already works.
 - **Friends late,** because phish wants solo to be great first. The habits above keep the price down.
 
@@ -213,6 +218,7 @@ Tiers 11 to 20 open in steps, about two with each new region, so that nobody gri
 | Question | We assume | Decides |
 |---|---|---|
 | What may be spent on models and captured movement? | Nothing, until there is funding | phish |
+| Is there a human path at all? | No work on it. Designs that need it wait, designs for the snake go on | phish |
 | Is the story of `LORE.md` right? | Yes, as a draft | phish |
 | How many regions, styles and forms will there be? | Three regions and Round Hills, six of twelve styles, the snake to tier 10 | What the first two chapters really cost |
 | Do friends fight each other? | No, side by side only | phish |
@@ -259,4 +265,5 @@ Good. This page is here to be beaten.
 | 2026-12-24 | Edition 3. The proof has been played. Polish before new features, one way of working for all | phish: "weird and empty and cheap", "i want there to be some standardization" |
 | 2026-12-24 | The snake goes first, the swordsman waits for funding, new places wait | phish: "just go all in on snake path all skills and effects for now until we have proper funding" |
 | 2026-12-25 | Stage one gets its size, the first chapter a main quest, skins move to the very end | phish: "i like scope of stage one", "no, skins not now, much later" |
+| 2026-12-26 | phish leans to the snake alone. New foes are beasts and spirits first, beating some of them opens skills and evolutions | phish: "snake only!???? idk but for now at least", "far more beast and spirits" |
 | 2026-12-26 | **Edition 4,** half as long. States and versions leave this page, one plan rules. The title is *Path of the Snake*. Edition 3 with its lessons and sizes of the first nights is in git at `427f24e` | phish: "start organizing and prepate for future work to be within our framework" |
