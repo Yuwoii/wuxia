@@ -46,7 +46,7 @@ One question tells them apart: **what do you do when four men come at you?**
 
 **A fourth first body, designed on 2026-12-25 and not built:** the [Spirit Snake](SPIRIT_SNAKE.md), white, plain and cute, who fences with swords she moves by will. phish: "for now its basically a swordsman". She has no later bodies: she grows, and gets more swords. She waits until version eleven is done.
 
-**Three ideas for after her,** for phish to pick from, nothing decided: [NEXT_SNAKES](NEXT_SNAKES.md).
+**The next three from the book after her,** for phish to pick from, nothing decided: [NEXT_SNAKES](NEXT_SNAKES.md).
 
 **The Iron line was made again on 2026-12-25,** because phish did not like the Iron Hook Snake: [IRON_LINE](IRON_LINE.md). phish: "new iron line good".
 

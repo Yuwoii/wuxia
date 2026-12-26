@@ -1,94 +1,128 @@
-# Three ideas for the next snakes
+# The next three snakes from the beast book
 
-*2026-12-26. Ideas only. phish picks, and nothing is built before that. Every number is a start value and no bot has tried it. 1x is one basic cut.*
+*2026-12-26. A proposal. phish picks, and nothing is built before that. Every number is a start value and no bot has tried it. 1x is one basic cut.*
 
-The fourteen snakes we have live on the ground, in one body and alone. Each of these three breaks one of those rules.
+**phish, 03:36 UTC:** "dont we have plenty of snakes jleft in bestriary?" So they come from the book: 44 snakes, 13 built, 31 left.
 
-| | [Soaring Serpent](#soaring-serpent-騰蛇) | [Nine-Section Snake](#nine-section-snake-九節蛇) | [Tortoise and Snake](#tortoise-and-snake-玄武) |
+**phish, 03:46 UTC:** "do the chinese and wiki and coolness and jsut a short check if it should be implemented as is." So each has a check. And a list of favourites, which is now the measure:
+
+## What phish's favourites have in common
+
+All of the Black Iron Python, all of the Two-Headed Snake, Jade Mirror Scales, Golden Cicada Skin, all of the Molten Iron Python, Autumn Wind, Ten Thousand Snakes, and the skill with the lamp of the Lamp-Devouring Serpent.
+
+1. **One large, heavy thing that one can name in a word:** a tail, a mountain, a lotus, a cauldron, a lamp. Made of iron, stone, jade, bronze.
+2. **It is far larger than she is.**
+3. **It does something with the men or the ground.** Their own swords turn on them. The ground becomes a mountain range.
+4. **A moment in which everything stands still,** then one blow.
+5. **It comes from a picture or a saying Chinese people know.**
+
+Weaker so far were a line of light, a sun disc, a wall, and a giant with a large head. Autumn Wind has none of the size, only her own body and point 4, and phish likes it. So one simple skill for each snake is good.
+
+Every skill below was held against these five points, and five skills were changed.
+
+## The three
+
+**The poison line is the gap.** Of its bodies in the book only the Assassin Viper and the Nine-Headed Serpent are built, and both belong to other lines by now. These three make a line of their own: small, large, huge. Each also works alone.
+
+| | [Green Bamboo Viper](#green-bamboo-viper-竹葉青) | [King Cobra](#king-cobra-過山峰) | [Crimson Eye Serpent](#crimson-eye-serpent-赤瞳蛇) |
 |---|---|---|---|
-| **Breaks the rule** | she is on the ground | she is one piece | she is alone |
-| **Feels like** | fast and flowing, always past somebody | a chain whip and a staff, clack by clack | slow swings with a great weight at the end |
-| **Look** | storm blue, slim, on a dark cloud | bamboo green, dark rings | a small black snake, a huge old tortoise |
-| **For players who like** | speed, never standing still | parries and tricks | weight, throwing things |
-| **Weak when** | her cloud is gone | many attack at once | the tortoise is far away |
-| **Work to build** | middle | middle | most: a second animal |
+| **What she does with four men** | strikes from above and is gone | stands up, and they are afraid | looks at them, and they can't move |
+| **Feels like** | light, quick, a bamboo forest fight | calm and heavy, a queen | a slow caster of great spells |
+| **Look** | leaf green, rust red tail | bronze, wide hood, taller than a man | matte dark red, heavy lids, glowing eyes |
+| **Kind** | martial, one spell and T | half and half | spells |
+| **In the book** | tier 3, 3 m long | tier 7, 8 m | tier 15, 14 m |
+| **My proposal** | a first body at level 6 | tier 7 | tier 9, 10 m, so that she comes before the story ends |
 
-**Claude's order: Nine-Section Snake, Soaring Serpent, Tortoise and Snake.** The first is the newest to look at, and by a guess the least work: the body we have mainly needs gaps. Nobody has tried it in Unreal.
+**Claude's order: King Cobra, Green Bamboo Viper, Crimson Eye Serpent.** The cobra is known to everybody, her hood is a shape no other snake has, and she needs the fewest new things.
 
-The heavy attack needs no work for any of them, since every snake gets hers by the shape of her body.
+Pictures: `/mnt/project-files/beasts/next-snakes/`. They show the idea and are no models.
 
-Pictures: `/mnt/project-files/beasts/next-snakes/`, `soaring.jpg`, `nine.jpg`, `tortoise.jpg`. They show the idea, not the model.
+## King Cobra 過山峰
 
-## Soaring Serpent 騰蛇
-
-**She floats at the height of a man's chest on her own storm cloud, and the cloud is her strength.** Each hit makes it larger. Each hit she takes tears off a third, and a parry gives a third back. Without a cloud she crawls like any other snake until she has earned a new one.
+**She doesn't hide. She stands up, taller than a man, and they are afraid.**
 
 | Key | |
 |---|---|
-| **Strike** | She flies past him and cuts him with her tail, once left, once right. She stays within 2 m of him |
-| **Hold** | She winds round his chest in the air. His feet leave the ground |
-| **Parry** | She rolls over the blow, and a third of the cloud comes back |
-| **1, Riding the Clouds** 騰雲駕霧 | She carries 1 enemy 5 m up, rides him down head first and lets go just above the ground. Damage 6x |
-| **2, Thunder on Open Ground** 平地一聲雷 | Lightning strikes the ground under each enemy she has just flown past, up to 4. The thunder comes a beat later. Damage 3x each |
-| **3, Sweeping Gale** 風捲殘雲 | She breathes in her whole cloud. Her belly swells, one beat of silence, then a low wall of wind throws the front row 8 m into the men behind. Damage 2x to 5x, by the size of the cloud. She is on the ground afterwards |
-| **T, Weight of Thunder** 雷霆萬鈞 | The day turns the colour of a bruise. She climbs into the clouds, and one thick bolt after the other comes down, the last with her in it. Damage 10x, 12 m radius. A boss: she climbs him and drags his head down, 14x |
-| **Heavy attack** | Cracking Tail, as for all slim snakes |
+| **Always, from the book** | When a man with Venom dies, his Venom leaps to the next one within 6 m |
+| **Strike** | Two quick bites from above, then a slow one with the whole hood spread. Each applies 1 Venom |
+| **Hold** | As every snake |
+| **Parry** | The hood snaps open and the blade slides off |
+| **1, Down from the Heights** 居高臨下, martial | She rises 3 m, stands still for a beat and strikes down. Single target, 6 m range. Damage 6x, Knockdown |
+| **2, Souls Scatter** 魂飛魄散, spell | The hood opens without a sound, and the souls of the men jump out of their bodies, pale and with open mouths. The bodies drop like empty coats. After 2 s the souls are pulled back in with a blow. AoE, 8 m cone. Damage 3x, Knockdown |
+| **3, Poison Against Poison** 以毒攻毒, spell | One bite, and all his Venom breaks out of him as a black fountain, 4 m high. It falls on the next man, and his breaks out too, each higher than the last. Up to 5 enemies within 6 m. Damage 1x for each Venom |
+| **T, The King's Presence** 王者威壓, spell | She rises, and the air grows heavy. Everybody is pressed to his knees, and the whole courtyard sinks under them like a bowl, 1 m deep. No sound. She looks round once. Then she strikes. AoE, 12 m radius. Damage 10x. A boss goes down on one knee: 14x |
+| **Heavy attack** | by her body, as for all |
 
-**Look:** deep storm blue, silver belly, slim as a ribbon. No wings, no horns, no legs: she is no dragon. The cloud is dark and thick and lies under her whole body, so she never seems to hang on a string.
+**Check: yes, nearly as she is in the book.** The Chinese side is sound: a real snake of the south, and the name 過山峰 is in use. Games mostly make cobras spit poison and no more, so fear and presence are ours. Ten Thousand Snakes ends with a king cobra that breaks out of the ground, and phish likes it: here one plays her. Changed: she stands in every fight, and the fear moved from a trait to key 2.
 
-**Where she comes from:** the 騰蛇 of the old books, a snake that flies without feet. The *Shenzi* says that she rides the mist, and when the clouds are gone she is no more than an earthworm. That sentence is her whole rule.
+**Told apart from what we have:** Heng and Ha push with a wave of earth and a roar, and she makes no sound at all. Nothing giant appears in her T: she herself is the large thing. Shadow Fang uses up the Venom of one man, 3 passes it on.
 
-**Watch out:** the camera stays at its height and never follows her up. A form of this name already stands in the tree at tier 5 and hangs from rings of mist. This one replaces it.
+**Look:** dark bronze with pale bands, a pale throat, the hood 3 times as wide as her neck. When she fights, the front third of her stands. That is new for the body: today every snake lies.
 
-## Nine-Section Snake 九節蛇
+**Where she comes from:** a real snake of southern China, whose food is other snakes. Bosses who are snakes could fear her too. To press people down by presence alone, 威壓, is known from every cultivation novel.
 
-**Her body comes apart into nine pieces and joins again.** She fights the way a master uses a nine-section whip: loose and lashing, then suddenly stiff as a staff. The player is always the head.
+## Green Bamboo Viper 竹葉青
 
-| Key | |
-|---|---|
-| **Strike** | She lashes, and each lash is one piece longer than the last. The fifth is a stiff blow with the whole staff |
-| **Hold** | Single pieces lock round his arms, legs and neck |
-| **Parry** | She falls to pieces, the blade goes through the gap, and she joins again behind him. This is the only time that she falls apart by herself |
-| **1, Nine-Section Whip** 九節鞭 | She lashes 10 m far. Whoever is hit last is pulled to her. Damage 4x |
-| **2, Needle That Calms the Sea** 定海神針 | The pieces lock into a staff that stands upright. She swings round it once, slowly, then sweeps the whole circle at the height of a knee. One crack for each man. Damage 3x, 5 m radius, Knockdown |
-| **3, Break Apart** 化整為零 | Eight pieces fly out among the enemies and lie still for a moment. Then all come home to the head, through every back in the way. Damage 2x for each piece |
-| **T, Nine-Storey Tower** 九層之臺 | On 1 enemy: one piece after the other drops on him, and each drives him deeper into the stone. A pause. Then the head. Damage 16x, a boss too |
-| **Heavy attack** | Cracking Tail, as for all slim snakes |
-
-**Look:** green like living bamboo, a dark ring at each end of a piece. The ends are closed and smooth like a bamboo joint, never a wound, never blood. Each joint closes with a wooden clack, and nine clacks in a row are her sound.
-
-**Where she comes from:** two old books, the *Huainanzi* and the *Soushenji*, know snakes that are cut apart and join again. The nine-section whip is a real weapon of the martial arts, and the staff is a bow to the Monkey King's.
-
-**Watch out:** the Two-Headed Snake splits in two, which phish likes. She must never split into whole snakes, only into pieces. The gaps are a hand wide in a fight, wider only in the parry and in 3.
-
-## Tortoise and Snake 玄武
-
-**Two animals who have been friends for a thousand years. The snake is quick and small, the tortoise is a boulder.** The player is the snake. She throws the tortoise, swings him, rides him. He is never a wall to hide behind.
+**She strikes from above and is gone again.** She brings her own bamboo, so she needs no forest.
 
 | Key | |
 |---|---|
-| **Strike** | Two quick bites, then she pulls his shell in by the tail and it hits like a hammer |
-| **Hold** | She holds the man, and the tortoise walks up and rams him |
-| **Parry** | She slips under the shell. The blade breaks its rhythm on it and he staggers |
-| **1, Meteor Hammer** 流星錘 | She throws the tortoise 10 m. He knocks over everybody on the way and stays there until she calls him or comes. Damage 5x |
-| **2, Thousand Pound Drop** 千斤墜 | She flings him up, and he falls on the marked place. The ground jumps. Damage 5x in the middle, 2x within 5 m, Knockdown |
-| **3, Heaven and Earth Spin** 天旋地轉 | He draws in his head and spins like a top, with her on his back and her tail out. The player steers for 3 s. Damage 1x for each touch |
-| **T, Mountain on His Back** 鰲戴山 | The ground under the enemies rises. It was his back. He stands up as large as a hill, throws them all off, and lies down again on them. Damage 10x, 12 m radius, a boss 14x |
-| **Heavy attack** | hers, by her size. He stays out of it |
+| **Always, from the book** | From a stem she strikes 2 m farther, applies 2 Venom and springs back up. On open ground her bites deal 25% less |
+| **Strike** | On the ground quick small bites. On a stem she drops, bites and is up again |
+| **Hold** | She pulls him up by the neck and lets him hang from the stem |
+| **Parry** | She lets the stem take the blow. The blade sticks in it for a moment |
+| **1, Bamboo Shoots After Rain** 雨後春筍, spell | 5 stems shoot out of the ground under the men, throw them up and stay for 10 s. AoE, 8 m line. Damage 3x |
+| **2, Splitting Bamboo** 勢如破竹, martial | She pulls a stem down to the ground and lets go. It lashes round and knocks everybody over, and she flies on to the next man. AoE, 6 m, half a circle. Damage 4x, then a bite, 2x. Without a stem she brings one |
+| **3, Flying Leaves** 飛花摘葉, martial | Every leaf comes off the stems and hangs still in the air. All turn their points at the men. Then they strike at once. AoE, 5 m radius. Damage 3x, 1 Venom |
+| **T, Sea of Bamboo** 竹海, spell | A whole forest rises, 12 m wide, green light, only the leaves rustle. A stem shakes, a man falls. Another stem, another man, 8 times, faster each time. AoE, 12 m radius. Damage 10x. A boss gets all 8: 14x |
+| **Heavy attack** | by her body, as for all |
 
-**Look:** she is black and glossy and half as long as our other snakes. He is as wide as a cart, with moss on a cracked shell and the face of a tired old man. He looks at her when she is hurt.
+**Check: yes, with one change.** In the book she needs bamboo that already stands there. In an open courtyard she would be a weak little snake, so now she brings her own. The Chinese side is the strongest of the three. Keep away from Xiaoqing, the green snake of the White Snake legend: no girl, no sister, no sword.
 
-**Where they come from:** 玄武, the guardian of the north, one of the four great animals of the Chinese sky. An old note says: "god of the north, tortoise and snake in one body". In the *Liezi*, fifteen giant sea turtles carry the islands of the immortals on their heads.
+**Told apart from what we have:** Mountain of Blades throws up steel that is gone at once. Her stems are alive, bend, and stay as places to climb. The leaves hang still and strike once. The jade scales fly out and come home.
 
-**Watch out:** he needs a model of his own and a few simple moves. In most of the skills he is drawn in, so a stiff shell is enough there. He must always come back by himself within 3 s, because looking for a partner is no fun.
+**Look:** the real snake: leaf green, a rust red tail, an arrow-shaped head, yellow eyes. Slim.
 
-## Put aside
+**Where she comes from:** the most famous small poison snake of southern China. Fights among bamboo belong to the genre, and leaves as weapons are a mark of its greatest masters.
 
-- **Mirage Serpent 蜃,** who breathes out false towns. Watching men fight nothing is dull, a boss does not care, and we already have shadow snakes. Her town in the sky would make a fine finisher for somebody else.
-- **Chime Serpent 鳴蛇,** whose voice is a weapon. Sound has no body, so it ends as thin rings of light, and phish does not like those.
-- **Serpent of Changshan 率然.** Strike her head and the tail comes. A good line from the *Art of War*, but it is what the White Jade line does.
-- **Ice.** Every game has it, and it is not Chinese in any special way.
+**Watch out:** the camera stays behind her and does not climb with her. phish dislikes it when it goes up by itself.
 
-## How they were chosen
+## Crimson Eye Serpent 赤瞳蛇
 
-Two helpers searched the old books and what players of such games praise and complain about, one looked for what our snakes lack. Then a critic in the place of a player and one for names took the drafts apart. The findings are in `snakes/old-snakes-as-fighters.md` of the project's research folder. No native reader has checked the names.
+**The Torch Dragon's blood wakes in her. Her eyes hold men, and her breath is winter and summer.**
+
+| Key | |
+|---|---|
+| **Always, from the book, made simpler** | Whoever she looks at is 30% slower |
+| **Strike** | Slow, heavy bites. The third looks at him: Stun 0.5 s |
+| **Hold** | He sees her eyes and stops struggling |
+| **Parry** | She shuts her eyes. For a blink the world is dark, and the blow misses |
+| **1, Binding Gaze** 定身術, spell | 1 man stops in the middle of his step for 3 s. All damage he takes is held back and falls on him at once, 1.5x as much. Single target, 12 m range. A boss: 1 s |
+| **2, Winter Breath** 吹為冬, spell | Frost rolls over the ground. Men turn white and stand still for 2 s. AoE, 10 m cone. Damage 2x |
+| **3, Summer Breath** 呼為夏, spell | A wall of heat, the ground cracks. Frozen men burst. AoE, 10 m cone. Damage 2x, on frozen enemies 6x |
+| **T, The Torch Dragon Wakes** 燭龍開眼, spell | The clouds over the courtyard split along a line. It was an eyelid. Behind it is one red eye, as large as a house. It looks round, finds the men, and they can't move. It blinks. One moment of black, and they all lie on the ground. AoE, 14 m radius. Damage 10x. Boss: 14x |
+| **Heavy attack** | by her body, as for all |
+
+**Check: not as she is in the book.** There she shuts her eyes and enemies see less far, which one hardly notices. The old text gives her far more: eyes, frost and heat. Wikis and games tell the same three powers of the Torch Dragon, so nobody will find it strange. The first plan for T was night and then sudden light. The Lamp-Devouring Serpent already does that, and phish likes it there, so T is now the eye in the clouds. She is also brought forward from tier 15.
+
+**Told apart from what we have:** nobody has ice, and nobody has a gaze. Mount Tai Falls also comes out of the clouds, but it falls. The eye only looks. Summer Breath shows no flame, only shaking air and cracking ground, because fire belongs to the Molten Iron Python.
+
+**Look:** dark red without shine, a slim head that fits her body, heavy lids. The eyes glow only while she uses them.
+
+**Where she comes from:** the *Classic of Mountains and Seas* tells of 燭陰, the Torch Dragon: "When it looks it is day, when it shuts its eyes it is night. When it blows it is winter, when it calls it is summer." All four keys come from that sentence.
+
+**Watch out:** the most work of the three: ice on men, and an eye in the sky.
+
+## Why not the others
+
+- **Red Thread Snake.** Four of our snakes already kill from the shadow, and at 4 cm of thickness she is hardly seen.
+- **Azure Water Snake, Black Rain Serpent, River Serpent, the flood dragons, Poison Marsh Serpent.** Water is on pause.
+- **Phantom Snake.** Golden Cicada Skin already leaves a decoy, and Ten Steps has the shadow snakes.
+- **Silver Needle Snake** is the next best. She could carry needles and pressure points, which nobody has.
+- **Thousand-Pound Python, Earth-Coiling Python, Mountain-Coiling Python.** Thick and heavy is the Iron line, with three such bodies.
+
+## Not taken
+
+Three invented ones were shown to phish at 03:24 UTC: a flying snake on a cloud, one in nine pieces, one with a tortoise. phish pressed "None of them". Their text is in git at the commit before this one.
+
+The names of the skills are common sayings of the language or stand in the old books. No native reader has checked them.
