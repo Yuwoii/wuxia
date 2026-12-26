@@ -1,6 +1,6 @@
 # The next three snakes from the beast book
 
-*2026-12-26. A proposal. phish picks, and nothing is built before that. Every number is a start value and no bot has tried it. 1x is one basic cut.*
+*2026-12-26. **phish, 03:57 UTC: "All three, in this order"**: King Cobra, Green Bamboo Viper, Crimson Eye Serpent. The full briefs: [KING_COBRA](KING_COBRA.md), [BAMBOO_VIPER](BAMBOO_VIPER.md), [CRIMSON_EYE](CRIMSON_EYE.md). Where they differ from this page, they win. Every number is a start value and no bot has tried it. 1x is one basic cut.*
 
 **phish, 03:36 UTC:** "dont we have plenty of snakes jleft in bestriary?" So they come from the book: 44 snakes, 13 built, 31 left.
 
