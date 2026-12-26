@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { childrenOf, firstOf, FORMS, formOf, GATES, GRADES, STARTERS, tierOf } from '../src/beasts/forms';
+import { formAttacks, LABELLED, label, skillAttacks } from '../src/beasts/attacks';
 import { NAMED } from '../src/beasts/cost';
 import { HUMAN, KNOWN, kitOf } from '../src/beasts/kits';
 import { coat, EVENTS, type Mark, MARKS, noTally, paint } from '../src/beasts/marks';
 import { BEAST_TIERS, CROSSINGS, GROWTHS, KEPT, OBSTACLES } from '../src/beasts/path';
 import { LENGTH } from '../src/beasts/snake';
-import { CROSSED, GESTURES, ORDER, OWN, POSES, STEPS, TRAILS } from '../src/beasts/trails';
+import { CROSSED, FORM_SKILLS, GESTURES, ORDER, OWN, POSES, STEPS, TRAILS } from '../src/beasts/trails';
 import { against, measure } from '../tools/beasts';
 
 describe('the forms', () => {
@@ -90,7 +91,7 @@ describe('the trails', () => {
       if (!('slot' in p)) expect(GESTURES).toContain(p.body);
       else if (p.slot !== 'habit') expect<readonly unknown[]>(p.slot === 'skill' ? GESTURES : POSES).toContain(p.body);
     }
-    const titles = [...pieces, ...CROSSED].map((p) => p.title).concat(STARTERS.flatMap((s) => [...OWN[s].skills, OWN[s].finisher]));
+    const titles = [...pieces, ...CROSSED].map((p) => p.title).concat(STARTERS.flatMap((s) => [...OWN[s].skills, OWN[s].finisher]), Object.values(FORM_SKILLS).flat().map((k) => k.title));
     expect(titles.filter((t, i) => titles.indexOf(t) !== i)).toEqual([]);
   });
 
@@ -113,6 +114,40 @@ describe('the trails', () => {
   it('cross only where both trails can be finished, and speak English', () => {
     for (const c of CROSSED) for (const id of c.from) expect(TRAILS.find((t) => t.id === id)!.tier).toBeLessThan(c.tier);
     expect(JSON.stringify([TRAILS.map(({ han: _, ...t }) => t), CROSSED, OWN])).not.toMatch(/\p{Script=Han}/u);
+  });
+});
+
+describe('the texts', () => {
+  const rules = [...FORMS.flatMap((f) => [f.rule, f.traitRule, f.price, f.deed]), ...[...TRAILS.flatMap((t) => t.pieces), ...CROSSED].flatMap((p) => [p.rule, ...p.twists]), ...STARTERS.flatMap((s) => OWN[s].rules ?? []), ...Object.values(FORM_SKILLS).flat().map((k) => k.rule)];
+
+  // phish, 2026-12-23: "be concise", "measureable things like 2x damage", "same words for similar things like dash". docs/WRITING.md, "Fixed terms".
+  it('are short, use digits and keep to the fixed terms', () => {
+    for (const r of rules) {
+      expect(r.split(' ').length, r).toBeLessThanOrEqual(30);
+      expect(r, 'an unfilled number').not.toContain('{');
+      expect(r).not.toMatch(/\b(teleport|thrown? back|hurl|fling|numb|stagger|burning|bleeding|tied|topple|lunge|provoke|lure|foes?|metres|seconds|illusions?|invisible|loops?|a (third|quarter|half|little)|briefly|two|three|four|five|six|seven|eight|nine|ten)\b(?! (gestures|deflecting))/i);
+    }
+  });
+
+  // phish, 2026-12-24: "make sure aoe damage is mentioned aswell and everything properly labeled".
+  it('stand beside labels that say whom an attack hits, where and how hard', () => {
+    for (const id of LABELLED.forms) expect(formOf(id), id).toBeDefined();
+    for (const [form, list] of Object.entries(FORM_SKILLS)) list.forEach((_, i) => (expect(formOf(form)).toBeDefined(), expect(skillAttacks(`${form}${i + 1}`).length, `${form} ${i + 1}`).toBe(1)));
+    for (const p of [...TRAILS.flatMap((t) => t.pieces).filter((x) => x.slot === 'finisher'), ...CROSSED]) expect(skillAttacks(p.id).length, p.title).toBe(1);
+    for (const a of [...FORMS.flatMap((f) => formAttacks(f.id)), ...LABELLED.skills.flatMap(skillAttacks)]) {
+      expect(a.area).not.toBe('');
+      expect(a.damage + a.balance > 0, label(a)).toBe(!a.instead);
+      if (a.aoe) expect(a.target).toBe('Single target + AoE');
+      if (/radius|cone/.test(a.area)) expect(a.target, label(a)).not.toBe('Single target');
+    }
+    expect(label(formAttacks('third')[0])).toMatch(/^Pounce: Single target \+ AoE, 3 m radius\. Damage [\d.]+x\. AoE damage [\d.]+x\. Balance damage 8x\. AoE balance damage 1\.6x \(with 3 Strokes\)$/);
+  });
+
+  it('give a skill about the worth of its qi, and never clearly more', () => {
+    for (const p of [...TRAILS.flatMap((t) => t.pieces).filter((x) => x.slot === 'skill'), ...CROSSED]) for (const a of skillAttacks(p.id)) {
+      const many = Number(/up to (\d)$|, (\d) carp$/.exec(a.per ?? '')?.slice(1).find(Boolean) ?? 1);
+      expect((many * (a.damage + a.balance / 2)) / (2.2 * p.cost!), p.title).toBeLessThan(1.25);
+    }
   });
 });
 

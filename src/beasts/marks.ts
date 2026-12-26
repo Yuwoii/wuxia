@@ -6,10 +6,10 @@ export const MARKS = ['fang', 'hide', 'shadow', 'breath', 'roam'] as const;
 export type Mark = (typeof MARKS)[number];
 
 export const MARK_TEXT: Record<Mark, { han: string; title: string; earned: string; each: string; closed: string }> = {
-  fang: { han: '牙', title: 'Fang', earned: 'Land strikes and make enemies kneel', each: '+0.8% damage, but not for skills', closed: 'Enemies kneel a third longer' },
-  hide: { han: '皮', title: 'Hide', earned: 'Deflect and block, or take a blow without letting go of an enemy', each: '-0.7% damage taken', closed: 'Once between rests, you survive a fatal blow' },
-  shadow: { han: '影', title: 'Shadow', earned: 'Dodge blows and strike enemies who have not seen you', each: '+0.9% damage for 2 seconds after you dodge a blow', closed: 'After a last-moment dodge you can dodge again at once' },
-  breath: { han: '氣', title: 'Qi', earned: 'Use skills, venom, fire and song', each: '+1% skill damage', closed: 'Skills cost a quarter less qi' },
+  fang: { han: '牙', title: 'Fang', earned: 'Land strikes and make enemies kneel', each: '+0.8% damage, but not for skills', closed: 'Enemies Kneel 33% longer' },
+  hide: { han: '皮', title: 'Hide', earned: 'Deflect and block, or take a hit without letting go of an enemy', each: '-0.7% damage taken', closed: 'Once between rests, you survive a fatal blow' },
+  shadow: { han: '影', title: 'Shadow', earned: 'Dodge attacks and strike enemies who have not seen you', each: '+0.9% damage for 2 s after you dodge an attack', closed: 'After a last-moment dodge you can dodge again at once' },
+  breath: { han: '氣', title: 'Qi', earned: 'Use skills, venom, fire and song', each: '+1% skill damage', closed: 'Skills cost 25% less qi' },
   roam: { han: '遊', title: 'Roam', earned: 'Find new ground, heights, waters and inscriptions, and hunt far from your last fight', each: '+1.4% qi regained', closed: 'Each kill restores 3% of your health' },
 };
 
@@ -22,7 +22,7 @@ export const COAT = {
   sunk: { hp: 0.005, blow: 0.0028, most: 150 },
   /** What each mark in the coat gives, by its kind. */
   each: { fang: 0.008, hide: 0.007, shadow: 0.009, breath: 0.01, roam: 0.014 },
-  /** From this tier on every grade paints a mark, not only every level, or a coat would take hours to change. */
+  /** From this tier on every grade leaves a mark, not only every level, or a coat would take hours to change. */
   everyGradeFrom: 11,
 };
 
@@ -40,7 +40,7 @@ export const EVENTS: { id: string; mark: (typeof MARKS)[number]; counts: number;
   { id: 'technique', mark: 'breath', counts: 5, what: 'A skill hits' },
   { id: 'lingers', mark: 'breath', counts: 2, what: 'Venom, fire or song hurts an enemy, once for each use' },
   { id: 'faraway', mark: 'roam', counts: 12, what: 'The first enemy of a group falls more than 40 metres from the last group' },
-  { id: 'found', mark: 'roam', counts: 25, what: 'You find new ground, an inscription, a height or a crossing. Each counts once in a region, and again each time the region is repainted' },
+  { id: 'found', mark: 'roam', counts: 25, what: 'You find new ground, an inscription, a height or a crossing. Each counts once in a region, and again each time the region changes' },
 ];
 
 export type Tally = Record<Mark, number>;

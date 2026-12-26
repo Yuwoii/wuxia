@@ -1,4 +1,4 @@
-> **Working paper, not the rules.** Written before the five starters were joined. Where it differs, [BEASTS.md](../../BEASTS.md) and [the tables](../../data/beasts/README.md) win: two forms of each starter were cut, the asks for marks and some conditions changed, the engine is now Unreal on PC. Useful for exact numbers of moves, crossings, cameras and sources.
+> **Working paper, not the rules.** It still speaks of a painted world, which phish gave up on 2026-12-23. Written before the five starters were joined. Where it differs, [BEASTS.md](../../BEASTS.md) and [the tables](../../data/beasts/README.md) win: two forms of each starter were cut, the asks for marks and some conditions changed, the engine is now Unreal on PC. Useful for exact numbers of moves, crossings, cameras and sources.
 
 # BIRD 羽: the sparrow 瓦雀
 

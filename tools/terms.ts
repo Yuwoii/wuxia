@@ -34,6 +34,10 @@ export const TERMS: Term[] = [
   { term: 'Bleed', kind: 'Lasting effect', means: 'Stacks up to 4. Each stack deals 0.3x damage per metre the enemy moves. Each metre uses 1 stack' },
   { term: 'Frost', kind: 'Lasting effect', means: 'Stacks up to 9. A Counter Cut shatters all stacks for 1.4x damage and 0.8x balance damage each' },
   { term: 'Charged', kind: 'Lasting effect', means: 'The next lightning nearby jumps to this enemy for 1.2x damage and 0.8x balance damage' },
+  { term: 'Wrapped', kind: 'Lasting effect', means: 'Beasts only. The body of a snake or the thread of a spider lies around the enemy. Always say how often, with the damage: wrapped around him 2 times (1.2x damage per second). A snake stays for as long as the key is pressed, 5 s at most, up to 3 times: 1 time slows by 30%, 2 times is Root. The enemy struggles every 1.4 s. That unwraps the snake 1 time, but a python wraps around him 1 more time. Spiders wrap up to 5 times, without Root' },
+  { term: 'Squeeze', kind: 'Lasting effect', means: 'Beasts only. The damage while an enemy is wrapped. A snake deals it every second: 0.75x wrapped 1 time, 1.2x wrapped 2 times, 2.2x wrapped 3 times. White Jade Python and Two-Headed Snake: 0.65x, 1.05x, 1.9x. A spider pulls all threads tight at once for about 1x damage and 1x balance damage each, and the form gives the exact number' },
+  { term: 'Decoy', kind: 'Defence', means: 'A copy of you. Enemies attack it instead of you' },
+  { term: 'Unseen', kind: 'Defence', means: 'Enemies cannot see or target you until you strike' },
   { term: 'Invincible', kind: 'Defence', means: 'Nothing can hurt you' },
   { term: 'Unstoppable', kind: 'Defence', means: 'Hits still hurt, but cannot move or Interrupt you' },
   { term: 'Hold', kind: 'Input', means: 'Keep the key pressed. The skill works while you hold, or goes off by itself when it is ready. No right moment to let go' },
@@ -47,9 +51,11 @@ export const times = (n: number) => `${n >= 100 ? Math.round(n / BASIC_CUT) : Ma
 const OWN = ['Force', 'Bell Layers?', 'Waves?', 'Wounds?', 'Counter Cuts?'];
 const N = '\\d+(?:\\.\\d+)?';
 export const IMPORTANT = new RegExp([
+  // phish, 2026-12-25, instead of "2 Coil": "say wrapped around x times with the damage multiplier too".
+  '\\b[Ww]rap(?:s|ped)?\\b(?:[^.,:(]{0,45}? \\d (?:more )?times?\\b)?',
   `\\b(?:${[...TERMS.filter((t) => t.kind !== 'Numbers').map((t) => t.term), ...OWN].join('|')})\\b(?:(?: up to)? ${N}(?: (?:m|s)\\b)?)?(?: damage\\b)?`,
   `\\b(?:up to )?${N}(?:x|%)(?: (?:AoE |balance )?damage\\b)?`,
-  `\\b(?:up to )?${N} (?:m (?:radius|line|cone|range)|m|s|stacks?|enemies|qi|Intent|Force|Bell Layers?|Waves?|Wounds?)\\b`,
+  `\\b(?:up to )?${N} (?:m (?:radius|line|cone|range)|m|s|stacks?|enemies|qi|Intent|Venom|Burn|Bleed|Strokes?|wing-beats?|Decoys?|Force|Bell Layers?|Waves?|Wounds?)\\b`,
 ].join('|'), 'g');
 
 /** Puts everything a player acts on in bold: fixed terms, and every number with its unit. "Dash 5 m back" becomes "**Dash 5 m** back". */
