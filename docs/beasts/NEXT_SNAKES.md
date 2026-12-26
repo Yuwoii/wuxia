@@ -4,7 +4,7 @@
 
 **phish, 03:36 UTC:** "dont we have plenty of snakes jleft in bestriary?" So they come from the book: 44 snakes, 13 built, 31 left.
 
-**phish, 03:46 UTC:** "do the chinese and wiki and coolness and jsut a short check if it should be implemented as is." So each has a check. And a list of favourites, which is now the measure:
+**phish, 03:46 UTC:** "do the chinese and wiki and coolness and jsut a short check if it should be implemented as is." So each has a check. **03:48 UTC:** "with chinese i dont mean actual cultural and mythologic stuff but pop cultural association and novel like looks and skills, the entire wuxia vibe." So the check asks what fans of novels, manhua, donghua and games picture when they hear her name. What we found is in `snakes/snakes-in-pop-culture.md` of the research folder. With the second message came a list of favourites, which is now the measure:
 
 ## What phish's favourites have in common
 
@@ -26,16 +26,16 @@ Every skill below was held against these five points, and five skills were chang
 
 | | [Green Bamboo Viper](#green-bamboo-viper-竹葉青) | [King Cobra](#king-cobra-過山峰) | [Crimson Eye Serpent](#crimson-eye-serpent-赤瞳蛇) |
 |---|---|---|---|
-| **What she does with four men** | strikes from above and is gone | stands up, and they are afraid | looks at them, and they can't move |
-| **Feels like** | light, quick, a bamboo forest fight | calm and heavy, a queen | a slow caster of great spells |
-| **Look** | leaf green, rust red tail | bronze, wide hood, taller than a man | matte dark red, heavy lids, glowing eyes |
-| **Kind** | martial, one spell and T | half and half | spells |
+| **What she does with four men** | strikes from above and is gone | stands up, and they are afraid | looks at them, and they turn to stone |
+| **Feels like** | the cold, polite assassin | the king of all snakes | the demon with the forbidden eyes |
+| **Look** | leaf green, rust red tail | black and gold, a crown of scales, wide hood | crimson and black, eyes all along her back |
+| **Kind** | martial, one spell and T | half and half | spells, one martial |
 | **In the book** | tier 3, 3 m long | tier 7, 8 m | tier 15, 14 m |
 | **My proposal** | a first body at level 6 | tier 7 | tier 9, 10 m, so that she comes before the story ends |
 
 **Claude's order: King Cobra, Green Bamboo Viper, Crimson Eye Serpent.** The cobra is known to everybody, her hood is a shape no other snake has, and she needs the fewest new things.
 
-Pictures: `/mnt/project-files/beasts/next-snakes/`. They show the idea and are no models.
+Pictures: `/mnt/project-files/beasts/next-snakes/`. They show the idea and are no models: the crown must be scales that grew there, never one put on. The eyes along the back should be longer slits between the scales.
 
 ## King Cobra 過山峰
 
@@ -49,17 +49,15 @@ Pictures: `/mnt/project-files/beasts/next-snakes/`. They show the idea and are n
 | **Parry** | The hood snaps open and the blade slides off |
 | **1, Down from the Heights** 居高臨下, martial | She rises 3 m, stands still for a beat and strikes down. Single target, 6 m range. Damage 6x, Knockdown |
 | **2, Souls Scatter** 魂飛魄散, spell | The hood opens without a sound, and the souls of the men jump out of their bodies, pale and with open mouths. The bodies drop like empty coats. After 2 s the souls are pulled back in with a blow. AoE, 8 m cone. Damage 3x, Knockdown |
-| **3, Poison Against Poison** 以毒攻毒, spell | One bite, and all his Venom breaks out of him as a black fountain, 4 m high. It falls on the next man, and his breaks out too, each higher than the last. Up to 5 enemies within 6 m. Damage 1x for each Venom |
+| **3, Poison Against Poison** 以毒攻毒, spell | One bite, and all his Venom breaks out of him as a fountain of poison, black and phosphor green, 4 m high. It falls on the next man, and his breaks out too, each higher than the last. Up to 5 enemies within 6 m. Damage 1x for each Venom |
 | **T, The King's Presence** 王者威壓, spell | She rises, and the air grows heavy. Everybody is pressed to his knees, and the whole courtyard sinks under them like a bowl, 1 m deep. No sound. She looks round once. Then she strikes. AoE, 12 m radius. Damage 10x. A boss goes down on one knee: 14x |
 | **Heavy attack** | by her body, as for all |
 
-**Check: yes, nearly as she is in the book.** The Chinese side is sound: a real snake of the south, and the name 過山峰 is in use. Games mostly make cobras spit poison and no more, so fear and presence are ours. Ten Thousand Snakes ends with a king cobra that breaks out of the ground, and phish likes it: here one plays her. Changed: she stands in every fight, and the fear moved from a trait to key 2.
+**Check: yes, with a new look.** In the genre the king of snakes is a ruler: proud, silent, black and gold. The strong bloodline presses the weak to the ground, and poison goes on from the dead to the living. So her fear, her T and 3 are what fans expect. In the book she was a plain brown snake. New are the crown, the colours, and that she stands in every fight. Ten Thousand Snakes, which phish likes, ends with a king cobra that breaks out of the ground: here one plays her.
 
 **Told apart from what we have:** Heng and Ha push with a wave of earth and a roar, and she makes no sound at all. Nothing giant appears in her T: she herself is the large thing. Shadow Fang uses up the Venom of one man, 3 passes it on.
 
-**Look:** dark bronze with pale bands, a pale throat, the hood 3 times as wide as her neck. When she fights, the front third of her stands. That is new for the body: today every snake lies.
-
-**Where she comes from:** a real snake of southern China, whose food is other snakes. Bosses who are snakes could fear her too. To press people down by presence alone, 威壓, is known from every cultivation novel.
+**Look:** glossy black with thin bands of old gold, a crown of raised scales, golden slit eyes. The player sees her from behind, so the back of the hood carries a gold pattern like the back of an emperor's robe. In a fight the front third of her stands. That is new for the body: today every snake lies.
 
 ## Green Bamboo Viper 竹葉青
 
@@ -77,41 +75,37 @@ Pictures: `/mnt/project-files/beasts/next-snakes/`. They show the idea and are n
 | **T, Sea of Bamboo** 竹海, spell | A whole forest rises, 12 m wide, green light, only the leaves rustle. A stem shakes, a man falls. Another stem, another man, 8 times, faster each time. AoE, 12 m radius. Damage 10x. A boss gets all 8: 14x |
 | **Heavy attack** | by her body, as for all |
 
-**Check: yes, with one change.** In the book she needs bamboo that already stands there. In an open courtyard she would be a weak little snake, so now she brings her own. The Chinese side is the strongest of the three. Keep away from Xiaoqing, the green snake of the White Snake legend: no girl, no sister, no sword.
+**Check: yes, with one change.** Her name is a killer's name: wuxia novels and films give it to people who are polite, quiet and deadly. Duels on bamboo and leaves that cut are among the best known pictures of the genre. In the book she needs bamboo that already stands there, so in an open courtyard she would be weak. Now she brings her own. Keep away from Xiaoqing, the green snake girl: everybody knows her already.
 
 **Told apart from what we have:** Mountain of Blades throws up steel that is gone at once. Her stems are alive, bend, and stay as places to climb. The leaves hang still and strike once. The jade scales fly out and come home.
 
 **Look:** the real snake: leaf green, a rust red tail, an arrow-shaped head, yellow eyes. Slim.
 
-**Where she comes from:** the most famous small poison snake of southern China. Fights among bamboo belong to the genre, and leaves as weapons are a mark of its greatest masters.
-
 **Watch out:** the camera stays behind her and does not climb with her. phish dislikes it when it goes up by itself.
 
 ## Crimson Eye Serpent 赤瞳蛇
 
-**The Torch Dragon's blood wakes in her. Her eyes hold men, and her breath is winter and summer.**
+**The demon serpent with the forbidden eyes. Whoever meets her look turns to stone.** Along her back lie closed eyes, and each skill opens some of them.
 
 | Key | |
 |---|---|
-| **Always, from the book, made simpler** | Whoever she looks at is 30% slower |
+| **Always** | Whoever she looks at is 30% slower |
 | **Strike** | Slow, heavy bites. The third looks at him: Stun 0.5 s |
 | **Hold** | He sees her eyes and stops struggling |
-| **Parry** | She shuts her eyes. For a blink the world is dark, and the blow misses |
-| **1, Binding Gaze** 定身術, spell | 1 man stops in the middle of his step for 3 s. All damage he takes is held back and falls on him at once, 1.5x as much. Single target, 12 m range. A boss: 1 s |
-| **2, Winter Breath** 吹為冬, spell | Frost rolls over the ground. Men turn white and stand still for 2 s. AoE, 10 m cone. Damage 2x |
-| **3, Summer Breath** 呼為夏, spell | A wall of heat, the ground cracks. Frozen men burst. AoE, 10 m cone. Damage 2x, on frozen enemies 6x |
-| **T, The Torch Dragon Wakes** 燭龍開眼, spell | The clouds over the courtyard split along a line. It was an eyelid. Behind it is one red eye, as large as a house. It looks round, finds the men, and they can't move. It blinks. One moment of black, and they all lie on the ground. AoE, 14 m radius. Damage 10x. Boss: 14x |
+| **Parry** | One eye on her back opens, and his blade is stone. It breaks |
+| **1, Stone Gaze** 石化魔瞳, spell | Her look passes over them from one side to the other. They turn grey from the feet up and stand as statues for 3 s. AoE, 9 m cone. Damage 2x |
+| **2, Time Stands Still** 定, spell | All eyes open, and the world stops: men, dust, leaves in the air. She alone moves, for 2.5 s. All damage waits, and when time runs again it falls on them at once. AoE, 8 m radius. A boss: 1 s |
+| **3, Shattered Statues** 碎石, martial | One blow of her tail through the ground. Every statue bursts, and its pieces fly on into the others. AoE, 6 m radius. Damage 2x, on statues 6x, and 2x to whoever the pieces hit |
+| **T, The Demon Eye Opens** 妖瞳開天, spell | The evening turns red. The clouds over the courtyard split along a line, and it was an eyelid. One eye as large as a house looks round and finds them. They turn to stone where they stand. It blinks. In that moment of black the stone falls to dust. AoE, 14 m radius. Damage 10x. Boss: 14x |
 | **Heavy attack** | by her body, as for all |
 
-**Check: not as she is in the book.** There she shuts her eyes and enemies see less far, which one hardly notices. The old text gives her far more: eyes, frost and heat. Wikis and games tell the same three powers of the Torch Dragon, so nobody will find it strange. The first plan for T was night and then sudden light. The Lamp-Devouring Serpent already does that, and phish likes it there, so T is now the eye in the clouds. She is also brought forward from tier 15.
+**Check: not as she is in the book.** There she shuts her eyes and enemies see less far, which one hardly notices. Fans who hear of a serpent with such eyes expect three things: her look turns people to stone, time stops, and an eye opens in the sky. Now she has all three. She is also brought forward from tier 15.
 
-**Told apart from what we have:** nobody has ice, and nobody has a gaze. Mount Tai Falls also comes out of the clouds, but it falls. The eye only looks. Summer Breath shows no flame, only shaking air and cracking ground, because fire belongs to the Molten Iron Python.
+**Told apart from what we have:** nobody has a gaze, and nobody stops time. The Molten Iron Python casts men in iron, one stream and a flood that glows. Here nothing touches them: grey climbs up in them without a sound, and what flies afterwards is they themselves. The world stands for T of the pythons at 0.3 of its pace, here it stops, and she goes on. Mount Tai Falls also comes out of the clouds, but it falls. The eye only looks.
 
-**Look:** dark red without shine, a slim head that fits her body, heavy lids. The eyes glow only while she uses them.
+**Look:** deep crimson with black, a slim head that fits her body, gold-red slit eyes. The eyes along her back are thin closed lines between the scales, and they open from the neck to the tail. The player sees her from behind, so this is where the eyes must be.
 
-**Where she comes from:** the *Classic of Mountains and Seas* tells of 燭陰, the Torch Dragon: "When it looks it is day, when it shuts its eyes it is night. When it blows it is winter, when it calls it is summer." All four keys come from that sentence.
-
-**Watch out:** the most work of the three: ice on men, and an eye in the sky.
+**Watch out:** the most work of the three: men of stone, a world that stops, and an eye in the sky.
 
 ## Why not the others
 
@@ -125,4 +119,4 @@ Pictures: `/mnt/project-files/beasts/next-snakes/`. They show the idea and are n
 
 Three invented ones were shown to phish at 03:24 UTC: a flying snake on a cloud, one in nine pieces, one with a tortoise. phish pressed "None of them". Their text is in git at the commit before this one.
 
-The names of the skills are common sayings of the language or stand in the old books. No native reader has checked them.
+Most names of the skills are common sayings of the language. 石化魔瞳 and 妖瞳開天 are built the way the genre builds them. No native reader has checked them.
