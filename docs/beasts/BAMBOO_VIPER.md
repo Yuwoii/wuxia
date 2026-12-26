@@ -4,6 +4,8 @@
 
 **phish, 03:57 UTC:** "All three, in this order". phish saw her keys as they stand in [NEXT_SNAKES.md](NEXT_SNAKES.md#green-bamboo-viper-竹葉青). The seconds below are new and not judged.
 
+**Too fast is a fault, phish, 26 December, 06:04 UTC,** after version 11: "some things are still a bit too fast especially base atk and stuff for the small snake. loses overview, loses impact". This page is older than that. So take its seconds for Strike as the shortest allowed, and make them longer when in doubt.
+
 **In one sentence:** a cold, polite killer in leaf green who brings her own bamboo, strikes from above and is gone again.
 
 1x is 10 in the tables.

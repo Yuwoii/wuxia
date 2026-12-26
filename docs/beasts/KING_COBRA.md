@@ -4,6 +4,13 @@
 
 **phish, 03:57 UTC,** on the card "Pick which snake from the beast book gets built next": "All three, in this order": King Cobra, Green Bamboo Viper, Crimson Eye Serpent. phish saw her keys as they stand in [NEXT_SNAKES.md](NEXT_SNAKES.md#king-cobra-過山峰). The seconds below are new and not judged.
 
+**Built differently, 26 December, 12:46 UTC,** by the thread that builds her. Where this page says something else, this wins. The reasons stand in `docs/KING_COBRA.md` of wuxia-unreal, on `claude/project-thread-v4e2r8`:
+
+- Bites and keys 1, 3 and T are a little slower than below. phish that morning: "some things are still a bit too fast especially base atk ... loses overview, loses impact".
+- While she stands, a common blow counts 0.45x. Bots lost with her against six men.
+- Key 1: 12 qi, and everybody within 2.5 m takes 2.2x. Key 2: 16 qi, 120 degrees. Key 3: 14 qi, leaps up to 8 m.
+- So measured by bots, she is about as strong as the Midnight Snake against three and six men.
+
 **In one sentence:** the black and gold king of snakes, who doesn't hide, but stands up until everybody is on his knees.
 
 1x is 10 in the tables. What fans of the genre expect of her: `snakes/snakes-in-pop-culture.md` in the research folder.
@@ -19,7 +26,7 @@
 ## Her place
 
 - **Tier 7,** from the Assassin Viper, beside the Midnight Snake. Deed: **kill 25 enemies with Venom.**
-- 8 m long, 0.3 m thick, neck 0.7, as in [SIZES.md](SIZES.md). Below 0.34 m her heavy attack is Cracking Tail.
+- 8 m long, 0.3 m thick, neck 0.7, as in [SIZES.md](SIZES.md). Her heavy attack is the one for slim bodies.
 - **Royal Hood from the book is dropped as a separate trait.** Fear is her skill 2 now. The price from the book, 25% more damage to her neck, is dropped too: foes don't aim at parts of her.
 - On the test stage: 8 m, all four keys, Venom Arrow to pick as her Breath.
 
@@ -41,7 +48,7 @@
 | Dodge, heavy attack, hold | she goes down for it and stands again after |
 | Struck | the standing part swings back and returns, later at the head than below |
 
-- **The rules don't change with it.** Her reach, speed and what hits her follow the same rules as for the others.
+- **Her reach and speed don't change with it.** Common blows count 0.45x while she stands, see the top.
 - Below 5 m of length a third is too little: then her head is at a man's chest. She never comes that small in the game.
 - **The eye:** it must see the men past her hood. It stands 0.6 m to the side of her neck. It does not climb when she rises. phish: "the camera randomly going up".
 - The danger is a pole. She breathes, sways by a hand's breadth, and the head stays still in the air while the neck moves under it.
