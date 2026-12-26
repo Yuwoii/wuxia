@@ -1,4 +1,4 @@
-# Jiansheng: Path to Eternity, designs and the old browser game
+# Jiansheng: Path of the Snake, designs and the old browser game
 
 **The game is made in Unreal, in the private repository `yuwoii/wuxia-unreal`. Start with the `CLAUDE.md` there.** It says what is being made now, who owns what and how we work.
 

@@ -1,4 +1,4 @@
-# Jiansheng: Path to Eternity. Roadmap
+# Jiansheng: Path of the Snake. Roadmap
 
 > **This is a guide, not the law.** phish on 2026-12-23: "make sure that its just a guide and not the ultimate source of truth in case
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea) and change this page.
@@ -10,7 +10,7 @@
 phish on the skills before that: "weird and empty and cheap". So **quality comes before new things**, and every feature passes one check before phish sees it: `docs/TEAM.md` in the private repository. **Every thread reads that page first.**
 Unreal is the only game being worked on. **The browser game is on hold.** Edition 2 is in git at `3e84a52`, edition 1 at `9032b87`.
 
-**The working title** is *Jiansheng: Path to Eternity* (phish, 2026-12-23, 23:18 UTC: "working title for now"). *The Unpainted Peak* is the browser game, which keeps its name.
+**The title** is *Jiansheng: Path of the Snake* (picked by phish for the Steam page, 2026-12-26). Until then it was *Path to Eternity*. *The Unpainted Peak* is the browser game, which keeps its name.
 
 **Two minutes to get going**
 

@@ -1,6 +1,6 @@
-# Jiansheng: Path to Eternity
+# Jiansheng: Path of the Snake
 
-Working title since 2026-12-23. The browser version in this repository keeps its old name, *The Unpainted Peak*.
+Title since 2026-12-26. The browser version in this repository keeps its old name, *The Unpainted Peak*.
 
 A third-person wuxia cultivation adventure that plays in the browser, drawn like an ink painting.
 
