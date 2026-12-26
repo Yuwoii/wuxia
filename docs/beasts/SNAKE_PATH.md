@@ -52,7 +52,7 @@ One question tells them apart: **what do you do when four men come at you?**
 
 **The rule for every new body:** one change to the hold or to what she always does, one new key, and a new finisher only where the old one no longer fits. The rest of the hand stays, so nobody learns four keys anew after level 6. The Iron line changes more, since each of its bodies fights in another way. There T comes two levels after the body.
 
-**A deed brings a body earlier, a level brings it anyway.** That is the rule since the first evolution, because a deed as the only way was a wall.
+**A deed brings a body earlier, a level brings it anyway.** That is the rule since the first evolution, because a deed as the only way was a wall. Which enemy could stand for the deed, and which one teaches which skill: [WHO_TEACHES](WHO_TEACHES.md), a proposal for phish.
 
 ## Why each skill is worth its key
 
