@@ -36,8 +36,8 @@ All six skills exist and are built. Today they come up on cards after a level, t
 
 - **Three lie on the main quest, three beside it.** Whoever only follows the marker still learns three.
 - **The Old Python is the moment of the chapter.** She has seen his dry skin at the gate, 5 m long. In the garden the last bandit runs towards her for help. The Old Python takes him, winds round him nine times and bursts open. Then he looks at her.
-- He never holds the player, because being held without a key to press is no fun. He rolls, bites, sweeps with his tail and hides in the pond.
-- Every snake can wrap around a boss once, for 3 seconds. That holds for him too.
+- He never holds the player, because being held without a key to press is no fun. He rolls, bites, sweeps with his tail and comes through the grass. The full brief: [OLD_PYTHON](OLD_PYTHON.md).
+- Every snake can wrap around a boss 1 time for 3 seconds while he kneels. That holds for him too.
 
 **A body from people: the Spirit Snake.** Wang Hu, Li Qi and Chen Bo each leave a blade. All three have fallen at the latest at the hall steps, level 7. At the shrine beside the hall three blades lift off the ground, and she may shed into the white snake with three swords, just before the Abbot. It is a choice like at level 6, and at a shrine she can go back.
 
