@@ -79,7 +79,7 @@ So the body changes all the time, and a dragon is the ninth body, never the thir
 - **The moment itself:** eyes go milky, you look for a quiet place, the skin splits at the lips and you crawl out of it. A band made for the new form is waiting, and you cannot lose anything in that fight.
 - **Against one enemy,** rules that need a fallen enemy count each quarter of his health as one. A boss is fooled, turned or stopped once in ten seconds, by forms and skills together. Every snake can wrap around a boss 1 time, for 3 seconds.
 
-**Enemies instead of counts, a proposal of 2026-12-26.** phish wants some skills and evolutions tied to beating certain enemies and beasts. [WHO_TEACHES](beasts/WHO_TEACHES.md) gives each of the bodies that are built or designed one great beast or master. Once phish agrees, it replaces the conditions of those bodies in the tables below. The conditions of all others stay.
+**Enemies instead of counts, 2026-12-26.** phish wants some skills and evolutions tied to beating certain enemies and beasts. [WHO_TEACHES](beasts/WHO_TEACHES.md) gives each of the bodies that are built or designed one great beast or master. phish said yes to the first valley. The later beasts are a sketch, so the conditions in the tables below stay until each one is designed.
 
 **Hidden forms, later.** The book keeps three blank pages. Rules for them: three clues in the world, each clearer; the condition is written out once it is half met; and a hidden form is strange, never the strongest, so nobody needs a wiki to be good. First ideas: a winged dragon that stores rain, a tiny crested snake whose bite nothing survives, a snake with one head and two bodies.
 
@@ -90,7 +90,7 @@ So the body changes all the time, and a dragon is the ninth body, never the thir
 People learn the arts of the houses. No house takes a beast, and the animals who could teach it are gone. **But they left things behind:** an empty egg case, a scale under a bridge, the prints of one foot. Whoever follows such a trail to its end can do what that animal did.
 Each trail is another answer to a blow, never the same skill in another colour.
 
-**Proposal of 2026-12-26:** the eight animals come back alive as great beasts, and she wins from the animal itself instead of a husk or a footprint: [WHO_TEACHES](beasts/WHO_TEACHES.md).
+**A sketch of 2026-12-26 for later chapters:** the eight animals come back alive as great beasts, and she wins from the animal itself instead of a husk or a footprint: [WHO_TEACHES](beasts/WHO_TEACHES.md).
 
 | From tier | Trail | Its idea | Three skills, for keys 1, 2 and 3 | Finisher, on T | Habit |
 |---|---|---|---|---|---|

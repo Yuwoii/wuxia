@@ -1,6 +1,6 @@
 # Which enemy gives which skill or body
 
-*2026-12-26. A design on paper. Nothing of it is built and phish has not judged it. It draws on [BEASTS](../BEASTS.md), [SNAKE_PATH](SNAKE_PATH.md), [SNAKE_SKILLS](SNAKE_SKILLS.md) and the foes in `docs/RUN.md` of yuwoii/wuxia-unreal, read at a1adf889.*
+*2026-12-26. A design on paper, nothing of it is built. **phish, 19:59 UTC, by card: "Yes, first valley first".** So the valley goes into the plan after version twelve, with the Old Python and the three blades. The later beasts stay a sketch. It draws on [BEASTS](../BEASTS.md), [SNAKE_PATH](SNAKE_PATH.md), [SNAKE_SKILLS](SNAKE_SKILLS.md) and the foes in `docs/RUN.md` of yuwoii/wuxia-unreal, read at a1adf889.*
 
 **phish, 19:46 UTC:** "far more beast and spirits but also human adversairies. but more beast and spirits indeed. maybe we can make some of the unlock conditions for certain skill or evolutions connected to defeating certain enemies and beasts".
 
