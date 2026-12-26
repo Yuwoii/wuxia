@@ -8,18 +8,18 @@ This is what the world is, why it is that way, and how to add to it. The texts t
 
 ## The title
 
-**Jiansheng: Path to Eternity**, 《劍聖：永恆之路》. phish on 2026-12-23: "jiansheng: path to eternity working title for now". It replaces *The Unpainted Peak* 未竟峰,
-which phish does not like. The browser game is on hold and keeps the old name.
+**Jiansheng: Path of the Snake**, 《劍聖：蛇之路》. phish picked the English title for the Steam page on a card on 2026-12-26, and the game follows. The Chinese is Claude's, and no native reader has checked it.
+Before that it was *Path to Eternity* 永恆之路 (phish, 2026-12-23: "working title for now"). *The Unpainted Peak* 未竟峰 is the browser game, which is on hold and keeps its name.
 
 - **劍聖 jiànshèng** is the sword saint, the usual word for the greatest swordsman of an age. **劍蛇 jiànshé** is the sword snake. phish wants the play on the
   two, because a novel about a snake is what started this game.
 - **How well it works.** In pinyin only *-ng* separates them. In speech the tone differs too: *shèng* falls and *shé* rises. So it is a near miss that somebody
   can mishear or miswrite, and not a pun that a Chinese player hears at once. The story is built on exactly that: history heard it wrong. See [the story](#the-story).
 - **Sword snakes are real.** 劍蛇 is the Chinese name of *Sibynophis*, a genus of small snakes without venom. The Chinese species is 黑頭劍蛇.
-- **永恆之路** begins with 永, the character that all sword practice in this world comes from, and tier 20 is 永恆至尊, Eternal Sovereign. So the path to eternity is
-  the climb and the one word at the same time.
-- **On a logo:** 劍聖 large and 永恆之路 small. Traditional characters, as everywhere. On screens the title is in English letters.
-- 劍聖 and 永恆之路 are ordinary words. One quick search found no game with the whole title. That is no trademark check, which a release needs.
+- **Saint and snake now stand in one title.** That may make a player wonder, and it gives nothing away: the snake in it is the one you play. The words "sword snake" still stand nowhere before tier 4.
+- **永 and eternity stay in the story:** the eight strokes, the White, and tier 20, 永恆至尊, Eternal Sovereign.
+- **On a logo:** 劍聖 large and 蛇之路 small. Traditional characters, as everywhere. On screens the title is in English letters.
+- 劍聖 and 蛇之路 are ordinary words. Nobody has checked the title for trademarks, which a release needs.
 
 ## The idea: a real world with a lie at its root
 
