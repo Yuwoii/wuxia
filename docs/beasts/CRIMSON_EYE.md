@@ -6,6 +6,8 @@
 
 **Too fast is a fault, phish, 26 December, 06:04 UTC,** after version 11: "some things are still a bit too fast especially base atk and stuff for the small snake. loses overview, loses impact". This page is older than that. So take its seconds for Strike as the shortest allowed, and make them longer when in doubt.
 
+**Built differently, 27 December.** In three places `docs/CRIMSON_EYE.md` in yuwoii/wuxia-unreal (pull request 65) holds and not this page: on T the eye opens in the ground under the men and not in the sky, because phish wants nothing big in the sky; the look of 1 is 120 degrees wide and not 90; 3 is slower. phish has not judged any of it yet.
+
 **In one sentence:** a demon serpent with closed eyes all along her back, and whoever she looks at turns to stone.
 
 1x is 10 in the tables.
