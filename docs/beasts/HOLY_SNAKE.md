@@ -13,7 +13,7 @@ Research: `snakes/golden-tree-snake.md` in the research folder
 - 28 December, 05:07 UTC: "i like palm strike, eight trigrams, spear summon and 5 thunders most appealing. for the snakes design, golden tree snake. leave ten thousand sword return for my gilgamesh fate style snake".
 - 05:13, on the pitch, asked whether the palm goes forward or slams down from above, and whether anything else feels off: "make the snake actually deep black/golden tho. no from above. and cleric passive sounds good."
 
-**Read by Claude:** "no from above" is "no, from above", the answer against Claude's own choice of forward. phish was told so. The spear, the trigrams and T were in the pitch and phish named nothing against them.
+**Read by Claude:** "no from above" is "no, from above", the answer against Claude's own choice of forward. phish was told so. The spear and T were in the pitch and phish named nothing against them. The trigrams were changed at 05:16, see key 3.
 
 **Claude's, not judged:** how the palm looks from above, Strike, hold, parry, names, tier, sounds, every number.
 
@@ -29,7 +29,7 @@ Research: `snakes/golden-tree-snake.md` in the research folder
 
 **The temple.** The spears are its pillars, the trigrams its floor, the palm the statue's hand, and the thunder comes for all of it. That is why a Buddhist palm and Daoist thunder can stand beside each other: the temples of the common people have always held both.
 
-**One matter:** black and worn gold leaf. Leaf comes off in thin flakes that drift and turn, few and of all sizes. No plain yellow glow, no halo, no floating letters. Force shows in the ground, in dust and in bent air.
+**One matter:** black and worn gold leaf. Leaf comes off in thin flakes that drift and turn, few and of all sizes. No halo and no floating letters. Force shows in the ground, in dust and in bent air. **Light belongs to key 3 and to T,** so that it counts when it comes.
 
 ## Her place
 
@@ -103,21 +103,25 @@ Spell. 20 qi. AoE, 4.5 m radius, up to 10 m away. Damage 3.5x, Knockdown.
 
 ### 3, Eight Trigrams Array 八卦陣
 
-Spell. 18 qi. AoE, 7 m radius, centre 7 m before her. Damage 2x. Throws everybody into the middle.
+Spell. 18 qi. AoE, 7 m radius, centre 7 m before her. Damage 3x, all of it light. Nothing solid hits anybody. Holds them for 1.4 s.
 
 | Second | What happens | Rules |
 |---|---|---|
-| 0 to 0.35 | Her tail strikes the ground. Eight cracks run out from one point, and an edge runs round them | |
-| 0.35 to 0.50 | The ground is eight wedges of old temple stone. In each its trigram is **carved,** three bars, with rests of gold in the grooves | |
-| 0.50 to 0.60 | ***hold*** | |
-| 0.60 to 1.30 | **One wedge after another snaps up** at its outer edge like a trap door, round the circle, faster and faster, each with a heavier stone sound | 2x and thrown to the middle |
-| 1.40 | The last one falls. All eight drop back at once, with one blow | stun 1 s, free at 1.10 |
+| 0 to 0.50 | She lowers her brow to the ground. **Lines cut themselves into the floor,** outwards from the middle: an octagon, and the eight trigrams on its sides, each three bars, a hand deep. Dust runs along the cuts. Still dark | |
+| 0.50 to 0.65 | ***hold.*** The formation lies finished and black | |
+| 0.65 to 1.25 | **Activation.** Gold light fills the grooves and runs round from trigram to trigram. As each one lights up, **a straight pillar of light** stands up from it, eight in turn, faster and faster | nobody leaves the ring any more |
+| 1.25 to 1.35 | All eight stand. Every carved line glows. The men stop and shield their eyes | held |
+| 1.35 | **The middle goes up as one wide pillar** with everybody in it. They are black shapes in the light, their dust and cloaks drawn upwards | 1x, then 2x more over 0.7 s |
+| 2.05 to 2.30 | The pillars go out from the ground upwards. The men drop to their knees | free at 1.50 |
+| until 8 s | The carving stays in the floor, the last light sinks in the grooves | |
 
-- The wedges are thick stone, 0.5 m, with earth on them. Thin slabs looked like cardboard before (House Guardian Snake).
-- The trigrams stand in their true order (後天八卦). No disc of light, no turning drawing on the ground.
-- Men on a wedge are lifted with it. Test it with men who already stand 1 to 3 m from her.
-- Bosses are not thrown: 2x and 4x balance damage from the wedge under them.
-- **3, then 2:** the array heaps them, the palm lands on the heap.
+- phish, 28 December, 05:16 UTC: "eight trigrams are gonna be more like markings on the floor that emmit straight light pillars upon formation activation no physical dmg. with symbols carved into the floor everything glowing upong activation". This replaces the stone wedges of the first version.
+- **Read by Claude:** "no physical dmg" means the light does the damage and nothing solid strikes.
+- **Carved first, light second.** The grooves have depth, broken edges and shadow before anything glows. A drawing of light laid on the ground looks like a sign.
+- **The pillars are straight** and go up out of the picture. Not one even colour: a tight bright core close to deep gold, darker at the edges, with dust and gold leaf rising in them. They light the men, the ground and her own gold.
+- The trigrams stand in their true order (後天八卦). No yin and yang in the middle, that is the House Guardian Snake's.
+- Bosses are not held: 3x, and 3x balance damage.
+- **3, then 2:** the array holds them in one place, the palm comes down on them.
 
 ### T, Five Thunders 五雷轟頂
 
@@ -144,7 +148,7 @@ Finisher, full bar. AoE, 12 m radius. Damage 12x, balance damage 16x.
 
 | | |
 |---|---|
-| King Cobra, also black and gold | Hood, gold bars, golden scales in the ground, a charge that burns round her. This one has no hood, a gold net and a barred mask, and her force is spears, stone and lightning. She never burns |
+| King Cobra, also black and gold | Hood, gold bars, golden scales in the ground, a charge that burns round her. This one has no hood, a gold net and a barred mask, and her force is spears, light and lightning. She never burns |
 | Black Iron Python, Mount Tai Falls | See key 2 |
 | Spirit Snake | Her swords move by themselves and cut. These spears are thrown once and stand |
 | Green Bamboo Viper | Stems grow out of the ground and she lives in them. The spears are few, and she stays outside |
@@ -155,6 +159,7 @@ Finisher, full bar. AoE, 12 m radius. Damage 12x, balance damage 16x.
 ## Watch out
 
 - **Gold is the danger.** Too bright and she is a toy. Look at her in the game in the bright day before anything else is built.
+- **Pillars of light can turn into plain neon.** Look at key 3 in the bright day first: the grooves must be seen before they glow, and the men inside must stay readable. Pale gold turned green on sand before.
 - The palm that is not there is the hardest picture. If dust and leaf do not show it, try more leaf before trying light.
 - Thunder rites and the palm belong to living religions: no real talisman, no seal, no invocation, no figure of a Buddha (`docs/LORE.md`).
 
@@ -170,7 +175,7 @@ Finisher, full bar. AoE, 12 m radius. Damage 12x, balance damage 16x.
 
 ## Sounds
 
-`spear_gathers` (thin leaf, metal), `spear_flies`, `spear_nails` 3 (wood, stone, a tremble), `palm_sinks` (all sound pressed down), `palm_hold` (nothing), `palm_falls`, `palm_presses`, `array_cracks`, `array_wedge` 8 (each heavier), `array_shuts`, `thunder_crawls`, `thunder_bolt` 4, `thunder_fifth`, `thunder_ground`, `gold_bell` 2 (deep, short, no pretty tone), `gold_mends` (soft leaf). Nothing clicks or crackles after a blow.
+`spear_gathers` (thin leaf, metal), `spear_flies`, `spear_nails` 3 (wood, stone, a tremble), `palm_sinks` (all sound pressed down), `palm_hold` (nothing), `palm_falls`, `palm_presses`, `array_carves` (stone cut by nothing), `array_lights` 8 (deep, each fuller), `array_pillar`, `array_ends`, `thunder_crawls`, `thunder_bolt` 4, `thunder_fifth`, `thunder_ground`, `gold_bell` 2 (deep, short, no pretty tone), `gold_mends` (soft leaf). Nothing clicks or crackles after a blow.
 
 ## Story
 
