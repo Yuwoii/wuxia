@@ -8,7 +8,7 @@ phish, 03:49: "water mage snake, summoning whirlpool and waterfall and swimming 
 
 ## Body
 
-From the beast book: tier 7, 10 m long, 0.36 m thick, grey-green, a wet mane, two bumps on the brow. Her line ends as the True Dragon.
+From the beast book: tier 7, 10 m long, 0.36 m thick, grey-green, a wet mane, two bumps on the brow. **Without the mane:** phish, 28 December 2026: "please no hair on the snake". Her head must be her own too, not the one the other snakes share. Her line ends as the True Dragon.
 
 ## Skills
 
