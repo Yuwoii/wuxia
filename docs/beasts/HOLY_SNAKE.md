@@ -1,6 +1,6 @@
 # Golden Flower Snake 金花蛇, the holy snake: brief for Unreal
 
-*2026-12-28. A design, brainstormed with phish, built after the water snake and the Silver Needle Snake. Nothing is built before phish has said yes to this page. Every number and second is a start value for `Data/tune`, and no bot has tried them.*
+*2026-12-28. A design, brainstormed with phish, built after the water snake and the Silver Needle Snake. Every number and second is a start value for `Data/tune`, and no bot has tried them.*
 
 Research: `snakes/golden-tree-snake.md` in the research folder
 
@@ -13,9 +13,10 @@ Research: `snakes/golden-tree-snake.md` in the research folder
 - 28 December, 05:07 UTC: "i like palm strike, eight trigrams, spear summon and 5 thunders most appealing. for the snakes design, golden tree snake. leave ten thousand sword return for my gilgamesh fate style snake".
 - 05:13, on the pitch, asked whether the palm goes forward or slams down from above, and whether anything else feels off: "make the snake actually deep black/golden tho. no from above. and cleric passive sounds good."
 
-**Read by Claude:** "no from above" is "no, from above", the answer against Claude's own choice of forward. phish was told so. The spear and T were in the pitch and phish named nothing against them. The trigrams were changed at 05:16, see key 3.
+- 05:16, on the trigrams: see key 3.
+- 05:19, on the design so far: "rest sounds very good too, normal atk new should feel more holy, like a combo of physical and magic/light (as in light that shines)".
 
-**Claude's, not judged:** how the palm looks from above, Strike, hold, parry, names, tier, sounds, every number.
+**Approved in words (05:19):** the body, the palm from above, the spear, the trigrams, T, Gold Mends and the name Golden Flower Snake. **Claude's, not judged:** the new Strike, hold, parry, tier, deed, sounds, every number.
 
 ## The five questions
 
@@ -29,7 +30,7 @@ Research: `snakes/golden-tree-snake.md` in the research folder
 
 **The temple.** The spears are its pillars, the trigrams its floor, the palm the statue's hand, and the thunder comes for all of it. That is why a Buddhist palm and Daoist thunder can stand beside each other: the temples of the common people have always held both.
 
-**One matter:** black and worn gold leaf. Leaf comes off in thin flakes that drift and turn, few and of all sizes. No halo and no floating letters. Force shows in the ground, in dust and in bent air. **Light belongs to key 3 and to T,** so that it counts when it comes.
+**One matter:** black and worn gold leaf. Leaf comes off in thin flakes that drift and turn, few and of all sizes. No halo and no floating letters. Force shows in the ground, in dust and in bent air. **Great light belongs to key 3 and to T,** so that it counts when it comes. Her strikes have only the short light out of the cracks.
 
 ## Her place
 
@@ -55,12 +56,21 @@ phish: "cleric passive sounds good".
 
 ## Strike
 
-| | Seconds | Damage | |
-|---|---|---|---|
-| 1 | 0.45 | 0.9x | A bite from the left, the neck stays high |
-| 2 | 0.45 | 0.9x | A bite from the right |
-| 3 | 1.10 | 3x | She draws her neck far back, ***hold*** 0.15 s, and strikes with her brow, as the beam strikes the temple bell. One deep tone, the air ripples outwards, he flies back |
+phish, 28 December, 05:19 UTC: "normal atk new should feel more holy, like a combo of physical and magic/light (as in light that shines)". This version is the answer and is not judged yet.
 
+**Every blow lands twice: first her body, then the light.** Her bites crack him like old lacquer, and light shines out of the cracks.
+
+| | Seconds | Body | Light | |
+|---|---|---|---|---|
+| 1 | 0.45 | 0.6x | 0.3x | A bite from the left. 0.08 s after the fangs, a jagged gold crack opens at the bite and **light shines out of it,** short and hard, on her mask and on the ground |
+| 2 | 0.45 | 0.6x | 0.3x | A bite from the right. A second crack runs to meet the first, and both shine |
+| 3 | 1.10 | 1.5x | 1.5x | She draws her neck far back, ***hold*** 0.15 s, and strikes the cracks with her brow, as the beam strikes the temple bell. One deep tone, the air ripples. **Then he breaks open:** straight rays shoot out of all the cracks and out of his back, and he flies |
+
+- The rays of the third blow go on 4 m behind him and strike everybody there with the light half, 1.5x.
+- The light is real light for a moment: it throws shadows and falls on dust, on neighbours and on her gold. Then only a dull gold line is left on him, which fades in 2 s.
+- **Only the cracks shine, never his whole body** and never his outline. That turned men into lanterns before.
+- Cracks are as wide as a finger, uneven, dark at the edges. No crosses, no letters, no rings of light.
+- Each blow needs its bodily hit first, with the shared base impact (`docs/EFFECTS.md` in yuwoii/wuxia-unreal, "Every hit"). The light answers it and doesn't replace it.
 - **Hold:** as every slim snake.
 - **Parry:** the blade rings on her as on a bell. A few flakes of gold.
 
@@ -175,7 +185,7 @@ Finisher, full bar. AoE, 12 m radius. Damage 12x, balance damage 16x.
 
 ## Sounds
 
-`spear_gathers` (thin leaf, metal), `spear_flies`, `spear_nails` 3 (wood, stone, a tremble), `palm_sinks` (all sound pressed down), `palm_hold` (nothing), `palm_falls`, `palm_presses`, `array_carves` (stone cut by nothing), `array_lights` 8 (deep, each fuller), `array_pillar`, `array_ends`, `thunder_crawls`, `thunder_bolt` 4, `thunder_fifth`, `thunder_ground`, `gold_bell` 2 (deep, short, no pretty tone), `gold_mends` (soft leaf). Nothing clicks or crackles after a blow.
+`spear_gathers` (thin leaf, metal), `spear_flies`, `spear_nails` 3 (wood, stone, a tremble), `palm_sinks` (all sound pressed down), `palm_hold` (nothing), `palm_falls`, `palm_presses`, `array_carves` (stone cut by nothing), `array_lights` 8 (deep, each fuller), `array_pillar`, `array_ends`, `thunder_crawls`, `thunder_bolt` 4, `thunder_fifth`, `thunder_ground`, `gold_crack` 2 (dry, dull, with a breath after it), `gold_bell` 2 (deep, short, no pretty tone), `gold_breaks`, `gold_mends` (soft leaf). Nothing clicks or crackles after a blow.
 
 ## Story
 
