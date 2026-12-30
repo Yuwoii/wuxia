@@ -8,6 +8,10 @@
 - 23:09, on the first proposal: "bone good so far, yes the changes must feel like transformers transforming. lotm, not convinced, should be  clear everyone playing the game or seeing the skills that its a lotm reference"
 - 23:42, on the second: "all sound good, and yes white is female, green is male, my bad. make the marionette a bit interactive so player has to press certain buttons but not that they have to conrtol it. should feel different from silver dagger snakes loyal subject."
 
+- 30 December, 00:14, on the three pictures: "snake concepts look good"
+
+**The looks are approved:** the pictures below, drawn by ChatGPT, lie in `/mnt/project-files/beasts/three-new-snakes/`, with the briefs they were made from. Build the bodies after them.
+
 **Approved in words:** the three ideas and their keys as below. **Claude's, not judged:** who takes which part in the pair since White is the woman, how the marionettes are played, all names.
 
 ## 1. White and Green
@@ -17,6 +21,8 @@
 **Legend:** White is a woman in every version we found. In Sichuan opera Green is a man, loses a duel to her and follows her ([source](https://news.ifeng.com/c/8goMq4fRGWi)). That is our pair. The old legend only, nothing from a film, series or game.
 
 **Look:** White is long and calm, pearl white, a red mark on her brow. Green is slimmer and quicker, blue-green like deep water. The player leads White, Green fights along by himself.
+
+**Picture:** `three-snakes-white-and-green.png`. White is about twice as thick as Green, he winds through her coils.
 
 | Key | What one sees |
 |---|---|
@@ -38,6 +44,8 @@
 
 **Look:** bare old bones one can see through, held by a pale ghost flame. No armour and no elephant bones: those are the Mountain-Devouring Serpent's.
 
+**Picture:** `three-snakes-bone.png`. The tiger has the snake's own skull, its legs are pieces of her spine with ribs, its claws are ribs. The flame is blue-white.
+
 | Key | What one sees |
 |---|---|
 | Attack | A bite, a whip of the spine, then the ribs snap shut like a trap |
@@ -51,13 +59,17 @@
 
 **The rule of the change:** every bone has a place in both shapes. None appears, vanishes or melts. The change runs from skull to tail, bone after bone clicking into place, while she is already leaping. Only T may take bones from outside, and one sees them come.
 
+**Sound:** about the bones of the Mountain-Devouring Serpent phish said on 30 December, 00:14: "i want them to have that hollow assembly click sound". Claude's reading: it fits this change even better. Take the sound approved there as the start.
+
 **First proof:** snake to tiger and back, alone. If it looks like one model swapped for another, stop there.
 
 ## 3. The mysteries snake
 
 **In one sentence:** a black snake in a silk top hat who judges men above the grey fog. Whoever knows *Lord of the Mysteries* must see it at once.
 
-**Look:** black, slim, a small silk top hat, a silver pendulum on a chain.
+**Look:** black, slim, a small silk top hat, a silver chain with a yellow crystal pendulum.
+
+**Picture:** `three-snakes-fog.png`. Dark violet shine, a card in the tip of her tail, eyes opening on her flank. The fog is too thin there: in the game it is thicker, and phish was told so.
 
 | Key | What one sees |
 |---|---|
