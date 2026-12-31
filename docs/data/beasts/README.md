@@ -1,5 +1,7 @@
 # The beast path as data
 
+> **The snakes here are the old list.** The ones in the game, with their keys: [`../snakes`](../snakes) and [the snake book](../../SNAKES.md).
+
 `docs/BEASTS.md` says why. Written by `npm run export` from `src/beasts/`, in the form of [`../README.md`](../README.md): one CSV for each DataTable, the first column is the row name. Tiers and stages count from 1. Change the source, not these files.
 Screens show `Title`. The Chinese stands apart in `Han`, for the landscape and a few great moments. Nothing has been imported into Unreal yet.
 

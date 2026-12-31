@@ -13,5 +13,6 @@ This repository holds two things:
 - **Tables are written by a script.** Change `src/beasts`, `tools/world.ts`, `docs/data/arts/styles/*.json` or `docs/data/blood/*.json`, then run `npm run export`. Don't edit a `.csv` by hand, except the few that [docs/data/README.md](docs/data/README.md) marks as written by hand.
 - After `npm run build`, `dist/index.html` must be the same as before, because the browser game is on hold. `npm test` must pass.
 - Every name and text a player reads follows [docs/WRITING.md](docs/WRITING.md). Names and story: [docs/LORE.md](docs/LORE.md).
+- **The snakes: [docs/SNAKES.md](docs/SNAKES.md).** After a snake changes in the game, run `tools/offline/snake_book.sh` there, put its output into `docs/data/snakes/skills.csv` with `npm run snakes -- <file>`, and commit. It names no gender for a snake.
 - For what is built in Unreal already, the numbers in `Data/` of `yuwoii/wuxia-unreal` count and not the tables here.
 - Work on your own branch and open a pull request. The thread "Build wuxia cultivation game" merges.

@@ -31,6 +31,7 @@ the CSV files. Ranks count from 0. In `checks.json`, `place` counts everything f
 | `swords.csv`, `robes.csv`, `treasures.csv` | a piece of gear; a gift of the story |
 | `foes.csv`, `attacks.csv` | an enemy; one of its attacks (`Phase`: from which phase of a boss, `Next`: what follows it) |
 | `arts/` | the martial arts: styles, skills, finishers, with a README of its own |
+| `snakes/` | the snakes that are built in Unreal. `skills.csv`: one key of one snake, written by the game. `snakes.json`: the same for the website, by `npm run snakes`. See `docs/SNAKES.md` |
 | `beasts/` | the beast path, with a README of its own. `beast_moves.csv` and `beast_forms.csv` are the snake of the proof, written by hand |
 | `rules.json` | everything that is no table: constants of movement and combat, the eight strokes of 永 from the browser game's ending. Its lines are left out, because Unreal has another ending (`docs/LORE.md`) |
 | `checks.json` | inputs and the results a rebuild must give |

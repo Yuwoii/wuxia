@@ -1,5 +1,7 @@
 # The beast path
 
+> **For snakes, read [the snake book](SNAKES.md) first.** The 44 snake forms below are the first list. phish replaced it on 30 December 2026, and what is built has other names and keys. This page stays for its ideas: levelling, marks, and the four other beasts.
+
 *Fourth draft, 2026-12-23: the snake now grows in small steps, and stronger forms are harder to get, as phish asked. All names and texts for the player were written again after [`WRITING.md`](WRITING.md). The papers still use the older names. For the Unreal game, solo first. Nothing of it is built or played: numbers come from arithmetic and bots.
 **The snake has 44 forms, eight of them are promised first.** Fox, tiger, spider and bird still have the 15 of the draft before, all equally strong, and get the snake's steps when their turn comes. See [What it costs](#what-it-costs).
 Everything is also in [`data/beasts`](data/beasts/README.md). The papers in [`beasts/papers`](beasts/papers) are older than this page. The snake for the proof: [`SNAKE_PROOF`](beasts/SNAKE_PROOF.md).*
