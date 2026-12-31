@@ -222,6 +222,7 @@ Tiers 11 to 20 open in steps, about two with each new region, so that nobody gri
 
 | Page | Answers |
 |---|---|
+| [SNAKES](SNAKES.md) | The snake book: every snake that is built, with its keys, and which are only ideas |
 | [BEASTS](BEASTS.md), [tables](data/beasts/README.md) | The beast path: five starters, a snake with 44 forms, marks, trails, costs |
 | [CLIMB](CLIMB.md), [CULTIVATION](CULTIVATION.md) | What each of the 20 tiers brings, how ranks, gates and vessels work |
 | [JOURNEY](JOURNEY.md) | The way to the ending, chapter by chapter |
