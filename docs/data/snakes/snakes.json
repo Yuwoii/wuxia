@@ -657,17 +657,17 @@
    "status": "stage",
    "look": "Old silver, with long engraved horns.",
    "plays": "Stays still while its daggers do the work. The first snake that strikes from afar.",
-   "always": "Strike shoots daggers from up to 14 m. A dagger that sticks sinks in, and then the enemy falls.",
+   "always": "Silver Fangs, the normal attack, shoots daggers from up to 14 m. A dagger that sticks sinks in, and then the enemy falls.",
    "skills": [
     {
      "key": "1",
-     "name": "Name to come",
+     "name": "Queen's Domination",
      "cost": "14 qi",
-     "text": "Up to 6 enemies within 9 m kneel for 2 s: 0.5x damage and a dagger each. After 6 s a dagger is all the way in: 2x damage and Knockdown"
+     "text": "Up to 6 enemies within 9 m kneel: Stun 2 s. No damage"
     },
     {
      "key": "2",
-     "name": "Name to come",
+     "name": "Spiral Fang",
      "cost": "16 qi",
      "text": "2 long daggers shoot 12 m ahead as one: 4x damage and Knockdown to all enemies in the way. Daggers in them burst: 2x damage each"
     },
@@ -679,9 +679,9 @@
     },
     {
      "key": "T",
-     "name": "Name to come",
+     "name": "Off With Their Heads",
      "cost": "a full bar",
-     "text": "2 long daggers hunt all enemies within 16 m by themselves. At the end all fall at once: 10x damage. Bosses take 14x. Invincible"
+     "text": "2 long daggers hunt all enemies within 16 m by themselves. Each hit deals its damage at once. Invincible"
     },
     {
      "key": "E",

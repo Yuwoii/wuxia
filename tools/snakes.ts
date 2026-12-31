@@ -28,7 +28,7 @@ export const SNAKES: Snake[] = [
   { id: 'kingcobra', title: 'King Cobra', state: 'stage', look: 'Black with worn gold, a wide hood and a crown.', plays: 'Stands over its enemies and bites from above.', always: 'An enemy who dies passes his Venom on to the living.' },
   { id: 'riverserpent', title: 'River Serpent', state: 'stage', look: 'Grey-green with dark saddles, a flat head and two feelers.', plays: 'A water mage that swims in the water it calls.' },
   { id: 'holysnake', title: 'Golden Flower Snake', state: 'stage', look: 'Black lacquer with flowers of gold leaf.', plays: 'A temple guardian that fights with spears, light and thunder.', always: 'Gold Mends: a clean Deflect heals it, and gold closes its scars.' },
-  { id: 'silverneedle', title: 'Silver Dagger Snake', state: 'stage', look: 'Old silver, with long engraved horns.', plays: 'Stays still while its daggers do the work. The first snake that strikes from afar.', always: 'Strike shoots daggers from up to 14 m. A dagger that sticks sinks in, and then the enemy falls.' },
+  { id: 'silverneedle', title: 'Silver Dagger Snake', state: 'stage', look: 'Old silver, with long engraved horns.', plays: 'Stays still while its daggers do the work. The first snake that strikes from afar.', always: 'Silver Fangs, the normal attack, shoots daggers from up to 14 m. A dagger that sticks sinks in, and then the enemy falls.' },
   { id: 'crimsoneye', title: 'Crimson Eye Serpent', state: 'stage', look: 'Deep red, with nine eyes on its back.', plays: 'Whoever it looks at burns or turns to stone, and stone breaks.' },
   { id: 'nineheads', title: 'Nine-Headed Serpent', state: 'stage', look: 'Nine necks out of one thick trunk.', plays: 'Nine heads that never move as one, until they all strike together.', always: 'Several heads bite at once. The third bite lifts an enemy up and throws him at the others.' },
   { id: 'fogsnake', title: 'Fog Snake', state: 'stage', look: 'Black, in a silk top hat, with a crystal on a silver chain.', plays: 'Judges its enemies above a grey fog.', always: 'At low health eyes open between its scales. It changes nothing in the fight.' },
@@ -58,12 +58,14 @@ if (given) {
 }
 export const SKILLS = cells(readFileSync(SHEET, 'utf8')).map(([, snake, length, key, title, qi, text]) => ({ snake, length: Number(length), key, title, qi: Number(qi), text }));
 
-const keysOf = (id: string) => SKILLS.filter((k) => k.snake === id);
+/** Decided by phish on 31 December 2026 and being built. Take these lines out once the table comes from a game that has them. */
+const CHANGED: Record<string, { title: string; text?: string }> = {
+  silverneedle_1: { title: 'Queen\'s Domination', text: 'Up to 6 enemies within 9 m kneel: Stun 2 s. No damage' },
+  silverneedle_2: { title: 'Spiral Fang' },
+  silverneedle_T: { title: 'Off With Their Heads', text: '2 long daggers hunt all enemies within 16 m by themselves. Each hit deals its damage at once. Invincible' },
+};
+const keysOf = (id: string) => SKILLS.filter((k) => k.snake === id).map((k) => ({ ...k, ...CHANGED[`${id}_${k.key}`] }));
 const price = (k: { key: string; title: string; qi: number }) => (k.key === 'E' ? 'free' : k.qi ? `${k.qi} qi` : 'a full bar');
-
-/** Skills whose names are being chosen anew. Take a line out once the game holds the new name. */
-const OPEN = new Set(['silverneedle_1', 'silverneedle_2', 'silverneedle_T']);
-const nameOf = (id: string, key: string, title: string) => (OPEN.has(`${id}_${key}`) ? 'Name to come' : title);
 
 export function json() {
   return JSON.stringify({
@@ -71,7 +73,7 @@ export function json() {
     status: { chapter: 'In the first chapter', stage: 'Built, comes later in the game' },
     keys: { 1: 'skill', 2: 'skill', 3: 'skill', T: 'finisher', E: 'heavy attack' },
     snakes: SNAKES.filter((s) => s.state !== 'aside').map(({ id, title, state, look, plays, always }) => ({
-      id, name: title, status: state, look, plays, ...(always ? { always } : {}), skills: keysOf(id).map((k) => ({ key: k.key, name: nameOf(id, k.key, k.title), cost: price(k), text: k.text })),
+      id, name: title, status: state, look, plays, ...(always ? { always } : {}), skills: keysOf(id).map((k) => ({ key: k.key, name: k.title, cost: price(k), text: k.text })),
     })),
     inTheWorks: WORK.map(([name]) => name),
   }, null, 1) + '\n';

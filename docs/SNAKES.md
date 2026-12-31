@@ -243,14 +243,14 @@ Black lacquer with flowers of gold leaf. A temple guardian that fights with spea
 
 Old silver, with long engraved horns. Stays still while its daggers do the work. The first snake that strikes from afar.
 
-**Always:** Strike shoots daggers from up to 14 m. A dagger that sticks sinks in, and then the enemy falls.
+**Always:** Silver Fangs, the normal attack, shoots daggers from up to 14 m. A dagger that sticks sinks in, and then the enemy falls.
 
 | Key | Skill | Costs | What it does |
 |---|---|---|---|
-| 1 | All Bow Down | 14 qi | Up to 6 enemies within 9 m kneel for 2 s: 0.5x damage and a dagger each. After 6 s a dagger is all the way in: 2x damage and Knockdown |
-| 2 | Wing to Wing | 16 qi | 2 long daggers shoot 12 m ahead as one: 4x damage and Knockdown to all enemies in the way. Daggers in them burst: 2x damage each |
+| 1 | Queen's Domination | 14 qi | Up to 6 enemies within 9 m kneel: Stun 2 s. No damage |
+| 2 | Spiral Fang | 16 qi | 2 long daggers shoot 12 m ahead as one: 4x damage and Knockdown to all enemies in the way. Daggers in them burst: 2x damage each |
 | 3 | Loyal Subject | 18 qi | Turns 1 common enemy within 10 m: he fights for you for 6 s at 2x damage, then falls. Bosses and elites take 2x damage and Stun for 1.5 s instead |
-| T | The Dagger Revealed | a full bar | 2 long daggers hunt all enemies within 16 m by themselves. At the end all fall at once: 10x damage. Bosses take 14x. Invincible |
+| T | Off With Their Heads | a full bar | 2 long daggers hunt all enemies within 16 m by themselves. Each hit deals its damage at once. Invincible |
 | E | Dagger Storm | free | Shoot 18 daggers at up to 5 enemies within 14 m: 0.4x damage each. The last one throws him back |
 
 ### Crimson Eye Serpent
