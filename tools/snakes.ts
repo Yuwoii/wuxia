@@ -58,13 +58,7 @@ if (given) {
 }
 export const SKILLS = cells(readFileSync(SHEET, 'utf8')).map(([, snake, length, key, title, qi, text]) => ({ snake, length: Number(length), key, title, qi: Number(qi), text }));
 
-/** Decided by phish on 31 December 2026 and being built. Take these lines out once the table comes from a game that has them. */
-const CHANGED: Record<string, { title: string; text?: string }> = {
-  silverneedle_1: { title: 'Queen\'s Domination', text: 'Up to 6 enemies within 9 m kneel: Stun 2 s. No damage' },
-  silverneedle_2: { title: 'Spiral Fang' },
-  silverneedle_T: { title: 'Off With Their Heads', text: '2 long daggers hunt all enemies within 16 m by themselves. Each hit deals its damage at once. Invincible' },
-};
-const keysOf = (id: string) => SKILLS.filter((k) => k.snake === id).map((k) => ({ ...k, ...CHANGED[`${id}_${k.key}`] }));
+const keysOf = (id: string) => SKILLS.filter((k) => k.snake === id);
 const price = (k: { key: string; title: string; qi: number }) => (k.key === 'E' ? 'free' : k.qi ? `${k.qi} qi` : 'a full bar');
 
 export function json() {

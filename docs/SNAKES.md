@@ -247,10 +247,10 @@ Old silver, with long engraved horns. Stays still while its daggers do the work.
 
 | Key | Skill | Costs | What it does |
 |---|---|---|---|
-| 1 | Queen's Domination | 14 qi | Up to 6 enemies within 9 m kneel: Stun 2 s. No damage |
+| 1 | Queen's Domination | 14 qi | Up to 6 enemies within 9 m kneel: Stun 2 s. No damage. Bosses do not kneel |
 | 2 | Spiral Fang | 16 qi | 2 long daggers shoot 12 m ahead as one: 4x damage and Knockdown to all enemies in the way. Daggers in them burst: 2x damage each |
 | 3 | Loyal Subject | 18 qi | Turns 1 common enemy within 10 m: he fights for you for 6 s at 2x damage, then falls. Bosses and elites take 2x damage and Stun for 1.5 s instead |
-| T | Off With Their Heads | a full bar | 2 long daggers hunt all enemies within 16 m by themselves. Each hit deals its damage at once. Invincible |
+| T | Off With Their Heads | a full bar | 2 long daggers hunt all enemies within 16 m by themselves. Each hit deals its damage at once: 10x in all and Knockdown. Bosses take 14x. Invincible |
 | E | Dagger Storm | free | Shoot 18 daggers at up to 5 enemies within 14 m: 0.4x damage each. The last one throws him back |
 
 ### Crimson Eye Serpent
