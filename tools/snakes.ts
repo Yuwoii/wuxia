@@ -61,13 +61,17 @@ export const SKILLS = cells(readFileSync(SHEET, 'utf8')).map(([, snake, length, 
 const keysOf = (id: string) => SKILLS.filter((k) => k.snake === id);
 const price = (k: { key: string; title: string; qi: number }) => (k.key === 'E' ? 'free' : k.qi ? `${k.qi} qi` : 'a full bar');
 
+/** Skills whose names are being chosen anew. Take a line out once the game holds the new name. */
+const OPEN = new Set(['silverneedle_1', 'silverneedle_2', 'silverneedle_T']);
+const nameOf = (id: string, key: string, title: string) => (OPEN.has(`${id}_${key}`) ? 'Name to come' : title);
+
 export function json() {
   return JSON.stringify({
     about: 'The snakes of Jiansheng: Path of the Snake that are built. Written by npm run snakes in yuwoii/wuxia, from the game itself. Don\'t edit by hand.',
     status: { chapter: 'In the first chapter', stage: 'Built, comes later in the game' },
     keys: { 1: 'skill', 2: 'skill', 3: 'skill', T: 'finisher', E: 'heavy attack' },
     snakes: SNAKES.filter((s) => s.state !== 'aside').map(({ id, title, state, look, plays, always }) => ({
-      id, name: title, status: state, look, plays, ...(always ? { always } : {}), skills: keysOf(id).map((k) => ({ key: k.key, name: k.title, cost: price(k), text: k.text })),
+      id, name: title, status: state, look, plays, ...(always ? { always } : {}), skills: keysOf(id).map((k) => ({ key: k.key, name: nameOf(id, k.key, k.title), cost: price(k), text: k.text })),
     })),
     inTheWorks: WORK.map(([name]) => name),
   }, null, 1) + '\n';
