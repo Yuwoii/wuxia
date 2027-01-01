@@ -8,4 +8,4 @@ Name,Mark,Counts,What
 "technique","breath",5,"A skill hits"
 "lingers","breath",2,"Venom, fire or song hurts an enemy, once for each use"
 "faraway","roam",12,"The first enemy of a group falls more than 40 metres from the last group"
-"found","roam",25,"You find new ground, an inscription, a height or a crossing. Each counts once in a region, and again each time the region is repainted"
+"found","roam",25,"You find new ground, an inscription, a height or a crossing. Each counts once in a region, and again each time the region changes"
