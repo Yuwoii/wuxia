@@ -6,14 +6,14 @@
 **18:13:** "not norhtern light but more star silent blue, grandiose big. polar as in polar star. not aurora."
 **18:14:** "no camera circles either, maybe a short move to show more but when i mentioned rotation it was just to describe the scale".
 
-**In one sentence:** the sky turns round one star that stands still, and that star is her sword.
+**In one sentence:** the sky turns round one star that stands still, and that star is the snake's sword.
 
 It rests on `lore/swords-of-the-pole-star.md` in the research folder. The sword itself is designed by the thread "Design the Spirit Snake's epic sword".
 
 ## Why this one
 
-- 北辰: the Pole Star stays in its place, and all the stars turn round it. Every Chinese reader knows the line from the Analects. She is small and calm, and everything else moves.
-- 北斗: the Northern Dipper has **seven** stars, she has seven swords in the end. In old belief the Northern Dipper decides over death. That is her T.
+- 北辰: the Pole Star stays in its place, and all the stars turn round it. Every Chinese reader knows the line from the Analects. The snake is small and calm, and everything else moves.
+- 北斗: the Northern Dipper has **seven** stars, the snake has seven swords in the end. In old belief the Northern Dipper decides over death. That is its T.
 - **Each man has a star of his own, and it goes out when he dies.** Everybody knows it from the death of Zhuge Liang in the Romance of the Three Kingdoms, and novels use it to this day.
 - The large thing is the sky itself. Nothing on the ground can be larger, and it copies nobody's moon.
 
@@ -22,7 +22,7 @@ It rests on `lore/swords-of-the-pole-star.md` in the research folder. The sword 
 | | |
 |---|---|
 | Colours | night blue, nearly black, `#050A1E`. Star blue `#6FA8FF`. White only in the heart of a star and on the edge of a cut |
-| Warm | only she and the red tassels |
+| Warm | only the snake and the red tassels |
 | Gone | the golden sickle and all gold, rainbow edges |
 | Stay | the white cuts that wait and then tear open. **New: inside the tear one looks into the night sky, deep, with stars that move more slowly than the edge** |
 | Splinters | thin dark blue glass, a star in a few of them |
@@ -58,10 +58,10 @@ The seconds are those of `FMeteorBeats`.
 | 0.32 to 0.85 | The sword rises. **Night runs out from its hilt over the whole sky,** as ink runs through water, down to the horizon in 0.5 s. Behind it the stars come out |
 | 0.85 | It hangs. One star stands exactly behind its hilt: the pole |
 | 0.90 | *still* |
-| 1.02 | She leaps, and the sky begins to turn round the hilt, slowly |
+| 1.02 | It leaps, and the sky begins to turn round the hilt, slowly |
 | 1.46 | *still in the sky.* **The sky stops too.** No sound |
-| 1.60 to 2.10 | **She turns, and the sky turns with her,** the same way, faster and faster. The stars smear into great arcs. The whole force of heaven winds itself up in her flip |
-| 2.10 | Her tail meets the hilt. The arcs stop dead |
+| 1.60 to 2.10 | **The snake turns, and the sky turns with it,** the same way, faster and faster. The stars smear into great arcs. The whole force of heaven winds itself up in its flip |
+| 2.10 | Its tail meets the hilt. The arcs stop dead |
 | 2.10 to 2.20 | **All light of the sky falls into the sword,** from the rim to the middle. The sky goes empty and black. The sword is the only star left, and it falls |
 | 2.20 | *still.* It stands in the ground. One white-blue point, long shadows |
 | 2.40 | The cuts tear open, stars inside. The slabs stand up as a crater, and a dome of dark star dust goes out 9 m, larger than the men on both sides of the picture |
@@ -69,7 +69,7 @@ The seconds are those of `FMeteorBeats`.
 
 - **So the turning that phish liked is in the sky and not in the camera.** The eye goes back 2 m and up by a few degrees as the night comes, once, and stays.
 - The sky must be large on the smallest picture: the arcs run from edge to edge, behind the pillars and the walls.
-- With all effects off, her flip must still work by itself. The sky follows her and never leads.
+- With all effects off, the flip must still work by itself. The sky follows the snake and never leads.
 
 ### T, Heaven's Execution
 
@@ -78,7 +78,7 @@ The seconds are those of `FMeteorBeats`.
 | 0.30 | Night. **The ground is a still black mirror,** and the stars are under the men as well |
 | 0.40 to 1.10 | High over each man one star grows bright, his own. Its light falls down behind him, and there stands the sword, twice as tall as he is. The farthest first |
 | 1.10 | They lean over the men. One man sees it in the mirror at his feet before he turns his head |
-| 1.40 | She nods. The swords strike, a black tear with stars through each man. **Nobody falls** |
+| 1.40 | It nods. The swords strike, a black tear with stars through each man. **Nobody falls** |
 | 1.75 to 2.2 | **High above, the stars go out,** one after the other from the nearest to the farthest. When his star is out, the man falls |
 | 2.4 | the day comes back |
 

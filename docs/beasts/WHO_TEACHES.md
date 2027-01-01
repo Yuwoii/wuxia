@@ -39,7 +39,7 @@ All six skills exist and are built. Today they come up on cards after a level, t
 - He never holds the player, because being held without a key to press is no fun. He rolls, bites, sweeps with his tail and comes through the grass. The full brief: [OLD_PYTHON](OLD_PYTHON.md).
 - Every snake can wrap around a boss 1 time for 3 seconds while he kneels. That holds for him too.
 
-**A body from people: the Spirit Snake.** Wang Hu, Li Qi and Chen Bo each leave a blade. All three have fallen at the latest at the hall steps, level 7. At the shrine beside the hall three blades lift off the ground, and she may shed into the white snake with three swords, just before the Abbot. It is a choice like at level 6, and at a shrine she can go back.
+**A body from people: the Spirit Snake.** Wang Hu, Li Qi and Chen Bo each leave a blade. All three have fallen at the latest at the hall steps, level 7. At the shrine beside the hall three blades lift off the ground, and the hatchling may shed into the white snake with three swords, just before the Abbot. It is a choice like at level 6, and at a shrine it can go back.
 
 **The Pale Abbot** is spared, so he leaves nothing to swallow. He gives the end of the chapter, as now.
 
