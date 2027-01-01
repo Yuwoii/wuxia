@@ -226,7 +226,7 @@ For the beast path, whose rules belong to its own thread.
 
 - **A beast becomes something else because it sheds.** It leaves its old self behind and goes on. People cannot, and so they build monuments. No beast needs another explanation for its evolutions.
 - **The snake hero** comes from the last egg of the sword snake. The White kept it cold for seven hundred years and it did not age. When the White moved down the mountain, the egg rolled out of it. A trapper found the hatchling and sold it as soup, and Young Tao carries the crate without knowing what is in it.
-  It is an ordinary little snake and grows step by step like any other. Being the heir gives no bonus and no special form. It decides only how the ending plays.
+  It is an ordinary little snake and grows step by step like any other. Being the heir gives no bonus and no special form. The white snake that moves swords is a choice like the others, and nobody explains her before tier 4. It decides only how the ending plays.
 - **The dragon in the ending is the old snake,** which finishes its own shedding. The player does not become one there.
 - **Fox, tiger, spider and bird** have a stake of their own. They remember what people have forgotten: their old ones all knew the snake. When it was killed, the beasts stopped speaking to people, and since the White came they are silent among each other too. Each boss that falls brings some of their voices back. In the ending they carry the message to every beast in the land.
 - **Their grievance is just.** Hides, horns and gall are sold in every town, and most people never asked where they come from. It is not a war of good beasts and bad people.
