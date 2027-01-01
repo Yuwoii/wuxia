@@ -10,8 +10,8 @@ Written by `npm run snakes`, don't edit it by hand. Keys, names, costs and texts
 |---|---|
 | In the first chapter | White Snake, Black Iron Python, White Jade Python, Shadow Snake, Spirit Snake |
 | Built with all keys, on the test stage so far | Green Bamboo Viper, Assassin Viper, Two-Headed Snake, Blade-Devouring Python, Molten Iron Python, Mountain-Devouring Serpent, Midnight Snake, Lamp-Devouring Serpent, King Cobra, River Serpent, Golden Flower Snake, Silver Dagger Snake, Crimson Eye Serpent, Nine-Headed Serpent, Fog Snake |
-| Being built, still changing | Arcane Serpent, Bone Snake |
-| Ideas only | Frost Jade Serpent, Silver Ring Serpent, Hundred Poisons Viper, Thunder Python, Nether Serpent, Blood Serpent, Ten Thousand Swords Snake, White and Green, Horned Viper, Azure Titan Python, Flood Dragon, Heaven-Devouring Serpent, True Dragon |
+| Being built, still changing | Arcane Serpent, Bone Snake, Frost Jade Serpent |
+| Ideas only | Silver Ring Serpent, Hundred Poisons Viper, Thunder Python, Nether Serpent, Blood Serpent, Ten Thousand Swords Snake, White and Green, Horned Viper, Azure Titan Python, Flood Dragon, Heaven-Devouring Serpent, True Dragon |
 
 ## In the first chapter
 
@@ -301,6 +301,7 @@ Their skills still change. Don't describe them as finished.
 |---|---|
 | Arcane Serpent | An archmage's pet that learned magic |
 | Bone Snake | A dead snake that builds its bones into other beasts |
+| Frost Jade Serpent | All ice, no snow, and full of icicles |
 
 ## Ideas only
 
@@ -308,7 +309,6 @@ Nothing is built, and new snakes are parked for now. Not for the website.
 
 | Snake | Idea |
 |---|---|
-| Frost Jade Serpent | All ice, no snow |
 | Silver Ring Serpent | Boxes with two spirit hands and iron rings |
 | Hundred Poisons Viper | One bite runs through a whole camp |
 | Thunder Python | Swallows lightning |

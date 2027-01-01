@@ -39,11 +39,12 @@ export const SNAKES: Snake[] = [
 export const WORK: [title: string, idea: string][] = [
   ['Arcane Serpent', 'An archmage\'s pet that learned magic'],
   ['Bone Snake', 'A dead snake that builds its bones into other beasts'],
+  ['Frost Jade Serpent', 'All ice, no snow, and full of icicles'],
 ];
 
 /** Approved as ideas. Skills are designed together with phish, one snake at a time, and none is begun. */
 export const PLANNED: [title: string, idea: string][] = [
-  ['Frost Jade Serpent', 'All ice, no snow'], ['Silver Ring Serpent', 'Boxes with two spirit hands and iron rings'], ['Hundred Poisons Viper', 'One bite runs through a whole camp'], ['Thunder Python', 'Swallows lightning'],
+  ['Silver Ring Serpent', 'Boxes with two spirit hands and iron rings'], ['Hundred Poisons Viper', 'One bite runs through a whole camp'], ['Thunder Python', 'Swallows lightning'],
   ['Nether Serpent', 'Red spider lilies, the flowers of the dead'], ['Blood Serpent', 'Calls back all the blood on the ground'], ['Ten Thousand Swords Snake', 'A bored king on a hoard of swords'], ['White and Green', 'Two snakes who fight as one'],
   ['Horned Viper', 'Rough scales like armour'], ['Azure Titan Python', 'Turquoise, with a coil as high as a hill'], ['Flood Dragon', 'Horns, and a charge that nothing stops'], ['Heaven-Devouring Serpent', 'Swallows the whole field'], ['True Dragon', 'The last body'],
 ];
