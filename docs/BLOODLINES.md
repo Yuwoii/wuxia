@@ -1,6 +1,6 @@
 # Bloodlines and legacies
 
-*First draft for Unreal, 2026-12-24. Nothing is built and nobody has played it. After a wish of phish: standard bloodlines when the hero is made, finds of every kind that let you change it, traits that level up, one bloodline at a time. To browse: the bloodline book, source in the project files under `fate/blood/page/`.
+*Second draft for Unreal, 2026-12-24, after phish played Thunder level 1, the only one that is built. After a wish of phish: standard bloodlines when the hero is made, finds of every kind that let you change it, traits that level up, one bloodline at a time. To browse: the bloodline book, source in the project files under `fate/blood/page/`.
 Five designers, four critics and two rounds of measuring are behind it. Every text and number is in `docs/data/blood/`. Birth (body and root), karma and sects stay in `FATE.md`.*
 
 **One sentence.** You are born with a bloodline or take one from the dead, it grows with you in nine levels, and what first hurts you becomes your weapon.
@@ -17,6 +17,9 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
    A new bloodline starts two levels below the highest you ever had. At first only its level 1 works, and one more level wakes after each fight.
 5. **It gives a verb, never a button.** One thing to watch at level 1, two at level 9, shown on the hero or the enemy and never as a new bar.
 6. **Blood never gives a move of a school.** The living teach arts, the dead leave blood (`ARTS.md`).
+
+7. **Level 1 works for somebody who has read nothing.** It starts with what everybody does anyway: strike, deflect, dodge, use a skill, get hurt. No place to stand on, nothing to catch, no key of its own, no second right moment. It shows in the first fight.
+8. **It says what it is worth**, with a number against plain striking: five strikes deal 89 damage in about 2.2 s. An effect smaller than one basic cut (10) is not worth building.
 
 ## The nine levels
 
@@ -43,22 +46,45 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 | Bloodline | Asks you to | In one line | Built |
 |---|---|---|---|
 | **Extreme Yin Body** 極陰之體 | cut | Freeze others before you freeze yourself | 1st |
-| **Burning Sun Bloodline** 烈陽血脈 | get hurt, then attack | Wounds glow. Win them back with cuts or fire them at the enemy | 1st |
-| **Heavenly Sound Body** 天音之體 | deflect | Collect notes, play them all at once | 1st |
-| **Ghost Shadow Body** 鬼影之體 | dodge late | Your shadow stays behind and finishes your combo | 1st |
-| **Hidden Dragon Body** 潛龍之體 | leave one enemy alone | It forgets you, and the next cut is a hidden cut | 1st |
-| **Divine Thunder Bloodline** 神雷血脈 | deflect, then step into the bolt | Catch lightning and hand it on | 1st |
-| **Jade Blood Body** 碧血之體 | hold your ground | Your blood turns into stones that protect you | 1st |
-| **Sword Tomb Body** 劍塚之體 | miss on purpose | Misses stay in the ground as traps | 2nd |
-| **Demon Sword Arm** 魔劍之臂 | fight cleanly | A dead master lives in your arm, cuts along and complains | 2nd |
+| **Burning Sun Bloodline** 烈陽血脈 | get hurt, then attack | A wound sets your sword on fire. Win the wound back with hits, or fire it at the enemy | 1st |
+| **Heavenly Sound Body** 天音之體 | deflect | Collect notes, and cut 5 plays them all at once | 1st |
+| **Ghost Shadow Body** 鬼影之體 | dodge attacks | Your shadow stays behind and cuts by itself | 1st |
+| **Hidden Dragon Body** 潛龍之體 | change your target often | The first cut on an enemy is a hidden cut for 3x damage | 1st |
+| **Divine Thunder Bloodline** 神雷血脈 | keep hitting | Every 5th hit calls lightning into your sword, and the next hits jump from enemy to enemy | 1st |
+| **Jade Blood Body** 碧血之體 | hold your ground | Your blood turns into stones that block for you | 1st |
+| **Sword Tomb Body** 劍塚之體 | finish your combos | Your cuts stay in the ground and strike whoever comes near | 2nd |
+| **Demon Sword Arm** 魔劍之臂 | keep hitting, stay unhurt | A dead master lives in your arm, cuts along and complains | 2nd |
 | **Hundred Battles Bones** 百戰之骨 | learn from being hit | The attack that wounded you becomes your own | 2nd |
-| **Mountain King Body** 山王之體 | dodge, then strike now or wait | Liquid stone is a whip, set stone a hammer | 3rd |
-| **Heavenly Fate Eyes** 天命神瞳 | dodge late, then cut the omen | Cut where the enemy will be | 3rd |
+| **Mountain King Body** 山王之體 | dodge, then strike | Liquid stone is a whip, set stone a hammer | 3rd |
+| **Heavenly Fate Eyes** 天命神瞳 | dodge late | Cut an omen beside you, and the enemy is hit wherever it stands | 3rd |
 | **Ten Thousand Beasts Bloodline** 萬獸血脈 | use skills | Bulls and gates fall out of your sleeve | 3rd |
 | **Undying Nether Bones** 不滅冥骨 | win after you fall | Your soul fights on beside your body | 3rd |
 
-**Thunder as an example.** Level 1: every second deflect or last-moment dodge calls lightning beside you, step in, and your next cut releases it. 3: leap with it and drive it into the ground. 5: hold three. 7: it flies back, and you catch it again.
+**Thunder as an example.** Level 1: every 5th hit calls lightning into your sword, and the next 2 hits jump to 3 more enemies each. 3: land from a jump and drive a charge into the ground. 5: deflects add charges, up to 5. 7: the lightning flies back through everybody in its way.
 9: it hangs from the clouds to your sword for eight seconds. The scar grows from the palm to the sole.
+
+## After the first play
+
+phish on the first Thunder, 2026-12-24: "i dont like the mechanic", "make the tunder strike the weapon instead of having to catch it", "i dont see the advantage in catching the thunder compared to doing nothing". Our own bots had said the same: 97% wins without it, 96% with it. So every level 1 was asked three questions: does one have to stand somewhere or catch something? Can one see what it is worth? Is it clear what sets it off?
+
+| Bloodline | What was wrong | Now |
+|---|---|---|
+| **Divine Thunder** | All three | New, see above. Built and measured |
+| **Sword Tomb** | One had to miss on purpose, and an enemy had to step on the scar | Cuts 3 and 5 leave scars, hit or miss, and they strike whoever comes within 2 m |
+| **Jade Blood** | One had to stand within 1.5 m of a stone. 8 damage | The stone blocks by itself within 6 m, and hits back for 20 |
+| **Heavenly Fate Eyes** | A late dodge, then a cut at the right place, and damage that came later | The omen stands beside you for 3 s, cuts on it hit at once, 2x damage |
+| **Ghost Shadow** | 2 cuts of 3.5 damage. One had to walk back through the shadow for the health it held | Built and measured. Every dodge out of an attack leaves a shadow with 3 cuts, a late one with the whole combo. A blocked attack costs 2x health, so one dodges |
+| **Hidden Dragon** | Waiting 2.5 s for 8 damage, with nothing to see | The first cut on every enemy already deals 3x damage |
+| **Heavenly Sound** | Did nothing before a skill was used. 1 note dealt 10 | Cut 5 plays the notes too. 1 note deals 20, 5 notes 85 |
+| **Demon Sword Arm** | One miss set the count back, and nobody could see it | Every 3rd cut that lands, 15 damage. Only a wound stops it, for 4 s |
+| **Burning Sun** | An ordinary wound of 14 gave back 5 health at most | Built and measured. A wound sets the sword on fire for 5 s: +12 damage for each hit, and hits win back 60% of the wound. A second wound puts the fire out |
+| **Mountain King** | The hammer had to be used within 3 s | The next cut is always a whip, and the hammer waits 6 s |
+| **Extreme Yin** | Freezing is plain to see. The release was worth less than 3 cuts | Release deals 45 around you, not 27 |
+| **Hundred Battles Bones** | Nothing. Cut 3 becomes the enemy's attack, 30 damage for 16 | As before |
+| **Ten Thousand Beasts** | Nothing. A bull that charges needs no words | As before |
+| **Nether Bones** | Only seen by who falls, but then nobody misses it | As before. The screen says "Defeat your killer" |
+
+Divine Thunder, Burning Sun and Ghost Shadow are built as rules (`docs/BLOOD.md` in `yuwoii/wuxia-unreal`). The others are changes on paper. Each is measured against plain striking before it is built, as `docs/TEAM.md` in `yuwoii/wuxia-unreal` asks.
 
 ## The finds
 
@@ -82,14 +108,19 @@ Five designers, four critics and two rounds of measuring are behind it. Every te
 
 ## Limits
 
-- No bloodline is worth more than **1.15** of a hero without any, and none less than **0.92**. A style is at most 1.2 (`ARTS.md`), so both together stay below **1.4**.
+- **Shared with the styles** (agreed with the martial arts thread, `ARTS.md`), measured as the time a player who knows the Pale Abbot needs to beat him, against the plain sword: a style at most **1.5** times as fast, a bloodline at most **1.3**, both together at most **1.75**. Thunder is at 1.30, the small Wudang at 1.47, both at 1.70.
+- The old limit of 1.15 made bloodlines that nobody noticed. No bloodline is worth less than 0.92.
+- **Against groups there is no such limit**, but no single key may win more than half of the fights against six.
+- Bosses are built for players who bring both. The Abbot's health has to grow for that: a first try with style and bloodline already wins 55%.
 - **No elite has its attack redirected, delayed or interrupted twice in a row**, whichever skill or bloodline does it.
 - One second life per fight, all sources together. None in a duel, a trial or against the heart demon.
 - Only wounds from enemies and heaven count, never health you spend.
-- In a crowd of six ordinary enemies, average hands must see the level 1 effect at least once. Common enemies need about twice the health of the browser version for that.
+- In a crowd of six ordinary enemies, average hands must see the level 1 effect at least once without knowing about it. Common enemies need about twice the health of the browser version for that.
 - Any style with any bloodline: whatever a bloodline adds is drawn by a shade with a sword, so it needs one animation and not six.
 
 ## Measured, on paper
+
+**These are the numbers of the first draft.** Eleven level 1 traits have changed since. The next calculation is a bot in the real rules, as for Thunder.
 
 A calculation of fights, not play: 1.00 is a hero without a bloodline. Lowest and highest of boss and group, middling and very good hands, at levels 1, 5 and 9. Error about 0.02. Space is hardly modelled, so Sword Tomb, Mountain King and the pupils are guesses more than the rest.
 
@@ -104,7 +135,7 @@ The bones are slightly over, since a second life is worth much to good players i
 
 ## Order
 
-1. **One test decides everything.** The hero of the proof, six bandits with double health and 0.4 of their damage (with all of it the fights end before the thunder counts), Thunder level 1, no menu. phish fights ten times, then three times with it silently off. If they step into half of the bolts and miss them when they are gone, the idea holds. If they ignore the bolts, the levels are dropped and blood becomes a look with one gift.
+1. **One bloodline decides for all.** Thunder level 1 against six bandits, key 6 in Unreal. The first version failed. The second is measured: a bot that sees nine blows in ten wins 99% of its fights with it and 37% without. If phish likes it, the others follow by the same rules. If not, the levels are dropped and blood becomes a look with one gift.
 2. **First wave, to level 3:** the five standard ones, Thunder and Jade with their finds. Shared blocks: a log of what happened in the fight, the bloodline itself, a shade that plays one clip, an object on the ground, enemies who look away.
 3. **Second wave:** level 5 for those seven, then Sword Tomb, Demon Sword Arm and Hundred Battles Bones (ten enemy attacks first, not all).
 4. **Third wave, with new land:** levels 7 and 9, then the pill, the eyes, the beasts and the nether bones.
@@ -117,7 +148,6 @@ The bones are slightly over, since a second life is worth much to good players i
 ## Open
 
 - No native reader has checked the Chinese names.
-- Sword Tomb needs a targeting rule: moving away from every enemy while you cut switches off turning toward them.
-- Does Thunder feel right with two answers for a bolt? Is standing back for 2.5 s as Hidden Dragon tension or waiting?
+- Do 2 charged hits of Thunder last long enough to be enjoyed?
 
 How the names were chosen, with the old ones: [blood/papers/names.md](blood/papers/names.md).
