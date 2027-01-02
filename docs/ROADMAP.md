@@ -4,7 +4,7 @@
 > any future thread or agent has a heavenly idea". If you have a better idea, follow [A heavenly idea](#a-heavenly-idea).
 > Where this page and the code disagree, the code is right. Where it and phish disagree, phish is right.
 
-**Edition 4, 2026-12-26.** This page says where the game is headed, in what order, and why. It holds no states and no versions. They stand in one place each:
+**Edition 5, 2027-01-02.** This page says where the game is headed, in what order, and why. It holds no states and no versions. They stand in one place each:
 
 | Question | Page, all in the private repository [wuxia-unreal](https://github.com/yuwoii/wuxia-unreal), newest branch `claude/round-s<number>` |
 |---|---|
@@ -51,15 +51,20 @@ flowchart TD
 
 ### Stage one, where we are
 
+**The chapter goes ahead of new snakes.** phish, 2 January 2027, 00:06 UTC, by card: "Chapter first, with departments". The Ten Thousand Swords Snake is finished, then no new snake begins until strangers have played the chapter. This replaces "more snakes first" in the quote below.
+
 phish on its size, 25 December, 16:22 UTC: "order doesnt matter but i like scope of stage one, i dont think we need to do all snakes since im open to community suggestions [...] just continue working crazy good stage 1 so we have the store front foundation. more snakes first".
 
-In this order:
+In this order, proposed by Claude. Pieces and versions stand in `docs/PLAN.md` of the private repository:
 
-1. **phish plays the version that is ready.** One version is open at a time, and none is packed before the last one is played (26 December, 04:20: "centraliz8ed organized work ONLY").
-2. **What is finished after it** comes in the next version: what phish said about the last one first, then the pieces of `docs/PLAN.md` in their order.
-3. **The snakes in the valley.** Snakes and skills move from the bare stage into the run up to the Pale Abbot, with grass and light that fit them. Here belongs the question whether she may grow larger within the first chapter, large enough to swallow a man or to hold two.
-4. **The proper clean-up** of files, versions and branches. Nothing is deleted before (26 December, 04:20: "we do proper cleanup after snakes are megerd into good valley or i run out of storage").
-5. **A check before the store page:** somebody who has never seen the game plays the chapter to its end.
+1. **phish plays the newest version.** No new one is opened while two wait for phish.
+2. **Fights ask something:** each named man needs another answer, and there are one or two really new enemies.
+3. **The story goes in,** written together with phish: opening, first lesson, middle and end.
+4. **It looks finished:** menus, icons, the valley's weak places, and the snakes one meets in the chapter.
+5. **Strangers play it to its end,** three to five people, one on a weaker PC and one with a controller.
+6. **The store page.**
+
+The proper clean-up of files, versions and branches comes before the store page, and nothing is deleted before it (26 December, 04:20: "we do proper cleanup after snakes are megerd into good valley or i run out of storage").
 
 What phish asked of the first chapter:
 
@@ -170,6 +175,7 @@ Tiers 11 to 20 open in steps, about two with each new region, so that nobody gri
 ## Why this order
 
 - **One chapter that feels great before three that do not.** It also shows what a chapter costs, and only then can we say how many there will be.
+- **The chapter before more snakes,** because most of the snakes that are built cannot be met in it yet. They are the content of later chapters.
 - **The snake first,** because our own rules bend her body in every picture. She needs no captured movement and no money. A swordsman of that quality needs both.
 - **The store page early,** because players shall help to choose the next snakes, and funding brings the swordsman.
 - **A small ending before the middle.** Rushed last stretches are what this genre is blamed for, and every chapter can then be added to a game that already works.
