@@ -70,7 +70,7 @@ What phish asked of the first chapter:
 
 - "i just want to feel like you have a main quest and you can explore and fight until you meet the level requirement for the bossfight, but not completely free aswell" (25 December, 17:19). The first try was "super duper short", and one enemy gave several levels (16:22).
 - Healing "like in the browser game with the flowers or in elden ring with flasks", life drained only by a few skills or snakes (25 December, 19:16).
-- She begins "like half a meter long", with spell-like skills. The enormous black one is for "mid-late game" (24 December, 16:22).
+- The snake begins "like half a meter long", with spell-like skills. The enormous black one is for "mid-late game" (24 December, 16:22).
 
 What phish asked of snakes and effects: **`docs/QUALITY.md`** has the bar. In short: animations, skill effects and models "pristine" before more places (24 December, 16:25), *Where Winds Meet* as the measure and never as a template (25 December, 23:58, and 26 December, 18:11: "a blatant wwm copy"), and many different skills, "how diverse a wuxia world is" (24 December, 23:05).
 
@@ -150,7 +150,7 @@ Three lines that meet in the same valley. If hands are short, take the first pie
 - **Order:** *His Own Line*, *A Dark Night*, *High Water*, then the new region Round Hills with *The House That Holds*, then *Ten Thousand Blows*, *Nine Seals* and the contested road.
 - **Content sets the price.** If a chapter falls away, its tier gets cheaper. Nobody fills a gap by repeating.
 - **If hands run short,** the ending only needs *The Sweepers*, *A Dark Night* and *His Own Line*.
-- The ending assumes a swordsman, so **the snake needs one of her own**.
+- The ending assumes a swordsman, so **the snake needs its own**.
 
 ### 7. Friends
 
@@ -170,13 +170,13 @@ If one of these stands in the way of a better solo game, solo wins. Write down w
 
 Tiers 11 to 20 open in steps, about two with each new region, so that nobody grinds through an empty rest. New regions, arts that open only here, the last forms, the signature: [CLIMB.md](CLIMB.md), [LORE.md](LORE.md).
 
-**Looks for the snake belong here and not earlier.** Nothing is built for them before. The body comes from her evolution, and on top of it a player earns colours, scale patterns, eyes, horns and scars by what they do. Our idea so far. Two rules: no look changes a fight, and none hides which form she is.
+**Looks for the snake belong here and not earlier.** Nothing is built for them before. The body comes from the evolution, and on top of it a player earns colours, scale patterns, eyes, horns and scars by what they do. Our idea so far. Two rules: no look changes a fight, and none hides which form it is.
 
 ## Why this order
 
 - **One chapter that feels great before three that do not.** It also shows what a chapter costs, and only then can we say how many there will be.
 - **The chapter before more snakes,** because most of the snakes that are built cannot be met in it yet. They are the content of later chapters.
-- **The snake first,** because our own rules bend her body in every picture. She needs no captured movement and no money. A swordsman of that quality needs both.
+- **The snake first,** because our own rules bend the body in every picture. A snake needs no captured movement and no money. A swordsman of that quality needs both.
 - **The store page early,** because players shall help to choose the next snakes, and funding brings the swordsman.
 - **A small ending before the middle.** Rushed last stretches are what this genre is blamed for, and every chapter can then be added to a game that already works.
 - **Friends late,** because phish wants solo to be great first. The habits above keep the price down.
