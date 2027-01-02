@@ -1,0 +1,819 @@
+{
+ "about": "The snakes of Jiansheng: Path of the Snake that are built. Written by npm run snakes in yuwoii/wuxia, from the game itself. Don't edit by hand.",
+ "status": {
+  "chapter": "In the first chapter",
+  "stage": "Built, comes later in the game"
+ },
+ "keys": {
+  "1": "skill",
+  "2": "skill",
+  "3": "skill",
+  "T": "finisher",
+  "E": "heavy attack"
+ },
+ "snakes": [
+  {
+   "id": "firstsnake",
+   "name": "White Snake",
+   "status": "chapter",
+   "look": "Small and plain white.",
+   "plays": "The snake you begin with. It poisons from afar and turns the enemies' own swings against them.",
+   "always": "Grows longer with each level. You can always change back to it.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Venom Arrow",
+     "cost": "12 qi",
+     "text": "All enemies in a 12 m line: 1.4x damage and 2 Venom. An enemy takes 0.5x damage per Venom each time it attacks"
+    },
+    {
+     "key": "2",
+     "name": "Through the Grass",
+     "cost": "16 qi",
+     "text": "Blink behind the enemy with the most Venom within 10 m: 2x damage, and 0.8x for each Venom, which is used up"
+    },
+    {
+     "key": "3",
+     "name": "Borrowed Swing",
+     "cost": "20 qi",
+     "text": "An enemy within 5 m who attacks: Knockback 7 m, 2.8x damage. All enemies he hits take the same. If nobody attacks: the nearest enemy, half of it"
+    },
+    {
+     "key": "T",
+     "name": "Ten Thousand Snakes",
+     "cost": "a full bar",
+     "text": "All enemies within 6 m, 3 times: 1x damage and 1 Venom. Then 3x damage and Knockback 5.5 m"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 1.4 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "blackpython",
+   "name": "Black Iron Python",
+   "status": "chapter",
+   "look": "Black iron plates, a pale steel head with horns and a line of copper down the back.",
+   "plays": "Goes straight through a crowd and takes the blows.",
+   "always": "Drags the enemy it holds into the others. During its skills it takes 0.35x damage, and nothing interrupts them.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Iron Tail Drop",
+     "cost": "12 qi",
+     "text": "Strike all enemies in a 7.5 m line: 6x damage"
+    },
+    {
+     "key": "2",
+     "name": "Closing Ring",
+     "cost": "16 qi",
+     "text": "Circle all enemies within 4 m and press them into one heap: 2.4x damage"
+    },
+    {
+     "key": "3",
+     "name": "Mountain Plough",
+     "cost": "12 qi",
+     "text": "Push enemies along for 11 m, then throw them: 3.5x damage, or 5.5x against a wall"
+    },
+    {
+     "key": "T",
+     "name": "Mount Tai Falls",
+     "cost": "a full bar",
+     "text": "Rises 5 m and falls on all enemies within 5.5 m: 12x damage"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 2.0 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "whitepython",
+   "name": "White Jade Python",
+   "status": "chapter",
+   "look": "White as jade, with pale green bands and a narrow head.",
+   "plays": "Is never where the blow lands, and gives it back.",
+   "always": "Each time it holds an enemy it catches 1 blow. The next squeeze gives that blow back to all enemies around.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Silk Thread Strike",
+     "cost": "12 qi",
+     "text": "Dart through up to 4 enemies and pull them into one heap: 2.6x damage each"
+    },
+    {
+     "key": "2",
+     "name": "Jade Mirror Scales",
+     "cost": "20 qi",
+     "text": "Guard for 2.5 s. Whoever strikes you takes 2x his own damage. The guard bursts open after 2 blows or when you press any key"
+    },
+    {
+     "key": "3",
+     "name": "Golden Cicada Skin",
+     "cost": "20 qi",
+     "text": "Leave an empty skin that enemies strike for 2.6 s. Then golden cicadas burst out of it: 2x damage and Knockback to all enemies near it"
+    },
+    {
+     "key": "T",
+     "name": "White Jade Shatters",
+     "cost": "a full bar",
+     "text": "Soar around up to 5 enemies: 1.6x damage each. Your shed skin holds them. Then it shatters: 3x damage and Knockback"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 2.0 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "shadowsnake",
+   "name": "Shadow Snake",
+   "status": "chapter",
+   "look": "Black, and nothing on it shines.",
+   "plays": "Attacks through shadows, its own and those of its enemies.",
+   "always": "After each kill no enemy can see it for 2.5 s. Squeezing an enemy heals it.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Shadow-Shooting Sand",
+     "cost": "12 qi",
+     "text": "Spit black fangs through the shadows of 3 enemies within 10 m: 1.2x damage and Root for 1.8 s. They cannot attack. Elites: 1.2 s"
+    },
+    {
+     "key": "2",
+     "name": "Shadow Fang",
+     "cost": "16 qi",
+     "text": "Blink behind the enemy with the most Venom within 10 m: 2x damage, and 0.8x for each Venom, which is used up"
+    },
+    {
+     "key": "3",
+     "name": "The Dark Current Surges",
+     "cost": "22 qi",
+     "text": "Your shadow swims through the ground and bursts out under up to 4 enemies within 12 m: 2.2x damage, 3 Venom and Knockback each"
+    },
+    {
+     "key": "T",
+     "name": "Ten Thousand Snakes",
+     "cost": "a full bar",
+     "text": "All enemies within 6 m, 3 times: 1x damage and 1 Venom. Then 3x damage and Knockback 5.5 m"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 2.0 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "spiritsnake",
+   "name": "Spirit Snake",
+   "status": "chapter",
+   "look": "The white snake again, with swords that float around it.",
+   "plays": "Fences like a master, and nobody holds the swords.",
+   "always": "Strike is a combo of 6 sword moves. After each Deflect a sword stabs back. While the snake holds an enemy, a sword catches 1 blow.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "White Snake Flicks Its Tongue",
+     "cost": "12 qi",
+     "text": "Stab 9 m in a straight line: 5x damage and Knockback 4 m to the first enemy, 2.5x to all behind him. Cannot be blocked"
+    },
+    {
+     "key": "2",
+     "name": "Long Wind Breaks the Waves",
+     "cost": "16 qi",
+     "text": "Swing your swords as one blade within 3 m. Its wind rolls on for 10 m: 3x damage and Knockdown to all enemies"
+    },
+    {
+     "key": "3",
+     "name": "Meteor Strikes the Ground",
+     "cost": "20 qi",
+     "text": "Slash 1 enemy within 5 m: 1x damage and Stun. Then your tail smashes the sword into him: 8x damage. All enemies within 3 m: 1x damage and Knockback 2 m. Invincible in the air"
+    },
+    {
+     "key": "T",
+     "name": "Heaven's Execution",
+     "cost": "a full bar",
+     "text": "A sword appears behind each enemy within 12 m. All strike at once: 10x damage. Enemies left below 30% health die. Bosses take 14x damage instead"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 2.3 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "bambooviper",
+   "name": "Green Bamboo Viper",
+   "status": "stage",
+   "look": "Thin and bright green.",
+   "plays": "Lets bamboo grow, strikes from the stems and is gone again.",
+   "always": "Beside a stem, Strike comes from above.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Bamboo Shoots After Rain",
+     "cost": "14 qi",
+     "text": "Bamboo breaks out of the ground under up to 5 enemies within 8 m: 3x damage and Knockdown. Beside the stems, your Strike comes from above"
+    },
+    {
+     "key": "2",
+     "name": "Splitting Bamboo",
+     "cost": "14 qi",
+     "text": "Bend a stem to the ground and let it go. It hits all enemies within 6 m: 4x damage and Knockback 3 m. Then you bite the next one: 2x damage and 2 Venom. Uses up the stem"
+    },
+    {
+     "key": "3",
+     "name": "Flying Leaves",
+     "cost": "16 qi",
+     "text": "The leaves of your stems strike all enemies within 5 m of your target: 3x damage and 1 Venom"
+    },
+    {
+     "key": "T",
+     "name": "Sea of Bamboo",
+     "cost": "a full bar",
+     "text": "A forest rises, 24 m wide. You pull one enemy after the other up into it: 10x damage and Knockdown. Bosses take 14x. Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 2.0 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "assassinviper",
+   "name": "Assassin Viper",
+   "status": "stage",
+   "look": "Black with dark blotches, amber eyes, a broad head and a thin neck.",
+   "plays": "Kills one enemy and is already behind the next.",
+   "always": "If Shadow Fang kills, it runs on to the next enemy, up to 5 times.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Shadow-Shooting Sand",
+     "cost": "12 qi",
+     "text": "Spit black fangs through the shadows of 3 enemies within 10 m: 1.2x damage and Root for 1.8 s. They cannot attack. Elites: 1.2 s"
+    },
+    {
+     "key": "2",
+     "name": "Shadow Fang",
+     "cost": "16 qi",
+     "text": "Blink behind the enemy with the most Venom within 10 m: 2x damage, and 0.8x for each Venom, which is used up"
+    },
+    {
+     "key": "3",
+     "name": "The Dark Current Surges",
+     "cost": "22 qi",
+     "text": "Your shadow swims through the ground and bursts out under up to 4 enemies within 12 m: 2.2x damage, 3 Venom and Knockback each"
+    },
+    {
+     "key": "T",
+     "name": "A Thousand Miles Without a Trace",
+     "cost": "a full bar",
+     "text": "Unseen and Invincible: 6 bites at the enemies within 13 m, 4.2x damage each"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 2.3 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "twinhead",
+   "name": "Two-Headed Snake",
+   "status": "stage",
+   "look": "A white and a black snake grown together: two necks in front, one tail behind.",
+   "plays": "Two snakes in one body. With one key they are two.",
+   "always": "The black head bites by itself.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Silk Thread Strike",
+     "cost": "12 qi",
+     "text": "Dart through up to 4 enemies and pull them into one heap: 2.6x damage each"
+    },
+    {
+     "key": "2",
+     "name": "Jade Mirror Scales",
+     "cost": "20 qi",
+     "text": "Guard for 2.5 s. Whoever strikes you takes 2x his own damage. The guard bursts open after 2 blows or when you press any key"
+    },
+    {
+     "key": "3",
+     "name": "Twin Body Art",
+     "cost": "24 qi",
+     "text": "Part into 2 snakes: 3x damage to all enemies within 4 m, and they are thrown. The second snake fights by itself for 6 s, then Dashes back to you: 2x damage to all enemies in its way"
+    },
+    {
+     "key": "T",
+     "name": "Two Dragons Seize the Pearl",
+     "cost": "a full bar",
+     "text": "Both heads take the strongest enemy within 10 m into the air: 16x damage. All enemies within 4 m of where he falls: 4x"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 2.5 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "bladepython",
+   "name": "Blade-Devouring Python",
+   "status": "stage",
+   "look": "Dark gunmetal, with the enemies' sabres standing in its back.",
+   "plays": "Eats weapons and gives them back point first.",
+   "always": "A Blade grows in its back every 5 s, 6 at most.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Thousand-Tooth Saw",
+     "cost": "12 qi",
+     "text": "Bite your tail and roll 9 m through all enemies as a saw blade, then back: 2.5x damage each way"
+    },
+    {
+     "key": "2",
+     "name": "Snatch and Swallow",
+     "cost": "16 qi",
+     "text": "Leap at up to 5 enemies within 10 m and eat their weapons: 1x damage and 1 Blade each, and they stand unarmed for 3 s"
+    },
+    {
+     "key": "3",
+     "name": "Sword Rain",
+     "cost": "14 qi",
+     "text": "Spit all your Blades into the air. They rain on enemies within 4 m of the place you aim at, up to 10 m away: 2.4x damage and 1.2x more for each Blade, shared by all who stand there"
+    },
+    {
+     "key": "T",
+     "name": "Mountain of Blades",
+     "cost": "a full bar",
+     "text": "A mountain of blades under the strongest enemy within 10 m: 15x damage. All enemies within 8 m of him: 9x"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 2.3 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "moltenpython",
+   "name": "Molten Iron Python",
+   "status": "stage",
+   "look": "A black crust like cooled lava, with fire in the rifts.",
+   "plays": "Turns enemies into iron statues and breaks them.",
+   "always": "The ground burns where it crawls. Kills, holds and blows make it hotter, and Molten Breath stronger.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Iron Tail Drop",
+     "cost": "12 qi",
+     "text": "Strike all enemies in a 7.5 m line: 6x damage"
+    },
+    {
+     "key": "2",
+     "name": "Mountain Plough",
+     "cost": "12 qi",
+     "text": "Push enemies along for 11 m, then throw them: 3.5x damage, or 5.5x against a wall"
+    },
+    {
+     "key": "3",
+     "name": "Molten Breath",
+     "cost": "16 qi",
+     "text": "Pour molten iron over all enemies within 9 m: 3x damage, up to 5.4x while you are hot. Root for 3 s as iron statues. Iron Tail Drop deals 4x more to them"
+    },
+    {
+     "key": "T",
+     "name": "Nine Cauldrons Fall",
+     "cost": "a full bar",
+     "text": "9 cauldrons fall, the largest on the strongest enemy within 10 m: 14x damage, 5x to all others they hit. Then it boils over: 5x, and Root for 3 s as iron statues"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Fall on all enemies in a line of 3.8 m: 2.7x damage and Knockdown. Breaks a raised weapon. Swallows a bandit below 20% health whole, one every 10 s"
+    }
+   ]
+  },
+  {
+   "id": "devourer",
+   "name": "Mountain-Devouring Serpent",
+   "status": "stage",
+   "look": "Coal-black, with scales as large as a hand. The thickest of all.",
+   "plays": "Swallows the fight and gives back the bones.",
+   "always": "Swallows common enemies below 30% health. Each heals it 3%. You see them as bulges in its body.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Siege Stone",
+     "cost": "16 qi",
+     "text": "Spit a boulder that rolls 16 m: 4x damage and Knockdown to all enemies in its way, 1x more for each you swallowed. Those beside it take 1.8x and are thrown aside. It breaks on a boss"
+    },
+    {
+     "key": "2",
+     "name": "White Bones Mail",
+     "cost": "18 qi",
+     "text": "Stand still and put on the bones of what you have eaten. For 12 s your bites and tail deal 1.5x damage and reach 1.4 m further. When the last bone sits: 1.5x damage to all enemies within 4 m"
+    },
+    {
+     "key": "3",
+     "name": "Bones After Three Years",
+     "cost": "16 qi",
+     "text": "Empty your belly. A ring of giant bones breaks out of the ground: 3x damage to all enemies within 6 m, 1.2x more for each you swallowed, Knockback 4 m. It stops arrows for 4 s"
+    },
+    {
+     "key": "T",
+     "name": "Swallow Mountains and Rivers",
+     "cost": "a full bar",
+     "text": "The land rises as two jaws around the fight and shuts: 14x damage to all enemies within 12 m. Whoever dies in there, and all enemies below 30% health, are swallowed"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Fall on all enemies in a line of 4.8 m: 4.4x damage and Knockdown. Breaks a raised weapon. Swallows a bandit below 30% health whole"
+    }
+   ]
+  },
+  {
+   "id": "midnightsnake",
+   "name": "Midnight Snake",
+   "status": "stage",
+   "look": "Blue-black and slim, with the phases of the moon along its back.",
+   "plays": "Brings the night with it.",
+   "always": "After each kill no enemy can see it for a moment. Squeezing an enemy heals it.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Sickle Moon",
+     "cost": "12 qi",
+     "text": "Leap over the enemies, up to 11 m away, and come down through them with your whole body: 2x damage and Knockdown to everyone you hit"
+    },
+    {
+     "key": "2",
+     "name": "New Moon",
+     "cost": "18 qi",
+     "text": "Unseen, but for the moons on your back. Wind around up to 4 enemies within 11 m, then pull tight: 2.8x damage and Knockdown"
+    },
+    {
+     "key": "3",
+     "name": "Ring the Midnight Bell",
+     "cost": "24 qi",
+     "text": "A bell falls over the enemies: 1.2x damage. Climb it, out of reach, and ring it 3 times: from 0.8x damage and 1 Venom, stronger each time. The last stroke bursts it: 2.4x damage and Knockback 4.5 m. Dodge to leave early"
+    },
+    {
+     "key": "T",
+     "name": "The Moon Opens",
+     "cost": "a full bar",
+     "text": "Night falls, the moon wanes, and opens as an eye. The serpent that is the night comes down: 10.5x damage and Knockback 6 m to everyone within 15 m. Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 3.8 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "lampserpent",
+   "name": "Lamp-Devouring Serpent",
+   "status": "stage",
+   "look": "Soot black with old gold. Its flanks are a row of lantern windows.",
+   "plays": "Takes the flames of living enemies and burns the others with them.",
+   "always": "Enemies who die near it give it their flame, up to 5. Each flame lights a window. Squeezing an enemy heals it.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Drink Their Flames",
+     "cost": "12 qi",
+     "text": "Tear the flame out of up to 3 enemies within 6 m: 1.4x damage and Stagger. The Lamp-Devouring Serpent keeps each flame, up to 5. An enemy has no new flame for 4 s"
+    },
+    {
+     "key": "2",
+     "name": "Sky Lanterns",
+     "cost": "18 qi",
+     "text": "Shut up to 4 enemies within 10 m into paper lanterns that carry them 4.5 m up. They cannot attack. One after the other burns and drops him: 2.6x damage each"
+    },
+    {
+     "key": "3",
+     "name": "A Thousand Miles Without a Trace",
+     "cost": "a full bar",
+     "text": "Unseen and Invincible: 6 bites at the enemies within 13 m, 4.2x damage each"
+    },
+    {
+     "key": "T",
+     "name": "The Fire Serpent",
+     "cost": "a full bar",
+     "text": "Costs all flames, at least 2. A serpent of fire dives on an enemy: 3x damage within 4 m, and 0.8x more for each further flame. With all 5 it swallows everybody within 16 m: 11.5x damage, Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 4.8 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "kingcobra",
+   "name": "King Cobra",
+   "status": "stage",
+   "look": "Black with worn gold, a wide hood and a crown.",
+   "plays": "Stands over its enemies and bites from above.",
+   "always": "An enemy who dies passes his Venom on to the living.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Down from the Heights",
+     "cost": "12 qi",
+     "text": "Rise over 1 enemy within 6 m and fall on him: 6x damage and Knockdown. Enemies around him take 2x damage"
+    },
+    {
+     "key": "2",
+     "name": "Souls Scatter",
+     "cost": "16 qi",
+     "text": "The souls of all enemies in front of you jump out, up to 8 m: Knockdown for 2 s. Then their souls come back: 3x damage. Bosses: Delay 1 s"
+    },
+    {
+     "key": "3",
+     "name": "Poison Against Poison",
+     "cost": "14 qi",
+     "text": "Bite 1 enemy within 6 m: 1x damage and 2 Venom. All his Venom bursts: 1x damage each. Then 2 Venom hits the next enemy within 8 m and bursts there too, up to 5 enemies"
+    },
+    {
+     "key": "T",
+     "name": "The King's Presence",
+     "cost": "a full bar",
+     "text": "All enemies within 12 m must kneel. Then you strike: 14x damage. Bosses take 20x. Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 3.8 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "riverserpent",
+   "name": "River Serpent",
+   "status": "stage",
+   "look": "Grey-green with dark saddles, a flat head and two feelers.",
+   "plays": "A water mage that swims in the water it calls.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "One Drop",
+     "cost": "14 qi",
+     "text": "Press a river into 1 drop and shoot it through 1 enemy within 20 m: 5x damage and Knockdown"
+    },
+    {
+     "key": "2",
+     "name": "Parted River",
+     "cost": "18 qi",
+     "text": "Two walls of water rise around the enemies. You shoot from one into the other: 2.5x damage to everyone in your way. Then the walls slam shut: 4x damage and Knockdown. Invincible"
+    },
+    {
+     "key": "3",
+     "name": "Whirlpool",
+     "cost": "20 qi",
+     "text": "The ground becomes a whirlpool, 18 m wide. It drags everyone in, then throws them out: 4.5x damage and Knockdown. Invincible"
+    },
+    {
+     "key": "T",
+     "name": "Waterfall",
+     "cost": "a full bar",
+     "text": "Climb a waterfall and become a dragon. Burn the ground before it with a beam of light: 4x damage. Then come down with all of it: 10x damage and Knockdown. Bosses take 14x. Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 4.8 m, 2.5x damage and Knockdown. Swallows a bandit below 20% health whole, one every 10 s"
+    }
+   ]
+  },
+  {
+   "id": "holysnake",
+   "name": "Golden Flower Snake",
+   "status": "stage",
+   "look": "Black lacquer with flowers of gold leaf.",
+   "plays": "A temple guardian that fights with spears, light and thunder.",
+   "always": "Gold Mends: a clean Deflect heals it, and gold closes its scars.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Guardian's Spear",
+     "cost": "14 qi",
+     "text": "Throw a spear at an enemy within 22 m: 3.5x damage, and it nails him to the ground for 2 s. The spear stays for 20 s. At most 4 stand at a time"
+    },
+    {
+     "key": "2",
+     "name": "Buddha's Palm",
+     "cost": "20 qi",
+     "text": "A hand of light comes down on every enemy within 4.5 m, up to 10 m away: 3.5x damage, and it strikes them down. Then it presses once more: 6x balance damage"
+    },
+    {
+     "key": "3",
+     "name": "Eight Trigrams Array",
+     "cost": "18 qi",
+     "text": "Draw the eight trigrams in light around enemies up to 11 m away. They hold everyone within 8 m, then light lifts them off their feet: 3x damage"
+    },
+    {
+     "key": "T",
+     "name": "Five Thunders",
+     "cost": "a full bar",
+     "text": "4 spears stand round your enemies and shoot black lightning into the sky. A thunder takes it in and comes down on them: 12x damage to all enemies within 12 m and Knockdown. Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 4.3 m, 2.5x damage and Knockdown"
+    }
+   ]
+  },
+  {
+   "id": "silverneedle",
+   "name": "Silver Dagger Snake",
+   "status": "stage",
+   "look": "Old silver, with long engraved horns.",
+   "plays": "Stays still while its daggers do the work. The first snake that strikes from afar.",
+   "always": "Silver Fangs, the normal attack, shoots daggers from up to 14 m. A dagger that sticks sinks in, and then the enemy falls.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Queen's Domination",
+     "cost": "14 qi",
+     "text": "Up to 6 enemies within 9 m kneel: Stun 2 s. No damage. Bosses do not kneel"
+    },
+    {
+     "key": "2",
+     "name": "Spiral Fang",
+     "cost": "16 qi",
+     "text": "2 long daggers shoot 12 m ahead as one: 4x damage and Knockdown to all enemies in the way. Daggers in them burst: 2x damage each"
+    },
+    {
+     "key": "3",
+     "name": "Loyal Subject",
+     "cost": "18 qi",
+     "text": "Turns 1 common enemy within 10 m: he fights for you for 6 s at 2x damage, then falls. Bosses and elites take 2x damage and Stun for 1.5 s instead"
+    },
+    {
+     "key": "T",
+     "name": "Off With Their Heads",
+     "cost": "a full bar",
+     "text": "2 long daggers hunt all enemies within 16 m by themselves. Each hit deals its damage at once: 10x in all and Knockdown. Bosses take 14x. Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Dagger Storm",
+     "cost": "free",
+     "text": "Shoot 18 daggers at up to 5 enemies within 14 m: 0.4x damage each. The last one throws him back"
+    }
+   ]
+  },
+  {
+   "id": "crimsoneye",
+   "name": "Crimson Eye Serpent",
+   "status": "stage",
+   "look": "Deep red, with nine eyes on its back.",
+   "plays": "Whoever it looks at burns or turns to stone, and stone breaks.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Burning Glare",
+     "cost": "20 qi",
+     "text": "Open one eye for each enemy within 10 m, up to 9. Each sets one on fire: 1.6x damage, then 0.6x every 0.4 s for 2.6 s"
+    },
+    {
+     "key": "2",
+     "name": "Stone Gaze",
+     "cost": "18 qi",
+     "text": "All enemies in front of you turn to stone for 3 s, up to 9 m: 2x damage. Bosses: Root 2 s"
+    },
+    {
+     "key": "3",
+     "name": "Shattered Statues",
+     "cost": "14 qi",
+     "text": "Sweep your tail around you: 3x damage. Stone enemies within 10 m burst: 6x damage. The pieces hit others within 4 m: 2x damage and Knockback"
+    },
+    {
+     "key": "T",
+     "name": "The Demon Eye Opens",
+     "cost": "a full bar",
+     "text": "A burning eye rises from the ground and draws in all enemies within 14 m: 10x damage. Weak ones are swallowed. Bosses take 14x. Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 4.8 m, 2.5x damage and Knockdown. Swallows a bandit below 20% health whole, one every 10 s"
+    }
+   ]
+  },
+  {
+   "id": "nineheads",
+   "name": "Nine-Headed Serpent",
+   "status": "stage",
+   "look": "Nine necks out of one thick trunk.",
+   "plays": "Nine heads that never move as one, until they all strike together.",
+   "always": "Several heads bite at once. The third bite lifts an enemy up and throws him at the others.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Nine Rivers",
+     "cost": "16 qi",
+     "text": "Stun up to 5 enemies within 10 m, then water bursts up under each: 4.2x damage and Launch. You are Invincible until then"
+    },
+    {
+     "key": "2",
+     "name": "Bronze Skin, Iron Bones",
+     "cost": "14 qi",
+     "text": "Your bites and blows do 30% more damage for 8 s. Your tail sweeps round once: 2.6x damage and Knockback to all enemies within 8.8 m"
+    },
+    {
+     "key": "3",
+     "name": "Thrice Filled, Thrice Sunk",
+     "cost": "24 qi",
+     "text": "The ground sinks 3 times under all enemies within 4.4 m: 1x damage each. Then 9 heads throw them out: 5x damage and Knockback 4 m. You are Invincible"
+    },
+    {
+     "key": "T",
+     "name": "Nine Return to One",
+     "cost": "a full bar",
+     "text": "Pull enemies in front of you together, then fire a ray 24 m along the ground: 0.8x damage every 0.13 s, 6.5x and Knockback 6 m at the end. You are Invincible"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Fall on all enemies in a line of 5.0 m: 3.4x damage and Knockdown. Breaks a raised weapon. Swallows a bandit below 20% health whole, one every 10 s"
+    }
+   ]
+  },
+  {
+   "id": "fogsnake",
+   "name": "Fog Snake",
+   "status": "stage",
+   "look": "Black, in a silk top hat, with a crystal on a silver chain.",
+   "plays": "Judges its enemies above a grey fog.",
+   "always": "At low health eyes open between its scales. It changes nothing in the fight.",
+   "skills": [
+    {
+     "key": "1",
+     "name": "Paper Double",
+     "cost": "12 qi",
+     "text": "For 1.2 s the next blow only tears a paper snake. The snake comes out of a flame behind whoever struck and bites: 3x damage. Without a blow: 1.8x damage to the nearest enemy within 12 m"
+    },
+    {
+     "key": "2",
+     "name": "Marionettes",
+     "cost": "20 qi",
+     "text": "Black threads hang up to 3 enemies within 10 m from the snake's tail for 8 s. Bite: they strike whoever stands beside them, 1.4x damage. Heavy attack: they are flung into each other, 2.4x damage. 2 again: the threads are cut, and they fall: 1.6x damage. Strong enemies tear loose after 2 s, bosses at once"
+    },
+    {
+     "key": "3",
+     "name": "The Hanged Man",
+     "cost": "16 qi",
+     "text": "A card hangs an enemy within 12 m upside down: 2x damage. For 3.4 s he takes 1.5x damage from every hit, then he falls: 2.5x damage. Bosses lose balance instead"
+    },
+    {
+     "key": "T",
+     "name": "Above the Grey Fog",
+     "cost": "a full bar",
+     "text": "Seats up to 10 enemies within 16 m at a table above the fog. A card turns over before each of them, and they fall back to the ground: 6x damage. You are Invincible until then"
+    },
+    {
+     "key": "E",
+     "name": "Falling Tree",
+     "cost": "free",
+     "text": "Grab an enemy within 4.2 m by the ankle, slam him twice and hurl him 6 m: 5x damage in all. Elites: fall on all in a line of 4.3 m, 2.5x damage and Knockdown. Swallows a bandit below 20% health whole, one every 10 s"
+    }
+   ]
+  }
+ ],
+ "inTheWorks": [
+  "Arcane Serpent",
+  "Bone Snake",
+  "Frost Jade Serpent"
+ ]
+}

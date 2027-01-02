@@ -1,6 +1,6 @@
 Name,Title,Han,EarnedBy,EachInCoat,PatternClosed
-"fang","Fang","牙","Land strikes and make enemies kneel","+0.8% damage, but not for skills","Enemies kneel a third longer"
-"hide","Hide","皮","Deflect and block, or take a blow without letting go of an enemy","-0.7% damage taken","Once between rests, you survive a fatal blow"
-"shadow","Shadow","影","Dodge blows and strike enemies who have not seen you","+0.9% damage for 2 seconds after you dodge a blow","After a last-moment dodge you can dodge again at once"
-"breath","Qi","氣","Use skills, venom, fire and song","+1% skill damage","Skills cost a quarter less qi"
+"fang","Fang","牙","Land strikes and make enemies kneel","+0.8% damage, but not for skills","Enemies Kneel 33% longer"
+"hide","Hide","皮","Deflect and block, or take a hit without letting go of an enemy","-0.7% damage taken","Once between rests, you survive a fatal blow"
+"shadow","Shadow","影","Dodge attacks and strike enemies who have not seen you","+0.9% damage for 2 s after you dodge an attack","After a last-moment dodge you can dodge again at once"
+"breath","Qi","氣","Use skills, venom, fire and song","+1% skill damage","Skills cost 25% less qi"
 "roam","Roam","遊","Find new ground, heights, waters and inscriptions, and hunt far from your last fight","+1.4% qi regained","Each kill restores 3% of your health"
